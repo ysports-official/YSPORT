@@ -1,0 +1,170 @@
+/**
+ * ConsentPendingScreen — 18 yaş altı sporcunun veli onayı bekleme ekranı
+ *
+ * Bu ekran bir "duvar"dır: TMK m.16 uyarınca küçüğün yasal temsilci onayı olmadan
+ * kurduğu sözleşme askıda hükümsüzdür. Onay gelene kadar sporcu içerik yayınlayamaz,
+ * sponsor eşleşmesi alamaz, ödeme yapılamaz.
+ *
+ * Kapı App.js seviyesindedir — navigasyonla atlanamaz.
+ */
+import React, { useState, useEffect } from 'react';
+import {
+  View, Text, StyleSheet, TouchableOpacity, ScrollView,
+  ActivityIndicator, Alert, StatusBar,
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { doc, onSnapshot, getDoc } from 'firebase/firestore';
+import { db } from '../services/FirebaseConfig';
+import { signOut } from '../services/AuthService';
+
+export default function ConsentPendingScreen({ route, navigation }) {
+  const uid          = route?.params?.uid;
+  const profileParam = route?.params?.profile || {};
+  const codeParam    = route?.params?.consentCode || null;
+
+  const [code, setCode]       = useState(codeParam);
+  const [parentEmail, setPE]  = useState(profileParam.parentEmail || '');
+  const [loading, setLoading] = useState(!codeParam);
+
+  // Onay kodu kayıt anında üretiliyor; ekrana parametreyle gelmediyse Firestore'dan oku
+  useEffect(() => {
+    if (!uid || code) return;
+    let alive = true;
+    (async () => {
+      try {
+        const snap = await getDoc(doc(db, 'parentalConsents', uid));
+        if (alive && snap.exists()) {
+          setCode(snap.data().code);
+          setPE(snap.data().parentEmail || '');
+        }
+      } catch (e) { console.warn('consent code:', e.message); }
+      if (alive) setLoading(false);
+    })();
+    return () => { alive = false; };
+  }, [uid, code]);
+
+  // Veli onayladığı anda ekran kendiliğinden geçsin — kullanıcı uygulamayı
+  // kapatıp açmak zorunda kalmasın
+  useEffect(() => {
+    if (!uid) return;
+    const unsub = onSnapshot(
+      doc(db, 'users', uid),
+      (snap) => {
+        if (snap.exists() && snap.data().consentStatus === 'approved') {
+          navigation?.replace?.('Main', { uid, role: snap.data().role || 'sporcu' });
+        }
+      },
+      (e) => console.warn('consent watch:', e.message),
+    );
+    return unsub;
+  }, [uid, navigation]);
+
+  return (
+    <SafeAreaView style={s.safe}>
+      <StatusBar barStyle="light-content" backgroundColor="#090b11" />
+      <ScrollView contentContainerStyle={s.scroll}>
+
+        <Text style={s.emoji}>👨‍👩‍👦</Text>
+        <Text style={s.title}>Veli onayı bekleniyor</Text>
+        <Text style={s.sub}>
+          Merhaba {profileParam.fullName || 'sporcu'}! Hesabın oluşturuldu, ama 18 yaşından
+          küçük olduğun için velinin onayı gerekiyor. Bu yasal bir zorunluluk.
+        </Text>
+
+        {loading ? (
+          <ActivityIndicator color="#1a4fff" size="large" style={{ marginVertical: 30 }} />
+        ) : (
+          <View style={s.codeBox}>
+            <Text style={s.codeLabel}>ONAY KODU</Text>
+            <Text style={s.code}>{code || '——————'}</Text>
+            <Text style={s.codeHint}>Bu kodu velinle paylaş</Text>
+          </View>
+        )}
+
+        <View style={s.steps}>
+          <Text style={s.stepsTitle}>Velin ne yapacak?</Text>
+          <Step n="1" t="Y SPORTS uygulamasını kendi telefonuna indirsin" />
+          <Step n="2" t={'Giriş ekranında "Veliyim, çocuğumun hesabını onaylayacağım" seçsin'} />
+          <Step n="3" t={`Senin e-postanı ve yukarıdaki 6 haneli kodu girsin`} />
+          <Step n="4" t="İzinleri okuyup onaylasın — bitti" />
+        </View>
+
+        <View style={s.note}>
+          <Text style={s.noteTitle}>Neden velinin kendi telefonu?</Text>
+          <Text style={s.noteText}>
+            Onayın gerçekten veliden geldiğinden emin olmamız gerekiyor. Senin telefonundan
+            verilen onay geçerli sayılmaz.
+          </Text>
+        </View>
+
+        {parentEmail ? (
+          <Text style={s.pe}>Kayıtlı veli e-postası: {parentEmail}</Text>
+        ) : null}
+
+        <View style={s.limits}>
+          <Text style={s.limitsTitle}>Onay gelene kadar</Text>
+          <Text style={s.limitsItem}>• Profilini oluşturabilirsin</Text>
+          <Text style={s.limitsItem}>• Video yayınlayamazsın</Text>
+          <Text style={s.limitsItem}>• Sponsor eşleşmesi alamazsın</Text>
+          <Text style={s.limitsItem}>• Ödeme yapılamaz</Text>
+        </View>
+
+        <TouchableOpacity
+          style={s.outBtn}
+          onPress={() => {
+            Alert.alert('Çıkış', 'Hesabından çıkmak istiyor musun?', [
+              { text: 'Vazgeç', style: 'cancel' },
+              { text: 'Çıkış yap', style: 'destructive', onPress: () => signOut().catch(() => {}) },
+            ]);
+          }}
+        >
+          <Text style={s.outText}>Çıkış yap</Text>
+        </TouchableOpacity>
+
+      </ScrollView>
+    </SafeAreaView>
+  );
+}
+
+function Step({ n, t }) {
+  return (
+    <View style={s.stepRow}>
+      <View style={s.stepNum}><Text style={s.stepNumText}>{n}</Text></View>
+      <Text style={s.stepText}>{t}</Text>
+    </View>
+  );
+}
+
+const s = StyleSheet.create({
+  safe:   { flex: 1, backgroundColor: '#090b11' },
+  scroll: { padding: 24, paddingBottom: 48 },
+
+  emoji: { fontSize: 52, textAlign: 'center', marginTop: 20, marginBottom: 12 },
+  title: { color: '#fff', fontSize: 24, fontWeight: '900', textAlign: 'center', marginBottom: 10 },
+  sub:   { color: '#8ba8d4', fontSize: 14, textAlign: 'center', lineHeight: 21, marginBottom: 24 },
+
+  codeBox:   { backgroundColor: '#161d2e', borderRadius: 16, padding: 22, alignItems: 'center', borderWidth: 1, borderColor: '#1a4fff55', marginBottom: 24 },
+  codeLabel: { color: '#4a6fa5', fontSize: 11, fontWeight: '800', letterSpacing: 1.5 },
+  code:      { color: '#1a4fff', fontSize: 40, fontWeight: '900', letterSpacing: 8, marginVertical: 8 },
+  codeHint:  { color: '#4a6fa5', fontSize: 12 },
+
+  steps:      { gap: 12, marginBottom: 24 },
+  stepsTitle: { color: '#fff', fontSize: 15, fontWeight: '800', marginBottom: 4 },
+  stepRow:    { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
+  stepNum:    { width: 24, height: 24, borderRadius: 12, backgroundColor: '#1a4fff22', alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: '#1a4fff55' },
+  stepNumText:{ color: '#7ca4ff', fontSize: 12, fontWeight: '800' },
+  stepText:   { color: '#8ba8d4', fontSize: 13, flex: 1, lineHeight: 19 },
+
+  note:      { backgroundColor: '#c9a2270f', borderRadius: 12, padding: 14, borderWidth: 1, borderColor: '#c9a22733', marginBottom: 20 },
+  noteTitle: { color: '#c9a227', fontSize: 13, fontWeight: '800', marginBottom: 4 },
+  noteText:  { color: '#8ba8d4', fontSize: 12, lineHeight: 18 },
+
+  pe: { color: '#4a6fa5', fontSize: 12, textAlign: 'center', marginBottom: 20 },
+
+  limits:      { backgroundColor: '#161d2e', borderRadius: 12, padding: 16, gap: 6, marginBottom: 24 },
+  limitsTitle: { color: '#fff', fontSize: 13, fontWeight: '800', marginBottom: 4 },
+  limitsItem:  { color: '#8ba8d4', fontSize: 12.5, lineHeight: 19 },
+
+  outBtn:  { alignItems: 'center', paddingVertical: 14 },
+  outText: { color: '#4a6fa5', fontSize: 13, fontWeight: '600' },
+});

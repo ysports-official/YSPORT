@@ -1,0 +1,215 @@
+/**
+ * ParentConsentScreen — veli, KENDİ cihazından çocuğunun hesabını onaylar
+ *
+ * Sözleşme (EK-1 Veli Muvafakatnamesi) gereği:
+ * - Onay veliye ait ayrı bir cihazdan alınır; çocuğun telefonundan verilen onay geçersizdir.
+ * - İzinler AYRI AYRI verilir; zorunlu olmayanların verilmemesi hizmeti engellemez.
+ * - Veli onayını her zaman geri alabilir.
+ *
+ * Bu ekran giriş gerektirmez — veli hesabı olmadan da onay verebilir.
+ */
+import React, { useState } from 'react';
+import {
+  View, Text, TextInput, TouchableOpacity, StyleSheet, ScrollView,
+  KeyboardAvoidingView, Platform, ActivityIndicator, Alert, StatusBar,
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { submitParentalConsent } from '../services/AuthService';
+
+export default function ParentConsentScreen({ navigation }) {
+  const [athleteEmail, setAthleteEmail] = useState('');
+  const [code, setCode]                 = useState('');
+  const [parentName, setParentName]     = useState('');
+  const [parentTc, setParentTc]         = useState('');
+  const [busy, setBusy]                 = useState(false);
+  const [err, setErr]                   = useState('');
+
+  // Zorunlu izinler — bunlar olmadan hesap çalışmaz
+  const [pKatilim, setPKatilim] = useState(false);
+  const [pSozlesme, setPSozlesme] = useState(false);
+  // İsteğe bağlı — verilmemesi hizmeti engellemez
+  const [pVideo, setPVideo]     = useState(false);
+  const [pAI, setPAI]           = useState(false);
+  const [pAcik, setPAcik]       = useState(false);
+  const [pSponsor, setPSponsor] = useState(false);
+
+  const zorunluTamam = pKatilim && pSozlesme;
+  const canSubmit =
+    athleteEmail.includes('@') && code.trim().length === 6 &&
+    parentName.trim().length > 2 && zorunluTamam && !busy;
+
+  const handleSubmit = async () => {
+    if (!canSubmit) return;
+    setBusy(true); setErr('');
+    try {
+      const { already } = await submitParentalConsent({
+        athleteEmail, code, parentName, parentTc,
+        permissions: {
+          katilim: pKatilim,
+          sozlesmeOkundu: pSozlesme,
+          videoYukleme: pVideo,
+          aiAnaliz: pAI,
+          acikGorunurluk: pAcik,   // varsayılan KAPALI — kısıtlı görünürlük korunur
+          sponsorluk: pSponsor,
+        },
+      });
+      Alert.alert(
+        already ? 'Zaten onaylanmış' : 'Onay tamamlandı ✓',
+        already
+          ? 'Bu hesap daha önce onaylanmış.'
+          : 'Çocuğunuzun hesabı aktifleşti. Onayınızı istediğiniz zaman geri alabilirsiniz.',
+        [{ text: 'Tamam', onPress: () => navigation.goBack() }],
+      );
+    } catch (e) {
+      setErr(e.message || 'Onay tamamlanamadı.');
+      setBusy(false);
+    }
+  };
+
+  return (
+    <SafeAreaView style={s.safe}>
+      <StatusBar barStyle="light-content" backgroundColor="#090b11" />
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+        <ScrollView contentContainerStyle={s.scroll} keyboardShouldPersistTaps="handled">
+
+          <TouchableOpacity style={s.backBtn} onPress={() => navigation.goBack()}>
+            <Text style={s.backArrow}>‹</Text>
+          </TouchableOpacity>
+
+          <Text style={s.title}>Veli Onayı</Text>
+          <Text style={s.sub}>
+            18 yaşından küçük sporcuların Y SPORTS'u kullanabilmesi için yasal temsilcisinin
+            onayı gerekir. Bu onayı istediğiniz zaman geri alabilirsiniz.
+          </Text>
+
+          {/* ── Kimlik ── */}
+          <Text style={s.section}>ÇOCUĞUNUZUN HESABI</Text>
+          <Field label="Sporcunun e-posta adresi *">
+            <TextInput style={s.inp} placeholder="cocuk@eposta.com" placeholderTextColor="#4a6fa5"
+              keyboardType="email-address" autoCapitalize="none" autoCorrect={false}
+              value={athleteEmail} onChangeText={(t) => { setAthleteEmail(t); setErr(''); }} editable={!busy} />
+          </Field>
+          <Field label="6 haneli onay kodu *">
+            <TextInput style={[s.inp, s.codeInp]} placeholder="000000" placeholderTextColor="#1e2d4a"
+              keyboardType="number-pad" maxLength={6}
+              value={code} onChangeText={(t) => { setCode(t.replace(/\D/g, '')); setErr(''); }} editable={!busy} />
+          </Field>
+          <Text style={s.hint}>Kod, çocuğunuzun uygulamasındaki bekleme ekranında yazıyor.</Text>
+
+          <Text style={s.section}>SİZİN BİLGİLERİNİZ</Text>
+          <Field label="Ad Soyad *">
+            <TextInput style={s.inp} placeholder="Adınız Soyadınız" placeholderTextColor="#4a6fa5"
+              value={parentName} onChangeText={setParentName} editable={!busy} />
+          </Field>
+          <Field label="T.C. Kimlik No (isteğe bağlı)">
+            <TextInput style={s.inp} placeholder="12345678901" placeholderTextColor="#4a6fa5"
+              keyboardType="number-pad" maxLength={11}
+              value={parentTc} onChangeText={setParentTc} editable={!busy} />
+          </Field>
+
+          {/* ── İzinler ── */}
+          <Text style={s.section}>VERDİĞİNİZ İZİNLER</Text>
+          <Text style={s.hint}>
+            İzinler ayrı ayrı verilir. İşaretlemediğiniz izin verilmemiş sayılır. Zorunlu
+            olanlar dışındakileri vermemeniz çocuğunuzun uygulamayı kullanmasını engellemez.
+          </Text>
+
+          <Check on={pKatilim} set={setPKatilim} required
+            t="Çocuğumun Y SPORTS'a üye olmasına ve profil oluşturmasına izin veriyorum." />
+          <Check on={pSozlesme} set={setPSozlesme} required
+            t="Sporcu Sözleşmesi'ni ve KVKK Aydınlatma Metni'ni okudum, anladım ve onaylıyorum." />
+
+          <Check on={pVideo} set={setPVideo}
+            t="Çocuğumun performans videosu yüklemesine izin veriyorum." />
+          <Check on={pAI} set={setPAI}
+            t="Videoların yapay zekâ ile ölçülmesine izin veriyorum (sıçrama yüksekliği vb.)." />
+          <Check on={pSponsor} set={setPSponsor}
+            t="Sponsor markalarla eşleşmesine izin veriyorum. Her kampanya için ayrıca bilgilendirileceğim." />
+
+          <View style={s.warnBox}>
+            <Check on={pAcik} set={setPAcik}
+              t="Videolarının HERKESE AÇIK keşif akışında gösterilmesine izin veriyorum." />
+            <Text style={s.warnText}>
+              ⚠️ Bu izni vermezseniz çocuğunuzun içerikleri yalnızca doğrulanmış kulüp ve
+              akademi hesaplarına görünür. Önerimiz: kapalı bırakın.
+            </Text>
+          </View>
+
+          <View style={s.promise}>
+            <Text style={s.promiseTitle}>Y SPORTS taahhüt eder</Text>
+            <Text style={s.promiseItem}>• Çocuğunuzdan hiçbir ad altında ücret istenmez.</Text>
+            <Text style={s.promiseItem}>• Yetişkinler çocuğunuza özel mesaj gönderemez.</Text>
+            <Text style={s.promiseItem}>• Tam konum, ev ve okul adresi asla yayınlanmaz.</Text>
+            <Text style={s.promiseItem}>• Yurt dışı kulüp/menajer teması platformdan yapılmaz.</Text>
+            <Text style={s.promiseItem}>• Çocuğunuza cezai şart uygulanmaz.</Text>
+          </View>
+
+          {err ? <Text style={s.err}>{err}</Text> : null}
+
+          <TouchableOpacity
+            style={[s.btn, { opacity: canSubmit ? 1 : 0.4 }]}
+            onPress={handleSubmit}
+            disabled={!canSubmit}
+          >
+            {busy ? <ActivityIndicator color="#fff" /> : <Text style={s.btnText}>Onayı Tamamla</Text>}
+          </TouchableOpacity>
+
+          {!zorunluTamam && (
+            <Text style={s.hint}>Devam etmek için ilk iki izin zorunludur.</Text>
+          )}
+
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </SafeAreaView>
+  );
+}
+
+function Field({ label, children }) {
+  return <View style={{ gap: 6, marginBottom: 12 }}><Text style={s.label}>{label}</Text>{children}</View>;
+}
+
+function Check({ on, set, t, required }) {
+  return (
+    <TouchableOpacity style={s.checkRow} onPress={() => set(v => !v)} activeOpacity={0.7}>
+      <View style={[s.box, on && s.boxOn]}>{on ? <Text style={s.tick}>✓</Text> : null}</View>
+      <Text style={s.checkText}>
+        {t}{required ? <Text style={{ color: '#e84545' }}> *</Text> : null}
+      </Text>
+    </TouchableOpacity>
+  );
+}
+
+const s = StyleSheet.create({
+  safe:   { flex: 1, backgroundColor: '#090b11' },
+  scroll: { padding: 20, paddingBottom: 48 },
+
+  backBtn:   { width: 40, height: 40, justifyContent: 'center', marginBottom: 10 },
+  backArrow: { color: '#fff', fontSize: 32, fontWeight: '300' },
+
+  title: { color: '#fff', fontSize: 26, fontWeight: '900', marginBottom: 8 },
+  sub:   { color: '#8ba8d4', fontSize: 13, lineHeight: 20, marginBottom: 22 },
+
+  section: { color: '#4a6fa5', fontSize: 11, fontWeight: '800', letterSpacing: 1, marginTop: 20, marginBottom: 10 },
+  label:   { color: '#8ba8d4', fontSize: 12, fontWeight: '600' },
+  inp:     { backgroundColor: '#161d2e', borderRadius: 12, paddingHorizontal: 16, paddingVertical: 14, color: '#fff', fontSize: 15, borderWidth: 1, borderColor: '#1e2d4a' },
+  codeInp: { fontSize: 26, fontWeight: '900', letterSpacing: 8, textAlign: 'center', color: '#1a4fff' },
+  hint:    { color: '#4a6fa5', fontSize: 11.5, lineHeight: 17, marginBottom: 8 },
+
+  checkRow:  { flexDirection: 'row', alignItems: 'flex-start', gap: 12, paddingVertical: 10 },
+  box:       { width: 22, height: 22, borderRadius: 6, borderWidth: 1.5, borderColor: '#1e2d4a', backgroundColor: '#161d2e', alignItems: 'center', justifyContent: 'center', marginTop: 1 },
+  boxOn:     { backgroundColor: '#1a4fff', borderColor: '#1a4fff' },
+  tick:      { color: '#fff', fontSize: 14, fontWeight: '900' },
+  checkText: { color: '#cbd8ee', fontSize: 13, flex: 1, lineHeight: 19 },
+
+  warnBox:  { backgroundColor: '#c9a2270f', borderRadius: 12, padding: 12, borderWidth: 1, borderColor: '#c9a22733', marginTop: 8 },
+  warnText: { color: '#c9a227', fontSize: 11.5, lineHeight: 17, marginTop: 4 },
+
+  promise:      { backgroundColor: '#00b97a0f', borderRadius: 12, padding: 14, borderWidth: 1, borderColor: '#00b97a33', gap: 5, marginTop: 20 },
+  promiseTitle: { color: '#00b97a', fontSize: 13, fontWeight: '800', marginBottom: 4 },
+  promiseItem:  { color: '#8ba8d4', fontSize: 12, lineHeight: 18 },
+
+  err: { color: '#e84545', fontSize: 13, marginTop: 16 },
+
+  btn:     { backgroundColor: '#1a4fff', borderRadius: 14, paddingVertical: 17, alignItems: 'center', marginTop: 22 },
+  btnText: { color: '#fff', fontSize: 16, fontWeight: '800' },
+});

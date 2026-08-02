@@ -6,8 +6,7 @@ import {
 } from 'react-native';
 import { getFirestore, doc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { getApp } from 'firebase/app';
-import { signInAnonymously } from 'firebase/auth';
-import { auth } from '../services/FirebaseConfig';
+import { signUp, ageFromBirthDate, authErrorMessage, MIN_AGE } from '../services/AuthService';
 
 const SEHIRLER = ['Antalya', 'Samsun', 'İstanbul', 'Ankara', 'İzmir', 'Diğer'];
 const SPOR_DALLARI = ['Atletizm', 'Yüzme', 'Güreş', 'Boks', 'Futbol', 'Karate', 'Diğer'];
@@ -23,6 +22,14 @@ export default function RegisterScreen({ navigation }) {
   const [ad, setAd] = useState('');
   const [soyad, setSoyad] = useState('');
   const [dogumYili, setDogumYili] = useState('');
+  // Yaş kapısı için tam doğum tarihi gerekiyor: yıl tek başına yaşı 1 yıl hatayla verir
+  // ve 17/18 sınırında bu fark sözleşmenin geçerliliğini değiştirir (TMK m.16).
+  const [dogumAy, setDogumAy] = useState('');
+  const [dogumGun, setDogumGun] = useState('');
+  // Gerçek hesap için zorunlu alanlar (eski sürümde yoktu — hesap anonimdi)
+  const [email, setEmail] = useState('');
+  const [sifre, setSifre] = useState('');
+  const [veliEposta, setVeliEposta] = useState('');
   const [cinsiyet, setCinsiyet] = useState('Erkek');
   const [tcKimlik, setTcKimlik] = useState('');
   const [sehir, setSehir] = useState(SEHIRLER[0]);
@@ -39,32 +46,62 @@ export default function RegisterScreen({ navigation }) {
   const [kvkkOnay, setKvkkOnay] = useState(false);
   const [kosullarOnay, setKosullarOnay] = useState(false);
 
-  const canNext1 = ad.trim() && soyad.trim() && dogumYili.length === 4 && tcKimlik.length === 11 && telefon.replace(/\D/g, '').length >= 10;
+  // 'YYYY-MM-DD' — AuthService yaş hesabı bunu bekliyor
+  const birthDate = (dogumYili.length === 4 && dogumAy && dogumGun)
+    ? `${dogumYili}-${String(dogumAy).padStart(2, '0')}-${String(dogumGun).padStart(2, '0')}`
+    : null;
+  const yas   = birthDate ? ageFromBirthDate(birthDate) : null;
+  const kucuk = yas !== null && yas < 18;
+
+  const canNext1 =
+    ad.trim() && soyad.trim() &&
+    birthDate && yas !== null && yas >= MIN_AGE &&
+    email.includes('@') && sifre.length >= 6 &&
+    (!kucuk || veliEposta.includes('@')) &&
+    tcKimlik.length === 11 && telefon.replace(/\D/g, '').length >= 10;
 
   const handleComplete = async () => {
     if (!kvkkOnay || !kosullarOnay) {
       Alert.alert('Uyarı', 'Devam etmek için KVKK ve Kullanım Koşullarını onaylayın.');
       return;
     }
+    if (!birthDate) {
+      Alert.alert('Uyarı', 'Doğum tarihini eksiksiz girin.'); return;
+    }
     setSaving(true);
     try {
-      const res = await signInAnonymously(auth);
-      const uid = res.user.uid;
+      // GERÇEK hesap oluşturulur. Eski sürümde signInAnonymously çağrılıyordu:
+      // kullanıcı uygulamayı silince profili, ölçümleri ve sözleşmesi kayboluyordu.
+      const { uid, minor, consentCode } = await signUp({
+        email, password: sifre, fullName: `${ad} ${soyad}`,
+        birthDate, role: 'sporcu',
+        parentEmail: kucuk ? veliEposta : undefined,
+      });
+
+      // Spor profili — AuthService users/ ve sporcular/ temel kaydını zaten açtı
       const db = getFirestore(getApp());
-      await setDoc(doc(db, 'users', uid), {
-        uid, role: 'sporcu', displayName: `${ad} ${soyad}`, phone: telefon,
-        updatedAt: serverTimestamp(), createdAt: serverTimestamp(),
-      }, { merge: true });
       await setDoc(doc(db, 'sporcular', uid), {
-        uid, ad, soyad, dogumYili, cinsiyet, sehir, telefon,
+        uid, ad, soyad, dogumYili, birthDate, cinsiyet, sehir, telefon,
         sporDali, kariyerYili, seviye,
         gelirBeklentisi, videoSayisi, instagram,
         updatedAt: serverTimestamp(), createdAt: serverTimestamp(),
       }, { merge: true });
+
+      if (minor) {
+        // Hesap açıldı ama KISITLI. Veli onaylayana kadar içerik yayınlanamaz,
+        // eşleşme yapılamaz, ödeme alınamaz (sözleşme Madde 2).
+        navigation.replace('ConsentPending', {
+          uid,
+          profile: { fullName: `${ad} ${soyad}`, isMinor: true, consentStatus: 'pending', parentEmail: veliEposta },
+          consentCode,
+        });
+        return;
+      }
+
       navigation.replace('Main', { role: 'sporcu', uid });
     } catch (e) {
       setSaving(false);
-      Alert.alert('Hata', e.message);
+      Alert.alert('Kayıt yapılamadı', authErrorMessage(e));
     }
   };
 
@@ -94,6 +131,44 @@ export default function RegisterScreen({ navigation }) {
             <View style={styles.section}>
               <Field label="Ad *"><TextInput style={styles.inp} placeholder="Adınız" placeholderTextColor="#4a6fa5" value={ad} onChangeText={setAd} /></Field>
               <Field label="Soyad *"><TextInput style={styles.inp} placeholder="Soyadınız" placeholderTextColor="#4a6fa5" value={soyad} onChangeText={setSoyad} /></Field>
+
+              <Field label="E-posta *">
+                <TextInput style={styles.inp} placeholder="ornek@eposta.com" placeholderTextColor="#4a6fa5"
+                  keyboardType="email-address" autoCapitalize="none" autoCorrect={false}
+                  value={email} onChangeText={setEmail} />
+              </Field>
+              <Field label="Şifre * (en az 6 karakter)">
+                <TextInput style={styles.inp} placeholder="••••••" placeholderTextColor="#4a6fa5"
+                  secureTextEntry autoCapitalize="none" value={sifre} onChangeText={setSifre} />
+              </Field>
+
+              <View style={styles.row2}>
+                <Field style={{ flex: 1 }} label="Doğum Günü *"><TextInput style={styles.inp} placeholder="15" placeholderTextColor="#4a6fa5" keyboardType="number-pad" maxLength={2} value={dogumGun} onChangeText={setDogumGun} /></Field>
+                <Field style={{ flex: 1 }} label="Ay *"><TextInput style={styles.inp} placeholder="04" placeholderTextColor="#4a6fa5" keyboardType="number-pad" maxLength={2} value={dogumAy} onChangeText={setDogumAy} /></Field>
+              </View>
+
+              {/* Yaş geri bildirimi — kullanıcı ne olacağını önceden görsün */}
+              {yas !== null && yas < MIN_AGE && (
+                <Text style={styles.warnBox}>
+                  ⚠️ Y SPORTS {MIN_AGE} yaşından küçükler için uygun değildir.
+                </Text>
+              )}
+              {kucuk && yas >= MIN_AGE && (
+                <View style={styles.minorBox}>
+                  <Text style={styles.minorTitle}>👨‍👩‍👦  {yas} yaşındasın — veli onayı gerekiyor</Text>
+                  <Text style={styles.minorText}>
+                    18 yaşından küçük sporcular için yasal temsilci onayı zorunludur. Hesabın
+                    hemen açılır, ancak velin onaylayana kadar içerik yayınlanamaz ve sponsor
+                    eşleşmesi yapılamaz. Onay kodunu kayıt sonunda göreceksin.
+                  </Text>
+                  <Field label="Veli / Yasal Temsilci E-postası *">
+                    <TextInput style={styles.inp} placeholder="veli@eposta.com" placeholderTextColor="#4a6fa5"
+                      keyboardType="email-address" autoCapitalize="none" autoCorrect={false}
+                      value={veliEposta} onChangeText={setVeliEposta} />
+                  </Field>
+                </View>
+              )}
+
               <View style={styles.row2}>
                 <Field style={{ flex: 1 }} label="Doğum Yılı *"><TextInput style={styles.inp} placeholder="2002" placeholderTextColor="#4a6fa5" keyboardType="number-pad" maxLength={4} value={dogumYili} onChangeText={setDogumYili} /></Field>
                 <Field style={{ flex: 1 }} label="Cinsiyet">
@@ -194,6 +269,10 @@ function ChipSelect({ options, labels, value, onChange, vertical }) {
 }
 
 const styles = StyleSheet.create({
+  warnBox:    { color: '#e84545', fontSize: 13, backgroundColor: '#e845451a', borderRadius: 10, padding: 12, borderWidth: 1, borderColor: '#e8454540' },
+  minorBox:   { backgroundColor: '#1a4fff14', borderRadius: 12, padding: 14, borderWidth: 1, borderColor: '#1a4fff40', gap: 8 },
+  minorTitle: { color: '#7ca4ff', fontSize: 13, fontWeight: '800' },
+  minorText:  { color: '#8ba8d4', fontSize: 12, lineHeight: 18 },
   container: { flex: 1, backgroundColor: '#090b11' },
   scroll:    { flexGrow: 1, padding: 20 },
   topRow:    { flexDirection: 'row', alignItems: 'center', marginBottom: 16 },
