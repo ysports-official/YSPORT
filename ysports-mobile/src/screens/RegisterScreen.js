@@ -72,7 +72,7 @@ export default function RegisterScreen({ navigation }) {
     try {
       // GERÇEK hesap oluşturulur. Eski sürümde signInAnonymously çağrılıyordu:
       // kullanıcı uygulamayı silince profili, ölçümleri ve sözleşmesi kayboluyordu.
-      const { uid, minor, consentCode } = await signUp({
+      const { uid, minor, consentToken } = await signUp({
         email, password: sifre, fullName: `${ad} ${soyad}`,
         birthDate, role: 'sporcu',
         parentEmail: kucuk ? veliEposta : undefined,
@@ -93,7 +93,7 @@ export default function RegisterScreen({ navigation }) {
         navigation.replace('ConsentPending', {
           uid,
           profile: { fullName: `${ad} ${soyad}`, isMinor: true, consentStatus: 'pending', parentEmail: veliEposta },
-          consentCode,
+          consentToken,
         });
         return;
       }

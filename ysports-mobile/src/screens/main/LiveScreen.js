@@ -12,6 +12,12 @@ import { db } from '../../services/FirebaseConfig';
  * aboneliğine gerek kalmadı.
  *
  * Maç yoksa UYDURMA MAÇ GÖSTERİLMEZ; dürüst boş durum gösterilir.
+ *
+ * ⚠️ 3 Ağu 2026 DÜZELTMESİ: ilk taşımada yanlışlıkla 'matches' koleksiyonu
+ * kullanılmıştı. Y SPORTS'ta 'matches' CANLI MAÇ değil, ScoutFeed'in yazdığı
+ * SCOUT↔SPORCU EŞLEŞMESİ demek (scoutId/athleteId/status:'pending'). Bu ekran
+ * onları sorguluyor olacaktı — hem yanlış veri hem de scoutların özel
+ * eşleşme kayıtlarının herkese sorgulanması. Doğru koleksiyon: 'liveEvents'.
  */
 const SPORT_EMOJI = {
   Boks: '🥊', Futbol: '⚽', Basketbol: '🏀', Voleybol: '🏐',
@@ -38,7 +44,7 @@ export default function LiveScreen() {
   // Firestore canlı dinleme — Supabase realtime aboneliğinin yerini aldı
   useEffect(() => {
     const q = query(
-      collection(db, 'matches'),
+      collection(db, 'liveEvents'),
       where('status', 'in', ['live', 'upcoming']),
     );
     const unsub = onSnapshot(

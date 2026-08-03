@@ -13,18 +13,18 @@ import {
   ActivityIndicator, Alert, StatusBar,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { doc, onSnapshot, getDoc } from 'firebase/firestore';
+import { doc, onSnapshot, getDoc, updateDoc, serverTimestamp } from 'firebase/firestore';
 import { db } from '../services/FirebaseConfig';
 import { signOut } from '../services/AuthService';
 
 export default function ConsentPendingScreen({ route, navigation }) {
   const uid          = route?.params?.uid;
   const profileParam = route?.params?.profile || {};
-  const codeParam    = route?.params?.consentCode || null;
+  const tokenParam   = route?.params?.consentToken || profileParam.consentToken || null;
 
-  const [code, setCode]       = useState(codeParam);
+  const [code, setCode]       = useState(tokenParam);
   const [parentEmail, setPE]  = useState(profileParam.parentEmail || '');
-  const [loading, setLoading] = useState(!codeParam);
+  const [loading, setLoading] = useState(!tokenParam);
 
   // Onay kodu kayıt anında üretiliyor; ekrana parametreyle gelmediyse Firestore'dan oku
   useEffect(() => {
@@ -32,9 +32,11 @@ export default function ConsentPendingScreen({ route, navigation }) {
     let alive = true;
     (async () => {
       try {
-        const snap = await getDoc(doc(db, 'parentalConsents', uid));
+        // Anahtar users kaydında tutuluyor. parentalConsents artık ANAHTARLA
+        // adreslendiği için uid ile okunamaz (3 Ağu 2026 tasarım değişikliği).
+        const snap = await getDoc(doc(db, 'users', uid));
         if (alive && snap.exists()) {
-          setCode(snap.data().code);
+          setCode(snap.data().consentToken || null);
           setPE(snap.data().parentEmail || '');
         }
       } catch (e) { console.warn('consent code:', e.message); }
@@ -45,19 +47,28 @@ export default function ConsentPendingScreen({ route, navigation }) {
 
   // Veli onayladığı anda ekran kendiliğinden geçsin — kullanıcı uygulamayı
   // kapatıp açmak zorunda kalmasın
+  // Veli, onayı `parentalConsents/{anahtar}` dokümanına yazar. Sıkı kurallarda
+  // veli BAŞKASININ users kaydını güncelleyemez; bu yüzden onayı görüp kendi
+  // kaydını ÇOCUĞUN uygulaması günceller. App.js zaten users'ı dinlediği için
+  // kapı o güncellemeyle kendiliğinden açılır.
   useEffect(() => {
-    if (!uid) return;
+    if (!uid || !code) return;
     const unsub = onSnapshot(
-      doc(db, 'users', uid),
-      (snap) => {
-        if (snap.exists() && snap.data().consentStatus === 'approved') {
-          navigation?.replace?.('Main', { uid, role: snap.data().role || 'sporcu' });
-        }
+      doc(db, 'parentalConsents', code),
+      async (snap) => {
+        if (!snap.exists()) return;
+        if (snap.data().status !== 'approved') return;
+        try {
+          await updateDoc(doc(db, 'users', uid), {
+            consentStatus: 'approved',
+            updatedAt: serverTimestamp(),
+          });
+        } catch (e) { console.warn('consent self-update:', e.message); }
       },
       (e) => console.warn('consent watch:', e.message),
     );
     return unsub;
-  }, [uid, navigation]);
+  }, [uid, code]);
 
   return (
     <SafeAreaView style={s.safe}>
@@ -75,8 +86,8 @@ export default function ConsentPendingScreen({ route, navigation }) {
           <ActivityIndicator color="#1a4fff" size="large" style={{ marginVertical: 30 }} />
         ) : (
           <View style={s.codeBox}>
-            <Text style={s.codeLabel}>ONAY KODU</Text>
-            <Text style={s.code}>{code || '——————'}</Text>
+            <Text style={s.codeLabel}>ONAY ANAHTARI</Text>
+            <Text style={s.code}>{code || '————————'}</Text>
             <Text style={s.codeHint}>Bu kodu velinle paylaş</Text>
           </View>
         )}
@@ -85,7 +96,7 @@ export default function ConsentPendingScreen({ route, navigation }) {
           <Text style={s.stepsTitle}>Velin ne yapacak?</Text>
           <Step n="1" t="Y SPORTS uygulamasını kendi telefonuna indirsin" />
           <Step n="2" t={'Giriş ekranında "Veliyim, çocuğumun hesabını onaylayacağım" seçsin'} />
-          <Step n="3" t={`Senin e-postanı ve yukarıdaki 6 haneli kodu girsin`} />
+          <Step n="3" t={"Senin e-postanı ve yukarıdaki 8 karakterli anahtarı girsin"} />
           <Step n="4" t="İzinleri okuyup onaylasın — bitti" />
         </View>
 
@@ -145,7 +156,7 @@ const s = StyleSheet.create({
 
   codeBox:   { backgroundColor: '#161d2e', borderRadius: 16, padding: 22, alignItems: 'center', borderWidth: 1, borderColor: '#1a4fff55', marginBottom: 24 },
   codeLabel: { color: '#4a6fa5', fontSize: 11, fontWeight: '800', letterSpacing: 1.5 },
-  code:      { color: '#1a4fff', fontSize: 40, fontWeight: '900', letterSpacing: 8, marginVertical: 8 },
+  code:      { color: '#1a4fff', fontSize: 32, fontWeight: '900', letterSpacing: 4, marginVertical: 8 },
   codeHint:  { color: '#4a6fa5', fontSize: 12 },
 
   steps:      { gap: 12, marginBottom: 24 },

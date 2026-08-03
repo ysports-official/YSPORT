@@ -18,7 +18,7 @@ import { submitParentalConsent } from '../services/AuthService';
 
 export default function ParentConsentScreen({ navigation }) {
   const [athleteEmail, setAthleteEmail] = useState('');
-  const [code, setCode]                 = useState('');
+  const [token, setToken]               = useState('');
   const [parentName, setParentName]     = useState('');
   const [parentTc, setParentTc]         = useState('');
   const [busy, setBusy]                 = useState(false);
@@ -35,7 +35,7 @@ export default function ParentConsentScreen({ navigation }) {
 
   const zorunluTamam = pKatilim && pSozlesme;
   const canSubmit =
-    athleteEmail.includes('@') && code.trim().length === 6 &&
+    athleteEmail.includes('@') && token.trim().length === 8 &&
     parentName.trim().length > 2 && zorunluTamam && !busy;
 
   const handleSubmit = async () => {
@@ -43,7 +43,7 @@ export default function ParentConsentScreen({ navigation }) {
     setBusy(true); setErr('');
     try {
       const { already } = await submitParentalConsent({
-        athleteEmail, code, parentName, parentTc,
+        consentToken: token, athleteEmail, parentName, parentTc,
         permissions: {
           katilim: pKatilim,
           sozlesmeOkundu: pSozlesme,
@@ -89,12 +89,14 @@ export default function ParentConsentScreen({ navigation }) {
               keyboardType="email-address" autoCapitalize="none" autoCorrect={false}
               value={athleteEmail} onChangeText={(t) => { setAthleteEmail(t); setErr(''); }} editable={!busy} />
           </Field>
-          <Field label="6 haneli onay kodu *">
-            <TextInput style={[s.inp, s.codeInp]} placeholder="000000" placeholderTextColor="#1e2d4a"
-              keyboardType="number-pad" maxLength={6}
-              value={code} onChangeText={(t) => { setCode(t.replace(/\D/g, '')); setErr(''); }} editable={!busy} />
+          <Field label="8 karakterli onay anahtarı *">
+            <TextInput style={[s.inp, s.codeInp]} placeholder="ABCD2345" placeholderTextColor="#1e2d4a"
+              autoCapitalize="characters" autoCorrect={false} maxLength={8}
+              value={token}
+              onChangeText={(t) => { setToken(t.toUpperCase().replace(/[^A-Z0-9]/g, '')); setErr(''); }}
+              editable={!busy} />
           </Field>
-          <Text style={s.hint}>Kod, çocuğunuzun uygulamasındaki bekleme ekranında yazıyor.</Text>
+          <Text style={s.hint}>Anahtar, çocuğunuzun uygulamasındaki bekleme ekranında yazıyor.</Text>
 
           <Text style={s.section}>SİZİN BİLGİLERİNİZ</Text>
           <Field label="Ad Soyad *">
@@ -192,7 +194,7 @@ const s = StyleSheet.create({
   section: { color: '#4a6fa5', fontSize: 11, fontWeight: '800', letterSpacing: 1, marginTop: 20, marginBottom: 10 },
   label:   { color: '#8ba8d4', fontSize: 12, fontWeight: '600' },
   inp:     { backgroundColor: '#161d2e', borderRadius: 12, paddingHorizontal: 16, paddingVertical: 14, color: '#fff', fontSize: 15, borderWidth: 1, borderColor: '#1e2d4a' },
-  codeInp: { fontSize: 26, fontWeight: '900', letterSpacing: 8, textAlign: 'center', color: '#1a4fff' },
+  codeInp: { fontSize: 24, fontWeight: '900', letterSpacing: 4, textAlign: 'center', color: '#1a4fff' },
   hint:    { color: '#4a6fa5', fontSize: 11.5, lineHeight: 17, marginBottom: 8 },
 
   checkRow:  { flexDirection: 'row', alignItems: 'flex-start', gap: 12, paddingVertical: 10 },

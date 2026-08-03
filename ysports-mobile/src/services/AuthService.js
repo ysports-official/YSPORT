@@ -28,6 +28,7 @@ import {
   sendEmailVerification,
   sendPasswordResetEmail,
   updateProfile,
+  signInAnonymously,
 } from 'firebase/auth';
 import {
   doc, getDoc, setDoc, updateDoc, collection, query, where, getDocs,
@@ -60,11 +61,28 @@ export const MIN_AGE = 13;
 /* ── Veli onay kodu ──────────────────────────────────────────── */
 
 /**
- * 6 haneli onay kodu. Veli KENDİ cihazından bu kodu girerek onay verir —
- * sözleşme gereği çocuğun kendi telefonundan verilen onay geçersizdir.
+ * Veli onay anahtarı — 8 karakterlik rastgele dizge, `parentalConsents`
+ * koleksiyonunda DOKÜMAN KİMLİĞİ olarak kullanılır.
+ *
+ * NEDEN 6 HANELİ KOD DEĞİL (3 Ağu 2026 tasarım düzeltmesi):
+ * İlk tasarımda veli, çocuğu e-postasıyla `users` koleksiyonunda ARIYORDU.
+ * Sıkı Firestore kurallarında bir kullanıcı başkasının kaydını okuyamaz;
+ * yani o tasarım güvenli kurallarla ÇALIŞAMAZDI. Ayrıca 6 haneli kod
+ * (10^6 olasılık) kaba kuvvetle denenebilir ve Firestore kuralları hız
+ * sınırı koyamaz.
+ *
+ * Yeni tasarımda anahtar doğrudan doküman yoludur: veli yalnızca anahtarı
+ * bilerek `parentalConsents/{anahtar}` dokümanına ERİŞİR — arama yapmaz.
+ * Karışması kolay karakterler (0/O, 1/I/L) çıkarıldı; ekrandan okunup
+ * yazılması kolay kalsın diye 8 karakter.
  */
-function generateConsentCode() {
-  return String(Math.floor(100000 + Math.random() * 900000));
+const TOKEN_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // 31 karakter
+function generateConsentToken() {
+  let t = '';
+  for (let i = 0; i < 8; i++) {
+    t += TOKEN_ALPHABET[Math.floor(Math.random() * TOKEN_ALPHABET.length)];
+  }
+  return t; // 31^8 ≈ 8.5 x 10^11 olasılık
 }
 
 /* ── Hata mesajları (Türkçe) ─────────────────────────────────── */
@@ -96,7 +114,7 @@ export function authErrorMessage(e) {
  * @param {string} p.birthDate  'YYYY-MM-DD'
  * @param {string} p.role       sporcu | kulup | federasyon | temsilci
  * @param {string} [p.parentEmail] 18 yaş altında zorunlu
- * @returns {Promise<{uid, minor, consentCode?}>}
+ * @returns {Promise<{uid, minor, consentToken?}>}
  */
 export async function signUp({ email, password, fullName, birthDate, role, parentEmail }) {
   const age = ageFromBirthDate(birthDate);
@@ -116,7 +134,7 @@ export async function signUp({ email, password, fullName, birthDate, role, paren
   try { await updateProfile(user, { displayName: fullName }); } catch (_) {}
   try { await sendEmailVerification(user); } catch (_) {}
 
-  const consentCode = minor ? generateConsentCode() : null;
+  const consentToken = minor ? generateConsentToken() : null;
 
   // users/{uid} — tek kaynak
   await setDoc(doc(db, 'users', user.uid), {
@@ -129,6 +147,8 @@ export async function signUp({ email, password, fullName, birthDate, role, paren
     // 18 yaş altında onay gelene kadar hesap kısıtlı
     consentStatus: minor ? 'pending' : 'not_required',
     parentEmail: minor ? parentEmail.trim().toLowerCase() : null,
+    // Onay anahtarı users kaydında da tutulur ki bekleme ekranı gösterebilsin
+    consentToken: consentToken,
     // Sözleşme gereği: küçüklerde profil varsayılan olarak kısıtlı görünür
     visibility: minor ? 'restricted' : 'public',
     createdAt: serverTimestamp(),
@@ -136,7 +156,16 @@ export async function signUp({ email, password, fullName, birthDate, role, paren
   }, { merge: true });
 
   // Rol koleksiyonu
-  const cols = { sporcu: 'sporcular', federasyon: 'federasyonlar', kulup: 'kuluplar', temsilci: 'temsilciler' };
+  // KOLEKSİYON ADLARI — panellerin GERÇEKTEN okuduğu adlar.
+  // 3 Ağu 2026 düzeltmesi: eski LoginScreen 'kuluplar' ve 'temsilciler' yazıyordu,
+  // ama KulupPanelScreen 'kulupler', IlTemsilcisiPanelScreen 'ilTemsilcileri'
+  // okuyor. Yani kulüp veya temsilci kaydolduğunda paneli HEP BOŞ geliyordu.
+  const cols = {
+    sporcu:     'sporcular',
+    federasyon: 'federasyonlar',
+    kulup:      'kulupler',        // 'kuluplar' DEĞİL
+    temsilci:   'ilTemsilcileri',  // 'temsilciler' DEĞİL
+  };
   if (cols[role]) {
     await setDoc(doc(db, cols[role], user.uid), {
       uid: user.uid, fullName, isMinor: minor,
@@ -145,21 +174,23 @@ export async function signUp({ email, password, fullName, birthDate, role, paren
     }, { merge: true });
   }
 
-  // Veli onay kaydı — kod ayrı koleksiyonda, veli kendi cihazından girecek
+  // Veli onay kaydı — DOKÜMAN KİMLİĞİ = onay anahtarı.
+  // Veli, anahtarı bilerek doğrudan bu yola erişir; ARAMA yapmaz.
+  // Böylece Firestore kuralları "başkasının kaydını okuma" iznine gerek
+  // kalmadan sıkı tutulabilir.
   if (minor) {
-    await setDoc(doc(db, 'parentalConsents', user.uid), {
+    await setDoc(doc(db, 'parentalConsents', consentToken), {
       uid: user.uid,
       athleteName: fullName,
+      athleteEmail: user.email,
       birthDate,
       parentEmail: parentEmail.trim().toLowerCase(),
-      code: consentCode,
       status: 'pending',
-      attempts: 0,
       createdAt: serverTimestamp(),
     });
   }
 
-  return { uid: user.uid, minor, consentCode };
+  return { uid: user.uid, minor, consentToken };
 }
 
 /* ── Giriş ───────────────────────────────────────────────────── */
@@ -198,30 +229,34 @@ export function isAccountActive(profile) {
 /* ── Veli onayı (veli kendi cihazından çağırır) ──────────────── */
 
 /**
- * Veli, çocuğun e-postası + 6 haneli kod ile onay verir.
- * Kod 5 hatalı denemeden sonra kilitlenir.
+ * Veli, 8 karakterlik onay anahtarı + çocuğun e-postası ile onay verir.
+ * Anahtar doküman kimliğidir: bilinmeyen anahtara ERİŞİLEMEZ, dolayısıyla
+ * arama/sayaç gerekmez. E-posta ikinci doğrulama katmanıdır.
  */
-export async function submitParentalConsent({ athleteEmail, code, parentName, parentTc, permissions }) {
-  const q = query(
-    collection(db, 'users'),
-    where('email', '==', athleteEmail.trim().toLowerCase()),
-    limit(1),
-  );
-  const found = await getDocs(q);
-  if (found.empty) throw new Error('Bu e-posta ile kayıtlı sporcu bulunamadı.');
+export async function submitParentalConsent({ consentToken, athleteEmail, parentName, parentTc, permissions }) {
+  // Veli hesabı olmadan onay verir; Firestore kuralları kimliksiz yazmaya izin
+  // vermediği için önce anonim oturum açılır.
+  if (!auth.currentUser) {
+    await signInAnonymously(auth);
+  }
 
-  const uid = found.docs[0].id;
-  const cRef = doc(db, 'parentalConsents', uid);
+  const token = String(consentToken || '').trim().toUpperCase();
+  if (token.length !== 8) throw new Error('Onay anahtarı 8 karakter olmalı.');
+
+  // DOĞRUDAN ERİŞİM — sorgu yok. Anahtarı bilmeyen bu dokümana ulaşamaz.
+  const cRef  = doc(db, 'parentalConsents', token);
   const cSnap = await getDoc(cRef);
-  if (!cSnap.exists()) throw new Error('Bu hesap için veli onayı gerekmiyor.');
+  if (!cSnap.exists()) throw new Error('Onay anahtarı bulunamadı. Kodu kontrol edin.');
 
   const c = cSnap.data();
-  if (c.status === 'approved') return { uid, already: true };
-  if ((c.attempts || 0) >= 5) throw new Error('Çok fazla hatalı deneme. Destek ile iletişime geçin.');
+  if (c.status === 'approved') return { uid: c.uid, already: true };
+  if (c.status === 'revoked') throw new Error('Bu onay daha önce geri alınmış.');
 
-  if (String(code).trim() !== String(c.code)) {
-    await updateDoc(cRef, { attempts: (c.attempts || 0) + 1 });
-    throw new Error('Onay kodu hatalı.');
+  // İkinci doğrulama: veli çocuğun e-postasını da bilmeli.
+  // Anahtar tek başına yeterli değil — omuz üstünden okunma riskine karşı.
+  const mail = String(athleteEmail || '').trim().toLowerCase();
+  if (mail !== String(c.athleteEmail || '').toLowerCase()) {
+    throw new Error('E-posta, bu onay anahtarına ait sporcuyla eşleşmiyor.');
   }
 
   await updateDoc(cRef, {
@@ -232,12 +267,11 @@ export async function submitParentalConsent({ athleteEmail, code, parentName, pa
     approvedAt: serverTimestamp(),
   });
 
-  await updateDoc(doc(db, 'users', uid), {
-    consentStatus: 'approved',
-    updatedAt: serverTimestamp(),
-  });
-
-  return { uid, already: false };
+  // NOT: users/{uid} kaydını VELİ GÜNCELLEMEZ.
+  // Sıkı kurallarda bir kullanıcı başkasının kaydını yazamaz. Bunun yerine
+  // ÇOCUĞUN uygulaması bu dokümanı dinler ve onay görünce KENDİ kaydını
+  // günceller (bkz. ConsentPendingScreen). Böylece kurallar dar kalır.
+  return { uid: c.uid, already: false };
 }
 
 /** Veli onayını geri alır — sözleşme gereği her zaman mümkün. */

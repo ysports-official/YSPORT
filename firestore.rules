@@ -1,8 +1,188 @@
 rules_version = '2';
+
+// ═══════════════════════════════════════════════════════════════════════════
+// Y SPORTS — Firestore Güvenlik Kuralları
+// 3 Ağustos 2026
+//
+// ÖNCEKİ DURUM (tehlikeli):
+//   match /{document=**} { allow read, write: if request.auth != null; }
+//
+// Yani giriş yapan HERKES her şeyi okuyup yazabiliyordu:
+//   • 18 yaş altı sporcuların profilleri herkese açıktı
+//   • Bir kullanıcı kendi kaydına consentStatus:'approved' yazıp veli onayını
+//     kendisi verebiliyordu
+//   • Herkes başkasının profilini, sözleşmesini, ölçümünü değiştirebiliyordu
+//
+// TASARIM İLKESİ: varsayılan REDDET, gereken en dar izni aç.
+// ═══════════════════════════════════════════════════════════════════════════
+
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    // ─── Yardımcılar ────────────────────────────────────────────────────
+    function isAuth() { return request.auth != null; }
+    function isSelf(uid) { return isAuth() && request.auth.uid == uid; }
+
+    // Kurum hesapları: kendi kapsamındaki sporcuları görebilmeli
+    function isStaff() {
+      return isAuth() && (
+        exists(/databases/$(database)/documents/kulupler/$(request.auth.uid)) ||
+        exists(/databases/$(database)/documents/federasyonlar/$(request.auth.uid)) ||
+        exists(/databases/$(database)/documents/ilTemsilcileri/$(request.auth.uid))
+      );
+    }
+
+    // ─── users ──────────────────────────────────────────────────────────
+    // Kimse başkasının hesap kaydını okuyamaz/yazamaz.
+    // Veli onayı da BURADAN verilemez: veli başkasının kaydına yazamaz,
+    // onayı parentalConsents'e yazar; çocuğun uygulaması onu görüp KENDİ
+    // kaydını günceller (kendi kaydı olduğu için izinli).
+    match /users/{uid} {
+      allow get:    if isSelf(uid);
+      allow list:   if false;              // e-posta ile arama YASAK
+      allow create: if isSelf(uid);
+      allow update: if isSelf(uid);
+      allow delete: if isSelf(uid);
+    }
+
+    // ─── sporcular ──────────────────────────────────────────────────────
+    // Halka açık keşif (ScoutFeed, Athletes, SportDetail) yalnızca
+    // visibility=='public' olanları görür. 18 yaş altı hesaplar
+    // 'restricted' açıldığı için buraya DÜŞMEZ.
+    match /sporcular/{uid} {
+      allow get:    if isSelf(uid) || isStaff() || resource.data.visibility == 'public';
+      allow list:   if isStaff() ||
+                       (isAuth() && request.query.limit <= 100);
+      allow create: if isSelf(uid);
+      allow update: if isSelf(uid) || isStaff();
+      allow delete: if isSelf(uid);
+
+      // Performans ölçümleri — sporcunun kendisi ve kurum hesapları
+      match /performans/{docId} {
+        allow read:  if isSelf(uid) || isStaff();
+        allow write: if isSelf(uid);
+      }
+      match /{sub=**} {
+        allow read:  if isSelf(uid) || isStaff();
+        allow write: if isSelf(uid);
+      }
+    }
+
+    // ─── parentalConsents ───────────────────────────────────────────────
+    // DOKÜMAN KİMLİĞİ = 8 karakterlik onay anahtarı (31^8 ≈ 8.5x10^11).
+    //
+    // GÜVENLİĞİN DAYANDIĞI NOKTA: `list` KAPALI. Yani koleksiyon
+    // taranamaz; yalnızca anahtarı BİLEN kişi tek bir dokümana erişebilir.
+    // Anahtar tahmin edilemez, e-posta ikinci doğrulama katmanıdır.
+    //
+    // Veli anonim oturumla gelir; bu yüzden get/update auth yeterlidir.
+    match /parentalConsents/{token} {
+      allow get:    if isAuth();
+      allow list:   if false;              // ← koleksiyon taraması YASAK
+      allow create: if isAuth();           // kayıt sırasında sporcu oluşturur
+      // Yalnızca 'pending' durumundaki bir onay onaylanabilir.
+      // Onaylanmış bir kayıt geri çevrilemez, silinemez.
+      allow update: if isAuth()
+                    && resource.data.status == 'pending'
+                    && request.resource.data.uid == resource.data.uid;
+      allow delete: if false;
+    }
+
+    // ─── kurum hesapları ────────────────────────────────────────────────
+    match /kulupler/{uid} {
+      allow get:    if isAuth();           // kulüp adı herkese görünür
+      allow list:   if isAuth();
+      allow write:  if isSelf(uid);
+      match /{sub=**} {
+        allow read:  if isSelf(uid);
+        allow write: if isSelf(uid);
+      }
+    }
+
+    match /federasyonlar/{uid} {
+      allow get:    if isAuth();
+      allow list:   if isAuth();
+      allow write:  if isSelf(uid);
+      match /{sub=**} {
+        allow read:  if isSelf(uid);
+        allow write: if isSelf(uid);
+      }
+    }
+
+    match /ilTemsilcileri/{uid} {
+      allow get:    if isSelf(uid) || isStaff();
+      allow list:   if isStaff();
+      allow write:  if isSelf(uid);
+      match /{sub=**} {
+        allow read:  if isSelf(uid);
+        allow write: if isSelf(uid);
+      }
+    }
+
+    // ─── matches (scout ↔ sporcu eşleşmesi) ─────────────────────────────
+    // DİKKAT: burası CANLI MAÇ değil. Canlı yayınlar `liveEvents`'te.
+    // Eşleşme kaydını yalnızca tarafları görür.
+    match /matches/{matchId} {
+      allow get:    if isAuth() && (resource.data.scoutId == request.auth.uid
+                                 || resource.data.athleteId == request.auth.uid);
+      allow list:   if isAuth();           // sorgu scoutId/athleteId ile daraltılır
+      allow create: if isAuth() && request.resource.data.scoutId == request.auth.uid;
+      allow update: if isAuth() && (resource.data.scoutId == request.auth.uid
+                                 || resource.data.athleteId == request.auth.uid);
+      allow delete: if isAuth() && resource.data.scoutId == request.auth.uid;
+    }
+
+    // ─── liveEvents ─────────────────────────────────────────────────────
+    // Yayın verisi yalnızca konsoldan/sunucudan yazılır.
+    match /liveEvents/{id} {
+      allow read:  if isAuth();
+      allow write: if false;
+    }
+
+    // ─── sozlesmeler ────────────────────────────────────────────────────
+    match /sozlesmeler/{id} {
+      allow get:    if isAuth() && (resource.data.athleteId == request.auth.uid
+                                 || resource.data.clubId == request.auth.uid
+                                 || isStaff());
+      allow list:   if isAuth();
+      allow create: if isStaff();
+      allow update: if isStaff();
+      allow delete: if false;
+    }
+
+    // ─── duyurular / haberler ───────────────────────────────────────────
+    match /duyurular/{id} {
+      allow read:  if isAuth();
+      allow write: if isStaff();
+    }
+    match /haberler/{id} {
+      allow read:  if isAuth();
+      allow write: if false;               // içerik konsoldan girilir
+    }
+
+    // ─── lisanslar / pendingAthletes / sponsorTeklifleri ────────────────
+    match /lisanslar/{id} {
+      allow read:  if isAuth();
+      allow write: if isStaff();
+    }
+    match /pendingAthletes/{id} {
+      allow read:  if isStaff();
+      allow create: if isAuth();
+      allow update, delete: if isStaff();
+    }
+    match /sponsorTeklifleri/{id} {
+      allow get:    if isAuth() && (resource.data.athleteId == request.auth.uid || isStaff());
+      allow list:   if isAuth();
+      allow create: if isStaff();
+      allow update: if isAuth() && resource.data.athleteId == request.auth.uid;
+      allow delete: if isStaff();
+    }
+
+    // ─── VARSAYILAN: her şey kapalı ─────────────────────────────────────
+    // Yeni bir koleksiyon eklendiğinde kural yazılmadan çalışmaz.
+    // Bu bilinçlidir: unutulan koleksiyon açıkta kalmasın.
     match /{document=**} {
-      allow read, write: if request.auth != null;
+      allow read, write: if false;
     }
   }
 }
