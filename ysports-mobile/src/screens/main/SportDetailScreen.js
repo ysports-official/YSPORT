@@ -124,6 +124,15 @@ export default function SportDetailScreen({ route, navigation }) {
           )}
         </View>
 
+        {/* Performans girişi — alanlar bu dala göre değişir (sportsCatalog.js) */}
+        <TouchableOpacity
+          style={[s.scoutBtn, { borderColor: color, backgroundColor: color + '18' }]}
+          onPress={() => navigation.navigate('PerformansGiris', { sporId: sport.id })}
+          activeOpacity={0.8}
+        >
+          <Text style={[s.scoutBtnText, { color }]}>📊 Ölçüm Gir</Text>
+        </TouchableOpacity>
+
         {/* Scout CTA */}
         <TouchableOpacity
           style={[s.scoutBtn, { borderColor: color }]}

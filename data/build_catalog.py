@@ -25,6 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SPORTS_JS = ROOT / "ysports-mobile" / "src" / "screens" / "main" / "SportsScreen.js"
 OUT = Path(__file__).resolve().parent / "sports_catalog.json"
+OUT_JS = ROOT / "ysports-mobile" / "src" / "data" / "sportsCatalog.js"
 
 # ─────────────────────────────────────────────────────────────────────
 # Aileler — her dal bunlardan birine düşer. Ölçüm mantığı aileden gelir.
@@ -324,6 +325,47 @@ def validate(catalog, sports):
     return errs
 
 
+def write_js(catalog):
+    """
+    Uygulamanın kullandığı JS modülünü ÜRET — elle düzenlenmez.
+    Sadece ekranın ihtiyacı olan alanlar; JSON'un tamamı buraya gelmiyor.
+    """
+    slim = [{
+        "id": c["id"], "icon": c["icon"], "name": c["name"], "cat": c["cat"],
+        "aile": c["aile"],
+        "guven": c["veri_sirasi"][0]["guven"],
+        "alanlar": c["veri_sirasi"][0]["alanlar"],
+        "puanSistemi": (c["resmi_puan_sistemi"] or {}).get("ad"),
+        "puanNotu": (c["resmi_puan_sistemi"] or {}).get("not"),
+        "uyari": c["uyari"],
+    } for c in catalog]
+
+    ortak = {k["ad"]: k for k in ORTAK_KATMANLAR}
+    body = (
+        "// ÜRETİLMİŞ DOSYA — elle düzenlemeyin.\n"
+        "// Kaynak: data/build_catalog.py  ·  yeniden üret: python data/build_catalog.py\n"
+        "// İsimler SportsScreen.js'ten okunur; oradaki bir değişiklik burayı da günceller.\n\n"
+        "export const AILE_ACIKLAMA = " + json.dumps(
+            {k: v["aciklama"] for k, v in FAMILIES.items()}, ensure_ascii=False, indent=2) + ";\n\n"
+        "// Katman 2-4 tüm dallarda ortak\n"
+        "export const STANDART_TEST = " + json.dumps(ortak["standart_test"], ensure_ascii=False, indent=2) + ";\n\n"
+        "export const VIDEO_OLCUM = " + json.dumps(ortak["video_olcum"], ensure_ascii=False, indent=2) + ";\n\n"
+        "export const SPORTS_CATALOG = " + json.dumps(slim, ensure_ascii=False, indent=2) + ";\n\n"
+        "export const sporBul = (id) => SPORTS_CATALOG.find(s => s.id === id) || null;\n\n"
+        "/** Bir dal için giriş formunun alanları: dala özel + ortak batarya. */\n"
+        "export function formAlanlari(sporId) {\n"
+        "  const s = sporBul(sporId);\n"
+        "  if (!s) return [];\n"
+        "  return [\n"
+        "    { baslik: 'Resmî Sonuç', guven: s.guven, alanlar: s.alanlar },\n"
+        "    { baslik: 'Standart Test', guven: 'yuksek', alanlar: STANDART_TEST.alanlar },\n"
+        "  ];\n"
+        "}\n"
+    )
+    OUT_JS.parent.mkdir(parents=True, exist_ok=True)
+    OUT_JS.write_text(body, encoding="utf-8")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", help="üretme, mevcut dosyayı doğrula")
@@ -360,6 +402,8 @@ def main():
             "dallar": catalog,
         }, ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"-> {OUT.name} yazıldı ({OUT.stat().st_size // 1024} KB)")
+        write_js(catalog)
+        print(f"-> {OUT_JS.name} yazıldı ({OUT_JS.stat().st_size // 1024} KB)")
 
     # Aile dağılımı özeti
     from collections import Counter

@@ -20,6 +20,7 @@ import FederasyonPanelScreen from './main/FederasyonPanelScreen';
 import IlTemsilcisiPanelScreen from './main/IlTemsilcisiPanelScreen';
 import KulupPanelScreen        from './main/KulupPanelScreen';
 import ScoutListScreen         from './main/ScoutListScreen';
+import PerformansGirisScreen   from './main/PerformansGirisScreen';
 // AIScreen lazy loaded — WebView/FileSystem native modülleri startup'ta yüklenmesin
 
 const Tab   = createBottomTabNavigator();
@@ -49,6 +50,7 @@ function HomeStack({ route }) {
       <Stack.Screen name="IlTemsilcisiPanel" component={IlTemsilcisiPanelScreen} />
       <Stack.Screen name="KulupPanel"        component={KulupPanelScreen}        />
       <Stack.Screen name="ScoutList"         component={ScoutListScreen}         />
+      <Stack.Screen name="PerformansGiris"   component={PerformansGirisScreen}   />
     </Stack.Navigator>
   );
 }
@@ -129,6 +131,13 @@ export default function MainScreen({ route }) {
           <Stack.Navigator screenOptions={{ headerShown: false }}>
             <Stack.Screen name="SportsList"  component={SportsScreen} />
             <Stack.Screen name="SportDetail" component={SportDetailScreen} />
+            {/* Bu stack HomeStack'in kardeşi; navigate kardeş stack'e geçemediği
+                için performans girişi burada da kayıtlı olmak zorunda */}
+            <Stack.Screen
+              name="PerformansGiris"
+              component={PerformansGirisScreen}
+              initialParams={{ uid }}
+            />
           </Stack.Navigator>
         )}
       </Tab.Screen>
