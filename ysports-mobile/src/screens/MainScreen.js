@@ -8,6 +8,7 @@ import HomeScreen            from './main/HomeScreen';
 import MarketScreen          from './main/MarketScreen';
 import AthletesScreen        from './main/AthletesScreen';
 import ScoutFeedScreen       from './main/ScoutFeedScreen';
+import KesfetScreen          from './main/KesfetScreen';
 import SportsScreen          from './main/SportsScreen';
 import SportDetailScreen     from './main/SportDetailScreen';
 import LiveScreen            from './main/LiveScreen';
@@ -108,6 +109,15 @@ export default function MainScreen({ route }) {
         options={{
           tabBarLabel: 'Piyasa',
           tabBarIcon: ({ focused, color }) => <TabIcon icon="💰" focused={focused} color={color} />,
+        }}
+      />
+
+      <Tab.Screen
+        name="Kesfet"
+        component={KesfetScreen}
+        options={{
+          tabBarLabel: 'Keşfet',
+          tabBarIcon: ({ focused, color }) => <TabIcon icon="🔥" focused={focused} color={color} />,
         }}
       />
 

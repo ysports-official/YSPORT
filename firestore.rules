@@ -62,10 +62,28 @@ service cloud.firestore {
         allow read:  if isSelf(uid) || isStaff();
         allow write: if isSelf(uid);
       }
+
+      // Videolar — sahibi ve kurumlar her şeyi görür.
+      // Halka açık Keşfet akışı AŞAĞIDAKİ koleksiyon grubu kuralından geçer.
+      match /videolar/{vid} {
+        allow read:  if isSelf(uid) || isStaff() || resource.data.visibility == 'public';
+        allow write: if isSelf(uid);
+      }
       match /{sub=**} {
         allow read:  if isSelf(uid) || isStaff();
         allow write: if isSelf(uid);
       }
+    }
+
+    // ─── videolar (KOLEKSİYON GRUBU) — Keşfet akışı ─────────────────────
+    // collectionGroup('videolar') sorgusu YUKARIDAKİ alt koleksiyon kuralına
+    // DEĞİL, buraya bakar. Ayrı yazılmazsa Keşfet izin hatası verir.
+    //
+    // Yalnızca visibility=='public'. 18 yaş altı sporcuların videoları
+    // 'restricted' yüklenir (VideoService.js) — yani buraya düşmez.
+    // İstemciye güvenmiyoruz: sunucu da aynı şartı arıyor.
+    match /{path=**}/videolar/{vid} {
+      allow read: if isAuth() && resource.data.visibility == 'public';
     }
 
     // ─── parentalConsents ───────────────────────────────────────────────

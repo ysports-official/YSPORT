@@ -1,0 +1,154 @@
+import React, { useState, useEffect, useCallback } from 'react';
+import {
+  View, Text, FlatList, TouchableOpacity, StyleSheet,
+  StatusBar, ActivityIndicator, RefreshControl, Linking, Alert,
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { collectionGroup, query, where, getDocs, limit } from 'firebase/firestore';
+import { db } from '../../services/FirebaseConfig';
+
+/**
+ * KEŞFET — sporcuların kendi videolarını gösterdiği ortak akış.
+ *
+ * GÖRÜNÜRLÜK: yalnızca visibility=='public' videolar. 18 yaş altı sporcuların
+ * videoları 'restricted' yüklendiği için buraya HİÇ DÜŞMEZ (VideoService.js).
+ * Bu, Firestore kuralıyla da ayrıca zorlanır — istemciye güvenilmiyor.
+ *
+ * ponytail: oynatıcı paketi eklemedik (yeni native modül = yeni APK).
+ * Dokununca sistem oynatıcısında açılıyor; gerçek dikey akış gerektiğinde
+ * expo-video eklenir.
+ */
+
+const C = {
+  bg: '#090b11', card: '#161d2e', bdr: '#1e2d4a',
+  text: '#fff', text2: '#8ba8d4', dim: '#4a6fa5', accent: '#1a4fff',
+};
+
+const fmtDate = ts => {
+  const d = ts?.toDate?.();
+  return d ? d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' }) : '';
+};
+
+const fmtDur = sec =>
+  sec == null ? '' : `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+
+export default function KesfetScreen() {
+  const [videos,  setVideos]  = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error,   setError]   = useState(null);
+
+  const load = useCallback(async () => {
+    setError(null);
+    try {
+      // orderBy YOK — bileşik dizin gerektiriyor. Sıralama cihazda yapılıyor.
+      const snap = await getDocs(query(
+        collectionGroup(db, 'videolar'),
+        where('visibility', '==', 'public'),
+        limit(60),
+      ));
+      const list = snap.docs
+        .map(d => ({ id: d.id, uid: d.ref.parent.parent?.id, ...d.data() }))
+        .sort((a, b) => (b.createdAt?.toDate?.() ?? 0) - (a.createdAt?.toDate?.() ?? 0));
+      setVideos(list);
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => { load(); }, [load]);
+
+  const open = async (v) => {
+    if (!v.url) return;
+    const ok = await Linking.canOpenURL(v.url);
+    if (ok) Linking.openURL(v.url);
+    else Alert.alert('Açılamadı', 'Video oynatıcı bulunamadı.');
+  };
+
+  const renderItem = ({ item }) => (
+    <TouchableOpacity style={s.card} activeOpacity={0.85} onPress={() => open(item)}>
+      <View style={s.thumb}>
+        <Text style={s.thumbIcon}>▶</Text>
+        {item.durationSec != null && (
+          <Text style={s.duration}>{fmtDur(item.durationSec)}</Text>
+        )}
+        {item.reviewStatus === 'approved' && (
+          <View style={s.badge}><Text style={s.badgeText}>ONAYLANDI ✓</Text></View>
+        )}
+      </View>
+      <Text style={s.title} numberOfLines={2}>{item.title || 'Taahhüt Videosu'}</Text>
+      <Text style={s.meta}>{fmtDate(item.createdAt)}</Text>
+    </TouchableOpacity>
+  );
+
+  return (
+    <SafeAreaView style={s.safe}>
+      <StatusBar barStyle="light-content" backgroundColor={C.bg} />
+
+      <View style={s.topbar}>
+        <Text style={s.header}>🔥 Keşfet</Text>
+        <Text style={s.sub}>{videos.length} video</Text>
+      </View>
+
+      {loading ? (
+        <View style={s.center}><ActivityIndicator color={C.accent} size="large" /></View>
+      ) : error ? (
+        <View style={s.center}>
+          <Text style={s.errText}>Videolar yüklenemedi</Text>
+          <Text style={s.errDetail}>{error}</Text>
+          <TouchableOpacity style={s.retry} onPress={load}>
+            <Text style={s.retryText}>Tekrar dene</Text>
+          </TouchableOpacity>
+        </View>
+      ) : videos.length === 0 ? (
+        <View style={s.center}>
+          <Text style={s.emptyIcon}>🎬</Text>
+          <Text style={s.emptyTitle}>Henüz paylaşılan video yok</Text>
+          <Text style={s.emptyText}>
+            Medya Merkezi'nden video yükleyen sporcuların videoları burada görünür.
+            {'\n\n'}18 yaş altı sporcuların videoları gizlilik gereği bu akışta yer almaz.
+          </Text>
+        </View>
+      ) : (
+        <FlatList
+          data={videos}
+          keyExtractor={i => i.id}
+          renderItem={renderItem}
+          numColumns={2}
+          columnWrapperStyle={{ gap: 10 }}
+          contentContainerStyle={s.list}
+          refreshControl={
+            <RefreshControl refreshing={loading} onRefresh={load} tintColor={C.accent} />
+          }
+        />
+      )}
+    </SafeAreaView>
+  );
+}
+
+const s = StyleSheet.create({
+  safe:      { flex: 1, backgroundColor: C.bg },
+  topbar:    { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: C.bdr },
+  header:    { color: C.text, fontSize: 18, fontWeight: '800' },
+  sub:       { color: C.dim, fontSize: 11 },
+  center:    { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 32 },
+  list:      { padding: 16, gap: 10 },
+
+  card:      { flex: 1, backgroundColor: C.card, borderRadius: 12, borderWidth: 1, borderColor: C.bdr, overflow: 'hidden' },
+  thumb:     { height: 150, backgroundColor: '#0d1117', justifyContent: 'center', alignItems: 'center' },
+  thumbIcon: { fontSize: 32, color: C.text2 },
+  duration:  { position: 'absolute', bottom: 6, right: 6, backgroundColor: 'rgba(0,0,0,0.75)', color: '#fff', fontSize: 9, paddingHorizontal: 6, paddingVertical: 2, borderRadius: 5, fontWeight: '700' },
+  badge:     { position: 'absolute', top: 6, left: 6, backgroundColor: 'rgba(0,185,122,0.9)', borderRadius: 5, paddingHorizontal: 6, paddingVertical: 2 },
+  badgeText: { color: '#fff', fontSize: 8, fontWeight: '700' },
+  title:     { color: C.text, fontSize: 11, fontWeight: '600', paddingHorizontal: 8, paddingTop: 8 },
+  meta:      { color: C.dim, fontSize: 9, paddingHorizontal: 8, paddingBottom: 8, paddingTop: 3 },
+
+  emptyIcon: { fontSize: 40, marginBottom: 12 },
+  emptyTitle:{ color: C.text, fontSize: 14, fontWeight: '700', marginBottom: 8 },
+  emptyText: { color: C.dim, fontSize: 11, lineHeight: 17, textAlign: 'center' },
+  errText:   { color: '#e84545', fontSize: 13, fontWeight: '700', marginBottom: 6 },
+  errDetail: { color: C.dim, fontSize: 10, textAlign: 'center', marginBottom: 14 },
+  retry:     { borderWidth: 1, borderColor: C.accent, borderRadius: 10, paddingHorizontal: 18, paddingVertical: 8 },
+  retryText: { color: C.accent, fontSize: 12, fontWeight: '700' },
+});

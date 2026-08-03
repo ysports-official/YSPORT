@@ -173,13 +173,17 @@ export default function LoginScreen({ navigation, route }) {
               </Text>
             </TouchableOpacity>
 
-            <TouchableOpacity
-              style={s.parentRow}
-              onPress={() => navigation.navigate('ParentConsent')}
-              disabled={busy}
-            >
-              <Text style={s.parentText}>👨‍👩‍👦  Veliyim, çocuğumun hesabını onaylayacağım</Text>
-            </TouchableOpacity>
+            {/* Veli onayı YALNIZCA sporcu girişinde. Federasyon/kulüp/il temsilcisi
+                girişlerine yetkili kurum personeli giriyor; veli oraya düşmez. */}
+            {role === 'sporcu' && (
+              <TouchableOpacity
+                style={s.parentRow}
+                onPress={() => navigation.navigate('ParentConsent')}
+                disabled={busy}
+              >
+                <Text style={s.parentText}>👨‍👩‍👦  Veliyim, çocuğumun hesabını onaylayacağım</Text>
+              </TouchableOpacity>
+            )}
 
             <Text style={s.stamp}>Y SPORTS v1.0.0 · paket: {otaStamp()}</Text>
           </View>
