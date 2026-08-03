@@ -41,6 +41,12 @@
     "plugins": [
       "expo-asset",
       [
+        "expo-image-picker",
+        {
+          "photosPermission": "Taahhüt videolarınızı yükleyebilmek için galeriye erişim gerekiyor."
+        }
+      ],
+      [
         "expo-build-properties",
         {
           "android": {
