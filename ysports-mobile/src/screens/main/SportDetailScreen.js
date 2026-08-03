@@ -45,9 +45,14 @@ export default function SportDetailScreen({ route, navigation }) {
     getDocs(query(
       collection(db, 'sporcular'),
       where('sporDali', '==', sport.name),
+      // GÖRÜNÜRLÜK FİLTRESİ (3 Ağu 2026): iki eşitlik filtresi birlikte
+      // bileşik dizin gerektirmez, Firestore tek alan dizinleriyle karşılar.
+      where('visibility', '==', 'public'),
       limit(10)
     ))
-      .then(snap => setSporcular(snap.docs.map(d => ({ id: d.id, ...d.data() }))))
+      .then(snap => setSporcular(
+        snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(a => a.isMinor !== true)
+      ))
       .catch(() => {}) // hata sessiz — UI boş gösterir
       .finally(() => setLoading(false));
   }, [sport.name]);

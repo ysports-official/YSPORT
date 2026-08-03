@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, SafeAreaView, Image, Dimensions, StatusBar } from 'react-native';
+import * as Updates from 'expo-updates';
 
 const { width } = Dimensions.get('window');
 const LOGO = require('../../assets/icon.png');
@@ -11,6 +12,15 @@ const ROLES = [
   { key: 'temsilci',   icon: '🏙️', label: 'İl Temsilcisi Girişi', sub: 'Akıllı şehir spor koordinasyonu', color: '#00b97a' },
 ];
 
+// OTA damgası — hangi paketin çalıştığını ilk ekranda çıplak gözle görmek için
+function otaStamp() {
+  try {
+    if (Updates.isEmbeddedLaunch) return 'yerleşik paket';
+    const id = Updates.updateId;
+    return id ? 'OTA ' + id.slice(0, 8) : 'OTA';
+  } catch (_) { return 'yerleşik paket'; }
+}
+
 export default function RoleSelectScreen({ navigation }) {
   return (
     <SafeAreaView style={styles.container}>
@@ -19,6 +29,7 @@ export default function RoleSelectScreen({ navigation }) {
         <Image source={LOGO} style={styles.logo} resizeMode="contain" />
         <Text style={styles.title}>Y SPORTS</Text>
         <Text style={styles.sub}>Küresel Sporcu Değerleme Ekosistemi</Text>
+        <Text style={styles.otaStampText}>{otaStamp()}</Text>
       </View>
       <View style={styles.divider} />
       <Text style={styles.sectionTitle}>Giriş Türünü Seçin</Text>
@@ -47,6 +58,7 @@ export default function RoleSelectScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
+  otaStampText: { color: '#00b97a', fontSize: 11, textAlign: 'center', marginTop: 6, fontWeight: '700' },
   container: { flex: 1, backgroundColor: '#090b11' },
   header: { alignItems: 'center', paddingTop: 28, paddingBottom: 16 },
   logo: { width: 72, height: 72, marginBottom: 10, borderRadius: 16 },

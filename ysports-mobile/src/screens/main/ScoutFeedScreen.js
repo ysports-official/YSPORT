@@ -330,14 +330,26 @@ export default function ScoutFeedScreen({ navigation }) {
         const u = auth.currentUser;
         if (u) setUid(u.uid);
 
-        const db   = getFirestore(getApp());
+        const db = getFirestore(getApp());
+        // GÖRÜNÜRLÜK FİLTRESİ (3 Ağu 2026) — önceden YOKTU.
+        // 18 yaş altı sporcuların profilleri, veli onayı olmasa bile bu kaydırma
+        // akışında yetişkin scoutlara gösteriliyordu. Sözleşme Madde 8.1 ve veli
+        // muvafakatnamesindeki taahhüt bunun tersini söylüyor.
+        //
+        // orderBy KALDIRILDI: eşitlik filtresi + farklı alanda sıralama bileşik
+        // dizin ister. Tek eşitlik filtresiyle çekip sıralamayı cihazda yapıyoruz.
         const snap = await getDocs(query(
           collection(db, 'sporcular'),
-          orderBy('updatedAt', 'desc'),
+          where('visibility', '==', 'public'),
           limit(100),
         ));
         if (cancelled) return;
-        const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        const list = snap.docs
+          .map(d => ({ id: d.id, ...d.data() }))
+          // Savunma katmanı: 'visibility' alanı bir şekilde yanlışsa bile
+          // reşit olmayan profil akışa GİRMEZ.
+          .filter(a => a.isMinor !== true)
+          .sort((a, b) => (b.updatedAt?.seconds || 0) - (a.updatedAt?.seconds || 0));
         setAthletes(list);
         setFiltered(list);
       } catch (e) {

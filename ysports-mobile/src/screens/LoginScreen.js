@@ -14,7 +14,21 @@ import {
   SafeAreaView, KeyboardAvoidingView, Platform, ScrollView,
   ActivityIndicator, Alert, StatusBar,
 } from 'react-native';
+import * as Updates from 'expo-updates';
 import { signIn, resetPassword, authErrorMessage, isAccountActive } from '../services/AuthService';
+
+/**
+ * OTA damgası — hangi paketin çalıştığını çıplak gözle görebilmek için.
+ * Gömülü paket "yerleşik", OTA ile inen paket güncelleme kimliğinin ilk 8 hanesini gösterir.
+ * KM'de bu damga olmadığı için "OTA indi mi?" sorusunu saatlerce tahminle aradık.
+ */
+function otaStamp() {
+  try {
+    if (Updates.isEmbeddedLaunch) return 'yerleşik';
+    const id = Updates.updateId;
+    return id ? id.slice(0, 8) : 'bilinmiyor';
+  } catch (_) { return 'yerleşik'; }
+}
 
 const ROLE_META = {
   sporcu:     { icon: '🏃',  color: '#1a4fff' },
@@ -166,6 +180,8 @@ export default function LoginScreen({ navigation, route }) {
             >
               <Text style={s.parentText}>👨‍👩‍👦  Veliyim, çocuğumun hesabını onaylayacağım</Text>
             </TouchableOpacity>
+
+            <Text style={s.stamp}>Y SPORTS v1.0.0 · paket: {otaStamp()}</Text>
           </View>
 
         </ScrollView>
@@ -175,6 +191,7 @@ export default function LoginScreen({ navigation, route }) {
 }
 
 const s = StyleSheet.create({
+  stamp: { color: '#2a3a5a', fontSize: 10, textAlign: 'center', marginTop: 18 },
   container: { flex: 1, backgroundColor: '#090b11' },
   scroll:    { flexGrow: 1, padding: 20 },
   backBtn:   { marginBottom: 20, width: 40, height: 40, justifyContent: 'center' },
