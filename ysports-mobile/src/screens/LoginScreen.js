@@ -16,6 +16,7 @@ import {
 } from 'react-native';
 import * as Updates from 'expo-updates';
 import { signIn, resetPassword, authErrorMessage, isAccountActive } from '../services/AuthService';
+import { googleIleGiris, hazirMi as googleHazirMi, neden as googleNeden } from '../services/GoogleAuth';
 
 /**
  * OTA damgası — hangi paketin çalıştığını çıplak gözle görebilmek için.
@@ -49,6 +50,10 @@ export default function LoginScreen({ navigation, route }) {
   const [busy, setBusy]         = useState(false);
   const [err, setErr]           = useState('');
 
+  // Google düğmesi yalnızca yapılandırma tamamsa çizilir. Çalışmayan düğme
+  // göstermek, hiç göstermemekten kötü: kullanıcı basar, hata alır, güveni gider.
+  const googleHazir = googleHazirMi();
+
   const canSubmit = email.includes('@') && password.length >= 6 && !busy;
 
   const handleLogin = async () => {
@@ -67,6 +72,21 @@ export default function LoginScreen({ navigation, route }) {
       navigation.replace('Main', { role: profile?.role || role, uid });
     } catch (e) {
       setErr(authErrorMessage(e));
+      setBusy(false);
+    }
+  };
+
+  const handleGoogle = async () => {
+    setBusy(true); setErr('');
+    try {
+      const { uid } = await googleIleGiris(role);
+      // Rol ve veli kapısı App seviyesinde zaten kontrol ediliyor;
+      // burada yalnızca Main'e geçiyoruz.
+      navigation.replace('Main', { role, uid });
+    } catch (e) {
+      // Kullanıcı iptal ettiyse hata gösterme — hata değil, tercih.
+      const iptal = /cancel|SIGN_IN_CANCELLED|12501/i.test(e?.code || e?.message || '');
+      if (!iptal) setErr(e?.message || 'Google ile giriş yapılamadı.');
       setBusy(false);
     }
   };
@@ -157,6 +177,21 @@ export default function LoginScreen({ navigation, route }) {
                 : <Text style={s.btnText}>Giriş Yap</Text>}
             </TouchableOpacity>
 
+            {/* Google ile giriş — YALNIZCA yapılandırma tamamsa görünür.
+                google-services.json'da web istemcisi yoksa hazirMi() false döner
+                ve düğme hiç çizilmez; çalışmayan düğme göstermek yerine gizliyoruz. */}
+            {googleHazir && (
+              <TouchableOpacity
+                style={s.googleBtn}
+                onPress={handleGoogle}
+                disabled={busy}
+                activeOpacity={0.85}
+              >
+                <Text style={s.googleIcon}>G</Text>
+                <Text style={s.googleText}>Google ile devam et</Text>
+              </TouchableOpacity>
+            )}
+
             <TouchableOpacity style={s.linkRow} onPress={handleReset} disabled={busy}>
               <Text style={s.linkText}>Şifremi unuttum</Text>
             </TouchableOpacity>
@@ -221,6 +256,10 @@ const s = StyleSheet.create({
   btn:     { borderRadius: 14, paddingVertical: 17, alignItems: 'center', marginTop: 10 },
   btnText: { color: '#fff', fontSize: 16, fontWeight: '800' },
 
+  googleBtn:   { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10,
+                 backgroundColor: '#fff', borderRadius: 12, paddingVertical: 13, marginTop: 10 },
+  googleIcon:  { color: '#4285F4', fontSize: 18, fontWeight: '900' },
+  googleText:  { color: '#1f2937', fontSize: 14, fontWeight: '700' },
   linkRow:  { alignItems: 'center', paddingVertical: 10 },
   linkText: { color: '#4a6fa5', fontSize: 13 },
 
