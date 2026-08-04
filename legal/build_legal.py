@@ -35,6 +35,9 @@ ROLE_DOC = {
     # Federasyon için ayrı sözleşme yok; kurum sözleşmesi olarak kulüp metni
     # kullanılıyor. Ayrı metin yazılınca buraya eklenecek.
     "federasyon": HERE / "02_Kulup_Sozlesmesi_v2.md",
+    # Yönetici bir platform kullanıcısı değil, iç personeldir: kullanıcı
+    # sözleşmesi imzalamaz. KVKK aydınlatma ve açık rızayı yine de onaylar.
+    "admin": None,
 }
 
 ROLE_ETIKET = {
@@ -42,6 +45,7 @@ ROLE_ETIKET = {
     "kulup": "Kulüp İşbirliği Sözleşmesi",
     "federasyon": "Kurum İşbirliği Sözleşmesi",
     "temsilci": "İl Temsilcisi Sözleşmesi",
+    "admin": None,
 }
 
 
@@ -72,6 +76,9 @@ def build():
 
     sozlesmeler = {}
     for rol, yol in ROLE_DOC.items():
+        if yol is None:
+            sozlesmeler[rol] = None      # sözleşmesiz rol (iç personel)
+            continue
         m = oku(yol)
         sozlesmeler[rol] = {
             "baslik": ROLE_ETIKET[rol],
@@ -105,6 +112,8 @@ def dogrula(belgeler, sozlesmeler):
         hatalar.append("aydınlatma ve açık rıza aynı — KVKK bölme çalışmamış")
 
     for rol, s in sozlesmeler.items():
+        if s is None:
+            continue
         if len(s["metin"]) < 2000:
             hatalar.append(f"{rol}: sözleşme çok kısa ({len(s['metin'])} karakter)")
         if not s["metin"].startswith("#"):
@@ -126,6 +135,8 @@ def dogrula(belgeler, sozlesmeler):
 
     # Uygulamada tahmin vaadi olmamalı
     for rol, s in sozlesmeler.items():
+        if s is None:
+            continue
         if re.search(r"yetenek tahmini yap[ıi]l[ıi]r", s["metin"], re.I):
             hatalar.append(f"{rol}: 'yetenek tahmini yapılır' ifadesi var — ilkeye aykırı")
 
@@ -144,14 +155,22 @@ def yaz(belgeler, sozlesmeler):
         "// güncellenir, sürüm kendiliğinden değişir, herkes yeniden onaylar.\n\n"
         "export const BELGELER = " + json.dumps(belgeler, ensure_ascii=False, indent=2) + ";\n\n"
         "export const SOZLESMELER = " + json.dumps(sozlesmeler, ensure_ascii=False, indent=2) + ";\n\n"
-        "/** Bir rolün onaylaması gereken 3 belge: aydınlatma + açık rıza + kendi sözleşmesi */\n"
+        "/**\n"
+        " * Bir rolün onaylaması gereken belgeler.\n"
+        " * Sözleşmesi olan rol 3, iç personel (admin) 2 belge onaylar.\n"
+        " *\n"
+        " * DİKKAT: tanınmayan rol sporcu sözleşmesine DÜŞMEZ. Eskiden\n"
+        " * `SOZLESMELER[rol] || SOZLESMELER.sporcu` yazıyordu; bu yüzden önce\n"
+        " * il temsilcisine, sonra yöneticiye SPORCU sözleşmesi gösteriliyordu.\n"
+        " * Yanlış metin onaylatmaktansa sözleşmesiz devam etmek doğrudur.\n"
+        " */\n"
         "export function gerekenBelgeler(rol) {\n"
-        "  const s = SOZLESMELER[rol] || SOZLESMELER.sporcu;\n"
-        "  return [\n"
+        "  const ortak = [\n"
         "    { anahtar: 'aydinlatma', ...BELGELER.aydinlatma, zorunlu: true },\n"
         "    { anahtar: 'acik_riza',  ...BELGELER.acik_riza,  zorunlu: true },\n"
-        "    { anahtar: 'sozlesme',   ...s,                   zorunlu: true },\n"
         "  ];\n"
+        "  const s = SOZLESMELER[rol] || null;\n"
+        "  return s ? [...ortak, { anahtar: 'sozlesme', ...s, zorunlu: true }] : ortak;\n"
         "}\n"
     )
     OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -176,7 +195,10 @@ def main():
     print(f"  aydinlatma  surum {belgeler['aydinlatma']['surum']}  {len(belgeler['aydinlatma']['metin']):>6} karakter")
     print(f"  acik_riza   surum {belgeler['acik_riza']['surum']}  {len(belgeler['acik_riza']['metin']):>6} karakter")
     for rol, s in sozlesmeler.items():
-        print(f"  {rol:12s} surum {s['surum']}  {len(s['metin']):>6} karakter  <- {s['kaynak']}")
+        if s is None:
+            print(f"  {rol:12s} sozlesme YOK (ic personel — sadece KVKK belgeleri)")
+        else:
+            print(f"  {rol:12s} surum {s['surum']}  {len(s['metin']):>6} karakter  <- {s['kaynak']}")
 
     if not args.check:
         yaz(belgeler, sozlesmeler)

@@ -10,6 +10,9 @@ const ROLES = [
   { key: 'federasyon', icon: '🏛️', label: 'Federasyon Girişi',    sub: 'Lisans tescil ve hakem kurulu kontrolü', color: '#8b2fff' },
   { key: 'kulup',      icon: '🛡️', label: 'Kulüp Girişi',         sub: 'Altyapı, transfer ve yetenek gelişimi', color: '#c9a227' },
   { key: 'temsilci',   icon: '🏙️', label: 'İl Temsilcisi Girişi', sub: 'Akıllı şehir spor koordinasyonu', color: '#00b97a' },
+  // Admin: KM'deki desen — admins/{uid} belgesi varsa yetkili. Kodda şifre YOK,
+  // yetki Firestore'dan gelir; giriş ekranı herkese açık olsa da panel açılmaz.
+  { key: 'admin',      icon: '🛠️', label: 'Yönetici Girişi',      sub: 'İçerik onayı ve platform yönetimi', color: '#94a3b8' },
 ];
 
 // OTA damgası — hangi paketin çalıştığını ilk ekranda çıplak gözle görmek için

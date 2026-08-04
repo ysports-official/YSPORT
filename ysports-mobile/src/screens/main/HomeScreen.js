@@ -172,6 +172,23 @@ export default function HomeScreen({ navigation, route }) {
           <Text style={[s.aiBtnArrow, { color: '#e84545' }]}>›</Text>
         </TouchableOpacity>
 
+        {/* Yönetici — yalnızca admin rolünde görünür. Yetki yine de sunucuda
+            kontrol edilir; bu düğmeyi görmek yetki vermez. */}
+        {role === 'admin' && (
+          <TouchableOpacity
+            style={[s.aiBtn, { borderColor: '#94a3b855', marginTop: 12 }]}
+            onPress={() => navigation.navigate('AdminPanel')}
+            activeOpacity={0.85}
+          >
+            <Text style={s.aiBtnIcon}>🛠️</Text>
+            <View style={{ flex: 1, marginLeft: 12 }}>
+              <Text style={s.aiBtnTitle}>Yönetici Paneli</Text>
+              <Text style={s.aiBtnSub}>Video onayı ve platform yönetimi</Text>
+            </View>
+            <Text style={[s.aiBtnArrow, { color: '#94a3b8' }]}>›</Text>
+          </TouchableOpacity>
+        )}
+
         {/* Hızlı Linkler */}
         <Text style={s.sectionTitle}>HIZLI ERİŞİM</Text>
         <View style={s.quickGrid}>

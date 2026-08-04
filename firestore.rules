@@ -23,6 +23,12 @@ service cloud.firestore {
     function isAuth() { return request.auth != null; }
     function isSelf(uid) { return isAuth() && request.auth.uid == uid; }
 
+    // Yönetici: KM'deki desen — admins/{uid} belgesi VARSA yönetici.
+    // Yetki uygulamadan verilemez, yalnızca konsoldan bu kayıt açılır.
+    function isAdmin() {
+      return isAuth() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
     // Kurum hesapları: kendi kapsamındaki sporcuları görebilmeli
     function isStaff() {
       return isAuth() && (
@@ -66,8 +72,13 @@ service cloud.firestore {
       // Videolar — sahibi ve kurumlar her şeyi görür.
       // Halka açık Keşfet akışı AŞAĞIDAKİ koleksiyon grubu kuralından geçer.
       match /videolar/{vid} {
-        allow read:  if isSelf(uid) || isStaff() || resource.data.visibility == 'public';
-        allow write: if isSelf(uid);
+        allow read:  if isSelf(uid) || isStaff() || isAdmin() || resource.data.visibility == 'public';
+        allow create, delete: if isSelf(uid);
+        // Yönetici YALNIZCA inceleme alanlarını değiştirebilir — videonun
+        // kendisine, adresine veya görünürlüğüne dokunamaz.
+        allow update: if isSelf(uid) ||
+          (isAdmin() && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['reviewStatus', 'reviewedBy', 'reviewedAt']));
       }
       match /{sub=**} {
         allow read:  if isSelf(uid) || isStaff();
@@ -83,7 +94,17 @@ service cloud.firestore {
     // 'restricted' yüklenir (VideoService.js) — yani buraya düşmez.
     // İstemciye güvenmiyoruz: sunucu da aynı şartı arıyor.
     match /{path=**}/videolar/{vid} {
-      allow read: if isAuth() && resource.data.visibility == 'public';
+      // Yönetici inceleme kuyruğu için TÜM videoları görebilmeli (gizli olanlar
+      // da denetlenmeli); herkes yalnızca herkese açık olanları görür.
+      allow read: if isAdmin() || (isAuth() && resource.data.visibility == 'public');
+    }
+
+    // ─── admins ─────────────────────────────────────────────────────────
+    // Kayıt YALNIZCA konsoldan açılır. Uygulama kendine yönetici yapamaz.
+    match /admins/{uid} {
+      allow get:   if isSelf(uid) || isAdmin();
+      allow list:  if isAdmin();
+      allow write: if false;
     }
 
     // ─── bildirimler ────────────────────────────────────────────────────
