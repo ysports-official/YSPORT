@@ -31,6 +31,7 @@ export default function RegisterScreen({ navigation }) {
   const [sifre, setSifre] = useState('');
   const [veliEposta, setVeliEposta] = useState('');
   const [cinsiyet, setCinsiyet] = useState('Erkek');
+  const [boyCm,    setBoyCm]    = useState('');   // SGD olgunluk bandı için
   const [tcKimlik, setTcKimlik] = useState('');
   const [sehir, setSehir] = useState(SEHIRLER[0]);
   const [telefon, setTelefon] = useState('');
@@ -84,7 +85,17 @@ export default function RegisterScreen({ navigation }) {
         uid, ad, soyad, dogumYili, birthDate, cinsiyet, sehir, telefon,
         sporDali, kariyerYili, seviye,
         gelirBeklentisi, videoSayisi, instagram,
+        boyCm: Number(boyCm) || null,
         updatedAt: serverTimestamp(), createdAt: serverTimestamp(),
+      }, { merge: true });
+
+      // SGD normu cinsiyete göre değişir ve panel profili users/ dokümanından
+      // okur — cinsiyet yalnızca sporcular/ altına yazılırsa SGD herkesi ERKEK
+      // normuyla ölçer. 'e'/'k' olarak normalize ediliyor.
+      await setDoc(doc(db, 'users', uid), {
+        cinsiyet: cinsiyet === 'Kadın' ? 'k' : 'e',
+        boyCm: Number(boyCm) || null,
+        updatedAt: serverTimestamp(),
       }, { merge: true });
 
       if (minor) {
@@ -175,6 +186,14 @@ export default function RegisterScreen({ navigation }) {
                   <ChipSelect options={['Erkek', 'Kadın']} value={cinsiyet} onChange={setCinsiyet} />
                 </Field>
               </View>
+
+              {/* Boy, SGD'de biyolojik olgunluk bandını belirler. Girilmezse
+                  band yaştan tahmin edilir ve sonuç 'tahmini' işaretlenir. */}
+              <Field label="Boy (cm)">
+                <TextInput style={styles.inp} placeholder="170" placeholderTextColor="#4a6fa5"
+                  keyboardType="number-pad" maxLength={3}
+                  value={boyCm} onChangeText={setBoyCm} />
+              </Field>
               <Field label="TC Kimlik No *"><TextInput style={styles.inp} placeholder="12345678901" placeholderTextColor="#4a6fa5" keyboardType="number-pad" maxLength={11} value={tcKimlik} onChangeText={setTcKimlik} /></Field>
               <Field label="Şehir *">
                 <ChipSelect options={SEHIRLER} value={sehir} onChange={setSehir} />

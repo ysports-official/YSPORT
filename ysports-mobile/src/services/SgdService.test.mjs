@@ -1,7 +1,7 @@
 // node src/services/SgdService.test.mjs
 import assert from 'node:assert';
 import {
-  phi, yuzdelik, sgdHesapla, olgunlukBandi, sgdBandi, gelisimPuani, MIN_TEST, NORMS,
+  phi, yuzdelik, sgdHesapla, olgunlukBandi, sgdBandi, gelisimPuani, cinsiyetKodu, MIN_TEST, NORMS,
 } from './SgdService.js';
 
 // ── phi: bilinen değerler ────────────────────────────────────────────
@@ -73,4 +73,18 @@ assert.notStrictEqual(
   yuzdelik('el_kavrama', 30, 'k', 'post'),
   'cinsiyet normu ayrisMALI');
 
-console.log('OK — 20 kontrol gecti');
+
+// ── Cinsiyet biçimi toleransı — kayıt ekranı 'Kadın' yazıyor, SGD 'k' bekliyordu
+for (const v of ['k', 'K', 'Kadın', 'kadin', 'KADIN', 'female', 'f']) {
+  assert.strictEqual(cinsiyetKodu(v), 'k', `"${v}" kadin olmali`);
+}
+for (const v of ['e', 'Erkek', 'erkek', 'male', '', null, undefined, 'baska']) {
+  assert.strictEqual(cinsiyetKodu(v), 'e', `"${v}" varsayilan erkek olmali`);
+}
+// Ham 'Kadın' ile kadin normu gercekten kullaniliyor mu
+const olcumC = { dikey_sicrama: 38, sinav_60sn: 22, mekik_30sn: 20, otur_uzan: 20 };
+const p2 = { yas: 15, boyCm: 165, tahminiEriskinBoyCm: 170 };
+const kadin = sgdHesapla(olcumC, { ...p2, cinsiyet: 'Kadın' });
+const erkek = sgdHesapla(olcumC, { ...p2, cinsiyet: 'Erkek' });
+assert.notStrictEqual(kadin.sgd, erkek.sgd, "'Kadın' yazisi kadin normuna gitmeli");
+console.log('OK — cinsiyet toleransi gecti');

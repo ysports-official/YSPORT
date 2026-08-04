@@ -73,6 +73,17 @@ export const TERS_YON = new Set(['mekik_kosu_10x5', 'flamingo_denge']);
  * Erişkin boy tahmini yoksa yaşa göre kaba tahmine düşer — bu durumda
  * sonuç `tahminiOlgunluk: true` ile işaretlenir, gizlenmez.
  */
+/**
+ * Cinsiyeti 'e' | 'k' biçimine indirger.
+ * Kayıt ekranı 'Kadın'/'Erkek' yazıyordu, SGD 'k'/'e' bekliyordu — arada
+ * eşleşme olmadığı için TÜM SPORCULAR erkek normuyla ölçülüyordu.
+ * Sessiz ve yanlış sonuç veren türden bir hata; burada toleranslı okuyoruz.
+ */
+export function cinsiyetKodu(v) {
+  const s = String(v ?? '').trim().toLowerCase();
+  return (s === 'k' || s.startsWith('kad') || s === 'f' || s === 'female') ? 'k' : 'e';
+}
+
 export function olgunlukBandi({ boyCm, tahminiEriskinBoyCm, yas, cinsiyet }) {
   if (boyCm > 0 && tahminiEriskinBoyCm > 0) {
     const pah = (boyCm / tahminiEriskinBoyCm) * 100;
@@ -81,7 +92,7 @@ export function olgunlukBandi({ boyCm, tahminiEriskinBoyCm, yas, cinsiyet }) {
     return { bant: 'post', pah: +pah.toFixed(1), tahmini: false };
   }
   // Yedek: kronolojik yaş. PHV kızlarda ~12, erkeklerde ~14 civarı.
-  const phv = cinsiyet === 'k' ? 12 : 14;
+  const phv = cinsiyetKodu(cinsiyet) === 'k' ? 12 : 14;
   const bant = yas < phv - 1 ? 'pre' : yas <= phv + 1 ? 'mid' : 'post';
   return { bant, pah: null, tahmini: true };
 }
@@ -113,7 +124,7 @@ export function yuzdelik(test, deger, cinsiyet, bant) {
  */
 export function sgdHesapla(olcumler, profil) {
   const { bant, pah, tahmini } = olgunlukBandi(profil);
-  const cinsiyet = profil.cinsiyet === 'k' ? 'k' : 'e';
+  const cinsiyet = cinsiyetKodu(profil.cinsiyet);
 
   const detay = [];
   for (const [test, deger] of Object.entries(olcumler || {})) {

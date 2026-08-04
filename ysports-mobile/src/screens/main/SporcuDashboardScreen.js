@@ -137,7 +137,7 @@ export default function SporcuDashboardScreen({ navigation }) {
   // ölçümlerden hesaplanıyor. Yeterli ölçüm yoksa puan ÜRETİLMİYOR.
   const sonuc  = sgdHesapla(guncelOlcumler(perfDocs), {
     yas: Number(profile?.yas) || 0,
-    cinsiyet: profile?.cinsiyet === 'k' ? 'k' : 'e',
+    cinsiyet: profile?.cinsiyet,          // SgdService normalize ediyor
     boyCm: Number(profile?.boyCm) || 0,
     tahminiEriskinBoyCm: Number(profile?.tahminiEriskinBoyCm) || 0,
   });
