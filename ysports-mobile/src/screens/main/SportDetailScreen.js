@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import {
   View, Text, ScrollView, TouchableOpacity,
-  StyleSheet, StatusBar, FlatList, Alert, ActivityIndicator,
+  StyleSheet, StatusBar, FlatList, Alert, ActivityIndicator, Linking,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { collection, query, where, limit, getDocs } from 'firebase/firestore';
 import { db } from '../../services/FirebaseConfig';
+import { sporBul } from '../../data/sportsCatalog';
 
 const CAT_COLORS = {
   Takım: '#1a4fff', Bireysel: '#00b97a', Dövüş: '#e84545',
@@ -13,29 +14,13 @@ const CAT_COLORS = {
   Dijital: '#8b2fff', Zihinsel: '#ec4899', Diğer: '#6b82a8',
 };
 
-// ponytail: hardcoded fed data — no API needed, changes maybe once a decade
-const FED_INFO = {
-  'Futbol':     { fed: 'Türkiye Futbol Federasyonu',         kurul: 1923, web: 'tff.org',      lisansli: 850000 },
-  'Basketbol':  { fed: 'Türkiye Basketbol Federasyonu',      kurul: 1937, web: 'tbf.org.tr',   lisansli: 45000  },
-  'Voleybol':   { fed: 'Türkiye Voleybol Federasyonu',       kurul: 1958, web: 'tvf.org.tr',   lisansli: 120000 },
-  'Güreş':      { fed: 'Türkiye Güreş Federasyonu',          kurul: 1923, web: 'tgf.gov.tr',   lisansli: 95000  },
-  'Boks':       { fed: 'Türkiye Boks Federasyonu',           kurul: 1949, web: 'tbf.gov.tr',   lisansli: 35000  },
-  'Yüzme':      { fed: 'Türkiye Yüzme Federasyonu',          kurul: 1957, web: 'tyf.org.tr',   lisansli: 28000  },
-  'Atletizm':   { fed: 'Türkiye Atletizm Federasyonu',       kurul: 1922, web: 'taf.org.tr',   lisansli: 62000  },
-  'Tenis':      { fed: 'Türkiye Tenis Federasyonu',          kurul: 1923, web: 'ttf.org.tr',   lisansli: 18000  },
-  'Taekwondo':  { fed: 'Türkiye Taekwondo Federasyonu',      kurul: 1989, web: 'ttkf.org.tr',  lisansli: 120000 },
-  'Karate':     { fed: 'Türkiye Karate Federasyonu',         kurul: 1971, web: 'tkf.org.tr',   lisansli: 95000  },
-  'Judo':       { fed: 'Türkiye Judo Federasyonu',           kurul: 1958, web: 'tjf.org.tr',   lisansli: 32000  },
-  'Halter':     { fed: 'Türkiye Halter Federasyonu',         kurul: 1947, web: 'thf.org.tr',   lisansli: 12000  },
-  'Bisiklet':   { fed: 'Türkiye Bisiklet Federasyonu',       kurul: 1923, web: 'tbf.org.tr',   lisansli: 8000   },
-  'Masa Tenisi':{ fed: 'Türkiye Masa Tenisi Federasyonu',    kurul: 1952, web: 'tmtf.org.tr',  lisansli: 15000  },
-  'Badminton':  { fed: 'Türkiye Badminton Federasyonu',      kurul: 1990, web: 'tbf.org.tr',   lisansli: 5000   },
-};
-const DEFAULT_FED = { fed: 'Türkiye Spor Federasyonu', kurul: 2000, web: 'gsb.gov.tr', lisansli: 5000 };
 
 export default function SportDetailScreen({ route, navigation }) {
   const { sport } = route.params;
-  const fed = FED_INFO[sport.name] || DEFAULT_FED;
+  // Federasyon bilgisi ÜRETİLMİŞ katalogdan gelir; adres yalnızca siteye
+  // bağlanıp başlığı doğrulandıysa doludur. Eskiden 49 dal uydurma bir
+  // "Türkiye Spor Federasyonu / gsb.gov.tr / 5000 lisanslı" kaydına düşüyordu.
+  const fed = sporBul(sport.id)?.federasyon || { ad: null, web: null, not: null };
   const color = CAT_COLORS[sport.cat] || '#4a6fa5';
 
   const [sporcular, setSporcular] = useState([]);
@@ -82,16 +67,25 @@ export default function SportDetailScreen({ route, navigation }) {
         <View style={s.section}>
           <Text style={s.sectionTitle}>🏛️ Federasyon Bilgisi</Text>
           <View style={s.card}>
-            <InfoRow icon="🏛️" label="Federasyon" value={fed.fed} />
-            <InfoRow icon="📅" label="Kuruluş Yılı" value={String(fed.kurul)} />
+            <InfoRow icon="🏛️" label="Federasyon" value={fed.ad || 'Doğrulanmadı'} />
             <InfoRow
               icon="🌐"
               label="Web Sitesi"
-              value={fed.web}
-              onPress={() => Alert.alert('Web Sitesi', `https://${fed.web}`)}
-              pressable
+              value={fed.web || '—'}
+              onPress={fed.web ? () => Linking.openURL(`https://${fed.web}`) : undefined}
+              pressable={!!fed.web}
             />
-            <InfoRow icon="👥" label="Lisanslı Sporcu" value={fed.lisansli.toLocaleString('tr-TR') + ' kişi'} last />
+            {/* Kuruluş yılı ve lisanslı sporcu sayısı KALDIRILDI: kaynaksızdı,
+                uydurma rakamlardı. Doğrulanabilir kaynak bulununca geri gelir. */}
+            <InfoRow
+              icon="🪪"
+              label="Lisans Sorgulama"
+              value="Spor Bilgi Sistemi"
+              onPress={() => Linking.openURL('https://spor.gsb.gov.tr')}
+              pressable
+              last={!fed.not}
+            />
+            {fed.not ? <InfoRow icon="ℹ️" label="Not" value={fed.not} last /> : null}
           </View>
         </View>
 

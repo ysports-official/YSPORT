@@ -22,6 +22,8 @@ import re
 import sys
 from pathlib import Path
 
+from federations import spor_federasyonu, ISTATISTIK_SISTEMLERI
+
 ROOT = Path(__file__).resolve().parent.parent
 SPORTS_JS = ROOT / "ysports-mobile" / "src" / "screens" / "main" / "SportsScreen.js"
 OUT = Path(__file__).resolve().parent / "sports_catalog.json"
@@ -247,6 +249,8 @@ def build(sports):
             "resmi_puan_sistemi": ({"ad": scoring[0], "not": scoring[1], "kaynak": scoring[2]}
                                    if scoring else None),
             "uyari": NOTES.get(sp["id"]),
+            # Federasyon: uydurma yok. Adres yalnizca dogrulandiysa dolu.
+            "federasyon": spor_federasyonu(sp["id"]),
         })
     return out
 
@@ -322,6 +326,17 @@ def validate(catalog, sports):
         if c["aile"] in ("takim", "katilim") and not c["veri_sirasi"][0]["guven"] == "dusuk":
             errs.append(f"id {c['id']}: {c['aile']} ailesinde güven 'dusuk' olmalı")
 
+    # Federasyon kaydi: adres varsa DOGRULANMIS olmali, yoksa uydurma sizmis demektir
+    UYDURMA = {"Türkiye Spor Federasyonu", "gsb.gov.tr"}
+    for c in catalog:
+        f = c.get("federasyon") or {}
+        if f.get("ad") in UYDURMA or f.get("web") in UYDURMA:
+            errs.append(f"id {c['id']}: UYDURMA federasyon kaydi — {f}")
+        if f.get("web") and not f.get("webDogrulandi"):
+            errs.append(f"id {c['id']}: adres var ama dogrulanmamis — {f.get('web')}")
+        if not f.get("ad") and not f.get("not"):
+            errs.append(f"id {c['id']}: federasyon bilinmiyor ama aciklama notu yok")
+
     return errs
 
 
@@ -338,6 +353,7 @@ def write_js(catalog):
         "puanSistemi": (c["resmi_puan_sistemi"] or {}).get("ad"),
         "puanNotu": (c["resmi_puan_sistemi"] or {}).get("not"),
         "uyari": c["uyari"],
+        "federasyon": c["federasyon"],
     } for c in catalog]
 
     ortak = {k["ad"]: k for k in ORTAK_KATMANLAR}
@@ -350,6 +366,7 @@ def write_js(catalog):
         "// Katman 2-4 tüm dallarda ortak\n"
         "export const STANDART_TEST = " + json.dumps(ortak["standart_test"], ensure_ascii=False, indent=2) + ";\n\n"
         "export const VIDEO_OLCUM = " + json.dumps(ortak["video_olcum"], ensure_ascii=False, indent=2) + ";\n\n"
+        "export const ISTATISTIK_SISTEMLERI = " + json.dumps(ISTATISTIK_SISTEMLERI, ensure_ascii=False, indent=2) + ";\n\n"
         "export const SPORTS_CATALOG = " + json.dumps(slim, ensure_ascii=False, indent=2) + ";\n\n"
         "export const sporBul = (id) => SPORTS_CATALOG.find(s => s.id === id) || null;\n\n"
         "/** Bir dal için giriş formunun alanları: dala özel + ortak batarya. */\n"
@@ -399,6 +416,7 @@ def main():
             "aileler": {k: v["aciklama"] for k, v in FAMILIES.items()},
             "ortak_katmanlar": ORTAK_KATMANLAR,
             "yasak_alanlar": sorted(YASAK_ALANLAR),
+            "istatistik_sistemleri": ISTATISTIK_SISTEMLERI,
             "dallar": catalog,
         }, ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"-> {OUT.name} yazıldı ({OUT.stat().st_size // 1024} KB)")

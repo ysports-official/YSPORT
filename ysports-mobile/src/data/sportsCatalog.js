@@ -149,6 +149,33 @@ export const VIDEO_OLCUM = {
   "kural": "Yalnızca sporcunun KENDİ geçmişiyle karşılaştırılır, sporcular arası DEĞİL."
 };
 
+export const ISTATISTIK_SISTEMLERI = {
+  "sbs": {
+    "ad": "Spor Bilgi Sistemi (SBS/SPORİZ)",
+    "web": "spor.gsb.gov.tr",
+    "giris": "e-Devlet şifresi",
+    "icerik": "Sporcu kimliği, lisans, kulüp, katıldığı müsabakalar, ceza bilgisi",
+    "api": null,
+    "not": "Lisans ve özgeçmiş sorgusu e-Devlet üzerinden yapılıyor. Üçüncü taraf entegrasyonu için açık API doğrulanamadı — sporcu belgesini KENDİSİ yükler."
+  },
+  "okulsportal": {
+    "ad": "Okul Sporları Portalı",
+    "web": "okulsportal.gsb.gov.tr",
+    "giris": "e-Devlet (okul yöneticisi)",
+    "icerik": "Okul sporları başvuru, lisans, esame listesi",
+    "api": null,
+    "not": "Öğrenci lisansını okul yöneticisi açıyor — veri sahibi okul, sporcu değil. B2B giriş kapısı beden eğitimi öğretmeni."
+  },
+  "tff": {
+    "ad": "TFF Futbolcu Lisans Sorgulama",
+    "web": "tff.org",
+    "giris": "Açık sorgu",
+    "icerik": "Futbolcu lisans ve kulüp bilgisi",
+    "api": null,
+    "not": "TFF, SBS'den AYRI çalışıyor; kendi sistemi var."
+  }
+};
+
 export const SPORTS_CATALOG = [
   {
     "id": 1,
@@ -179,7 +206,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": null,
     "puanNotu": null,
-    "uyari": null
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Futbol Federasyonu",
+      "web": "tff.org",
+      "webDogrulandi": true,
+      "not": null
+    }
   },
   {
     "id": 2,
@@ -210,7 +243,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": null,
     "puanNotu": null,
-    "uyari": null
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Basketbol Federasyonu",
+      "web": null,
+      "webDogrulandi": false,
+      "not": null
+    }
   },
   {
     "id": 3,
@@ -241,7 +280,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": null,
     "puanNotu": null,
-    "uyari": null
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Voleybol Federasyonu",
+      "web": "tvf.org.tr",
+      "webDogrulandi": true,
+      "not": null
+    }
   },
   {
     "id": 4,
@@ -272,7 +317,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": "ITF/ATP/WTA sıralama puanı",
     "puanNotu": "Yaş kategorisine göre ayrı tablo",
-    "uyari": null
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Tenis Federasyonu",
+      "web": null,
+      "webDogrulandi": false,
+      "not": null
+    }
   },
   {
     "id": 5,
@@ -309,7 +360,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": null,
     "puanNotu": null,
-    "uyari": null
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Boks Federasyonu",
+      "web": "turkboks.gov.tr",
+      "webDogrulandi": true,
+      "not": null
+    }
   },
   {
     "id": 6,
@@ -346,7 +403,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": null,
     "puanNotu": null,
-    "uyari": null
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Güreş Federasyonu",
+      "web": null,
+      "webDogrulandi": false,
+      "not": null
+    }
   },
   {
     "id": 7,
@@ -371,7 +434,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": "World Aquatics (FINA) Points",
     "puanNotu": "P = 1000 × (Baz süre / Derece)³ — baz süre sezon başı dünya rekoru. Kısa (25m) ve uzun (50m) kulvar AYRI tablodur, karıştırma",
-    "uyari": null
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Yüzme Federasyonu",
+      "web": "tyf.gov.tr",
+      "webDogrulandi": true,
+      "not": null
+    }
   },
   {
     "id": 8,
@@ -396,7 +465,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": null,
     "puanNotu": null,
-    "uyari": null
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Bisiklet Federasyonu",
+      "web": null,
+      "webDogrulandi": false,
+      "not": null
+    }
   },
   {
     "id": 9,
@@ -415,7 +490,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": "Sinclair katsayısı",
     "puanNotu": "Vücut ağırlığına göre normalize eder — farklı sıkletteki halterciyi karşılaştırmanın tek dürüst yolu",
-    "uyari": null
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Halter Federasyonu",
+      "web": "halter.gov.tr",
+      "webDogrulandi": true,
+      "not": null
+    }
   },
   {
     "id": 10,
@@ -446,7 +527,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": null,
     "puanNotu": null,
-    "uyari": null
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Cimnastik Federasyonu",
+      "web": "tcf.gov.tr",
+      "webDogrulandi": true,
+      "not": null
+    }
   },
   {
     "id": 11,
@@ -477,7 +564,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": null,
     "puanNotu": null,
-    "uyari": null
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Sutopu Federasyonu",
+      "web": null,
+      "webDogrulandi": false,
+      "not": null
+    }
   },
   {
     "id": 12,
@@ -508,7 +601,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": "BWF sıralama puanı",
     "puanNotu": null,
-    "uyari": null
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Badminton Federasyonu",
+      "web": null,
+      "webDogrulandi": false,
+      "not": null
+    }
   },
   {
     "id": 13,
@@ -539,7 +638,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": "ITTF sıralama puanı",
     "puanNotu": null,
-    "uyari": null
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Masa Tenisi Federasyonu",
+      "web": "tmtf.gov.tr",
+      "webDogrulandi": true,
+      "not": null
+    }
   },
   {
     "id": 14,
@@ -576,7 +681,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": "IJF Dünya Sıralama Listesi",
     "puanNotu": null,
-    "uyari": null
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Judo Federasyonu",
+      "web": null,
+      "webDogrulandi": false,
+      "not": null
+    }
   },
   {
     "id": 15,
@@ -613,7 +724,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": "World Taekwondo Olimpiyat Sıralaması",
     "puanNotu": null,
-    "uyari": null
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Taekwondo Federasyonu",
+      "web": "turkiyetaekwondofed.gov.tr",
+      "webDogrulandi": true,
+      "not": null
+    }
   },
   {
     "id": 16,
@@ -650,7 +767,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": null,
     "puanNotu": null,
-    "uyari": null
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Karate Federasyonu",
+      "web": "karate.gov.tr",
+      "webDogrulandi": true,
+      "not": null
+    }
   },
   {
     "id": 17,
@@ -675,7 +798,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": null,
     "puanNotu": null,
-    "uyari": null
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Okçuluk Federasyonu",
+      "web": null,
+      "webDogrulandi": false,
+      "not": null
+    }
   },
   {
     "id": 18,
@@ -712,7 +841,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": null,
     "puanNotu": null,
-    "uyari": null
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Eskrim Federasyonu",
+      "web": null,
+      "webDogrulandi": false,
+      "not": null
+    }
   },
   {
     "id": 19,
@@ -737,7 +872,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": null,
     "puanNotu": null,
-    "uyari": null
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Bocce Bowling ve Dart Federasyonu",
+      "web": "tbbdf.gov.tr",
+      "webDogrulandi": true,
+      "not": "Bowling, Bocce ve Dart aynı federasyon çatısı altında"
+    }
   },
   {
     "id": 20,
@@ -762,7 +903,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": "WHS handikap",
     "puanNotu": "Golf handikabı DÜŞÜK olan iyi — ters yön",
-    "uyari": null
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Golf Federasyonu",
+      "web": "tgf.org.tr",
+      "webDogrulandi": true,
+      "not": null
+    }
   },
   {
     "id": 21,
@@ -787,7 +934,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": null,
     "puanNotu": null,
-    "uyari": "AT FAKTÖRÜ: sonucun ne kadarı biniciye ait ölçülemez. Sporcu sıralamasında kullanma."
+    "uyari": "AT FAKTÖRÜ: sonucun ne kadarı biniciye ait ölçülemez. Sporcu sıralamasında kullanma.",
+    "federasyon": {
+      "ad": "Türkiye Binicilik Federasyonu",
+      "web": null,
+      "webDogrulandi": false,
+      "not": null
+    }
   },
   {
     "id": 22,
@@ -812,7 +965,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": "FIS puanı",
     "puanNotu": "DİKKAT: FIS puanında DÜŞÜK olan iyidir (0 = dünya rekoru seviyesi) — ters yön",
-    "uyari": null
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Kayak Federasyonu",
+      "web": "tkf.org.tr",
+      "webDogrulandi": true,
+      "not": null
+    }
   },
   {
     "id": 23,
@@ -843,7 +1002,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": null,
     "puanNotu": null,
-    "uyari": "Snowboard: alpine dalları ZAMAN, freestyle dalları HAKEM. Alt dal seçilmeden kaydetme."
+    "uyari": "Snowboard: alpine dalları ZAMAN, freestyle dalları HAKEM. Alt dal seçilmeden kaydetme.",
+    "federasyon": {
+      "ad": "Türkiye Kayak Federasyonu",
+      "web": "tkf.org.tr",
+      "webDogrulandi": true,
+      "not": "Snowboard, Kayak Federasyonu çatısı altında"
+    }
   },
   {
     "id": 24,
@@ -868,7 +1033,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": null,
     "puanNotu": null,
-    "uyari": null
+    "uyari": null,
+    "federasyon": {
+      "ad": null,
+      "web": null,
+      "webDogrulandi": false,
+      "not": "Kızağın bağlı olduğu federasyon doğrulanamadı"
+    }
   },
   {
     "id": 25,
@@ -893,7 +1064,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": "ISU puanı",
     "puanNotu": "Hız pateni derece, artistik patinaj hakem puanı — aynı dal altında İKİ FARKLI sistem",
-    "uyari": null
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Buz Pateni Federasyonu",
+      "web": null,
+      "webDogrulandi": false,
+      "not": null
+    }
   },
   {
     "id": 26,
@@ -918,7 +1095,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": null,
     "puanNotu": null,
-    "uyari": "Buz hokeyi: bireysel istatistik takım gücüne aşırı bağımlı."
+    "uyari": "Buz hokeyi: bireysel istatistik takım gücüne aşırı bağımlı.",
+    "federasyon": {
+      "ad": "Türkiye Buz Hokeyi Federasyonu",
+      "web": null,
+      "webDogrulandi": false,
+      "not": null
+    }
   },
   {
     "id": 27,
@@ -943,7 +1126,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": null,
     "puanNotu": null,
-    "uyari": null
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Kürek Federasyonu",
+      "web": "tkf.gov.tr",
+      "webDogrulandi": true,
+      "not": null
+    }
   },
   {
     "id": 28,
@@ -974,7 +1163,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": null,
     "puanNotu": null,
-    "uyari": "Sörf yarışları heat bazlı hakem puanıdır; dalga koşulu her heat'te farklı."
+    "uyari": "Sörf yarışları heat bazlı hakem puanıdır; dalga koşulu her heat'te farklı.",
+    "federasyon": {
+      "ad": null,
+      "web": null,
+      "webDogrulandi": false,
+      "not": "Sörfün bağlı olduğu federasyon doğrulanamadı (Yelken olabilir)"
+    }
   },
   {
     "id": 29,
@@ -999,7 +1194,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": null,
     "puanNotu": null,
-    "uyari": "Dalış burada SCUBA/serbest dalış. Yarışma değil; sertifika seviyesi (CMAS/PADI) kaydedilir."
+    "uyari": "Dalış burada SCUBA/serbest dalış. Yarışma değil; sertifika seviyesi (CMAS/PADI) kaydedilir.",
+    "federasyon": {
+      "ad": "Türkiye Sualtı Sporları Federasyonu",
+      "web": "tssf.gov.tr",
+      "webDogrulandi": true,
+      "not": "Yarışma dalı değil; sertifika seviyesi kaydedilir"
+    }
   },
   {
     "id": 30,
@@ -1024,7 +1225,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": null,
     "puanNotu": null,
-    "uyari": "Sonuç tekne sınıfına ve rüzgâr koşuluna bağlı; sınıf belirtilmeden puan anlamsız."
+    "uyari": "Sonuç tekne sınıfına ve rüzgâr koşuluna bağlı; sınıf belirtilmeden puan anlamsız.",
+    "federasyon": {
+      "ad": "Türkiye Yelken Federasyonu",
+      "web": "tyf.org.tr",
+      "webDogrulandi": true,
+      "not": null
+    }
   },
   {
     "id": 31,
@@ -1049,7 +1256,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": "World Athletics Scoring Tables",
     "puanNotu": "1000 puan ≈ güçlü ulusal seviye. Koşu: P=a(B-T)^c, atma/atlama: P=a(M-b)^c",
-    "uyari": null
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Atletizm Federasyonu",
+      "web": "taf.org.tr",
+      "webDogrulandi": true,
+      "not": null
+    }
   },
   {
     "id": 32,
@@ -1080,7 +1293,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": null,
     "puanNotu": null,
-    "uyari": null
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Hentbol Federasyonu",
+      "web": null,
+      "webDogrulandi": false,
+      "not": null
+    }
   },
   {
     "id": 33,
@@ -1111,7 +1330,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": null,
     "puanNotu": null,
-    "uyari": null
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Hokey Federasyonu",
+      "web": null,
+      "webDogrulandi": false,
+      "not": null
+    }
   },
   {
     "id": 34,
@@ -1142,7 +1367,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": null,
     "puanNotu": null,
-    "uyari": "Kriket istatistiği çok zengin ama Türkiye'de altyapı ligi yok; veri kaynağı sorunlu."
+    "uyari": "Kriket istatistiği çok zengin ama Türkiye'de altyapı ligi yok; veri kaynağı sorunlu.",
+    "federasyon": {
+      "ad": "Türkiye Gelişmekte Olan Spor Branşları Federasyonu",
+      "web": "gosbf.org.tr",
+      "webDogrulandi": true,
+      "not": "Kriketin Türkiye'de ayrı federasyonu yok"
+    }
   },
   {
     "id": 35,
@@ -1173,7 +1404,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": null,
     "puanNotu": null,
-    "uyari": null
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Gelişmekte Olan Spor Branşları Federasyonu",
+      "web": "gosbf.org.tr",
+      "webDogrulandi": true,
+      "not": "Frizbinin Türkiye'de ayrı federasyonu yok"
+    }
   },
   {
     "id": 36,
@@ -1204,7 +1441,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": null,
     "puanNotu": null,
-    "uyari": null
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Ragbi Federasyonu",
+      "web": "ragbi.gov.tr",
+      "webDogrulandi": true,
+      "not": null
+    }
   },
   {
     "id": 37,
@@ -1235,7 +1478,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": null,
     "puanNotu": null,
-    "uyari": "Curling takım sporu; bireysel isabet yüzdesi kaydedilebilir ama takımdan ayrıştırılamaz."
+    "uyari": "Curling takım sporu; bireysel isabet yüzdesi kaydedilebilir ama takımdan ayrıştırılamaz.",
+    "federasyon": {
+      "ad": "Türkiye Curling Federasyonu",
+      "web": "curling.gov.tr",
+      "webDogrulandi": true,
+      "not": null
+    }
   },
   {
     "id": 38,
@@ -1260,7 +1509,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": "IBU puanı",
     "puanNotu": null,
-    "uyari": null
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Kayak Federasyonu",
+      "web": "tkf.org.tr",
+      "webDogrulandi": true,
+      "not": "Biatlon, Kayak Federasyonu çatısı altında"
+    }
   },
   {
     "id": 39,
@@ -1291,7 +1546,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": null,
     "puanNotu": null,
-    "uyari": "Vücut geliştirme hakem puanıdır, objektif ölçüm değil. Genç sporcuda ayrıca sağlık riski var."
+    "uyari": "Vücut geliştirme hakem puanıdır, objektif ölçüm değil. Genç sporcuda ayrıca sağlık riski var.",
+    "federasyon": {
+      "ad": "Türkiye Vücut Geliştirme, Fitness ve Bilek Güreşi Federasyonu",
+      "web": "tvgfbf.gov.tr",
+      "webDogrulandi": true,
+      "not": null
+    }
   },
   {
     "id": 40,
@@ -1328,7 +1589,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": null,
     "puanNotu": null,
-    "uyari": null
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Güreş Federasyonu",
+      "web": null,
+      "webDogrulandi": false,
+      "not": "Serbest güreş, Güreş Federasyonu'nun stili"
+    }
   },
   {
     "id": 41,
@@ -1365,7 +1632,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": null,
     "puanNotu": null,
-    "uyari": null
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Güreş Federasyonu",
+      "web": null,
+      "webDogrulandi": false,
+      "not": "Grekoromen, Güreş Federasyonu'nun stili"
+    }
   },
   {
     "id": 42,
@@ -1402,7 +1675,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": null,
     "puanNotu": null,
-    "uyari": null
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Kick Boks Federasyonu",
+      "web": null,
+      "webDogrulandi": false,
+      "not": null
+    }
   },
   {
     "id": 43,
@@ -1439,7 +1718,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": null,
     "puanNotu": null,
-    "uyari": null
+    "uyari": null,
+    "federasyon": {
+      "ad": null,
+      "web": null,
+      "webDogrulandi": false,
+      "not": "MMA'nın bağlı olduğu federasyon doğrulanamadı"
+    }
   },
   {
     "id": 44,
@@ -1464,7 +1749,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": null,
     "puanNotu": null,
-    "uyari": "Tırmanma üç ayrı disiplindir (zorluk / hız / boulder). Hız objektif, diğerleri derece skalası."
+    "uyari": "Tırmanma üç ayrı disiplindir (zorluk / hız / boulder). Hız objektif, diğerleri derece skalası.",
+    "federasyon": {
+      "ad": "Türkiye Dağcılık Federasyonu",
+      "web": null,
+      "webDogrulandi": false,
+      "not": "Spor tırmanış, Dağcılık Federasyonu çatısı altında"
+    }
   },
   {
     "id": 45,
@@ -1489,7 +1780,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": null,
     "puanNotu": null,
-    "uyari": null
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Bisiklet Federasyonu",
+      "web": null,
+      "webDogrulandi": false,
+      "not": "Dağ bisikleti, Bisiklet Federasyonu dalı"
+    }
   },
   {
     "id": 46,
@@ -1514,7 +1811,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": null,
     "puanNotu": null,
-    "uyari": null
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Kano Federasyonu",
+      "web": null,
+      "webDogrulandi": false,
+      "not": null
+    }
   },
   {
     "id": 47,
@@ -1539,7 +1842,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": null,
     "puanNotu": null,
-    "uyari": "Yarışma standardı yok ve sonuç şansa çok bağlı. Sadece katılım kaydı."
+    "uyari": "Yarışma standardı yok ve sonuç şansa çok bağlı. Sadece katılım kaydı.",
+    "federasyon": {
+      "ad": "Türkiye Sualtı Sporları Federasyonu",
+      "web": "tssf.gov.tr",
+      "webDogrulandi": true,
+      "not": "Sportif olta balıkçılığı doğrulanamadı"
+    }
   },
   {
     "id": 48,
@@ -1564,7 +1873,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": "World Aquatics Points",
     "puanNotu": "Açık suda standart mesafe/koşul yok; puan yalnızca havuz dereceleri için geçerli",
-    "uyari": null
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Yüzme Federasyonu",
+      "web": "tyf.gov.tr",
+      "webDogrulandi": true,
+      "not": "Açık su yüzme, Yüzme Federasyonu dalı"
+    }
   },
   {
     "id": 49,
@@ -1595,7 +1910,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": null,
     "puanNotu": null,
-    "uyari": null
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Cimnastik Federasyonu",
+      "web": "tcf.gov.tr",
+      "webDogrulandi": true,
+      "not": "Ritmik cimnastik, Cimnastik Federasyonu dalı"
+    }
   },
   {
     "id": 50,
@@ -1626,7 +1947,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": null,
     "puanNotu": null,
-    "uyari": null
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Cimnastik Federasyonu",
+      "web": "tcf.gov.tr",
+      "webDogrulandi": true,
+      "not": "Trampolin, Cimnastik Federasyonu dalı"
+    }
   },
   {
     "id": 51,
@@ -1651,7 +1978,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": "World Athletics Scoring Tables",
     "puanNotu": "Yürüyüş branşları tabloda mevcut",
-    "uyari": null
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Atletizm Federasyonu",
+      "web": "taf.org.tr",
+      "webDogrulandi": true,
+      "not": "Yürüyüş, Atletizm Federasyonu dalı"
+    }
   },
   {
     "id": 52,
@@ -1676,7 +2009,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": "World Athletics Scoring Tables",
     "puanNotu": "Kros için doğrudan tablo yok; eşdeğer mesafe koşusuyla yaklaşık",
-    "uyari": null
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Atletizm Federasyonu",
+      "web": "taf.org.tr",
+      "webDogrulandi": true,
+      "not": "Kros, Atletizm Federasyonu dalı"
+    }
   },
   {
     "id": 53,
@@ -1701,7 +2040,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": null,
     "puanNotu": null,
-    "uyari": null
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Atıcılık ve Avcılık Federasyonu",
+      "web": null,
+      "webDogrulandi": false,
+      "not": null
+    }
   },
   {
     "id": 54,
@@ -1726,7 +2071,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": null,
     "puanNotu": null,
-    "uyari": "Köy oyunları (yağlı güreş, cirit) yerel kurallı. Federasyon kaydı varsa geçerli sayılır."
+    "uyari": "Köy oyunları (yağlı güreş, cirit) yerel kurallı. Federasyon kaydı varsa geçerli sayılır.",
+    "federasyon": {
+      "ad": "Türkiye Geleneksel Spor Dalları Federasyonu",
+      "web": "gsdf.gov.tr",
+      "webDogrulandi": true,
+      "not": null
+    }
   },
   {
     "id": 55,
@@ -1751,7 +2102,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": null,
     "puanNotu": null,
-    "uyari": "Geleneksel kılıç oyunlarında ulusal puan sistemi doğrulanamadı."
+    "uyari": "Geleneksel kılıç oyunlarında ulusal puan sistemi doğrulanamadı.",
+    "federasyon": {
+      "ad": "Türkiye Geleneksel Spor Dalları Federasyonu",
+      "web": "gsdf.gov.tr",
+      "webDogrulandi": true,
+      "not": "Kılıç oyunları için ulusal puan sistemi doğrulanamadı"
+    }
   },
   {
     "id": 56,
@@ -1782,7 +2139,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": null,
     "puanNotu": null,
-    "uyari": "Gösteri sporlarında sıralama yapılmaz; yalnızca portföy/video."
+    "uyari": "Gösteri sporlarında sıralama yapılmaz; yalnızca portföy/video.",
+    "federasyon": {
+      "ad": "Türkiye Gelişmekte Olan Spor Branşları Federasyonu",
+      "web": "gosbf.org.tr",
+      "webDogrulandi": true,
+      "not": "Gösteri sporlarının federasyon karşılığı belirsiz"
+    }
   },
   {
     "id": 57,
@@ -1807,7 +2170,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": null,
     "puanNotu": null,
-    "uyari": "E-Spor: MMR/ladder oyun içi sistemdir, doğrulanamaz. Ekran görüntüsü kanıt sayılmaz."
+    "uyari": "E-Spor: MMR/ladder oyun içi sistemdir, doğrulanamaz. Ekran görüntüsü kanıt sayılmaz.",
+    "federasyon": {
+      "ad": "Türkiye Espor Federasyonu",
+      "web": null,
+      "webDogrulandi": false,
+      "not": null
+    }
   },
   {
     "id": 58,
@@ -1832,7 +2201,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": "FIDE Elo",
     "puanNotu": "Zaten normalize reyting; başka bir puana çevirme",
-    "uyari": null
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Satranç Federasyonu",
+      "web": "tsf.org.tr",
+      "webDogrulandi": true,
+      "not": null
+    }
   },
   {
     "id": 59,
@@ -1857,7 +2232,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": null,
     "puanNotu": null,
-    "uyari": "Briç masterpoint birikimlidir — yaşla artar, yeteneği değil kıdemi ölçer."
+    "uyari": "Briç masterpoint birikimlidir — yaşla artar, yeteneği değil kıdemi ölçer.",
+    "federasyon": {
+      "ad": "Türkiye Briç Federasyonu",
+      "web": null,
+      "webDogrulandi": false,
+      "not": null
+    }
   },
   {
     "id": 60,
@@ -1882,7 +2263,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": null,
     "puanNotu": null,
-    "uyari": null
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Bilardo Federasyonu",
+      "web": "bilardo.gov.tr",
+      "webDogrulandi": true,
+      "not": null
+    }
   },
   {
     "id": 61,
@@ -1907,7 +2294,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": null,
     "puanNotu": null,
-    "uyari": null
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Bocce Bowling ve Dart Federasyonu",
+      "web": "tbbdf.gov.tr",
+      "webDogrulandi": true,
+      "not": "Dart, Bocce Bowling Dart Federasyonu çatısı altında"
+    }
   },
   {
     "id": 62,
@@ -1926,7 +2319,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": "IPF GL puanı",
     "puanNotu": "Powerlifting'de ağırlık normalizasyonu; eski Wilks'in yerini aldı",
-    "uyari": null
+    "uyari": null,
+    "federasyon": {
+      "ad": null,
+      "web": null,
+      "webDogrulandi": false,
+      "not": "Powerlifting'in bağlı olduğu federasyon doğrulanamadı"
+    }
   },
   {
     "id": 63,
@@ -1957,7 +2356,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": null,
     "puanNotu": null,
-    "uyari": "Parkur yarışmaları hakemli; standart bir 'derece' yok."
+    "uyari": "Parkur yarışmaları hakemli; standart bir 'derece' yok.",
+    "federasyon": {
+      "ad": "Türkiye Gelişmekte Olan Spor Branşları Federasyonu",
+      "web": "gosbf.org.tr",
+      "webDogrulandi": true,
+      "not": "Parkurun federasyon karşılığı belirsiz"
+    }
   },
   {
     "id": 64,
@@ -1982,7 +2387,13 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": "World Triathlon puanı",
     "puanNotu": null,
-    "uyari": null
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Triatlon Federasyonu",
+      "web": null,
+      "webDogrulandi": false,
+      "not": null
+    }
   }
 ];
 

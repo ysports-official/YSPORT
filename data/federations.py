@@ -1,0 +1,184 @@
+"""
+64 spor dalı → Türkiye federasyonu eşlemesi.
+
+KURAL: uydurma YOK. Adres yalnızca siteye gerçekten bağlanıp sayfa başlığında
+federasyon adı görüldüyse yazılır (`fedcheck.py` ile doğrulandı, 4 Ağu 2026).
+Doğrulanmayan yerde `None` durur ve uygulama "—" gösterip Spor Bilgi Sistemi'ne
+yönlendirir.
+
+NEDEN BU KADAR TİTİZ: eski SportDetailScreen'de 49 dal uydurma bir
+"Türkiye Spor Federasyonu / gsb.gov.tr / 5000 lisanslı" kaydına düşüyordu ve
+var olan 15 kaydın da yarısı YANLIŞ federasyona bağlıydı:
+  Karate     -> tkf.org.tr  (aslında Türkiye KAYAK Federasyonu)
+  Yüzme      -> tyf.org.tr  (aslında Türkiye YELKEN Federasyonu)
+  Güreş      -> tgf.gov.tr  (çözülmüyor; tgf.org.tr ise GOLF)
+  Boks       -> tbf.gov.tr  (çözülmüyor; doğrusu turkboks.gov.tr)
+  Basketbol / Bisiklet / Badminton -> hepsi aynı tbf.org.tr (çözülmüyor)
+Lisanslı sporcu sayıları ve kuruluş yılları da kaynaksızdı — kaldırıldı.
+
+`not` alanı: dalın hangi federasyona bağlı olduğu belgeyle doğrulanamadıysa
+burada yazar. Ekranda da gösterilir; sessizce tahmin edilmez.
+"""
+
+# Doğrulanmış adresler — fedcheck.py başlık eşleşmesiyle onayladı
+DOGRULANMIS = {
+    "futbol":       ("Türkiye Futbol Federasyonu", "tff.org"),
+    "voleybol":     ("Türkiye Voleybol Federasyonu", "tvf.org.tr"),
+    "atletizm":     ("Türkiye Atletizm Federasyonu", "taf.org.tr"),
+    "boks":         ("Türkiye Boks Federasyonu", "turkboks.gov.tr"),
+    "yuzme":        ("Türkiye Yüzme Federasyonu", "tyf.gov.tr"),
+    "cimnastik":    ("Türkiye Cimnastik Federasyonu", "tcf.gov.tr"),
+    "halter":       ("Türkiye Halter Federasyonu", "halter.gov.tr"),
+    "karate":       ("Türkiye Karate Federasyonu", "karate.gov.tr"),
+    "taekwondo":    ("Türkiye Taekwondo Federasyonu", "turkiyetaekwondofed.gov.tr"),
+    "kurek":        ("Türkiye Kürek Federasyonu", "tkf.gov.tr"),
+    "kayak":        ("Türkiye Kayak Federasyonu", "tkf.org.tr"),
+    "yelken":       ("Türkiye Yelken Federasyonu", "tyf.org.tr"),
+    "golf":         ("Türkiye Golf Federasyonu", "tgf.org.tr"),
+    "satranc":      ("Türkiye Satranç Federasyonu", "tsf.org.tr"),
+    "sualti":       ("Türkiye Sualtı Sporları Federasyonu", "tssf.gov.tr"),
+    "bilardo":      ("Türkiye Bilardo Federasyonu", "bilardo.gov.tr"),
+    "curling":      ("Türkiye Curling Federasyonu", "curling.gov.tr"),
+    "ragbi":        ("Türkiye Ragbi Federasyonu", "ragbi.gov.tr"),
+    "bocce":        ("Türkiye Bocce Bowling ve Dart Federasyonu", "tbbdf.gov.tr"),
+    "masatenisi":   ("Türkiye Masa Tenisi Federasyonu", "tmtf.gov.tr"),
+    "vucutgelistirme": ("Türkiye Vücut Geliştirme, Fitness ve Bilek Güreşi Federasyonu", "tvgfbf.gov.tr"),
+    "geleneksel":   ("Türkiye Geleneksel Spor Dalları Federasyonu", "gsdf.gov.tr"),
+    "gelismekte":   ("Türkiye Gelişmekte Olan Spor Branşları Federasyonu", "gosbf.org.tr"),
+    "motosiklet":   ("Türkiye Motosiklet Federasyonu", "tmf.org.tr"),
+}
+
+# Federasyonu resmî listede var ama adresi doğrulanamadı → adres None
+DOGRULANMAMIS = {
+    "basketbol":  "Türkiye Basketbol Federasyonu",
+    "tenis":      "Türkiye Tenis Federasyonu",
+    "gures":      "Türkiye Güreş Federasyonu",
+    "bisiklet":   "Türkiye Bisiklet Federasyonu",
+    "badminton":  "Türkiye Badminton Federasyonu",
+    "judo":       "Türkiye Judo Federasyonu",
+    "okculuk":    "Türkiye Okçuluk Federasyonu",
+    "eskrim":     "Türkiye Eskrim Federasyonu",
+    "binicilik":  "Türkiye Binicilik Federasyonu",
+    "buzpateni":  "Türkiye Buz Pateni Federasyonu",
+    "buzhokeyi":  "Türkiye Buz Hokeyi Federasyonu",
+    "sutopu":     "Türkiye Sutopu Federasyonu",
+    "hentbol":    "Türkiye Hentbol Federasyonu",
+    "hokey":      "Türkiye Hokey Federasyonu",
+    "dagcilik":   "Türkiye Dağcılık Federasyonu",
+    "kano":       "Türkiye Kano Federasyonu",
+    "aticilik":   "Türkiye Atıcılık ve Avcılık Federasyonu",
+    "espor":      "Türkiye Espor Federasyonu",
+    "bric":       "Türkiye Briç Federasyonu",
+    "triatlon":   "Türkiye Triatlon Federasyonu",
+    "kickboks":   "Türkiye Kick Boks Federasyonu",
+}
+
+# spor id → (federasyon anahtarı, belirsizlik notu)
+SPOR_FED = {
+    1:  ("futbol", None),
+    2:  ("basketbol", None),
+    3:  ("voleybol", None),
+    4:  ("tenis", None),
+    5:  ("boks", None),
+    6:  ("gures", None),
+    7:  ("yuzme", None),
+    8:  ("bisiklet", None),
+    9:  ("halter", None),
+    10: ("cimnastik", None),
+    11: ("sutopu", None),
+    12: ("badminton", None),
+    13: ("masatenisi", None),
+    14: ("judo", None),
+    15: ("taekwondo", None),
+    16: ("karate", None),
+    17: ("okculuk", None),
+    18: ("eskrim", None),
+    19: ("bocce", "Bowling, Bocce ve Dart aynı federasyon çatısı altında"),
+    20: ("golf", None),
+    21: ("binicilik", None),
+    22: ("kayak", None),
+    23: ("kayak", "Snowboard, Kayak Federasyonu çatısı altında"),
+    24: (None, "Kızağın bağlı olduğu federasyon doğrulanamadı"),
+    25: ("buzpateni", None),
+    26: ("buzhokeyi", None),
+    27: ("kurek", None),
+    28: (None, "Sörfün bağlı olduğu federasyon doğrulanamadı (Yelken olabilir)"),
+    29: ("sualti", "Yarışma dalı değil; sertifika seviyesi kaydedilir"),
+    30: ("yelken", None),
+    31: ("atletizm", None),
+    32: ("hentbol", None),
+    33: ("hokey", None),
+    34: ("gelismekte", "Kriketin Türkiye'de ayrı federasyonu yok"),
+    35: ("gelismekte", "Frizbinin Türkiye'de ayrı federasyonu yok"),
+    36: ("ragbi", None),
+    37: ("curling", None),
+    38: ("kayak", "Biatlon, Kayak Federasyonu çatısı altında"),
+    39: ("vucutgelistirme", None),
+    40: ("gures", "Serbest güreş, Güreş Federasyonu'nun stili"),
+    41: ("gures", "Grekoromen, Güreş Federasyonu'nun stili"),
+    42: ("kickboks", None),
+    43: (None, "MMA'nın bağlı olduğu federasyon doğrulanamadı"),
+    44: ("dagcilik", "Spor tırmanış, Dağcılık Federasyonu çatısı altında"),
+    45: ("bisiklet", "Dağ bisikleti, Bisiklet Federasyonu dalı"),
+    46: ("kano", None),
+    47: ("sualti", "Sportif olta balıkçılığı doğrulanamadı"),
+    48: ("yuzme", "Açık su yüzme, Yüzme Federasyonu dalı"),
+    49: ("cimnastik", "Ritmik cimnastik, Cimnastik Federasyonu dalı"),
+    50: ("cimnastik", "Trampolin, Cimnastik Federasyonu dalı"),
+    51: ("atletizm", "Yürüyüş, Atletizm Federasyonu dalı"),
+    52: ("atletizm", "Kros, Atletizm Federasyonu dalı"),
+    53: ("aticilik", None),
+    54: ("geleneksel", None),
+    55: ("geleneksel", "Kılıç oyunları için ulusal puan sistemi doğrulanamadı"),
+    56: ("gelismekte", "Gösteri sporlarının federasyon karşılığı belirsiz"),
+    57: ("espor", None),
+    58: ("satranc", None),
+    59: ("bric", None),
+    60: ("bilardo", None),
+    61: ("bocce", "Dart, Bocce Bowling Dart Federasyonu çatısı altında"),
+    62: (None, "Powerlifting'in bağlı olduğu federasyon doğrulanamadı"),
+    63: ("gelismekte", "Parkurun federasyon karşılığı belirsiz"),
+    64: ("triatlon", None),
+}
+
+# Sporcu istatistik sistemleri — federasyon değil, DEVLET altyapısı
+ISTATISTIK_SISTEMLERI = {
+    "sbs": {
+        "ad": "Spor Bilgi Sistemi (SBS/SPORİZ)",
+        "web": "spor.gsb.gov.tr",
+        "giris": "e-Devlet şifresi",
+        "icerik": "Sporcu kimliği, lisans, kulüp, katıldığı müsabakalar, ceza bilgisi",
+        "api": None,   # kamuya açık geliştirici API'si bulunamadı
+        "not": "Lisans ve özgeçmiş sorgusu e-Devlet üzerinden yapılıyor. "
+               "Üçüncü taraf entegrasyonu için açık API doğrulanamadı — "
+               "sporcu belgesini KENDİSİ yükler.",
+    },
+    "okulsportal": {
+        "ad": "Okul Sporları Portalı",
+        "web": "okulsportal.gsb.gov.tr",
+        "giris": "e-Devlet (okul yöneticisi)",
+        "icerik": "Okul sporları başvuru, lisans, esame listesi",
+        "api": None,
+        "not": "Öğrenci lisansını okul yöneticisi açıyor — veri sahibi okul, "
+               "sporcu değil. B2B giriş kapısı beden eğitimi öğretmeni.",
+    },
+    "tff": {
+        "ad": "TFF Futbolcu Lisans Sorgulama",
+        "web": "tff.org",
+        "giris": "Açık sorgu",
+        "icerik": "Futbolcu lisans ve kulüp bilgisi",
+        "api": None,
+        "not": "TFF, SBS'den AYRI çalışıyor; kendi sistemi var.",
+    },
+}
+
+
+def spor_federasyonu(sid):
+    """Bir spor dalı için federasyon kaydı. Bilinmiyorsa alanlar None."""
+    anahtar, notu = SPOR_FED.get(sid, (None, "Eşleme yapılmadı"))
+    if anahtar in DOGRULANMIS:
+        ad, web = DOGRULANMIS[anahtar]
+        return {"ad": ad, "web": web, "webDogrulandi": True, "not": notu}
+    if anahtar in DOGRULANMAMIS:
+        return {"ad": DOGRULANMAMIS[anahtar], "web": None, "webDogrulandi": False, "not": notu}
+    return {"ad": None, "web": None, "webDogrulandi": False, "not": notu}
