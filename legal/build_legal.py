@@ -1,0 +1,176 @@
+"""
+Y SPORTS — hukuki metinleri uygulamaya üretir.
+
+    python build_legal.py            # üret + doğrula
+    python build_legal.py --check    # sadece doğrula
+
+NEDEN ÜRETİCİ: metinler iki yerde durursa (belge + kod) biri güncellenip
+diğeri unutulur; kullanıcı EKRANDA GÖRDÜĞÜNDEN BAŞKA bir metni kabul etmiş olur.
+Tek kaynak legal/*.md.
+
+SÜRÜM = içerik özetinin ilk 8 hanesi. Metin bir harf değişse sürüm değişir,
+ConsentService eski onayı geçersiz sayar ve kullanıcıdan YENİDEN onay ister.
+Elle sürüm numarası girmek unutulur; özet unutulmaz.
+"""
+import argparse
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+OUT = HERE.parent / "ysports-mobile" / "src" / "data" / "legalTexts.js"
+
+KVKK = HERE / "06_KVKK_Aydinlatma_ve_Acik_Riza.md"
+
+# Rol → kullanıcı sözleşmesi dosyası
+ROLE_DOC = {
+    "sporcu":       HERE / "01_Sporcu_Sozlesmesi_v2.md",
+    "kulup":        HERE / "02_Kulup_Sozlesmesi_v2.md",
+    "iltemsilcisi": HERE / "04_Il_Temsilcisi_Sozlesmesi_v2.md",
+    # Federasyon için ayrı sözleşme yok; kurum sözleşmesi olarak kulüp metni
+    # kullanılıyor. Ayrı metin yazılınca buraya eklenecek.
+    "federasyon":   HERE / "02_Kulup_Sozlesmesi_v2.md",
+}
+
+ROLE_ETIKET = {
+    "sporcu": "Sporcu Katılım ve Sponsorluk Sözleşmesi",
+    "kulup": "Kulüp İşbirliği Sözleşmesi",
+    "federasyon": "Kurum İşbirliği Sözleşmesi",
+    "iltemsilcisi": "İl Temsilcisi Sözleşmesi",
+}
+
+
+def oku(p):
+    return p.read_text(encoding="utf-8").strip()
+
+
+def surum(metin):
+    return hashlib.sha256(metin.encode("utf-8")).hexdigest()[:8]
+
+
+def bol_kvkk(metin):
+    """KVKK dosyası iki bölüm: A aydınlatma, B açık rıza. Ayrı onay alınmalı."""
+    i = metin.find("# BÖLÜM B")
+    if i == -1:
+        raise SystemExit("KVKK dosyasında 'BÖLÜM B' başlığı yok — dosya yapısı değişmiş")
+    return metin[:i].strip(), metin[i:].strip()
+
+
+def build():
+    aydinlatma, acik_riza = bol_kvkk(oku(KVKK))
+    belgeler = {
+        "aydinlatma": {"baslik": "KVKK Aydınlatma Metni", "metin": aydinlatma},
+        "acik_riza":  {"baslik": "Açık Rıza Beyanı",      "metin": acik_riza},
+    }
+    for b in belgeler.values():
+        b["surum"] = surum(b["metin"])
+
+    sozlesmeler = {}
+    for rol, yol in ROLE_DOC.items():
+        m = oku(yol)
+        sozlesmeler[rol] = {
+            "baslik": ROLE_ETIKET[rol],
+            "metin": m,
+            "surum": surum(m),
+            "kaynak": yol.name,
+        }
+    return belgeler, sozlesmeler
+
+
+def dogrula(belgeler, sozlesmeler):
+    hatalar = []
+
+    for ad, b in belgeler.items():
+        if len(b["metin"]) < 500:
+            hatalar.append(f"{ad}: metin çok kısa ({len(b['metin'])} karakter) — bölme yanlış olabilir")
+        if len(b["surum"]) != 8:
+            hatalar.append(f"{ad}: sürüm bozuk")
+
+    # Aydınlatma ve açık rıza AYNI metin olmamalı (bölme çalışmış mı)
+    if belgeler["aydinlatma"]["surum"] == belgeler["acik_riza"]["surum"]:
+        hatalar.append("aydınlatma ve açık rıza aynı — KVKK bölme çalışmamış")
+
+    for rol, s in sozlesmeler.items():
+        if len(s["metin"]) < 2000:
+            hatalar.append(f"{rol}: sözleşme çok kısa ({len(s['metin'])} karakter)")
+        if not s["metin"].startswith("#"):
+            hatalar.append(f"{rol}: markdown başlığı yok, dosya bozuk olabilir")
+
+    # 4 rolün hepsi var mı — giriş ekranı bunlara göre çalışıyor
+    for rol in ("sporcu", "kulup", "federasyon", "iltemsilcisi"):
+        if rol not in sozlesmeler:
+            hatalar.append(f"{rol} rolü için sözleşme yok — o girişte kapı çalışmaz")
+
+    # v2 kararları metinde gerçekten var mı (yanlışlıkla v1 kopyalanmasın)
+    sporcu = sozlesmeler["sporcu"]["metin"]
+    for anahtar, aciklama in [
+        ("%80", "sporcu payı %80 (v1'de %72 idi)"),
+        ("VELİ", "veli onayı maddesi"),
+    ]:
+        if anahtar not in sporcu.upper():
+            hatalar.append(f"sporcu sözleşmesinde {aciklama} bulunamadı — v1 kopyalanmış olabilir")
+
+    # Uygulamada tahmin vaadi olmamalı
+    for rol, s in sozlesmeler.items():
+        if re.search(r"yetenek tahmini yap[ıi]l[ıi]r", s["metin"], re.I):
+            hatalar.append(f"{rol}: 'yetenek tahmini yapılır' ifadesi var — ilkeye aykırı")
+
+    return hatalar
+
+
+def yaz(belgeler, sozlesmeler):
+    body = (
+        "// ÜRETİLMİŞ DOSYA — elle düzenlemeyin.\n"
+        "// Kaynak: legal/*.md  ·  yeniden üret: python legal/build_legal.py\n"
+        "//\n"
+        "// SÜRÜM = metnin içerik özeti. Metin değişirse sürüm değişir ve\n"
+        "// ConsentService eski onayı geçersiz sayıp yeniden onay ister.\n"
+        "//\n"
+        "// UYARI: metinler avukat onayından GEÇMEDİ. Onay gelince legal/*.md\n"
+        "// güncellenir, sürüm kendiliğinden değişir, herkes yeniden onaylar.\n\n"
+        "export const BELGELER = " + json.dumps(belgeler, ensure_ascii=False, indent=2) + ";\n\n"
+        "export const SOZLESMELER = " + json.dumps(sozlesmeler, ensure_ascii=False, indent=2) + ";\n\n"
+        "/** Bir rolün onaylaması gereken 3 belge: aydınlatma + açık rıza + kendi sözleşmesi */\n"
+        "export function gerekenBelgeler(rol) {\n"
+        "  const s = SOZLESMELER[rol] || SOZLESMELER.sporcu;\n"
+        "  return [\n"
+        "    { anahtar: 'aydinlatma', ...BELGELER.aydinlatma, zorunlu: true },\n"
+        "    { anahtar: 'acik_riza',  ...BELGELER.acik_riza,  zorunlu: true },\n"
+        "    { anahtar: 'sozlesme',   ...s,                   zorunlu: true },\n"
+        "  ];\n"
+        "}\n"
+    )
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(body, encoding="utf-8")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", action="store_true")
+    args = ap.parse_args()
+
+    belgeler, sozlesmeler = build()
+    hatalar = dogrula(belgeler, sozlesmeler)
+
+    if hatalar:
+        print(f"[HATA] {len(hatalar)} sorun:")
+        for h in hatalar:
+            print("  -", h)
+        return 1
+
+    print("[OK] dogrulama temiz")
+    print(f"  aydinlatma  surum {belgeler['aydinlatma']['surum']}  {len(belgeler['aydinlatma']['metin']):>6} karakter")
+    print(f"  acik_riza   surum {belgeler['acik_riza']['surum']}  {len(belgeler['acik_riza']['metin']):>6} karakter")
+    for rol, s in sozlesmeler.items():
+        print(f"  {rol:12s} surum {s['surum']}  {len(s['metin']):>6} karakter  <- {s['kaynak']}")
+
+    if not args.check:
+        yaz(belgeler, sozlesmeler)
+        print(f"-> {OUT.name} yazildi ({OUT.stat().st_size // 1024} KB)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

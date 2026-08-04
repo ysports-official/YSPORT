@@ -1,0 +1,180 @@
+import React, { useState, useEffect, useCallback } from 'react';
+import {
+  View, Text, ScrollView, TouchableOpacity, StyleSheet,
+  StatusBar, ActivityIndicator, Modal, Alert,
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { eksikOnaylar, onaylariKaydet } from '../services/ConsentService';
+
+/**
+ * ONAY KAPISI — panele girmeden önce yasal onaylar.
+ * Sporcu, federasyon, kulüp ve il temsilcisi girişlerinin HEPSİNDE çalışır;
+ * gösterilen sözleşme role göre değişir (legalTexts.js).
+ *
+ * Kapı App seviyesinde: kullanıcı hiçbir sekmeye ulaşmadan buradan geçer.
+ * (Veli onayı kapısında 3 Ağustos'ta tam bu hata yapılmıştı — kapı navigatörün
+ * içindeydi ve atlanabiliyordu.)
+ */
+
+const C = {
+  bg: '#090b11', card: '#161d2e', bdr: '#1e2d4a',
+  text: '#fff', text2: '#8ba8d4', dim: '#4a6fa5',
+  accent: '#1a4fff', ok: '#00b97a', warn: '#c9a227',
+};
+
+export default function OnayKapisiScreen({ uid, rol, onTamamlandi }) {
+  const [belgeler, setBelgeler] = useState([]);
+  const [kabul,    setKabul]    = useState({});
+  const [loading,  setLoading]  = useState(true);
+  const [saving,   setSaving]   = useState(false);
+  const [acik,     setAcik]     = useState(null);   // okunan belge
+
+  const yukle = useCallback(async () => {
+    setLoading(true);
+    try {
+      const eksik = await eksikOnaylar(uid, rol);
+      setBelgeler(eksik);
+      if (eksik.length === 0) onTamamlandi();
+    } catch (e) {
+      Alert.alert('Yüklenemedi', e.message);
+    } finally {
+      setLoading(false);
+    }
+  }, [uid, rol, onTamamlandi]);
+
+  useEffect(() => { yukle(); }, [yukle]);
+
+  const hepsiKabul = belgeler.length > 0 && belgeler.every(b => kabul[b.anahtar]);
+
+  const devam = async () => {
+    if (!hepsiKabul) return;
+    setSaving(true);
+    try {
+      await onaylariKaydet(uid, rol);
+      onTamamlandi();
+    } catch (e) {
+      Alert.alert('Kaydedilemedi', e.message);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  if (loading) {
+    return (
+      <SafeAreaView style={s.safe}>
+        <View style={s.center}><ActivityIndicator color={C.accent} size="large" /></View>
+      </SafeAreaView>
+    );
+  }
+
+  return (
+    <SafeAreaView style={s.safe}>
+      <StatusBar barStyle="light-content" backgroundColor={C.bg} />
+
+      <ScrollView contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
+        <Text style={s.baslik}>Devam etmeden önce</Text>
+        <Text style={s.altBaslik}>
+          Aşağıdaki belgeleri okuyup onaylaman gerekiyor. Her birine dokunarak
+          tam metnini görebilirsin.
+        </Text>
+
+        {belgeler.map(b => {
+          const secili = !!kabul[b.anahtar];
+          return (
+            <View key={b.anahtar} style={[s.kart, secili && { borderColor: C.ok + '66' }]}>
+              <TouchableOpacity style={s.kartUst} onPress={() => setAcik(b)} activeOpacity={0.8}>
+                <View style={{ flex: 1 }}>
+                  <Text style={s.kartBaslik}>{b.baslik}</Text>
+                  <Text style={s.kartSurum}>sürüm {b.surum} · okumak için dokun</Text>
+                </View>
+                <Text style={s.ok}>›</Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={s.kutuSatir}
+                onPress={() => setKabul(p => ({ ...p, [b.anahtar]: !p[b.anahtar] }))}
+                activeOpacity={0.7}
+              >
+                <View style={[s.kutu, secili && s.kutuDolu]}>
+                  {secili && <Text style={s.tik}>✓</Text>}
+                </View>
+                <Text style={s.kutuYazi}>Okudum, kabul ediyorum</Text>
+              </TouchableOpacity>
+            </View>
+          );
+        })}
+
+        <TouchableOpacity
+          style={[s.devamBtn, (!hepsiKabul || saving) && { opacity: 0.4 }]}
+          disabled={!hepsiKabul || saving}
+          onPress={devam}
+        >
+          {saving
+            ? <ActivityIndicator color="#fff" />
+            : <Text style={s.devamText}>Onayla ve Devam Et</Text>}
+        </TouchableOpacity>
+
+        <Text style={s.dipnot}>
+          Onayın; kimliğin, tarih ve onayladığın metnin sürümüyle birlikte kaydedilir.
+          Belgeler güncellenirse yeniden onayın istenir.
+        </Text>
+      </ScrollView>
+
+      <Modal visible={!!acik} animationType="slide" onRequestClose={() => setAcik(null)}>
+        <SafeAreaView style={s.safe}>
+          <View style={s.modalUst}>
+            <TouchableOpacity onPress={() => setAcik(null)} style={{ width: 40 }}>
+              <Text style={s.kapat}>‹</Text>
+            </TouchableOpacity>
+            <Text style={s.modalBaslik} numberOfLines={1}>{acik?.baslik}</Text>
+            <View style={{ width: 40 }} />
+          </View>
+          <ScrollView contentContainerStyle={s.modalGovde}>
+            <Text style={s.metin}>{acik?.metin}</Text>
+          </ScrollView>
+          <TouchableOpacity
+            style={s.modalBtn}
+            onPress={() => {
+              setKabul(p => ({ ...p, [acik.anahtar]: true }));
+              setAcik(null);
+            }}
+          >
+            <Text style={s.modalBtnText}>Okudum, kabul ediyorum</Text>
+          </TouchableOpacity>
+        </SafeAreaView>
+      </Modal>
+    </SafeAreaView>
+  );
+}
+
+const s = StyleSheet.create({
+  safe:       { flex: 1, backgroundColor: C.bg },
+  center:     { flex: 1, justifyContent: 'center', alignItems: 'center' },
+  scroll:     { padding: 20, paddingTop: 40, paddingBottom: 40 },
+  baslik:     { color: C.text, fontSize: 22, fontWeight: '800', marginBottom: 6 },
+  altBaslik:  { color: C.text2, fontSize: 12, lineHeight: 18, marginBottom: 22 },
+
+  kart:       { backgroundColor: C.card, borderRadius: 14, borderWidth: 1, borderColor: C.bdr, marginBottom: 12, overflow: 'hidden' },
+  kartUst:    { flexDirection: 'row', alignItems: 'center', padding: 14 },
+  kartBaslik: { color: C.text, fontSize: 13, fontWeight: '700' },
+  kartSurum:  { color: C.dim, fontSize: 10, marginTop: 3 },
+  ok:         { color: C.dim, fontSize: 24 },
+
+  kutuSatir:  { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, paddingBottom: 14 },
+  kutu:       { width: 22, height: 22, borderRadius: 6, borderWidth: 2, borderColor: C.dim, justifyContent: 'center', alignItems: 'center' },
+  kutuDolu:   { backgroundColor: C.ok, borderColor: C.ok },
+  tik:        { color: '#fff', fontSize: 13, fontWeight: '900' },
+  kutuYazi:   { color: C.text2, fontSize: 12, fontWeight: '600' },
+
+  devamBtn:   { backgroundColor: C.accent, borderRadius: 14, paddingVertical: 16, alignItems: 'center', marginTop: 10 },
+  devamText:  { color: '#fff', fontSize: 14, fontWeight: '800' },
+  dipnot:     { color: C.dim, fontSize: 10, lineHeight: 15, textAlign: 'center', marginTop: 16 },
+
+  modalUst:   { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 12, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: C.bdr },
+  kapat:      { color: C.text, fontSize: 30, lineHeight: 34 },
+  modalBaslik:{ color: C.text, fontSize: 13, fontWeight: '700', flex: 1, textAlign: 'center' },
+  modalGovde: { padding: 18, paddingBottom: 30 },
+  metin:      { color: C.text2, fontSize: 12, lineHeight: 20 },
+  modalBtn:   { backgroundColor: C.ok, margin: 16, borderRadius: 14, paddingVertical: 15, alignItems: 'center' },
+  modalBtnText:{ color: '#fff', fontSize: 13, fontWeight: '800' },
+});

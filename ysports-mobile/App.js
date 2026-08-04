@@ -17,6 +17,8 @@ import LoginScreen          from './src/screens/LoginScreen';
 import RegisterScreen       from './src/screens/RegisterScreen';
 import MainScreen           from './src/screens/MainScreen';
 import ConsentPendingScreen from './src/screens/ConsentPendingScreen';
+import OnayKapisiScreen from './src/screens/OnayKapisiScreen';
+import { gerekenBelgeler } from './src/data/legalTexts';
 import ParentConsentScreen  from './src/screens/ParentConsentScreen';
 
 const Stack = createStackNavigator();
@@ -82,6 +84,14 @@ export default function App() {
   //  kayıt olan bir çocuk doğrudan uygulamaya düşüyordu.)
   const consentBlocked = !!user && !!profile && !isAccountActive(profile);
 
+  // Yasal onay kapısı (KVKK aydınlatma + açık rıza + kullanıcı sözleşmesi).
+  // Profildeki `consents` metnin İÇERİK ÖZETİNİ tutar; metin değişince
+  // sürüm değişir ve kapı kendiliğinden yeniden açılır.
+  // Dört rolde de çalışır; gösterilen sözleşme role göre değişir.
+  const rol = profile?.role || 'sporcu';
+  const yasalOnayEksik = !!user && !!profile && !consentBlocked &&
+    gerekenBelgeler(rol).some(b => profile?.consents?.[b.anahtar]?.surum !== b.surum);
+
   return (
     <ErrorBoundary>
     <GestureHandlerRootView style={{ flex: 1 }}>
@@ -95,6 +105,18 @@ export default function App() {
                   component={ConsentPendingScreen}
                   initialParams={{ uid: user.uid, profile }}
                 />
+              ) : yasalOnayEksik ? (
+                <Stack.Screen name="OnayKapisi">
+                  {() => (
+                    <OnayKapisiScreen
+                      uid={user.uid}
+                      rol={rol}
+                      // Onay Firestore'a yazılınca profil dinleyicisi tetiklenir
+                      // ve kapı zaten kapanır; bu geri çağrı yalnızca yedek.
+                      onTamamlandi={() => {}}
+                    />
+                  )}
+                </Stack.Screen>
               ) : (
                 <Stack.Screen name="Main" component={MainScreen} initialParams={{ uid: user.uid, role: profile?.role }} />
               )
