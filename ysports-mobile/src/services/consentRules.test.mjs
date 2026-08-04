@@ -3,7 +3,11 @@ import assert from 'node:assert';
 import { eksikHesapla } from './consentRules.js';
 import { gerekenBelgeler, BELGELER, SOZLESMELER } from '../data/legalTexts.js';
 
-const ROLLER = ['sporcu', 'kulup', 'federasyon', 'iltemsilcisi'];
+// Roller elle yazilmaz — legalTexts'ten gelir, boylece anahtar degisirse
+// test kendiliginde yeni role bakar (iltemsilcisi/temsilci karisikligi boyle cikti).
+const ROLLER = Object.keys(SOZLESMELER);
+assert.ok(ROLLER.includes('temsilci'), 'il temsilcisi rol anahtari RoleSelectScreen ile ayni olmali');
+assert.strictEqual(ROLLER.length, 4, '4 rol bekleniyor');
 
 // 1) Dört rolün hepsi 3 belge istemeli — biri eksikse o girişte kapı çalışmaz
 for (const rol of ROLLER) {
@@ -38,7 +42,7 @@ assert.strictEqual(eksik[0].anahtar, 'sozlesme');
 
 // 5) Rolün sözleşmesi gerçekten farklı — sporcuya kulüp metni gösterilmemeli
 assert.notStrictEqual(SOZLESMELER.sporcu.surum, SOZLESMELER.kulup.surum);
-assert.notStrictEqual(SOZLESMELER.sporcu.surum, SOZLESMELER.iltemsilcisi.surum);
+assert.notStrictEqual(SOZLESMELER.sporcu.surum, SOZLESMELER.temsilci.surum);
 
 // 6) Bir rolün onayı diğer role geçmemeli (sözleşme sürümleri farklı)
 const sporcuKaydi = tamKayit('sporcu');
@@ -52,4 +56,4 @@ assert.notStrictEqual(BELGELER.aydinlatma.surum, BELGELER.acik_riza.surum);
 assert.ok(SOZLESMELER.sporcu.metin.includes('%80'), 'sporcu sozlesmesi v2 olmali (%80)');
 assert.ok(!SOZLESMELER.sporcu.metin.includes('%72'), 'v1 orani (%72) kalmamali');
 
-console.log('OK — 8 kontrol gecti');
+console.log('OK — 10 kontrol gecti');

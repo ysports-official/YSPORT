@@ -25,20 +25,23 @@ OUT = HERE.parent / "ysports-mobile" / "src" / "data" / "legalTexts.js"
 KVKK = HERE / "06_KVKK_Aydinlatma_ve_Acik_Riza.md"
 
 # Rol → kullanıcı sözleşmesi dosyası
+# DİKKAT: anahtarlar RoleSelectScreen.js'teki `key` değerleriyle BİREBİR aynı
+# olmalı. Uyuşmazsa gerekenBelgeler() yedeğe düşer ve kullanıcıya YANLIŞ
+# sözleşme gösterilir. Doğrulayıcı bunu kontrol ediyor.
 ROLE_DOC = {
-    "sporcu":       HERE / "01_Sporcu_Sozlesmesi_v2.md",
-    "kulup":        HERE / "02_Kulup_Sozlesmesi_v2.md",
-    "iltemsilcisi": HERE / "04_Il_Temsilcisi_Sozlesmesi_v2.md",
+    "sporcu":     HERE / "01_Sporcu_Sozlesmesi_v2.md",
+    "kulup":      HERE / "02_Kulup_Sozlesmesi_v2.md",
+    "temsilci":   HERE / "04_Il_Temsilcisi_Sozlesmesi_v2.md",
     # Federasyon için ayrı sözleşme yok; kurum sözleşmesi olarak kulüp metni
     # kullanılıyor. Ayrı metin yazılınca buraya eklenecek.
-    "federasyon":   HERE / "02_Kulup_Sozlesmesi_v2.md",
+    "federasyon": HERE / "02_Kulup_Sozlesmesi_v2.md",
 }
 
 ROLE_ETIKET = {
     "sporcu": "Sporcu Katılım ve Sponsorluk Sözleşmesi",
     "kulup": "Kulüp İşbirliği Sözleşmesi",
     "federasyon": "Kurum İşbirliği Sözleşmesi",
-    "iltemsilcisi": "İl Temsilcisi Sözleşmesi",
+    "temsilci": "İl Temsilcisi Sözleşmesi",
 }
 
 
@@ -79,6 +82,15 @@ def build():
     return belgeler, sozlesmeler
 
 
+ROLE_SCREEN = HERE.parent / "ysports-mobile" / "src" / "screens" / "RoleSelectScreen.js"
+
+
+def roller_uygulamadan():
+    """Rol anahtarlarını UYGULAMADAN oku — burada elle liste tutmak senkron kaybettirir."""
+    src = ROLE_SCREEN.read_text(encoding="utf-8")
+    return re.findall(r"\{\s*key:\s*'([^']+)'", src)
+
+
 def dogrula(belgeler, sozlesmeler):
     hatalar = []
 
@@ -99,9 +111,9 @@ def dogrula(belgeler, sozlesmeler):
             hatalar.append(f"{rol}: markdown başlığı yok, dosya bozuk olabilir")
 
     # 4 rolün hepsi var mı — giriş ekranı bunlara göre çalışıyor
-    for rol in ("sporcu", "kulup", "federasyon", "iltemsilcisi"):
+    for rol in roller_uygulamadan():
         if rol not in sozlesmeler:
-            hatalar.append(f"{rol} rolü için sözleşme yok — o girişte kapı çalışmaz")
+            hatalar.append(f"{rol} rolü için sözleşme yok — o girişte YANLIŞ sözleşme gösterilir")
 
     # v2 kararları metinde gerçekten var mı (yanlışlıkla v1 kopyalanmasın)
     sporcu = sozlesmeler["sporcu"]["metin"]
