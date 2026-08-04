@@ -80,10 +80,31 @@ service cloud.firestore {
           (isAdmin() && request.resource.data.diff(resource.data).affectedKeys()
              .hasOnly(['reviewStatus', 'reviewedBy', 'reviewedAt']));
       }
+      // Sosyal medya gönderileri — sporcunun bildirdiği Instagram/TikTok
+      // bağlantıları. Yönetici inceler; videolardaki desenin aynısı.
+      match /sosyalGonderiler/{gid} {
+        allow read:   if isSelf(uid) || isStaff() || isAdmin();
+        allow create: if isSelf(uid)
+                      && request.resource.data.reviewStatus == 'pending';
+        allow delete: if isSelf(uid);
+        // Sporcu KENDİ gönderisini onaylayamaz — yalnızca yönetici
+        // inceleme alanlarına dokunabilir, bağlantıyı DEĞİŞTİREMEZ.
+        allow update: if isAdmin() && request.resource.data.diff(resource.data)
+                        .affectedKeys().hasOnly(['reviewStatus', 'reviewedBy', 'reviewedAt']);
+      }
+
       match /{sub=**} {
         allow read:  if isSelf(uid) || isStaff();
         allow write: if isSelf(uid);
       }
+    }
+
+    // ─── sosyalGonderiler (KOLEKSİYON GRUBU) — yönetici kuyruğu ─────────
+    // Yukarıdaki alt koleksiyon kuralı collectionGroup sorgusuna BAKMAZ;
+    // videolar'da olduğu gibi ayrı yazılmak zorunda.
+    // Yalnızca yönetici: bu bağlantılar halka açık bir akış beslemiyor.
+    match /{path=**}/sosyalGonderiler/{gid} {
+      allow read: if isAdmin();
     }
 
     // ─── videolar (KOLEKSİYON GRUBU) — Keşfet akışı ─────────────────────

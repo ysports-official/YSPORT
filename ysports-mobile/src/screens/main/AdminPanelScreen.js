@@ -34,6 +34,7 @@ const fmtDate = ts => {
 export default function AdminPanelScreen({ navigation }) {
   const [yetkili, setYetkili] = useState(null);   // null = kontrol ediliyor
   const [videolar, setVideolar] = useState([]);
+  const [gonderiler, setGonderiler] = useState([]);
   const [loading, setLoading] = useState(true);
   const [islem, setIslem] = useState(null);
 
@@ -53,27 +54,36 @@ export default function AdminPanelScreen({ navigation }) {
     })();
   }, [uid]);
 
+  // Bekleyen kayıtları koleksiyon grubundan çeker (videolar / sosyalGonderiler).
+  const bekleyenleriCek = async (grup) => {
+    const snap = await getDocs(query(
+      collectionGroup(db, grup),
+      where('reviewStatus', '==', 'pending'),
+      limit(50),
+    ));
+    return snap.docs
+      .map(d => ({ id: d.id, sporcuUid: d.ref.parent.parent?.id, ref: d.ref, ...d.data() }))
+      .sort((a, b) => (a.createdAt?.toDate?.() ?? 0) - (b.createdAt?.toDate?.() ?? 0));
+  };
+
   const yukle = useCallback(async () => {
     setLoading(true);
-    try {
-      const snap = await getDocs(query(
-        collectionGroup(db, 'videolar'),
-        where('reviewStatus', '==', 'pending'),
-        limit(50),
-      ));
-      setVideolar(snap.docs
-        .map(d => ({ id: d.id, sporcuUid: d.ref.parent.parent?.id, ref: d.ref, ...d.data() }))
-        .sort((a, b) => (a.createdAt?.toDate?.() ?? 0) - (b.createdAt?.toDate?.() ?? 0)));
-    } catch (e) {
-      Alert.alert('Yüklenemedi', e.message);
-    } finally {
-      setLoading(false);
-    }
+    // Biri patlarsa diğeri yine de gelsin — allSettled bilerek seçildi.
+    const [v, g] = await Promise.allSettled([
+      bekleyenleriCek('videolar'),
+      bekleyenleriCek('sosyalGonderiler'),
+    ]);
+    if (v.status === 'fulfilled') setVideolar(v.value);
+    if (g.status === 'fulfilled') setGonderiler(g.value);
+
+    const hata = [v, g].find(r => r.status === 'rejected');
+    if (hata) Alert.alert('Liste eksik yüklendi', hata.reason?.message ?? 'Bilinmeyen hata');
+    setLoading(false);
   }, []);
 
   useEffect(() => { if (yetkili) yukle(); }, [yetkili, yukle]);
 
-  const karar = async (v, durum) => {
+  const karar = async (v, durum, listeyiGuncelle = setVideolar) => {
     setIslem(v.id);
     try {
       await updateDoc(v.ref, {
@@ -81,7 +91,7 @@ export default function AdminPanelScreen({ navigation }) {
         reviewedBy: uid,
         reviewedAt: new Date().toISOString(),
       });
-      setVideolar(prev => prev.filter(x => x.id !== v.id));
+      listeyiGuncelle(prev => prev.filter(x => x.id !== v.id));
     } catch (e) {
       Alert.alert('İşlem başarısız', e.message);
     } finally {
@@ -116,7 +126,7 @@ export default function AdminPanelScreen({ navigation }) {
       <StatusBar barStyle="light-content" backgroundColor={C.bg} />
       <View style={s.topbar}>
         <Text style={s.header}>🛠️ Yönetici Paneli</Text>
-        <Text style={s.sub}>{videolar.length} inceleme bekliyor</Text>
+        <Text style={s.sub}>{videolar.length + gonderiler.length} inceleme bekliyor</Text>
       </View>
 
       <ScrollView contentContainerStyle={s.scroll}>
@@ -170,6 +180,44 @@ export default function AdminPanelScreen({ navigation }) {
                 ])}
               >
                 <Text style={[s.btnText, { color: C.red }]}>Reddet</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        ))}
+
+        {/* ── Sosyal medya gönderileri ──────────────────────────────── */}
+        <Text style={[s.sectionTitle, { marginTop: 28 }]}>SOSYAL MEDYA GÖNDERİLERİ</Text>
+        <Text style={s.sectionSub}>
+          Bağlantıyı açıp gönderide <Text style={{ fontWeight: '800' }}>@ysports</Text> etiketinin
+          gerçekten olduğunu GÖZLE doğrulayın. Otomatik tarama yok: Instagram ve TikTok
+          gönderi içeriğini uygulamalara vermiyor.
+        </Text>
+
+        {loading ? null : gonderiler.length === 0 ? (
+          <Text style={s.bos}>İnceleme bekleyen gönderi yok.</Text>
+        ) : gonderiler.map(g => (
+          <View key={g.id} style={s.kart}>
+            <Text style={s.kartBaslik}>{g.platform === 'tiktok' ? 'TikTok' : 'Instagram'}</Text>
+            <Text style={s.kartMeta}>{fmtDate(g.createdAt)}</Text>
+
+            <TouchableOpacity onPress={() => Linking.openURL(g.url)}>
+              <Text style={s.izle} numberOfLines={2}>🔗 {g.url}</Text>
+            </TouchableOpacity>
+
+            <View style={s.butonlar}>
+              <TouchableOpacity
+                style={[s.btn, { borderColor: C.ok }]}
+                disabled={islem === g.id}
+                onPress={() => karar(g, 'approved', setGonderiler)}
+              >
+                <Text style={[s.btnText, { color: C.ok }]}>Etiket var</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={[s.btn, { borderColor: C.red }]}
+                disabled={islem === g.id}
+                onPress={() => karar(g, 'rejected', setGonderiler)}
+              >
+                <Text style={[s.btnText, { color: C.red }]}>Etiket yok</Text>
               </TouchableOpacity>
             </View>
           </View>

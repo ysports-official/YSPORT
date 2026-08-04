@@ -5,6 +5,8 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { pickVideo, uploadVideo, watchVideos } from '../../services/VideoService';
+import { gonderiBildir, gonderileriIzle } from '../../services/SocialService';
+import { PLATFORM_ADI } from '../../services/sosyalRules';
 
 const fmtDuration = sec =>
   sec == null ? '—' : `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
@@ -46,24 +48,33 @@ export default function MediaCenterScreen({ navigation, route }) {
     }
   };
 
-  const [socialLink,  setSocialLink]  = useState('');
-  const [socialScan,  setSocialScan]  = useState('idle');
-  const [socialResult,setSocialResult]= useState(null);
+  // ── Sosyal medya gönderisi bildirme ──────────────────────────────────
+  // Burada eskiden "AI taraması" vardı ama sonucu Math.random() ile
+  // atılan yazı-turaydı. Instagram/TikTok gönderi içeriğini programatik
+  // olarak vermediği için gerçek bir tarama MÜMKÜN DEĞİL; sahte sonuç
+  // göstermek yerine gönderi yöneticinin incelemesine düşüyor.
+  const [socialLink, setSocialLink] = useState('');
+  const [gonderiyor, setGonderiyor] = useState(false);
+  const [gonderiler, setGonderiler] = useState([]);
 
-  const triggerSocialScan = () => {
-    if (!socialLink.trim()) {
-      Alert.alert('Link Gerekli', 'Lütfen bir Instagram veya TikTok linki girin.');
-      return;
+  useEffect(() => {
+    if (!uid) return;
+    return gonderileriIzle(uid, setGonderiler, err =>
+      Alert.alert('Gönderiler yüklenemedi', err.message));
+  }, [uid]);
+
+  const gonderiyiBildir = async () => {
+    setGonderiyor(true);
+    try {
+      await gonderiBildir(uid, socialLink);
+      setSocialLink('');
+      Alert.alert('Alındı',
+        'Gönderin inceleme kuyruğuna eklendi. Sonucu aşağıdaki listeden takip edebilirsin.');
+    } catch (e) {
+      Alert.alert('Gönderilemedi', e.message);
+    } finally {
+      setGonderiyor(false);
     }
-    setSocialScan('scanning');
-    setSocialResult(null);
-    setTimeout(() => {
-      setSocialScan('done');
-      setSocialResult({
-        ok: Math.random() > 0.3,
-        label: Math.random() > 0.3 ? '✓ @ysports etiketi bulundu' : '✗ Etiket bulunamadı',
-      });
-    }, 3000);
   };
 
   return (
@@ -135,12 +146,12 @@ export default function MediaCenterScreen({ navigation, route }) {
           </TouchableOpacity>
         ))}
 
-        {/* Social Media Validator */}
+        {/* Sosyal medya gönderisi bildirme — otomatik tarama YOK, insan inceler */}
         <View style={s.socialCard}>
           <View style={s.socialHeader}>
             <View style={s.socialTitleRow}>
               <Text style={s.socialIcon}>📱</Text>
-              <Text style={s.socialTitle}>AI Sosyal Medya Doğrulayıcı</Text>
+              <Text style={s.socialTitle}>Sosyal Medya Gönderisi Bildir</Text>
             </View>
             <View style={s.privacyBadge}>
               <Text style={s.privacyText}>Gizlilik Dostu</Text>
@@ -151,6 +162,7 @@ export default function MediaCenterScreen({ navigation, route }) {
             Hesabınızı bağlamanıza gerek yok! Instagram veya TikTok gönderinizde{' '}
             <Text style={{ color: '#818cf8', fontWeight: '700' }}>@ysports</Text>{' '}
             etiketini kullanın, gönderinin açık linkini aşağıya yapıştırın.
+            Gönderiniz bir yetkili tarafından incelenir.
           </Text>
 
           <View style={s.socialInputRow}>
@@ -161,28 +173,33 @@ export default function MediaCenterScreen({ navigation, route }) {
               value={socialLink}
               onChangeText={setSocialLink}
               autoCapitalize="none"
+              autoCorrect={false}
+              keyboardType="url"
             />
-            <TouchableOpacity style={s.socialBtn} onPress={triggerSocialScan}>
-              <Text style={s.socialBtnText}>AI Doğrula</Text>
+            <TouchableOpacity
+              style={[s.socialBtn, (gonderiyor || !socialLink.trim()) && { opacity: 0.5 }]}
+              disabled={gonderiyor || !socialLink.trim()}
+              onPress={gonderiyiBildir}
+            >
+              <Text style={s.socialBtnText}>{gonderiyor ? '…' : 'Gönder'}</Text>
             </TouchableOpacity>
           </View>
 
-          {socialScan === 'scanning' && (
-            <View style={s.socialStatus}>
-              <Text style={s.socialStatusText}>⏳ Taranıyor...</Text>
-              <Text style={s.socialCheck}>⚪ Gönderi açık verileri çekiliyor...</Text>
-              <Text style={s.socialCheck}>⚪ @ysports etiket veya hashtag araması...</Text>
-              <Text style={s.socialCheck}>⚪ Vision AI: Logo & Yüz tanıma...</Text>
-            </View>
-          )}
-
-          {socialScan === 'done' && socialResult && (
-            <View style={[s.socialResult, { borderColor: socialResult.ok ? '#00b97a44' : '#e8454544' }]}>
-              <Text style={[s.socialResultText, { color: socialResult.ok ? '#00b97a' : '#e84545' }]}>
-                {socialResult.label}
-              </Text>
-            </View>
-          )}
+          {gonderiler.map(g => {
+            const bekliyor  = g.reviewStatus === 'pending';
+            const onaylandi = g.reviewStatus === 'approved';
+            const renk = bekliyor ? '#8ba8d4' : onaylandi ? '#00b97a' : '#e84545';
+            return (
+              <View key={g.id} style={[s.socialResult, { borderColor: renk + '44' }]}>
+                <Text style={[s.socialResultText, { color: renk }]}>
+                  {bekliyor  ? '⏳ İnceleniyor'
+                   : onaylandi ? '✓ Onaylandı'
+                   : '✗ Onaylanmadı — @ysports etiketi bulunamadı'}
+                  {'  ·  '}{PLATFORM_ADI[g.platform] || g.platform}
+                </Text>
+              </View>
+            );
+          })}
         </View>
 
       </ScrollView>
