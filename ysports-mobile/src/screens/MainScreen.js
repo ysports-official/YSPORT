@@ -23,6 +23,7 @@ import KulupPanelScreen        from './main/KulupPanelScreen';
 import ScoutListScreen         from './main/ScoutListScreen';
 import PerformansGirisScreen   from './main/PerformansGirisScreen';
 import AdminPanelScreen        from './main/AdminPanelScreen';
+import PanelGezginiScreen      from './main/PanelGezginiScreen';
 // AIScreen lazy loaded — WebView/FileSystem native modülleri startup'ta yüklenmesin
 
 const Tab   = createBottomTabNavigator();
@@ -54,6 +55,7 @@ function HomeStack({ route }) {
       <Stack.Screen name="ScoutList"         component={ScoutListScreen}         />
       <Stack.Screen name="PerformansGiris"   component={PerformansGirisScreen}   />
       <Stack.Screen name="AdminPanel"        component={AdminPanelScreen}        />
+      <Stack.Screen name="PanelGezgini"      component={PanelGezginiScreen}      />
     </Stack.Navigator>
   );
 }

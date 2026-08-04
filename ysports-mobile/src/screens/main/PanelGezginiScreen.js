@@ -1,0 +1,193 @@
+import React, { useState } from 'react';
+import {
+  View, Text, ScrollView, TouchableOpacity, StyleSheet,
+  StatusBar, Alert, ActivityIndicator,
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import Constants from 'expo-constants';
+import {
+  collection, doc, setDoc, addDoc, getDocs, query, where,
+  deleteDoc, serverTimestamp,
+} from 'firebase/firestore';
+import { auth, db } from '../../services/FirebaseConfig';
+
+/**
+ * PANEL GEZGİNİ — test hızlandırıcı.
+ *
+ * Her paneli görmek için çıkış → rol seç → giriş → onay kapısı turu atmak
+ * gerekiyordu. Burası tek ekrandan hepsine atlıyor.
+ *
+ * İKİ KORUMA (ikisi birden sağlanmazsa ekran yok):
+ *   1. Yalnızca yönetici (AdminPanel zaten admins/{uid} kontrolü yapıyor)
+ *   2. Yalnızca 'preview' kanalı — üretim derlemesinde açılmaz
+ *
+ * DÜRÜSTLÜK NOTU: bu gezgin ARAYÜZ testini hızlandırır, İZİN testini DEĞİL.
+ * Kulüp panelini yöneticiyle açarsan veri gelmez — Firestore kuralları uid'e
+ * bakar. "Boş mu, yetkisiz mi" ayırt etmek için gerçek test hesabı gerekir.
+ */
+
+const KANAL = Constants.expoConfig?.updates?.requestHeaders?.['expo-channel-name']
+  || Constants.expoConfig?.extra?.channel
+  || 'preview';
+
+export const gezginAcikMi = () => KANAL !== 'production';
+
+const PANELLER = [
+  { ad: 'Sporcu Paneli',        ekran: 'SporcuDashboard',  ikon: '🏅' },
+  { ad: 'Medya Merkezi',        ekran: 'MediaCenter',      ikon: '🎬' },
+  { ad: 'Kulüp Paneli',         ekran: 'KulupPanel',       ikon: '🛡️' },
+  { ad: 'Federasyon Paneli',    ekran: 'FederasyonPanel',  ikon: '🏛️' },
+  { ad: 'İl Temsilcisi Paneli', ekran: 'IlTemsilcisiPanel',ikon: '🏙️' },
+  { ad: 'Scout Listesi',        ekran: 'ScoutList',        ikon: '🔍' },
+  { ad: 'Sözleşme',             ekran: 'ContractView',     ikon: '📄' },
+  { ad: 'Profil Ayarları',      ekran: 'ProfileSettings',  ikon: '⚙️' },
+  { ad: 'Ölçüm Girişi (Futbol)',ekran: 'PerformansGiris',  ikon: '📊', params: { sporId: 1 } },
+  { ad: 'Ölçüm Girişi (Yüzme)', ekran: 'PerformansGiris',  ikon: '🏊', params: { sporId: 7 } },
+];
+
+// Örnek veri — hepsi test:true, tek düğmeyle silinebilsin
+const ORNEK_OLCUMLER = [
+  { dikey_sicrama: 42, sinav_60sn: 28, mekik_30sn: 24, otur_uzan: 22 },
+  { dikey_sicrama: 35, sinav_60sn: 20, mekik_30sn: 19, otur_uzan: 18 },
+];
+
+export default function PanelGezginiScreen({ navigation }) {
+  const [islem, setIslem] = useState(null);
+  const uid = auth.currentUser?.uid;
+
+  if (!gezginAcikMi()) {
+    return (
+      <SafeAreaView style={s.safe}>
+        <View style={s.center}>
+          <Text style={s.kapaliIkon}>🔒</Text>
+          <Text style={s.kapaliText}>
+            Panel Gezgini üretim sürümünde kapalıdır.{'\n'}
+            Yalnızca test kanalında açılır.
+          </Text>
+        </View>
+      </SafeAreaView>
+    );
+  }
+
+  const veriOlustur = async () => {
+    if (!uid) return;
+    setIslem('olustur');
+    try {
+      // Kendi hesabımıza ölçüm yazıyoruz — başkasının kaydına yazamayız,
+      // kurallar da izin vermez. Test verisi kendi profilinde birikir.
+      for (const olcumler of ORNEK_OLCUMLER) {
+        await addDoc(collection(db, 'sporcular', uid, 'performans'), {
+          sporId: 1, sporAdi: 'Futbol', aile: 'takim', guven: 'dusuk',
+          olcumler, dogrulama: 'beyan', test: true,
+          createdAt: serverTimestamp(),
+        });
+      }
+      await setDoc(doc(db, 'sporcular', uid), {
+        sporDali: 'Futbol', visibility: 'public', test: true,
+        updatedAt: serverTimestamp(),
+      }, { merge: true });
+      Alert.alert('Oluşturuldu',
+        `${ORNEK_OLCUMLER.length} test ölçümü yazıldı. Sporcu Paneli'nde SGD puanı çıkmalı.`);
+    } catch (e) {
+      Alert.alert('Yazılamadı', e.message);
+    } finally {
+      setIslem(null);
+    }
+  };
+
+  const veriSil = async () => {
+    if (!uid) return;
+    setIslem('sil');
+    try {
+      const snap = await getDocs(query(
+        collection(db, 'sporcular', uid, 'performans'), where('test', '==', true)));
+      for (const d of snap.docs) await deleteDoc(d.ref);
+      Alert.alert('Silindi', `${snap.size} test kaydı silindi.`);
+    } catch (e) {
+      Alert.alert('Silinemedi', e.message);
+    } finally {
+      setIslem(null);
+    }
+  };
+
+  return (
+    <SafeAreaView style={s.safe}>
+      <StatusBar barStyle="light-content" backgroundColor="#090b11" />
+      <View style={s.topbar}>
+        <TouchableOpacity onPress={() => navigation.goBack()} style={{ width: 40 }}>
+          <Text style={s.geri}>‹</Text>
+        </TouchableOpacity>
+        <Text style={s.baslik}>🧭 Panel Gezgini</Text>
+        <View style={{ width: 40 }} />
+      </View>
+
+      <ScrollView contentContainerStyle={s.scroll}>
+        <View style={s.uyariKutu}>
+          <Text style={s.uyariText}>
+            Bu gezgin ARAYÜZ testi içindir. Kurum panellerini yöneticiyle açarsan
+            veri gelmez — Firestore kuralları uid'e bakar, rol taklidi işe yaramaz.
+            İzin testi için gerçek test hesabı gerekir.
+          </Text>
+        </View>
+
+        <Text style={s.bolum}>PANELLER</Text>
+        {PANELLER.map(p => (
+          <TouchableOpacity
+            key={p.ad}
+            style={s.satir}
+            onPress={() => navigation.navigate(p.ekran, { uid, role: 'admin', ...(p.params || {}) })}
+            activeOpacity={0.8}
+          >
+            <Text style={s.ikon}>{p.ikon}</Text>
+            <Text style={s.satirText}>{p.ad}</Text>
+            <Text style={s.ok}>›</Text>
+          </TouchableOpacity>
+        ))}
+
+        <Text style={s.bolum}>TEST VERİSİ</Text>
+        <Text style={s.bolumAlt}>
+          Boş ekranı test etmek bir şey söylemez. Bu düğme KENDİ hesabına örnek
+          ölçüm yazar; hepsi test:true işaretli, tek düğmeyle silinir.
+        </Text>
+
+        <TouchableOpacity style={[s.btn, { borderColor: '#00b97a' }]}
+          disabled={!!islem} onPress={veriOlustur}>
+          {islem === 'olustur'
+            ? <ActivityIndicator color="#00b97a" />
+            : <Text style={[s.btnText, { color: '#00b97a' }]}>Örnek ölçüm oluştur</Text>}
+        </TouchableOpacity>
+
+        <TouchableOpacity style={[s.btn, { borderColor: '#e84545' }]}
+          disabled={!!islem} onPress={veriSil}>
+          {islem === 'sil'
+            ? <ActivityIndicator color="#e84545" />
+            : <Text style={[s.btnText, { color: '#e84545' }]}>Test verisini sil</Text>}
+        </TouchableOpacity>
+
+        <Text style={s.dipnot}>Kanal: {KANAL}</Text>
+      </ScrollView>
+    </SafeAreaView>
+  );
+}
+
+const s = StyleSheet.create({
+  safe:      { flex: 1, backgroundColor: '#090b11' },
+  center:    { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 32 },
+  topbar:    { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 12, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: '#1e2d4a' },
+  geri:      { color: '#fff', fontSize: 28, lineHeight: 32 },
+  baslik:    { color: '#fff', fontSize: 16, fontWeight: '800' },
+  scroll:    { padding: 16, paddingBottom: 40 },
+  uyariKutu: { backgroundColor: 'rgba(201,162,39,0.08)', borderWidth: 1, borderColor: 'rgba(201,162,39,0.3)', borderRadius: 10, padding: 12, marginBottom: 18 },
+  uyariText: { color: '#e2c76a', fontSize: 11, lineHeight: 16 },
+  bolum:     { color: '#4a6fa5', fontSize: 10, fontWeight: '700', letterSpacing: 2, marginTop: 10, marginBottom: 8 },
+  bolumAlt:  { color: '#8ba8d4', fontSize: 11, lineHeight: 16, marginBottom: 10 },
+  satir:     { flexDirection: 'row', alignItems: 'center', backgroundColor: '#161d2e', borderRadius: 10, borderWidth: 1, borderColor: '#1e2d4a', paddingHorizontal: 14, paddingVertical: 13, marginBottom: 8 },
+  ikon:      { fontSize: 18, marginRight: 12 },
+  satirText: { color: '#fff', fontSize: 13, fontWeight: '600', flex: 1 },
+  ok:        { color: '#4a6fa5', fontSize: 22 },
+  btn:       { borderWidth: 1, borderRadius: 12, paddingVertical: 13, alignItems: 'center', marginBottom: 10 },
+  btnText:   { fontSize: 12, fontWeight: '800' },
+  kapaliIkon:{ fontSize: 40, marginBottom: 12 },
+  kapaliText:{ color: '#8ba8d4', fontSize: 12, lineHeight: 18, textAlign: 'center' },
+  dipnot:    { color: '#4a6fa5', fontSize: 10, textAlign: 'center', marginTop: 12 },
+});

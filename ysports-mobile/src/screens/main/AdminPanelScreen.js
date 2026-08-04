@@ -9,6 +9,7 @@ import {
   doc, updateDoc, getDoc,
 } from 'firebase/firestore';
 import { auth, db } from '../../services/FirebaseConfig';
+import { gezginAcikMi } from './PanelGezginiScreen';
 
 /**
  * YÖNETİCİ PANELİ — KM'deki desen:
@@ -119,6 +120,13 @@ export default function AdminPanelScreen({ navigation }) {
       </View>
 
       <ScrollView contentContainerStyle={s.scroll}>
+        {/* Test hızlandırıcı — yalnızca test kanalında görünür */}
+        {gezginAcikMi() && (
+          <TouchableOpacity style={s.gezginBtn} onPress={() => navigation.navigate('PanelGezgini')}>
+            <Text style={s.gezginText}>🧭 Panel Gezgini — tüm panellere tek ekrandan</Text>
+          </TouchableOpacity>
+        )}
+
         <Text style={s.sectionTitle}>VİDEO ONAYI</Text>
         <Text style={s.sectionSub}>
           Onaylanan videolar Keşfet'te "ONAYLANDI ✓" rozetiyle görünür.
@@ -182,6 +190,8 @@ const s = StyleSheet.create({
   header:      { color: C.text, fontSize: 18, fontWeight: '800' },
   sub:         { color: C.dim, fontSize: 11 },
   scroll:      { padding: 16, paddingBottom: 40 },
+  gezginBtn:   { backgroundColor: '#1e2d4a', borderRadius: 10, paddingVertical: 12, alignItems: 'center', marginBottom: 16 },
+  gezginText:  { color: '#8ba8d4', fontSize: 12, fontWeight: '700' },
   sectionTitle:{ color: C.dim, fontSize: 10, fontWeight: '700', letterSpacing: 2, marginBottom: 6 },
   sectionSub:  { color: C.text2, fontSize: 11, lineHeight: 16, marginBottom: 14 },
   bos:         { color: C.dim, fontSize: 12, textAlign: 'center', marginVertical: 24 },
