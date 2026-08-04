@@ -7,6 +7,9 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { db } from '../../services/FirebaseConfig';
 import { sporBul, formAlanlari, AILE_ACIKLAMA } from '../../data/sportsCatalog';
+import { collection as coll, getDocs, doc as fdoc, getDoc } from 'firebase/firestore';
+import { sgdHesapla } from '../../services/SgdService';
+import { sgdKaydet } from '../../services/SgdSync';
 
 /**
  * Spor dalına göre değişen performans giriş formu.
@@ -15,6 +18,34 @@ import { sporBul, formAlanlari, AILE_ACIKLAMA } from '../../data/sportsCatalog';
  *
  * Kayıt: sporcular/{uid}/performans/{docId}
  */
+
+/** Tüm performans kayıtlarını okuyup SGD'yi yeniden yazar. */
+async function guncelleSgd(uid) {
+  try {
+    const [perfSnap, userSnap] = await Promise.all([
+      getDocs(coll(db, 'sporcular', uid, 'performans')),
+      getDoc(fdoc(db, 'users', uid)),
+    ]);
+    const sirali = perfSnap.docs
+      .map(d => d.data())
+      .sort((a, b) => (a.createdAt?.toDate?.() ?? 0) - (b.createdAt?.toDate?.() ?? 0));
+    const olcumler = {};
+    for (const d of sirali) {
+      for (const [k, v] of Object.entries(d.olcumler || {})) {
+        if (typeof v === 'number') olcumler[k] = v;
+      }
+    }
+    const u = userSnap.exists() ? userSnap.data() : {};
+    await sgdKaydet(uid, sgdHesapla(olcumler, {
+      yas: Number(u.yas) || 0,
+      cinsiyet: u.cinsiyet,
+      boyCm: Number(u.boyCm) || 0,
+      tahminiEriskinBoyCm: Number(u.tahminiEriskinBoyCm) || 0,
+    }));
+  } catch (e) {
+    console.warn('[SGD guncelleme]', e.message);
+  }
+}
 
 const GUVEN_ETIKET = {
   yuksek: { text: 'Doğrulanabilir veri',      color: '#00b97a' },
@@ -77,6 +108,10 @@ export default function PerformansGirisScreen({ navigation, route }) {
         dogrulama: 'beyan',
         createdAt: serverTimestamp(),
       });
+      // Ölçüm değişti → SGD yeniden hesaplanıp herkese açık kayda yazılır,
+      // yoksa spor dalı listesi eski puanla sıralar.
+      await guncelleSgd(uid);
+
       Alert.alert('Kaydedildi', `${spor.name} ölçümün kaydedildi.`, [
         { text: 'Tamam', onPress: () => navigation.goBack() },
       ]);

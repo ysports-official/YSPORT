@@ -34,7 +34,7 @@ export default function MediaCenterScreen({ navigation, route }) {
       const asset = await pickVideo();
       if (!asset) return;
       setProgress(0);
-      const saved = await uploadVideo(uid, asset, null, setProgress);
+      const saved = await uploadVideo(uid, asset, null, setProgress, route?.params?.adSoyad);
       setProgress(null);
       if (saved.visibility === 'restricted') {
         Alert.alert('Yüklendi',

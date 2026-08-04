@@ -11,6 +11,7 @@ import {
 } from 'firebase/firestore';
 import { getApp } from 'firebase/app';
 import { sgdHesapla, sgdBandi, MIN_TEST } from '../../services/SgdService';
+import { sgdKaydet } from '../../services/SgdSync';
 
 const DB  = () => getFirestore(getApp());
 const BG  = '#090b11';
@@ -143,6 +144,13 @@ export default function SporcuDashboardScreen({ navigation }) {
   });
   const bant   = sgdBandi(sonuc.sgd);
   const sgdCol = bant.renk;
+
+  // Puanı herkese açık kayda yaz — spor dalı listesi buradan sıralıyor.
+  // ponytail: panel her açıldığında bir yazma; kendini onaran en basit yol.
+  useEffect(() => {
+    if (!uid || loading) return;
+    sgdKaydet(uid, sonuc);
+  }, [uid, loading, sonuc.sgd, sonuc.testSayisi]);
 
   return (
     <SafeAreaView style={s.safe}>

@@ -86,6 +86,15 @@ service cloud.firestore {
       allow read: if isAuth() && resource.data.visibility == 'public';
     }
 
+    // ─── bildirimler ────────────────────────────────────────────────────
+    // "yeni video paylaşıldı" akışı. Herkes okur; yalnızca kendi adına yazılır.
+    // Silme kapalı: bildirim geçmişi push açıldığında kaynak olacak.
+    match /bildirimler/{id} {
+      allow read:   if isAuth();
+      allow create: if isAuth() && request.resource.data.sporcuUid == request.auth.uid;
+      allow update, delete: if false;
+    }
+
     // ─── parentalConsents ───────────────────────────────────────────────
     // DOKÜMAN KİMLİĞİ = 8 karakterlik onay anahtarı (31^8 ≈ 8.5x10^11).
     //

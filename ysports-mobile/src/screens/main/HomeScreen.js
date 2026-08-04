@@ -134,7 +134,7 @@ export default function HomeScreen({ navigation, route }) {
         >
           <Text style={s.kesfetIcon}>🔍</Text>
           <View style={{ flex: 1, marginLeft: 14 }}>
-            <Text style={s.kesfetTitle}>Keşfet — Scout Feed</Text>
+            <Text style={s.kesfetTitle}>Scout Feed</Text>
             <Text style={s.kesfetSub}>Sporcuları kaydır, beğen, eşleş</Text>
           </View>
           <View style={s.kesfetBadge}>
@@ -144,14 +144,42 @@ export default function HomeScreen({ navigation, route }) {
         </TouchableOpacity>
         </Animated.View>
 
+        {/* Spor Dalları — dala tıklayınca o daldaki sporcular SGD sırasıyla gelir */}
+        <TouchableOpacity
+          style={[s.aiBtn, { borderColor: '#c9a22744', marginTop: 12 }]}
+          onPress={() => navigation.navigate('Sports')}
+          activeOpacity={0.85}
+        >
+          <Text style={s.aiBtnIcon}>🏆</Text>
+          <View style={{ flex: 1, marginLeft: 12 }}>
+            <Text style={s.aiBtnTitle}>Spor Dalları</Text>
+            <Text style={s.aiBtnSub}>64 branş · dala tıkla, sporcuları SGD sırasıyla gör</Text>
+          </View>
+          <Text style={[s.aiBtnArrow, { color: '#c9a227' }]}>›</Text>
+        </TouchableOpacity>
+
+        {/* Keşfet — sporcuların paylaştığı videolar */}
+        <TouchableOpacity
+          style={[s.aiBtn, { borderColor: '#e8454544', marginTop: 12 }]}
+          onPress={() => navigation.navigate('Kesfet')}
+          activeOpacity={0.85}
+        >
+          <Text style={s.aiBtnIcon}>🔥</Text>
+          <View style={{ flex: 1, marginLeft: 12 }}>
+            <Text style={s.aiBtnTitle}>Keşfet</Text>
+            <Text style={s.aiBtnSub}>Sporcuların paylaştığı videolar</Text>
+          </View>
+          <Text style={[s.aiBtnArrow, { color: '#e84545' }]}>›</Text>
+        </TouchableOpacity>
+
         {/* Hızlı Linkler */}
         <Text style={s.sectionTitle}>HIZLI ERİŞİM</Text>
         <View style={s.quickGrid}>
           {[
-            { icon: '💰', label: 'Piyasa',      tab: 'Market' },
-            { icon: '🔍', label: 'Scout Feed',  tab: 'Scout'  },
             { icon: '🏆', label: 'Spor Dalları',tab: 'Sports' },
-            { icon: '🔴', label: 'Canlı',       tab: 'Live'   },
+            { icon: '🔥', label: 'Keşfet',      tab: 'Kesfet' },
+            { icon: '🔍', label: 'Scout Feed',  tab: 'Scout'  },
+            { icon: '💰', label: 'Piyasa',      tab: 'Market' },
           ].map((item, i) => (
             <TouchableOpacity
               key={i}

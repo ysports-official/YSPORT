@@ -4,7 +4,8 @@ import {
   StatusBar, ActivityIndicator, RefreshControl, Linking, Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { collectionGroup, query, where, getDocs, limit } from 'firebase/firestore';
+import { collectionGroup, collection, query, where, getDocs, limit, onSnapshot } from 'firebase/firestore';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { db } from '../../services/FirebaseConfig';
 
 /**
@@ -36,6 +37,35 @@ export default function KesfetScreen() {
   const [videos,  setVideos]  = useState([]);
   const [loading, setLoading] = useState(true);
   const [error,   setError]   = useState(null);
+  const [yeniler, setYeniler] = useState([]);   // son görülmeden sonra gelen bildirimler
+
+  // "Yeni video paylaşıldı" akışı. Telefon bildirimi için expo-notifications
+  // (yeni APK) ve Cloud Functions (Blaze planı) gerekiyor; ikisi de yok.
+  // O gelene kadar uygulama içinde şerit olarak gösteriliyor.
+  useEffect(() => {
+    let unsub;
+    (async () => {
+      const sonGorulen = Number(await AsyncStorage.getItem('kesfet_son_gorulen')) || 0;
+      unsub = onSnapshot(
+        query(collection(db, 'bildirimler'), where('tur', '==', 'yeni_video'), limit(50)),
+        snap => {
+          const list = snap.docs
+            .map(d => ({ id: d.id, ...d.data() }))
+            .filter(b => (b.createdAt?.toDate?.()?.getTime() ?? 0) > sonGorulen)
+            .sort((a, b) => (b.createdAt?.toDate?.() ?? 0) - (a.createdAt?.toDate?.() ?? 0));
+          setYeniler(list);
+        },
+        () => {},
+      );
+    })();
+    return () => unsub && unsub();
+  }, []);
+
+  const okunduIsaretle = async () => {
+    await AsyncStorage.setItem('kesfet_son_gorulen', String(Date.now()));
+    setYeniler([]);
+    load();
+  };
 
   const load = useCallback(async () => {
     setError(null);
@@ -91,6 +121,16 @@ export default function KesfetScreen() {
         <Text style={s.sub}>{videos.length} video</Text>
       </View>
 
+      {yeniler.length > 0 && (
+        <TouchableOpacity style={s.yeniSerit} onPress={okunduIsaretle} activeOpacity={0.85}>
+          <Text style={s.yeniSeritText}>
+            🆕 {yeniler.length} yeni video
+            {yeniler[0]?.sporcuAdi ? ` · ${yeniler[0].sporcuAdi} paylaştı` : ''}
+          </Text>
+          <Text style={s.yeniSeritAlt}>Görmek için dokun</Text>
+        </TouchableOpacity>
+      )}
+
       {loading ? (
         <View style={s.center}><ActivityIndicator color={C.accent} size="large" /></View>
       ) : error ? (
@@ -132,6 +172,9 @@ const s = StyleSheet.create({
   topbar:    { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: C.bdr },
   header:    { color: C.text, fontSize: 18, fontWeight: '800' },
   sub:       { color: C.dim, fontSize: 11 },
+  yeniSerit:    { backgroundColor: '#1a4fff', paddingHorizontal: 16, paddingVertical: 10 },
+  yeniSeritText:{ color: '#fff', fontSize: 12, fontWeight: '800' },
+  yeniSeritAlt: { color: '#cfe0ff', fontSize: 10, marginTop: 2 },
   center:    { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 32 },
   list:      { padding: 16, gap: 10 },
 

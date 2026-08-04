@@ -45,7 +45,7 @@ export async function pickVideo() {
  * @param onProgress (0-100) yüzde
  * @returns kaydedilen doküman verisi
  */
-export async function uploadVideo(uid, asset, title, onProgress) {
+export async function uploadVideo(uid, asset, title, onProgress, yayinlayanAdi) {
   if (!uid) throw new Error('Oturum bulunamadı.');
 
   // Görünürlük sporcu kaydından gelir — reşit olmayan otomatik 'restricted'
@@ -81,6 +81,28 @@ export async function uploadVideo(uid, asset, title, onProgress) {
     createdAt: serverTimestamp(),
   };
   const created = await addDoc(collection(db, 'sporcular', uid, 'videolar'), data);
+
+  // Herkese açık video → bildirim kaydı. Şu an uygulama içinde "yeni video"
+  // rozetini besliyor; telefon bildirimi için iki şey daha gerekiyor:
+  //   1) expo-notifications (native modül → yeni APK)
+  //   2) Cloud Functions ile dağıtım (Blaze planı gerekiyor, proje Kıvılcım'da)
+  // Kayıt bugünden tutuluyor ki push açıldığında geçmiş kaybolmasın.
+  if (visibility === 'public') {
+    try {
+      await addDoc(collection(db, 'bildirimler'), {
+        tur: 'yeni_video',
+        sporcuUid: uid,
+        sporcuAdi: yayinlayanAdi || 'Bir sporcu',
+        videoId: created.id,
+        videoBaslik: data.title,
+        createdAt: serverTimestamp(),
+      });
+    } catch (e) {
+      // Bildirim yazılamazsa video yine de yüklenmiş sayılır
+      console.warn('[bildirim]', e.message);
+    }
+  }
+
   return { id: created.id, ...data };
 }
 
