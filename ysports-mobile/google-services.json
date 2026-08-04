@@ -7,20 +7,38 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:734566007827:android:da19d79901b6a4599d6be6",
+        "mobilesdk_app_id": "1:734566007827:android:2bf00c157bd86aa49d6be6",
         "android_client_info": {
           "package_name": "com.kaldirimmuhendisi.ysports"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "734566007827-9eaqe8m99jk1hbppgiabrob3p5m0j5jo.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.kaldirimmuhendisi.ysports",
+            "certificate_hash": "e762cc88f6587863f927f6db03334c52b60b18b7"
+          }
+        },
+        {
+          "client_id": "734566007827-og2ggolotdm60oj8hg2m7kjre0rtpndb.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
-          "current_key": "AIzaSyD-6fZ_7ZS3cnS--VGcib_f6n_S2wG5QVw"
+          "current_key": "AIzaSyBTHuvQYLjmIH40UkwzGPbx5eyedp7yTNc"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "734566007827-og2ggolotdm60oj8hg2m7kjre0rtpndb.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }
