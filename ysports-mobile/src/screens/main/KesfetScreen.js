@@ -43,9 +43,17 @@ export default function KesfetScreen() {
   // (yeni APK) ve Cloud Functions (Blaze planı) gerekiyor; ikisi de yok.
   // O gelene kadar uygulama içinde şerit olarak gösteriliyor.
   useEffect(() => {
+    // YARIŞ DURUMU KORUMASI
+    // `unsub` async IIFE içinde atanıyor, temizlik fonksiyonu ise SENKRON
+    // çalışıyor. Kullanıcı AsyncStorage okuması bitmeden sekme değiştirirse
+    // temizlik `unsub` henüz undefined iken çalışır; dinleyici sonradan kurulur
+    // ve BİR DAHA KAPATILMAZ — sekmeye her girişte bir dinleyici daha birikir,
+    // hepsi unmount olmuş bileşene setState çağırır.
     let unsub;
+    let iptal = false;
     (async () => {
       const sonGorulen = Number(await AsyncStorage.getItem('kesfet_son_gorulen')) || 0;
+      if (iptal) return;                  // ekran çoktan kapandı, dinleyici kurma
       unsub = onSnapshot(
         query(collection(db, 'bildirimler'), where('tur', '==', 'yeni_video'), limit(50)),
         snap => {
@@ -58,7 +66,7 @@ export default function KesfetScreen() {
         () => {},
       );
     })();
-    return () => unsub && unsub();
+    return () => { iptal = true; if (unsub) unsub(); };
   }, []);
 
   const okunduIsaretle = async () => {
