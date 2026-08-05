@@ -3367,11 +3367,14 @@ function _onPoseResults(results) {
     // Canlı metrikler
     const elapsed = Math.max((Date.now() - _sessionStart) / 1000, 1);
     const pr = (_punchCount / elapsed).toFixed(1);
-    const forceEst = Math.round(maxSpd * 15);
     const el = id => document.getElementById(id);
     if (el('aiPunchRateDisp')) el('aiPunchRateDisp').textContent = pr;
+    // BAGIL endeks: bilegin bir saniyede kat ettigi yol, yarim ekran
+    // yuksekligine bolunmus hali. m/s DEGIL — kameranin uzakligi degisince
+    // ayni hareket farkli deger uretir.
     if (el('aiSpeedDisp')) el('aiSpeedDisp').textContent = maxSpd.toFixed(1);
-    if (el('aiForceDisp')) el('aiForceDisp').textContent = forceEst;
+    // Uydurma "kuvvet" yerine gercekten sayilabilen sey: sol/sag dagilimi.
+    if (el('aiForceDisp')) el('aiForceDisp').textContent = _punchCountL + '/' + _punchCountR;
   }
 
   _prevLW = lw ? { x: lw.x, y: lw.y } : _prevLW;
@@ -3457,8 +3460,14 @@ function stopAiSession() {
 
   const dur = Math.floor((Date.now() - (_sessionStart || Date.now())) / 1000);
   const avgSpd = _speedSamples > 0 ? (_totalWristSpeed / _speedSamples).toFixed(1) : '0.0';
-  const maxForce = Math.round(_maxWristSpeed * 15);
-  const sgsGain = Math.min(50, Math.floor(_punchCount * 0.5 + _maxWristSpeed * 3));
+  // KUVVET KALDIRILDI. Eskiden Math.round(_maxWristSpeed * 15) degeri
+  // "Kuvvet (kg)" diye gosteriliyordu: hizin 15 ile carpimi. Ne kuvvet ne
+  // kilogram — uydurma. Tek kameradan MUTLAK birim (Newton, kg, m/s)
+  // OLCULEMEZ; kameranin uzakligi ve odak uzunlugu bilinmeden olcek kurulamaz.
+  //
+  // SGS PUANI KALDIRILDI. sgsGain, users/{uid}.sgsPuani alanina yaziliyordu
+  // ama uygulamada o alani OKUYAN hicbir yer yok — gercek puan
+  // sporcular/{uid}.sgdScore (SgdService). Yani "+X SGS" kutlamasi bosunaydi.
   const sport = el('aiSportSelect') ? el('aiSportSelect').value : 'boks';
   const weakSide = (_punchCountL + _punchCountR) > 0
     ? (_punchCountL < _punchCountR ? '⚠️ Zayıf Taraf: Sol el — Sol el vuruşlarını geliştir!' : '⚠️ Zayıf Taraf: Sağ el — Sağ el vuruşlarını geliştir!')
@@ -3466,12 +3475,24 @@ function stopAiSession() {
 
   if (el('resPunchCount')) el('resPunchCount').textContent = _punchCount;
   if (el('resMaxSpeed')) el('resMaxSpeed').textContent = _maxWristSpeed.toFixed(1);
-  if (el('resMaxForce')) el('resMaxForce').textContent = maxForce;
-  if (el('resSgsGain')) el('resSgsGain').textContent = '+' + sgsGain;
+  if (el('resMaxForce')) el('resMaxForce').textContent = '—';
+  if (el('resSgsGain')) el('resSgsGain').textContent = '—';
   if (el('resWeakSide')) el('resWeakSide').textContent = weakSide;
   if (el('aiResultsPanel')) el('aiResultsPanel').style.display = 'block';
 
-  _sessionData = { sport, dur, punchCount: _punchCount, maxSpeed: parseFloat(_maxWristSpeed.toFixed(1)), avgSpeed: parseFloat(avgSpd), maxForce, sgsGain, weakSide, timestamp: new Date().toISOString() };
+  // Kaydedilen alan adlari BIRIMI acikca soyluyor: bunlar BAGIL endekstir,
+  // m/s degildir. Ayni sporcunun kendi seanslarini karsilastirmak icin
+  // anlamlidir; iki farkli sporcuyu ya da iki farkli cekimi karsilastirmaz.
+  _sessionData = {
+    sport, dur,
+    punchCount: _punchCount,
+    maxSpeedIndex: parseFloat(_maxWristSpeed.toFixed(1)),
+    avgSpeedIndex: parseFloat(avgSpd),
+    birim: 'bagil_ekran_orani_sn',   // mutlak birim DEGIL
+    yontem: 'mediapipe_pose_bilek_yer_degistirme',
+    weakSide,
+    timestamp: new Date().toISOString(),
+  };
 }
 
 async function saveAiSession() {
@@ -3483,11 +3504,11 @@ async function saveAiSession() {
   if (!_db)  { t('Veritabanı bağlantısı yok.'); return; }
   try {
     await _db.collection('sporcular').doc(uid).collection('performans').add(_sessionData);
-    const userRef = _db.collection('users').doc(uid);
-    const snap = await userRef.get();
-    const cur = (snap.exists && snap.data().sgsPuani) || 50;
-    await userRef.set({ sgsPuani: Math.min(100, cur + _sessionData.sgsGain) }, { merge: true });
-    t('🏆 Kaydedildi! SGS Puanın +' + _sessionData.sgsGain + ' arttı!');
+    // users/{uid}.sgsPuani yazimi KALDIRILDI: o alani okuyan hicbir ekran yok.
+    // Gercek puan sporcular/{uid}.sgdScore ve SgdService tarafindan, en az
+    // 4 olcumle, cinsiyet/olgunluk normuna gore hesaplaniyor. Buradan puan
+    // sisirmek o hesabi bozardi.
+    t('✅ Seans kaydedildi. Vuruş sayısı ve bağıl hız kendi geçmişinle karşılaştırılır.');
     document.getElementById('aiResultsPanel').style.display = 'none';
     _sessionData = null;
   } catch(err) { t('Kayıt hatası: ' + err.message); }
@@ -3551,11 +3572,11 @@ function fillAiProgress() {
         </div>
         <div style="text-align:center;">
           <div id="aiSpeedDisp" style="font-size:22px;font-weight:900;color:#4ade80;line-height:1;">0.0</div>
-          <div style="font-size:8px;color:var(--muted);margin-top:2px;">Hız (m/s)</div>
+          <div style="font-size:8px;color:var(--muted);margin-top:2px;">Hız endeksi</div>
         </div>
         <div style="text-align:center;">
           <div id="aiForceDisp" style="font-size:22px;font-weight:900;color:var(--pur-light);line-height:1;">0</div>
-          <div style="font-size:8px;color:var(--muted);margin-top:2px;">Kuvvet (kg)</div>
+          <div style="font-size:8px;color:var(--muted);margin-top:2px;">Vuruş (sol/sağ)</div>
         </div>
       </div>
     </div>
@@ -3584,16 +3605,24 @@ function fillAiProgress() {
       </div>
       <div style="background:rgba(255,255,255,0.03);border-radius:10px;padding:10px;text-align:center;">
         <div id="resMaxSpeed" style="font-size:24px;font-weight:900;color:#4ade80;">0.0</div>
-        <div style="font-size:9px;color:var(--muted);">Maks Hız (m/s)</div>
+        <div style="font-size:9px;color:var(--muted);">Maks hız endeksi</div>
       </div>
       <div style="background:rgba(255,255,255,0.03);border-radius:10px;padding:10px;text-align:center;">
-        <div id="resMaxForce" style="font-size:24px;font-weight:900;color:var(--pur-light);">0</div>
-        <div style="font-size:9px;color:var(--muted);">Maks Kuvvet (kg)</div>
+        <div id="resMaxForce" style="font-size:24px;font-weight:900;color:var(--pur-light);">—</div>
+        <div style="font-size:9px;color:var(--muted);">Kuvvet ölçülemez</div>
       </div>
       <div style="background:rgba(255,255,255,0.03);border-radius:10px;padding:10px;text-align:center;">
-        <div id="resSgsGain" style="font-size:24px;font-weight:900;color:var(--blue);">+0</div>
-        <div style="font-size:9px;color:var(--muted);">SGS Puanı Kazanımı</div>
+        <div id="resSgsGain" style="font-size:24px;font-weight:900;color:var(--blue);">—</div>
+        <div style="font-size:9px;color:var(--muted);">SGD ayrı hesaplanır</div>
       </div>
+    </div>
+    <div style="background:rgba(255,255,255,0.03);border-radius:8px;padding:8px 10px;font-size:10px;color:var(--muted);line-height:1.5;margin-bottom:10px;">
+      <b>Bu sayılar ne anlama geliyor?</b> Hız endeksi, bileğinin ekranda kat ettiği
+      yolun saniyeye bölünmüş <b>bağıl</b> değeridir; metre/saniye <b>değildir</b>.
+      Tek kameradan mutlak hız ve kuvvet ölçülemez — kameranın uzaklığı bilinmeden
+      ölçek kurulamaz. Bu yüzden yalnızca <b>kendi seansların</b> birbiriyle
+      karşılaştırılır. Aynı mesafe ve aynı açıdan çekim yaparsan karşılaştırma
+      anlamlı olur.
     </div>
     <div id="resWeakSide" style="background:rgba(232,69,69,0.08);border:1px solid rgba(232,69,69,0.2);border-radius:8px;padding:8px 10px;font-size:10px;color:#f87171;margin-bottom:10px;"></div>
     <button onclick="saveAiSession()" style="width:100%;padding:11px;background:linear-gradient(135deg,var(--green),#059669);border:none;border-radius:12px;color:#fff;font-size:11px;font-weight:800;font-family:inherit;cursor:pointer;">
