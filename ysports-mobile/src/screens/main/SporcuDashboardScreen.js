@@ -119,14 +119,12 @@ export default function SporcuDashboardScreen({ navigation }) {
     }
   }, []);
 
-  if (loading) {
-    return (
-      <SafeAreaView style={s.safe}>
-        <View style={s.center}><ActivityIndicator color="#1a4fff" size="large" /></View>
-      </SafeAreaView>
-    );
-  }
-
+  // ⚠️ TÜM HOOK'LAR ERKEN return'DEN ÖNCE ÇAĞRILMALI.
+  // Bu blok eskiden `if (loading) return ...` satırının ALTINDAydı: ilk
+  // render'da (loading=true) erken çıkıldığı için 10 hook, yükleme bitince
+  // 11 hook çağrılıyordu. React bunu
+  //   "Rendered more hooks than during the previous render"
+  // hatasıyla reddediyor — yani Sporcu Paneli veri gelir gelmez ÇÖKÜYORDU.
   const name    = profile?.displayName || profile?.ad || 'Sporcu';
   const sport   = profile?.sporDali || '';
   const city    = profile?.sehir    || '';
@@ -151,6 +149,14 @@ export default function SporcuDashboardScreen({ navigation }) {
     if (!uid || loading) return;
     sgdKaydet(uid, sonuc);
   }, [uid, loading, sonuc.sgd, sonuc.testSayisi]);
+
+  if (loading) {
+    return (
+      <SafeAreaView style={s.safe}>
+        <View style={s.center}><ActivityIndicator color="#1a4fff" size="large" /></View>
+      </SafeAreaView>
+    );
+  }
 
   return (
     <SafeAreaView style={s.safe}>
