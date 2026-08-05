@@ -212,7 +212,7 @@ export default function MarketScreen({ navigation }) {
         >
           <Text style={s.scoutBannerIcon}>🔍</Text>
           <View style={{ flex: 1, marginLeft: 12 }}>
-            <Text style={s.scoutBannerTitle}>Scout Feed</Text>
+            <Text style={s.scoutBannerTitle}>Yetenek Avı</Text>
             <Text style={s.scoutBannerSub}>Sporcuları kaydır, beğen, eşleş</Text>
           </View>
           <Text style={s.scoutBannerArrow}>›</Text>

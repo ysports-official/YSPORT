@@ -243,7 +243,7 @@ export default function SporcuDashboardScreen({ navigation }) {
               onPress={() => navigation.navigate('Scout')}
               style={[s.outlineBtn, { borderColor: '#1a4fff', marginTop: 8 }]}
             >
-              <Text style={[s.outlineBtnText, { color: '#1a4fff' }]}>Scout Feed'e Git</Text>
+              <Text style={[s.outlineBtnText, { color: '#1a4fff' }]}>Yetenek Avı'na Git</Text>
             </TouchableOpacity>
           </View>
         ) : (
@@ -282,7 +282,7 @@ export default function SporcuDashboardScreen({ navigation }) {
             {matches.map(m => (
               <View key={m.id} style={s.listCard}>
                 <View style={{ flex: 1 }}>
-                  <Text style={s.cardTitle}>{m.scoutAd || m.scoutId || 'Scout'}</Text>
+                  <Text style={s.cardTitle}>{m.scoutAd || m.scoutId || 'Gözlemci'}</Text>
                   <Text style={s.cardSub}>{m.createdAt?.toDate?.()?.toLocaleDateString('tr-TR') || ''}</Text>
                 </View>
                 <View style={{ flexDirection: 'row', gap: 6 }}>

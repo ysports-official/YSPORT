@@ -152,7 +152,7 @@ function AthleteCard({ athlete, style, isTop }) {
       {/* BOTTOM BAND */}
       <View style={[s.bottomBand, { borderTopColor: ac + '44' }]}>
         <View style={s.bandLeft}>
-          <Text style={[s.premText, { color: ac }]}>★ Y SPORTS SCOUT</Text>
+          <Text style={[s.premText, { color: ac }]}>★ Y SPORTS GÖZLEMCİ</Text>
         </View>
         <View style={s.bandRight}>
           <Text style={s.cardNum}>#{(athlete.id || '000000').slice(-6).toUpperCase()}</Text>
@@ -218,7 +218,7 @@ function AthleteModal({ athlete, visible, onClose, onScout, uid }) {
 
           {/* Actions */}
           <TouchableOpacity style={[m.btn, { backgroundColor: C.green }]} onPress={onScout}>
-            <Text style={m.btnText}>💚 Scout Listeme Ekle</Text>
+            <Text style={m.btnText}>💚 Listeme Ekle</Text>
           </TouchableOpacity>
           <TouchableOpacity style={[m.btn, { backgroundColor: C.dim, marginTop: 8 }]} onPress={onClose}>
             <Text style={[m.btnText, { color: C.text2 }]}>Kapat</Text>
@@ -275,7 +275,7 @@ function DoneScreen({ matchCount, passCount, onReset, onViewList }) {
       <Animated.View style={{ transform: [{ scale: scaleAnim }] }}>
         <Text style={s.doneTrophy}>🏆</Text>
       </Animated.View>
-      <Text style={s.doneTitle}>Scout Tamamlandı!</Text>
+      <Text style={s.doneTitle}>Tarama Tamamlandı!</Text>
       <Text style={s.doneSub}>Tüm sporcuları değerlendirdiniz</Text>
       <View style={s.doneStats}>
         <View style={s.doneStatBox}>
@@ -289,7 +289,7 @@ function DoneScreen({ matchCount, passCount, onReset, onViewList }) {
         </View>
       </View>
       <TouchableOpacity style={[s.doneBtn, { backgroundColor: C.green }]} onPress={onViewList}>
-        <Text style={s.doneBtnText}>💚 Scout Listemi Gör</Text>
+        <Text style={s.doneBtnText}>💚 Listemi Gör</Text>
       </TouchableOpacity>
       <TouchableOpacity style={[s.doneBtn, { backgroundColor: C.dim, marginTop: 10 }]} onPress={onReset}>
         <Text style={[s.doneBtnText, { color: C.text2 }]}>🔄 Yeniden Başla</Text>
@@ -534,7 +534,7 @@ export default function ScoutFeedScreen({ navigation }) {
       {/* ── HEADER ── */}
       <View style={s.header}>
         <View>
-          <Text style={s.headerTitle}>🔍 SCOUT FEED</Text>
+          <Text style={s.headerTitle}>🔍 YETENEK AVI</Text>
           <Text style={s.headerSub}>{filterSp === 'Tümü' ? 'Tüm Spor Dalları' : filterSp}</Text>
         </View>
         <View style={s.headerRight}>
@@ -656,7 +656,7 @@ export default function ScoutFeedScreen({ navigation }) {
         athlete={modalAth}
         visible={!!modalAth}
         onClose={() => setModalAth(null)}
-        onScout={() => { saveMatch(modalAth, false); setModalAth(null); Alert.alert('✓', 'Scout listene eklendi!'); }}
+        onScout={() => { saveMatch(modalAth, false); setModalAth(null); Alert.alert('✓', 'Listene eklendi!'); }}
         uid={uid}
       />
 

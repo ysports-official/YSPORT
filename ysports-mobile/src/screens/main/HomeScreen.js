@@ -134,7 +134,7 @@ export default function HomeScreen({ navigation, route }) {
         >
           <Text style={s.kesfetIcon}>🔍</Text>
           <View style={{ flex: 1, marginLeft: 14 }}>
-            <Text style={s.kesfetTitle}>Scout Feed</Text>
+            <Text style={s.kesfetTitle}>Yetenek Avı</Text>
             <Text style={s.kesfetSub}>Sporcuları kaydır, beğen, eşleş</Text>
           </View>
           <View style={s.kesfetBadge}>
@@ -195,7 +195,7 @@ export default function HomeScreen({ navigation, route }) {
           {[
             { icon: '🏆', label: 'Spor Dalları',tab: 'Sports' },
             { icon: '🔥', label: 'Keşfet',      tab: 'Kesfet' },
-            { icon: '🔍', label: 'Scout Feed',  tab: 'Scout'  },
+            { icon: '🔍', label: 'Yetenek Avı', tab: 'Scout'  },
             { icon: '💰', label: 'Piyasa',      tab: 'Market' },
           ].map((item, i) => (
             <TouchableOpacity

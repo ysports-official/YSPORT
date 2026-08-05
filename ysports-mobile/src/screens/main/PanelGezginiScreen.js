@@ -38,7 +38,7 @@ const PANELLER = [
   { ad: 'Kulüp Paneli',         ekran: 'KulupPanel',       ikon: '🛡️' },
   { ad: 'Federasyon Paneli',    ekran: 'FederasyonPanel',  ikon: '🏛️' },
   { ad: 'İl Temsilcisi Paneli', ekran: 'IlTemsilcisiPanel',ikon: '🏙️' },
-  { ad: 'Scout Listesi',        ekran: 'ScoutList',        ikon: '🔍' },
+  { ad: 'Eşleşme Listesi',        ekran: 'ScoutList',        ikon: '🔍' },
   { ad: 'Sözleşme',             ekran: 'ContractView',     ikon: '📄' },
   { ad: 'Profil Ayarları',      ekran: 'ProfileSettings',  ikon: '⚙️' },
   { ad: 'Ölçüm Girişi (Futbol)',ekran: 'PerformansGiris',  ikon: '📊', params: { sporId: 1 } },

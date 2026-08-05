@@ -129,7 +129,7 @@ export default function MainScreen({ route }) {
         name="Scout"
         component={ScoutFeedScreen}
         options={{
-          tabBarLabel: 'Scout Feed',
+          tabBarLabel: 'Yetenek Avı',
           tabBarIcon: ({ focused, color }) => <TabIcon icon="🔍" focused={focused} color={color} />,
         }}
       />
