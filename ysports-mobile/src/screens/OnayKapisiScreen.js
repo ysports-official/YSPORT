@@ -5,6 +5,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { eksikOnaylar, onaylariKaydet } from '../services/ConsentService';
+import { gerekenBelgeler } from '../data/legalTexts';
 
 /**
  * ONAY KAPISI — panele girmeden önce yasal onaylar.
@@ -33,9 +34,24 @@ export default function OnayKapisiScreen({ uid, rol, onTamamlandi }) {
     setLoading(true);
     try {
       const eksik = await eksikOnaylar(uid, rol);
-      setBelgeler(eksik);
+
+      // KİLİTLENME KORUMASI
+      // Bu ekran YALNIZCA App.js "onay eksik" dediği için açılır ve App.js bu
+      // kararı SADECE Firestore anlık görüntüsünden verir. eksikOnaylar ise
+      // sunucu okunamazsa AsyncStorage önbelleğine düşebiliyor. İkisi ayrışırsa
+      // (önbellek "tamam" der, sunucuda kayıt yoktur) liste boş kalıyordu:
+      // ekranda hiç belge yok, düğme `belgeler.length > 0` şartı yüzünden ölü,
+      // onTamamlandi ise App.js'te boş fonksiyon → kullanıcı boş bir ekranda
+      // KALICI olarak kilitleniyor, uygulamaya hiç giremiyordu.
+      //
+      // Çözüm: liste boşsa gereken belgelerin TAMAMINI göster. Kullanıcı
+      // yeniden onaylar, kayıt sunucuya gider, kapı gerçekten kapanır.
+      // Fazladan bir kez onay istemek, uygulamaya hiç girememekten iyidir.
+      setBelgeler(eksik.length > 0 ? eksik : gerekenBelgeler(rol));
       if (eksik.length === 0) onTamamlandi();
     } catch (e) {
+      // Hata durumunda da ekranı boş bırakma — aynı kilitlenme oluşur.
+      setBelgeler(gerekenBelgeler(rol));
       Alert.alert('Yüklenemedi', e.message);
     } finally {
       setLoading(false);
