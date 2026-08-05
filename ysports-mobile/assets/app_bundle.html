@@ -2161,7 +2161,10 @@ const _auth = firebase.auth();
 const _db = firebase.firestore();
 
 let _confirmationResult = null;
-let _gTarget = 'pg4';
+// `let _gTarget` YUKARIDA (Google giris bolumunde) zaten tanimli. Ayni kapsamda
+// ikinci kez `let` ile tanimlamak PARSE ZAMANI SyntaxError'udur ve tarayici o
+// script blogunu HIC calistirmaz — yani bu dosyadaki TUM JavaScript oluydu:
+// AI kamera, Firebase baslatma, sayfa gecisi (pg), hicbiri calismiyordu.
 
 _auth.onAuthStateChanged(async (user) => {
   if (user) {
@@ -3270,7 +3273,12 @@ let _mpLoaded = false;
 let _punchCount = 0, _punchCountL = 0, _punchCountR = 0;
 let _maxWristSpeed = 0, _totalWristSpeed = 0, _speedSamples = 0;
 let _prevLW = null, _prevRW = null, _prevFrameTime = null;
-let _punchCooldown = 0;
+let _punchCooldown = 0;   // kullanılmıyor — bekleme artık ms cinsinden
+// Yumruk beklemesi KARE değil ZAMAN ile ölçülüyor: 30 fps ve 60 fps telefonda
+// aynı sonucu vermesi için. Efektif fps de kaydediliyor, çünkü ölçümün
+// güvenilirliği doğrudan ona bağlı (30 fps'te hızlı hareket kaçar).
+let _sonPunchZamani = 0;
+let _efektifFpsToplam = 0, _efektifFpsOrnek = 0;
 let _sessionStart = null;
 let _sessionData = null;
 
@@ -3339,30 +3347,60 @@ function _onPoseResults(results) {
   // Wrist velocity → punch detection
   const now = performance.now();
   const lw = lms[15], rw = lms[16];
-  if (_prevFrameTime && _prevFrameTime > 0) {
+  // ÖLÇEK: GÖVDE BOYU. Katalog (sports_catalog.json) `eklem_hizi` birimini
+  // "gövde boyu/sn" diye tanımlıyor; kod ise ekran yüksekliğine bölüyordu.
+  // Fark önemli: sporcu kameraya yaklaşınca ekran ölçüsü büyür ve endeks
+  // ŞİŞER — aynı hareket farklı değer üretir. Gövde boyu (omuz-kalça orta
+  // noktaları arası) kameraya uzaklıkla BİRLİKTE ölçeklendiği için oran sabit
+  // kalır. Hâlâ mutlak birim değil, ama artık uzaklıktan bağımsız.
+  const omuzOrtaY = (lms[11] && lms[12]) ? (lms[11].y + lms[12].y) / 2 : null;
+  const kalcaOrtaY = (lms[23] && lms[24]) ? (lms[23].y + lms[24].y) / 2 : null;
+  const govdeBoyu = (omuzOrtaY !== null && kalcaOrtaY !== null)
+    ? Math.abs(kalcaOrtaY - omuzOrtaY) * H
+    : null;
+
+  if (_prevFrameTime && _prevFrameTime > 0 && govdeBoyu && govdeBoyu > 1) {
     const dt = Math.max((now - _prevFrameTime) / 1000, 0.001);
+    _efektifFpsToplam += 1 / dt; _efektifFpsOrnek++;
+
     let speedL = 0, speedR = 0;
     if (_prevLW && lw && lw.visibility > 0.4) {
       const dx = (lw.x - _prevLW.x) * W, dy = (lw.y - _prevLW.y) * H;
-      speedL = Math.sqrt(dx * dx + dy * dy) / (H * 0.5) / dt;
+      speedL = Math.sqrt(dx * dx + dy * dy) / govdeBoyu / dt;
     }
     if (_prevRW && rw && rw.visibility > 0.4) {
       const dx = (rw.x - _prevRW.x) * W, dy = (rw.y - _prevRW.y) * H;
-      speedR = Math.sqrt(dx * dx + dy * dy) / (H * 0.5) / dt;
+      speedR = Math.sqrt(dx * dx + dy * dy) / govdeBoyu / dt;
     }
     const maxSpd = Math.max(speedL, speedR);
     if (maxSpd > 0.1) { _totalWristSpeed += maxSpd; _speedSamples++; }
     if (maxSpd > _maxWristSpeed) _maxWristSpeed = maxSpd;
 
-    // Punch: hız eşiği aşılınca sayım
-    if (_punchCooldown <= 0 && maxSpd > 2.5) {
+    // UZANMA KOŞULU: yumruk, kolun gövdeden UZAKLAŞMASIDIR. Eskiden yalnızca
+    // hız eşiğine bakılıyordu, bu yüzden kolu yana sallamak da "yumruk"
+    // sayılıyordu. Artık bilek, omuza göre en az bir gövde boyunun %55'i
+    // kadar uzaklaşmış olmalı.
+    const uzanma = (bilek, omuz) => {
+      if (!bilek || !omuz || bilek.visibility < 0.4) return 0;
+      const dx = (bilek.x - omuz.x) * W, dy = (bilek.y - omuz.y) * H;
+      return Math.sqrt(dx * dx + dy * dy) / govdeBoyu;
+    };
+    const uzandiL = uzanma(lw, lms[11]) > 0.55;
+    const uzandiR = uzanma(rw, lms[12]) > 0.55;
+
+    // BEKLEME SÜRESİ KARE DEĞİL MİLİSANİYE. Eskiden `_punchCooldown = 8` kare
+    // idi: 30 fps telefonda 266 ms, 60 fps telefonda 133 ms. Yani aynı sporcu
+    // farklı telefonda farklı yumruk sayısı alıyordu. Artık fps'ten bağımsız.
+    const PUNCH_BEKLEME_MS = 250;
+    const hizliMi = maxSpd > 2.5;
+    const uzandiMi = (speedL >= speedR) ? uzandiL : uzandiR;
+    if (now - _sonPunchZamani > PUNCH_BEKLEME_MS && hizliMi && uzandiMi) {
       _punchCount++;
       if (speedL > speedR) _punchCountL++; else _punchCountR++;
-      _punchCooldown = 8;
+      _sonPunchZamani = now;
       const flash = document.getElementById('aiPunchFlash');
       if (flash) { flash.style.display = 'block'; setTimeout(() => { flash.style.display = 'none'; }, 110); }
     }
-    if (_punchCooldown > 0) _punchCooldown--;
 
     // Canlı metrikler
     const elapsed = Math.max((Date.now() - _sessionStart) / 1000, 1);
@@ -3392,6 +3430,7 @@ async function startAiSession() {
 
   _punchCount = _punchCountL = _punchCountR = 0;
   _maxWristSpeed = _totalWristSpeed = _speedSamples = _punchCooldown = 0;
+  _sonPunchZamani = _efektifFpsToplam = _efektifFpsOrnek = 0;
   _prevLW = _prevRW = _prevFrameTime = null;
 
   try {
@@ -3488,8 +3527,13 @@ function stopAiSession() {
     punchCount: _punchCount,
     maxSpeedIndex: parseFloat(_maxWristSpeed.toFixed(1)),
     avgSpeedIndex: parseFloat(avgSpd),
-    birim: 'bagil_ekran_orani_sn',   // mutlak birim DEGIL
+    birim: 'govde_boyu_sn',          // katalogdaki `eklem_hizi` birimi; mutlak DEGIL
     yontem: 'mediapipe_pose_bilek_yer_degistirme',
+    // Efektif kare hizi olcumun guvenilirligini belirler: 30 fps'te hizli
+    // hareketler kacar. Kaydedilmezse iki seansin neden farkli ciktigi
+    // sonradan anlasilamaz.
+    efektifFps: _efektifFpsOrnek > 0
+      ? Math.round(_efektifFpsToplam / _efektifFpsOrnek) : null,
     weakSide,
     timestamp: new Date().toISOString(),
   };
