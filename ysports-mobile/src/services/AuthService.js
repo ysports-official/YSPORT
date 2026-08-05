@@ -138,12 +138,39 @@ export async function signUp({ email, password, fullName, birthDate, role, paren
   try { await updateProfile(user, { displayName: fullName }); } catch (_) {}
   try { await sendEmailVerification(user); } catch (_) {}
 
+  return hesapProfiliniAc({
+    uid: user.uid, email: user.email, fullName, birthDate, role, parentEmail,
+  });
+}
+
+/**
+ * Yaşa bağlı hesap kaydını açar: users/, rol koleksiyonu ve gerekiyorsa
+ * veli onay kaydı.
+ *
+ * signUp DIŞINDA da çağrılır: Google ile giren yeni kullanıcının doğum
+ * tarihi yoktur, onu topladıktan sonra buradan geçer. İki yol da AYNI
+ * fonksiyondan geçsin diye ayrıldı — küçük/veli mantığı kopyalanırsa
+ * yollardan biri sessizce kapıyı atlar (Google girişinde tam bu oldu).
+ *
+ * @returns {Promise<{uid, minor, consentToken: string|null}>}
+ */
+export async function hesapProfiliniAc({ uid, email, fullName, birthDate, role, parentEmail }) {
+  const age = ageFromBirthDate(birthDate);
+  if (age === null) throw new Error('Doğum tarihi geçersiz.');
+  if (age < MIN_AGE) {
+    throw new Error(`Y SPORTS ${MIN_AGE} yaşından küçükler için uygun değildir.`);
+  }
+  const minor = age < 18;
+  if (minor && !parentEmail) {
+    throw new Error('18 yaşından küçükler için veli e-postası zorunludur.');
+  }
+
   const consentToken = minor ? generateConsentToken() : null;
 
   // users/{uid} — tek kaynak
-  await setDoc(doc(db, 'users', user.uid), {
-    uid: user.uid,
-    email: user.email,
+  await setDoc(doc(db, 'users', uid), {
+    uid,
+    email,
     fullName,
     role,
     birthDate,
@@ -171,8 +198,8 @@ export async function signUp({ email, password, fullName, birthDate, role, paren
     temsilci:   'ilTemsilcileri',  // 'temsilciler' DEĞİL
   };
   if (cols[role]) {
-    await setDoc(doc(db, cols[role], user.uid), {
-      uid: user.uid, fullName, isMinor: minor,
+    await setDoc(doc(db, cols[role], uid), {
+      uid, fullName, isMinor: minor,
       visibility: minor ? 'restricted' : 'public',
       updatedAt: serverTimestamp(),
     }, { merge: true });
@@ -184,10 +211,10 @@ export async function signUp({ email, password, fullName, birthDate, role, paren
   // kalmadan sıkı tutulabilir.
   if (minor) {
     await setDoc(doc(db, 'parentalConsents', consentToken), {
-      uid: user.uid,
+      uid,
       role,                                   // kanıt kaydı hangi sözleşmeyi yazacağını buradan bilir
       athleteName: fullName,
-      athleteEmail: user.email,
+      athleteEmail: email,
       birthDate,
       parentEmail: parentEmail.trim().toLowerCase(),
       status: 'pending',
@@ -200,7 +227,7 @@ export async function signUp({ email, password, fullName, birthDate, role, paren
     }, { merge: true });
   }
 
-  return { uid: user.uid, minor, consentToken };
+  return { uid, minor, consentToken };
 }
 
 /**
@@ -266,8 +293,18 @@ export async function getUserProfile(uid) {
  */
 export function isAccountActive(profile) {
   if (!profile) return false;
+  // Yaşı BİLİNMEYEN hesap yetişkin sayılmaz. Google ile giren yeni kullanıcının
+  // doğum tarihi yoktur; `isMinor` undefined olduğu için buradan 'true' dönüyor
+  // ve 14 yaşındaki biri veli onayı kapısını tamamen atlayarak uygulamaya
+  // giriyordu. Yaş bilgisi yoksa hesap AKTİF DEĞİL — profilini tamamlamalı.
+  if (!yasBilgisiVar(profile)) return false;
   if (!profile.isMinor) return true;
   return profile.consentStatus === 'approved';
+}
+
+/** Hesabın yaş bilgisi var mı? Yoksa doğum tarihi sorulmalıdır. */
+export function yasBilgisiVar(profile) {
+  return !!profile && ageFromBirthDate(profile.birthDate) !== null;
 }
 
 /* ── Veli onayı (veli kendi cihazından çağırır) ──────────────── */

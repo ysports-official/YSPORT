@@ -9,7 +9,7 @@ import { onAuthStateChanged } from 'firebase/auth';
 import { doc, onSnapshot } from 'firebase/firestore';
 
 import { auth, db } from './src/services/FirebaseConfig';
-import { isAccountActive } from './src/services/AuthService';
+import { isAccountActive, yasBilgisiVar } from './src/services/AuthService';
 
 import SplashScreen         from './src/screens/SplashScreen';
 import RoleSelectScreen     from './src/screens/RoleSelectScreen';
@@ -20,6 +20,7 @@ import ConsentPendingScreen from './src/screens/ConsentPendingScreen';
 import OnayKapisiScreen from './src/screens/OnayKapisiScreen';
 import { gerekenBelgeler } from './src/data/legalTexts';
 import ParentConsentScreen  from './src/screens/ParentConsentScreen';
+import ProfilTamamlaScreen  from './src/screens/ProfilTamamlaScreen';
 
 const Stack = createStackNavigator();
 
@@ -82,14 +83,22 @@ export default function App() {
   // Bu kapı App seviyesindedir — ekran içi navigasyonla atlanamaz.
   // (Önceki sürümde giriş yapan kullanıcı için navigatörde yalnızca "Main" vardı;
   //  kayıt olan bir çocuk doğrudan uygulamaya düşüyordu.)
-  const consentBlocked = !!user && !!profile && !isAccountActive(profile);
+  // YAŞ KAPISI — veli onayı kapısından ÖNCE gelir.
+  // Google ile giren yeni kullanıcının doğum tarihi yoktur (Google yaş vermez).
+  // Yaş bilinmeden küçük olup olmadığı da bilinemez, yani veli onayı kapısı hiç
+  // çalışmaz. Bu yüzden yaş bilgisi gelene kadar başka hiçbir ekran gösterilmez.
+  // profile === null (users kaydı hiç yok) da buraya düşer: bu durumda da hesap
+  // hakkında hiçbir şey bilmiyoruz, doğrudan Main'e bırakmak yanlış olur.
+  const yasBilgisiEksik = !!user && !yasBilgisiVar(profile);
+
+  const consentBlocked = !!user && !!profile && !yasBilgisiEksik && !isAccountActive(profile);
 
   // Yasal onay kapısı (KVKK aydınlatma + açık rıza + kullanıcı sözleşmesi).
   // Profildeki `consents` metnin İÇERİK ÖZETİNİ tutar; metin değişince
   // sürüm değişir ve kapı kendiliğinden yeniden açılır.
   // Dört rolde de çalışır; gösterilen sözleşme role göre değişir.
   const rol = profile?.role || 'sporcu';
-  const yasalOnayEksik = !!user && !!profile && !consentBlocked &&
+  const yasalOnayEksik = !!user && !!profile && !yasBilgisiEksik && !consentBlocked &&
     gerekenBelgeler(rol).some(b => profile?.consents?.[b.anahtar]?.surum !== b.surum);
 
   return (
@@ -99,7 +108,20 @@ export default function App() {
         <NavigationContainer>
           <Stack.Navigator screenOptions={{ headerShown: false, animationEnabled: true }}>
             {user ? (
-              consentBlocked ? (
+              yasBilgisiEksik ? (
+                <Stack.Screen name="ProfilTamamla">
+                  {() => (
+                    <ProfilTamamlaScreen
+                      uid={user.uid}
+                      profile={profile}
+                      // profile null olabilir; e-posta ve ad için oturumdaki
+                      // kullanıcı her zaman elimizde.
+                      email={user.email}
+                      displayName={user.displayName}
+                    />
+                  )}
+                </Stack.Screen>
+              ) : consentBlocked ? (
                 <Stack.Screen
                   name="ConsentPending"
                   component={ConsentPendingScreen}
