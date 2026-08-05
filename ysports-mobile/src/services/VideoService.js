@@ -15,7 +15,7 @@ import {
   collection, addDoc, getDoc, doc, query, orderBy, onSnapshot, serverTimestamp,
 } from 'firebase/firestore';
 import { storage, db } from './FirebaseConfig';
-import { validateAsset } from './videoRules';
+import { validateAsset, dosyaUzantisi, icerikTuru } from './videoRules';
 
 /** Galeriden video seçtirir. İptal edilirse null döner. */
 export async function pickVideo() {
@@ -54,13 +54,16 @@ export async function uploadVideo(uid, asset, title, onProgress, yayinlayanAdi) 
     ? 'public'
     : 'restricted';
 
-  const ext  = (asset.uri.split('.').pop() || 'mp4').split('?')[0].toLowerCase();
+  // Uzantı çıkarımı videoRules'ta ve test ediliyor: URI'de nokta yoksa eski
+  // kod TÜM URI'yi uzantı sanıyordu ve yola '/' girince storage.rules'taki
+  // videos/{uid}/{file} kalıbı eşleşmediği için yükleme reddediliyordu.
+  const ext  = dosyaUzantisi(asset.uri);
   const path = `videos/${uid}/${Date.now()}.${ext}`;
 
   // RN'de dosyayı blob'a çevirmenin tek yolu fetch
   const blob = await (await fetch(asset.uri)).blob();
 
-  const task = uploadBytesResumable(ref(storage, path), blob, { contentType: `video/${ext}` });
+  const task = uploadBytesResumable(ref(storage, path), blob, { contentType: icerikTuru(ext) });
   await new Promise((resolve, reject) => {
     task.on('state_changed',
       s => onProgress?.(Math.round((s.bytesTransferred / s.totalBytes) * 100)),
