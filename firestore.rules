@@ -145,15 +145,66 @@ service cloud.firestore {
     // Anahtar tahmin edilemez, e-posta ikinci doğrulama katmanıdır.
     //
     // Veli anonim oturumla gelir; bu yüzden get/update auth yeterlidir.
+    // SÜRE KURALLARI — tek kaynak consentRules.js:
+    //   JETON_GECERLILIK_SAAT = 72   → expiresAt alanı, SUNUCU saatiyle denetlenir
+    //   CAYMA_SURESI_SAAT     = 24   → onaydan sonra gerekçesiz geri alma penceresi
+    // Bu iki sayı orada değişirse BURASI DA değişmeli.
     match /parentalConsents/{token} {
+      // Onay anahtarı hâlâ geçerli mi? expiresAt YOKSA geçersiz sayılır —
+      // süresiz jeton bırakmaktansa yeniden anahtar ürettirmek doğrudur.
+      // (İstemci expiresAt'ı ileri atabilir ama bu yalnızca KENDİ hesabını
+      //  etkiler; başkasının jetonunu uzatamaz, çünkü create tek seferliktir.)
+      function jetonGecerli() {
+        return 'expiresAt' in resource.data
+            && request.time < resource.data.expiresAt;
+      }
+
+      // Kanıt kaydı: onay anında YAZILIR, sonra DEĞİŞTİRİLEMEZ.
+      function kanitYazildi() {
+        return 'consentProof' in request.resource.data
+            && 'jetonKimligi'   in request.resource.data.consentProof
+            && 'metinSurumleri' in request.resource.data.consentProof
+            && 'onayZamani'     in request.resource.data.consentProof
+            && request.resource.data.consentProof.jetonKimligi == token;
+      }
+      function kanitDegismedi() {
+        return !('consentProof' in resource.data)
+            || request.resource.data.consentProof == resource.data.consentProof;
+      }
+
+      // 1) ONAY: yalnızca pending → approved, SÜRESİ DOLMAMIŞ jetonla ve
+      //    kanıt kaydı YAZILARAK. Kanıtsız onay kabul edilmez.
+      function onayVerme() {
+        return resource.data.status == 'pending'
+            && request.resource.data.status == 'approved'
+            && request.resource.data.uid == resource.data.uid
+            && jetonGecerli()
+            && kanitYazildi();
+      }
+
+      // 2) CAYMA: approved → revoked, onaydan sonraki 24 saat içinde.
+      //    Kanıt kaydına DOKUNULAMAZ — onayın verilmiş olduğu gerçeği silinmez,
+      //    yalnızca durumu 'revoked' olur.
+      function cayma() {
+        return resource.data.status == 'approved'
+            && request.resource.data.status == 'revoked'
+            && request.resource.data.uid == resource.data.uid
+            && 'approvedAt' in resource.data
+            && request.time < resource.data.approvedAt + duration.value(24, 'h')
+            && kanitDegismedi();
+      }
+
       allow get:    if isAuth();
       allow list:   if false;              // ← koleksiyon taraması YASAK
-      allow create: if isAuth();           // kayıt sırasında sporcu oluşturur
-      // Yalnızca 'pending' durumundaki bir onay onaylanabilir.
-      // Onaylanmış bir kayıt geri çevrilemez, silinemez.
-      allow update: if isAuth()
-                    && resource.data.status == 'pending'
-                    && request.resource.data.uid == resource.data.uid;
+      // Kayıt sırasında sporcu oluşturur. Son kullanma tarihi ZORUNLU,
+      // kanıt alanı oluşturma anında YASAK (kanıt yalnızca onayla doğar).
+      allow create: if isAuth()
+                    && request.resource.data.status == 'pending'
+                    && 'expiresAt' in request.resource.data
+                    && !('consentProof' in request.resource.data);
+      // Başka hiçbir güncelleme yolu yok: onaylanmış kayıt 24 saat sonra
+      // dondurulur, silinemez.
+      allow update: if isAuth() && (onayVerme() || cayma());
       allow delete: if false;
     }
 

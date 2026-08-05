@@ -14,7 +14,8 @@ import {
   KeyboardAvoidingView, Platform, ActivityIndicator, Alert, StatusBar,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { submitParentalConsent } from '../services/AuthService';
+import { submitParentalConsent, withdrawParentalConsent } from '../services/AuthService';
+import { CAYMA_SURESI_SAAT, kalanSureMetni } from '../services/consentRules';
 
 export default function ParentConsentScreen({ navigation }) {
   const [athleteEmail, setAthleteEmail] = useState('');
@@ -42,7 +43,7 @@ export default function ParentConsentScreen({ navigation }) {
     if (!canSubmit) return;
     setBusy(true); setErr('');
     try {
-      const { already } = await submitParentalConsent({
+      const { already, cayma } = await submitParentalConsent({
         consentToken: token, athleteEmail, parentName, parentTc,
         permissions: {
           katilim: pKatilim,
@@ -53,17 +54,59 @@ export default function ParentConsentScreen({ navigation }) {
           sponsorluk: pSponsor,
         },
       });
+      const caymaAcik = !!cayma?.acik;
+      const dugmeler = [
+        { text: 'Tamam', onPress: () => navigation.goBack() },
+      ];
+      if (caymaAcik) {
+        dugmeler.unshift({ text: 'Onayımı geri al', style: 'destructive', onPress: geriAl });
+      }
+
       Alert.alert(
         already ? 'Zaten onaylanmış' : 'Onay tamamlandı ✓',
         already
-          ? 'Bu hesap daha önce onaylanmış.'
-          : 'Çocuğunuzun hesabı aktifleşti. Onayınızı istediğiniz zaman geri alabilirsiniz.',
-        [{ text: 'Tamam', onPress: () => navigation.goBack() }],
+          ? (caymaAcik
+              ? `Bu hesap daha önce onaylanmış. Geri alma süreniz sürüyor `
+                + `(kalan: ${kalanSureMetni(cayma.kalanMs)}).`
+              : 'Bu hesap daha önce onaylanmış.')
+          : `Çocuğunuzun hesabı aktifleşti.\n\nBu onayı önümüzdeki ${CAYMA_SURESI_SAAT} saat `
+            + 'içinde bu ekrandan hiçbir gerekçe göstermeden geri alabilirsiniz. Sonrasında '
+            + 'geri alma talebiniz destek@ysports.com.tr üzerinden karşılanır.',
+        dugmeler,
       );
+      setBusy(false);
     } catch (e) {
       setErr(e.message || 'Onay tamamlanamadı.');
       setBusy(false);
     }
+  };
+
+  /** 24 saatlik cayma — veli aynı anahtar + e-posta ile onayını geri alır. */
+  const geriAl = () => {
+    Alert.alert(
+      'Onayı geri al',
+      'Onayınızı geri alırsanız çocuğunuzun hesabı yeniden kısıtlanır ve içerik '
+      + 'paylaşamaz. Emin misiniz?',
+      [
+        { text: 'Vazgeç', style: 'cancel' },
+        {
+          text: 'Evet, geri al',
+          style: 'destructive',
+          onPress: async () => {
+            setBusy(true); setErr('');
+            try {
+              await withdrawParentalConsent({ consentToken: token, athleteEmail });
+              Alert.alert('Onay geri alındı', 'Çocuğunuzun hesabı yeniden kısıtlandı.',
+                [{ text: 'Tamam', onPress: () => navigation.goBack() }]);
+            } catch (e) {
+              setErr(e.message || 'Geri alınamadı.');
+            } finally {
+              setBusy(false);
+            }
+          },
+        },
+      ],
+    );
   };
 
   return (
@@ -160,6 +203,18 @@ export default function ParentConsentScreen({ navigation }) {
             <Text style={s.hint}>Devam etmek için ilk iki izin zorunludur.</Text>
           )}
 
+          <Text style={s.hint}>
+            Onayınızı verdikten sonraki {CAYMA_SURESI_SAAT} saat içinde, hiçbir gerekçe
+            göstermeden aşağıdaki bağlantıdan geri alabilirsiniz.
+          </Text>
+          <TouchableOpacity
+            onPress={geriAl}
+            disabled={busy || token.trim().length !== 8 || !athleteEmail.includes('@')}
+            style={{ paddingVertical: 14, alignItems: 'center' }}
+          >
+            <Text style={s.geriAlText}>Daha önce verdiğim onayı geri almak istiyorum</Text>
+          </TouchableOpacity>
+
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>
@@ -211,6 +266,7 @@ const s = StyleSheet.create({
   promiseItem:  { color: '#8ba8d4', fontSize: 12, lineHeight: 18 },
 
   err: { color: '#e84545', fontSize: 13, marginTop: 16 },
+  geriAlText: { color: '#e84545', fontSize: 12.5, fontWeight: '700', textDecorationLine: 'underline' },
 
   btn:     { backgroundColor: '#1a4fff', borderRadius: 14, paddingVertical: 17, alignItems: 'center', marginTop: 22 },
   btnText: { color: '#fff', fontSize: 16, fontWeight: '800' },

@@ -13,9 +13,12 @@ import {
   ActivityIndicator, Alert, StatusBar,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { doc, onSnapshot, getDoc, updateDoc, serverTimestamp } from 'firebase/firestore';
+import { doc, onSnapshot, getDoc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { db } from '../services/FirebaseConfig';
-import { signOut } from '../services/AuthService';
+import { signOut, onayJetonunuYenile } from '../services/AuthService';
+import {
+  jetonDurumu, kalanSureMetni, JETON_GECERLILIK_SAAT, CAYMA_SURESI_SAAT,
+} from '../services/consentRules';
 
 export default function ConsentPendingScreen({ route, navigation }) {
   const uid          = route?.params?.uid;
@@ -25,6 +28,8 @@ export default function ConsentPendingScreen({ route, navigation }) {
   const [code, setCode]       = useState(tokenParam);
   const [parentEmail, setPE]  = useState(profileParam.parentEmail || '');
   const [loading, setLoading] = useState(!tokenParam);
+  const [durum, setDurum]     = useState(null);   // jetonDurumu sonucu
+  const [yenileniyor, setYenileniyor] = useState(false);
 
   // Onay kodu kayıt anında üretiliyor; ekrana parametreyle gelmediyse Firestore'dan oku
   useEffect(() => {
@@ -57,18 +62,44 @@ export default function ConsentPendingScreen({ route, navigation }) {
       doc(db, 'parentalConsents', code),
       async (snap) => {
         if (!snap.exists()) return;
-        if (snap.data().status !== 'approved') return;
+        const d = snap.data();
+        setDurum(jetonDurumu(d));
+
+        // Veli 24 saatlik pencerede caymışsa kapı GERİ KAPANMALI.
+        const yeniDurum =
+          d.status === 'approved' ? 'approved' :
+          d.status === 'revoked'  ? 'revoked'  : null;
+        if (!yeniDurum) return;
+
         try {
-          await updateDoc(doc(db, 'users', uid), {
-            consentStatus: 'approved',
+          await setDoc(doc(db, 'users', uid), {
+            consentStatus: yeniDurum,
+            ...(yeniDurum === 'revoked' ? { visibility: 'restricted' } : {}),
             updatedAt: serverTimestamp(),
-          });
+          }, { merge: true });
         } catch (e) { console.warn('consent self-update:', e.message); }
       },
       (e) => console.warn('consent watch:', e.message),
     );
     return unsub;
   }, [uid, code]);
+
+  const jetonYenile = async () => {
+    setYenileniyor(true);
+    try {
+      const yeni = await onayJetonunuYenile(uid);
+      setCode(yeni);
+      setDurum(null);
+      Alert.alert('Yeni anahtar hazır', 'Yeni onay anahtarını velinle paylaş.');
+    } catch (e) {
+      Alert.alert('Yenilenemedi', e.message);
+    } finally {
+      setYenileniyor(false);
+    }
+  };
+
+  const suresiDoldu = durum && !durum.gecerli &&
+    (durum.sebep === 'suresi_doldu' || durum.sebep === 'tarih_yok');
 
   return (
     <SafeAreaView style={s.safe}>
@@ -85,10 +116,32 @@ export default function ConsentPendingScreen({ route, navigation }) {
         {loading ? (
           <ActivityIndicator color="#1a4fff" size="large" style={{ marginVertical: 30 }} />
         ) : (
-          <View style={s.codeBox}>
+          <View style={[s.codeBox, suresiDoldu && s.codeBoxDead]}>
             <Text style={s.codeLabel}>ONAY ANAHTARI</Text>
-            <Text style={s.code}>{code || '————————'}</Text>
-            <Text style={s.codeHint}>Bu kodu velinle paylaş</Text>
+            <Text style={[s.code, suresiDoldu && s.codeDead]}>{code || '————————'}</Text>
+            {suresiDoldu ? (
+              <>
+                <Text style={s.expired}>Bu anahtarın süresi doldu.</Text>
+                <TouchableOpacity
+                  style={s.renewBtn}
+                  onPress={jetonYenile}
+                  disabled={yenileniyor}
+                >
+                  {yenileniyor
+                    ? <ActivityIndicator color="#fff" />
+                    : <Text style={s.renewText}>Yeni anahtar oluştur</Text>}
+                </TouchableOpacity>
+              </>
+            ) : (
+              <>
+                <Text style={s.codeHint}>Bu kodu velinle paylaş</Text>
+                <Text style={s.codeHint}>
+                  {durum?.gecerli
+                    ? `Kalan süre: ${kalanSureMetni(durum.kalanMs)}`
+                    : `${JETON_GECERLILIK_SAAT} saat geçerlidir`}
+                </Text>
+              </>
+            )}
           </View>
         )}
 
@@ -98,6 +151,11 @@ export default function ConsentPendingScreen({ route, navigation }) {
           <Step n="2" t={'Giriş ekranında "Veliyim, çocuğumun hesabını onaylayacağım" seçsin'} />
           <Step n="3" t={"Senin e-postanı ve yukarıdaki 8 karakterli anahtarı girsin"} />
           <Step n="4" t="İzinleri okuyup onaylasın — bitti" />
+          <Text style={s.stepText}>
+            Anahtar {JETON_GECERLILIK_SAAT} saat geçerlidir. Süresi dolarsa bu ekrandan
+            yenisini oluşturabilirsin. Velin onayını verdikten sonraki {CAYMA_SURESI_SAAT} saat
+            içinde hiçbir gerekçe göstermeden geri alabilir.
+          </Text>
         </View>
 
         <View style={s.note}>
@@ -158,6 +216,12 @@ const s = StyleSheet.create({
   codeLabel: { color: '#4a6fa5', fontSize: 11, fontWeight: '800', letterSpacing: 1.5 },
   code:      { color: '#1a4fff', fontSize: 32, fontWeight: '900', letterSpacing: 4, marginVertical: 8 },
   codeHint:  { color: '#4a6fa5', fontSize: 12 },
+
+  codeBoxDead: { borderColor: '#e8454555' },
+  codeDead:    { color: '#4a6fa5', textDecorationLine: 'line-through' },
+  expired:     { color: '#e84545', fontSize: 12.5, fontWeight: '700', marginBottom: 12 },
+  renewBtn:    { backgroundColor: '#1a4fff', borderRadius: 12, paddingVertical: 12, paddingHorizontal: 22 },
+  renewText:   { color: '#fff', fontSize: 13, fontWeight: '800' },
 
   steps:      { gap: 12, marginBottom: 24 },
   stepsTitle: { color: '#fff', fontSize: 15, fontWeight: '800', marginBottom: 4 },

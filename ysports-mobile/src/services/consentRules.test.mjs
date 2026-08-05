@@ -1,6 +1,11 @@
 // node src/services/ConsentService.test.mjs
 import assert from 'node:assert';
-import { eksikHesapla } from './consentRules.js';
+import {
+  eksikHesapla, zamanaCevir, jetonBitisZamani, jetonDurumu, caymaDurumu,
+  kalanSureMetni, onayKaniti,
+  JETON_GECERLILIK_MS, JETON_GECERLILIK_SAAT, CAYMA_SURESI_MS, CAYMA_SURESI_SAAT,
+  ONAY_KANALI,
+} from './consentRules.js';
 import { gerekenBelgeler, BELGELER, SOZLESMELER } from '../data/legalTexts.js';
 
 // Roller elle yazilmaz — legalTexts'ten gelir, boylece anahtar degisirse
@@ -75,4 +80,121 @@ assert.notStrictEqual(BELGELER.aydinlatma.surum, BELGELER.acik_riza.surum);
 assert.ok(SOZLESMELER.sporcu.metin.includes('%80'), 'sporcu sozlesmesi v2 olmali (%80)');
 assert.ok(!SOZLESMELER.sporcu.metin.includes('%72'), 'v1 orani (%72) kalmamali');
 
-console.log('OK — 15 kontrol gecti');
+/* ═══════════════════════════════════════════════════════════════════
+   VELİ ONAYI — SÜRE + KANIT KURALLARI
+   ═══════════════════════════════════════════════════════════════════ */
+
+const T0  = Date.UTC(2026, 7, 4, 12, 0, 0);   // sabit "şimdi"
+const SAAT = 3600e3;
+
+// 9) Sabitler beklenen degerde ve firestore.rules ile ayni olmali
+assert.strictEqual(JETON_GECERLILIK_SAAT, 72, 'jeton suresi 72 saat olmali');
+assert.strictEqual(CAYMA_SURESI_SAAT, 24, 'cayma penceresi 24 saat olmali');
+assert.strictEqual(JETON_GECERLILIK_MS, 72 * SAAT);
+assert.strictEqual(CAYMA_SURESI_MS, 24 * SAAT);
+
+// 10) zamanaCevir — Firestore Timestamp / Date / ISO / ms / cop
+assert.strictEqual(zamanaCevir(T0), T0, 'ms aynen gecmeli');
+assert.strictEqual(zamanaCevir(new Date(T0)), T0, 'Date cevrilmeli');
+assert.strictEqual(zamanaCevir(new Date(T0).toISOString()), T0, 'ISO cevrilmeli');
+assert.strictEqual(zamanaCevir({ toMillis: () => T0 }), T0, 'Firestore Timestamp cevrilmeli');
+assert.strictEqual(zamanaCevir({ seconds: T0 / 1000 }), T0, 'duz Timestamp nesnesi cevrilmeli');
+assert.strictEqual(zamanaCevir(null), null);
+assert.strictEqual(zamanaCevir(undefined), null);
+assert.strictEqual(zamanaCevir('sacma'), null, 'cozulemeyen tarih null olmali (uydurma URETME)');
+assert.strictEqual(zamanaCevir(new Date('sacma')), null);
+
+// 11) jetonBitisZamani — expiresAt oncelikli, yoksa createdAt+72s, ikisi de yoksa null
+assert.strictEqual(jetonBitisZamani({ expiresAt: T0 + 5 * SAAT }), T0 + 5 * SAAT);
+assert.strictEqual(jetonBitisZamani({ createdAt: T0 }), T0 + JETON_GECERLILIK_MS);
+assert.strictEqual(
+  jetonBitisZamani({ createdAt: T0, expiresAt: T0 + SAAT }), T0 + SAAT,
+  'expiresAt yaziliysa createdAt hesabini EZMELI');
+assert.strictEqual(jetonBitisZamani({}), null, 'tarihsiz kayit acik uclu KALMAMALI');
+assert.strictEqual(jetonBitisZamani(null), null);
+
+// 12) EN KRİTİK: SURESİ GECMİS JETON REDDEDİLMELİ
+const bekleyen = { status: 'pending', createdAt: T0, expiresAt: T0 + JETON_GECERLILIK_MS };
+assert.strictEqual(jetonDurumu(bekleyen, T0).gecerli, true, 'taze jeton kabul edilmeli');
+assert.strictEqual(jetonDurumu(bekleyen, T0 + 71 * SAAT).gecerli, true, '71. saatte hala gecerli');
+assert.strictEqual(jetonDurumu(bekleyen, T0 + 72 * SAAT).gecerli, false, '72. saatte TAM SINIRDA gecersiz');
+assert.strictEqual(jetonDurumu(bekleyen, T0 + 72 * SAAT).sebep, 'suresi_doldu');
+assert.strictEqual(jetonDurumu(bekleyen, T0 + 500 * SAAT).sebep, 'suresi_doldu');
+assert.strictEqual(jetonDurumu(bekleyen, T0).kalanMs, JETON_GECERLILIK_MS);
+
+// expiresAt yoksa createdAt uzerinden yine 72 saat sinirlanmali (eski kayitlar)
+const eskiKayit = { status: 'pending', createdAt: T0 };
+assert.strictEqual(jetonDurumu(eskiKayit, T0 + 71 * SAAT).gecerli, true);
+assert.strictEqual(jetonDurumu(eskiKayit, T0 + 73 * SAAT).gecerli, false,
+  'expiresAt olmayan eski kayit da SURESIZ olmamali');
+
+// Tarihi hic olmayan kayit gecerli SAYILMAMALI (guvenli taraf)
+assert.strictEqual(jetonDurumu({ status: 'pending' }, T0).sebep, 'tarih_yok');
+assert.strictEqual(jetonDurumu(null, T0).sebep, 'kayit_yok');
+
+// Durum kontrolleri sure kontrolunden once gelmeli
+assert.strictEqual(jetonDurumu({ ...bekleyen, status: 'approved' }, T0).sebep, 'zaten_onayli');
+assert.strictEqual(jetonDurumu({ ...bekleyen, status: 'revoked' }, T0).sebep, 'geri_alindi');
+
+// 13) 24 SAATLİK CAYMA PENCERESİ
+const onayli = { status: 'approved', approvedAt: T0 };
+assert.strictEqual(caymaDurumu(onayli, T0).acik, true, 'onay aninda pencere acik');
+assert.strictEqual(caymaDurumu(onayli, T0 + 23 * SAAT).acik, true, '23. saatte hala acik');
+assert.strictEqual(caymaDurumu(onayli, T0 + 24 * SAAT).acik, false, '24. saatte TAM SINIRDA kapali');
+assert.strictEqual(caymaDurumu(onayli, T0 + 25 * SAAT).acik, false);
+assert.strictEqual(caymaDurumu(onayli, T0).kalanMs, CAYMA_SURESI_MS);
+assert.strictEqual(caymaDurumu(onayli, T0).bitisMs, T0 + CAYMA_SURESI_MS);
+// Onaylanmamis kayitta pencere ACILMAZ
+assert.strictEqual(caymaDurumu(bekleyen, T0).acik, false, 'pending kayitta cayma penceresi yok');
+assert.strictEqual(caymaDurumu({ status: 'revoked', approvedAt: T0 }, T0).acik, false);
+assert.strictEqual(caymaDurumu({ status: 'approved' }, T0).acik, false,
+  'approvedAt yoksa pencere acilmamali');
+assert.strictEqual(caymaDurumu(null, T0).acik, false);
+// Firestore Timestamp bicimiyle de calismali (gercek okumada bu gelir)
+assert.strictEqual(
+  caymaDurumu({ status: 'approved', approvedAt: { toMillis: () => T0 } }, T0 + SAAT).acik, true,
+  'Firestore Timestamp ile de cayma hesaplanmali');
+
+// 14) kalanSureMetni
+assert.strictEqual(kalanSureMetni(45 * 60e3), '45 dakika');
+assert.strictEqual(kalanSureMetni(5 * SAAT), '5 saat');
+assert.strictEqual(kalanSureMetni(50 * SAAT), '2 gün 2 saat');
+assert.strictEqual(kalanSureMetni(48 * SAAT), '2 gün');
+assert.strictEqual(kalanSureMetni(0), 'süresi doldu');
+assert.strictEqual(kalanSureMetni(-5), 'süresi doldu');
+
+// 15) KANIT KAYDI
+const kanit = onayKaniti({ token: 'ABCD2345', rol: 'sporcu' });
+assert.strictEqual(kanit.jetonKimligi, 'ABCD2345', 'jeton kimligi kanitta olmali');
+assert.strictEqual(kanit.rol, 'sporcu');
+assert.strictEqual(kanit.kanal, ONAY_KANALI, 'kanal kaydedilmeli');
+assert.deepStrictEqual(
+  Object.keys(kanit.metinSurumleri).sort(),
+  ['acik_riza', 'aydinlatma', 'sozlesme'],
+  'uc metnin de surumu kanitta olmali');
+assert.strictEqual(kanit.metinSurumleri.sozlesme, SOZLESMELER.sporcu.surum,
+  'kanittaki sozlesme surumu GERCEK sporcu sozlesmesi olmali');
+assert.match(kanit.kuralSurumu, /jeton72s-cayma24s/, 'hangi sure kurallariyla onaylandigi yazmali');
+
+// Kanit KİŞİSEL VERİ TOPLAMAMALI — IP / cihaz parmak izi / konum YOK
+const kanitAnahtarlari = Object.keys(kanit).join(' ').toLowerCase();
+for (const yasak of ['ip', 'device', 'cihaz', 'useragent', 'fingerprint', 'konum', 'location']) {
+  assert.ok(!kanitAnahtarlari.includes(yasak), `kanitta '${yasak}' alani OLMAMALI (veri minimizasyonu)`);
+}
+
+// 16) Rolu taninmayan / sozlesmesiz kayit icin kanit YAZILMAZ — sporcuya DUSMEZ
+assert.throws(() => onayKaniti({ token: 'ABCD2345', rol: 'admin' }), /sözleşme metni tanımlı değil/,
+  'sozlesmesiz rol icin kanit yazilmamali');
+assert.throws(() => onayKaniti({ token: 'ABCD2345', rol: 'uydurma_rol' }), /sözleşme metni tanımlı değil/,
+  'taninmayan rol SPORCU sozlesmesine DUSMEMELI');
+assert.throws(() => onayKaniti({ token: 'ABCD2345', rol: undefined }), /sözleşme metni tanımlı değil/);
+assert.throws(() => onayKaniti({ token: '', rol: 'sporcu' }), /onay anahtarı gerekli/);
+
+// 17) Kulup/temsilci rolu icin kanit kendi sozlesmesini yazar
+for (const rol of SOZLESMELI) {
+  const k = onayKaniti({ token: 'ZZZZ9999', rol });
+  assert.strictEqual(k.metinSurumleri.sozlesme, SOZLESMELER[rol].surum,
+    `${rol}: kanit kendi sozlesme surumunu tasimali`);
+}
+
+console.log('OK — 15 + 9 (veli onayi sure/kanit) kontrol gecti');

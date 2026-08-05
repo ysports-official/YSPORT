@@ -35,6 +35,10 @@ import {
   serverTimestamp, limit,
 } from 'firebase/firestore';
 import { auth, db } from './FirebaseConfig';
+import {
+  JETON_GECERLILIK_MS, JETON_GECERLILIK_SAAT, CAYMA_SURESI_SAAT,
+  jetonDurumu, caymaDurumu, onayKaniti,
+} from './consentRules';
 
 /* ── Yaş hesabı ──────────────────────────────────────────────── */
 
@@ -181,16 +185,56 @@ export async function signUp({ email, password, fullName, birthDate, role, paren
   if (minor) {
     await setDoc(doc(db, 'parentalConsents', consentToken), {
       uid: user.uid,
+      role,                                   // kanıt kaydı hangi sözleşmeyi yazacağını buradan bilir
       athleteName: fullName,
       athleteEmail: user.email,
       birthDate,
       parentEmail: parentEmail.trim().toLowerCase(),
       status: 'pending',
       createdAt: serverTimestamp(),
-    });
+      // SON KULLANMA — süresiz geçerli anahtar bırakılmaz.
+      // serverTimestamp() üzerinde aritmetik yapılamadığı için istemci saatiyle
+      // yazılır; asıl denetim firestore.rules'ta request.time (SUNUCU saati) ile
+      // yapılır. İstemcinin bunu ileri atması yalnızca KENDİ hesabını etkiler.
+      expiresAt: new Date(Date.now() + JETON_GECERLILIK_MS),
+    }, { merge: true });
   }
 
   return { uid: user.uid, minor, consentToken };
+}
+
+/**
+ * Süresi dolmuş onay anahtarının yerine yenisini üretir.
+ * Eski doküman DEĞİŞTİRİLMEZ (kanıt zinciri bozulmasın); yeni bir doküman açılır
+ * ve users kaydı yeni anahtarı gösterir.
+ */
+export async function onayJetonunuYenile(uid) {
+  const snap = await getDoc(doc(db, 'users', uid));
+  if (!snap.exists()) throw new Error('Hesap kaydı bulunamadı.');
+  const p = snap.data();
+  if (!p.isMinor) throw new Error('Bu hesap için veli onayı gerekmiyor.');
+  if (p.consentStatus === 'approved') throw new Error('Hesap zaten onaylanmış.');
+
+  const yeni = generateConsentToken();
+  await setDoc(doc(db, 'parentalConsents', yeni), {
+    uid,
+    role: p.role,
+    athleteName: p.fullName,
+    athleteEmail: p.email,
+    birthDate: p.birthDate,
+    parentEmail: p.parentEmail,
+    status: 'pending',
+    createdAt: serverTimestamp(),
+    expiresAt: new Date(Date.now() + JETON_GECERLILIK_MS),
+    oncekiJeton: p.consentToken || null,
+  }, { merge: true });
+
+  await setDoc(doc(db, 'users', uid), {
+    consentToken: yeni,
+    updatedAt: serverTimestamp(),
+  }, { merge: true });
+
+  return yeni;
 }
 
 /* ── Giriş ───────────────────────────────────────────────────── */
@@ -249,37 +293,108 @@ export async function submitParentalConsent({ consentToken, athleteEmail, parent
   if (!cSnap.exists()) throw new Error('Onay anahtarı bulunamadı. Kodu kontrol edin.');
 
   const c = cSnap.data();
-  if (c.status === 'approved') return { uid: c.uid, already: true };
-  if (c.status === 'revoked') throw new Error('Bu onay daha önce geri alınmış.');
 
   // İkinci doğrulama: veli çocuğun e-postasını da bilmeli.
   // Anahtar tek başına yeterli değil — omuz üstünden okunma riskine karşı.
+  // SIRA ÖNEMLİ: e-posta kontrolü durum kontrollerinden ÖNCE yapılır, yoksa
+  // anahtarı ele geçiren biri e-postayı bilmeden durum bilgisi sızdırabilir.
   const mail = String(athleteEmail || '').trim().toLowerCase();
   if (mail !== String(c.athleteEmail || '').toLowerCase()) {
     throw new Error('E-posta, bu onay anahtarına ait sporcuyla eşleşmiyor.');
   }
 
-  await updateDoc(cRef, {
+  // Zaten onaylıysa: cayma penceresi açıksa veliye geri alma imkânı bildirilir.
+  if (c.status === 'approved') {
+    const cayma = caymaDurumu(c);
+    return { uid: c.uid, already: true, cayma };
+  }
+
+  const durum = jetonDurumu(c);
+  if (!durum.gecerli) throw new Error(jetonHataMesaji(durum.sebep));
+
+  // KANIT KAYDI — sonradan değiştirilemez (firestore.rules koruyor).
+  // Rol dokümandan gelir; tanınmıyorsa onayKaniti HATA verir, sporcu
+  // sözleşmesine geri DÜŞMEZ.
+  const kanit = {
+    ...onayKaniti({ token, rol: c.role }),
+    onayZamani: serverTimestamp(),          // SUNUCU saati — istemci saatine güvenilmez
+  };
+
+  await setDoc(cRef, {
     status: 'approved',
     parentName,
     parentTc: parentTc || null,
     permissions: permissions || {},
     approvedAt: serverTimestamp(),
-  });
+    consentProof: kanit,
+  }, { merge: true });
 
   // NOT: users/{uid} kaydını VELİ GÜNCELLEMEZ.
   // Sıkı kurallarda bir kullanıcı başkasının kaydını yazamaz. Bunun yerine
   // ÇOCUĞUN uygulaması bu dokümanı dinler ve onay görünce KENDİ kaydını
   // günceller (bkz. ConsentPendingScreen). Böylece kurallar dar kalır.
-  return { uid: c.uid, already: false };
+  return { uid: c.uid, already: false, cayma: { acik: true, kalanMs: null, bitisMs: null } };
 }
 
-/** Veli onayını geri alır — sözleşme gereği her zaman mümkün. */
-export async function revokeParentalConsent(uid) {
-  await updateDoc(doc(db, 'parentalConsents', uid), {
+function jetonHataMesaji(sebep) {
+  switch (sebep) {
+    case 'suresi_doldu':
+      return `Bu onay anahtarının süresi doldu (${JETON_GECERLILIK_SAAT} saat geçerlidir). `
+           + 'Çocuğunuz bekleme ekranından yeni anahtar oluşturabilir.';
+    case 'geri_alindi':  return 'Bu onay daha önce geri alınmış.';
+    case 'tarih_yok':    return 'Onay anahtarı doğrulanamadı. Çocuğunuz yeni anahtar oluşturmalı.';
+    default:             return 'Onay anahtarı geçerli değil.';
+  }
+}
+
+/**
+ * Veli onayını geri alır — 24 saatlik cayma penceresinde veli kendi cihazından,
+ * sonrasında sporcu/yönetici tarafından yapılır.
+ *
+ * DÜZELTME: eskiden `parentalConsents/{uid}` yazıyordu; doküman kimliği UID DEĞİL
+ * ONAY ANAHTARIDIR (3 Ağu 2026 tasarımı). Yani geri alma hiçbir zaman çalışmıyordu.
+ */
+export async function revokeParentalConsent({ uid, consentToken }) {
+  const token = String(consentToken || '').trim().toUpperCase();
+  if (token.length !== 8) throw new Error('Geri alma için onay anahtarı gerekli.');
+
+  await setDoc(doc(db, 'parentalConsents', token), {
     status: 'revoked', revokedAt: serverTimestamp(),
-  });
-  await updateDoc(doc(db, 'users', uid), {
-    consentStatus: 'revoked', visibility: 'restricted', updatedAt: serverTimestamp(),
-  });
+  }, { merge: true });
+
+  // Kendi kaydı değilse kurallar reddeder; veli caydığında çocuğun uygulaması
+  // dinlediği için kendi kaydını kendisi günceller (bkz. ConsentPendingScreen).
+  if (uid && auth.currentUser?.uid === uid) {
+    await setDoc(doc(db, 'users', uid), {
+      consentStatus: 'revoked', visibility: 'restricted', updatedAt: serverTimestamp(),
+    }, { merge: true });
+  }
+}
+
+/** Veli, cayma penceresi içinde onayını geri alır (anahtar + e-posta ile). */
+export async function withdrawParentalConsent({ consentToken, athleteEmail }) {
+  if (!auth.currentUser) await signInAnonymously(auth);
+
+  const token = String(consentToken || '').trim().toUpperCase();
+  if (token.length !== 8) throw new Error('Onay anahtarı 8 karakter olmalı.');
+
+  const cRef = doc(db, 'parentalConsents', token);
+  const snap = await getDoc(cRef);
+  if (!snap.exists()) throw new Error('Onay anahtarı bulunamadı.');
+  const c = snap.data();
+
+  const mail = String(athleteEmail || '').trim().toLowerCase();
+  if (mail !== String(c.athleteEmail || '').toLowerCase()) {
+    throw new Error('E-posta, bu onay anahtarına ait sporcuyla eşleşmiyor.');
+  }
+
+  const cayma = caymaDurumu(c);
+  if (!cayma.acik) {
+    throw new Error(
+      `${CAYMA_SURESI_SAAT} saatlik geri alma süresi doldu. Onayı kaldırmak için `
+      + 'destek@ysports.com.tr adresine yazın.');
+  }
+
+  await setDoc(cRef, { status: 'revoked', revokedAt: serverTimestamp() }, { merge: true });
+  return { uid: c.uid };
 }
