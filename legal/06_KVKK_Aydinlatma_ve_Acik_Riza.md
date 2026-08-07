@@ -60,9 +60,16 @@ din/etnik köken, tam adres, okul adresi, GPS koordinatı.
 | Ödeme kuruluşu / banka | Ödeme bilgileri | Sözleşmenin ifası |
 | Bulut altyapı sağlayıcısı | Teknik barındırma | Veri işleyen sözleşmesi |
 
-**Yurt dışına aktarım:** Bulut altyapısı yurt dışında bulunuyorsa aktarım, KVKK m.9
+**Yurt dışına aktarım:** Bulut altyapısı yurt dışında bulunduğundan aktarım, KVKK m.9
 uyarınca yeterlilik kararı, standart sözleşme veya açık rıza dayanağıyla yapılır.
-Mevcut durum: barındırma bölgesi **europe-west3 (Frankfurt)**.
+
+**Mevcut durum:** Veritabanı barındırma bölgesi **`eur3` — Google Cloud Firestore
+Avrupa çoklu bölgesi**. Bu değer 7 Ağustos 2026'da doğrudan Firestore yönetim
+arayüzünden doğrulanmıştır; kişisel veriler Avrupa'da barındırılmaktadır.
+
+> **Not:** Firestore'da barındırma bölgesi, veritabanı oluşturulduktan sonra
+> **değiştirilemez**. Bölge değişikliği ancak yeni bir veritabanı kurulup verinin
+> taşınmasıyla mümkündür; böyle bir durumda bu metin güncellenir.
 
 ## 5. SAKLAMA SÜRELERİ
 

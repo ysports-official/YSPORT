@@ -4,7 +4,7 @@ import {
   eksikHesapla, zamanaCevir, jetonBitisZamani, jetonDurumu, caymaDurumu,
   kalanSureMetni, onayKaniti,
   JETON_GECERLILIK_MS, JETON_GECERLILIK_SAAT, CAYMA_SURESI_MS, CAYMA_SURESI_SAAT,
-  ONAY_KANALI,
+  ONAY_KANALI, veliEpostasiAyriMi, epostaSadelestir,
 } from './consentRules.js';
 import { gerekenBelgeler, BELGELER, SOZLESMELER, RIZALAR, ACIK_RIZA_SURUMU } from '../data/legalTexts.js';
 
@@ -223,3 +223,33 @@ for (const rol of SOZLESMELI) {
 }
 
 console.log('OK — 15 + 9 (veli onayi sure/kanit) kontrol gecti');
+
+// ── 16) VELİ E-POSTASI SPORCUNUNKİYLE AYNI OLAMAZ ──────────────────────
+// Onay anahtarı çocuğun ekranında görünüyor; çocuk veli alanına kendi ikinci
+// adresini yazarsa onayı KENDİ KENDİNE verir ve koruma tamamen delinir.
+assert.equal(veliEpostasiAyriMi('veli@x.com', 'cocuk@x.com').ok, true);
+assert.equal(veliEpostasiAyriMi('cocuk@x.com', 'cocuk@x.com').ok, false, 'aynı adres reddedilmeli');
+assert.equal(veliEpostasiAyriMi('  COCUK@X.com ', 'cocuk@x.com').ok, false,
+  'büyük/küçük harf ve boşluk aynı sayılmalı');
+
+// Gmail hileleri: +etiket ve nokta AYNI kutuya düşer
+assert.equal(veliEpostasiAyriMi('cocuk+veli@gmail.com', 'cocuk@gmail.com').ok, false,
+  '+etiket hilesi engellenmelı');
+assert.equal(veliEpostasiAyriMi('c.o.c.u.k@gmail.com', 'cocuk@gmail.com').ok, false,
+  'gmail noktaları yok sayar');
+assert.equal(veliEpostasiAyriMi('cocuk+veli@googlemail.com', 'cocuk@googlemail.com').ok, false);
+
+// Gmail DIŞINDA nokta anlamlıdır — yanlışlıkla engellemeyelim
+assert.equal(veliEpostasiAyriMi('c.o.cuk@sirket.com', 'cocuk@sirket.com').ok, true,
+  'gmail olmayan alanda nokta anlamlı');
+
+// Geçersiz girdi
+assert.equal(veliEpostasiAyriMi('', 'cocuk@x.com').ok, false);
+assert.equal(veliEpostasiAyriMi('duzyazi', 'cocuk@x.com').ok, false);
+assert.equal(veliEpostasiAyriMi(null, 'cocuk@x.com').ok, false);
+
+// Sporcunun adresi bilinmiyorsa akış ENGELLENMEZ (karşılaştırma yapılamaz)
+assert.equal(veliEpostasiAyriMi('veli@x.com', null).ok, true);
+assert.equal(veliEpostasiAyriMi('veli@x.com', '').ok, true);
+
+console.log('OK — veli e-postasi ayriligi: 13 kontrol gecti');

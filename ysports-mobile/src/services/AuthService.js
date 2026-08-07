@@ -40,7 +40,7 @@ import {
 } from './yasKurallari';
 import {
   JETON_GECERLILIK_MS, JETON_GECERLILIK_SAAT, CAYMA_SURESI_SAAT,
-  jetonDurumu, caymaDurumu, onayKaniti,
+  jetonDurumu, caymaDurumu, onayKaniti, veliEpostasiAyriMi,
 } from './consentRules';
 
 /* ── Yaş hesabı ──────────────────────────────────────────────── */
@@ -143,9 +143,13 @@ export async function signUp({ email, password, fullName, birthDate, role, paren
     throw new Error(`Y SPORTS ${MUTLAK_ALT_YAS} yaşından küçükler için uygun değildir.`);
   }
   const ulkeKodu = ulkeKoduNormalize(ulke);
-  if (veliOnayiGerekli(age, ulkeKodu) && !parentEmail) {
-    throw new Error(
-      `${rizaYasi(ulkeKodu)} yaşından küçükler için veli e-postası zorunludur.`);
+  if (veliOnayiGerekli(age, ulkeKodu)) {
+    if (!parentEmail) {
+      throw new Error(
+        `${rizaYasi(ulkeKodu)} yaşından küçükler için veli e-postası zorunludur.`);
+    }
+    const ayri = veliEpostasiAyriMi(parentEmail, email);
+    if (!ayri.ok) throw new Error(ayri.hata);
   }
 
   const cred = await createUserWithEmailAndPassword(auth, email.trim().toLowerCase(), password);
@@ -183,9 +187,16 @@ export async function hesapProfiliniAc({ uid, email, fullName, birthDate, role, 
   // Ülke bilinmiyorsa en KATI eşik (18) uygulanır — bkz. yasKurallari.js.
   const ulkeKodu = ulkeKoduNormalize(ulke);
   const minor = veliOnayiGerekli(age, ulkeKodu);
-  if (minor && !parentEmail) {
-    throw new Error(
-      `${rizaYasi(ulkeKodu)} yaşından küçükler için veli e-postası zorunludur.`);
+  if (minor) {
+    if (!parentEmail) {
+      throw new Error(
+        `${rizaYasi(ulkeKodu)} yaşından küçükler için veli e-postası zorunludur.`);
+    }
+    // Çocuk, veli alanına KENDİ ikinci adresini yazarak onayı kendi kendine
+    // verebiliyordu (onay anahtarı zaten ekranında görünüyor). En bariz yol
+    // burada kapatılıyor; Gmail'in +etiket ve nokta hileleri de sayılıyor.
+    const ayri = veliEpostasiAyriMi(parentEmail, email);
+    if (!ayri.ok) throw new Error(ayri.hata);
   }
 
   const consentToken = minor ? generateConsentToken() : null;

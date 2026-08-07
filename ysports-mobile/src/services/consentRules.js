@@ -34,6 +34,55 @@ export const CAYMA_SURESI_MS = CAYMA_SURESI_SAAT * SAAT_MS;
 export const ONAY_KANALI = 'veli_uygulama_ici';
 
 /**
+ * E-posta adresini KARŞILAŞTIRMA için sadeleştirir.
+ * Gmail'de `ad+etiket@gmail.com` ile `ad@gmail.com` AYNI kutuya düşer ve
+ * noktalar yok sayılır; bu yüzden düz metin karşılaştırması yetmez.
+ */
+export function epostaSadelestir(deger) {
+  const s = String(deger ?? '').trim().toLowerCase();
+  const [kullanici, alan] = s.split('@');
+  if (!kullanici || !alan) return s;
+  let k = kullanici.split('+')[0];                 // +etiket kısmını at
+  if (/^(gmail|googlemail)\.com$/.test(alan)) {
+    k = k.replace(/\./g, '');                      // Gmail noktayı yok sayar
+  }
+  return `${k}@${alan}`;
+}
+
+/**
+ * Veli e-postası, sporcunun kendi adresinden GERÇEKTEN farklı mı?
+ *
+ * NEDEN: Onay anahtarı çocuğun ekranında görünüyor. Çocuk veli alanına kendi
+ * ikinci adresini yazarsa veli onayını KENDİ KENDİNE verebilir — koruma
+ * tamamen delinir.
+ *
+ * ⚠️ TAM ÇÖZÜM DEĞİL: çocuk bambaşka bir adres de açabilir. Gerçek çözüm,
+ * anahtarı çocuğun ekranında hiç göstermeyip doğrudan veli e-postasına
+ * göndermektir — o da e-posta altyapısı gerektiriyor (şu an yok, Spark planı).
+ * Bu fonksiyon, altyapı olmadan kapatılabilen EN BARİZ yolu kapatır.
+ *
+ * @returns {{ok: true} | {ok: false, hata: string}}
+ */
+export function veliEpostasiAyriMi(veliEposta, sporcuEposta) {
+  const veli = String(veliEposta ?? '').trim();
+  if (!veli.includes('@') || veli.length < 5) {
+    return { ok: false, hata: 'Geçerli bir veli e-posta adresi girin.' };
+  }
+  // Sporcunun adresi bilinmiyorsa karşılaştırılamaz; akışı engelleme.
+  const sporcu = String(sporcuEposta ?? '').trim();
+  if (!sporcu) return { ok: true };
+
+  if (epostaSadelestir(veli) === epostaSadelestir(sporcu)) {
+    return {
+      ok: false,
+      hata: 'Veli e-postası kendi adresinle aynı olamaz — onayı velinin '
+          + 'kendisi vermelidir.',
+    };
+  }
+  return { ok: true };
+}
+
+/**
  * Firestore Timestamp | Date | ISO dizge | milisaniye → milisaniye.
  * Çözemezse null döner (uydurma tarih üretmez).
  */
