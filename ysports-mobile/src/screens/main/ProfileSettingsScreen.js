@@ -8,7 +8,7 @@ import { getFirestore, doc, getDoc, setDoc } from 'firebase/firestore';
 import { getApp } from 'firebase/app';
 import { auth } from '../../services/FirebaseConfig';
 import { rizalariOku, rizaDegistir } from '../../services/ConsentService';
-import { RIZALAR } from '../../data/legalTexts';
+import { RIZALAR, SOZLESMELER } from '../../data/legalTexts';
 
 export default function ProfileSettingsScreen({ navigation, route }) {
   const uid  = route?.params?.uid  || '';
@@ -171,10 +171,18 @@ export default function ProfileSettingsScreen({ navigation, route }) {
         {/* Hukuk & Sözleşmeler */}
         <Text style={s.sectionHeader}>Hukuk & Resmi Sözleşmeler</Text>
         <View style={s.group}>
+          {/* Kullanıcıya YALNIZCA kendi rolünün sözleşmesi gösterilir.
+              Eskiden role bakılmaksızın üç sabit satır vardı ve biri
+              ('sponsor') hiç var olmayan bir metne gidiyordu; sporcu da
+              kendisini ilgilendirmeyen "Kulüp İzleme Lisansı"nı görüyordu. */}
           {[
-            { icon: '🏃', title: 'Sporcu İmaj Sözleşmesi', sub: 'Performans ve KVKK Metni', type: 'sporcu', color: '#1a4fff' },
-            { icon: '🤝', title: 'Sponsorluk Anlaşması',   sub: 'Küresel Rekabet Yasakları', type: 'sponsor', color: '#00b97a' },
-            { icon: '🛡️', title: 'Kulüp İzleme Lisansı',  sub: 'Yetiştirme Bedeli Taahhüdü',type: 'kulup',  color: '#8b2fff' },
+            SOZLESMELER[role]
+              ? { icon: '📄', title: SOZLESMELER[role].baslik,
+                  sub: `sürüm ${SOZLESMELER[role].surum} · onayladığın metin`,
+                  type: role, color: '#1a4fff' }
+              : { icon: '📄', title: 'Sözleşme yok',
+                  sub: 'Bu rol için sözleşme metni tanımlı değil',
+                  type: role, color: '#4a6fa5' },
           ].map((item, i, arr) => (
             <TouchableOpacity
               key={item.type}

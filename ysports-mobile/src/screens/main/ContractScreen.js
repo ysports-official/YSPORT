@@ -1,131 +1,73 @@
 import React from 'react';
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet, StatusBar } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { SOZLESMELER } from '../../data/legalTexts';
 
-const CONTRACTS = {
-  sporcu: {
-    title: 'SPORCU İMAJ & PERFORMANS SÖZLEŞMESİ',
-    docId: 'YS-2026-9482X',
-    type:  'Sporcu Taahhüt Protokolü',
-    text: `MADDE 1 — TARAFLAR
-Y SPORTS Teknoloji A.Ş. (Bundan sonra "Platform" olarak anılacaktır) ile bu sözleşmeyi kabul eden sporcu (Bundan sonra "Sporcu" olarak anılacaktır) arasında akdedilmiştir.
-
-MADDE 2 — KONU
-Sporcu, Y SPORTS platformu üzerinden biyometrik verilerini, performans istatistiklerini ve imaj haklarını Platform ile paylaşmayı kabul eder.
-
-MADDE 3 — VİDEO TAAHHÜDÜ
-Sporcu, aktif sponsor sözleşmesi süresince ayda en az 2 (iki) adet tanıtım/performans videosu yüklemekle yükümlüdür. Eksik yükleme durumunda gecikme cezası uygulanabilir.
-
-MADDE 4 — BİYOMETRİK VERİLER
-Platform, sporcunun SGS (Sporcu Değerleme Skoru) puanını hesaplamak amacıyla biyometrik verileri işleyebilir. Bu işlem KVKK kapsamında gerçekleştirilir.
-
-MADDE 5 — İMAJ HAKLARI
-Sporcu, Platform'un onaylı reklam ve tanıtım materyallerinde adının ve fotoğrafının kullanılmasına onay verir.
-
-MADDE 6 — GİZLİLİK
-Taraflar, bu sözleşme kapsamında elde ettikleri bilgileri üçüncü taraflarla paylaşmayacağını taahhüt eder.
-
-MADDE 7 — YETKİ
-İşbu sözleşmeden doğacak uyuşmazlıklarda İstanbul Mahkemeleri ve İcra Daireleri yetkilidir. Türk Hukuku uygulanır.
-
-MADDE 8 — YÜRÜRLÜK
-Bu sözleşme, taraflarca dijital olarak onaylandığı tarihten itibaren geçerlidir ve belirlenmiş süre boyunca yürürlükte kalır.`,
-  },
-  sponsor: {
-    title: 'SPONSORLUK YATIRIM PROTOKOLÜ',
-    docId: 'YS-2026-SP-7731',
-    type:  'Sponsor Taahhüt Protokolü',
-    text: `MADDE 1 — TARAFLAR
-Y SPORTS Teknoloji A.Ş. ile Sponsor kurum/şahıs arasında akdedilmiştir.
-
-MADDE 2 — KONU
-Sponsor, Platform üzerinde belirlenen sporcu(lar)a finansal destek sağlamayı ve belirlenen yükümlülükleri yerine getirmeyi kabul eder.
-
-MADDE 3 — AKILLI YATIRIM
-Platform, sponsor yatırımının %72'sinin doğrudan sporcuya, %18'inin Platform altyapısına ve %10'unun fon havuzuna aktarılacağını taahhüt eder.
-
-MADDE 4 — BİYO-VERİ KULLANIM HAKLARI
-Sponsor, desteklediği sporcunun anonim biyometrik performans verilerine Platform üzerinden erişim hakkı kazanır.
-
-MADDE 5 — VİDEO YÜKÜMLÜLÜK TAKİBİ
-Platform, sponsor adına sporcunun aylık video yükümlülüklerini AI doğrulama sistemiyle takip eder ve raporlar.
-
-MADDE 6 — REKABET YASAĞI
-Sponsor, aynı branşta rakip sporculara Platform dışı doğrudan sponsor olamaz.
-
-MADDE 7 — YETKİ
-İstanbul Mahkemeleri ve İcra Daireleri yetkilidir.`,
-  },
-  kulup: {
-    title: 'KULÜP İZLEME LİSANSI',
-    docId: 'YS-2026-KL-4456',
-    type:  'Kulüp Yetiştirme Taahhüdü',
-    text: `MADDE 1 — TARAFLAR
-Y SPORTS Teknoloji A.Ş. ile lisanslı spor kulübü arasında akdedilmiştir.
-
-MADDE 2 — KONU
-Kulüp, Platform'dan altyapı lisansı edinerek bünyesindeki sporcuların verilerini yönetme hakkı kazanır.
-
-MADDE 3 — YETİŞTİRME BEDELİ TAAHHÜDÜ
-Kulüpten ayrılan ve profesyonelleşen sporcudan yapılan transfer/sponsor gelirinin %3'ü yetiştirme bedeli olarak Kulüp'e aktarılır.
-
-MADDE 4 — VERİ YÖNETİMİ
-Kulüp, bünyesindeki sporculara ait biometrik verileri yalnızca eğitim ve geliştirme amacıyla kullanabilir.
-
-MADDE 5 — DENETİM
-Platform, yıllık lisans denetim hakkını saklı tutar.
-
-MADDE 6 — YETKİ
-İstanbul Mahkemeleri ve İcra Daireleri yetkilidir.`,
-  },
-};
-
+/**
+ * SÖZLEŞME GÖRÜNTÜLEYİCİ
+ *
+ * ⚠️ Bu ekranda eskiden GÖMÜLÜ, UYDURMA sözleşme metinleri vardı:
+ *   - Gerçek hukuki metinler (legal/*.md → legalTexts.js) DEĞİLDİ
+ *   - Sahte belge numaraları taşıyordu ("DOCID: YS-2026-9482X")
+ *   - KVKK Aydınlatma Metni ile ÇELİŞİYORDU: Madde 2 ve 4 biyometrik verinin
+ *     işlendiğini söylüyordu, aydınlatma ise "biyometrik kimlik verisi
+ *     işlenmez" diyor
+ *   - Sürüm takibi yoktu ve "AKTİF & ONAYLANDI ✓" rozeti gösteriyordu
+ *
+ * Yani kullanıcı onay kapısında A metnini onaylayıp Ayarlar'da B metnini
+ * "kendi sözleşmesi" diye okuyordu. Artık TEK KAYNAK legalTexts.js.
+ */
 export default function ContractScreen({ navigation, route }) {
-  const contractType = route?.params?.contractType || 'sporcu';
-  const contract = CONTRACTS[contractType] || CONTRACTS.sporcu;
+  const tur = route?.params?.contractType || 'sporcu';
+  const sozlesme = SOZLESMELER[tur] || null;
 
   return (
     <SafeAreaView style={s.safe}>
       <StatusBar barStyle="light-content" backgroundColor="#090b11" />
 
-      {/* Header */}
       <View style={s.topbar}>
         <TouchableOpacity onPress={() => navigation.goBack()} style={s.backBtn}>
           <Text style={s.backText}>‹</Text>
         </TouchableOpacity>
-        <Text style={s.topTitle}>📄 Dijital Sözleşme</Text>
+        <Text style={s.topTitle}>📄 Sözleşme</Text>
         <View style={{ width: 36 }} />
       </View>
 
       <ScrollView contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
-        <View style={s.contractWrap}>
-
-          {/* Seal Header */}
-          <View style={s.sealHeader}>
-            <Text style={s.sealEmoji}>🛡️</Text>
-            <Text style={s.sealTitle}>{contract.title}</Text>
-            <Text style={s.sealDocId}>DOCID: {contract.docId}</Text>
+        {!sozlesme ? (
+          // Metni olmayan tür için UYDURMA metin gösterilmez.
+          <View style={s.contractWrap}>
+            <Text style={s.sealTitle}>Bu sözleşme henüz hazır değil</Text>
+            <Text style={s.contractText}>
+              Bu rol için imzalanmış bir sözleşme metni bulunmuyor.
+              Hazır olduğunda burada, sürüm numarasıyla birlikte görünecek.
+              {'\n\n'}Sorularınız için: destek@ysports.com.tr
+            </Text>
           </View>
+        ) : (
+          <>
+            <View style={s.contractWrap}>
+              <View style={s.sealHeader}>
+                <Text style={s.sealEmoji}>📄</Text>
+                <Text style={s.sealTitle}>{sozlesme.baslik}</Text>
+                <Text style={s.sealDocId}>sürüm {sozlesme.surum}</Text>
+              </View>
 
-          {/* Contract Text */}
-          <Text style={s.contractText}>{contract.text}</Text>
-
-          {/* Footer */}
-          <View style={s.footer}>
-            <Text style={s.footerLabel}>Hukuki Yürürlük Durumu:</Text>
-            <View style={s.activeBadge}>
-              <Text style={s.activeBadgeText}>AKTİF & ONAYLANDI ✓</Text>
+              <Text style={s.contractText}>{sozlesme.metin}</Text>
             </View>
-          </View>
 
-        </View>
-
-        {/* Type info */}
-        <View style={s.typeBox}>
-          <Text style={s.typeText}>📋 {contract.type}</Text>
-          <Text style={s.typeNote}>Bu belge Y SPORTS dijital hukuk altyapısı tarafından oluşturulmuştur.</Text>
-        </View>
-
+            <View style={s.typeBox}>
+              <Text style={s.typeNote}>
+                Bu metin, onay kapısında onayladığınız metnin AYNISIDIR.
+                Sürüm numarası metnin içerik özetidir; metin değişirse sürüm
+                değişir ve yeniden onayınız istenir.
+              </Text>
+              <Text style={[s.typeNote, { marginTop: 8 }]}>
+                ⚠️ Metinler avukat onayından geçmemiştir.
+              </Text>
+            </View>
+          </>
+        )}
       </ScrollView>
     </SafeAreaView>
   );
