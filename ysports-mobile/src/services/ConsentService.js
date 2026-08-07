@@ -97,6 +97,51 @@ export async function onaylariKaydet(uid, rol, rizalar = {}) {
   return kayit;
 }
 
+/**
+ * Kayıtlı rıza kalemlerini okur. Hiç kayıt yoksa hepsi `false` döner —
+ * "kayıt yok" asla "rıza var" anlamına gelmez.
+ */
+export async function rizalariOku(uid) {
+  const bos = Object.fromEntries(RIZALAR.map(r => [r.anahtar, false]));
+  if (!uid) return bos;
+  try {
+    const snap = await getDoc(doc(db, 'users', uid));
+    const k = snap.exists() ? (snap.data().rizalar || {}) : {};
+    return Object.fromEntries(RIZALAR.map(r => [r.anahtar, k[r.anahtar]?.verildi === true]));
+  } catch (_) {
+    return bos;
+  }
+}
+
+/**
+ * TEK BİR rızayı değiştirir — verir ya da GERİ ALIR.
+ *
+ * KVKK'da açık rıza HER ZAMAN geri alınabilir; süre sınırı konamaz.
+ * (Veli onayındaki 24 saatlik pencere bambaşka bir şey: o, velinin
+ * çocuk hesabının TAMAMINI iptal etmesi için. Bu kalemler her an kapatılır.)
+ *
+ * Geri alma geçmişe etki etmez; o güne kadar yapılmış işlemler geçerli kalır.
+ * Bu yüzden geri alma anı `geriAlmaTarihi` olarak ayrıca yazılır.
+ */
+export async function rizaDegistir(uid, anahtar, verildi) {
+  if (!uid) throw new Error('Oturum bulunamadı.');
+  if (!RIZALAR.some(r => r.anahtar === anahtar)) {
+    throw new Error(`Tanınmayan rıza kalemi: ${anahtar}`);
+  }
+  const simdi = new Date().toISOString();
+  await setDoc(doc(db, 'users', uid), {
+    rizalar: {
+      [anahtar]: {
+        verildi: verildi === true,
+        surum: ACIK_RIZA_SURUMU,
+        tarih: simdi,
+        ...(verildi ? {} : { geriAlmaTarihi: simdi }),
+      },
+    },
+    consentsUpdatedAt: serverTimestamp(),
+  }, { merge: true });
+}
+
 /** Çıkışta önbelleği temizle — başka kullanıcı aynı cihaza girebilir. */
 export async function onbellegiTemizle(uid) {
   try { await AsyncStorage.removeItem(CACHE(uid)); } catch (_) {}

@@ -7,6 +7,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { getFirestore, doc, getDoc, setDoc } from 'firebase/firestore';
 import { getApp } from 'firebase/app';
 import { auth } from '../../services/FirebaseConfig';
+import { rizalariOku, rizaDegistir } from '../../services/ConsentService';
+import { RIZALAR } from '../../data/legalTexts';
 
 export default function ProfileSettingsScreen({ navigation, route }) {
   const uid  = route?.params?.uid  || '';
@@ -18,6 +20,12 @@ export default function ProfileSettingsScreen({ navigation, route }) {
   const [darkMode, setDarkMode] = useState(true);
   const [wearable, setWearable] = useState(true);
   const [devMode,  setDevMode]  = useState(false);
+
+  // Açık rıza kalemleri — KVKK'da rıza HER ZAMAN geri alınabilir olmalı.
+  // Onay kapısında "istediğin zaman ayarlardan değiştirebilirsin" yazıyor;
+  // o söz burada karşılanıyor.
+  const [rizalar,   setRizalar]   = useState({});
+  const [rizaIslem, setRizaIslem] = useState(null);   // işlenen kalemin anahtarı
 
   const [ad,      setAd]      = useState('');
   const [soyad,   setSoyad]   = useState('');
@@ -41,6 +49,7 @@ export default function ProfileSettingsScreen({ navigation, route }) {
           setSehir(d.sehir || '');
           setBranch(d.sporDali || '');
         }
+        setRizalar(await rizalariOku(u.uid));
       } catch (e) {
         console.warn('ProfileSettings load:', e.message);
       } finally {
@@ -48,6 +57,26 @@ export default function ProfileSettingsScreen({ navigation, route }) {
       }
     })();
   }, [uid]);
+
+  /**
+   * Tek bir rızayı açar/kapatır. Kaydet düğmesine BAĞLI DEĞİL: rıza geri alma
+   * anında geçerli olmalı, "kaydet"e basmayı beklememeli.
+   * Sunucu yazımı başarısız olursa arayüz eski haline döner — kullanıcı
+   * kapattığını sanıp açık kalmasın.
+   */
+  const rizayiDegistir = async (anahtar, yeniDeger) => {
+    const eski = rizalar[anahtar] === true;
+    setRizalar(p => ({ ...p, [anahtar]: yeniDeger }));
+    setRizaIslem(anahtar);
+    try {
+      await rizaDegistir(auth.currentUser?.uid, anahtar, yeniDeger);
+    } catch (e) {
+      setRizalar(p => ({ ...p, [anahtar]: eski }));
+      Alert.alert('Değiştirilemedi', e.message);
+    } finally {
+      setRizaIslem(null);
+    }
+  };
 
   const save = async () => {
     setSaving(true);
@@ -164,6 +193,41 @@ export default function ProfileSettingsScreen({ navigation, route }) {
           ))}
         </View>
 
+        {/* ── AÇIK RIZA İZİNLERİ ────────────────────────────────────────
+            KVKK'da açık rıza HER ZAMAN geri alınabilir; süreye bağlanamaz.
+            Onay kapısında kullanıcıya "istediğin zaman ayarlardan
+            değiştirebilirsin" sözü veriliyor — burası o sözün karşılığı.
+            Değişiklik ANINDA yazılır, "Kaydet" düğmesini beklemez. */}
+        <Text style={s.sectionHeader}>Veri İzinlerim</Text>
+        <View style={s.group}>
+          {RIZALAR.map((r, i, arr) => (
+            <View
+              key={r.anahtar}
+              style={[s.rizaSatir, i < arr.length - 1 && s.contractRowBorder]}
+            >
+              <View style={{ flex: 1, paddingRight: 12 }}>
+                <Text style={s.contractTitle}>{r.baslik}</Text>
+                <Text style={s.contractSub}>{r.aciklama}</Text>
+                <Text style={s.rizaSonuc}>{r.sonucu}</Text>
+              </View>
+              {rizaIslem === r.anahtar
+                ? <ActivityIndicator color="#1a4fff" />
+                : (
+                  <Switch
+                    value={rizalar[r.anahtar] === true}
+                    onValueChange={v => rizayiDegistir(r.anahtar, v)}
+                    trackColor={{ false: '#1e2d4a', true: '#00b97a66' }}
+                    thumbColor={rizalar[r.anahtar] ? '#00b97a' : '#4a6fa5'}
+                  />
+                )}
+            </View>
+          ))}
+        </View>
+        <Text style={s.rizaDipnot}>
+          İzinlerini istediğin zaman kapatabilirsin. Geri alman, o güne kadar
+          yapılmış işlemleri etkilemez.
+        </Text>
+
         {/* Geliştirici Modu */}
         <Text style={s.sectionHeader}>Geliştirici & Sistem</Text>
         <View style={s.group}>
@@ -253,6 +317,9 @@ const s = StyleSheet.create({
   contractIcon:  { width: 36, height: 36, borderRadius: 10, justifyContent: 'center', alignItems: 'center' },
   contractIconText:{ fontSize: 18 },
   contractTitle: { color: '#fff', fontSize: 13, fontWeight: '700' },
+  rizaSatir:   { flexDirection: 'row', alignItems: 'center', paddingVertical: 14, paddingHorizontal: 14 },
+  rizaSonuc:   { color: '#4a6fa5', fontSize: 10, lineHeight: 14, marginTop: 5, fontStyle: 'italic' },
+  rizaDipnot:  { color: '#4a6fa5', fontSize: 10, lineHeight: 15, paddingHorizontal: 16, marginTop: 8 },
   contractSub:   { color: '#8ba8d4', fontSize: 10, marginTop: 1 },
   rowArrow:      { color: '#2a3a5a', fontSize: 18 },
 
