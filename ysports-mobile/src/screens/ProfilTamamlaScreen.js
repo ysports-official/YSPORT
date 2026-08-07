@@ -14,11 +14,12 @@
  */
 import React, { useState } from 'react';
 import {
-  View, Text, TextInput, TouchableOpacity, StyleSheet,
+  View, Text, TextInput, TouchableOpacity, StyleSheet, NativeModules,
   StatusBar, Alert, ActivityIndicator, ScrollView, KeyboardAvoidingView, Platform,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { ageFromBirthDate, MIN_AGE, hesapProfiliniAc, signOut } from '../services/AuthService';
+import { ageFromBirthDate, hesapProfiliniAc, signOut } from '../services/AuthService';
+import { veliOnayiGerekli, yasCokKucuk, rizaYasi, ulkeKoduNormalize, MUTLAK_ALT_YAS } from '../services/yasKurallari';
 
 const C = {
   bg: '#090b11', card: '#161d2e', bdr: '#1e2d4a',
@@ -31,14 +32,30 @@ export default function ProfilTamamlaScreen({ uid, profile, email, displayName }
   const [yil,  setYil]  = useState('');
   const [veliEposta, setVeliEposta] = useState('');
   const [busy, setBusy] = useState(false);
+  // Ön seçim cihazın yerel ayarından; kullanıcı değiştirebilir ve beyanı esastır.
+  const [ulke, setUlke] = useState(() => {
+    try {
+      const l = (NativeModules.SettingsManager?.settings?.AppleLocale)
+        || (NativeModules.I18nManager?.localeIdentifier)
+        || '';
+      return ulkeKoduNormalize(String(l).split(/[-_]/)[1]) || '';
+    } catch (_) { return ''; }
+  });
 
   const birthDate = (yil.length === 4 && ay && gun)
     ? `${yil}-${String(ay).padStart(2, '0')}-${String(gun).padStart(2, '0')}`
     : null;
   const yas = birthDate ? ageFromBirthDate(birthDate) : null;
-  const kucuk = yas !== null && yas < 18;
 
-  const gecerli = yas !== null && yas >= MIN_AGE && (!kucuk || veliEposta.includes('@'));
+  // Veli onayı eşiği ÜLKEYE GÖRE değişir; ülke bilinmiyorsa en katı eşik (18).
+  // Cihazın yerel ayarı yalnızca ÖN SEÇİM için kullanılır — kullanıcı beyanı
+  // esastır, çünkü cihaz dili kullanıcının bulunduğu ülkeyi göstermez.
+  const ulkeKodu = ulkeKoduNormalize(ulke);
+  const kucuk = veliOnayiGerekli(yas, ulkeKodu);
+  const cokKucuk = yasCokKucuk(yas);
+
+  const gecerli = yas !== null && !cokKucuk && !!ulkeKodu
+    && (!kucuk || veliEposta.includes('@'));
 
   const kaydet = async () => {
     if (!gecerli) return;
@@ -51,6 +68,7 @@ export default function ProfilTamamlaScreen({ uid, profile, email, displayName }
         birthDate,
         role: profile?.role || 'sporcu',
         parentEmail: kucuk ? veliEposta : null,
+        ulke,
       });
       // Yazma bitince App.js'teki profil dinleyicisi tetiklenir ve kapı
       // kendiliğinden bir sonraki adıma geçer; burada navigasyon YOK.
@@ -67,9 +85,26 @@ export default function ProfilTamamlaScreen({ uid, profile, email, displayName }
         <ScrollView contentContainerStyle={s.scroll} keyboardShouldPersistTaps="handled">
           <Text style={s.baslik}>Bir adım kaldı</Text>
           <Text style={s.aciklama}>
-            Y SPORTS genç sporcular için çalışıyor. Yasal olarak yaşını bilmemiz
-            gerekiyor: 18 yaşından küçüksen hesabın veli onayı gelene kadar
-            kısıtlı açılır.
+            Y SPORTS genç sporcular için çalışıyor. Yasal olarak ülkeni ve
+            yaşını bilmemiz gerekiyor: yaş kuralları ülkeden ülkeye değişiyor.
+            Rıza yaşının altındaysan hesabın veli onayı gelene kadar kısıtlı açılır.
+          </Text>
+
+          {/* ÜLKE — veli onayı eşiği buna göre belirlenir. Zorunlu:
+              ülke bilinmeden hangi kuralın uygulanacağı bilinemez. */}
+          <Text style={s.etiket}>Ülken *</Text>
+          <TextInput
+            style={s.inp}
+            placeholder="TR, DE, FR, US…"
+            placeholderTextColor={C.dim}
+            autoCapitalize="characters"
+            autoCorrect={false}
+            maxLength={2}
+            value={ulke}
+            onChangeText={t => setUlke(t.toUpperCase())}
+          />
+          <Text style={s.ipucu}>
+            İki harfli ülke kodu. Yaş kuralları ülkeye göre değişir.
           </Text>
 
           <Text style={s.etiket}>Doğum tarihin *</Text>
@@ -82,15 +117,15 @@ export default function ProfilTamamlaScreen({ uid, profile, email, displayName }
               keyboardType="number-pad" maxLength={4} value={yil} onChangeText={setYil} />
           </View>
 
-          {yas !== null && yas < MIN_AGE && (
+          {cokKucuk && (
             <Text style={s.hata}>
-              Y SPORTS {MIN_AGE} yaşından küçükler için uygun değildir.
+              Y SPORTS {MUTLAK_ALT_YAS} yaşından küçükler için uygun değildir.
             </Text>
           )}
 
           {kucuk && (
             <View style={s.uyariKutu}>
-              <Text style={s.uyariBaslik}>18 yaşından küçüksün</Text>
+              <Text style={s.uyariBaslik}>{rizaYasi(ulkeKodu)} yaşından küçüksün</Text>
               <Text style={s.uyariMetin}>
                 Hesabın hemen açılır ama velin onaylayana kadar içeriğin
                 yayınlanmaz ve sponsor eşleşmesi yapılmaz. Onay anahtarını
@@ -131,6 +166,7 @@ const s = StyleSheet.create({
   satir:      { flexDirection: 'row', gap: 8 },
   inp:        { backgroundColor: C.card, borderWidth: 1, borderColor: C.bdr, borderRadius: 10,
                 color: C.text, paddingHorizontal: 14, paddingVertical: 12, fontSize: 14 },
+  ipucu:      { color: C.dim, fontSize: 10, marginTop: 5 },
   hata:       { color: '#e84545', fontSize: 12, marginTop: 10, fontWeight: '700' },
   uyariKutu:  { backgroundColor: '#1a1508', borderWidth: 1, borderColor: '#c9a22744',
                 borderRadius: 12, padding: 14, marginTop: 18 },

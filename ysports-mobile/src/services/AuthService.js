@@ -36,6 +36,9 @@ import {
 } from 'firebase/firestore';
 import { auth, db } from './FirebaseConfig';
 import {
+  veliOnayiGerekli, yasCokKucuk, rizaYasi, ulkeKoduNormalize, MUTLAK_ALT_YAS,
+} from './yasKurallari';
+import {
   JETON_GECERLILIK_MS, JETON_GECERLILIK_SAAT, CAYMA_SURESI_SAAT,
   jetonDurumu, caymaDurumu, onayKaniti,
 } from './consentRules';
@@ -60,7 +63,13 @@ export function isMinor(birthDate) {
 }
 
 /** Platformun alt yaş sınırı. Altındakiler hiç kayıt olamaz. */
-export const MIN_AGE = 13;
+/**
+ * @deprecated Yerine `yasKurallari.MUTLAK_ALT_YAS` kullan.
+ * Geriye dönük uyumluluk için duruyor (RegisterScreen hâlâ okuyor);
+ * TEK KAYNAK yasKurallari.js olsun diye oradan türetiliyor — iki yerde
+ * farklı sayı bulunması bu projede daha önce hata çıkardı.
+ */
+export const MIN_AGE = MUTLAK_ALT_YAS;
 
 /* ── Veli onay kodu ──────────────────────────────────────────── */
 
@@ -120,16 +129,23 @@ export function authErrorMessage(e) {
  * @param {string} [p.parentEmail] 18 yaş altında zorunlu
  * @returns {Promise<{uid, minor, consentToken?}>}
  */
-export async function signUp({ email, password, fullName, birthDate, role, parentEmail }) {
+export async function signUp({ email, password, fullName, birthDate, role, parentEmail, ulke }) {
+  // ÖN DENETİM — hesapProfiliniAc aynı kuralları tekrar uygular, ama burada da
+  // bakmak ZORUNLU: aksi halde geçersiz yaşta bir Auth kullanıcısı yaratılır,
+  // sonra hata fırlatılır ve ortada SAHİPSİZ bir hesap kalır.
+  //
+  // Kurallar KOPYALANMIYOR, aynı saf fonksiyonlardan geliyor (yasKurallari.js).
+  // Eskiden burada `age < 18` sabiti vardı; mantığın iki yere kopyalanması
+  // Google giriş yolunun kapıyı tamamen atlamasına yol açmıştı.
   const age = ageFromBirthDate(birthDate);
   if (age === null) throw new Error('Doğum tarihi geçersiz.');
-  if (age < MIN_AGE) {
-    throw new Error(`Y SPORTS ${MIN_AGE} yaşından küçükler için uygun değildir.`);
+  if (yasCokKucuk(age)) {
+    throw new Error(`Y SPORTS ${MUTLAK_ALT_YAS} yaşından küçükler için uygun değildir.`);
   }
-
-  const minor = age < 18;
-  if (minor && !parentEmail) {
-    throw new Error('18 yaşından küçükler için veli e-postası zorunludur.');
+  const ulkeKodu = ulkeKoduNormalize(ulke);
+  if (veliOnayiGerekli(age, ulkeKodu) && !parentEmail) {
+    throw new Error(
+      `${rizaYasi(ulkeKodu)} yaşından küçükler için veli e-postası zorunludur.`);
   }
 
   const cred = await createUserWithEmailAndPassword(auth, email.trim().toLowerCase(), password);
@@ -139,7 +155,7 @@ export async function signUp({ email, password, fullName, birthDate, role, paren
   try { await sendEmailVerification(user); } catch (_) {}
 
   return hesapProfiliniAc({
-    uid: user.uid, email: user.email, fullName, birthDate, role, parentEmail,
+    uid: user.uid, email: user.email, fullName, birthDate, role, parentEmail, ulke,
   });
 }
 
@@ -154,15 +170,22 @@ export async function signUp({ email, password, fullName, birthDate, role, paren
  *
  * @returns {Promise<{uid, minor, consentToken: string|null}>}
  */
-export async function hesapProfiliniAc({ uid, email, fullName, birthDate, role, parentEmail }) {
+export async function hesapProfiliniAc({ uid, email, fullName, birthDate, role, parentEmail, ulke }) {
   const age = ageFromBirthDate(birthDate);
   if (age === null) throw new Error('Doğum tarihi geçersiz.');
-  if (age < MIN_AGE) {
-    throw new Error(`Y SPORTS ${MIN_AGE} yaşından küçükler için uygun değildir.`);
+  if (yasCokKucuk(age)) {
+    throw new Error(`Y SPORTS ${MUTLAK_ALT_YAS} yaşından küçükler için uygun değildir.`);
   }
-  const minor = age < 18;
+
+  // VELİ ONAYI EŞİĞİ ÜLKEYE GÖRE DEĞİŞİR.
+  // Eskiden sabit `age < 18` yazıyordu. Platform tüm dünyaya açılacağı için
+  // bu yanlış: çocuğun kendi başına rıza verebileceği yaş ülkeye göre farklı.
+  // Ülke bilinmiyorsa en KATI eşik (18) uygulanır — bkz. yasKurallari.js.
+  const ulkeKodu = ulkeKoduNormalize(ulke);
+  const minor = veliOnayiGerekli(age, ulkeKodu);
   if (minor && !parentEmail) {
-    throw new Error('18 yaşından küçükler için veli e-postası zorunludur.');
+    throw new Error(
+      `${rizaYasi(ulkeKodu)} yaşından küçükler için veli e-postası zorunludur.`);
   }
 
   const consentToken = minor ? generateConsentToken() : null;
@@ -174,8 +197,12 @@ export async function hesapProfiliniAc({ uid, email, fullName, birthDate, role, 
     fullName,
     role,
     birthDate,
+    // Veli eşiği bu ülkeye göre hesaplandı. Kayda YAZILIYOR ki sonradan
+    // "bu hesaba neden veli onayı istendi/istenmedi" sorusu cevaplanabilsin.
+    ulke: ulkeKodu,
+    rizaYasiUygulanan: rizaYasi(ulkeKodu),
     isMinor: minor,
-    // 18 yaş altında onay gelene kadar hesap kısıtlı
+    // Rıza yaşının altında, onay gelene kadar hesap kısıtlı
     consentStatus: minor ? 'pending' : 'not_required',
     parentEmail: minor ? parentEmail.trim().toLowerCase() : null,
     // Onay anahtarı users kaydında da tutulur ki bekleme ekranı gösterebilsin
