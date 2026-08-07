@@ -6,7 +6,7 @@ import {
   JETON_GECERLILIK_MS, JETON_GECERLILIK_SAAT, CAYMA_SURESI_MS, CAYMA_SURESI_SAAT,
   ONAY_KANALI,
 } from './consentRules.js';
-import { gerekenBelgeler, BELGELER, SOZLESMELER } from '../data/legalTexts.js';
+import { gerekenBelgeler, BELGELER, SOZLESMELER, RIZALAR, ACIK_RIZA_SURUMU } from '../data/legalTexts.js';
 
 // Roller elle yazilmaz — legalTexts'ten gelir, boylece anahtar degisirse
 // test kendiliginde yeni role bakar (iltemsilcisi/temsilci karisikligi boyle cikti).
@@ -14,15 +14,16 @@ const ROLLER = Object.keys(SOZLESMELER);
 assert.ok(ROLLER.includes('temsilci'), 'il temsilcisi rol anahtari RoleSelectScreen ile ayni olmali');
 assert.ok(ROLLER.includes('admin'), 'admin rolu tanimli olmali');
 
-// Sozlesmesi olan roller 3 belge, ic personel (admin) 2 belge onaylar.
+// Sozlesmesi olan roller 2 ZORUNLU belge, ic personel (admin) 1 belge onaylar.
+// ACIK RIZA ARTIK ZORUNLU BELGE DEGIL — ayri ve istege bagli (RIZALAR).
 const SOZLESMELI = ROLLER.filter(r => SOZLESMELER[r] !== null);
 const SOZLESMESIZ = ROLLER.filter(r => SOZLESMELER[r] === null);
 assert.ok(SOZLESMELI.length >= 4, 'en az 4 sozlesmeli rol olmali');
 assert.deepStrictEqual(SOZLESMESIZ, ['admin'], 'yalnizca admin sozlesmesiz olmali');
 
-// Admin: 2 belge (aydinlatma + acik riza), SPORCU SOZLESMESI GOSTERILMEMELI
+// Admin: yalnizca aydinlatma. SPORCU SOZLESMESI GOSTERILMEMELI
 const adminBelge = gerekenBelgeler('admin');
-assert.strictEqual(adminBelge.length, 2, 'admin 2 belge onaylamali');
+assert.strictEqual(adminBelge.length, 1, 'admin yalnizca aydinlatma onaylamali');
 assert.ok(!adminBelge.some(b => b.anahtar === 'sozlesme'), 'admine sozlesme gosterilmemeli');
 assert.ok(!adminBelge.some(b => b.metin === SOZLESMELER.sporcu.metin),
   'admine SPORCU sozlesmesi sizmamali');
@@ -32,23 +33,44 @@ const bilinmeyen = gerekenBelgeler('uydurma_rol');
 assert.ok(!bilinmeyen.some(b => b.anahtar === 'sozlesme'),
   'taninmayan rol sporcu sozlesmesine dusmemeli');
 
-// 1) Dört rolün hepsi 3 belge istemeli — biri eksikse o girişte kapı çalışmaz
+// 1) Sözleşmeli rollerin hepsi 2 ZORUNLU belge istemeli
+//    (aydınlatma + rol sözleşmesi). Açık rıza buraya DAHİL DEĞİL.
 for (const rol of SOZLESMELI) {
   const g = gerekenBelgeler(rol);
-  assert.strictEqual(g.length, 3, `${rol}: 3 belge bekleniyor, ${g.length} geldi`);
-  assert.deepStrictEqual(g.map(b => b.anahtar), ['aydinlatma', 'acik_riza', 'sozlesme'], rol);
+  assert.strictEqual(g.length, 2, `${rol}: 2 zorunlu belge bekleniyor, ${g.length} geldi`);
+  assert.deepStrictEqual(g.map(b => b.anahtar), ['aydinlatma', 'sozlesme'], rol);
   for (const b of g) {
     assert.ok(b.metin && b.metin.length > 500, `${rol}/${b.anahtar}: metin bos veya kisa`);
     assert.match(b.surum, /^[0-9a-f]{8}$/, `${rol}/${b.anahtar}: surum bicimi bozuk`);
   }
 }
 
-// 2) Hiç onay yoksa üçü de eksik
+// 2) Hiç onay yoksa ikisi de eksik
 for (const rol of SOZLESMELI) {
-  assert.strictEqual(eksikHesapla(null, rol).length, 3, rol);
-  assert.strictEqual(eksikHesapla({}, rol).length, 3, rol);
+  assert.strictEqual(eksikHesapla(null, rol).length, 2, rol);
+  assert.strictEqual(eksikHesapla({}, rol).length, 2, rol);
 }
-assert.strictEqual(eksikHesapla({}, 'admin').length, 2, 'admin 2 eksik belge');
+
+// 2b) AÇIK RIZA ZORUNLU BELGE OLMAMALI — KVKK'da rıza hizmetin şartına
+// bağlanamaz; Açık Rıza Beyanı metni de "hiçbirini vermeseniz de platforma
+// üye olabilirsiniz" diyor. Kapıda zorunlu tutulursa rıza geçersiz olur.
+for (const rol of ROLLER) {
+  assert.ok(!gerekenBelgeler(rol).some(b => b.anahtar === 'acik_riza'),
+    `${rol}: acik_riza ZORUNLU belge listesinde olmamali`);
+}
+assert.ok(Array.isArray(RIZALAR) && RIZALAR.length === 6,
+  'Acik Riza Beyani 6 ayri riza tanimliyor; RIZALAR listesi onunla ayni olmali');
+for (const r of RIZALAR) {
+  assert.ok(r.anahtar && r.baslik && r.aciklama, `riza eksik alan: ${r.anahtar}`);
+  // Kullanici neyi kaybettigini bilmeden ozgurce karar veremez.
+  assert.ok(r.sonucu && r.sonucu.length > 10,
+    `${r.anahtar}: rizanin verilmemesinin sonucu yazilmali`);
+}
+assert.match(ACIK_RIZA_SURUMU, /^[0-9a-f]{8}$/, 'acik riza surumu bicimi bozuk');
+// Anahtarlar benzersiz olmali — ayni anahtar iki rizada olursa biri digerini ezer
+assert.strictEqual(new Set(RIZALAR.map(r => r.anahtar)).size, RIZALAR.length,
+  'riza anahtarlari benzersiz olmali');
+assert.strictEqual(eksikHesapla({}, 'admin').length, 1, 'admin 1 eksik belge (yalnizca aydinlatma)');
 
 // 3) Doğru sürümler kayıtlıysa eksik YOK
 const tamKayit = rol => Object.fromEntries(
@@ -168,10 +190,13 @@ const kanit = onayKaniti({ token: 'ABCD2345', rol: 'sporcu' });
 assert.strictEqual(kanit.jetonKimligi, 'ABCD2345', 'jeton kimligi kanitta olmali');
 assert.strictEqual(kanit.rol, 'sporcu');
 assert.strictEqual(kanit.kanal, ONAY_KANALI, 'kanal kaydedilmeli');
+// Veli onayı kanıtı ZORUNLU belgelerin sürümlerini tutar. Açık rıza artık
+// zorunlu belge değil; rıza kalemleri users/{uid}.rizalar altında kendi
+// sürümleriyle AYRI kaydediliyor (ConsentService.onaylariKaydet).
 assert.deepStrictEqual(
   Object.keys(kanit.metinSurumleri).sort(),
-  ['acik_riza', 'aydinlatma', 'sozlesme'],
-  'uc metnin de surumu kanitta olmali');
+  ['aydinlatma', 'sozlesme'],
+  'zorunlu iki metnin surumu kanitta olmali');
 assert.strictEqual(kanit.metinSurumleri.sozlesme, SOZLESMELER.sporcu.surum,
   'kanittaki sozlesme surumu GERCEK sporcu sozlesmesi olmali');
 assert.match(kanit.kuralSurumu, /jeton72s-cayma24s/, 'hangi sure kurallariyla onaylandigi yazmali');

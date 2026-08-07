@@ -5,7 +5,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { eksikOnaylar, onaylariKaydet } from '../services/ConsentService';
-import { gerekenBelgeler } from '../data/legalTexts';
+import { gerekenBelgeler, RIZALAR, BELGELER } from '../data/legalTexts';
 
 /**
  * ONAY KAPISI — panele girmeden önce yasal onaylar.
@@ -29,6 +29,9 @@ export default function OnayKapisiScreen({ uid, rol, onTamamlandi }) {
   const [loading,  setLoading]  = useState(true);
   const [saving,   setSaving]   = useState(false);
   const [acik,     setAcik]     = useState(null);   // okunan belge
+  // Açık rıza kalemleri — hepsi VARSAYILAN KAPALI. Önceden işaretli gelen bir
+  // kutu KVKK'da geçerli rıza sayılmaz; kullanıcının aktif eylemi gerekir.
+  const [rizalar,  setRizalar]  = useState({});
 
   const yukle = useCallback(async () => {
     setLoading(true);
@@ -66,7 +69,7 @@ export default function OnayKapisiScreen({ uid, rol, onTamamlandi }) {
     if (!hepsiKabul) return;
     setSaving(true);
     try {
-      await onaylariKaydet(uid, rol);
+      await onaylariKaydet(uid, rol, rizalar);
       onTamamlandi();
     } catch (e) {
       Alert.alert('Kaydedilemedi', e.message);
@@ -117,6 +120,50 @@ export default function OnayKapisiScreen({ uid, rol, onTamamlandi }) {
                 <Text style={s.kutuYazi}>Okudum, kabul ediyorum</Text>
               </TouchableOpacity>
             </View>
+          );
+        })}
+
+        {/* ── AÇIK RIZA — İSTEĞE BAĞLI ─────────────────────────────────
+            Bunlar kapıyı ENGELLEMEZ. Açık Rıza Beyanı metni "hiçbirini
+            vermeseniz de platforma üye olabilirsiniz" diyor; KVKK'da da
+            rıza hizmetin şartına bağlanamaz. Eskiden tek kutuda toplanıp
+            zorunlu tutuluyordu — hem metne aykırıydı hem de dayatılan
+            rıza geçersizdi. */}
+        <View style={s.rizaBaslikKutu}>
+          <Text style={s.rizaBaslik}>İsteğe bağlı izinler</Text>
+          <Text style={s.rizaAlt}>
+            Bunların hiçbirini vermeden de devam edebilirsin. İstediğin zaman
+            ayarlardan değiştirebilirsin.
+          </Text>
+          {/* Rıza metni artık zorunlu belge listesinde değil; okunabilir kalması
+              için buradan açılıyor. Neye rıza verdiğini görmeden onay veremez. */}
+          <TouchableOpacity
+            onPress={() => setAcik({ baslik: 'Açık Rıza Beyanı', ...BELGELER.acik_riza })}
+          >
+            <Text style={s.rizaOku}>Açık Rıza Beyanı'nın tam metnini oku ›</Text>
+          </TouchableOpacity>
+        </View>
+
+        {RIZALAR.map(r => {
+          const secili = rizalar[r.anahtar] === true;
+          return (
+            <TouchableOpacity
+              key={r.anahtar}
+              style={[s.kart, secili && { borderColor: C.ok + '66' }]}
+              activeOpacity={0.7}
+              onPress={() => setRizalar(p => ({ ...p, [r.anahtar]: !p[r.anahtar] }))}
+            >
+              <View style={s.kutuSatir}>
+                <View style={[s.kutu, secili && s.kutuDolu]}>
+                  {secili && <Text style={s.tik}>✓</Text>}
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={s.kartBaslik}>{r.baslik}</Text>
+                  <Text style={s.rizaAciklama}>{r.aciklama}</Text>
+                  <Text style={s.rizaSonuc}>{r.sonucu}</Text>
+                </View>
+              </View>
+            </TouchableOpacity>
           );
         })}
 
@@ -184,6 +231,12 @@ const s = StyleSheet.create({
 
   devamBtn:   { backgroundColor: C.accent, borderRadius: 14, paddingVertical: 16, alignItems: 'center', marginTop: 10 },
   devamText:  { color: '#fff', fontSize: 14, fontWeight: '800' },
+  rizaBaslikKutu:{ marginTop: 26, marginBottom: 10 },
+  rizaBaslik:  { color: C.text, fontSize: 15, fontWeight: '800' },
+  rizaAlt:     { color: C.text2, fontSize: 11, lineHeight: 16, marginTop: 4 },
+  rizaOku:     { color: C.accent, fontSize: 11, fontWeight: '700', marginTop: 8 },
+  rizaAciklama:{ color: C.text2, fontSize: 11, lineHeight: 16, marginTop: 3 },
+  rizaSonuc:   { color: C.dim, fontSize: 10, lineHeight: 14, marginTop: 5, fontStyle: 'italic' },
   dipnot:     { color: C.dim, fontSize: 10, lineHeight: 15, textAlign: 'center', marginTop: 16 },
 
   modalUst:   { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 12, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: C.bdr },

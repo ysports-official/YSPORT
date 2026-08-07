@@ -49,8 +49,52 @@ export const SOZLESMELER = {
 };
 
 /**
- * Bir rolün onaylaması gereken belgeler.
- * Sözleşmesi olan rol 3, iç personel (admin) 2 belge onaylar.
+ * AÇIK RIZA KALEMLERİ — her biri AYRI ve İSTEĞE BAĞLI.
+ *
+ * KVKK'da açık rıza özgür iradeyle verilir; hizmetin şartına
+ * bağlanamaz. Açık Rıza Beyanı metni de aynısını söylüyor:
+ *   "Aşağıdaki rızalar AYRI AYRI verilir. HİÇBİRİNİ VERMESENİZ DE
+ *    platforma üye olabilir, profil oluşturabilir ve içerik
+ *    yükleyebilirsiniz."
+ *
+ * Uygulama ise tek bir 'Okudum, kabul ediyorum' kutusu gösterip
+ * onaylanmadan içeri ALMIYORDU: metnin vaat ettiği granülerlik
+ * toplanmıyordu ve rıza dayatıldığı için geçersizdi.
+ *
+ * `sonucu` alanı rıza verilmezse ne olacağını söyler — kullanıcı neyi
+ * kaybettiğini bilmeden özgürce karar veremez.
+ */
+export const RIZALAR = [
+  { anahtar: 'ai_olcum', baslik: 'Yapay zekâ ile performans ölçümü',
+    aciklama: 'Videolarımın yapay zekâ ile analiz edilerek performans ölçümü üretilmesine açık rıza veriyorum.',
+    sonucu: 'Verilmezse video yüklenir ama ölçüm üretilmez.' },
+  { anahtar: 'kesfet_yayin', baslik: 'Genel keşif akışında yayın',
+    aciklama: 'İçeriklerimin, doğrulanmış kulüp/akademi hesapları dışında, platformun genel keşif akışında da gösterilmesine açık rıza veriyorum.',
+    sonucu: 'Verilmezse içerik yalnızca doğrulanmış hesaplara görünür.' },
+  { anahtar: 'model_egitimi', baslik: 'Yapay zekâ modeli eğitimi',
+    aciklama: 'İçeriklerimin, Y SPORTS yapay zekâ modellerini eğitmek amacıyla kullanılmasına açık rıza veriyorum.',
+    sonucu: 'Verilmezse ölçüm hizmeti yine çalışır.' },
+  { anahtar: 'anonim_arastirma', baslik: 'Anonim istatistik ve araştırma',
+    aciklama: 'Kimliğimle ilişkilendirilemeyecek şekilde anonimleştirilmiş verilerimin istatistik ve araştırma amacıyla kullanılmasına açık rıza veriyorum.',
+    sonucu: 'Verilmezse hiçbir hizmet etkilenmez.' },
+  { anahtar: 'ticari_ileti', baslik: 'Ticari elektronik ileti',
+    aciklama: 'Tanıtım ve kampanya amaçlı e-posta/SMS almak istiyorum.',
+    sonucu: 'Verilmezse yalnızca zorunlu hizmet bildirimleri gönderilir.' },
+  { anahtar: 'yurtdisi_aktarim', baslik: 'Yurt dışına aktarım',
+    aciklama: 'Verilerimin, belirtilen amaçlarla yurt dışındaki bulut altyapı sağlayıcısına aktarılmasına açık rıza veriyorum.',
+    sonucu: 'Verilmezse bazı bulut hizmetleri kullanılamayabilir; destek ekibi bilgilendirir.' },
+];
+
+/** Açık Rıza Beyanı metninin sürümü — rıza kayıtları buna bağlanır. */
+export const ACIK_RIZA_SURUMU = BELGELER.acik_riza.surum;
+
+/**
+ * Bir rolün onaylaması gereken ZORUNLU belgeler.
+ *
+ * Aydınlatma metni RIZA DEĞİLDİR — bilgilendirmedir, okundu bilgisi alınır.
+ * Sözleşme hizmetin kendisidir, kabulü şarttır.
+ * AÇIK RIZA BURADA DEĞİLDİR: yukarıdaki RIZALAR listesinden ayrı ayrı ve
+ * isteğe bağlı toplanır. Kapıyı engellemez.
  *
  * DİKKAT: tanınmayan rol sporcu sözleşmesine DÜŞMEZ. Eskiden
  * `SOZLESMELER[rol] || SOZLESMELER.sporcu` yazıyordu; bu yüzden önce
@@ -60,7 +104,6 @@ export const SOZLESMELER = {
 export function gerekenBelgeler(rol) {
   const ortak = [
     { anahtar: 'aydinlatma', ...BELGELER.aydinlatma, zorunlu: true },
-    { anahtar: 'acik_riza',  ...BELGELER.acik_riza,  zorunlu: true },
   ];
   const s = SOZLESMELER[rol] || null;
   return s ? [...ortak, { anahtar: 'sozlesme', ...s, zorunlu: true }] : ortak;

@@ -16,7 +16,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { doc, getDoc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { db } from './FirebaseConfig';
-import { gerekenBelgeler } from '../data/legalTexts';
+import { gerekenBelgeler, RIZALAR, ACIK_RIZA_SURUMU } from '../data/legalTexts';
 import { eksikHesapla } from './consentRules';
 
 const CACHE = uid => `consents_${uid}`;
@@ -49,8 +49,16 @@ export async function eksikOnaylar(uid, rol) {
   return eksikHesapla(kayitli, rol);
 }
 
-/** Onayları kaydeder: önce sunucu (kanıt), sonra cihaz (hız). */
-export async function onaylariKaydet(uid, rol) {
+/**
+ * Onayları kaydeder: önce sunucu (kanıt), sonra cihaz (hız).
+ *
+ * @param rizalar  { anahtar: true|false } — AÇIK RIZA kalemleri.
+ *   Zorunlu belgelerden AYRI tutulur: bunlar isteğe bağlıdır, verilmemesi
+ *   uygulamaya girişi engellemez (KVKK — rıza hizmete şart koşulamaz).
+ *   Her kalem, hangi metin sürümüne dayandığıyla birlikte yazılır ki
+ *   metin değişince eski rızanın neye verildiği belli olsun.
+ */
+export async function onaylariKaydet(uid, rol, rizalar = {}) {
   if (!uid) throw new Error('Oturum bulunamadı.');
 
   const kayit = {};
@@ -62,9 +70,22 @@ export async function onaylariKaydet(uid, rol) {
     };
   }
 
+  // Rıza kalemleri: verilmeyenler de AÇIKÇA false yazılır. "Alan yok" ile
+  // "reddedildi" farklıdır; denetimde ikisini ayırt edebilmek gerekir.
+  const rizaKayit = {};
+  const simdi = new Date().toISOString();
+  for (const r of RIZALAR) {
+    rizaKayit[r.anahtar] = {
+      verildi: rizalar[r.anahtar] === true,
+      surum: ACIK_RIZA_SURUMU,
+      tarih: simdi,
+    };
+  }
+
   // merge:true — kullanıcının diğer alanları ezilmesin
   await setDoc(doc(db, 'users', uid), {
     consents: kayit,
+    rizalar: rizaKayit,
     consentsUpdatedAt: serverTimestamp(),
   }, { merge: true });
 
