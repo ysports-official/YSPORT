@@ -6,6 +6,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { eksikOnaylar, onaylariKaydet } from '../services/ConsentService';
 import { gerekenBelgeler, RIZALAR, BELGELER } from '../data/legalTexts';
+import MarkdownMetin from '../components/MarkdownMetin';
 
 /**
  * ONAY KAPISI — panele girmeden önce yasal onaylar.
@@ -193,7 +194,10 @@ export default function OnayKapisiScreen({ uid, rol, onTamamlandi }) {
             <View style={{ width: 40 }} />
           </View>
           <ScrollView contentContainerStyle={s.modalGovde}>
-            <Text style={s.metin}>{acik?.metin}</Text>
+            {/* Ham markdown basılıyordu: "**kalın**", "#", "|" işaretleri
+                düz yazı olarak görünüyordu. Onaylatılan bir belge için
+                kabul edilemez. */}
+            <MarkdownMetin metin={acik?.metin} />
           </ScrollView>
           <TouchableOpacity
             style={s.modalBtn}

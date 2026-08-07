@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet, StatusBar } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { SOZLESMELER } from '../../data/legalTexts';
+import MarkdownMetin from '../../components/MarkdownMetin';
 
 /**
  * SÖZLEŞME GÖRÜNTÜLEYİCİ
@@ -53,7 +54,7 @@ export default function ContractScreen({ navigation, route }) {
                 <Text style={s.sealDocId}>sürüm {sozlesme.surum}</Text>
               </View>
 
-              <Text style={s.contractText}>{sozlesme.metin}</Text>
+              <MarkdownMetin metin={sozlesme.metin} />
             </View>
 
             <View style={s.typeBox}>
