@@ -11,7 +11,7 @@
 ## TARAFLAR
 
 **BİRİNCİ TARAF (PLATFORM)**
-Y SPORTS — Unvan: ......................................... (tescilli ticaret unvanı)
+Y SPORTS — Unvan: Yalçın Perik Yazılım ve Danışmanlık
 Vergi Dairesi / No: ....................... MERSİS: .......................
 Yetkili: Yalçın Perik · Adres: Samsun, Türkiye · destek@ysports.com.tr
 

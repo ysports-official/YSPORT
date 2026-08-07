@@ -8,7 +8,7 @@
 
 ## 1. VERİ SORUMLUSU
 
-**Y SPORTS** — Unvan: ......................................
+**Y SPORTS** — Unvan: Yalçın Perik Yazılım ve Danışmanlık
 Adres: Samsun, Türkiye · E-posta: destek@ysports.com.tr
 VERBİS kaydı: ☐ Yapıldı (Sicil No: ..........) ☐ Yükümlülük değerlendirmesi sürüyor
 
