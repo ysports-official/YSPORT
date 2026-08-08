@@ -54,4 +54,46 @@ for (const yasak of ['Kuvvet (kg)', 'Hız (m/s)', 'Maks Kuvvet (kg)', 'Maks Hız
     + 'birim ölçülemez; sports_catalog.json → yasak_alanlar.');
 }
 
-console.log(`OK — app_bundle.html: ${bloklar.length} script blogu gecerli, yasak birim etiketi yok`);
+// ── AÇILIŞTA PATLAYAN DOM ERİŞİMİ ──────────────────────────────────────
+// `recalcSgdSim()` HTML'de HİÇ OLMAYAN dört öğenin `.value`'sunu okuyordu
+// (slSgs, slYas, slMedal, slMedia — kaldırılmış bir simülatörden kalma).
+// getElementById null döndüğü için TypeError fırlıyor, initApp tam orada
+// kesiliyor ve kullanıcı sonsuza kadar "YÜKLENİYOR..." ekranında kalıyordu.
+//
+// Bu dosya Metro tarafından DERLENMEZ; böyle bir hatayı yakalayacak başka
+// hiçbir koruma yok. Açılış zincirindeki fonksiyonları burada denetliyoruz.
+const ACILIS_FONKSIYONLARI = [
+  'buildTicker', 'updateMobileComm', 'recalcSgdSim',
+  'renderSportsMob', 'buildAthletesListMob',
+];
+
+const kayipErisim = [];
+for (const fn of ACILIS_FONKSIYONLARI) {
+  const bas = kaynak.indexOf(`function ${fn}`);
+  if (bas < 0) continue;                       // fonksiyon kaldırılmışsa sorun değil
+  const son = kaynak.indexOf('\nfunction ', bas + 1);
+  const govde = kaynak.slice(bas, son < 0 ? bas + 3000 : son);
+
+  // KORUMA TANIMA: fonksiyon, öğe yoksa erken çıkıyorsa güvenlidir.
+  // Aranan desen: `const x = document.getElementById(...)` ardından
+  // `if (!x) return;`. Böyle bir çıkış varsa sonraki erişimler o noktaya
+  // hiç ulaşmaz, dolayısıyla patlamaz.
+  if (/if\s*\(\s*!\s*[A-Za-z_$][\w$]*\s*\)\s*return\s*;/.test(govde)) continue;
+
+  for (const m of govde.matchAll(
+    /getElementById\('([a-zA-Z0-9_]+)'\)\s*\.\s*(value|textContent|innerHTML)/g)) {
+    const [, id, ozellik] = m;
+    // Guard varsa (erken return ile korunuyorsa) sorun değil; burada yalnızca
+    // HTML'de HİÇ BULUNMAYAN kimlikleri arıyoruz.
+    if (!kaynak.includes(`id="${id}"`)) {
+      kayipErisim.push(`${fn}() → getElementById('${id}').${ozellik}`);
+    }
+  }
+}
+
+assert.deepEqual([...new Set(kayipErisim)], [],
+  'Açılış zincirinde HTML\'de OLMAYAN öğeye erişim — AI ekranı açılışta patlar:\n  '
+  + [...new Set(kayipErisim)].join('\n  '));
+
+console.log(`OK — app_bundle.html: ${bloklar.length} script blogu gecerli, `
+  + 'yasak birim etiketi yok, acilis zincirinde kayip DOM erisimi yok');

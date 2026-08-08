@@ -1917,7 +1917,21 @@ function buildOrderBookMobile(){
 
 // Recalculates SGD dynamic valuation based on sliders
 function recalcSgdSim(){
-  const sgs = parseInt(document.getElementById('slSgs').value);
+  // ⚠️ BU FONKSIYON ACILISTA PATLIYORDU.
+  // Okudugu dort oge (slSgs, slYas, slMedal, slMedia) HTML'de HIC YOK —
+  // kaldirilmis bir "SGD simulatoru" arayuzunden kalma. getElementById null
+  // donuyor ve `.value` okumasi TypeError firlatiyordu.
+  //
+  // initApp bu fonksiyonu cagirdigi icin acilis TAM ORADA kesiliyordu:
+  // sonraki adimlar (renderSportsMob, buildAthletesListMob, acilis ekranini
+  // gizleme) HIC calismiyordu. Kullanici "YUKLENIYOR..." ekraninda kaliyor,
+  // AI kameraya asla ulasamiyordu.
+  //
+  // Oge yoksa sessizce cik — bu ekran zaten kaldirilmis.
+  const _sl = document.getElementById('slSgs');
+  if (!_sl) return;
+
+  const sgs = parseInt(_sl.value);
   const yas = parseInt(document.getElementById('slYas').value);
   const medal = parseInt(document.getElementById('slMedal').value);
   const media = parseInt(document.getElementById('slMedia').value);
