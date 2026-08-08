@@ -3,6 +3,7 @@ import { View, Text, ScrollView, TouchableOpacity, StyleSheet, StatusBar } from 
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { SOZLESMELER } from '../../data/legalTexts';
 import MarkdownMetin from '../../components/MarkdownMetin';
+import { DESTEK_EPOSTA } from '../../data/iletisim';
 
 /**
  * SÖZLEŞME GÖRÜNTÜLEYİCİ
@@ -42,7 +43,7 @@ export default function ContractScreen({ navigation, route }) {
             <Text style={s.contractText}>
               Bu rol için imzalanmış bir sözleşme metni bulunmuyor.
               Hazır olduğunda burada, sürüm numarasıyla birlikte görünecek.
-              {'\n\n'}Sorularınız için: destek@ysports.com.tr
+              {'\n\n'}Sorularınız için: {DESTEK_EPOSTA}
             </Text>
           </View>
         ) : (

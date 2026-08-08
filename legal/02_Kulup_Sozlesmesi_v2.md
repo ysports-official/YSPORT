@@ -12,7 +12,7 @@
 
 **PLATFORM** — Y SPORTS
 Unvan: Yalçın Perik Yazılım ve Danışmanlık
-Yetkili: Yalçın Perik · Samsun, Türkiye · destek@ysports.com.tr
+Yetkili: Yalçın Perik · Samsun, Türkiye · yalcinperik@gmail.com
 
 **KULÜP**
 Kulüp Adı: ..................................................

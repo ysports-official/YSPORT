@@ -42,6 +42,7 @@ import {
   JETON_GECERLILIK_MS, JETON_GECERLILIK_SAAT, CAYMA_SURESI_SAAT,
   jetonDurumu, caymaDurumu, onayKaniti, veliEpostasiAyriMi,
 } from './consentRules';
+import { DESTEK_EPOSTA } from '../data/iletisim';
 
 /* ── Yaş hesabı ──────────────────────────────────────────────── */
 
@@ -467,7 +468,7 @@ export async function withdrawParentalConsent({ consentToken, athleteEmail }) {
   if (!cayma.acik) {
     throw new Error(
       `${CAYMA_SURESI_SAAT} saatlik geri alma süresi doldu. Onayı kaldırmak için `
-      + 'destek@ysports.com.tr adresine yazın.');
+      + `${DESTEK_EPOSTA} adresine yazın.`);
   }
 
   await setDoc(cRef, { status: 'revoked', revokedAt: serverTimestamp() }, { merge: true });

@@ -16,6 +16,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { submitParentalConsent, withdrawParentalConsent } from '../services/AuthService';
 import { CAYMA_SURESI_SAAT, kalanSureMetni } from '../services/consentRules';
+import { DESTEK_EPOSTA } from '../data/iletisim';
 
 export default function ParentConsentScreen({ navigation }) {
   const [athleteEmail, setAthleteEmail] = useState('');
@@ -71,7 +72,7 @@ export default function ParentConsentScreen({ navigation }) {
               : 'Bu hesap daha önce onaylanmış.')
           : `Çocuğunuzun hesabı aktifleşti.\n\nBu onayı önümüzdeki ${CAYMA_SURESI_SAAT} saat `
             + 'içinde bu ekrandan hiçbir gerekçe göstermeden geri alabilirsiniz. Sonrasında '
-            + 'geri alma talebiniz destek@ysports.com.tr üzerinden karşılanır.',
+            + `geri alma talebiniz ${DESTEK_EPOSTA} üzerinden karşılanır.`,
         dugmeler,
       );
       setBusy(false);

@@ -9,7 +9,7 @@
 ## 1. VERİ SORUMLUSU
 
 **Y SPORTS** — Unvan: Yalçın Perik Yazılım ve Danışmanlık
-Adres: Samsun, Türkiye · E-posta: destek@ysports.com.tr
+Adres: Samsun, Türkiye · E-posta: yalcinperik@gmail.com
 VERBİS kaydı: ☐ Yapıldı (Sicil No: ..........) ☐ Yükümlülük değerlendirmesi sürüyor
 
 > ⚠️ **Yapılacak:** Yıllık çalışan sayısı ve mali bilanço eşikleri aşıldığında veya
@@ -93,7 +93,7 @@ düzeltme ve silme işlemlerinin aktarılanlara bildirilmesini isteme, otomatik 
 analiz sonucu aleyhinize bir sonuç doğmasına itiraz etme, zarara uğramanız hâlinde
 giderilmesini talep etme haklarına sahipsiniz.
 
-**Başvuru:** destek@ysports.com.tr
+**Başvuru:** yalcinperik@gmail.com
 Başvurular en geç **30 gün** içinde sonuçlandırılır.
 
 ## 7. 18 YAŞ ALTI KULLANICILAR
@@ -162,7 +162,7 @@ aktarılmasına **açık rıza veriyorum.**
 
 ### Rızayı geri alma
 Verilen her rıza **her zaman geri alınabilir**. Geri alma, o tarihe kadar yapılmış
-işlemleri etkilemez. Başvuru: uygulama içi ayarlar veya destek@ysports.com.tr
+işlemleri etkilemez. Başvuru: uygulama içi ayarlar veya yalcinperik@gmail.com
 
 ---
 

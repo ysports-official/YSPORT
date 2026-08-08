@@ -12,7 +12,7 @@
 
 **PLATFORM** — Y SPORTS
 Unvan: Yalçın Perik Yazılım ve Danışmanlık
-Samsun, Türkiye · destek@ysports.com.tr
+Samsun, Türkiye · yalcinperik@gmail.com
 
 **İL TEMSİLCİSİ**
 Ad Soyad / Unvan: .........................................

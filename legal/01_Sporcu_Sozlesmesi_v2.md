@@ -13,7 +13,7 @@
 **BİRİNCİ TARAF (PLATFORM)**
 Y SPORTS — Unvan: Yalçın Perik Yazılım ve Danışmanlık
 Vergi Dairesi / No: ....................... MERSİS: .......................
-Yetkili: Yalçın Perik · Adres: Samsun, Türkiye · destek@ysports.com.tr
+Yetkili: Yalçın Perik · Adres: Samsun, Türkiye · yalcinperik@gmail.com
 
 **İKİNCİ TARAF (SPORCU)**
 Ad Soyad: ................................. Doğum Tarihi: ....../....../..........
@@ -147,7 +147,7 @@ hizmeti engellemez:
 7.4. Konum verisi yalnızca **il/bölge düzeyinde ve yaklaşık** işlenir. Tam konum, ev veya
 okul adresi hiçbir şekilde yayınlanmaz veya paylaşılmaz.
 
-7.5. Sporcu; erişme, düzeltme, silme ve itiraz haklarına sahiptir → destek@ysports.com.tr
+7.5. Sporcu; erişme, düzeltme, silme ve itiraz haklarına sahiptir → yalcinperik@gmail.com
 
 ---
 
