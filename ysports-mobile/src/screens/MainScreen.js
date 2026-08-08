@@ -1,7 +1,9 @@
 import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createStackNavigator } from '@react-navigation/stack';
-import { Text, View, Platform } from 'react-native';
+// `Text` ve `Platform` kaldırıldı: sekme ikonları emoji metni olmaktan
+// çıkıp gerçek ikon bileşenine dönüşünce ikisi de kullanılmaz oldu.
+import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Ikon from '../theme/Ikon';
 

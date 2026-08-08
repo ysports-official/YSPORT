@@ -85,4 +85,25 @@ for (const sekme of ['anasayfa', 'piyasa', 'kesfet', 'yetenekAvi', 'sporDallari'
   assert.ok(IKONLAR[sekme], `sekme ikonu eksik: ${sekme}`);
 }
 
+// ── EN ÖNEMLİSİ: isimler GERÇEKTEN var mı? ────────────────────────────
+// MaterialCommunityIcons'ta olmayan bir ad verilirse ikon SESSİZCE boş kare
+// olarak çizilir — derlemede hata çıkmaz, ancak ekranda görülür. Paketin
+// kendi glyph listesine bakarak baştan yakalıyoruz.
+const glyphYolu = path.resolve(
+  SRC, '..', 'node_modules', '@expo', 'vector-icons', 'build', 'vendor',
+  'react-native-vector-icons', 'glyphmaps', 'MaterialCommunityIcons.json');
+
+if (fs.existsSync(glyphYolu)) {
+  const glyph = JSON.parse(fs.readFileSync(glyphYolu, 'utf8'));
+  const eksik = Object.entries(IKONLAR)
+    .filter(([, isim]) => !(isim in glyph))
+    .map(([k, v]) => `${k} → "${v}"`);
+  assert.deepEqual(eksik, [],
+    'MaterialCommunityIcons içinde OLMAYAN ikon adı (ekranda boş kare çizilir):\n  '
+    + eksik.join('\n  '));
+} else {
+  // Bağımlılık kurulu değilse testi çökertme, ama sessiz de kalma.
+  console.warn('  ⚠ glyphmap bulunamadı, ikon adları doğrulanamadı');
+}
+
 console.log(`OK — ikon: ${toplam}/${TAVAN} emoji (tavan asilmadi), ${adlar.length} ikon tanimli`);

@@ -73,7 +73,8 @@ const styles = StyleSheet.create({
   roleList: { paddingHorizontal: 16, gap: 10, flex: 1 },
   card: { backgroundColor: '#161d2e', borderRadius: 16, borderWidth: 1, borderColor: '#1e2d4a', padding: 16, flexDirection: 'row', alignItems: 'center', gap: 14 },
   iconBox: { width: 46, height: 46, borderRadius: 13, borderWidth: 1, justifyContent: 'center', alignItems: 'center' },
-  icon: { fontSize: 22 },
+  // `icon: { fontSize: 22 }` kaldırıldı — emoji metni yerine ikon bileşeni
+  // kullanılıyor, boyut artık `boyut` özelliğinden geliyor.
   cardText: { flex: 1 },
   cardLabel: { color: '#fff', fontSize: 15, fontWeight: '700' },
   cardSub: { color: '#4a6fa5', fontSize: 11, marginTop: 3, lineHeight: 16 },
