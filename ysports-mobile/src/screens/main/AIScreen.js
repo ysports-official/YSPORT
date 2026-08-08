@@ -22,12 +22,50 @@ export default function AIScreen({ route, navigation }) {
       .catch(() => srcUri ? setFileUri(srcUri) : setError('Dosya yüklenemedi'));
   }, [assets]);
 
+  /**
+   * ⚠️ BURADA SESSİZ BİR KİLİTLENME VARDI.
+   * Eski kod şöyleydi:
+   *     if (typeof pg === 'function') pg('pg50');
+   *     else window.addEventListener('ysportsReady', () => pg('pg50'));
+   *
+   * İki sorun birden:
+   *  1. Bu kod `injectedJavaScriptBeforeContentLoaded` ile İÇERİK YÜKLENMEDEN
+   *     ÖNCE çalışıyor; `pg` o anda HİÇBİR ZAMAN tanımlı değil. Yani her
+   *     seferinde `else` dalına giriliyordu.
+   *  2. `ysportsReady` olayı app_bundle.html içinde HİÇ YAYINLANMIYOR
+   *     (dosyada 0 kez geçiyor). Dinleyici asla tetiklenmiyordu.
+   * Sonuç: AI kamera sayfasına HİÇ geçilmiyor, kullanıcı paketin kendi
+   *        açılış ekranında takılı kalıyordu.
+   *
+   * Çözüm: olay beklemek yerine `pg` hazır olana kadar YOKLA. Ayrıca hata ve
+   * zaman aşımı durumunu native tarafa bildir — sessizce takılmak yerine
+   * kullanıcıya ne olduğunu söyleyebilelim.
+   */
   const injectedJS = `
     (function() {
       window.ysportsNativeUser = { uid: "${uid}", role: "${role}" };
-      // AI kamera ekranına doğrudan git
-      if (typeof pg === 'function') pg('pg50');
-      else window.addEventListener('ysportsReady', () => pg('pg50'));
+
+      var bildir = function (tur, mesaj) {
+        try { window.ReactNativeWebView.postMessage(JSON.stringify({ tur: tur, mesaj: mesaj })); } catch (e) {}
+      };
+
+      // Paket içindeki bir hata sessizce yutulmasın.
+      window.addEventListener('error', function (e) {
+        bildir('hata', (e && e.message) || 'bilinmeyen betik hatası');
+      });
+
+      var gecen = 0;
+      var zamanlayici = setInterval(function () {
+        gecen += 200;
+        if (typeof pg === 'function') {
+          clearInterval(zamanlayici);
+          try { pg('pg50'); bildir('hazir', 'pg50'); }
+          catch (e) { bildir('hata', 'pg50 açılamadı: ' + e.message); }
+        } else if (gecen >= 20000) {
+          clearInterval(zamanlayici);
+          bildir('zamanasimi', 'Sayfa 20 saniyede hazır olmadı');
+        }
+      }, 200);
     })(); true;
   `;
 
@@ -73,6 +111,17 @@ export default function AIScreen({ route, navigation }) {
         mediaPlaybackRequiresUserAction={false}
         style={s.webview}
         onError={(e) => setError('WebView hatası: ' + (e.nativeEvent?.description || 'bilinmiyor'))}
+        // Enjekte edilen betik durumu buradan bildiriyor. Sessiz kilitlenme
+        // yerine kullanıcı ne olduğunu görsün.
+        onMessage={(e) => {
+          let veri;
+          try { veri = JSON.parse(e.nativeEvent.data); } catch (_) { return; }
+          if (veri.tur === 'hata') setError('AI ekranı yüklenemedi: ' + veri.mesaj);
+          else if (veri.tur === 'zamanasimi') {
+            setError('AI ekranı açılamadı. İnternet bağlantını kontrol et — '
+                   + 'poz tanıma modeli çevrimiçi yükleniyor.');
+          }
+        }}
       />
     </View>
   );
