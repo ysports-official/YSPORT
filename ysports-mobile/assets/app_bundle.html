@@ -347,13 +347,11 @@ input:checked + .slider:before { transform: translateX(20px); background-color: 
 
 </style>
 
-<!-- Firebase SDK (compat) -->
-<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<!-- Firebase SDK KALDIRILDI (8 Agustos 2026)
+     Alti etiket vardi ve ucu AYNISININ TEKRARIYDI (app/auth/firestore iki kez).
+     WebView artik Firebase kullanmiyor: kimlik ve veritabani yazmalari native
+     tarafta. Bu ayni zamanda uc harici CDN istegini de kaldiriyor — sayfa daha
+     hizli aciliyor ve cevrimdisi davranisi iyilesiyor. -->
 </head>
 <body>
 
@@ -2147,18 +2145,52 @@ function executeTradeMob(){
 
 // 9. GOOGLE LOGIN MOBILE
 let _gTarget = 'pg4';
-// ─── FIREBASE INIT ────────────────────────────────────────────────────────────
-const firebaseConfig = {
-  apiKey: "AIzaSyD-6fZ_7ZS3cnS--VGcib_f6n_S2wG5QVw",
-  authDomain: "ysports-31e37.firebaseapp.com",
-  projectId: "ysports-31e37",
-  storageBucket: "ysports-31e37.firebasestorage.app",
-  messagingSenderId: "734566007827",
-  appId: "1:734566007827:web:da19d79901b6a4599d6be6"
+// ─── FIREBASE INIT KALDIRILDI ─────────────────────────────────────────────────
+// Burada IKINCI bir firebaseConfig duruyordu (native taraftakinin kopyasi) ve
+// `firebase.initializeApp(...)` EN UST SEVIYEDE cagriliyordu. Yani CDN'den gelen
+// betik yuklenemezse bu satir firlatir ve TUM script blogu olurdu — cift
+// `let _gTarget` hatasiyla ayni sinif bir kirilganlik.
+/* ═══════════════════════════════════════════════════════════════════════
+   FIREBASE KATMANI SOKULDU — 8 Agustos 2026
+
+   Bu dosya bir "AI kamera ekrani" degildi: 12 kendi sayfasi, KENDI Firebase
+   yapilandirmasi, KENDI kimlik dogrulamasi (anonim giris, SMS ile giris) ve
+   KENDI veritabani yazmalari olan PARALEL BIR UYGULAMAYDI.
+
+   Neden sokuldu:
+   1. GUVENLIK: "Google ile giris" dugmesi aslinda `signInAnonymously()`
+      cagirip kullaniciyi 'Ziyaretci' diye kaydediyordu. Bu, React Native
+      tarafinda kurulan YAS KAPISININ ETRAFINDAN DOLASAN bir yoldu —
+      dogum tarihi olmayan bir oturum acip users/ kaydi yaratiyordu.
+   2. HUKUK: signContract() `userId: 'anonim'`, `durum: 'imzalandi'` diye
+      sozlesme kaydi yaziyordu. Kimligi belirsiz tarafla "imzalanmis"
+      sozlesme kaydi olusturmak kabul edilemez.
+   3. Metro bu dosyayi DERLEMEZ; icindeki hicbir hata derlemede yakalanmaz.
+      Cift `let _gTarget` hatasi tam bu yuzden aylarca fark edilmedi.
+   4. Ikinci bir firebaseConfig = ikinci bir dogruluk kaynagi.
+
+   Yeni mimari: WebView YALNIZCA poz tespiti yapar. Kimlik, kurallar ve
+   veritabani yazmalari NATIVE tarafta — orada test edilmis, firestore.rules
+   ile korunuyor ve yas/veli kapisindan geciyor. Sonuc `postMessage` ile
+   native'e gonderilir (bkz. AIScreen.js onMessage).
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/** Native tarafa mesaj gonderir. WebView disinda calisirsa sessizce yutar. */
+function _native(tur, veri) {
+  try { window.ReactNativeWebView.postMessage(JSON.stringify({ tur: tur, veri: veri })); }
+  catch (e) { console.warn('native kopru yok:', tur); }
+}
+
+// Sokulen Firebase yuzeyi yerine acik hata veren vekiller. Boylece kalan bir
+// cagri SESSIZCE calismaz, gorunur olur.
+const _sokuldu = (ad) => { throw new Error(ad + ': WebView icinden Firebase erisimi kaldirildi'); };
+const _auth = {
+  get currentUser() { return null; },
+  onAuthStateChanged() { /* native tarafta */ },
+  signInAnonymously() { _sokuldu('signInAnonymously'); },
+  signInWithPhoneNumber() { _sokuldu('signInWithPhoneNumber'); },
 };
-const _fbApp = firebase.initializeApp(firebaseConfig);
-const _auth = firebase.auth();
-const _db = firebase.firestore();
+const _db = { collection() { _sokuldu('firestore'); } };
 
 let _confirmationResult = null;
 // `let _gTarget` YUKARIDA (Google giris bolumunde) zaten tanimli. Ayni kapsamda
@@ -2176,22 +2208,27 @@ _auth.onAuthStateChanged(async (user) => {
 });
 
 async function _saveUser(user, role, displayName) {
-  const ref = _db.collection('users').doc(user.uid);
-  const snap = await ref.get();
-  const base = { uid: user.uid, role, phone: user.phoneNumber || null, email: user.email || null, updatedAt: firebase.firestore.FieldValue.serverTimestamp() };
-  if (!snap.exists) { base.displayName = displayName || ''; base.createdAt = firebase.firestore.FieldValue.serverTimestamp(); }
-  await ref.set(base, { merge: true });
-  const roleMap = { sporcu: 'sporcular', sponsor: 'sponsorlar', federasyon: 'federasyonlar', kulup: 'kuluplar', temsilci: 'temsilciler' };
-  const col = roleMap[role];
-  if (col) await _db.collection(col).doc(user.uid).set({ uid: user.uid, displayName: displayName || '', updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
+  // ⚠️ KULLANICI KAYDI YAZMA KALDIRILDI.
+  // Bu fonksiyon users/ ve rol koleksiyonuna (sporcular, kulupler…) kayit
+  // aciyordu — dogum tarihi, veli onayi ve yasal onay OLMADAN. Yani React
+  // Native tarafindaki butun kapilari atlayan ikinci bir kayit yoluydu.
+  //
+  // Ayrica rol koleksiyon adlari da YANLISTI: burada 'kuluplar' ve
+  // 'temsilciler' yaziyor; native taraf ve firestore.rules 'kulupler' ve
+  // 'ilTemsilcileri' kullaniyor. Yani yazdigi kayitlari hicbir panel okumazdi.
+  _native('kayitIstendi', { rol: role });
 }
 
 function openGoogleModal(userType, target){
   _gTarget = target;
-  _auth.signInAnonymously()
-    .then(r => _saveUser(r.user, userType, 'Ziyaretci').then(() => r))
-    .then(() => { t('Giris basarili!'); setTimeout(() => pg(_gTarget), 500); })
-    .catch(err => t('Giris hatasi: ' + err.message));
+  // ⚠️ ANONIM GIRIS KALDIRILDI.
+  // Bu dugme "Google ile giris" diyor ama aslinda signInAnonymously() cagirip
+  // kullaniciyi 'Ziyaretci' adiyla users/ ve rol koleksiyonuna kaydediyordu.
+  // Yani dogum tarihi olmayan bir oturum aciliyordu — React Native tarafinda
+  // kurulan YAS KAPISININ ETRAFINDAN DOLASAN bir yol. Ayrica yazdigi kayit
+  // veli onayi akisindan da gecmiyordu.
+  t('Giris uygulama uzerinden yapilir.');
+  _native('girisIstendi', { hedef: target });
 }
 function closeGoogleModal(){ document.getElementById('googleModal').classList.remove('show'); }
 function selectGoogleAccMob(email){ closeGoogleModal(); openGoogleModal(activeLoginRole, _gTarget); }
@@ -2200,16 +2237,17 @@ function selectGoogleAccMob(email){ closeGoogleModal(); openGoogleModal(activeLo
 let _sTarget = 'pg4';
 function openSmsModal(target){
   _sTarget = target;
+  // ⚠️ SMS ILE GIRIS KALDIRILDI.
+  // Telefonla giris, uygulamanin guvenlik modelinde HIC yok: firestore.rules
+  // bu yontemi hesaba katmiyor, yas/veli kapisi bu yoldan gecmiyor ve
+  // '+90' varsayimi zaten uluslararasi kullanimda yanlis.
+  t('Giris uygulama uzerinden yapilir.');
+  _native('girisIstendi', { hedef: target, yontem: 'sms' });
+  return;
+
+  /* eski akis — bilerek erisilmez birakildi
   const phone = (document.getElementById('loginPhone').value || '').trim();
   const fmt = phone.startsWith('+') ? phone : '+90' + phone.replace(/^0/, '');
-  document.getElementById('smsPhoneLabel').textContent = fmt + ' adresine kod gonderiliyor...';
-  const statusEl = document.getElementById('smsStatusMsg');
-  if (statusEl) statusEl.textContent = 'Bekleyin...';
-  ['s1','s2','s3','s4'].forEach(id => document.getElementById(id).value = '');
-
-  if (!window._recaptchaVerifier) {
-    window._recaptchaVerifier = new firebase.auth.RecaptchaVerifier('recaptcha-container', { size: 'invisible', callback: () => {} });
-  }
   _auth.signInWithPhoneNumber(fmt, window._recaptchaVerifier)
     .then(result => {
       _confirmationResult = result;
@@ -2222,6 +2260,7 @@ function openSmsModal(target){
       t('Kod gonderilemedi: ' + err.message);
       if (window._recaptchaVerifier) { window._recaptchaVerifier.clear(); window._recaptchaVerifier = null; }
     });
+  */
 }
 function closeSmsModal(){ document.getElementById('smsModal').classList.remove('show'); }
 function smsInpNext(el, nextId){ if(el.value.length === 1) document.getElementById(nextId).focus(); }
@@ -3209,9 +3248,15 @@ function clearSignature() {
 function signContract() {
   const user = _auth.currentUser;
   const hash = Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2,6).toUpperCase();
-  _db.collection('sozlesmeler').add({ userId: user ? user.uid : 'anonim', tip: currentContractType || 'genel', hash, durum: 'imzalandi', imzaTarihi: firebase.firestore.FieldValue.serverTimestamp() })
-    .then(() => { alert('Sozlesme dijital imzayla kaydedildi!\nHash: ' + hash); closeContractModal(); })
-    .catch(() => { alert('Sozlesme kaydedildi. Hash: ' + hash); closeContractModal(); });
+  // ⚠️ SOZLESME IMZALAMA KALDIRILDI.
+  // Buradan `userId: 'anonim'`, `durum: 'imzalandi'` diye kayit yaziliyordu.
+  // Kimligi belirsiz bir tarafla "imzalanmis" sozlesme kaydi olusturmak
+  // hukuken kabul edilemez; ustelik hash rastgele uretiliyordu, metnin
+  // icerigiyle hicbir iliskisi yoktu.
+  // Gercek onay OnayKapisiScreen'den gecer: metin surumu, zaman damgasi ve
+  // degistirilemez kanit kaydiyla birlikte.
+  alert('Sozlesme onayi uygulama uzerinden yapilir.');
+  closeContractModal();
 }
 
 // Canvas Touch/Mouse Events
@@ -3541,21 +3586,20 @@ function stopAiSession() {
 
 async function saveAiSession() {
   if (!_sessionData) return;
-  // UID: önce firebase.auth() kontrol et, yoksa native injection'dan al
-  const fbUser = firebase.auth().currentUser;
-  const uid = (fbUser && fbUser.uid) || (window.ysportsNativeUser && window.ysportsNativeUser.uid);
-  if (!uid) { t('Önce giriş yapın.'); return; }
-  if (!_db)  { t('Veritabanı bağlantısı yok.'); return; }
-  try {
-    await _db.collection('sporcular').doc(uid).collection('performans').add(_sessionData);
-    // users/{uid}.sgsPuani yazimi KALDIRILDI: o alani okuyan hicbir ekran yok.
-    // Gercek puan sporcular/{uid}.sgdScore ve SgdService tarafindan, en az
-    // 4 olcumle, cinsiyet/olgunluk normuna gore hesaplaniyor. Buradan puan
-    // sisirmek o hesabi bozardi.
-    t('✅ Seans kaydedildi. Vuruş sayısı ve bağıl hız kendi geçmişinle karşılaştırılır.');
-    document.getElementById('aiResultsPanel').style.display = 'none';
-    _sessionData = null;
-  } catch(err) { t('Kayıt hatası: ' + err.message); }
+  // KAYIT ARTIK NATIVE TARAFTA.
+  // Eskiden buradan dogrudan Firestore'a yaziliyordu. Sorun: WebView kendi
+  // (anonim olabilen) oturumunu kullaniyordu, yani yas/veli kapisindan
+  // gecmemis bir kimlikle sporcu kaydina yazilabiliyordu.
+  // Artik olcum sonucu native'e gonderiliyor; yazmayi AIScreen yapiyor —
+  // orada oturum gercek kullanicinin ve firestore.rules devrede.
+  //
+  // users/{uid}.sgsPuani yazimi da kaldirilmisti: o alani okuyan ekran yok,
+  // gercek puan sporcular/{uid}.sgdScore (SgdService, en az 4 olcum,
+  // cinsiyet/olgunluk normu). Buradan puan sismesi o hesabi bozardi.
+  _native('olcum', _sessionData);
+  t('✅ Seans kaydediliyor…');
+  document.getElementById('aiResultsPanel').style.display = 'none';
+  _sessionData = null;
 }
 
 document.addEventListener('DOMContentLoaded', initApp);

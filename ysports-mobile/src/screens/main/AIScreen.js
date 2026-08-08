@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { View, StyleSheet, ActivityIndicator, Text, TouchableOpacity } from 'react-native';
+import { View, StyleSheet, ActivityIndicator, Text, TouchableOpacity, Alert } from 'react-native';
 import { WebView } from 'react-native-webview';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as FileSystem from 'expo-file-system';
 import { useAssets } from 'expo-asset';
+import { aiSeansiKaydet } from '../../services/AiSeansService';
 
 // AI Kamera ekranı WebView olarak kalır — MediaPipe browser ortamı gerektirir
 export default function AIScreen({ route, navigation }) {
@@ -113,13 +114,30 @@ export default function AIScreen({ route, navigation }) {
         onError={(e) => setError('WebView hatası: ' + (e.nativeEvent?.description || 'bilinmiyor'))}
         // Enjekte edilen betik durumu buradan bildiriyor. Sessiz kilitlenme
         // yerine kullanıcı ne olduğunu görsün.
-        onMessage={(e) => {
+        onMessage={async (e) => {
           let veri;
           try { veri = JSON.parse(e.nativeEvent.data); } catch (_) { return; }
+
           if (veri.tur === 'hata') setError('AI ekranı yüklenemedi: ' + veri.mesaj);
           else if (veri.tur === 'zamanasimi') {
             setError('AI ekranı açılamadı. İnternet bağlantını kontrol et — '
                    + 'poz tanıma modeli çevrimiçi yükleniyor.');
+          } else if (veri.tur === 'olcum') {
+            // Kaydı NATIVE taraf yazar: oturum gerçek kullanıcının ve
+            // firestore.rules devrede. WebView yalnızca ölçüyor.
+            try {
+              await aiSeansiKaydet(uid, veri.veri);
+              Alert.alert('Kaydedildi',
+                'Seansın kaydedildi. Vuruş sayısı ve bağıl hız kendi geçmişinle '
+                + 'karşılaştırılır — mutlak hız ya da kuvvet ölçülmez.');
+            } catch (err) {
+              Alert.alert('Kaydedilemedi', err.message);
+            }
+          } else if (veri.tur === 'girisIstendi' || veri.tur === 'kayitIstendi') {
+            // WebView içindeki eski giriş/kayıt yolları kaldırıldı; kullanıcı
+            // oraya dokunursa sessiz kalmasın.
+            Alert.alert('Uygulama girişi',
+              'Giriş ve kayıt işlemleri uygulama üzerinden yapılır.');
           }
         }}
       />
