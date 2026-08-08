@@ -4,7 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Y SPORTS — Türkiye'nin Akıllı Şehir Spor Ekosistemi</title>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+<!-- Google Fonts baglantisi KALDIRILDI (8 Agustos 2026)
+     Iki sebep: (1) her acilista fonts.googleapis.com'a istek gidiyor ve
+     kullanicinin IP adresi ucuncu tarafa ulasiyor — cocuk uygulamasinda
+     gereksiz veri akisi; (2) internet yoksa yazi tipi hic gelmiyor.
+     Sistem yazi tipleri kullaniliyor; gorunum farki ihmal edilebilir. -->
 <style>
 /* CSS RESET & MOBILE FRAME DESIGN SYSTEM */
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
@@ -2323,21 +2327,24 @@ function simProfileImageMob(event){
   reader.readAsDataURL(file);
 }
 
-// 12. GEOLOCATION POSITIONER
+// 12. KONUM ALMA — KALDIRILDI (8 Agustos 2026)
+//
+// ⚠️ Bu fonksiyon TAM GPS KOORDINATINI aliyor ve dogrudan UCUNCU BIR TARAFA
+// gonderiyordu:
+//     navigator.geolocation.getCurrentPosition(...)
+//     fetch('https://nominatim.openstreetmap.org/reverse?lat=..&lon=..')
+//
+// Bu, KVKK aydinlatma metnimizle DOGRUDAN CELISIYORDU. Metin sunu diyor:
+//     "Konum | Yalnizca il/bolge duzeyinde, YAKLASIK"
+//     "Islenmeyen veriler: ... GPS koordinati"
+// Yani beyan ettigimizin tam tersini yapiyorduk — ustelik kullanicilarinin
+// onemli kismi 18 yas alti olan bir uygulamada, cocugun kesin konumu
+// yurt disindaki bir sunucuya gidiyordu.
+//
+// Sehir bilgisi zaten kullanicidan BEYAN olarak aliniyor (Ayarlar > Sehir);
+// GPS'e hic gerek yok.
 function openMaps(){
-  if(navigator.geolocation){
-    navigator.geolocation.getCurrentPosition(pos => {
-      const lat = pos.coords.latitude;
-      const lng = pos.coords.longitude;
-      fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json`)
-        .then(r => r.json())
-        .then(d => {
-          const city = d.address.city || d.address.town || d.address.state || 'Samsun';
-          document.getElementById('cityName').textContent = city;
-          t('📍 Konum güncellendi: ' + city);
-        }).catch(() => {});
-    });
-  }
+  _native('konumIstendi', {});
 }
 
 // 13. PDF SIM DOWNLOADER
