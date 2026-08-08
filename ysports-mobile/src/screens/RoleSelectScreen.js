@@ -1,18 +1,19 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, SafeAreaView, Image, Dimensions, StatusBar } from 'react-native';
 import * as Updates from 'expo-updates';
+import Ikon from '../theme/Ikon';
 
 const { width } = Dimensions.get('window');
 const LOGO = require('../../assets/icon.png');
 
 const ROLES = [
-  { key: 'sporcu',     icon: '🏃',  label: 'Sporcu Girişi',        sub: 'Lisans, SGD değerleme ve video takibi', color: '#1a4fff' },
-  { key: 'federasyon', icon: '🏛️', label: 'Federasyon Girişi',    sub: 'Lisans tescil ve hakem kurulu kontrolü', color: '#8b2fff' },
-  { key: 'kulup',      icon: '🛡️', label: 'Kulüp Girişi',         sub: 'Altyapı, transfer ve yetenek gelişimi', color: '#c9a227' },
-  { key: 'temsilci',   icon: '🏙️', label: 'İl Temsilcisi Girişi', sub: 'Akıllı şehir spor koordinasyonu', color: '#00b97a' },
+  { key: 'sporcu',     ikon: 'sporcu',  label: 'Sporcu Girişi',        sub: 'Lisans, SGD değerleme ve video takibi', color: '#1a4fff' },
+  { key: 'federasyon', ikon: 'federasyon', label: 'Federasyon Girişi',    sub: 'Lisans tescil ve hakem kurulu kontrolü', color: '#8b2fff' },
+  { key: 'kulup',      ikon: 'kulup', label: 'Kulüp Girişi',         sub: 'Altyapı, transfer ve yetenek gelişimi', color: '#c9a227' },
+  { key: 'temsilci',   ikon: 'temsilci', label: 'İl Temsilcisi Girişi', sub: 'Akıllı şehir spor koordinasyonu', color: '#00b97a' },
   // Admin: KM'deki desen — admins/{uid} belgesi varsa yetkili. Kodda şifre YOK,
   // yetki Firestore'dan gelir; giriş ekranı herkese açık olsa da panel açılmaz.
-  { key: 'admin',      icon: '🛠️', label: 'Yönetici Girişi',      sub: 'İçerik onayı ve platform yönetimi', color: '#94a3b8' },
+  { key: 'admin',      ikon: 'yonetici', label: 'Yönetici Girişi',      sub: 'İçerik onayı ve platform yönetimi', color: '#94a3b8' },
 ];
 
 // OTA damgası — hangi paketin çalıştığını ilk ekranda çıplak gözle görmek için
@@ -45,7 +46,7 @@ export default function RoleSelectScreen({ navigation }) {
             onPress={() => navigation.navigate('Login', { role: role.key, roleLabel: role.label, roleColor: role.color })}
           >
             <View style={[styles.iconBox, { backgroundColor: role.color + '22', borderColor: role.color + '55' }]}>
-              <Text style={styles.icon}>{role.icon}</Text>
+              <Ikon ad={role.ikon} boyut={24} renkli={role.color} />
             </View>
             <View style={styles.cardText}>
               <Text style={styles.cardLabel}>{role.label}</Text>

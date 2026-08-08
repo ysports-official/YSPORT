@@ -1,0 +1,88 @@
+// node src/theme/ikon.test.mjs
+//
+// EMOJİ İKON KORUMASI — "cırcır" testi
+//
+// Arayüzde ikonlar EMOJİ idi (🏃 🏛️ 🛡️ 🔥 💰). Emoji her Android sürümünde ve
+// her üreticide farklı çiziliyor; boyutu, ağırlığı ve rengi kontrol edilemiyor.
+// Kıyaslama araştırmasının bulgusu: genç kitle emojiyi KENDİ İÇERİĞİNDE sever,
+// ama NAVİGASYON İKONU olarak emoji "ucuzluk sinyali".
+//
+// Emoji tek seferde temizlenemiyor (metinlerin içinde de var, onlar sorun değil).
+// Bu test SAYIYI TAVANDA tutuyor: azalabilir, ARTAMAZ.
+import assert from 'node:assert';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const BURASI = path.dirname(fileURLToPath(import.meta.url));
+const SRC = path.resolve(BURASI, '..');
+
+// Ikon.js JSX içerdiği için node doğrudan import EDEMEZ; sözlüğü kaynaktan
+// çıkarıyoruz. (Aynı desen AiSeansService testinde de kullanıldı.)
+const ikonKaynak = fs.readFileSync(path.join(BURASI, 'Ikon.js'), 'utf8');
+const sozlukMetni = ikonKaynak.slice(
+  ikonKaynak.indexOf('export const IKONLAR = {') + 'export const IKONLAR ='.length,
+  ikonKaynak.indexOf('};', ikonKaynak.indexOf('export const IKONLAR')) + 1,
+);
+// eslint-disable-next-line no-new-func
+const IKONLAR = new Function(`return ${sozlukMetni}`)();
+
+/** Bu sayı YALNIZCA AZALABİLİR. Ekran temizlendikçe güncelle. */
+const TAVAN = 308;
+
+/**
+ * `data/` KAPSAM DIŞI. Oradaki emoji İÇERİKTİR, ikon değil:
+ * spor kataloğunda 64 dalın simgesi, hukuki metinlerde uyarı işaretleri var.
+ * Sorun olan şey emojinin NAVİGASYON İKONU olarak kullanılması.
+ */
+const HARIC = ['data'];
+
+// Emoji aralıkları — metin içindeki emojiyi de sayar, o yüzden tavan yüksek.
+// Amaç sıfırlamak değil, GERİ ARTMASINI engellemek.
+const EMOJI = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu;
+
+const jsDosyalari = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => {
+  const p = path.join(dir, e.name);
+  if (e.isDirectory()) return jsDosyalari(p);
+  return /\.js$/.test(e.name) ? [p] : [];
+});
+
+let toplam = 0;
+const enKotu = [];
+for (const f of jsDosyalari(SRC)) {
+  if (HARIC.some(h => path.relative(SRC, f).startsWith(h))) continue;
+  const n = (fs.readFileSync(f, 'utf8').match(EMOJI) || []).length;
+  if (n) { toplam += n; enKotu.push([path.relative(SRC, f), n]); }
+}
+enKotu.sort((a, b) => b[1] - a[1]);
+
+assert.ok(toplam <= TAVAN,
+  `Emoji sayısı ARTMIŞ: ${toplam} > ${TAVAN}.\n`
+  + 'İkon olarak emoji kullanma — src/theme/Ikon.js kullan.\n'
+  + 'En çok emoji içeren dosyalar:\n'
+  + enKotu.slice(0, 5).map(([f, n]) => `  ${n}  ${f}`).join('\n'));
+
+// ── Kritik ekranlarda ikon olarak emoji KALMAMALI ──────────────────────
+// Alt sekme çubuğu ve rol seçimi kullanıcının en çok baktığı yerler.
+for (const dosya of ['screens/MainScreen.js', 'screens/RoleSelectScreen.js']) {
+  const s = fs.readFileSync(path.join(SRC, dosya), 'utf8');
+  assert.equal(/icon:\s*'[^']*[\u{1F300}-\u{1FAFF}]/u.test(s), false,
+    `${dosya}: ikon tanımında hâlâ emoji var`);
+  assert.match(s, /theme\/Ikon/, `${dosya}: Ikon bileşenini kullanmalı`);
+}
+
+// ── İkon sözlüğü tutarlı mı ────────────────────────────────────────────
+const adlar = Object.keys(IKONLAR);
+assert.ok(adlar.length >= 15, 'ikon sözlüğü fazla küçük görünüyor');
+for (const [anahtar, isim] of Object.entries(IKONLAR)) {
+  assert.match(isim, /^[a-z0-9-]+$/,
+    `${anahtar}: MaterialCommunityIcons adı küçük harf ve tire olmalı ("${isim}")`);
+  // Emoji sözlüğe sızmasın
+  assert.equal(EMOJI.test(isim), false, `${anahtar}: ikon adı emoji olamaz`);
+}
+// Alt sekmelerin hepsi tanımlı olmalı — biri eksikse o sekme ikonsuz kalır
+for (const sekme of ['anasayfa', 'piyasa', 'kesfet', 'yetenekAvi', 'sporDallari', 'canli']) {
+  assert.ok(IKONLAR[sekme], `sekme ikonu eksik: ${sekme}`);
+}
+
+console.log(`OK — ikon: ${toplam}/${TAVAN} emoji (tavan asilmadi), ${adlar.length} ikon tanimli`);

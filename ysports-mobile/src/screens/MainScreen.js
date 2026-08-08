@@ -3,6 +3,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createStackNavigator } from '@react-navigation/stack';
 import { Text, View, Platform } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Ikon from '../theme/Ikon';
 
 import HomeScreen            from './main/HomeScreen';
 import MarketScreen          from './main/MarketScreen';
@@ -60,17 +61,15 @@ function HomeStack({ route }) {
   );
 }
 
-// ─── Tab Icon ───
-function TabIcon({ icon, focused, color }) {
+// ─── Sekme ikonu ───
+// Eskiden EMOJİ basılıyordu (🏠 💰 🔥 🔍 🏆 🔴). Emoji her Android sürümünde
+// ve her üreticide farklı çiziliyor; boyutu, ağırlığı ve rengi kontrol
+// edilemiyor, tema rengine uymuyor. Artık gerçek ikon seti kullanılıyor —
+// renk doğrudan sekmenin aktif/pasif rengini alıyor, opaklık hilesi gerekmiyor.
+function TabIcon({ ad, focused, color }) {
   return (
     <View style={{ alignItems: 'center', justifyContent: 'center' }}>
-      <Text style={{
-        fontSize: focused ? 22 : 20,
-        opacity: focused ? 1 : 0.6,
-        ...(focused ? { textShadowColor: color, textShadowRadius: 8, textShadowOffset: { width: 0, height: 0 } } : {}),
-      }}>
-        {icon}
-      </Text>
+      <Ikon ad={ad} boyut={focused ? 24 : 22} renkli={color} />
     </View>
   );
 }
@@ -101,7 +100,7 @@ export default function MainScreen({ route }) {
         name="Home"
         options={{
           tabBarLabel: 'Ana Sayfa',
-          tabBarIcon: ({ focused, color }) => <TabIcon icon="🏠" focused={focused} color={color} />,
+          tabBarIcon: ({ focused, color }) => <TabIcon ad="anasayfa" focused={focused} color={color} />,
         }}
       >
         {(props) => <HomeStack {...props} route={{ ...props.route, params: { role, uid } }} />}
@@ -112,7 +111,7 @@ export default function MainScreen({ route }) {
         component={MarketScreen}
         options={{
           tabBarLabel: 'Piyasa',
-          tabBarIcon: ({ focused, color }) => <TabIcon icon="💰" focused={focused} color={color} />,
+          tabBarIcon: ({ focused, color }) => <TabIcon ad="piyasa" focused={focused} color={color} />,
         }}
       />
 
@@ -121,7 +120,7 @@ export default function MainScreen({ route }) {
         component={KesfetScreen}
         options={{
           tabBarLabel: 'Keşfet',
-          tabBarIcon: ({ focused, color }) => <TabIcon icon="🔥" focused={focused} color={color} />,
+          tabBarIcon: ({ focused, color }) => <TabIcon ad="kesfet" focused={focused} color={color} />,
         }}
       />
 
@@ -130,7 +129,7 @@ export default function MainScreen({ route }) {
         component={ScoutFeedScreen}
         options={{
           tabBarLabel: 'Yetenek Avı',
-          tabBarIcon: ({ focused, color }) => <TabIcon icon="🔍" focused={focused} color={color} />,
+          tabBarIcon: ({ focused, color }) => <TabIcon ad="yetenekAvi" focused={focused} color={color} />,
         }}
       />
 
@@ -138,7 +137,7 @@ export default function MainScreen({ route }) {
         name="Sports"
         options={{
           tabBarLabel: 'Spor Dalları',
-          tabBarIcon: ({ focused, color }) => <TabIcon icon="🏆" focused={focused} color={color} />,
+          tabBarIcon: ({ focused, color }) => <TabIcon ad="sporDallari" focused={focused} color={color} />,
         }}
       >
         {() => (
@@ -161,7 +160,7 @@ export default function MainScreen({ route }) {
         component={LiveScreen}
         options={{
           tabBarLabel: 'Canlı',
-          tabBarIcon: ({ focused, color }) => <TabIcon icon="🔴" focused={focused} color={color} />,
+          tabBarIcon: ({ focused, color }) => <TabIcon ad="canli" focused={focused} color={color} />,
         }}
       />
     </Tab.Navigator>
