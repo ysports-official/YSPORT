@@ -57,8 +57,28 @@ service cloud.firestore {
     // 'restricted' açıldığı için buraya DÜŞMEZ.
     match /sporcular/{uid} {
       allow get:    if isSelf(uid) || isStaff() || resource.data.visibility == 'public';
+
+      // ⚠️ BURASI BİR ÇOCUK GÜVENLİĞİ KURALIDIR — gevşetilmemeli.
+      //
+      // Eskiden yalnızca `isAuth() && request.query.limit <= 100` vardı:
+      // `get` görünürlüğü denetlerken `list` DENETLEMİYORDU. Giriş yapmış
+      // herhangi bir kullanıcı limiti 100'de tutarak koleksiyonu tarayıp
+      // 'restricted' işaretli 18 YAŞ ALTI PROFİLLERİ de listeleyebiliyordu.
+      // Sözleşme m.8.1, KVKK metni m.7.2 ve gizlilik politikası "küçüklerin
+      // profili varsayılan kısıtlı görünürlüktedir" diyor — kural bunu
+      // söylediğimiz gibi zorlamıyordu. Videolarda aynı hata yapılmamıştı
+      // (aşağıdaki koleksiyon grubu kuralı doğru yazılmış).
+      //
+      // Bu şart aynı zamanda İSTEMCİYİ ZORLAR: Firestore, kuralda geçen
+      // `visibility` şartını sorguda görmezse `list`i tümden reddeder. Yani
+      // süzgeci unutan bir ekran sessizce fazla veri çekemez, hata verir.
+      // Tüm halka açık ekranlar (Keşfet, Yetenek Avı, Piyasa, Spor Detay,
+      // Sporcular) bu süzgeci zaten kullanıyor; kurum panelleri isStaff()
+      // üzerinden geçtiği için etkilenmez.
       allow list:   if isStaff() ||
-                       (isAuth() && request.query.limit <= 100);
+                       (isAuth()
+                        && request.query.limit <= 100
+                        && resource.data.visibility == 'public');
       allow create: if isSelf(uid);
       allow update: if isSelf(uid) || isStaff();
       allow delete: if isSelf(uid);
@@ -249,7 +269,32 @@ service cloud.firestore {
       allow create: if isAuth() && request.resource.data.scoutId == request.auth.uid;
       allow update: if isAuth() && (resource.data.scoutId == request.auth.uid
                                  || resource.data.athleteId == request.auth.uid);
-      allow delete: if isAuth() && resource.data.scoutId == request.auth.uid;
+      // HESAP SİLME: sporcu da kendi eşleşmesini silebilmeli. Eşleşme kaydı
+      // sporcunun ADINI ve ŞEHRİNİ taşıyor; yalnızca gözlemci silebilseydi
+      // hesap kapandıktan sonra bu kişisel veri ortada kalırdı (KVKK m.7).
+      allow delete: if isAuth() && (resource.data.scoutId == request.auth.uid
+                                 || resource.data.athleteId == request.auth.uid);
+    }
+
+    // ─── sikayetler (içerik moderasyonu) ────────────────────────────────
+    // Google Play kullanıcı türetimli içerik politikası: her açık akışta
+    // şikâyet ve engelleme yolu bulunmak zorunda.
+    //
+    // OKUMA YALNIZCA YÖNETİCİDE — şikâyet edenin kimliği hedefe SIZMAMALI.
+    // Şikâyet eden kişi kendi kaydını bile geri okuyamaz; okuyabilseydi
+    // `list` açmak gerekirdi ve o da tüm kuyruğu görünür kılardı.
+    //
+    // Kayıt DEĞİŞTİRİLEMEZ: şikâyet eden sonradan sebebi değiştirip
+    // incelemeyi yanıltamaz. Yalnızca yönetici `durum` alanını ilerletir.
+    match /sikayetler/{id} {
+      allow get, list: if isAdmin();
+      allow create: if isAuth()
+                    && request.resource.data.bildirenUid == request.auth.uid
+                    && request.resource.data.durum == 'pending'
+                    && request.resource.data.hedefTur in ['video', 'sporcu'];
+      allow update: if isAdmin() && request.resource.data.diff(resource.data)
+                      .affectedKeys().hasOnly(['durum', 'inceleyen', 'incelendiAt', 'karar']);
+      allow delete: if false;
     }
 
     // ─── liveEvents ─────────────────────────────────────────────────────
