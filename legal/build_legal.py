@@ -32,9 +32,30 @@ ROLE_DOC = {
     "sporcu":     HERE / "01_Sporcu_Sozlesmesi_v2.md",
     "kulup":      HERE / "02_Kulup_Sozlesmesi_v2.md",
     "temsilci":   HERE / "04_Il_Temsilcisi_Sozlesmesi_v2.md",
-    # Federasyon için ayrı sözleşme yok; kurum sözleşmesi olarak kulüp metni
-    # kullanılıyor. Ayrı metin yazılınca buraya eklenecek.
-    "federasyon": HERE / "02_Kulup_Sozlesmesi_v2.md",
+    # FEDERASYON — SÖZLEŞME YOK, BİLİNÇLİ OLARAK BOŞ.
+    #
+    # Burada eskiden kulüp metni (`02_Kulup_Sozlesmesi_v2.md`) eşlenmişti.
+    # Federasyon kullanıcısı ekranda "Kurum İşbirliği Sözleşmesi" başlığını
+    # görüyor, açtığında gövdesi "KULÜP İŞBİRLİĞİ SÖZLEŞMESİ" olan bir metin
+    # okuyordu. Metin muhatabını federasyona kayıtlı bir KULÜP sanıyor:
+    # "Federasyon Tescil No" istiyor, EK-A kayıtlı sporcu listesi yüklüyor,
+    # %5 KULÜP payı ve kulüp IBAN'ına ödeme vaat ediyor, transfer/kadro
+    # bildirimi ve 6 aylık sponsor rekabet yasağı getiriyor.
+    #
+    # Üç ayrı sorun doğuruyordu:
+    #   1. Başlık ile gövde uyuşmuyor → onay, hata/yanılma (TBK m.30 vd.)
+    #      iddiasıyla tümden iptal edilebilir.
+    #   2. Metin federasyona %5 pay vaat ediyor; oysa sporcu sözleşmesi
+    #      "Federasyon payı kaldırılmıştır" diyor. Çelişki, düzenleyen
+    #      (platform) aleyhine yorumlanır (TBK m.23).
+    #   3. Federasyonun disiplin, lisans ve transfer yetkileri sözleşmesel bir
+    #      bildirim ödevine indirgeniyor — imzalanabilir bir metin değil.
+    #
+    # Yanlış sözleşme onaylatmak, hiç onaylatmamaktan daha risklidir. Ayrı
+    # metin (`03_Federasyon_Isbirligi_Protokolu.md`) yazılana kadar federasyon
+    # yalnızca KVKK aydınlatması ve açık rızayı onaylar; `gerekenBelgeler()`
+    # None durumunu zaten doğru işliyor.
+    "federasyon": None,
     # Yönetici bir platform kullanıcısı değil, iç personeldir: kullanıcı
     # sözleşmesi imzalamaz. KVKK aydınlatma ve açık rızayı yine de onaylar.
     "admin": None,
@@ -43,7 +64,9 @@ ROLE_DOC = {
 ROLE_ETIKET = {
     "sporcu": "Sporcu Katılım ve Sponsorluk Sözleşmesi",
     "kulup": "Kulüp İşbirliği Sözleşmesi",
-    "federasyon": "Kurum İşbirliği Sözleşmesi",
+    # Sözleşmesi olmayan rol; etiketi de boş olmalı, yoksa var olmayan bir
+    # belgenin adı kodda dolaşır.
+    "federasyon": None,
     "temsilci": "İl Temsilcisi Sözleşmesi",
     "admin": None,
 }
@@ -77,7 +100,7 @@ def build():
     sozlesmeler = {}
     for rol, yol in ROLE_DOC.items():
         if yol is None:
-            sozlesmeler[rol] = None      # sözleşmesiz rol (iç personel)
+            sozlesmeler[rol] = None      # sözleşmesiz rol — sebebi ROLE_DOC'ta yazılı
             continue
         m = oku(yol)
         sozlesmeler[rol] = {
@@ -237,7 +260,12 @@ def main():
     print(f"  acik_riza   surum {belgeler['acik_riza']['surum']}  {len(belgeler['acik_riza']['metin']):>6} karakter")
     for rol, s in sozlesmeler.items():
         if s is None:
-            print(f"  {rol:12s} sozlesme YOK (ic personel — sadece KVKK belgeleri)")
+            # Sebep role gore farkli: admin ic personel, federasyon ise metni
+            # HENUZ YAZILMADI. Ikisini ayni cumleyle gecistirmek, eksigin
+            # unutulmasina yol acar.
+            sebep = ("ic personel" if rol == "admin"
+                     else "METIN YAZILMADI — 03_Federasyon_Isbirligi_Protokolu.md bekliyor")
+            print(f"  {rol:12s} sozlesme YOK ({sebep})")
         else:
             print(f"  {rol:12s} surum {s['surum']}  {len(s['metin']):>6} karakter  <- {s['kaynak']}")
 

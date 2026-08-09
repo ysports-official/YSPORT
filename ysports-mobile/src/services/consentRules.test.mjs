@@ -18,8 +18,49 @@ assert.ok(ROLLER.includes('admin'), 'admin rolu tanimli olmali');
 // ACIK RIZA ARTIK ZORUNLU BELGE DEGIL — ayri ve istege bagli (RIZALAR).
 const SOZLESMELI = ROLLER.filter(r => SOZLESMELER[r] !== null);
 const SOZLESMESIZ = ROLLER.filter(r => SOZLESMELER[r] === null);
-assert.ok(SOZLESMELI.length >= 4, 'en az 4 sozlesmeli rol olmali');
-assert.deepStrictEqual(SOZLESMESIZ, ['admin'], 'yalnizca admin sozlesmesiz olmali');
+assert.ok(SOZLESMELI.length >= 3, 'en az 3 sozlesmeli rol olmali (sporcu, kulup, temsilci)');
+
+// ── AYNI SOZLESME İKİ ROLE VERİLEMEZ ───────────────────────────────────
+// Bu, asagidaki "sozlesmesiz rol listesi"nden ONCE denetlenir: liste bir
+// DEFTER KAYDI, bu ise GENEL DEGISMEZ. Genel olan once patlarsa hata mesaji
+// da dogru yeri gosterir.
+// GERCEKTEN YASANDI: `build_legal.py` federasyon rolunu kulup sozlesmesine
+// esliyordu. Federasyon kullanicisi ekranda "Kurum Isbirligi Sozlesmesi"
+// basligini goruyor, actiginda govdesi "KULUP ISBIRLIGI SOZLESMESI" olan,
+// icinde %5 KULUP payi ve EK-A kayitli sporcu listesi bulunan bir metin
+// okuyordu. Baslik ile govde uyusmadigi icin onay, hata/yanilma iddiasiyla
+// tumden iptal edilebilirdi. Hicbir test bunu yakalamiyordu.
+const metinSahipleri = new Map();
+for (const rol of SOZLESMELI) {
+  const m = SOZLESMELER[rol].metin;
+  if (!metinSahipleri.has(m)) metinSahipleri.set(m, []);
+  metinSahipleri.get(m).push(rol);
+}
+for (const [, roller] of metinSahipleri) {
+  assert.strictEqual(roller.length, 1,
+    `AYNI sozlesme metni birden fazla role veriliyor: ${roller.join(', ')}.\n`
+    + 'Her rol KENDI metnini onaylamali; baska bir rolun sozlesmesi gosterilemez.');
+}
+
+// Gosterilen BASLIK ile metnin kendi H1 basligi ayni belgeyi anlatmali.
+// Etiket "Kurum Isbirligi", govde "Kulup Isbirligi" oldugunda kullanici
+// onayladigi belgenin ne oldugunu bilemez.
+for (const rol of SOZLESMELI) {
+  const { baslik, metin } = SOZLESMELER[rol];
+  const h1 = (metin.split('\n')[0] || '').replace(/^#\s*/, '');
+  const anahtarKelime = baslik.split(' ')[0].toLocaleUpperCase('tr-TR');
+  assert.ok(h1.toLocaleUpperCase('tr-TR').includes(anahtarKelime),
+    `${rol}: gosterilen baslik "${baslik}" ile metnin basligi "${h1}" ayni belgeyi anlatmiyor`);
+}
+
+// Sozlesmesiz roller BILINCLI bir liste olmali — sessizce buyumemeli.
+//   admin      → ic personel, kullanici sozlesmesi imzalamaz
+//   federasyon → METNI HENUZ YAZILMADI (03_Federasyon_Isbirligi_Protokolu.md)
+// Federasyon buradan CIKARILMALI; cikarilmasi icin once metin yazilmali.
+assert.deepStrictEqual(SOZLESMESIZ.sort(), ['admin', 'federasyon'],
+  'Sozlesmesiz rol listesi degismis. Yeni bir rol sozlesmesiz kaldiysa SEBEBI '
+  + 'build_legal.py ROLE_DOC icinde yazili olmali; federasyon metni yazildiysa '
+  + 'bu liste guncellenmeli.');
 
 // Admin: yalnizca aydinlatma. SPORCU SOZLESMESI GOSTERILMEMELI
 const adminBelge = gerekenBelgeler('admin');
