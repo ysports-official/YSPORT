@@ -47,6 +47,9 @@ export const renk = {
   basariSis:  '#00b97a22',
   uyariSis:   '#c9a22722',
   hataSis:    '#e8454522',
+
+  /** Modal arkasındaki karartma. Sayfa açıkken arka plan okunmamalı. */
+  perde:      '#000000cc',
 };
 
 /* ── TİPOGRAFİ ───────────────────────────────────────────────────────────

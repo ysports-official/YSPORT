@@ -51,6 +51,13 @@ export const IKONLAR = {
   onay:        'check-circle',
   geriDon:     'chevron-left',
   ileri:       'chevron-right',
+
+  // Moderasyon ve hesap
+  bayrak:      'flag-outline',      // şikâyet et
+  engel:       'account-cancel',    // kullanıcıyı engelle
+  engelKaldir: 'account-check',     // engeli geri al
+  sil:         'delete-forever',    // hesap silme
+  dahaFazla:   'dots-vertical',     // kart üstü eylem menüsü
 };
 
 /**

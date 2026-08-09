@@ -38,4 +38,16 @@ export const SEHIR = 'Samsun, Türkiye';
  */
 export const GIZLILIK_URL = '';
 
-export default { DESTEK_EPOSTA, UNVAN, SEHIR, GIZLILIK_URL };
+/**
+ * Hesap silme talep sayfasının yayın adresi.
+ *
+ * Play Store "Hesap silme" politikası İKİ yol istiyor: uygulama içi akış
+ * (HesapSilScreen — var) ve uygulamayı KURMADAN erişilebilen bir web adresi.
+ * Uygulamayı silmiş bir kullanıcı da hesabını kapatabilmeli.
+ *
+ * Sayfa yazıldı: `site/hesap-silme.html`. Gizlilik politikasıyla AYNI depoya
+ * konacağı için ikisi birlikte yayına girer; o zaman burası doldurulur.
+ */
+export const HESAP_SILME_URL = '';
+
+export default { DESTEK_EPOSTA, UNVAN, SEHIR, GIZLILIK_URL, HESAP_SILME_URL };

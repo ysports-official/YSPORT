@@ -7,6 +7,9 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { collectionGroup, collection, query, where, getDocs, limit, onSnapshot } from 'firebase/firestore';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { db } from '../../services/FirebaseConfig';
+import Ikon from '../../theme/Ikon';
+import SikayetSheet from '../../components/SikayetSheet';
+import { engellenenleriOku, engellileriEle } from '../../services/ModerasyonService';
 
 /**
  * KEŞFET — sporcuların kendi videolarını gösterdiği ortak akış.
@@ -38,6 +41,10 @@ export default function KesfetScreen() {
   const [loading, setLoading] = useState(true);
   const [error,   setError]   = useState(null);
   const [yeniler, setYeniler] = useState([]);   // son görülmeden sonra gelen bildirimler
+  // Engellenen kullanıcıların videosu akışta GÖRÜNMEMELİ (Play UGC politikası).
+  // Süzme cihazda: Firestore "şu uid'ler HARİÇ" diyemez.
+  const [engelliler, setEngelliler] = useState([]);
+  const [sikayetHedef, setSikayetHedef] = useState(null);
 
   // "Yeni video paylaşıldı" akışı. Telefon bildirimi için expo-notifications
   // (yeni APK) ve Cloud Functions (Blaze planı) gerekiyor; ikisi de yok.
@@ -78,15 +85,22 @@ export default function KesfetScreen() {
   const load = useCallback(async () => {
     setError(null);
     try {
+      // Engel listesi her yüklemede TAZE okunuyor: kullanıcı birini engelledikten
+      // sonra yenilediğinde eski listeyle süzülüp engelli yeniden görünmesin.
+      const engel = await engellenenleriOku();
+      setEngelliler(engel);
+
       // orderBy YOK — bileşik dizin gerektiriyor. Sıralama cihazda yapılıyor.
       const snap = await getDocs(query(
         collectionGroup(db, 'videolar'),
         where('visibility', '==', 'public'),
         limit(60),
       ));
-      const list = snap.docs
-        .map(d => ({ id: d.id, uid: d.ref.parent.parent?.id, ...d.data() }))
-        .sort((a, b) => (b.createdAt?.toDate?.() ?? 0) - (a.createdAt?.toDate?.() ?? 0));
+      const list = engellileriEle(
+        snap.docs.map(d => ({ id: d.id, uid: d.ref.parent.parent?.id, ...d.data() })),
+        engel,
+        'uid',
+      ).sort((a, b) => (b.createdAt?.toDate?.() ?? 0) - (a.createdAt?.toDate?.() ?? 0));
       setVideos(list);
     } catch (e) {
       setError(e.message);
@@ -104,10 +118,35 @@ export default function KesfetScreen() {
     else Alert.alert('Açılamadı', 'Video oynatıcı bulunamadı.');
   };
 
+  /** Engellenen kişi anında akıştan çıkmalı — yenilemeyi beklememeli. */
+  const engellendi = (uid) => {
+    setEngelliler(p => (p.includes(uid) ? p : [...p, uid]));
+    setVideos(p => p.filter(v => v.uid !== uid));
+    setSikayetHedef(null);
+  };
+
   const renderItem = ({ item }) => (
     <TouchableOpacity style={s.card} activeOpacity={0.85} onPress={() => open(item)}>
       <View style={s.thumb}>
         <Text style={s.thumbIcon}>▶</Text>
+        {/* Şikâyet/engelle düğmesi: Google Play kullanıcı türetimli içerik
+            politikası bu iki eylemi içeriğin GÖRÜNDÜĞÜ yerde istiyor.
+            Basılı tutma değil GÖRÜNÜR düğme — keşfedilemeyen eylem yok
+            sayılır. hitSlop ile dokunma alanı kartın kendisine karışmasın
+            diye büyütüldü. */}
+        <TouchableOpacity
+          style={s.bildirBtn}
+          hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+          accessibilityLabel="Bu videoyu bildir veya kullanıcıyı engelle"
+          onPress={() => setSikayetHedef({
+            tur: 'video',
+            id: item.id,
+            sahipUid: item.uid,
+            baslik: item.title || 'Taahhüt Videosu',
+          })}
+        >
+          <Ikon ad="dahaFazla" boyut={18} renkli={C.text2} />
+        </TouchableOpacity>
         {item.durationSec != null && (
           <Text style={s.duration}>{fmtDur(item.durationSec)}</Text>
         )}
@@ -171,6 +210,12 @@ export default function KesfetScreen() {
           }
         />
       )}
+
+      <SikayetSheet
+        hedef={sikayetHedef}
+        onKapat={() => setSikayetHedef(null)}
+        onEngellendi={engellendi}
+      />
     </SafeAreaView>
   );
 }
@@ -190,6 +235,7 @@ const s = StyleSheet.create({
   thumb:     { height: 150, backgroundColor: '#0d1117', justifyContent: 'center', alignItems: 'center' },
   thumbIcon: { fontSize: 32, color: C.text2 },
   duration:  { position: 'absolute', bottom: 6, right: 6, backgroundColor: 'rgba(0,0,0,0.75)', color: '#fff', fontSize: 9, paddingHorizontal: 6, paddingVertical: 2, borderRadius: 5, fontWeight: '700' },
+  bildirBtn: { position: 'absolute', top: 4, right: 4, width: 28, height: 28, borderRadius: 14, backgroundColor: 'rgba(0,0,0,0.55)', alignItems: 'center', justifyContent: 'center' },
   badge:     { position: 'absolute', top: 6, left: 6, backgroundColor: 'rgba(0,185,122,0.9)', borderRadius: 5, paddingHorizontal: 6, paddingVertical: 2 },
   badgeText: { color: '#fff', fontSize: 8, fontWeight: '700' },
   title:     { color: C.text, fontSize: 11, fontWeight: '600', paddingHorizontal: 8, paddingTop: 8 },

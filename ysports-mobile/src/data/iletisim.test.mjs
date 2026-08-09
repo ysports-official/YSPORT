@@ -14,7 +14,7 @@ import assert from 'node:assert';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { DESTEK_EPOSTA, UNVAN, SEHIR, GIZLILIK_URL } from './iletisim.js';
+import { DESTEK_EPOSTA, UNVAN, SEHIR, GIZLILIK_URL, HESAP_SILME_URL } from './iletisim.js';
 
 const BURASI = path.dirname(fileURLToPath(import.meta.url));
 const SRC = path.resolve(BURASI, '..');
@@ -69,6 +69,16 @@ if (!GIZLILIK_URL) {
   console.warn('  ⚠ GIZLILIK_URL boş — Play Store bunu ZORUNLU tutuyor, başvuru reddedilir');
 } else {
   assert.match(GIZLILIK_URL, /^https:\/\//, 'gizlilik politikası adresi https olmalı');
+}
+
+// ── Hesap silme sayfası: Play Store zorunluluğu ────────────────────────
+// Uygulama İÇİ akış hazır (HesapSilScreen). Play ayrıca uygulamayı KURMADAN
+// erişilebilen bir web adresi istiyor — uygulamayı silmiş kullanıcı da
+// hesabını kapatabilmeli.
+if (!HESAP_SILME_URL) {
+  console.warn('  ⚠ HESAP_SILME_URL boş — site/hesap-silme.html yayınlanınca doldurulmalı');
+} else {
+  assert.match(HESAP_SILME_URL, /^https:\/\//, 'hesap silme adresi https olmalı');
 }
 
 console.log(`OK — iletisim: tek kaynak (${DESTEK_EPOSTA}), kodda ve metinlerde tekrar yok`);

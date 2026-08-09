@@ -9,6 +9,8 @@ import { getApp } from 'firebase/app';
 import { auth } from '../../services/FirebaseConfig';
 import { rizalariOku, rizaDegistir } from '../../services/ConsentService';
 import { RIZALAR, SOZLESMELER } from '../../data/legalTexts';
+import { engellenenleriOku, engelKaldir } from '../../services/ModerasyonService';
+import { renk } from '../../theme';
 
 export default function ProfileSettingsScreen({ navigation, route }) {
   const uid  = route?.params?.uid  || '';
@@ -26,6 +28,10 @@ export default function ProfileSettingsScreen({ navigation, route }) {
   // o söz burada karşılanıyor.
   const [rizalar,   setRizalar]   = useState({});
   const [rizaIslem, setRizaIslem] = useState(null);   // işlenen kalemin anahtarı
+
+  // Engellediklerim — Play politikası engellemenin GERİ ALINABİLİR olmasını da
+  // istiyor. Tek yönlü engelleme, kullanıcıyı kendi kararına hapsederdi.
+  const [engelliler, setEngelliler] = useState([]);
 
   const [ad,      setAd]      = useState('');
   const [soyad,   setSoyad]   = useState('');
@@ -50,6 +56,7 @@ export default function ProfileSettingsScreen({ navigation, route }) {
           setBranch(d.sporDali || '');
         }
         setRizalar(await rizalariOku(u.uid));
+        setEngelliler(await engellenenleriOku());
       } catch (e) {
         console.warn('ProfileSettings load:', e.message);
       } finally {
@@ -236,6 +243,40 @@ export default function ProfileSettingsScreen({ navigation, route }) {
           yapılmış işlemleri etkilemez.
         </Text>
 
+        {/* ── ENGELLEDİKLERİM ───────────────────────────────────────────
+            Engelleme geri alınabilir olmak zorunda.
+            DİKKAT — İSİM GÖSTERİLEMİYOR: güvenlik kuralları başkasının `users`
+            kaydını okumaya izin vermiyor (bilerek — e-posta ile kullanıcı
+            arama yolu açılmasın diye). Elimizde yalnızca uid var. İsim
+            gerekirse engelleme anında adı da kaydetmek gerekir. */}
+        <Text style={s.sectionHeader}>Engellediklerim</Text>
+        <View style={s.group}>
+          {engelliler.length === 0 ? (
+            <Text style={s.bosDurum}>
+              Kimseyi engellemedin. Keşfet veya Yetenek Avı akışında bir içeriğin
+              yanındaki menüden birini engelleyebilirsin.
+            </Text>
+          ) : engelliler.map((eu, i, arr) => (
+            <View key={eu} style={[s.rizaSatir, i < arr.length - 1 && s.contractRowBorder]}>
+              <View style={{ flex: 1, paddingRight: 12 }}>
+                <Text style={s.contractTitle}>Kullanıcı {eu.slice(0, 6)}…</Text>
+                <Text style={s.contractSub}>İçeriği sana gösterilmiyor</Text>
+              </View>
+              <TouchableOpacity
+                style={s.engelKaldirBtn}
+                onPress={async () => {
+                  try {
+                    await engelKaldir(eu);
+                    setEngelliler(p => p.filter(x => x !== eu));
+                  } catch (e) { Alert.alert('Kaldırılamadı', e.message); }
+                }}
+              >
+                <Text style={s.engelKaldirText}>Engeli kaldır</Text>
+              </TouchableOpacity>
+            </View>
+          ))}
+        </View>
+
         {/* Geliştirici Modu */}
         <Text style={s.sectionHeader}>Geliştirici & Sistem</Text>
         <View style={s.group}>
@@ -261,6 +302,19 @@ export default function ProfileSettingsScreen({ navigation, route }) {
           ])}
         >
           <Text style={s.logoutText}>Hesaptan Çıkış Yap</Text>
+        </TouchableOpacity>
+
+        {/* ── HESAP SİLME ───────────────────────────────────────────────
+            Google Play, hesap açtıran her uygulamadan uygulama İÇİNDE silme
+            yolu istiyor; KVKK m.7 ve GDPR m.17 de aynı hakkı veriyor.
+            Ayrı ekrana götürülüyor: geri alınamaz işlem, çıkış düğmesinin
+            hemen yanında tek dokunuşluk olmamalı. */}
+        <TouchableOpacity
+          style={s.hesapSilBtn}
+          onPress={() => navigation.navigate('HesapSil', { uid, role })}
+        >
+          <Text style={s.hesapSilText}>Hesabımı Sil</Text>
+          <Text style={s.hesapSilAlt}>Verilerin kalıcı olarak kaldırılır</Text>
         </TouchableOpacity>
 
       </ScrollView>
@@ -333,6 +387,17 @@ const s = StyleSheet.create({
 
   logoutBtn:     { borderWidth: 1, borderColor: '#e8454544', borderRadius: 14, paddingVertical: 16, alignItems: 'center', marginTop: 4 },
   logoutText:    { color: '#e84545', fontSize: 14, fontWeight: '700' },
+
+  // Yeni eklenen bölümler tema tokenlarını kullanıyor. Dosyanın geri kalanı
+  // hâlâ çıplak hex; `tema.test.mjs` cırcırı yeni hex EKLENMESİNİ engelliyor,
+  // eski satırlar kademeli taşınacak.
+  bosDurum:        { color: renk.metinIkinci, fontSize: 11, lineHeight: 16, padding: 14 },
+  engelKaldirBtn:  { borderWidth: 1, borderColor: renk.cizgi, borderRadius: 8, paddingHorizontal: 12, paddingVertical: 8 },
+  engelKaldirText: { color: renk.metinIkinci, fontSize: 11, fontWeight: '700' },
+
+  hesapSilBtn:   { backgroundColor: renk.hataSis, borderWidth: 1, borderColor: renk.hataSis, borderRadius: 14, paddingVertical: 14, alignItems: 'center', marginTop: 12 },
+  hesapSilText:  { color: renk.hata, fontSize: 14, fontWeight: '800' },
+  hesapSilAlt:   { color: renk.metinSolgun, fontSize: 10, marginTop: 2 },
 });
 
 const styles = StyleSheet.create({
