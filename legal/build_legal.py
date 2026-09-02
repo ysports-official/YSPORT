@@ -14,6 +14,7 @@ Elle sürüm numarası girmek unutulur; özet unutulmaz.
 """
 import argparse
 import hashlib
+import pathlib
 import json
 import re
 import sys
@@ -32,30 +33,20 @@ ROLE_DOC = {
     "sporcu":     HERE / "01_Sporcu_Sozlesmesi_v2.md",
     "kulup":      HERE / "02_Kulup_Sozlesmesi_v2.md",
     "temsilci":   HERE / "04_Il_Temsilcisi_Sozlesmesi_v2.md",
-    # FEDERASYON — SÖZLEŞME YOK, BİLİNÇLİ OLARAK BOŞ.
+    # FEDERASYON — 3 Eyl 2026'da kendi protokolu yazildi.
     #
-    # Burada eskiden kulüp metni (`02_Kulup_Sozlesmesi_v2.md`) eşlenmişti.
-    # Federasyon kullanıcısı ekranda "Kurum İşbirliği Sözleşmesi" başlığını
-    # görüyor, açtığında gövdesi "KULÜP İŞBİRLİĞİ SÖZLEŞMESİ" olan bir metin
-    # okuyordu. Metin muhatabını federasyona kayıtlı bir KULÜP sanıyor:
-    # "Federasyon Tescil No" istiyor, EK-A kayıtlı sporcu listesi yüklüyor,
-    # %5 KULÜP payı ve kulüp IBAN'ına ödeme vaat ediyor, transfer/kadro
-    # bildirimi ve 6 aylık sponsor rekabet yasağı getiriyor.
+    # Onceden burada kulup metni (`02_Kulup_Sozlesmesi_v2.md`) esliydi ve
+    # kaldirildi: metin muhatabini federasyona kayitli bir KULUP saniyor,
+    # "Federasyon Tescil No" istiyor, EK-A sporcu listesi yukluyor, %5 KULUP
+    # payi vaat ediyordu. Basligin govdeyle uyusmamasi onayi hata/yanilma
+    # iddiasiyla sakatlar (TBK m.30 vd.); %5 pay vaadi ise sporcu sozlesmesinin
+    # "federasyon payi kaldirilmistir" hukmuyle celisiyordu (TBK m.23).
     #
-    # Üç ayrı sorun doğuruyordu:
-    #   1. Başlık ile gövde uyuşmuyor → onay, hata/yanılma (TBK m.30 vd.)
-    #      iddiasıyla tümden iptal edilebilir.
-    #   2. Metin federasyona %5 pay vaat ediyor; oysa sporcu sözleşmesi
-    #      "Federasyon payı kaldırılmıştır" diyor. Çelişki, düzenleyen
-    #      (platform) aleyhine yorumlanır (TBK m.23).
-    #   3. Federasyonun disiplin, lisans ve transfer yetkileri sözleşmesel bir
-    #      bildirim ödevine indirgeniyor — imzalanabilir bir metin değil.
-    #
-    # Yanlış sözleşme onaylatmak, hiç onaylatmamaktan daha risklidir. Ayrı
-    # metin (`03_Federasyon_Isbirligi_Protokolu.md`) yazılana kadar federasyon
-    # yalnızca KVKK aydınlatması ve açık rızayı onaylar; `gerekenBelgeler()`
-    # None durumunu zaten doğru işliyor.
-    "federasyon": None,
+    # Yeni metin bir ISBIRLIGI PROTOKOLU: taraflar arasinda hicbir yonde odeme
+    # yok, munhasirlik yok, cezai sart yok. Federasyonun katkisi lisans
+    # dogrulama ve yonlendirme merciligi; Platformun katkisi toplu istatistik.
+    # Bireysel veri yalnizca sporcunun ayri acik rizasiyla aktarilir.
+    "federasyon": HERE / "03_Federasyon_Isbirligi_Protokolu.md",
     # Yönetici bir platform kullanıcısı değil, iç personeldir: kullanıcı
     # sözleşmesi imzalamaz. KVKK aydınlatma ve açık rızayı yine de onaylar.
     "admin": None,
@@ -64,9 +55,7 @@ ROLE_DOC = {
 ROLE_ETIKET = {
     "sporcu": "Sporcu Katılım ve Sponsorluk Sözleşmesi",
     "kulup": "Kulüp İşbirliği Sözleşmesi",
-    # Sözleşmesi olmayan rol; etiketi de boş olmalı, yoksa var olmayan bir
-    # belgenin adı kodda dolaşır.
-    "federasyon": None,
+    "federasyon": "Federasyon İşbirliği Protokolü",
     "temsilci": "İl Temsilcisi Sözleşmesi",
     "admin": None,
 }
@@ -162,6 +151,44 @@ def dogrula(belgeler, sozlesmeler):
             continue
         if re.search(r"yetenek tahmini yap[ıi]l[ıi]r", s["metin"], re.I):
             hatalar.append(f"{rol}: 'yetenek tahmini yapılır' ifadesi var — ilkeye aykırı")
+
+    # Sozlesme metni ile riza ekrani AYRISMAMALI.
+    # 3 Eyl 2026: metin 4 riza sayiyordu, uygulama 6 topluyordu. Kullanicidan
+    # sozlesmede yazmayan riza almak, "bilgilendirilmis riza" savunmasini
+    # cokertir. Bu yuzden m.7.2'deki onay kutusu listesi RIZALAR ile birebir
+    # ortusmeli — ortusmuyorsa uretim durur.
+    kaynak = pathlib.Path(__file__).read_text(encoding="utf-8")
+    # YALNIZCA RIZALAR blogu taranir; tum dosyayi taramak dogrulayicinin kendi
+    # regex literalini "riza basligi" sanmasina yol aciyordu.
+    # rindex: bu fonksiyonun KENDI icinde de ayni metin gectigi icin ilk
+    # gecis dogrulayicinin kendisini isaret ediyordu ve blok bos kaliyordu.
+    _b = kaynak.rindex("export const RIZALAR = [")
+    _s = kaynak.index('"];', _b)
+    riza_basliklari = re.findall(r"baslik: '([^']+)'", kaynak[_b:_s])
+
+    sporcu_metni = sozlesmeler.get("sporcu", {}).get("metin", "")
+    kutular = re.findall(r"^- ☐ (.+)$", sporcu_metni, re.M)
+
+    if len(kutular) != len(riza_basliklari):
+        hatalar.append(
+            f"sporcu sozlesmesinde {len(kutular)} onay kutusu var ama "
+            f"RIZALAR {len(riza_basliklari)} riza topluyor — m.7.2 ayrismis"
+        )
+
+    # Basligin TAM ESLESMESI aranmaz (metin daha dogal bir cumle kurabilir),
+    # ama en ayirt edici kelimesi kutularda gecmeli. Ilk kelime yetmez:
+    # "Yurt disina aktarim" basliginin "Yurt"u metnin baska yerinde de geciyor
+    # ve silinen kutuyu fark ettirmiyordu.
+    kutu_metni = " ".join(kutular).lower()
+    for b in riza_basliklari:
+        # Turkce sondan eklemeli: "aktarim" ile "aktarilmasi" ayni kelimedir
+        # ama birebir esitlik tutmaz. Ilk 5 harf (kaba kok) karsilastiriliyor.
+        ayirt_edici = max(b.split(), key=len).strip(".,").lower()[:5]
+        if ayirt_edici not in kutu_metni:
+            hatalar.append(
+                f"riza '{b}' m.7.2 onay kutusu listesinde yok "
+                f"(aranan kelime: '{ayirt_edici}')"
+            )
 
     return hatalar
 

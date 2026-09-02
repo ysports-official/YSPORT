@@ -136,11 +136,17 @@ isteğe bağlı rıza** ile mümkündür. Rıza verilmemesi hizmetten yararlanma
 7.1. Platform, 6698 sayılı KVKK kapsamında **veri sorumlusudur**. Ayrıntılar EK-2'dedir.
 
 7.2. Aşağıdakiler için **ayrı ve isteğe bağlı açık rıza** alınır; rıza verilmemesi temel
-hizmeti engellemez:
+hizmeti engellemez. Rızaların her biri bağımsızdır ve **her zaman geri alınabilir**:
 - ☐ Videoların yapay zekâ ile analiz edilmesi ve performans metriği üretilmesi
-- ☐ Anonim verilerin istatistik/araştırma amacıyla kullanılması
+- ☐ İçeriğin genel keşif akışında yayınlanması
 - ☐ Videoların yapay zekâ modeli eğitiminde kullanılması
+- ☐ Anonim verilerin istatistik/araştırma amacıyla kullanılması
 - ☐ Ticari elektronik ileti
+- ☐ Kişisel verilerin yurt dışına aktarılması
+
+> *Bu liste uygulamadaki rıza ekranıyla birebir aynıdır (`RIZALAR`, altı kalem).
+> Metin ile ekranın ayrışması hâlinde "sözleşmede yazmayan rıza alındığı" itirazı
+> doğar; bu yüzden iki taraf tek kaynaktan üretilir.*
 
 7.3. 18 yaş altında bu rızalar **yasal temsilciden** alınır.
 

@@ -54,10 +54,12 @@ for (const rol of SOZLESMELI) {
 }
 
 // Sozlesmesiz roller BILINCLI bir liste olmali — sessizce buyumemeli.
-//   admin      → ic personel, kullanici sozlesmesi imzalamaz
-//   federasyon → METNI HENUZ YAZILMADI (03_Federasyon_Isbirligi_Protokolu.md)
-// Federasyon buradan CIKARILMALI; cikarilmasi icin once metin yazilmali.
-assert.deepStrictEqual(SOZLESMESIZ.sort(), ['admin', 'federasyon'],
+//   admin → ic personel, kullanici sozlesmesi imzalamaz
+//
+// federasyon 3 Eyl 2026'da bu listeden CIKTI: metni yazildi
+// (03_Federasyon_Isbirligi_Protokolu.md) ve ROLE_DOC'a baglandi.
+// Artik sozlesmesiz kalan tek rol admin olmali.
+assert.deepStrictEqual(SOZLESMESIZ.sort(), ['admin'],
   'Sozlesmesiz rol listesi degismis. Yeni bir rol sozlesmesiz kaldiysa SEBEBI '
   + 'build_legal.py ROLE_DOC icinde yazili olmali; federasyon metni yazildiysa '
   + 'bu liste guncellenmeli.');
