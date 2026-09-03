@@ -14,6 +14,7 @@
  * Yerel önbellek yalnızca HIZ içindir; doğruluk kaynağı Firestore.
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Platform } from 'react-native';
 import { doc, getDoc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { db } from './FirebaseConfig';
 import { gerekenBelgeler, RIZALAR, ACIK_RIZA_SURUMU } from '../data/legalTexts';
@@ -86,6 +87,25 @@ export async function onaylariKaydet(uid, rol, rizalar = {}) {
   await setDoc(doc(db, 'users', uid), {
     consents: kayit,
     rizalar: rizaKayit,
+    // ─── DELİL KAYDI ───────────────────────────────────────────────
+    // Sözleşmeler m.14 "tarih/saat, IP, cihaz kimliği, hash saklanır" diyor.
+    // Sözleşmede yazıp yapmamak, uyuşmazlıkta aleyhe karinedir. Bu yüzden
+    // cihaz tarafında GERÇEKTEN kaydedilebilen ne varsa kaydediliyor:
+    //
+    //   onayZamani  : SUNUCU saati. Tek güvenilir zaman budur — aşağıdaki
+    //                 kayit[].onayTarihi cihaz saatidir ve kullanıcı saatini
+    //                 geri alarak değiştirebilir; o yalnızca bilgi amaçlı.
+    //   cihaz       : işletim sistemi ve sürümü. Donanım kimliği BİLEREK
+    //                 alınmıyor — KVKK veri minimizasyonu; delil için işletim
+    //                 sistemi yeterli, kalıcı cihaz kimliği izleme aracıdır.
+    //   metinOzeti  : her belgenin sürümü = metnin içerik özeti (hash). Yani
+    //                 "hangi metne onay verildi" sorusu kanıtlanabiliyor.
+    //
+    // IP ADRESİ HÂLÂ KAYDEDİLMİYOR. İstemcinin kendi IP'sini bildirmesi delil
+    // değildir (istemci yalan söyleyebilir); gerçek IP ancak sunucu tarafında
+    // (Cloud Function) yakalanır. Veli onayı sunucusuyla aynı işe bağlı.
+    onayZamani: serverTimestamp(),
+    onayCihazi: { os: Platform.OS, osSurum: String(Platform.Version) },
     consentsUpdatedAt: serverTimestamp(),
   }, { merge: true });
 

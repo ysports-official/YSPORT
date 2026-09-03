@@ -224,9 +224,20 @@ kişilerle paylaşamaz.
 ## MADDE 14 — ELEKTRONİK ONAY
 
 14.1. 5070 sayılı Kanun kapsamında elektronik ortamda akdedilebilir.
-14.2. Kulüp yetkilisinin kayıtlı iletişim adresine gönderilen tek kullanımlık kod ile onay.
-14.3. Kayıt: tarih/saat, IP, yetkili adı, kodun **geri döndürülemez özeti (hash)** —
-kodun kendisi saklanmaz. Saklama süresi 5 yıl.
+14.2. Onay, Kulüp yetkilisinin kimliği doğrulanmış hesabı üzerinden, metin ekranda
+gösterildikten sonra verilir.
+14.3. Kayıtta saklananlar: onayın **sunucu saatiyle** kaydedilen tarih/saati, yetkilinin kullanıcı kimliği, onaylanan metnin **içerik özeti (sürüm)**, işletim sistemi ve sürümü.
+> *Metnin içerik özeti değişince onay kendiliğinden geçersiz olur ve yeniden
+> onay istenir; böylece "hangi metne onay verildiği" tartışmasız kalır. Cihazın
+> kalıcı donanım kimliği BİLEREK alınmaz — KVKK veri minimizasyonu.*
+Saklama süresi 5 yıldır.
+> *v1'de "kayıtlı telefona gönderilen tek kullanımlık kod (OTP)" ve "IP adresi"
+> yazıyordu; ikisi de uygulanmıyordu. Giriş e-posta/parola ile yapılıyor, onay
+> kaydında IP tutulmuyordu. **Sözleşmede yazıp yapmamak uyuşmazlıkta aleyhe karine
+> oluşturur** — bu yüzden madde, sistemin gerçekte yaptığıyla eşitlendi. OTP ve
+> sunucu tarafında IP kaydı devreye alındığında madde yeniden güncellenecektir.
+> İstemcinin kendi IP'sini bildirmesi delil değildir; gerçek IP ancak sunucu
+> tarafında yakalanabilir.*
 14.4. EK-A güncellemeleri aynı yöntemle onaylanır.
 
 ---

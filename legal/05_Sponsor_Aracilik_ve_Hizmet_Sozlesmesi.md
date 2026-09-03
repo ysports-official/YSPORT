@@ -295,10 +295,19 @@ paylaşamaz.
 ## MADDE 13 — ELEKTRONİK ONAY VE DELİL
 
 13.1. Sözleşme 5070 sayılı Kanun ve TBK m.14 çerçevesinde elektronik ortamda kurulabilir.
-13.2. Onay, Sponsor yetkilisinin kayıtlı iletişim adresine gönderilen tek kullanımlık kod
-ile verilir.
-13.3. Kayıtta saklananlar: tarih/saat, IP, yetkili adı, kodun **geri döndürülemez özeti
-(hash)**, metin özeti. **Kodun kendisi saklanmaz.**
+13.2. Onay, Sponsor yetkilisinin kimliği doğrulanmış hesabı üzerinden, metin ekranda
+gösterildikten sonra verilir.
+13.3. Kayıtta saklananlar: onayın **sunucu saatiyle** kaydedilen tarih/saati, yetkilinin kullanıcı kimliği, onaylanan metnin **içerik özeti (sürüm)**, işletim sistemi ve sürümü.
+> *Metnin içerik özeti değişince onay kendiliğinden geçersiz olur ve yeniden
+> onay istenir; böylece "hangi metne onay verildiği" tartışmasız kalır. Cihazın
+> kalıcı donanım kimliği BİLEREK alınmaz — KVKK veri minimizasyonu.*
+> *v1'de "kayıtlı telefona gönderilen tek kullanımlık kod (OTP)" ve "IP adresi"
+> yazıyordu; ikisi de uygulanmıyordu. Giriş e-posta/parola ile yapılıyor, onay
+> kaydında IP tutulmuyordu. **Sözleşmede yazıp yapmamak uyuşmazlıkta aleyhe karine
+> oluşturur** — bu yüzden madde, sistemin gerçekte yaptığıyla eşitlendi. OTP ve
+> sunucu tarafında IP kaydı devreye alındığında madde yeniden güncellenecektir.
+> İstemcinin kendi IP'sini bildirmesi delil değildir; gerçek IP ancak sunucu
+> tarafında yakalanabilir.*
 13.4. Kayıtlar şifreli olarak **5 yıl**, finansal kayıtlar **10 yıl** (VUK/TTK) saklanır.
 
 ---

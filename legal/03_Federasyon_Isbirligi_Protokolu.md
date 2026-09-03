@@ -201,10 +201,19 @@ mevzuatından doğan bildirim ödevleri istisnadır.
 ## MADDE 9 — ELEKTRONİK ONAY VE DELİL
 
 9.1. Protokol 5070 sayılı Kanun ve TBK m.14 çerçevesinde elektronik ortamda kurulabilir.
-9.2. Onay, Federasyon yetkilisinin kayıtlı iletişim adresine gönderilen tek kullanımlık
-kod ile verilir.
-9.3. Kayıtta saklananlar: tarih/saat, IP, yetkili adı, kodun **geri döndürülemez özeti
-(hash)**, metin özeti. **Kodun kendisi saklanmaz.**
+9.2. Onay, Federasyon yetkilisinin kimliği doğrulanmış hesabı üzerinden, metin ekranda
+gösterildikten sonra verilir.
+9.3. Kayıtta saklananlar: onayın **sunucu saatiyle** kaydedilen tarih/saati, yetkilinin kullanıcı kimliği, onaylanan metnin **içerik özeti (sürüm)**, işletim sistemi ve sürümü.
+> *Metnin içerik özeti değişince onay kendiliğinden geçersiz olur ve yeniden
+> onay istenir; böylece "hangi metne onay verildiği" tartışmasız kalır. Cihazın
+> kalıcı donanım kimliği BİLEREK alınmaz — KVKK veri minimizasyonu.*
+> *v1'de "kayıtlı telefona gönderilen tek kullanımlık kod (OTP)" ve "IP adresi"
+> yazıyordu; ikisi de uygulanmıyordu. Giriş e-posta/parola ile yapılıyor, onay
+> kaydında IP tutulmuyordu. **Sözleşmede yazıp yapmamak uyuşmazlıkta aleyhe karine
+> oluşturur** — bu yüzden madde, sistemin gerçekte yaptığıyla eşitlendi. OTP ve
+> sunucu tarafında IP kaydı devreye alındığında madde yeniden güncellenecektir.
+> İstemcinin kendi IP'sini bildirmesi delil değildir; gerçek IP ancak sunucu
+> tarafında yakalanabilir.*
 9.4. Kayıtlar şifreli olarak **5 yıl** saklanır ve delil teşkil eder.
 
 ---

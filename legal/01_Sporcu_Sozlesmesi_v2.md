@@ -274,9 +274,19 @@ serbesttir.**
 ## MADDE 14 — ELEKTRONİK ONAY VE DELİL
 
 14.1. Sözleşme 5070 sayılı Kanun ve TBK m.14 çerçevesinde elektronik ortamda kurulabilir.
-14.2. Onay, kayıtlı telefona gönderilen tek kullanımlık kodla verilir (18 altı: ayrıca veli).
-14.3. Kayıtta saklananlar: tarih/saat, IP, cihaz kimliği, doğrulama kodunun **geri
-döndürülemez özeti (hash)**, sözleşme metni özeti. **Kodun kendisi saklanmaz.**
+14.2. Onay, Sporcunun kimliği doğrulanmış hesabı üzerinden, sözleşme metni ekranda
+gösterildikten sonra verilir. 18 yaşından küçükte ayrıca yasal temsilcinin onayı aranır.
+14.3. Kayıtta saklananlar: onayın **sunucu saatiyle** kaydedilen tarih/saati, kullanıcı kimliği, onaylanan metnin **içerik özeti (sürüm)**, işletim sistemi ve sürümü.
+> *Metnin içerik özeti değişince onay kendiliğinden geçersiz olur ve yeniden
+> onay istenir; böylece "hangi metne onay verildiği" tartışmasız kalır. Cihazın
+> kalıcı donanım kimliği BİLEREK alınmaz — KVKK veri minimizasyonu.*
+> *v1'de "kayıtlı telefona gönderilen tek kullanımlık kod (OTP)" ve "IP adresi"
+> yazıyordu; ikisi de uygulanmıyordu. Giriş e-posta/parola ile yapılıyor, onay
+> kaydında IP tutulmuyordu. **Sözleşmede yazıp yapmamak uyuşmazlıkta aleyhe karine
+> oluşturur** — bu yüzden madde, sistemin gerçekte yaptığıyla eşitlendi. OTP ve
+> sunucu tarafında IP kaydı devreye alındığında madde yeniden güncellenecektir.
+> İstemcinin kendi IP'sini bildirmesi delil değildir; gerçek IP ancak sunucu
+> tarafında yakalanabilir.*
 14.4. Kayıtlar şifreli olarak **5 yıl** saklanır ve delil teşkil eder.
 
 ---

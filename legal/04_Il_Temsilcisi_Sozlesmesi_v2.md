@@ -156,9 +156,20 @@ ihlalinde **derhal ve tazminatsız fesih** uygulanır.
 ## MADDE 8 — ELEKTRONİK ONAY
 
 8.1. 5070 sayılı Kanun kapsamında elektronik ortamda akdedilebilir.
-8.2. OTP ile onay imza yerine geçer.
-8.3. Kayıt: tarih/saat, IP, kodun **geri döndürülemez özeti (hash)**. Kodun kendisi
-saklanmaz. Saklama süresi: 5 yıl.
+8.2. Onay, Temsilcinin kimliği doğrulanmış hesabı üzerinden, metin ekranda
+gösterildikten sonra verilir ve imza yerine geçer.
+8.3. Kayıtta saklananlar: onayın **sunucu saatiyle** kaydedilen tarih/saati, kullanıcı kimliği, onaylanan metnin **içerik özeti (sürüm)**, işletim sistemi ve sürümü.
+> *Metnin içerik özeti değişince onay kendiliğinden geçersiz olur ve yeniden
+> onay istenir; böylece "hangi metne onay verildiği" tartışmasız kalır. Cihazın
+> kalıcı donanım kimliği BİLEREK alınmaz — KVKK veri minimizasyonu.*
+Saklama süresi 5 yıldır.
+> *v1'de "kayıtlı telefona gönderilen tek kullanımlık kod (OTP)" ve "IP adresi"
+> yazıyordu; ikisi de uygulanmıyordu. Giriş e-posta/parola ile yapılıyor, onay
+> kaydında IP tutulmuyordu. **Sözleşmede yazıp yapmamak uyuşmazlıkta aleyhe karine
+> oluşturur** — bu yüzden madde, sistemin gerçekte yaptığıyla eşitlendi. OTP ve
+> sunucu tarafında IP kaydı devreye alındığında madde yeniden güncellenecektir.
+> İstemcinin kendi IP'sini bildirmesi delil değildir; gerçek IP ancak sunucu
+> tarafında yakalanabilir.*
 
 ---
 

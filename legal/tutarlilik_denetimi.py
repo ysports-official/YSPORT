@@ -79,17 +79,40 @@ for ad, m in METINLER.items():
     if not istisna_var:
         hata(f"{ad}: sorumluluk sinirlamasi var ama kast/agir ihmal istisnasi yok (TBK m.115)")
 
-# ── 5. Vaat edilen delil kayitlari ───────────────────────────────────
-# Metin "IP, cihaz kimligi, hash saklanir" diyorsa bu bir TAAHHUTTUR.
-# Kod tarafinda karsiligi yoksa "sozlesmede yazip yapmamak" aleyhe karinedir.
-# Betik kodu goremez; yalnizca taahhudu listeler ki gozden kacmasin.
-delil_verenler = [ad for ad, m in METINLER.items() if "hash" in m.lower() or "özeti" in m.lower()]
-if delil_verenler:
-    uyari(
-        "delil saklama taahhudu veren metinler: "
-        + ", ".join(delil_verenler)
-        + " — kod tarafinda IP/cihaz/hash kaydi GERCEKTEN tutulmali"
-    )
+# ── 5. Vaat edilen delil kaydi ile KODUN yaptigi ────────────────────
+# Metin "IP saklanir" diyorsa bu bir TAAHHUTTUR; kodda karsiligi yoksa
+# "sozlesmede yazip yapmamak" uyusmazlikta aleyhe karinedir.
+# Bu yuzden metni degil, ConsentService.js'i okuyup karsilastiriyoruz.
+KOD = pathlib.Path(__file__).parent.parent / "ysports-mobile" / "src" / "services" / "ConsentService.js"
+if not KOD.exists():
+    uyari(f"ConsentService.js bulunamadi ({KOD}) — delil denetimi yapilamadi")
+else:
+    kod = KOD.read_text(encoding="utf-8")
+    ip_kaydediliyor = "onayIp" in kod or "ipAdresi" in kod
+    cihaz_kaydediliyor = "onayCihazi" in kod
+    sunucu_saati = "serverTimestamp" in kod
+
+    for ad, m in METINLER.items():
+        for satir in hukum_satirlari(m):
+            d = satir.lower()
+            # Yalnizca DELIL maddesindeki vaatler; KVKK'nin "islenen veriler"
+            # tablosunda IP gecmesi normaldir, orada vaat degil bildirimdir.
+            if "kayıtta saklananlar" not in d and "kayıt:" not in d:
+                continue
+            if " ip" in d and not ip_kaydediliyor:
+                hata(f"{ad}: delil maddesi IP saklandigini soyluyor ama kod IP KAYDETMIYOR")
+            # Metinler "cihaz" demiyor, "isletim sistemi ve surumu" diyor.
+            # Yanlis kelimeyi aradigi icin kodda kayit silindiginde denetim
+            # susuyordu; iki ifade de kabul ediliyor.
+            if ("işletim sistemi" in d or "cihaz" in d) and not cihaz_kaydediliyor:
+                hata(f"{ad}: delil maddesi cihaz/isletim sistemi bilgisi vaat ediyor "
+                     "ama ConsentService kaydetmiyor")
+            if "tek kullanımlık" in d or "otp" in d:
+                hata(f"{ad}: delil maddesi OTP vaat ediyor — kodda OTP yok (e-posta/parola)")
+
+    if not sunucu_saati:
+        hata("ConsentService.js sunucu saati (serverTimestamp) kullanmiyor — "
+             "cihaz saati delil olamaz, kullanici geri alabilir")
 
 # ── 6. Otomatik yenileme hicbir metinde olmamali ─────────────────────
 # SATIR bazinda: belge genelinde arayinca, metnin baska bir yerindeki
