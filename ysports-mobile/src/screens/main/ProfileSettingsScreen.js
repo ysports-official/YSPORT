@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import {
   View, Text, ScrollView, TouchableOpacity, TextInput,
-  StyleSheet, StatusBar, Switch, Alert, ActivityIndicator,
+  StyleSheet, StatusBar, Switch, Alert, ActivityIndicator, Image,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { getFirestore, doc, getDoc, setDoc } from 'firebase/firestore';
@@ -10,6 +10,7 @@ import { auth } from '../../services/FirebaseConfig';
 import { rizalariOku, rizaDegistir } from '../../services/ConsentService';
 import { RIZALAR, SOZLESMELER } from '../../data/legalTexts';
 import { engellenenleriOku, engelKaldir } from '../../services/ModerasyonService';
+import { fotografSec, fotografYukle, fotografKaldir } from '../../services/FotografService';
 import { renk } from '../../theme';
 
 export default function ProfileSettingsScreen({ navigation, route }) {
@@ -28,6 +29,10 @@ export default function ProfileSettingsScreen({ navigation, route }) {
   // o söz burada karşılanıyor.
   const [rizalar,   setRizalar]   = useState({});
   const [rizaIslem, setRizaIslem] = useState(null);   // işlenen kalemin anahtarı
+
+  // Profil fotoğrafı. fotoYuzde null = işlem yok; sayı = yükleme sürüyor.
+  const [fotoUrl,   setFotoUrl]   = useState(null);
+  const [fotoYuzde, setFotoYuzde] = useState(null);
 
   // Engellediklerim — Play politikası engellemenin GERİ ALINABİLİR olmasını da
   // istiyor. Tek yönlü engelleme, kullanıcıyı kendi kararına hapsederdi.
@@ -57,6 +62,16 @@ export default function ProfileSettingsScreen({ navigation, route }) {
         }
         setRizalar(await rizalariOku(u.uid));
         setEngelliler(await engellenenleriOku());
+
+        // Fotoğraf `sporcular/{uid}` altında durur — storage.rules görünürlüğü
+        // oradan okuyor, VideoService de aynı kaydı kullanıyor. `users` ile
+        // ikiye bölünürse biri güncellenip diğeri unutulur.
+        try {
+          const sp = await getDoc(doc(getFirestore(getApp()), 'sporcular', u.uid));
+          if (sp.exists()) setFotoUrl(sp.data().fotoUrl || null);
+        } catch (e) {
+          console.warn('foto oku:', e.message);
+        }
       } catch (e) {
         console.warn('ProfileSettings load:', e.message);
       } finally {
@@ -64,6 +79,43 @@ export default function ProfileSettingsScreen({ navigation, route }) {
       }
     })();
   }, [uid]);
+
+  /** Galeriden fotoğraf seç, yükle, ekranı güncelle. */
+  const fotografiDegistir = async () => {
+    try {
+      const secim = await fotografSec();
+      if (!secim) return;                       // kullanıcı vazgeçti
+      const u = auth.currentUser;
+      if (!u) { Alert.alert('Oturum bulunamadı.'); return; }
+
+      setFotoYuzde(0);
+      const { url } = await fotografYukle(u.uid, secim, setFotoYuzde);
+      setFotoUrl(url);
+    } catch (e) {
+      // Kullanıcıya sebebi söylenir: "bir şeyler ters gitti" hata ayıklanamaz.
+      Alert.alert('Fotoğraf yüklenemedi', e.message);
+    } finally {
+      setFotoYuzde(null);
+    }
+  };
+
+  const fotografiKaldir = () => {
+    Alert.alert('Resmi kaldır', 'Profil fotoğrafın silinsin mi?', [
+      { text: 'Vazgeç', style: 'cancel' },
+      {
+        text: 'Kaldır',
+        style: 'destructive',
+        onPress: async () => {
+          try {
+            await fotografKaldir(auth.currentUser?.uid);
+            setFotoUrl(null);
+          } catch (e) {
+            Alert.alert('Kaldırılamadı', e.message);
+          }
+        },
+      },
+    ]);
+  };
 
   /**
    * Tek bir rızayı açar/kapatır. Kaydet düğmesine BAĞLI DEĞİL: rıza geri alma
@@ -128,12 +180,33 @@ export default function ProfileSettingsScreen({ navigation, route }) {
 
       <ScrollView contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
 
-        {/* Profile Avatar */}
+        {/* Profil fotoğrafı — 3 Eyl 2026'ya kadar "Resim Değiştir" butonu
+            hiçbir şeye bağlı DEĞİLDİ; basınca hiçbir şey olmuyordu. */}
         <View style={s.avatarSection}>
-          <View style={s.avatar}><Text style={s.avatarIcon}>🧑</Text></View>
-          <TouchableOpacity style={s.changePhotoBtn}>
-            <Text style={s.changePhotoText}>Resim Değiştir</Text>
+          <View style={s.avatar}>
+            {fotoUrl
+              ? <Image source={{ uri: fotoUrl }} style={s.avatarFoto} />
+              : <Text style={s.avatarIcon}>🧑</Text>}
+            {fotoYuzde !== null && (
+              <View style={s.fotoOrtu}><Text style={s.fotoYuzdeYazi}>%{fotoYuzde}</Text></View>
+            )}
+          </View>
+
+          <TouchableOpacity
+            style={s.changePhotoBtn}
+            disabled={fotoYuzde !== null}
+            onPress={fotografiDegistir}
+          >
+            <Text style={s.changePhotoText}>
+              {fotoYuzde !== null ? 'Yükleniyor…' : (fotoUrl ? 'Resmi Değiştir' : 'Resim Ekle')}
+            </Text>
           </TouchableOpacity>
+
+          {fotoUrl && fotoYuzde === null && (
+            <TouchableOpacity onPress={fotografiKaldir} style={{ marginTop: 6 }}>
+              <Text style={{ color: '#c05252', fontSize: 12, fontWeight: '600' }}>Resmi kaldır</Text>
+            </TouchableOpacity>
+          )}
         </View>
 
         {/* Hesap Ayarları */}
@@ -364,7 +437,10 @@ const s = StyleSheet.create({
   scroll:        { padding: 16, paddingBottom: 40 },
 
   avatarSection: { alignItems: 'center', marginBottom: 20 },
-  avatar:        { width: 70, height: 70, borderRadius: 35, backgroundColor: '#1a4fff22', justifyContent: 'center', alignItems: 'center', borderWidth: 2, borderColor: '#1a4fff44', marginBottom: 8 },
+  avatar:        { width: 70, height: 70, borderRadius: 35, backgroundColor: '#1a4fff22', justifyContent: 'center', alignItems: 'center', borderWidth: 2, borderColor: '#1a4fff44', marginBottom: 8, overflow: 'hidden' },
+  avatarFoto:    { width: '100%', height: '100%' },
+  fotoOrtu:      { ...StyleSheet.absoluteFillObject, backgroundColor: '#000a', justifyContent: 'center', alignItems: 'center' },
+  fotoYuzdeYazi: { color: '#fff', fontWeight: '800', fontSize: 13 },
   avatarIcon:    { fontSize: 36 },
   changePhotoBtn:{ paddingHorizontal: 14, paddingVertical: 5, borderRadius: 8, borderWidth: 1, borderColor: '#1e2d4a' },
   changePhotoText:{ color: '#8ba8d4', fontSize: 11 },
