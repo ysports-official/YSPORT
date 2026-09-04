@@ -247,8 +247,8 @@ export const SPORTS_CATALOG = [
     "uyari": null,
     "federasyon": {
       "ad": "Türkiye Basketbol Federasyonu",
-      "web": null,
-      "webDogrulandi": false,
+      "web": "tbf.org.tr",
+      "webDogrulandi": true,
       "not": null
     }
   },
@@ -321,8 +321,8 @@ export const SPORTS_CATALOG = [
     "uyari": null,
     "federasyon": {
       "ad": "Türkiye Tenis Federasyonu",
-      "web": null,
-      "webDogrulandi": false,
+      "web": "ttf.org.tr",
+      "webDogrulandi": true,
       "not": null
     }
   },
@@ -407,8 +407,8 @@ export const SPORTS_CATALOG = [
     "uyari": null,
     "federasyon": {
       "ad": "Türkiye Güreş Federasyonu",
-      "web": null,
-      "webDogrulandi": false,
+      "web": "tgf.tr",
+      "webDogrulandi": true,
       "not": null
     }
   },
@@ -469,8 +469,8 @@ export const SPORTS_CATALOG = [
     "uyari": null,
     "federasyon": {
       "ad": "Türkiye Bisiklet Federasyonu",
-      "web": null,
-      "webDogrulandi": false,
+      "web": "bisiklet.gov.tr",
+      "webDogrulandi": true,
       "not": null
     }
   },
@@ -568,8 +568,8 @@ export const SPORTS_CATALOG = [
     "uyari": null,
     "federasyon": {
       "ad": "Türkiye Sutopu Federasyonu",
-      "web": null,
-      "webDogrulandi": false,
+      "web": "sutopu.org.tr",
+      "webDogrulandi": true,
       "not": null
     }
   },
@@ -605,8 +605,8 @@ export const SPORTS_CATALOG = [
     "uyari": null,
     "federasyon": {
       "ad": "Türkiye Badminton Federasyonu",
-      "web": null,
-      "webDogrulandi": false,
+      "web": "badminton.org.tr",
+      "webDogrulandi": true,
       "not": null
     }
   },
@@ -685,8 +685,8 @@ export const SPORTS_CATALOG = [
     "uyari": null,
     "federasyon": {
       "ad": "Türkiye Judo Federasyonu",
-      "web": null,
-      "webDogrulandi": false,
+      "web": "judo.org.tr",
+      "webDogrulandi": true,
       "not": null
     }
   },
@@ -802,8 +802,8 @@ export const SPORTS_CATALOG = [
     "uyari": null,
     "federasyon": {
       "ad": "Türkiye Okçuluk Federasyonu",
-      "web": null,
-      "webDogrulandi": false,
+      "web": "okculuk.org.tr",
+      "webDogrulandi": true,
       "not": null
     }
   },
@@ -845,8 +845,8 @@ export const SPORTS_CATALOG = [
     "uyari": null,
     "federasyon": {
       "ad": "Türkiye Eskrim Federasyonu",
-      "web": null,
-      "webDogrulandi": false,
+      "web": "eskrim.org.tr",
+      "webDogrulandi": true,
       "not": null
     }
   },
@@ -938,8 +938,8 @@ export const SPORTS_CATALOG = [
     "uyari": "AT FAKTÖRÜ: sonucun ne kadarı biniciye ait ölçülemez. Sporcu sıralamasında kullanma.",
     "federasyon": {
       "ad": "Türkiye Binicilik Federasyonu",
-      "web": null,
-      "webDogrulandi": false,
+      "web": "binicilik.org.tr",
+      "webDogrulandi": true,
       "not": null
     }
   },
@@ -1068,8 +1068,8 @@ export const SPORTS_CATALOG = [
     "uyari": null,
     "federasyon": {
       "ad": "Türkiye Buz Pateni Federasyonu",
-      "web": null,
-      "webDogrulandi": false,
+      "web": "buzpateni.org.tr",
+      "webDogrulandi": true,
       "not": null
     }
   },
@@ -1099,8 +1099,8 @@ export const SPORTS_CATALOG = [
     "uyari": "Buz hokeyi: bireysel istatistik takım gücüne aşırı bağımlı.",
     "federasyon": {
       "ad": "Türkiye Buz Hokeyi Federasyonu",
-      "web": null,
-      "webDogrulandi": false,
+      "web": "www.tbhf.org.tr",
+      "webDogrulandi": true,
       "not": null
     }
   },
@@ -1297,8 +1297,8 @@ export const SPORTS_CATALOG = [
     "uyari": null,
     "federasyon": {
       "ad": "Türkiye Hentbol Federasyonu",
-      "web": null,
-      "webDogrulandi": false,
+      "web": "thf.org.tr",
+      "webDogrulandi": true,
       "not": null
     }
   },
@@ -1334,8 +1334,8 @@ export const SPORTS_CATALOG = [
     "uyari": null,
     "federasyon": {
       "ad": "Türkiye Hokey Federasyonu",
-      "web": null,
-      "webDogrulandi": false,
+      "web": "turkhokey.gov.tr",
+      "webDogrulandi": true,
       "not": null
     }
   },
@@ -1593,8 +1593,8 @@ export const SPORTS_CATALOG = [
     "uyari": null,
     "federasyon": {
       "ad": "Türkiye Güreş Federasyonu",
-      "web": null,
-      "webDogrulandi": false,
+      "web": "tgf.tr",
+      "webDogrulandi": true,
       "not": "Serbest güreş, Güreş Federasyonu'nun stili"
     }
   },
@@ -1636,8 +1636,8 @@ export const SPORTS_CATALOG = [
     "uyari": null,
     "federasyon": {
       "ad": "Türkiye Güreş Federasyonu",
-      "web": null,
-      "webDogrulandi": false,
+      "web": "tgf.tr",
+      "webDogrulandi": true,
       "not": "Grekoromen, Güreş Federasyonu'nun stili"
     }
   },
@@ -1679,8 +1679,8 @@ export const SPORTS_CATALOG = [
     "uyari": null,
     "federasyon": {
       "ad": "Türkiye Kick Boks Federasyonu",
-      "web": null,
-      "webDogrulandi": false,
+      "web": "kickboks.gov.tr",
+      "webDogrulandi": true,
       "not": null
     }
   },
@@ -1753,8 +1753,8 @@ export const SPORTS_CATALOG = [
     "uyari": "Tırmanma üç ayrı disiplindir (zorluk / hız / boulder). Hız objektif, diğerleri derece skalası.",
     "federasyon": {
       "ad": "Türkiye Dağcılık Federasyonu",
-      "web": null,
-      "webDogrulandi": false,
+      "web": "tdf.tr",
+      "webDogrulandi": true,
       "not": "Spor tırmanış, Dağcılık Federasyonu çatısı altında"
     }
   },
@@ -1784,8 +1784,8 @@ export const SPORTS_CATALOG = [
     "uyari": null,
     "federasyon": {
       "ad": "Türkiye Bisiklet Federasyonu",
-      "web": null,
-      "webDogrulandi": false,
+      "web": "bisiklet.gov.tr",
+      "webDogrulandi": true,
       "not": "Dağ bisikleti, Bisiklet Federasyonu dalı"
     }
   },
@@ -1815,8 +1815,8 @@ export const SPORTS_CATALOG = [
     "uyari": null,
     "federasyon": {
       "ad": "Türkiye Kano Federasyonu",
-      "web": null,
-      "webDogrulandi": false,
+      "web": "kano.org.tr",
+      "webDogrulandi": true,
       "not": null
     }
   },
@@ -2044,8 +2044,8 @@ export const SPORTS_CATALOG = [
     "uyari": null,
     "federasyon": {
       "ad": "Türkiye Atıcılık ve Avcılık Federasyonu",
-      "web": null,
-      "webDogrulandi": false,
+      "web": "taaf.org.tr",
+      "webDogrulandi": true,
       "not": null
     }
   },
@@ -2174,8 +2174,8 @@ export const SPORTS_CATALOG = [
     "uyari": "E-Spor: MMR/ladder oyun içi sistemdir, doğrulanamaz. Ekran görüntüsü kanıt sayılmaz.",
     "federasyon": {
       "ad": "Türkiye Espor Federasyonu",
-      "web": null,
-      "webDogrulandi": false,
+      "web": "tesfed.gov.tr",
+      "webDogrulandi": true,
       "not": null
     }
   },
@@ -2236,8 +2236,8 @@ export const SPORTS_CATALOG = [
     "uyari": "Briç masterpoint birikimlidir — yaşla artar, yeteneği değil kıdemi ölçer.",
     "federasyon": {
       "ad": "Türkiye Briç Federasyonu",
-      "web": null,
-      "webDogrulandi": false,
+      "web": "tbricfed.org.tr",
+      "webDogrulandi": true,
       "not": null
     }
   },
@@ -2391,8 +2391,8 @@ export const SPORTS_CATALOG = [
     "uyari": null,
     "federasyon": {
       "ad": "Türkiye Triatlon Federasyonu",
-      "web": null,
-      "webDogrulandi": false,
+      "web": "triatlon.org.tr",
+      "webDogrulandi": true,
       "not": null
     }
   }

@@ -46,32 +46,52 @@ DOGRULANMIS = {
     "geleneksel":   ("Türkiye Geleneksel Spor Dalları Federasyonu", "gsdf.gov.tr"),
     "gelismekte":   ("Türkiye Gelişmekte Olan Spor Branşları Federasyonu", "gosbf.org.tr"),
     "motosiklet":   ("Türkiye Motosiklet Federasyonu", "tmf.org.tr"),
+
+# ── 4 Eylül 2026'da doğrulanan 21 adres ──────────────────────────────────
+# Öncesinde bu federasyonların adı biliniyor ama adresi yazılmıyordu; 24 dal
+# ekranda "—" gösteriyordu.
+#
+# DOĞRULAMA YÖNTEMİ her satırda yazılı:
+#   [sayfa]     adrese bağlanıldı, sayfa başlığında federasyon adı görüldü
+#   [arama]     arama sonucunun KENDİ BAŞLIĞI bu adreste bu federasyonu adlandırdı
+#               (site botu engellediği için doğrudan okunamadı)
+#   [gov→org]   resmî .gov.tr adresi kalıcı olarak (301) bu adrese yönlendiriyor
+#
+# İKİ YANLIŞ ADRES BU TURDA YAKALANDI:
+#   judo.gov.tr   -> DNS kaydı YOK. Bakanlık adresi .org.tr'ye taşımış.
+#   tof.gov.tr    -> arama motoru Okçuluk diye önerdi; açıldığında PARK EDİLMİŞ
+#                    alan adı çıktı ("tof.gov.tr - Berlin"). Doğrusu okculuk.org.tr.
+# Bu yüzden arama sonucuna güvenip yazmak yetmiyor; fedcheck.py ile bakılıyor.
+    "basketbol":    ("Türkiye Basketbol Federasyonu", "tbf.org.tr"),            # [arama]
+    "tenis":        ("Türkiye Tenis Federasyonu", "ttf.org.tr"),                # [arama]
+    "gures":        ("Türkiye Güreş Federasyonu", "tgf.tr"),                    # [sayfa]
+    "bisiklet":     ("Türkiye Bisiklet Federasyonu", "bisiklet.gov.tr"),        # [arama]
+    "badminton":    ("Türkiye Badminton Federasyonu", "badminton.org.tr"),      # [sayfa]
+    "judo":         ("Türkiye Judo Federasyonu", "judo.org.tr"),                # [arama] judo.gov.tr ölü
+    "okculuk":      ("Türkiye Okçuluk Federasyonu", "okculuk.org.tr"),          # [sayfa]
+    "eskrim":       ("Türkiye Eskrim Federasyonu", "eskrim.org.tr"),            # [sayfa]
+    "binicilik":    ("Türkiye Binicilik Federasyonu", "binicilik.org.tr"),      # [sayfa]
+    "buzpateni":    ("Türkiye Buz Pateni Federasyonu", "buzpateni.org.tr"),     # [sayfa]
+    # DIKKAT: cipsiz "tbhf.org.tr" alan adinin DNS kaydi YOK; yalnizca www
+    # alt alani cozuluyor. Cipsiz yazsaydik sporcuya olu baglanti verirdik.
+    "buzhokeyi":    ("Türkiye Buz Hokeyi Federasyonu", "www.tbhf.org.tr"),      # [arama+dns]
+    "sutopu":       ("Türkiye Sutopu Federasyonu", "sutopu.org.tr"),            # [gov→org]
+    "hentbol":      ("Türkiye Hentbol Federasyonu", "thf.org.tr"),              # [arama]
+    "hokey":        ("Türkiye Hokey Federasyonu", "turkhokey.gov.tr"),          # [sayfa]
+    "dagcilik":     ("Türkiye Dağcılık Federasyonu", "tdf.tr"),                 # [sayfa]
+    "kano":         ("Türkiye Kano Federasyonu", "kano.org.tr"),                # [arama]
+    "aticilik":     ("Türkiye Atıcılık ve Avcılık Federasyonu", "taaf.org.tr"), # [sayfa]
+    "espor":        ("Türkiye Espor Federasyonu", "tesfed.gov.tr"),             # [arama]
+    "bric":         ("Türkiye Briç Federasyonu", "tbricfed.org.tr"),            # [arama]
+    "triatlon":     ("Türkiye Triatlon Federasyonu", "triatlon.org.tr"),        # [sayfa]
+    "kickboks":     ("Türkiye Kick Boks Federasyonu", "kickboks.gov.tr"),       # [arama]
 }
 
 # Federasyonu resmî listede var ama adresi doğrulanamadı → adres None
-DOGRULANMAMIS = {
-    "basketbol":  "Türkiye Basketbol Federasyonu",
-    "tenis":      "Türkiye Tenis Federasyonu",
-    "gures":      "Türkiye Güreş Federasyonu",
-    "bisiklet":   "Türkiye Bisiklet Federasyonu",
-    "badminton":  "Türkiye Badminton Federasyonu",
-    "judo":       "Türkiye Judo Federasyonu",
-    "okculuk":    "Türkiye Okçuluk Federasyonu",
-    "eskrim":     "Türkiye Eskrim Federasyonu",
-    "binicilik":  "Türkiye Binicilik Federasyonu",
-    "buzpateni":  "Türkiye Buz Pateni Federasyonu",
-    "buzhokeyi":  "Türkiye Buz Hokeyi Federasyonu",
-    "sutopu":     "Türkiye Sutopu Federasyonu",
-    "hentbol":    "Türkiye Hentbol Federasyonu",
-    "hokey":      "Türkiye Hokey Federasyonu",
-    "dagcilik":   "Türkiye Dağcılık Federasyonu",
-    "kano":       "Türkiye Kano Federasyonu",
-    "aticilik":   "Türkiye Atıcılık ve Avcılık Federasyonu",
-    "espor":      "Türkiye Espor Federasyonu",
-    "bric":       "Türkiye Briç Federasyonu",
-    "triatlon":   "Türkiye Triatlon Federasyonu",
-    "kickboks":   "Türkiye Kick Boks Federasyonu",
-}
+# 4 Eyl 2026: bu listenin 21 üyesinin de adresi doğrulanıp yukarı taşındı.
+# Liste BOŞ kalsın; yeni bir dal eklenip adresi bulunamazsa buraya yazılır.
+DOGRULANMAMIS = {}
+
 
 # spor id → (federasyon anahtarı, belirsizlik notu)
 SPOR_FED = {
