@@ -98,11 +98,15 @@ SPOR_FED = {
     21: ("binicilik", None),
     22: ("kayak", None),
     23: ("kayak", "Snowboard, Kayak Federasyonu çatısı altında"),
-    24: (None, "Kızağın bağlı olduğu federasyon doğrulanamadı"),
+    # 3 Eyl 2026: SHGM resmi federasyon listesi (shgm.gsb.gov.tr/Federasyonlar, 63
+    # federasyon) tek tek karsilastirildi; kizak/luge icin AYRI federasyon YOK.
+    # Kayak Federasyonu bunyesinde olabilir ama teyit edilemedi. "Dogrulanamadi"
+    # ile "resmi listede yok" ayni sey degil; ikincisi daha kesin bir bilgi.
+    24: (None, "Resmî federasyon listesinde ayrı bir kızak federasyonu yok (3 Eyl 2026 kontrolü); Kayak Federasyonu bünyesinde olabilir — teyit edilmedi"),
     25: ("buzpateni", None),
     26: ("buzhokeyi", None),
     27: ("kurek", None),
-    28: (None, "Sörfün bağlı olduğu federasyon doğrulanamadı (Yelken olabilir)"),
+    28: (None, "Resmî federasyon listesinde ayrı bir sörf federasyonu yok (3 Eyl 2026 kontrolü); rüzgâr sörfü Yelken Federasyonu bünyesinde olabilir — teyit edilmedi"),
     29: ("sualti", "Yarışma dalı değil; sertifika seviyesi kaydedilir"),
     30: ("yelken", None),
     31: ("atletizm", None),
@@ -117,7 +121,7 @@ SPOR_FED = {
     40: ("gures", "Serbest güreş, Güreş Federasyonu'nun stili"),
     41: ("gures", "Grekoromen, Güreş Federasyonu'nun stili"),
     42: ("kickboks", None),
-    43: (None, "MMA'nın bağlı olduğu federasyon doğrulanamadı"),
+    43: (None, "Resmî federasyon listesinde MMA yok (3 Eyl 2026 kontrolü); Kick Boks Federasyonu bünyesinde branş olabilir — teyit edilmedi"),
     44: ("dagcilik", "Spor tırmanış, Dağcılık Federasyonu çatısı altında"),
     45: ("bisiklet", "Dağ bisikleti, Bisiklet Federasyonu dalı"),
     46: ("kano", None),
@@ -136,7 +140,9 @@ SPOR_FED = {
     59: ("bric", None),
     60: ("bilardo", None),
     61: ("bocce", "Dart, Bocce Bowling Dart Federasyonu çatısı altında"),
-    62: (None, "Powerlifting'in bağlı olduğu federasyon doğrulanamadı"),
+    # Powerlifting icin IPF uyesi bir dernek var (powerlifting.org.tr / TPSSF) ama
+    # bu bir DEVLET federasyonu degil; ikisini karistirmak sporcuyu yaniltir.
+    62: (None, "Resmî federasyon listesinde powerlifting yok (3 Eyl 2026 kontrolü); IPF üyesi bağımsız dernek (TPSSF) var ama devlet federasyonu değil"),
     63: ("gelismekte", "Parkurun federasyon karşılığı belirsiz"),
     64: ("triatlon", None),
 }

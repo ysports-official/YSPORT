@@ -176,8 +176,16 @@ EUROFIT = [
      "video": False, "not": "Çeviklik; kronometre veya işaretli parkur gerekir"},
     {"key": "mekik_kosu_20m", "label": "20 m mekik koşusu", "birim": "seviye", "yon": "yuksek",
      "video": False, "not": "Dayanıklılık (bip testi); sesli protokol gerekir"},
+    # 4 Eyl 2026: bu test formda gosteriliyordu ama SgdService.NORMS icinde
+    # karsiligi YOKTU. Sporcu 4 test giriyor, ekranda "su an 3" yaziyordu ve
+    # sebebi hicbir yerde soylenmiyordu. SgdService artik dusurulen olcumu
+    # sebebiyle bildiriyor; burada da alan ACIKCA isaretlendi.
+    # Norm UYDURULMADI: EUROFIT/FitBack flamingo degerleri yuzdelik EGRISI
+    # olarak yayimlanmis, yas bandina gore mu/sigma olarak degil. Kaynakli
+    # tablo bulunup girilene kadar bu olcum KAYDA GECER, PUANA GIRMEZ.
     {"key": "flamingo_denge", "label": "Flamingo denge", "birim": "hata/dk", "yon": "dusuk",
-     "video": True,  "not": "Denge; ölçüm gürültüsü yüksek, ilk sürümde opsiyonel"},
+     "video": True, "puanaGirer": False,
+     "not": "Denge. KAYDA GEÇER, PUANA GİRMEZ — yaş bandına göre kaynaklı norm tablosu henüz yok."},
 ]
 
 # analyzer/ ile ölçebildiklerimiz — GÖRELİ, sporcunun kendi geçmişine kıyas

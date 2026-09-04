@@ -95,7 +95,8 @@
           "birim": "hata/dk",
           "yon": "dusuk",
           "video": true,
-          "not": "Denge; ölçüm gürültüsü yüksek, ilk sürümde opsiyonel"
+          "puanaGirer": false,
+          "not": "Denge. KAYDA GEÇER, PUANA GİRMEZ — yaş bandına göre kaynaklı norm tablosu henüz yok."
         }
       ],
       "dogrulama": "antrenör gözetiminde ölçüm veya video",
@@ -1268,7 +1269,7 @@
         "ad": null,
         "web": null,
         "webDogrulandi": false,
-        "not": "Kızağın bağlı olduğu federasyon doğrulanamadı"
+        "not": "Resmî federasyon listesinde ayrı bir kızak federasyonu yok (3 Eyl 2026 kontrolü); Kayak Federasyonu bünyesinde olabilir — teyit edilmedi"
       }
     },
     {
@@ -1430,7 +1431,7 @@
         "ad": null,
         "web": null,
         "webDogrulandi": false,
-        "not": "Sörfün bağlı olduğu federasyon doğrulanamadı (Yelken olabilir)"
+        "not": "Resmî federasyon listesinde ayrı bir sörf federasyonu yok (3 Eyl 2026 kontrolü); rüzgâr sörfü Yelken Federasyonu bünyesinde olabilir — teyit edilmedi"
       }
     },
     {
@@ -2098,7 +2099,7 @@
         "ad": null,
         "web": null,
         "webDogrulandi": false,
-        "not": "MMA'nın bağlı olduğu federasyon doğrulanamadı"
+        "not": "Resmî federasyon listesinde MMA yok (3 Eyl 2026 kontrolü); Kick Boks Federasyonu bünyesinde branş olabilir — teyit edilmedi"
       }
     },
     {
@@ -2852,7 +2853,7 @@
         "ad": null,
         "web": null,
         "webDogrulandi": false,
-        "not": "Powerlifting'in bağlı olduğu federasyon doğrulanamadı"
+        "not": "Resmî federasyon listesinde powerlifting yok (3 Eyl 2026 kontrolü); IPF üyesi bağımsız dernek (TPSSF) var ama devlet federasyonu değil"
       }
     },
     {

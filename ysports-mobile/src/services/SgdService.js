@@ -127,14 +127,38 @@ export function sgdHesapla(olcumler, profil) {
   const cinsiyet = cinsiyetKodu(profil.cinsiyet);
 
   const detay = [];
+  // Puana giremeyen ölçümler SESSİZCE DÜŞÜRÜLMEZ, sebebiyle birlikte döner.
+  //
+  // 4 Eyl 2026'da bulunan hata: form 9 test gösteriyor (flamingo_denge dâhil)
+  // ama norm tablosunda 8 test var. Sporcu 4 test giriyor, ekranda
+  // "en az 4 ölçüm gerekli (şu an 3)" yazıyordu. Sporcu 4 saydı, sistem 3
+  // dedi ve sebebini hiç söylemedi. Emeği boşa gitti, üstelik farkında değildi.
+  const puanaGirmeyen = [];
   for (const [test, deger] of Object.entries(olcumler || {})) {
-    const p = yuzdelik(test, Number(deger), cinsiyet, bant);
-    if (p !== null) detay.push({ test, deger: Number(deger), yuzdelik: p });
+    const sayi = Number(deger);
+    const p = yuzdelik(test, sayi, cinsiyet, bant);
+    if (p !== null) { detay.push({ test, deger: sayi, yuzdelik: p }); continue; }
+
+    puanaGirmeyen.push({
+      test,
+      deger: Number.isFinite(sayi) ? sayi : null,
+      sebep: !Number.isFinite(sayi)
+        ? 'gecersiz_deger'
+        : (NORMS[test] ? 'bant_yok' : 'norm_tablosu_yok'),
+    });
   }
 
   const yeterli = detay.length >= MIN_TEST;
   const sgd = yeterli
     ? +(detay.reduce((s, d) => s + d.yuzdelik, 0) / detay.length).toFixed(1)
+    : null;
+
+  // Normu olmayan ölçüm varsa bunu HER DURUMDA söyle — puan çıksa bile.
+  // Yoksa sporcu o testi boşuna yapmaya devam eder.
+  const normsuz = puanaGirmeyen.filter((x) => x.sebep === 'norm_tablosu_yok');
+  const normsuzNot = normsuz.length
+    ? `${normsuz.map((x) => x.test).join(', ')} kaydedildi ama norm tablosu olmadığı için `
+      + 'puana girmedi. Kaydın durur, gelişimini yine görebilirsin.'
     : null;
 
   return {
@@ -143,12 +167,20 @@ export function sgdHesapla(olcumler, profil) {
     pahYuzde: pah,
     detay,
     testSayisi: detay.length,
+    // Sporcunun GİRDİĞİ ölçüm sayısı. Ekranda "şu an 3" derken 4 girmiş olması
+    // kafa karıştırıyordu; iki sayı da artık ayrı ayrı elde.
+    girilenSayisi: Object.keys(olcumler || {}).length,
+    puanaGirmeyen,
     yeterliVeri: yeterli,
     // ponytail: Türk norm tablosu yok; kaynağı gizlemek yerine ekranda yazıyoruz
     kaynak: 'Alman elit gençlik + EUROFIT Avrupa referans değerleri',
-    uyari: !yeterli
-      ? `Puan için en az ${MIN_TEST} ölçüm gerekli (şu an ${detay.length}). Eksik veri tahminle doldurulmaz.`
-      : (tahmini ? 'Olgunluk bandı boy verisi olmadığı için yaştan tahmin edildi.' : null),
+    uyari: [
+      !yeterli
+        ? `Puan için en az ${MIN_TEST} ölçüm gerekli (puanlanabilen: ${detay.length}).`
+          + ' Eksik veri tahminle doldurulmaz.'
+        : (tahmini ? 'Olgunluk bandı boy verisi olmadığı için yaştan tahmin edildi.' : null),
+      normsuzNot,
+    ].filter(Boolean).join(' ') || null,
   };
 }
 

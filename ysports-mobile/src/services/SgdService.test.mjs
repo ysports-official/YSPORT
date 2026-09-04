@@ -88,3 +88,50 @@ const kadin = sgdHesapla(olcumC, { ...p2, cinsiyet: 'Kadın' });
 const erkek = sgdHesapla(olcumC, { ...p2, cinsiyet: 'Erkek' });
 assert.notStrictEqual(kadin.sgd, erkek.sgd, "'Kadın' yazisi kadin normuna gitmeli");
 console.log('OK — cinsiyet toleransi gecti');
+
+// ── Puana giremeyen ölçüm SESSİZCE düşürülmemeli ─────────────────────
+// 4 Eyl 2026: form 9 test gösteriyor (flamingo_denge dâhil), norm tablosunda
+// 8 test var. Sporcu 4 test giriyordu, ekranda "şu an 3" yazıyordu ve sebebi
+// hiçbir yerde söylenmiyordu.
+{
+  const p = { yas: 15, boyCm: 170, tahminiEriskinBoyCm: 175, cinsiyet: 'e' };
+  const r = sgdHesapla({ dikey_sicrama: 40, durarak_uzun_atlama: 190, mekik_30sn: 22, flamingo_denge: 3 }, p);
+
+  assert.strictEqual(r.girilenSayisi, 4, 'girilen olcum sayisi oldugu gibi bildirilmeli');
+  assert.strictEqual(r.testSayisi, 3, 'normu olmayan olcum puana girmemeli');
+  assert.strictEqual(r.puanaGirmeyen.length, 1, 'dusurulen olcum raporlanmali');
+  assert.strictEqual(r.puanaGirmeyen[0].test, 'flamingo_denge');
+  assert.strictEqual(r.puanaGirmeyen[0].sebep, 'norm_tablosu_yok');
+  assert.ok(r.uyari.includes('flamingo_denge'), 'kullaniciya HANGI olcumun dusurulduğu soylenmeli');
+
+  // Puan ciksa BILE uyari devam etmeli; yoksa sporcu o testi bosuna yapar.
+  const r2 = sgdHesapla(
+    { dikey_sicrama: 40, durarak_uzun_atlama: 190, mekik_30sn: 22, otur_uzan: 20, flamingo_denge: 3 }, p,
+  );
+  assert.ok(r2.sgd !== null, 'dort gecerli olcumle puan cikmali');
+  assert.ok(r2.uyari && r2.uyari.includes('flamingo_denge'), 'puan ciksa bile normsuz olcum bildirilmeli');
+
+  // Gecersiz deger ayri sebeple isaretlenmeli
+  const r3 = sgdHesapla({ dikey_sicrama: 'abc' }, p);
+  assert.strictEqual(r3.puanaGirmeyen[0].sebep, 'gecersiz_deger');
+}
+console.log('OK — puana girmeyen olcum raporlaniyor');
+
+// ── Form ile norm tablosu AYRIŞMAMALI ────────────────────────────────
+// Bu, yukarıdaki hatanın KÖKÜ. Forma yeni bir test eklenip normu
+// yazılmazsa sporcu boşuna ölçüm yapar; burada yakalanır.
+{
+  const { STANDART_TEST } = await import('../data/sportsCatalog.js');
+  const formda = STANDART_TEST.alanlar.map((a) => a.key);
+  const normsuz = formda.filter((k) => !(k in NORMS));
+
+  // flamingo_denge BİLİNEN eksiklik: EUROFIT'te var ama elimizde kaynaklı
+  // norm tablosu yok ve UYDURULMAYACAK. Kod artık bunu kullanıcıya söylüyor.
+  // Liste bundan BÜYÜRSE test kırılır.
+  assert.deepStrictEqual(
+    normsuz.sort(), ['flamingo_denge'],
+    'Formdaki bir teste norm eklenmemis. Sporcu o olcumu bosuna yapar.\n'
+    + 'Ya NORMS tablosuna KAYNAKLI deger ekleyin ya da testi formdan cikarin.',
+  );
+}
+console.log('OK — form/norm ayrismasi denetlendi');
