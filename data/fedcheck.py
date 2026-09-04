@@ -18,6 +18,7 @@ Yani "adres açılıyor" kanıt DEĞİLDİR; sayfanın KİME ait olduğu kanıtt
 ÇIKTI DURUMLARI
   TAMAM      sayfa metninde federasyonun ayırt edici kelimesi bulundu
   ENGELLI    site 403/JS duvarı döndü — adres yanlış demek değil, okunamadı
+  ZAYIF      ad başlıkta değil ama gövdede geçiyor — insan bakmalı
   DNS_YOK    alan adı çözülmüyor -> adres YANLIŞ, düzeltilmeli
   UYUSMAZ    sayfa açıldı ama başka bir kuruma ait -> ACIL, yanlış yönlendirme
 """
@@ -30,14 +31,18 @@ import urllib.error
 import urllib.request
 
 sys.path.insert(0, str(__import__("pathlib").Path(__file__).parent))
-from federations import DOGRULANMIS  # noqa: E402
+from federations import DOGRULANMIS, KATALOG_DISI  # noqa: E402
 
 BASLIK = re.compile(r"<title[^>]*>(.*?)</title>", re.I | re.S)
 UA = "Mozilla/5.0 (compatible; ysports-fedcheck/1.0)"
 
 # Adın ayırt edici kelimesi. "Türkiye" ve "Federasyonu" her isimde geçiyor,
 # onlara bakmak hiçbir şey ayırt etmez.
-GENEL = {"turkiye", "federasyonu", "federasyon", "baskanligi", "ve"}
+# "spor" TEKIL hali genel: "... Spor Federasyonu" kalibi onlarca isimde var
+# (Bedensel Engelliler Spor, Gorme Engelliler Spor, Ozel Sporcular Spor...).
+# "sporlari" COGUL hali AYIRT EDICI ve listede DEGIL: "Hava Sporlari
+# Federasyonu"nu "Turk Hava Kurumu"ndan ayiran tek kelime odur.
+GENEL = {"turkiye", "federasyonu", "federasyon", "baskanligi", "ve", "spor"}
 
 # Türkçe I sorunu: "SUALTI".lower() Python'da "sualti" (NOKTALI i) verir, ama
 # federasyon adındaki kelime "Sualtı" (NOKTASIZ ı). İkisi eşleşmez ve araç
@@ -88,28 +93,45 @@ def kontrol(ad, alan):
     # olarak geliyordu ve "sualtı" kelimesi eşleşmiyordu. Site doğruydu, araç
     # yanlış "UYUSMAZ" diyordu — yanlış alarm, gerçek hatadan daha zararlıdır.
     baslik = re.sub(r"\s+", " ", html.unescape(m.group(1))).strip() if m else ""
-    metin = sadelestir(baslik + " " + html.unescape(sayfa[:40_000]))
-
+    # Kimlik iddiası BAŞLIKTADIR. Gövdeyi taramak fazla hoşgörülü:
+    # thk.org.tr (Türk Hava Kurumu) gövdesinde hem "hava" hem "sporları"
+    # geçtiği için "Türkiye Hava Sporları Federasyonu" sanılıyordu. Gövdeye
+    # yalnızca başlık hiç yoksa (JS ile kurulan sayfalar) bakılıyor.
+    govde = sadelestir(html.unescape(sayfa[:40_000]))
+    bas_sade = sadelestir(baslik)
     kelimeler = ayirt_edici(ad)
-    bulunan = [k for k in kelimeler if k in metin]
-    if bulunan:
-        return "TAMAM", (baslik[:60] or f"gövdede: {', '.join(bulunan)}")
 
-    # UYUSMAZ yalnızca BAŞKA BİR KURUM bulunduğunda söylenmeli. Başlığı hiç
-    # olmayan sayfa (içeriğini JavaScript ile kuran siteler) okunamamıştır;
-    # ona "yanlış adres" demek, gerçek yanlış adresleri gürültüye gömer.
+    # TÜM ayırt edici kelimeler aranır, biri değil. thk.org.tr (Türk Hava
+    # KURUMU) sayfasında "hava" geçtiği için "Hava Sporları Federasyonu"
+    # sanılıyordu; tek kelime eşleşmesi aracın amacını boşa çıkarır.
+    if kelimeler and all(k in bas_sade for k in kelimeler):
+        return "TAMAM", baslik[:60]
+
+    # Başlıkta yok ama GÖVDEDE tamamı var: site büyük olasılıkla doğru ama
+    # kimliğini başlıkta ilan etmiyor (ttf.org.tr başlığı yalnızca "Anasayfa").
+    # Buna "yanlış adres" demek haksız, "doğrulandı" demek fazla cömert.
+    if kelimeler and all(k in govde for k in kelimeler):
+        return "ZAYIF", f"{baslik[:40] or '(başlık yok)'} — ad yalnızca gövdede"
+
     if not baslik:
         return "ENGELLI", "başlık yok — içerik JS ile geliyor olabilir"
-    return "UYUSMAZ", baslik[:60]
+    eksik = [k for k in kelimeler if k not in bas_sade and k not in govde]
+    return "UYUSMAZ", f"{baslik[:45]} (eksik: {', '.join(eksik)})"
 
 
 def main():
     sayac = {}
-    print(f"{len(DOGRULANMIS)} federasyon adresi kontrol ediliyor...\n")
-    for anahtar, (ad, alan) in sorted(DOGRULANMIS.items()):
+    # Katalog dışı federasyonlar da denetleniyor: bugün bir dala bağlı
+    # olmamaları, adreslerinin çürümesini görmezden gelmeyi gerektirmez.
+    hepsi = [(a, ad, alan, "katalog") for a, (ad, alan) in DOGRULANMIS.items()]
+    hepsi += [(a, ad, alan, kap) for a, (ad, alan, kap) in KATALOG_DISI.items()]
+    print(f"{len(hepsi)} federasyon adresi kontrol ediliyor "
+          f"({len(DOGRULANMIS)} katalogda + {len(KATALOG_DISI)} katalog dışı)...")
+    print()
+    for anahtar, ad, alan, kapsam in sorted(hepsi):
         durum, aciklama = kontrol(ad, alan)
         sayac[durum] = sayac.get(durum, 0) + 1
-        print(f"  {durum:9} {anahtar:18} {alan:28} {aciklama}")
+        print(f"  {durum:9} {anahtar:18} {alan:26} {kapsam:9} {aciklama}")
 
     print("\nÖZET:", ", ".join(f"{k}={v}" for k, v in sorted(sayac.items())))
     # DNS_YOK ve UYUSMAZ gerçek hatadır; ENGELLI yalnızca okunamadı demektir.

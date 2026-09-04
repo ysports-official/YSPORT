@@ -208,3 +208,61 @@ def spor_federasyonu(sid):
     if anahtar in DOGRULANMAMIS:
         return {"ad": DOGRULANMAMIS[anahtar], "web": None, "webDogrulandi": False, "not": notu}
     return {"ad": None, "web": None, "webDogrulandi": False, "not": notu}
+
+# ═══════════════════════════════════════════════════════════════════════════
+# RESMÎ LİSTEDE OLUP KATALOĞUMUZDA DALI OLMAYAN FEDERASYONLAR
+#
+# 4 Eyl 2026: SHGM'nin 63 federasyonluk resmî listesi kataloğun 45 federasyonu
+# ile karşılaştırıldı; 19'unun karşılığı yoktu. Adresleri fedcheck.py ile
+# doğrulandı ve buraya yazıldı.
+#
+# BURADA DURMALARININ SEBEBİ: bunlar GERÇEK ve RESMÎ federasyonlar, ama
+# hiçbiri şu an 64 dallık katalogda bir dala bağlı değil. Uydurma bir dal
+# açıp bağlamak yerine, genişleme yüzeyi olarak kayıtlı duruyorlar.
+#
+# `kapsam` alanı ikiye ayırıyor:
+#   "dal"     -> tek bir spor dalını yönetiyor; katalog genişletilirse
+#                doğrudan yeni bir dal olarak eklenebilir
+#   "kurumsal"-> tek bir dalı DEĞİL, onlarca dalı ya da bir kitleyi yönetiyor.
+#                Bunları "spor dalı" diye eklemek YANLIŞ olur: örneğin
+#                Bedensel Engelliler Federasyonu atletizmden yüzmeye kadar
+#                birçok dalı kapsıyor. Doğru tasarım, bunları sporcunun
+#                bağlı olduğu KURUM olarak tutmak; dal olarak değil.
+#
+# ENGELLİ SPORCU BOŞLUĞU: dört engelli federasyonunun (bedensel, görme,
+# işitme, özel sporcular) hiçbiri üründe yoktu. Ölçüme dayanan, tahmin
+# yapmayan bir platformda bu kitlenin dışarıda kalması ciddi bir eksiktir;
+# ürün kararı verilene kadar en azından kayıtlı duruyorlar.
+# ═══════════════════════════════════════════════════════════════════════════
+KATALOG_DISI = {
+    # ── Tek dalı yöneten federasyonlar (katalog genişlerse dal olabilir) ──
+    "dans":            ("Türkiye Dans Sporları Federasyonu", "tdsf.org.tr", "dal"),
+    "halkoyunlari":    ("Türkiye Halk Oyunları Federasyonu", "thof.gov.tr", "dal"),
+    "havasporlari":    ("Türkiye Hava Sporları Federasyonu", "thsf.org.tr", "dal"),
+    "kaykay":          ("Türkiye Kaykay Federasyonu", "kaykay.org.tr", "dal"),
+    "modernpentatlon": ("Türkiye Modern Pentatlon Federasyonu", "tmpf.org.tr", "dal"),
+    "muaythai":        ("Türkiye Muay Thai Federasyonu", "muaythai.gov.tr", "dal"),
+    "oryantiring":     ("Türkiye Oryantiring Federasyonu", "oryantiring.org.tr", "dal"),
+    "otomobil":        ("Türkiye Otomobil Sporları Federasyonu", "tosfed.org.tr", "dal"),
+    "wushu":           ("Türkiye Wushu KungFu Federasyonu", "twkf.gov.tr", "dal"),
+    "gelenekselgures": ("Türkiye Geleneksel Güreşler Federasyonu", "tggf.gov.tr", "dal"),
+    "gelenekselatli":  ("Türkiye Geleneksel Atlı Spor Dalları Federasyonu", "tgasdf.gov.tr", "dal"),
+
+    # ── Kurumsal: tek dal DEĞİL, kitle ya da çok sayıda dal ──────────────
+    "bedenselengelli": ("Türkiye Bedensel Engelliler Spor Federasyonu", "tbesf.org.tr", "kurumsal"),
+    "gormeengelli":    ("Türkiye Görme Engelliler Spor Federasyonu", "gesf.org.tr", "kurumsal"),
+    "isitmeengelli":   ("Türkiye İşitme Engelliler Spor Federasyonu", "tiesf.org.tr", "kurumsal"),
+    "ozelsporcular":   ("Türkiye Özel Sporcular Spor Federasyonu", "tossfed.gov.tr", "kurumsal"),
+    "universite":      ("Türkiye Üniversite Sporları Federasyonu", "tusf.org.tr", "kurumsal"),
+    "izcilik":         ("Türkiye İzcilik Federasyonu", "tif.org.tr", "kurumsal"),
+}
+
+# Resmî listede var, ADRESİ BULUNAMADI. Uydurma adres yazmak, sporcuyu yanlış
+# siteye göndermekten daha kötüdür — boş duruyor ve sebebi yazılı.
+KATALOG_DISI_ADRESSIZ = {
+    "herkesicinspor": ("Türkiye Herkes İçin Spor Federasyonu",
+                       "Denenen adreslerin hiçbirinin DNS kaydı yok (4 Eyl 2026)"),
+    "gelenekselokculuk": ("Türkiye Geleneksel Türk Okçuluk Federasyonu",
+                          "Denenen adreslerin hiçbirinin DNS kaydı yok (4 Eyl 2026); "
+                          "olimpik Okçuluk Federasyonu'ndan AYRI bir kurumdur"),
+}
