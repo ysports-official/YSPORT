@@ -46,6 +46,19 @@ DOGRULANMIS = {
     "geleneksel":   ("Türkiye Geleneksel Spor Dalları Federasyonu", "gsdf.gov.tr"),
     "gelismekte":   ("Türkiye Gelişmekte Olan Spor Branşları Federasyonu", "gosbf.org.tr"),
     "motosiklet":   ("Türkiye Motosiklet Federasyonu", "tmf.org.tr"),
+    # ── 4 Eyl 2026: dallari acildi, KATALOG_DISI'ndan buraya tasindi ──
+    "dans":           ("Türkiye Dans Sporları Federasyonu", "tdsf.org.tr"),
+    "halkoyunlari":   ("Türkiye Halk Oyunları Federasyonu", "thof.gov.tr"),
+    "havasporlari":   ("Türkiye Hava Sporları Federasyonu", "thsf.org.tr"),
+    "kaykay":         ("Türkiye Kaykay Federasyonu", "kaykay.org.tr"),
+    "modernpentatlon":("Türkiye Modern Pentatlon Federasyonu", "tmpf.org.tr"),
+    "muaythai":       ("Türkiye Muay Thai Federasyonu", "muaythai.gov.tr"),
+    "oryantiring":    ("Türkiye Oryantiring Federasyonu", "oryantiring.org.tr"),
+    "otomobil":       ("Türkiye Otomobil Sporları Federasyonu", "tosfed.org.tr"),
+    "wushu":          ("Türkiye Wushu KungFu Federasyonu", "twkf.gov.tr"),
+    "gelenekselgures":("Türkiye Geleneksel Güreşler Federasyonu", "tggf.gov.tr"),
+    "gelenekselatli": ("Türkiye Geleneksel Atlı Spor Dalları Federasyonu", "tgasdf.gov.tr"),
+
 
 # ── 4 Eylül 2026'da doğrulanan 21 adres ──────────────────────────────────
 # Öncesinde bu federasyonların adı biliniyor ama adresi yazılmıyordu; 24 dal
@@ -80,7 +93,14 @@ DOGRULANMIS = {
     "hokey":        ("Türkiye Hokey Federasyonu", "turkhokey.gov.tr"),          # [sayfa]
     "dagcilik":     ("Türkiye Dağcılık Federasyonu", "tdf.tr"),                 # [sayfa]
     "kano":         ("Türkiye Kano Federasyonu", "kano.org.tr"),                # [arama]
-    "aticilik":     ("Türkiye Atıcılık ve Avcılık Federasyonu", "taaf.org.tr"), # [sayfa]
+    # 4 Eyl 2026 DUZELTME: katalog "Aticilik ve Avcilik Federasyonu"nu
+    # (taaf.org.tr) yaziyordu. Bizim "Aticilik" dalimiz `isabet` ailesinde,
+    # yani OLIMPIK aticiliktir; ISSF uyesi ve Bakanlik listesindeki kurum
+    # "Turkiye Aticilik Federasyonu" (taf.gov.tr). Avcilik ayri bir kurum.
+    # !!! TLD TUZAGI: taf.GOV.tr = ATICILIK · taf.ORG.tr = ATLETIZM !!!
+    # Ikisi yalnizca uzantiyla ayriliyor; karistirmak sporcuyu bambaska bir
+    # federasyona gonderir.
+    "aticilik":     ("Türkiye Atıcılık Federasyonu", "taf.gov.tr"),           # [sayfa+ISSF]
     "espor":        ("Türkiye Espor Federasyonu", "tesfed.gov.tr"),             # [arama]
     "bric":         ("Türkiye Briç Federasyonu", "tbricfed.org.tr"),            # [arama]
     "triatlon":     ("Türkiye Triatlon Federasyonu", "triatlon.org.tr"),        # [sayfa]
@@ -165,6 +185,21 @@ SPOR_FED = {
     62: (None, "Resmî federasyon listesinde powerlifting yok (3 Eyl 2026 kontrolü); IPF üyesi bağımsız dernek (TPSSF) var ama devlet federasyonu değil"),
     63: ("gelismekte", "Parkurun federasyon karşılığı belirsiz"),
     64: ("triatlon", None),
+
+    # ── 4 Eyl 2026'da acilan 11 dal ──────────────────────────────────
+    # Federasyon anahtarlari KATALOG_DISI'ndan DOGRULANMIS'a tasindi:
+    # artik bir dala bagli olduklari icin "katalog disi" degiller.
+    65: ("dans", None),
+    66: ("halkoyunlari", None),
+    67: ("havasporlari", None),
+    68: ("kaykay", None),
+    69: ("modernpentatlon", None),
+    70: ("muaythai", None),
+    71: ("oryantiring", None),
+    72: ("otomobil", None),
+    73: ("wushu", None),
+    74: ("gelenekselgures", None),
+    75: ("gelenekselatli", None),
 }
 
 # Sporcu istatistik sistemleri — federasyon değil, DEVLET altyapısı
@@ -236,17 +271,6 @@ def spor_federasyonu(sid):
 # ═══════════════════════════════════════════════════════════════════════════
 KATALOG_DISI = {
     # ── Tek dalı yöneten federasyonlar (katalog genişlerse dal olabilir) ──
-    "dans":            ("Türkiye Dans Sporları Federasyonu", "tdsf.org.tr", "dal"),
-    "halkoyunlari":    ("Türkiye Halk Oyunları Federasyonu", "thof.gov.tr", "dal"),
-    "havasporlari":    ("Türkiye Hava Sporları Federasyonu", "thsf.org.tr", "dal"),
-    "kaykay":          ("Türkiye Kaykay Federasyonu", "kaykay.org.tr", "dal"),
-    "modernpentatlon": ("Türkiye Modern Pentatlon Federasyonu", "tmpf.org.tr", "dal"),
-    "muaythai":        ("Türkiye Muay Thai Federasyonu", "muaythai.gov.tr", "dal"),
-    "oryantiring":     ("Türkiye Oryantiring Federasyonu", "oryantiring.org.tr", "dal"),
-    "otomobil":        ("Türkiye Otomobil Sporları Federasyonu", "tosfed.org.tr", "dal"),
-    "wushu":           ("Türkiye Wushu KungFu Federasyonu", "twkf.gov.tr", "dal"),
-    "gelenekselgures": ("Türkiye Geleneksel Güreşler Federasyonu", "tggf.gov.tr", "dal"),
-    "gelenekselatli":  ("Türkiye Geleneksel Atlı Spor Dalları Federasyonu", "tgasdf.gov.tr", "dal"),
 
     # ── Kurumsal: tek dal DEĞİL, kitle ya da çok sayıda dal ──────────────
     "bedenselengelli": ("Türkiye Bedensel Engelliler Spor Federasyonu", "tbesf.org.tr", "kurumsal"),

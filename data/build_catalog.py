@@ -22,6 +22,16 @@ import re
 import sys
 from pathlib import Path
 
+# Windows konsolu cp1254 kullaniyor ve hata basligindaki emoji COKUYORDU:
+# UnicodeEncodeError gercek hatanin uzerini ortuyor, betik bambaska bir
+# sebeple patlamis gibi gorunuyordu. Hatasini gosteremeyen dogrulayici,
+# hatasiz saniliyor.
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+except Exception:                                              # noqa: BLE001
+    pass
+
 from federations import spor_federasyonu, ISTATISTIK_SISTEMLERI
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -98,15 +108,28 @@ FAMILIES = {
 
 # Aile ataması: sport id -> aile
 FAMILY_OF = {
-    "zaman":    [7, 8, 22, 24, 25, 26, 27, 31, 38, 45, 46, 48, 51, 52, 64],
-    "olculen":  [9, 62],
-    "hakem":    [10, 23, 28, 39, 49, 50, 56, 63],
+    # 65-75: 4 Eyl 2026'da eklenen dallar. Aile secimi olcum semantigini
+    # belirliyor (bkz. AILE_ACIKLAMA) ve dolayli olarak AI halkasini da.
+    "zaman":    [7, 8, 22, 24, 25, 26, 27, 31, 38, 45, 46, 48, 51, 52, 64,
+                 71,   # Oryantiring — derece saniye, DUSUK iyi
+                 72],  # Otomobil Sporlari — tur suresi
+    "olculen":  [9, 62,
+                 69],  # Modern Pentatlon — bes brans tek PUANA cevriliyor, yuksek iyi
+    "hakem":    [10, 23, 28, 39, 49, 50, 56, 63,
+                 65,   # Dans Sporlari — hakem puani
+                 66,   # Halk Oyunlari — hakem puani
+                 68,   # Kaykay — park/street hakem puani
+                 73],  # Wushu KungFu — taolu (form) hakem puani
     "isabet":   [17, 19, 20, 53, 60, 61],
-    "musabaka": [5, 6, 14, 15, 16, 18, 40, 41, 42, 43],
+    "musabaka": [5, 6, 14, 15, 16, 18, 40, 41, 42, 43,
+                 70,   # Muay Thai — dovus, SIKLET olmadan anlamsiz
+                 74],  # Geleneksel Guresler — ayni sekilde siklet sart
     "takim":    [1, 2, 3, 11, 32, 33, 34, 35, 36, 37],
     "raket":    [4, 12, 13],
     "reyting":  [57, 58, 59],
-    "katilim":  [21, 29, 30, 44, 47, 54, 55],
+    "katilim":  [21, 29, 30, 44, 47, 54, 55,
+                 67,   # Hava Sporlari — yarisma standardi degisken, katilim kaydi
+                 75],  # Geleneksel Atli Sporlar — at + insan ayrismiyor, katilim
 }
 
 # Resmî puan sistemleri — farklı dalları KARŞILAŞTIRILABİLİR kılan tek şey bunlar
@@ -267,12 +290,15 @@ def validate(catalog, sports):
     """Her üretimden sonra ayıklama. Hata varsa liste döner."""
     errs = []
 
-    if len(catalog) != 64:
-        errs.append(f"64 dal olmalı, {len(catalog)} var")
-
+    # Dal sayısı SABİT DEĞİL: 4 Eyl 2026'da 64 -> 75 oldu. Sabit yazılırsa her
+    # genişlemede üretim durur ve asıl hata gizlenir. Doğrulanması gereken şey
+    # sayının kendisi değil, id'lerin 1'den N'e KESİNTİSİZ gitmesi.
     ids = [c["id"] for c in catalog]
-    if sorted(ids) != list(range(1, 65)):
-        errs.append(f"id'ler 1..64 olmalı; eksik: {sorted(set(range(1, 65)) - set(ids))}")
+    n = len(catalog)
+    if sorted(ids) != list(range(1, n + 1)):
+        eksik = sorted(set(range(1, n + 1)) - set(ids))
+        fazla = sorted(set(ids) - set(range(1, n + 1)))
+        errs.append(f"id'ler 1..{n} kesintisiz olmalı; eksik: {eksik}, beklenmeyen: {fazla}")
     if len(set(ids)) != len(ids):
         errs.append("tekrar eden id var")
 

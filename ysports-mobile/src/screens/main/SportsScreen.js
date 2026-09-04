@@ -67,6 +67,21 @@ const SPORTS = [
   { id: 62, icon: '🏋️', name: 'Powerlifting',      cat: 'Bireysel' },
   { id: 63, icon: '🤸', name: 'Parkur',            cat: 'Bireysel' },
   { id: 64, icon: '🏊', name: 'Triatlon',          cat: 'Bireysel' },
+
+  // ── 4 Eyl 2026: Bakanlığın resmî listesinde federasyonu OLAN ama
+  // katalogda karşılığı bulunmayan 11 dal eklendi. Hepsinin federasyon
+  // adresi fedcheck.py ile doğrulandı; uydurma dal yok.
+  { id: 65, icon: '💃', name: 'Dans Sporları',     cat: 'Bireysel' },
+  { id: 66, icon: '🪗', name: 'Halk Oyunları',     cat: 'Takım' },
+  { id: 67, icon: '🪂', name: 'Hava Sporları',     cat: 'Bireysel' },
+  { id: 68, icon: '🛹', name: 'Kaykay',            cat: 'Bireysel' },
+  { id: 69, icon: '🎽', name: 'Modern Pentatlon',  cat: 'Bireysel' },
+  { id: 70, icon: '🥊', name: 'Muay Thai',         cat: 'Bireysel' },
+  { id: 71, icon: '🧭', name: 'Oryantiring',       cat: 'Bireysel' },
+  { id: 72, icon: '🏎️', name: 'Otomobil Sporları', cat: 'Bireysel' },
+  { id: 73, icon: '🐉', name: 'Wushu KungFu',      cat: 'Bireysel' },
+  { id: 74, icon: '🤼', name: 'Geleneksel Güreşler', cat: 'Bireysel' },
+  { id: 75, icon: '🐎', name: 'Geleneksel Atlı Sporlar', cat: 'Bireysel' },
 ];
 
 const CATS = ['Tümü', 'Takım', 'Bireysel', 'Dövüş', 'Kış', 'Su', 'Geleneksel', 'Dijital', 'Zihinsel', 'Diğer'];

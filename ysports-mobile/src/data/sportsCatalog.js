@@ -2043,8 +2043,8 @@ export const SPORTS_CATALOG = [
     "puanNotu": null,
     "uyari": null,
     "federasyon": {
-      "ad": "Türkiye Atıcılık ve Avcılık Federasyonu",
-      "web": "taaf.org.tr",
+      "ad": "Türkiye Atıcılık Federasyonu",
+      "web": "taf.gov.tr",
       "webDogrulandi": true,
       "not": null
     }
@@ -2392,6 +2392,389 @@ export const SPORTS_CATALOG = [
     "federasyon": {
       "ad": "Türkiye Triatlon Federasyonu",
       "web": "triatlon.org.tr",
+      "webDogrulandi": true,
+      "not": null
+    }
+  },
+  {
+    "id": 65,
+    "icon": "💃",
+    "name": "Dans Sporları",
+    "cat": "Bireysel",
+    "aile": "hakem",
+    "guven": "orta",
+    "alanlar": [
+      {
+        "key": "d_puani",
+        "label": "Zorluk puanı (D)",
+        "birim": "puan",
+        "yon": "yuksek"
+      },
+      {
+        "key": "e_puani",
+        "label": "Uygulama puanı (E)",
+        "birim": "puan",
+        "yon": "yuksek"
+      },
+      {
+        "key": "toplam",
+        "label": "Toplam puan",
+        "birim": "puan",
+        "yon": "yuksek"
+      }
+    ],
+    "puanSistemi": null,
+    "puanNotu": null,
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Dans Sporları Federasyonu",
+      "web": "tdsf.org.tr",
+      "webDogrulandi": true,
+      "not": null
+    }
+  },
+  {
+    "id": 66,
+    "icon": "🪗",
+    "name": "Halk Oyunları",
+    "cat": "Takım",
+    "aile": "hakem",
+    "guven": "orta",
+    "alanlar": [
+      {
+        "key": "d_puani",
+        "label": "Zorluk puanı (D)",
+        "birim": "puan",
+        "yon": "yuksek"
+      },
+      {
+        "key": "e_puani",
+        "label": "Uygulama puanı (E)",
+        "birim": "puan",
+        "yon": "yuksek"
+      },
+      {
+        "key": "toplam",
+        "label": "Toplam puan",
+        "birim": "puan",
+        "yon": "yuksek"
+      }
+    ],
+    "puanSistemi": null,
+    "puanNotu": null,
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Halk Oyunları Federasyonu",
+      "web": "thof.gov.tr",
+      "webDogrulandi": true,
+      "not": null
+    }
+  },
+  {
+    "id": 67,
+    "icon": "🪂",
+    "name": "Hava Sporları",
+    "cat": "Bireysel",
+    "aile": "katilim",
+    "guven": "dusuk",
+    "alanlar": [
+      {
+        "key": "etkinlik_sayisi",
+        "label": "Katıldığı etkinlik",
+        "birim": "adet",
+        "yon": "yuksek"
+      },
+      {
+        "key": "belge",
+        "label": "Belge/sertifika",
+        "birim": "metin",
+        "yon": "bilgi"
+      }
+    ],
+    "puanSistemi": null,
+    "puanNotu": null,
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Hava Sporları Federasyonu",
+      "web": "thsf.org.tr",
+      "webDogrulandi": true,
+      "not": null
+    }
+  },
+  {
+    "id": 68,
+    "icon": "🛹",
+    "name": "Kaykay",
+    "cat": "Bireysel",
+    "aile": "hakem",
+    "guven": "orta",
+    "alanlar": [
+      {
+        "key": "d_puani",
+        "label": "Zorluk puanı (D)",
+        "birim": "puan",
+        "yon": "yuksek"
+      },
+      {
+        "key": "e_puani",
+        "label": "Uygulama puanı (E)",
+        "birim": "puan",
+        "yon": "yuksek"
+      },
+      {
+        "key": "toplam",
+        "label": "Toplam puan",
+        "birim": "puan",
+        "yon": "yuksek"
+      }
+    ],
+    "puanSistemi": null,
+    "puanNotu": null,
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Kaykay Federasyonu",
+      "web": "kaykay.org.tr",
+      "webDogrulandi": true,
+      "not": null
+    }
+  },
+  {
+    "id": 69,
+    "icon": "🎽",
+    "name": "Modern Pentatlon",
+    "cat": "Bireysel",
+    "aile": "olculen",
+    "guven": "yuksek",
+    "alanlar": [
+      {
+        "key": "sonuc",
+        "label": "Resmî sonuç",
+        "birim": "metre veya kg",
+        "yon": "yuksek"
+      }
+    ],
+    "puanSistemi": null,
+    "puanNotu": null,
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Modern Pentatlon Federasyonu",
+      "web": "tmpf.org.tr",
+      "webDogrulandi": true,
+      "not": null
+    }
+  },
+  {
+    "id": 70,
+    "icon": "🥊",
+    "name": "Muay Thai",
+    "cat": "Bireysel",
+    "aile": "musabaka",
+    "guven": "orta",
+    "alanlar": [
+      {
+        "key": "galibiyet",
+        "label": "Galibiyet",
+        "birim": "adet",
+        "yon": "yuksek"
+      },
+      {
+        "key": "maglubiyet",
+        "label": "Mağlubiyet",
+        "birim": "adet",
+        "yon": "bilgi"
+      },
+      {
+        "key": "siklet_kg",
+        "label": "Sıklet",
+        "birim": "kg",
+        "yon": "bilgi"
+      },
+      {
+        "key": "musabaka_sayisi",
+        "label": "Müsabaka sayısı",
+        "birim": "adet",
+        "yon": "yuksek"
+      }
+    ],
+    "puanSistemi": null,
+    "puanNotu": null,
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Muay Thai Federasyonu",
+      "web": "muaythai.gov.tr",
+      "webDogrulandi": true,
+      "not": null
+    }
+  },
+  {
+    "id": 71,
+    "icon": "🧭",
+    "name": "Oryantiring",
+    "cat": "Bireysel",
+    "aile": "zaman",
+    "guven": "yuksek",
+    "alanlar": [
+      {
+        "key": "derece_sn",
+        "label": "Resmî derece",
+        "birim": "saniye",
+        "yon": "dusuk"
+      },
+      {
+        "key": "mesafe_m",
+        "label": "Yarış mesafesi",
+        "birim": "metre",
+        "yon": "bilgi"
+      }
+    ],
+    "puanSistemi": null,
+    "puanNotu": null,
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Oryantiring Federasyonu",
+      "web": "oryantiring.org.tr",
+      "webDogrulandi": true,
+      "not": null
+    }
+  },
+  {
+    "id": 72,
+    "icon": "🏎️",
+    "name": "Otomobil Sporları",
+    "cat": "Bireysel",
+    "aile": "zaman",
+    "guven": "yuksek",
+    "alanlar": [
+      {
+        "key": "derece_sn",
+        "label": "Resmî derece",
+        "birim": "saniye",
+        "yon": "dusuk"
+      },
+      {
+        "key": "mesafe_m",
+        "label": "Yarış mesafesi",
+        "birim": "metre",
+        "yon": "bilgi"
+      }
+    ],
+    "puanSistemi": null,
+    "puanNotu": null,
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Otomobil Sporları Federasyonu",
+      "web": "tosfed.org.tr",
+      "webDogrulandi": true,
+      "not": null
+    }
+  },
+  {
+    "id": 73,
+    "icon": "🐉",
+    "name": "Wushu KungFu",
+    "cat": "Bireysel",
+    "aile": "hakem",
+    "guven": "orta",
+    "alanlar": [
+      {
+        "key": "d_puani",
+        "label": "Zorluk puanı (D)",
+        "birim": "puan",
+        "yon": "yuksek"
+      },
+      {
+        "key": "e_puani",
+        "label": "Uygulama puanı (E)",
+        "birim": "puan",
+        "yon": "yuksek"
+      },
+      {
+        "key": "toplam",
+        "label": "Toplam puan",
+        "birim": "puan",
+        "yon": "yuksek"
+      }
+    ],
+    "puanSistemi": null,
+    "puanNotu": null,
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Wushu KungFu Federasyonu",
+      "web": "twkf.gov.tr",
+      "webDogrulandi": true,
+      "not": null
+    }
+  },
+  {
+    "id": 74,
+    "icon": "🤼",
+    "name": "Geleneksel Güreşler",
+    "cat": "Bireysel",
+    "aile": "musabaka",
+    "guven": "orta",
+    "alanlar": [
+      {
+        "key": "galibiyet",
+        "label": "Galibiyet",
+        "birim": "adet",
+        "yon": "yuksek"
+      },
+      {
+        "key": "maglubiyet",
+        "label": "Mağlubiyet",
+        "birim": "adet",
+        "yon": "bilgi"
+      },
+      {
+        "key": "siklet_kg",
+        "label": "Sıklet",
+        "birim": "kg",
+        "yon": "bilgi"
+      },
+      {
+        "key": "musabaka_sayisi",
+        "label": "Müsabaka sayısı",
+        "birim": "adet",
+        "yon": "yuksek"
+      }
+    ],
+    "puanSistemi": null,
+    "puanNotu": null,
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Geleneksel Güreşler Federasyonu",
+      "web": "tggf.gov.tr",
+      "webDogrulandi": true,
+      "not": null
+    }
+  },
+  {
+    "id": 75,
+    "icon": "🐎",
+    "name": "Geleneksel Atlı Sporlar",
+    "cat": "Bireysel",
+    "aile": "katilim",
+    "guven": "dusuk",
+    "alanlar": [
+      {
+        "key": "etkinlik_sayisi",
+        "label": "Katıldığı etkinlik",
+        "birim": "adet",
+        "yon": "yuksek"
+      },
+      {
+        "key": "belge",
+        "label": "Belge/sertifika",
+        "birim": "metin",
+        "yon": "bilgi"
+      }
+    ],
+    "puanSistemi": null,
+    "puanNotu": null,
+    "uyari": null,
+    "federasyon": {
+      "ad": "Türkiye Geleneksel Atlı Spor Dalları Federasyonu",
+      "web": "tgasdf.gov.tr",
       "webDogrulandi": true,
       "not": null
     }

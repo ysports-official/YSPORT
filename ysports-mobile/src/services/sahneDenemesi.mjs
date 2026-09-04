@@ -1,10 +1,10 @@
 /**
- * SAHNE DENEMESİ — 64 spor dalının hepsi için TAM sporcu profili üretir ve
+ * SAHNE DENEMESİ — katalogdaki HER spor dalı için TAM sporcu profili üretir ve
  * sistemi uçtan uca denetler.
  *
  *   node src/services/sahneDenemesi.mjs           → rapor
  *   node src/services/sahneDenemesi.mjs --json    → makine okunur çıktı
- *   node src/services/sahneDenemesi.mjs --tam     → 64 profilin tamamını yaz
+ *   node src/services/sahneDenemesi.mjs --tam     → profillerin tamamını yaz
  *
  * NEDEN VAR
  * Elde tek bir gerçek sporcu verisi yok. Sistemin çalıştığını "ekran açılıyor"
@@ -107,7 +107,7 @@ const not = (seviye, m) => bulgular.push({ seviye, m });
 /* 1 — Her profilde SGD üretiliyor mu */
 {
   const puansiz = sonuclar.filter((x) => x.r.sgd === null);
-  if (puansiz.length) not('HATA', `${puansiz.length}/64 profilde SGD üretilemedi: ${puansiz.slice(0, 5).map((x) => x.p.sporAdi).join(', ')}`);
+  if (puansiz.length) not('HATA', `${puansiz.length}/${sonuclar.length} profilde SGD üretilemedi: ${puansiz.slice(0, 5).map((x) => x.p.sporAdi).join(', ')}`);
 }
 
 /* 2 — Olgunluk bandı ve cinsiyet normalizasyonu ölü mü */
@@ -138,7 +138,7 @@ const not = (seviye, m) => bulgular.push({ seviye, m });
       not('BILGI', `'${test}' puana girmiyor ama formda AÇIKÇA işaretli — sporcu bilgilendiriliyor.`);
       continue;
     }
-    not('HATA', `'${test}' 64 profilin ${adet} tanesinde girildi ama PUANA GİRMEDİ `
+    not('HATA', `'${test}' ${profiller.length} profilin ${adet} tanesinde girildi ama PUANA GİRMEDİ `
       + '(norm tablosu yok) ve formda işaretli DEĞİL. Sporcu bu ölçümü boşuna yapıyor.');
   }
 }
@@ -148,7 +148,7 @@ const not = (seviye, m) => bulgular.push({ seviye, m });
   const sizan = profiller.filter((p) => !p.resit && p.visibility !== 'restricted');
   if (sizan.length) not('HATA', `${sizan.length} adet 18 yaş altı profil 'public' görünürlükte`);
   const onaysiz = profiller.filter((p) => p.veliOnayiGerekli && p.veliOnayiVar === false);
-  not('BILGI', `${onaysiz.length}/64 profilde veli onayı YOK — bunlar aktifleşmemeli (Sporcu Söz. m.2.2)`);
+  not('BILGI', `${onaysiz.length}/${profiller.length} profilde veli onayı YOK — bunlar aktifleşmemeli (Sporcu Söz. m.2.2)`);
 }
 
 /* 5 — Kamerasız dal kamera metriği ilan ediyor mu */
@@ -189,14 +189,14 @@ const not = (seviye, m) => bulgular.push({ seviye, m });
 /* 8 — Fotoğraf kapsamı */
 {
   const fotosuz = profiller.filter((p) => !p.fotoUrl).length;
-  not('BILGI', `${fotosuz}/64 profilde fotoğraf yok — fotoğraf İSTEĞE BAĞLI, zorunlu değil.`);
+  not('BILGI', `${fotosuz}/${profiller.length} profilde fotoğraf yok — fotoğraf İSTEĞE BAĞLI, zorunlu değil.`);
 }
 
 /* ── Rapor ──────────────────────────────────────────────────────── */
 if (process.argv.includes('--json')) {
   console.log(JSON.stringify({ profiller: sonuclar.map(({ p, r }) => ({ ...p, sgd: r.sgd, bant: r.bant })), bulgular }, null, 2));
 } else {
-  console.log(`\n64 DAL — TAM SPORCU PROFİLİ VE SİSTEM DENETİMİ\n${'='.repeat(64)}`);
+  console.log(`\n${profiller.length} DAL — TAM SPORCU PROFİLİ VE SİSTEM DENETİMİ\n${'='.repeat(64)}`);
   const puanli = sonuclar.filter((x) => x.r.sgd !== null).length;
   console.log(`Üretilen profil: ${profiller.length} · SGD çıkan: ${puanli} · en az ölçüm: ${MIN_TEST}`);
   console.log(`Norm kaynağı: ${sonuclar[0].r.kaynak}\n`);
