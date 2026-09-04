@@ -27,8 +27,21 @@ const sozlukMetni = ikonKaynak.slice(
 // eslint-disable-next-line no-new-func
 const IKONLAR = new Function(`return ${sozlukMetni}`)();
 
-/** Bu sayı YALNIZCA AZALABİLİR. Ekran temizlendikçe güncelle. */
-const TAVAN = 308;
+/**
+ * Bu sayı YALNIZCA AZALABİLİR. Ekran temizlendikçe güncelle.
+ *
+ * 308 -> 320 (4 Eyl 2026): katalog 64'ten 75 dala çıktı ve 11 yeni dalın
+ * SİMGESİ eklendi (bazıları iki kod noktası olduğu için sayı 12 arttı).
+ * Bunlar navigasyon ikonu DEĞİL, her sporun kendi simgesi — yani aşağıdaki
+ * HARIC listesinin `data/` için saydığı gerekçenin aynısı. Spor listesi
+ * SportsScreen.js içinde durduğu için o dışlamanın kapsamına girmiyor.
+ *
+ * DİKKAT: bu tavan yükseltmesi arayüze emoji ikon eklemek için mazeret
+ * değildir. Ikon.js'te karşılığı olan bir şey için emoji kullanılırsa
+ * (kurum panelleri düğmesinde olduğu gibi) düzeltilecek yer koddur,
+ * burası değil.
+ */
+const TAVAN = 320;
 
 /**
  * `data/` KAPSAM DIŞI. Oradaki emoji İÇERİKTİR, ikon değil:

@@ -44,7 +44,13 @@ for (const f of jsDosyalari(SRC)) {
   if (goreli === path.join('data', 'legalTexts.js')) continue;
 
   const s = fs.readFileSync(f, 'utf8');
-  if (s.includes('ysports.com.tr')) sizinti.push(goreli + '  (alınmamış alan adı)');
+  // HERHANGİ bir @ysports.* adresi yasak, yalnızca .com.tr değil.
+  // 4 Eyl 2026: MarketScreen sponsora `info@ysports.com` veriyordu ve bu test
+  // onu KAÇIRDI — yalnızca 'ysports.com.tr' metnini arıyordu. Oysa ne
+  // ysports.com'un ne de ysports.com.tr'nin MX kaydı var: ikisi de e-posta
+  // ALAMIYOR. Sponsor "başvurdum" sanıp bekliyordu.
+  const ysportsAdres = s.match(/[a-zA-Z0-9._%-]+@ysports\.[a-zA-Z.]+/g);
+  if (ysportsAdres) sizinti.push(goreli + `  (çalışmayan adres: ${[...new Set(ysportsAdres)].join(', ')})`);
   // Adresin kendisi de elle yazılmamalı — sabit değişmeli, kopyası değil.
   if (s.includes(DESTEK_EPOSTA)) sizinti.push(goreli + '  (adres elle yazılmış)');
 }
@@ -57,7 +63,7 @@ const legalDizin = path.join(PROJE, 'legal');
 if (fs.existsSync(legalDizin)) {
   const kotu = fs.readdirSync(legalDizin)
     .filter(f => f.endsWith('.md'))
-    .filter(f => fs.readFileSync(path.join(legalDizin, f), 'utf8').includes('ysports.com.tr'));
+    .filter(f => /@ysports\.[a-z.]+/i.test(fs.readFileSync(path.join(legalDizin, f), 'utf8')));
   assert.deepEqual(kotu, [],
     'Hukuki metinlerde ALINMAMIŞ alan adı var — veri sahibi başvuru yapamaz:\n  '
     + kotu.join('\n  '));

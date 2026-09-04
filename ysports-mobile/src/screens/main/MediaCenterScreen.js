@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import {
   View, Text, ScrollView, TouchableOpacity, TextInput,
-  StyleSheet, StatusBar, Alert, ActivityIndicator,
+  StyleSheet, StatusBar, Alert, ActivityIndicator, Linking,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { pickVideo, uploadVideo, watchVideos } from '../../services/VideoService';
@@ -122,7 +122,28 @@ export default function MediaCenterScreen({ navigation, route }) {
           <Text style={s.emptyText}>Henüz video yüklemedin. İlk taahhüt videonu yükle.</Text>
         )}
         {videos.map(v => (
-          <TouchableOpacity key={v.id} style={s.videoCard} activeOpacity={0.8}>
+          // 4 Eyl 2026: bu kart TIKLANABİLİR GÖRÜNÜP hiçbir şey yapmıyordu
+          // (activeOpacity vardı, onPress yoktu). Sporcu kendi videosuna
+          // basıyor, ekran hiç tepki vermiyordu — "uygulama dondu" sanılan
+          // türden bir kusur. Oynatıcı ekranı henüz yok; video sistemin kendi
+          // oynatıcısında açılıyor. Adres yoksa SESSİZ KALMIYOR, sebebini
+          // söylüyor.
+          <TouchableOpacity
+            key={v.id}
+            style={s.videoCard}
+            activeOpacity={0.8}
+            onPress={async () => {
+              if (!v.url) {
+                Alert.alert('Video açılamıyor', 'Bu kaydın video adresi yok. Yükleme yarım kalmış olabilir.');
+                return;
+              }
+              try {
+                await Linking.openURL(v.url);
+              } catch (e) {
+                Alert.alert('Video açılamadı', e.message);
+              }
+            }}
+          >
             <View style={s.videoThumb}>
               <Text style={s.videoThumbIcon}>🎬</Text>
               <Text style={s.videoDuration}>{fmtDuration(v.durationSec)}</Text>

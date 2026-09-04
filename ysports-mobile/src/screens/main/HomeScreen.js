@@ -8,7 +8,28 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { getFirestore, doc, getDoc, collection, getDocs, query, orderBy, limit } from 'firebase/firestore';
 import { getApp } from 'firebase/app';
 
+import Ikon from '../../theme/Ikon';
+import { renk } from '../../theme';
+
 const LOGO = require('../../../assets/icon.png');
+
+/**
+ * Rol -> kurum paneli. Anahtarlar RoleSelectScreen'deki `key` değerleriyle
+ * BİREBİR aynı olmalı; uyuşmazsa kullanıcı panelini yine göremez.
+ * 'sporcu' burada YOK — sporcunun paneli zaten ana sayfanın kendisi.
+ * 'admin' AYRI tutuldu: yönetici bir kurum değil, iç personeldir.
+ */
+// `ikon` degerleri EMOJI DEGIL, src/theme/Ikon.js adlaridir. RoleSelectScreen
+// de ayni seti kullaniyor; emoji her Android surumunde farkli ciziliyor ve
+// ikon.test.mjs emoji sayisinin artmasini engelliyor.
+const KURUM_PANELLERI = {
+  kulup:      { ekran: 'KulupPanel',        ikon: 'kulup',      baslik: 'Kulüp Paneli',
+                alt: 'Sporcularını ve eşleşmeleri yönet' },
+  federasyon: { ekran: 'FederasyonPanel',   ikon: 'federasyon', baslik: 'Federasyon Paneli',
+                alt: 'Lisans doğrulama ve toplu istatistik' },
+  temsilci:   { ekran: 'IlTemsilcisiPanel', ikon: 'temsilci',   baslik: 'İl Temsilcisi Paneli',
+                alt: 'Görev ilindeki sporcular ve etkinlikler' },
+};
 
 export default function HomeScreen({ navigation, route }) {
   const role = route?.params?.role || 'sporcu';
@@ -186,6 +207,31 @@ export default function HomeScreen({ navigation, route }) {
               <Text style={s.aiBtnSub}>Video onayı ve platform yönetimi</Text>
             </View>
             <Text style={[s.aiBtnArrow, { color: '#94a3b8' }]}>›</Text>
+          </TouchableOpacity>
+        )}
+
+        {/* KURUM PANELLERİ — 4 Eyl 2026'da eklendi.
+            Öncesinde bu üç panel navigatöre kayıtlıydı, ekranları yazılmıştı,
+            sözleşmeleri ve gelir payları (%5 kulüp, %3 temsilci) tanımlıydı ama
+            ÜRETİMDE HİÇBİR YOLDAN AÇILAMIYORDU: tek giriş, yalnızca yönetici
+            ve 'preview' kanalında çalışan Panel Gezgini test aracıydı.
+            Yani gerçek bir kulüp hesabı giriş yapıp sporcu ana sayfasına
+            düşüyor ve panelini hiç göremiyordu.
+
+            Yönetici düğmesindeki desen aynen izleniyor: düğmeyi GÖRMEK yetki
+            vermez, yetki Firestore kurallarında uid'e göre kontrol edilir. */}
+        {KURUM_PANELLERI[role] && (
+          <TouchableOpacity
+            style={[s.aiBtn, { borderColor: renk.vurguSis, marginTop: 12 }]}
+            onPress={() => navigation.navigate(KURUM_PANELLERI[role].ekran)}
+            activeOpacity={0.85}
+          >
+            <Ikon ad={KURUM_PANELLERI[role].ikon} boyut={24} renkli={renk.vurgu} />
+            <View style={{ flex: 1, marginLeft: 12 }}>
+              <Text style={s.aiBtnTitle}>{KURUM_PANELLERI[role].baslik}</Text>
+              <Text style={s.aiBtnSub}>{KURUM_PANELLERI[role].alt}</Text>
+            </View>
+            <Text style={[s.aiBtnArrow, { color: renk.vurgu }]}>›</Text>
           </TouchableOpacity>
         )}
 

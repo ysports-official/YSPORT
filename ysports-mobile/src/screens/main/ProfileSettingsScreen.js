@@ -204,7 +204,7 @@ export default function ProfileSettingsScreen({ navigation, route }) {
 
           {fotoUrl && fotoYuzde === null && (
             <TouchableOpacity onPress={fotografiKaldir} style={{ marginTop: 6 }}>
-              <Text style={{ color: '#c05252', fontSize: 12, fontWeight: '600' }}>Resmi kaldır</Text>
+              <Text style={{ color: renk.hata, fontSize: 12, fontWeight: '600' }}>Resmi kaldır</Text>
             </TouchableOpacity>
           )}
         </View>
@@ -439,8 +439,8 @@ const s = StyleSheet.create({
   avatarSection: { alignItems: 'center', marginBottom: 20 },
   avatar:        { width: 70, height: 70, borderRadius: 35, backgroundColor: '#1a4fff22', justifyContent: 'center', alignItems: 'center', borderWidth: 2, borderColor: '#1a4fff44', marginBottom: 8, overflow: 'hidden' },
   avatarFoto:    { width: '100%', height: '100%' },
-  fotoOrtu:      { ...StyleSheet.absoluteFillObject, backgroundColor: '#000a', justifyContent: 'center', alignItems: 'center' },
-  fotoYuzdeYazi: { color: '#fff', fontWeight: '800', fontSize: 13 },
+  fotoOrtu:      { ...StyleSheet.absoluteFillObject, backgroundColor: renk.perde, justifyContent: 'center', alignItems: 'center' },
+  fotoYuzdeYazi: { color: renk.metin, fontWeight: '800', fontSize: 13 },
   avatarIcon:    { fontSize: 36 },
   changePhotoBtn:{ paddingHorizontal: 14, paddingVertical: 5, borderRadius: 8, borderWidth: 1, borderColor: '#1e2d4a' },
   changePhotoText:{ color: '#8ba8d4', fontSize: 11 },

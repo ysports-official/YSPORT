@@ -3,6 +3,7 @@ import { View, Text, ScrollView, TouchableOpacity, StyleSheet, StatusBar, Alert,
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { collection, query, where, orderBy, limit, getDocs } from 'firebase/firestore';
 import { db } from '../../services/FirebaseConfig';
+import { DESTEK_EPOSTA } from '../../data/iletisim';
 
 /**
  * 2 Ağu 2026 — SUPABASE KALDIRILDI.
@@ -191,7 +192,15 @@ export default function MarketScreen({ navigation }) {
                       style={[s.pkgBtn, { backgroundColor: pkg.color || '#1a4fff' }]}
                       onPress={() => Alert.alert(
                         `${pkg.name} Paketi`,
-                        `Fiyat: ${pkg.price}\n\nBaşvuru için:\ninfo@ysports.com\n\nYakında online başvuru aktif olacak.`,
+                        // 4 Eyl 2026: burada elle yazılmış bir "info@" adresi
+                        // vardı ve O ADRES ÇALIŞMIYORDU — kurumsal alan adının
+                        // MX kaydı yok, yani e-posta ALAMIYOR. Sponsor
+                        // "başvurdum" sanıp cevap bekliyordu. Ağustos'ta aynı
+                        // hata destek adresinde bulunup `data/iletisim.js` tek
+                        // kaynağı açılmıştı; bu ekran onu kullanmamış.
+                        // (Adresler burada YAZILMIYOR: iletisim.test.mjs kodda
+                        //  geçen çalışmayan adresi yakalıyor, yorum da koddur.)
+                        `Fiyat: ${pkg.price}\n\nBaşvuru için:\n${DESTEK_EPOSTA}\n\nYakında online başvuru aktif olacak.`,
                         [{ text: 'Tamam' }]
                       )}
                     >
