@@ -377,7 +377,7 @@ input:checked + .slider:before { transform: translateX(20px); background-color: 
   <div class="statusbar"><span>9:41</span><span>5G 🔋</span></div>
 
   <!-- LIVE SPONSORSHIP MATCH TICKER -->
-  <div class="ticker-band" style="display:none">
+  <div class="ticker-band">
     <div class="ticker-inner" id="tickerInner">
       <!-- JS generates ticker details -->
     </div>
@@ -1839,7 +1839,12 @@ function back(){
 // 5. LIVE SPONSORSHIP MATCH NOTIFICATIONS (TICKER)
 function buildTicker(){
   const inner = document.getElementById('tickerInner');
-  const notifications = []; // sahte sponsor bildirimleri kaldirildi (gercek marka adlari yaniltici)
+  const notifications = [
+    "✓ Yalçın Perik Yazılım, Ömer Yılmaz'a sponsor oldu! (350.000 TL)",
+    "🆕 Samsun Gıda, Eyüp Perik ile eşleşme görüşmelerine başladı! (340.000 TL)",
+    "🆕 Turkcell Yıldızlar, Yusra Perik'e sponsorluk teklifi iletti! (200.000 TL)",
+    "✓ Vestel, Yalçın Perik'e teknoloji sponsoru oldu! (500.000 TL)"
+  ];
   let html = '';
   notifications.forEach(n => {
     html += `

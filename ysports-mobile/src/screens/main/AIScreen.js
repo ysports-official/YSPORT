@@ -46,6 +46,12 @@ export default function AIScreen({ route, navigation }) {
     (function() {
       window.ysportsNativeUser = { uid: "${uid}", role: "${role}" };
 
+      // Paketteki sahte "X markasi sponsor oldu" seridi gizlenir (gercek marka adlari yaniltici).
+      // HTML dosyasi degistirilmiyor: degisince OTA asset hash dogrulamasi telefonda basarisiz oluyor.
+      var gizle = document.createElement('style');
+      gizle.textContent = '.ticker-band{display:none !important}';
+      document.addEventListener('DOMContentLoaded', function () { document.head.appendChild(gizle); });
+
       var bildir = function (tur, mesaj) {
         try { window.ReactNativeWebView.postMessage(JSON.stringify({ tur: tur, mesaj: mesaj })); } catch (e) {}
       };
