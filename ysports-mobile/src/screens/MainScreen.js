@@ -84,15 +84,35 @@ function TabIcon({ ad, focused, color }) {
   );
 }
 
+// ─── Role göre sade menü (7 Kas 2026) ───
+// Eskiden herkes aynı 6 sekmeyi görüyordu (boş "Canlı" dahil). Kullanıcı
+// araştırması: sekme azaldıkça kaybolma azalır (Oura 5 → 3). Her rol yalnızca
+// KENDİ işine yarayan 3 sekmeyi görür; diğer ekranlara Ana Sayfa'dan gidilir.
+// "Canlı" veri gelene kadar menüde yok (boş sekme güven kaybettirir).
+export const ROL_SEKMELERI = {
+  sporcu:     ['Home', 'Kesfet', 'Market'],
+  izleyici:   ['Kesfet', 'Sports', 'Home'],
+  kulup:      ['Home', 'Scout', 'Market'],
+  federasyon: ['Home', 'Scout', 'Sports'],
+  temsilci:   ['Home', 'Scout', 'Market'],
+  admin:      ['Home', 'Kesfet', 'Scout'],
+};
+const SEKME_ETIKETI = { sporcu: 'Ben', izleyici: 'Hesabım', kulup: 'Panel', federasyon: 'Panel', temsilci: 'Sporcularım', admin: 'Yönetim' };
+
 export default function MainScreen({ route }) {
   const role = route?.params?.role || 'sporcu';
   const uid  = route?.params?.uid  || '';
   const insets = useSafeAreaInsets();
+  const sekmeler = ROL_SEKMELERI[role] || ROL_SEKMELERI.sporcu;
 
   return (
     <Tab.Navigator
-      screenOptions={{
+      initialRouteName={sekmeler[0]}
+      // Gizli sekmeler KAYITLI kalır (Ana Sayfa'daki kartlar onlara gider),
+      // yalnızca alt menüde düğmeleri görünmez.
+      screenOptions={({ route: r }) => ({
         headerShown: false,
+        ...(sekmeler.includes(r.name) ? {} : { tabBarButton: () => null, tabBarItemStyle: { display: 'none' } }),
         tabBarStyle: {
           backgroundColor: '#0d1117',
           borderTopColor: '#1e2d4a',
@@ -103,76 +123,71 @@ export default function MainScreen({ route }) {
         },
         tabBarActiveTintColor: '#7c6fff',
         tabBarInactiveTintColor: '#4a6fa5',
-        tabBarLabelStyle: { fontSize: 9, fontWeight: '700' },
-      }}
+        tabBarLabelStyle: { fontSize: 12, fontWeight: '700' },
+      })}
     >
-      <Tab.Screen
-        name="Home"
-        options={{
-          tabBarLabel: 'Ana Sayfa',
-          tabBarIcon: ({ focused, color }) => <TabIcon ad="anasayfa" focused={focused} color={color} />,
-        }}
-      >
-        {(props) => <HomeStack {...props} route={{ ...props.route, params: { role, uid } }} />}
-      </Tab.Screen>
-
-      <Tab.Screen
-        name="Market"
-        component={MarketScreen}
-        options={{
-          tabBarLabel: 'Piyasa',
-          tabBarIcon: ({ focused, color }) => <TabIcon ad="piyasa" focused={focused} color={color} />,
-        }}
-      />
-
-      <Tab.Screen
-        name="Kesfet"
-        component={KesfetScreen}
-        options={{
-          tabBarLabel: 'Keşfet',
-          tabBarIcon: ({ focused, color }) => <TabIcon ad="kesfet" focused={focused} color={color} />,
-        }}
-      />
-
-      <Tab.Screen
-        name="Scout"
-        component={ScoutFeedScreen}
-        options={{
-          tabBarLabel: 'Yetenek Avı',
-          tabBarIcon: ({ focused, color }) => <TabIcon ad="yetenekAvi" focused={focused} color={color} />,
-        }}
-      />
-
-      <Tab.Screen
-        name="Sports"
-        options={{
-          tabBarLabel: 'Spor Dalları',
-          tabBarIcon: ({ focused, color }) => <TabIcon ad="sporDallari" focused={focused} color={color} />,
-        }}
-      >
-        {() => (
-          <Stack.Navigator screenOptions={{ headerShown: false }}>
-            <Stack.Screen name="SportsList"  component={SportsScreen} />
-            <Stack.Screen name="SportDetail" component={SportDetailScreen} />
-            {/* Bu stack HomeStack'in kardeşi; navigate kardeş stack'e geçemediği
-                için performans girişi burada da kayıtlı olmak zorunda */}
-            <Stack.Screen
-              name="PerformansGiris"
-              component={PerformansGirisScreen}
-              initialParams={{ uid }}
-            />
-          </Stack.Navigator>
-        )}
-      </Tab.Screen>
-
-      <Tab.Screen
-        name="Live"
-        component={LiveScreen}
-        options={{
-          tabBarLabel: 'Canlı',
-          tabBarIcon: ({ focused, color }) => <TabIcon ad="canli" focused={focused} color={color} />,
-        }}
-      />
+        <Tab.Screen
+          name="Home"
+          options={{
+            tabBarLabel: SEKME_ETIKETI[role] || 'Ana Sayfa',
+            tabBarIcon: ({ focused, color }) => <TabIcon ad="anasayfa" focused={focused} color={color} />,
+          }}
+        >
+          {(props) => <HomeStack {...props} route={{ ...props.route, params: { role, uid } }} />}
+        </Tab.Screen>
+        <Tab.Screen
+          name="Kesfet"
+          component={KesfetScreen}
+          options={{
+            tabBarLabel: 'Keşfet',
+            tabBarIcon: ({ focused, color }) => <TabIcon ad="kesfet" focused={focused} color={color} />,
+          }}
+        />
+        <Tab.Screen
+          name="Scout"
+          component={ScoutFeedScreen}
+          options={{
+            tabBarLabel: 'Yetenek Avı',
+            tabBarIcon: ({ focused, color }) => <TabIcon ad="yetenekAvi" focused={focused} color={color} />,
+          }}
+        />
+        <Tab.Screen
+          name="Market"
+          component={MarketScreen}
+          options={{
+            tabBarLabel: 'Piyasa',
+            tabBarIcon: ({ focused, color }) => <TabIcon ad="piyasa" focused={focused} color={color} />,
+          }}
+        />
+        <Tab.Screen
+          name="Sports"
+          options={{
+            tabBarLabel: 'Spor Dalları',
+            tabBarIcon: ({ focused, color }) => <TabIcon ad="sporDallari" focused={focused} color={color} />,
+          }}
+        >
+          {() => (
+            <Stack.Navigator screenOptions={{ headerShown: false }}>
+              <Stack.Screen name="SportsList"  component={SportsScreen} />
+              <Stack.Screen name="SportDetail" component={SportDetailScreen} />
+              {/* Bu stack HomeStack'in kardeşi; navigate kardeş stack'e geçemediği
+                  için performans girişi burada da kayıtlı olmak zorunda */}
+              <Stack.Screen
+                name="PerformansGiris"
+                component={PerformansGirisScreen}
+                initialParams={{ uid }}
+              />
+            </Stack.Navigator>
+          )}
+        </Tab.Screen>
+        <Tab.Screen
+          name="Live"
+          component={LiveScreen}
+          options={{
+            tabBarLabel: 'Canlı',
+            tabBarIcon: ({ focused, color }) => <TabIcon ad="canli" focused={focused} color={color} />,
+          }}
+        />
     </Tab.Navigator>
   );
 }

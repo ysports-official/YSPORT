@@ -41,6 +41,10 @@ const kurumPanelli = [...anaSayfa.matchAll(/^\s{2}([a-z]+):\s*\{\s*ekran:/gm)].m
 const kapisiz = [];
 for (const rol of roller) {
   if (rol === 'sporcu') continue;                       // paneli ana sayfanın kendisi
+  if (rol === 'izleyici') {                             // kendi ekranı Keşfet sekmesi
+    if (!/izleyici:\s*\['Kesfet'/.test(navigator)) kapisiz.push(rol);
+    continue;
+  }
   if (rol === 'admin') {
     if (!/role === 'admin'/.test(anaSayfa)) kapisiz.push(rol);
     continue;

@@ -240,6 +240,9 @@ export async function hesapProfiliniAc({ uid, email, fullName, birthDate, role, 
     await setDoc(doc(db, cols[role], uid), {
       uid, fullName, isMinor: minor,
       visibility: minor ? 'restricted' : 'public',
+      // Kurum hesapları YÖNETİCİ ONAYI bekler (firestore.rules → onayliKurum).
+      // Sporcu kaydına bu alan yazılmaz.
+      ...(role !== 'sporcu' ? { onayli: false } : {}),
       updatedAt: serverTimestamp(),
     }, { merge: true });
   }

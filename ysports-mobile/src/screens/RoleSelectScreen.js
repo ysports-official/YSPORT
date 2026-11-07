@@ -1,4 +1,5 @@
 import React from 'react';
+import { renk } from '../theme';
 import { View, Text, TouchableOpacity, StyleSheet, SafeAreaView, Image, Dimensions, StatusBar } from 'react-native';
 import * as Updates from 'expo-updates';
 import Ikon from '../theme/Ikon';
@@ -8,6 +9,8 @@ const LOGO = require('../../assets/icon.png');
 
 const ROLES = [
   { key: 'sporcu',     ikon: 'sporcu',  label: 'Sporcu Girişi',        sub: 'Lisans, SGD değerleme ve video takibi', color: '#1a4fff' },
+  // İzleyici: Keşfet'i izler, sporcuları takip eder — VİDEO YÜKLEYEMEZ.
+  { key: 'izleyici',   ikon: 'kesfet',  label: 'İzleyici Girişi',      sub: 'Sporcuları izle ve keşfet', color: renk.hata },
   { key: 'federasyon', ikon: 'federasyon', label: 'Federasyon Girişi',    sub: 'Lisans tescil ve hakem kurulu kontrolü', color: '#8b2fff' },
   { key: 'kulup',      ikon: 'kulup', label: 'Kulüp Girişi',         sub: 'Altyapı, transfer ve yetenek gelişimi', color: '#c9a227' },
   { key: 'temsilci',   ikon: 'temsilci', label: 'İl Temsilcisi Girişi', sub: 'Akıllı şehir spor koordinasyonu', color: '#00b97a' },

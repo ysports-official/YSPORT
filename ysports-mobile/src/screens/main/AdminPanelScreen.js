@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { renk } from '../../theme';
 import {
   View, Text, ScrollView, TouchableOpacity, StyleSheet,
   StatusBar, ActivityIndicator, Alert, Linking,
@@ -6,7 +7,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   collectionGroup, collection, query, where, getDocs, limit,
-  doc, updateDoc, getDoc,
+  doc, updateDoc, getDoc, serverTimestamp,
 } from 'firebase/firestore';
 import { auth, db } from '../../services/FirebaseConfig';
 import { gezginAcikMi } from './PanelGezginiScreen';
@@ -36,6 +37,8 @@ export default function AdminPanelScreen({ navigation }) {
   const [videolar, setVideolar] = useState([]);
   const [gonderiler, setGonderiler] = useState([]);
   const [loading, setLoading] = useState(true);
+  // KURUM ONAYI — kulüp/federasyon/il temsilcisi hesapları kendini yetkilendiremez.
+  const [kurumlar, setKurumlar] = useState([]);
   const [islem, setIslem] = useState(null);
 
   const uid = auth.currentUser?.uid;
@@ -73,6 +76,11 @@ export default function AdminPanelScreen({ navigation }) {
       bekleyenleriCek('videolar'),
       bekleyenleriCek('sosyalGonderiler'),
     ]);
+    const KURUM_KOL = { ilTemsilcileri: 'İl Temsilcisi', kulupler: 'Kulüp', federasyonlar: 'Federasyon' };
+    const k = await Promise.allSettled(Object.keys(KURUM_KOL).map(kol =>
+      getDocs(query(collection(db, kol), where('onayli', '==', false), limit(50)))
+        .then(sn => sn.docs.map(d => ({ id: d.id, ref: d.ref, tur: KURUM_KOL[kol], ...d.data() })))));
+    setKurumlar(k.filter(r => r.status === 'fulfilled').flatMap(r => r.value));
     if (v.status === 'fulfilled') setVideolar(v.value);
     if (g.status === 'fulfilled') setGonderiler(g.value);
 
@@ -137,7 +145,37 @@ export default function AdminPanelScreen({ navigation }) {
           </TouchableOpacity>
         )}
 
-        <Text style={s.sectionTitle}>VİDEO ONAYI</Text>
+        <Text style={s.sectionTitle}>KURUM HESABI ONAYI</Text>
+        <Text style={s.sectionSub}>
+          İl temsilcisi, kulüp ve federasyon hesapları onaylanmadan sporcu verisi
+          göremez, puan doğrulayamaz. Kimliğini doğruladığın kişiyi onayla.
+        </Text>
+        {kurumlar.length === 0 ? (
+          <Text style={s.bos}>Onay bekleyen kurum hesabı yok.</Text>
+        ) : kurumlar.map(k => (
+          <View key={k.ref.path} style={s.kart}>
+            <Text style={s.kartBaslik}>{k.fullName || k.ad || k.id}</Text>
+            <Text style={s.kartMeta}>{k.tur}{k.il ? ` · ${k.il}` : ''}</Text>
+            <View style={s.butonlar}>
+              <TouchableOpacity
+                style={[s.btn, { borderColor: renk.basari }]}
+                disabled={islem === k.id}
+                onPress={async () => {
+                  setIslem(k.id);
+                  try {
+                    await updateDoc(k.ref, { onayli: true, onaylayan: uid, onayTarihi: serverTimestamp() });
+                    setKurumlar(l => l.filter(x => x.ref.path !== k.ref.path));
+                  } catch (e) { Alert.alert('Onaylanamadı', e.message); }
+                  finally { setIslem(null); }
+                }}
+              >
+                <Text style={[s.btnText, { color: renk.basari }]}>Onayla ✓</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        ))}
+
+        <Text style={[s.sectionTitle, { marginTop: 28 }]}>VİDEO ONAYI</Text>
         <Text style={s.sectionSub}>
           Onaylanan videolar Keşfet'te "ONAYLANDI ✓" rozetiyle görünür.
           Reddedilenler akışta kalır ama rozet almaz — sporcunun içeriğini

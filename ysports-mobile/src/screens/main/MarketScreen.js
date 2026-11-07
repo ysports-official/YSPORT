@@ -1,9 +1,11 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { renk } from '../../theme';
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet, StatusBar, Alert, ActivityIndicator, RefreshControl } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { collection, query, where, orderBy, limit, getDocs } from 'firebase/firestore';
 import { db } from '../../services/FirebaseConfig';
 import { DESTEK_EPOSTA } from '../../data/iletisim';
+import { piyasaDegeri, bantMetni } from '../../services/piyasaDegeri';
 
 /**
  * 2 Ağu 2026 — SUPABASE KALDIRILDI.
@@ -59,10 +61,14 @@ export default function MarketScreen({ navigation }) {
           // Ölçüm yoksa skor UYDURULMAZ; null kalır ve arayüzde "—" gösterilir
           sgd_score: typeof v.sgdScore === 'number' ? v.sgdScore : null,
           trend: v.trend || null,
+          deger: piyasaDegeri({ sgd: v.sgdScore, gelisim: v.sgdGelisim, kocPuani: v.kocPuani }),
           color: SPORT_COLORS[i % SPORT_COLORS.length],
         };
       });
-      setAthletes(rows);
+      // Piyasada YALNIZCA puanı il temsilcisince doğrulanmış sporcular yer alır;
+      // isimsiz/ölçümsüz "?" kartları sponsora gösterilmez. Değere göre sıralı.
+      setAthletes(rows.filter(r => r.deger && r.name !== 'İsimsiz sporcu')
+        .sort((a, b) => b.deger.puan - a.deger.puan));
       setPackages(PACKAGES);
     } catch (e) {
       console.warn('MarketScreen fetch:', e.message);
@@ -85,7 +91,7 @@ export default function MarketScreen({ navigation }) {
       <SafeAreaView style={s.safe}>
         <StatusBar barStyle="light-content" backgroundColor="#090b11" />
         <View style={s.topbar}>
-          <Text style={s.title}>💰 Piyasa & Sponsorluk</Text>
+          <Text style={s.title}>💰 Piyasa</Text>
         </View>
         <View style={s.center}>
           <ActivityIndicator color="#1a4fff" size="large" />
@@ -99,7 +105,7 @@ export default function MarketScreen({ navigation }) {
     <SafeAreaView style={s.safe}>
       <StatusBar barStyle="light-content" backgroundColor="#090b11" />
       <View style={s.topbar}>
-        <Text style={s.title}>💰 Piyasa & Sponsorluk</Text>
+        <Text style={s.title}>💰 Piyasa</Text>
         <View style={s.liveIndicator}>
           <View style={s.liveDot} />
           <Text style={s.liveText}>{athletes.length} sporcu</Text>
@@ -129,9 +135,9 @@ export default function MarketScreen({ navigation }) {
               </View>
             ) : athletes.length === 0 ? (
               <View style={s.emptyBox}>
-                <Text style={s.emptyText}>Henüz herkese açık sporcu profili yok.</Text>
+                <Text style={s.emptyText}>Henüz doğrulanmış sporcu yok.</Text>
                 <Text style={s.emptyHint}>
-                  Sporcular profillerini herkese açtıkça bu liste dolacak.
+                  Piyasa değeri, il temsilcisi sporcunun ölçümlerini doğrulayınca oluşur.
                   18 yaşından küçük sporcular, veli onayı olsa bile burada görünmez.
                 </Text>
               </View>
@@ -146,7 +152,8 @@ export default function MarketScreen({ navigation }) {
                   </View>
                   <View style={{ flex: 1, marginLeft: 12 }}>
                     <Text style={s.athleteName}>{a.name}</Text>
-                    <Text style={s.athleteSport}>{a.sport}</Text>
+                    <Text style={s.athleteSport}>{a.sport} · {a.city}</Text>
+                    <Text style={[s.athleteSport, { color: renk.uyari, marginTop: 2 }]}>{bantMetni(a.deger)}</Text>
                   </View>
                   <View style={{ alignItems: 'flex-end' }}>
                     {/* Ölçüm yoksa uydurma skor gösterilmez */}

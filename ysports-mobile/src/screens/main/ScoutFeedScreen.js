@@ -361,7 +361,9 @@ export default function ScoutFeedScreen({ navigation }) {
             .map(d => ({ id: d.id, ...d.data() }))
             // Savunma katmanı: 'visibility' alanı bir şekilde yanlışsa bile
             // reşit olmayan profil akışa GİRMEZ.
-            .filter(a => a.isMinor !== true),
+            .filter(a => a.isMinor !== true)
+            // Profili eksik (isim veya dal yok) sporcu "?" kartı olarak çıkmasın.
+            .filter(a => (a.fullName || a.ad) && a.sporDali),
           engel,
           'id',   // sporcu belgesinin kimliği = sahibinin uid'i
         ).sort((a, b) => (b.updatedAt?.seconds || 0) - (a.updatedAt?.seconds || 0));

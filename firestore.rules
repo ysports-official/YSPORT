@@ -30,12 +30,42 @@ service cloud.firestore {
     }
 
     // Kurum hesapları: kendi kapsamındaki sporcuları görebilmeli
+    //
+    // ⚠️ 7 Kas 2026 GÜVENLİK DÜZELTMESİ: eskiden belgenin VAR OLMASI yetiyordu.
+    // Kurum belgesini kişi kendisi açabildiği için herkes kendini il temsilcisi
+    // yapıp 18 yaş altı profilleri okuyabiliyor, sporcu kayıtlarını
+    // değiştirebiliyordu. Artık yalnızca YÖNETİCİNİN onayladığı (onayli==true)
+    // kurum yetkili. `onayli` alanını yalnızca yönetici yazabilir (kurumYazar).
+    function onayliKurum(kol) {
+      let yol = /databases/$(database)/documents/$(kol)/$(request.auth.uid);
+      return exists(yol) && get(yol).data.get('onayli', false) == true;
+    }
     function isStaff() {
       return isAuth() && (
-        exists(/databases/$(database)/documents/kulupler/$(request.auth.uid)) ||
-        exists(/databases/$(database)/documents/federasyonlar/$(request.auth.uid)) ||
-        exists(/databases/$(database)/documents/ilTemsilcileri/$(request.auth.uid))
+        onayliKurum('kulupler') || onayliKurum('federasyonlar') || onayliKurum('ilTemsilcileri')
       );
+    }
+
+    // Kurum kendi profilini düzenleyebilir ama KENDİNİ ONAYLAYAMAZ.
+    function kurumYazar(uid) {
+      return isAdmin() || (isSelf(uid) && (
+        resource == null
+          ? request.resource.data.get('onayli', false) == false
+          : !request.resource.data.diff(resource.data).affectedKeys().hasAny(['onayli', 'onaylayan', 'onayTarihi'])
+      ));
+    }
+
+    // Kullanıcının kendi users kaydındaki rolü
+    function rolu(uid) {
+      return get(/databases/$(database)/documents/users/$(uid)).data.get('role', '');
+    }
+
+    // Sporcu kaydında DOĞRULANMIŞ değer alanları — sporcu kendisi yazamaz,
+    // yalnızca onaylı kurum (il temsilcisi/koç) veya yönetici yazar.
+    // Aksi halde sporcu kendi piyasa değerini elle yükseltebilirdi.
+    function dogrulanmisAlanlar() {
+      return ['sgdScore', 'sgdTestSayisi', 'sgdBant', 'sgdGuncelleme', 'sgdDogrulayan',
+              'kocPuani', 'kocNotu', 'kocDegerlendiren', 'piyasaBandi'];
     }
 
     // ─── users ──────────────────────────────────────────────────────────
@@ -46,8 +76,12 @@ service cloud.firestore {
     match /users/{uid} {
       allow get:    if isSelf(uid);
       allow list:   if false;              // e-posta ile arama YASAK
-      allow create: if isSelf(uid);
-      allow update: if isSelf(uid);
+      // Rol kayıtta seçilir ve SONRA DEĞİŞTİRİLEMEZ (izleyici kendini sporcu
+      // yapıp video yükleyemesin). Yönetici yetkisi rolden DEĞİL admins/'ten gelir.
+      allow create: if isSelf(uid)
+                    && request.resource.data.get('role', '') in ['sporcu', 'izleyici', 'kulup', 'federasyon', 'temsilci', 'admin'];
+      allow update: if isSelf(uid)
+                    && request.resource.data.get('role', '') == resource.data.get('role', '');
       allow delete: if isSelf(uid);
     }
 
@@ -79,8 +113,12 @@ service cloud.firestore {
                        (isAuth()
                         && request.query.limit <= 100
                         && resource.data.visibility == 'public');
-      allow create: if isSelf(uid);
-      allow update: if isSelf(uid) || isStaff();
+      // Yalnızca sporcu rolü sporcu kaydı açabilir ve doğrulanmış alanları
+      // kendisi dolduramaz.
+      allow create: if isSelf(uid) && rolu(uid) == 'sporcu'
+                    && !request.resource.data.keys().hasAny(dogrulanmisAlanlar());
+      allow update: if isStaff() || isAdmin() ||
+                    (isSelf(uid) && !request.resource.data.diff(resource.data).affectedKeys().hasAny(dogrulanmisAlanlar()));
       allow delete: if isSelf(uid);
 
       // Performans ölçümleri — sporcunun kendisi ve kurum hesapları
@@ -93,7 +131,10 @@ service cloud.firestore {
       // Halka açık Keşfet akışı AŞAĞIDAKİ koleksiyon grubu kuralından geçer.
       match /videolar/{vid} {
         allow read:  if isSelf(uid) || isStaff() || isAdmin() || resource.data.visibility == 'public';
-        allow create, delete: if isSelf(uid);
+        // KEŞFET KURALI: yalnızca SPORCU rolü video paylaşır. İzleyici,
+        // kulüp, sponsor vb. hesaplar izler ama yükleyemez.
+        allow create: if isSelf(uid) && rolu(uid) == 'sporcu';
+        allow delete: if isSelf(uid);
         // Yönetici YALNIZCA inceleme alanlarını değiştirebilir — videonun
         // kendisine, adresine veya görünürlüğüne dokunamaz.
         allow update: if isSelf(uid) ||
@@ -113,9 +154,13 @@ service cloud.firestore {
                         .affectedKeys().hasOnly(['reviewStatus', 'reviewedBy', 'reviewedAt']);
       }
 
+      // ⚠️ Kurallar VEYA ile birleşir: bu genel blok videolar/ ve
+      // sosyalGonderiler/ yollarına da uyar. Dışlanmazsa yukarıdaki "yalnızca
+      // sporcu yükler" ve "sporcu kendi gönderisini onaylayamaz" kuralları
+      // buradan delinirdi.
       match /{sub=**} {
         allow read:  if isSelf(uid) || isStaff();
-        allow write: if isSelf(uid);
+        allow write: if isSelf(uid) && !(sub[0] in ['videolar', 'sosyalGonderiler']);
       }
     }
 
@@ -232,7 +277,8 @@ service cloud.firestore {
     match /kulupler/{uid} {
       allow get:    if isAuth();           // kulüp adı herkese görünür
       allow list:   if isAuth();
-      allow write:  if isSelf(uid);
+      allow create, update: if kurumYazar(uid);
+      allow delete: if isSelf(uid) || isAdmin();
       match /{sub=**} {
         allow read:  if isSelf(uid);
         allow write: if isSelf(uid);
@@ -242,7 +288,8 @@ service cloud.firestore {
     match /federasyonlar/{uid} {
       allow get:    if isAuth();
       allow list:   if isAuth();
-      allow write:  if isSelf(uid);
+      allow create, update: if kurumYazar(uid);
+      allow delete: if isSelf(uid) || isAdmin();
       match /{sub=**} {
         allow read:  if isSelf(uid);
         allow write: if isSelf(uid);
@@ -250,9 +297,10 @@ service cloud.firestore {
     }
 
     match /ilTemsilcileri/{uid} {
-      allow get:    if isSelf(uid) || isStaff();
-      allow list:   if isStaff();
-      allow write:  if isSelf(uid);
+      allow get:    if isSelf(uid) || isStaff() || isAdmin();
+      allow list:   if isStaff() || isAdmin();
+      allow create, update: if kurumYazar(uid);
+      allow delete: if isSelf(uid) || isAdmin();
       match /{sub=**} {
         allow read:  if isSelf(uid);
         allow write: if isSelf(uid);

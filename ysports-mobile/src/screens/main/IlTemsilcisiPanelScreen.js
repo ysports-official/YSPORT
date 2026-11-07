@@ -1,4 +1,5 @@
 import { auth } from '../../services/FirebaseConfig';
+import { renk } from '../../theme';
 import React, { useEffect, useState, useCallback, useRef } from 'react';
 import {
   ScrollView, View, Text, TextInput, TouchableOpacity,
@@ -8,6 +9,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { getFirestore, doc, getDoc, setDoc, collection, addDoc, getDocs,
   query, where, orderBy, limit, serverTimestamp } from 'firebase/firestore';
 import { getApp } from 'firebase/app';
+import { sgdDogrula, kocPuaniKaydet } from '../../services/SgdSync';
+import { piyasaDegeri, bantMetni } from '../../services/piyasaDegeri';
 
 // ponytail: lazy getter — avoids module-level getApp() before Firebase init
 const db = () => getFirestore(getApp());
@@ -24,6 +27,9 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
   const [temsilci, setTemsilci] = useState({ il: '', ilce: [] });
   const [stats, setStats]       = useState({ sporcu: 0, kulup: 0, federasyon: 0, yeniKayit: 0 });
   const [pending, setPending]   = useState([]);
+  // KOÇ GÖREVİ: ilimdeki sporcular — ölçüm doğrulama + 1–5 değerlendirme
+  const [sporcularim, setSporcularim] = useState([]);
+  const [islem, setIslem] = useState('');
   const [duyurular, setDuyurular] = useState([]);
   const [duyuruText, setDuyuruText] = useState('');
   const [ilceInput, setIlceInput]   = useState('');
@@ -54,6 +60,7 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
           fetchStats(il),
           fetchPending(il),
           fetchDuyurular(il),
+          fetchSporcularim(il),
         ]);
       } catch (e) { console.warn('IlTemsilcisi init:', e); }
       finally { setLoading(false); }
@@ -78,6 +85,37 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
       ));
       setStats({ sporcu: sSnap.size, kulup: kSnap.size, federasyon: fSnap.size, yeniKayit: yeniSnap.size });
     } catch (e) { console.warn('fetchStats:', e); }
+  };
+
+  const fetchSporcularim = async (il) => {
+    if (!il) return;
+    try {
+      // Kayıtlarda il bilgisi 'il' veya 'sehir' alanında olabiliyor; ikisi birleştirilir.
+      const [a, b] = await Promise.all([
+        getDocs(query(collection(db(), 'sporcular'), where('il', '==', il), limit(100))),
+        getDocs(query(collection(db(), 'sporcular'), where('sehir', '==', il), limit(100))),
+      ]);
+      const m = new Map();
+      [...a.docs, ...b.docs].forEach(d => m.set(d.id, { id: d.id, ...d.data() }));
+      setSporcularim([...m.values()]);
+    } catch (e) { console.warn('fetchSporcularim:', e); }
+  };
+
+  const handleDogrula = async (a) => {
+    setIslem(a.id);
+    try {
+      const r = await sgdDogrula(a.id, uid);
+      setSporcularim(l => l.map(x => x.id === a.id ? { ...x, sgdScore: r.sgd } : x));
+      Alert.alert('Doğrulandı', r.sgd == null ? (r.uyari || 'Yeterli ölçüm yok.') : `SGD ${r.sgd} yayınlandı.`);
+    } catch (e) { Alert.alert('Hata', 'Doğrulama yapılamadı: ' + e.message); }
+    finally { setIslem(''); }
+  };
+
+  const handleKocPuani = async (a, puan) => {
+    try {
+      await kocPuaniKaydet(a.id, puan, uid);
+      setSporcularim(l => l.map(x => x.id === a.id ? { ...x, kocPuani: puan } : x));
+    } catch (e) { Alert.alert('Hata', 'Değerlendirme kaydedilemedi: ' + e.message); }
   };
 
   const fetchPending = async (il) => {
@@ -221,6 +259,38 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
             </TouchableOpacity>
           </View>
         </View>
+
+        {temsilci.onayli !== true && (
+          <View style={[s.card, { borderColor: renk.uyari }]}>
+            <Text style={s.white}>Hesabın yönetici onayı bekliyor</Text>
+            <Text style={s.muted}>Onaylanana kadar sporcu verilerini göremez ve puan doğrulayamazsın.</Text>
+          </View>
+        )}
+
+        {/* ── Sporcularım (koç görevi) ── */}
+        <Text style={s.sectionTitle}>Sporcularım ({sporcularim.length})</Text>
+        {sporcularim.length === 0
+          ? <View style={s.card}><Text style={s.muted}>Bu ilde kayıtlı sporcu yok.</Text></View>
+          : sporcularim.map(a => {
+            const deger = piyasaDegeri({ sgd: a.sgdScore, gelisim: a.sgdGelisim, kocPuani: a.kocPuani });
+            return (
+              <View key={a.id} style={s.card}>
+                <Text style={s.white}>{a.fullName || [a.ad, a.soyad].filter(Boolean).join(' ') || 'İsimsiz'}</Text>
+                <Text style={s.muted}>{a.sporDali || '—'} · SGD {typeof a.sgdScore === 'number' ? a.sgdScore : '—'} · {bantMetni(deger)}</Text>
+                <View style={[s.row, { marginTop: 8, flexWrap: 'wrap' }]}>
+                  <TouchableOpacity style={s.approveBtn} disabled={islem === a.id} onPress={() => handleDogrula(a)}>
+                    <Text style={s.approveTxt}>{islem === a.id ? '...' : 'Ölçümleri doğrula'}</Text>
+                  </TouchableOpacity>
+                  {[1, 2, 3, 4, 5].map(p => (
+                    <TouchableOpacity key={p} onPress={() => handleKocPuani(a, p)}
+                      style={[s.smallBtn, { marginLeft: 6, opacity: a.kocPuani === p ? 1 : 0.45 }]}>
+                      <Text style={s.smallBtnText}>{p}★</Text>
+                    </TouchableOpacity>
+                  ))}
+                </View>
+              </View>
+            );
+          })}
 
         {/* ── Sporcu Onay Kuyruğu ── */}
         <Text style={s.sectionTitle}>Onay Kuyruğu ({pending.length})</Text>

@@ -1,4 +1,5 @@
 import { auth } from '../../services/FirebaseConfig';
+import { renk } from '../../theme';
 import React, { useState, useEffect, useCallback } from 'react';
 import {
   View, Text, ScrollView, TouchableOpacity, StyleSheet,
@@ -11,7 +12,6 @@ import {
 } from 'firebase/firestore';
 import { getApp } from 'firebase/app';
 import { sgdHesapla, sgdBandi, MIN_TEST } from '../../services/SgdService';
-import { sgdKaydet } from '../../services/SgdSync';
 
 const DB  = () => getFirestore(getApp());
 const BG  = '#090b11';
@@ -143,12 +143,8 @@ export default function SporcuDashboardScreen({ navigation }) {
   const bant   = sgdBandi(sonuc.sgd);
   const sgdCol = bant.renk;
 
-  // Puanı herkese açık kayda yaz — spor dalı listesi buradan sıralıyor.
-  // ponytail: panel her açıldığında bir yazma; kendini onaran en basit yol.
-  useEffect(() => {
-    if (!uid || loading) return;
-    sgdKaydet(uid, sonuc);
-  }, [uid, loading, sonuc.sgd, sonuc.testSayisi]);
+  // Puanı herkese açık kayda artık SPORCU yazmıyor — il temsilcisi doğrular
+  // (SgdSync.sgdDogrula). Burada gösterilen, cihazda hesaplanan ön izlemedir.
 
   if (loading) {
     return (
@@ -189,6 +185,11 @@ export default function SporcuDashboardScreen({ navigation }) {
               ? sonuc.uyari
               : `${sonuc.testSayisi} ölçüm · olgunluk bandı: ${sonuc.bant}`}
           </Text>
+          {sonuc.sgd !== null && (
+            <Text style={[s.sgdMarket, { color: renk.uyari, marginTop: 6 }]}>
+              Ön izleme · il temsilcin doğrulayınca piyasada yayınlanır
+            </Text>
+          )}
           <TouchableOpacity
             style={[s.outlineBtn, { borderColor: sgdCol, marginTop: 12 }]}
             onPress={() => Alert.alert(
