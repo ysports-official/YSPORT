@@ -247,10 +247,10 @@ export default function SporcuDashboardScreen({ navigation }) {
             <TouchableOpacity
               // Ekranın navigator'daki adı 'Scout' (alt sekme), 'ScoutFeed' DEĞİL.
               // ScoutFeedScreen route parametresi almıyor, uid göndermenin anlamı yok.
-              onPress={() => navigation.navigate('Scout')}
+              onPress={() => navigation.navigate('Kesfet')}
               style={[s.outlineBtn, { borderColor: '#1a4fff', marginTop: 8 }]}
             >
-              <Text style={[s.outlineBtnText, { color: '#1a4fff' }]}>Yetenek Avı'na Git</Text>
+              <Text style={[s.outlineBtnText, { color: '#1a4fff' }]}>Keşfet'te kendini göster</Text>
             </TouchableOpacity>
           </View>
         ) : (

@@ -101,7 +101,7 @@ export default function SportsScreen({ navigation }) {
       <StatusBar barStyle="light-content" backgroundColor="#090b11" />
       <View style={s.topbar}>
         <Text style={s.title}>🏆 Spor Dalları</Text>
-        <Text style={s.count}>{filtered.length}/64</Text>
+        <Text style={s.count}>{filtered.length}/{SPORTS.length}</Text>
       </View>
 
       <TextInput
@@ -115,6 +115,7 @@ export default function SportsScreen({ navigation }) {
       {/* Kategori scroll */}
       <FlatList
         horizontal
+        style={{ flexGrow: 0, flexShrink: 0 }}
         data={CATS}
         keyExtractor={i => i}
         showsHorizontalScrollIndicator={false}
