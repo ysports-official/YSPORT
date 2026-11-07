@@ -33,7 +33,7 @@ function otaStamp() {
 
 const ROLE_META = {
   sporcu:     { icon: '🏃',  color: '#1a4fff' },
-  izleyici:   { icon: '👀',  color: renk.hata },
+  izleyici:   { icon: '👀',  color: '#e84545' },
   federasyon: { icon: '🏛️', color: '#8b2fff' },
   kulup:      { icon: '🛡️', color: '#c9a227' },
   temsilci:   { icon: '🏙️', color: '#00b97a' },
