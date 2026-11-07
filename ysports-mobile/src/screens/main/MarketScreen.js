@@ -28,7 +28,8 @@ const PACKAGES = [
   { id: 3, name: 'Elite Partner',      price: '₺40.000/ay', features: ['Tam Paket', 'Sınırsız Sporcu', 'Gerçek Zamanlı AI', 'Özel Danışman'], sort_order: 3, color: '#c9a227', active: true },
 ];
 
-export default function MarketScreen({ navigation }) {
+export default function MarketScreen({ navigation, route }) {
+  const role = route?.params?.role || 'sporcu';
   const [tab, setTab]           = useState('piyasa');
   const [athletes,  setAthletes]  = useState([]);
   const [packages,  setPackages]  = useState([]);
@@ -220,8 +221,8 @@ export default function MarketScreen({ navigation }) {
           </>
         )}
 
-        {/* Scout Feed Banner */}
-        <TouchableOpacity
+        {/* Scout Feed Banner — sadece kurum/admin */}
+        {role !== 'sporcu' && <TouchableOpacity
           style={s.scoutBanner}
           onPress={() => navigation.navigate('Scout')}
           activeOpacity={0.85}
@@ -232,7 +233,7 @@ export default function MarketScreen({ navigation }) {
             <Text style={s.scoutBannerSub}>Sporcuları kaydır, beğen, eşleş</Text>
           </View>
           <Text style={s.scoutBannerArrow}>›</Text>
-        </TouchableOpacity>
+        </TouchableOpacity>}
       </ScrollView>
     </SafeAreaView>
   );

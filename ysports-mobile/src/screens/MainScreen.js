@@ -154,6 +154,7 @@ export default function MainScreen({ route }) {
         <Tab.Screen
           name="Market"
           component={MarketScreen}
+          initialParams={{ role }}
           options={{
             tabBarLabel: 'Piyasa',
             tabBarIcon: ({ focused, color }) => <TabIcon ad="piyasa" focused={focused} color={color} />,
