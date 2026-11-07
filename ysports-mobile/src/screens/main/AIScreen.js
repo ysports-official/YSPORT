@@ -49,7 +49,7 @@ export default function AIScreen({ route, navigation }) {
       // Paketteki sahte "X markasi sponsor oldu" seridi gizlenir (gercek marka adlari yaniltici).
       // HTML dosyasi degistirilmiyor: degisince OTA asset hash dogrulamasi telefonda basarisiz oluyor.
       var gizle = document.createElement('style');
-      gizle.textContent = '.ticker-band{display:none !important} #pg50 .bnav{display:none !important}';
+      gizle.textContent = '.ticker-band{display:none !important} #pg50 .bnav,.notch,.statusbar{display:none !important} #pg50 .topbar{padding-top:36px !important} #pg50 .topbar + div{padding-right:110px !important}';
       document.addEventListener('DOMContentLoaded', function () {
         document.head.appendChild(gizle);
         // HTML'de fazla bir kapanis etiketi yuzunden #pg50 .screen-wrap DISINDA kaliyor ve
