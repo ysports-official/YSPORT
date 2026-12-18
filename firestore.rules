@@ -65,7 +65,7 @@ service cloud.firestore {
     // Aksi halde sporcu kendi piyasa değerini elle yükseltebilirdi.
     function dogrulanmisAlanlar() {
       return ['sgdScore', 'sgdTestSayisi', 'sgdBant', 'sgdGuncelleme', 'sgdDogrulayan',
-              'kocPuani', 'kocNotu', 'kocDegerlendiren', 'piyasaBandi'];
+              'kocPuani', 'kocNotu', 'kocDegerlendiren', 'piyasaBandi', 'sosyalDogrulama'];
     }
 
     // ─── users ──────────────────────────────────────────────────────────

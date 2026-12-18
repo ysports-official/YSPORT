@@ -1,19 +1,23 @@
 import React, { useState } from 'react';
 import {
-  View, Text, TextInput, TouchableOpacity, StyleSheet,
+  View, Text, TextInput, TouchableOpacity, StyleSheet, Image,
   SafeAreaView, KeyboardAvoidingView, Platform, ScrollView,
   ActivityIndicator, Alert, StatusBar,
 } from 'react-native';
 import { getFirestore, doc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { getApp } from 'firebase/app';
+import { renk } from '../theme';
 import { signUp, ageFromBirthDate, authErrorMessage, MIN_AGE } from '../services/AuthService';
+import { fotografSec, fotografYukle } from '../services/FotografService';
+import { ILLER } from '../services/kartKurallari';
+import { SPORTS_CATALOG } from '../data/sportsCatalog';
 
-const SEHIRLER = ['Antalya', 'Samsun', 'İstanbul', 'Ankara', 'İzmir', 'Diğer'];
-const SPOR_DALLARI = ['Atletizm', 'Yüzme', 'Güreş', 'Boks', 'Futbol', 'Karate', 'Diğer'];
-const SEVIYELER = ['Olimpiyat/Dünya', 'Milli Sporcu', 'Süper Lig', 'Bölgesel', 'Amatör'];
-const GELIR_ARALIKLARI = ['₺3.000–₺5.000', '₺5.000–₺10.000', '₺10.000–₺20.000', '₺20.000–₺50.000', '₺50.000+'];
-
-const STEPS = ['1 · Kişisel', '2 · Spor', '3 · Tercih', '4 · Onay'];
+// Sade kayıt (TASARIM_sade_kayit_kart_odeme.md §2): 3 adım.
+// TC, telefon, boy, gelir beklentisi gibi alanlar kayıttan çıkarıldı —
+// ödeme kimliği (TCKN/IBAN) ödeme sağlayıcısında, sosyal medya ve video
+// kayıttan SONRA "Sporcu Kartım" ekranında istenir.
+const BRANSLAR = SPORTS_CATALOG.map((s) => s.name);
+const STEPS = ['1 · Ben', '2 · Spor', '3 · Kart'];
 
 export default function RegisterScreen({ navigation }) {
   const [step, setStep] = useState(1);
@@ -22,32 +26,23 @@ export default function RegisterScreen({ navigation }) {
   const [ad, setAd] = useState('');
   const [soyad, setSoyad] = useState('');
   const [dogumYili, setDogumYili] = useState('');
-  // Yaş kapısı için tam doğum tarihi gerekiyor: yıl tek başına yaşı 1 yıl hatayla verir
-  // ve 17/18 sınırında bu fark sözleşmenin geçerliliğini değiştirir (TMK m.16).
+  // Yaş kapısı için tam doğum tarihi gerekiyor (17/18 sınırı, TMK m.16).
   const [dogumAy, setDogumAy] = useState('');
   const [dogumGun, setDogumGun] = useState('');
-  // Gerçek hesap için zorunlu alanlar (eski sürümde yoktu — hesap anonimdi)
   const [email, setEmail] = useState('');
   const [sifre, setSifre] = useState('');
   const [veliEposta, setVeliEposta] = useState('');
-  const [cinsiyet, setCinsiyet] = useState('Erkek');
-  const [boyCm,    setBoyCm]    = useState('');   // SGD olgunluk bandı için
-  const [tcKimlik, setTcKimlik] = useState('');
-  const [sehir, setSehir] = useState(SEHIRLER[0]);
-  const [telefon, setTelefon] = useState('');
+  const [cinsiyet, setCinsiyet] = useState('Erkek');   // SGD normu için
 
-  const [sporDali, setSporDali] = useState(SPOR_DALLARI[0]);
-  const [kariyerYili, setKariyerYili] = useState('');
-  const [seviye, setSeviye] = useState(SEVIYELER[0]);
+  const [sporDali, setSporDali] = useState('');
+  const [sehir, setSehir] = useState('');
+  const [kulup, setKulup] = useState('');
+  const [kulupYok, setKulupYok] = useState(false);
 
-  const [gelirBeklentisi, setGelirBeklentisi] = useState(GELIR_ARALIKLARI[0]);
-  const [videoSayisi, setVideoSayisi] = useState('4');
-  const [instagram, setInstagram] = useState('');
-
+  const [foto, setFoto] = useState(null);
   const [kvkkOnay, setKvkkOnay] = useState(false);
   const [kosullarOnay, setKosullarOnay] = useState(false);
 
-  // 'YYYY-MM-DD' — AuthService yaş hesabı bunu bekliyor
   const birthDate = (dogumYili.length === 4 && dogumAy && dogumGun)
     ? `${dogumYili}-${String(dogumAy).padStart(2, '0')}-${String(dogumGun).padStart(2, '0')}`
     : null;
@@ -58,49 +53,45 @@ export default function RegisterScreen({ navigation }) {
     ad.trim() && soyad.trim() &&
     birthDate && yas !== null && yas >= MIN_AGE &&
     email.includes('@') && sifre.length >= 6 &&
-    (!kucuk || veliEposta.includes('@')) &&
-    tcKimlik.length === 11 && telefon.replace(/\D/g, '').length >= 10;
+    (!kucuk || veliEposta.includes('@'));
+  const canNext2 = BRANSLAR.includes(sporDali) && ILLER.includes(sehir) && (kulupYok || kulup.trim());
+
+  const fotoSec = async () => {
+    try { const s = await fotografSec(); if (s) setFoto(s); }
+    catch (e) { Alert.alert('Fotoğraf', e.message); }
+  };
 
   const handleComplete = async () => {
     if (!kvkkOnay || !kosullarOnay) {
       Alert.alert('Uyarı', 'Devam etmek için KVKK ve Kullanım Koşullarını onaylayın.');
       return;
     }
-    if (!birthDate) {
-      Alert.alert('Uyarı', 'Doğum tarihini eksiksiz girin.'); return;
-    }
     setSaving(true);
     try {
-      // GERÇEK hesap oluşturulur. Eski sürümde signInAnonymously çağrılıyordu:
-      // kullanıcı uygulamayı silince profili, ölçümleri ve sözleşmesi kayboluyordu.
       const { uid, minor, consentToken } = await signUp({
         email, password: sifre, fullName: `${ad} ${soyad}`,
         birthDate, role: 'sporcu',
         parentEmail: kucuk ? veliEposta : undefined,
       });
 
-      // Spor profili — AuthService users/ ve sporcular/ temel kaydını zaten açtı
       const db = getFirestore(getApp());
       await setDoc(doc(db, 'sporcular', uid), {
-        uid, ad, soyad, dogumYili, birthDate, cinsiyet, sehir, telefon,
-        sporDali, kariyerYili, seviye,
-        gelirBeklentisi, videoSayisi, instagram,
-        boyCm: Number(boyCm) || null,
+        uid, ad, soyad, dogumYili, birthDate, cinsiyet, sehir,
+        sporDali, kulup: kulupYok ? null : kulup.trim(),
         updatedAt: serverTimestamp(), createdAt: serverTimestamp(),
       }, { merge: true });
 
-      // SGD normu cinsiyete göre değişir ve panel profili users/ dokümanından
-      // okur — cinsiyet yalnızca sporcular/ altına yazılırsa SGD herkesi ERKEK
-      // normuyla ölçer. 'e'/'k' olarak normalize ediliyor.
+      // SGD normu cinsiyete göre değişir ve panel profili users/ dokümanından okur.
       await setDoc(doc(db, 'users', uid), {
         cinsiyet: cinsiyet === 'Kadın' ? 'k' : 'e',
-        boyCm: Number(boyCm) || null,
         updatedAt: serverTimestamp(),
       }, { merge: true });
 
+      // Kart fotoğrafı isteğe bağlı: yüklenemezse kayıt bozulmaz, karttan eklenir.
+      if (foto) { try { await fotografYukle(uid, foto); } catch (_) { /* karttan tekrar denenir */ } }
+
       if (minor) {
-        // Hesap açıldı ama KISITLI. Veli onaylayana kadar içerik yayınlanamaz,
-        // eşleşme yapılamaz, ödeme alınamaz (sözleşme Madde 2).
+        // Hesap KISITLI açılır: veli onaylayana kadar kart sponsora görünmez.
         navigation.replace('ConsentPending', {
           uid,
           profile: { fullName: `${ad} ${soyad}`, isMinor: true, consentStatus: 'pending', parentEmail: veliEposta },
@@ -127,7 +118,7 @@ export default function RegisterScreen({ navigation }) {
               <Text style={styles.backArrow}>‹</Text>
             </TouchableOpacity>
             <Text style={styles.title}>Sporcu Kaydı</Text>
-            <View style={styles.stepBadge}><Text style={styles.stepBadgeText}>{step}/4</Text></View>
+            <View style={styles.stepBadge}><Text style={styles.stepBadgeText}>{step}/3</Text></View>
           </View>
 
           <View style={styles.tabs}>
@@ -140,9 +131,35 @@ export default function RegisterScreen({ navigation }) {
 
           {step === 1 && (
             <View style={styles.section}>
-              <Field label="Ad *"><TextInput style={styles.inp} placeholder="Adınız" placeholderTextColor="#4a6fa5" value={ad} onChangeText={setAd} /></Field>
-              <Field label="Soyad *"><TextInput style={styles.inp} placeholder="Soyadınız" placeholderTextColor="#4a6fa5" value={soyad} onChangeText={setSoyad} /></Field>
-
+              <View style={styles.row2}>
+                <Field style={{ flex: 1 }} label="Ad *"><TextInput style={styles.inp} placeholder="Adın" placeholderTextColor="#4a6fa5" value={ad} onChangeText={setAd} /></Field>
+                <Field style={{ flex: 1 }} label="Soyad *"><TextInput style={styles.inp} placeholder="Soyadın" placeholderTextColor="#4a6fa5" value={soyad} onChangeText={setSoyad} /></Field>
+              </View>
+              <Field label="Doğum tarihi * (gün / ay / yıl)">
+                <View style={styles.row2}>
+                  <TextInput style={[styles.inp, { flex: 1 }]} placeholder="15" placeholderTextColor="#4a6fa5" keyboardType="number-pad" maxLength={2} value={dogumGun} onChangeText={setDogumGun} />
+                  <TextInput style={[styles.inp, { flex: 1 }]} placeholder="04" placeholderTextColor="#4a6fa5" keyboardType="number-pad" maxLength={2} value={dogumAy} onChangeText={setDogumAy} />
+                  <TextInput style={[styles.inp, { flex: 1.5 }]} placeholder="2010" placeholderTextColor="#4a6fa5" keyboardType="number-pad" maxLength={4} value={dogumYili} onChangeText={setDogumYili} />
+                </View>
+              </Field>
+              {yas !== null && yas < MIN_AGE && (
+                <Text style={styles.warnBox}>⚠️ Y SPORTS {MIN_AGE} yaşından küçükler için uygun değildir.</Text>
+              )}
+              {kucuk && yas >= MIN_AGE && (
+                <View style={styles.minorBox}>
+                  <Text style={styles.minorTitle}>👨‍👩‍👦  {yas} yaşındasın — veli onayı gerekiyor</Text>
+                  <Text style={styles.minorText}>
+                    Hesabın hemen açılır; velin onaylayana kadar kartın sponsorlara görünmez.
+                    Sponsor parası velinin hesabına yatar.
+                  </Text>
+                  <Field label="Veli e-postası *">
+                    <TextInput style={styles.inp} placeholder="veli@eposta.com" placeholderTextColor="#4a6fa5"
+                      keyboardType="email-address" autoCapitalize="none" autoCorrect={false}
+                      value={veliEposta} onChangeText={setVeliEposta} />
+                  </Field>
+                </View>
+              )}
+              <Field label="Cinsiyet"><ChipSelect options={['Erkek', 'Kadın']} value={cinsiyet} onChange={setCinsiyet} /></Field>
               <Field label="E-posta *">
                 <TextInput style={styles.inp} placeholder="ornek@eposta.com" placeholderTextColor="#4a6fa5"
                   keyboardType="email-address" autoCapitalize="none" autoCorrect={false}
@@ -152,53 +169,6 @@ export default function RegisterScreen({ navigation }) {
                 <TextInput style={styles.inp} placeholder="••••••" placeholderTextColor="#4a6fa5"
                   secureTextEntry autoCapitalize="none" value={sifre} onChangeText={setSifre} />
               </Field>
-
-              <View style={styles.row2}>
-                <Field style={{ flex: 1 }} label="Doğum Günü *"><TextInput style={styles.inp} placeholder="15" placeholderTextColor="#4a6fa5" keyboardType="number-pad" maxLength={2} value={dogumGun} onChangeText={setDogumGun} /></Field>
-                <Field style={{ flex: 1 }} label="Ay *"><TextInput style={styles.inp} placeholder="04" placeholderTextColor="#4a6fa5" keyboardType="number-pad" maxLength={2} value={dogumAy} onChangeText={setDogumAy} /></Field>
-              </View>
-
-              {/* Yaş geri bildirimi — kullanıcı ne olacağını önceden görsün */}
-              {yas !== null && yas < MIN_AGE && (
-                <Text style={styles.warnBox}>
-                  ⚠️ Y SPORTS {MIN_AGE} yaşından küçükler için uygun değildir.
-                </Text>
-              )}
-              {kucuk && yas >= MIN_AGE && (
-                <View style={styles.minorBox}>
-                  <Text style={styles.minorTitle}>👨‍👩‍👦  {yas} yaşındasın — veli onayı gerekiyor</Text>
-                  <Text style={styles.minorText}>
-                    18 yaşından küçük sporcular için yasal temsilci onayı zorunludur. Hesabın
-                    hemen açılır, ancak velin onaylayana kadar içerik yayınlanamaz ve sponsor
-                    eşleşmesi yapılamaz. Onay kodunu kayıt sonunda göreceksin.
-                  </Text>
-                  <Field label="Veli / Yasal Temsilci E-postası *">
-                    <TextInput style={styles.inp} placeholder="veli@eposta.com" placeholderTextColor="#4a6fa5"
-                      keyboardType="email-address" autoCapitalize="none" autoCorrect={false}
-                      value={veliEposta} onChangeText={setVeliEposta} />
-                  </Field>
-                </View>
-              )}
-
-              <View style={styles.row2}>
-                <Field style={{ flex: 1 }} label="Doğum Yılı *"><TextInput style={styles.inp} placeholder="2002" placeholderTextColor="#4a6fa5" keyboardType="number-pad" maxLength={4} value={dogumYili} onChangeText={setDogumYili} /></Field>
-                <Field style={{ flex: 1 }} label="Cinsiyet">
-                  <ChipSelect options={['Erkek', 'Kadın']} value={cinsiyet} onChange={setCinsiyet} />
-                </Field>
-              </View>
-
-              {/* Boy, SGD'de biyolojik olgunluk bandını belirler. Girilmezse
-                  band yaştan tahmin edilir ve sonuç 'tahmini' işaretlenir. */}
-              <Field label="Boy (cm)">
-                <TextInput style={styles.inp} placeholder="170" placeholderTextColor="#4a6fa5"
-                  keyboardType="number-pad" maxLength={3}
-                  value={boyCm} onChangeText={setBoyCm} />
-              </Field>
-              <Field label="TC Kimlik No *"><TextInput style={styles.inp} placeholder="12345678901" placeholderTextColor="#4a6fa5" keyboardType="number-pad" maxLength={11} value={tcKimlik} onChangeText={setTcKimlik} /></Field>
-              <Field label="Şehir *">
-                <ChipSelect options={SEHIRLER} value={sehir} onChange={setSehir} />
-              </Field>
-              <Field label="Telefon *"><TextInput style={styles.inp} placeholder="05XX XXX XX XX" placeholderTextColor="#4a6fa5" keyboardType="phone-pad" value={telefon} onChangeText={setTelefon} /></Field>
               <TouchableOpacity style={[styles.btn, { opacity: canNext1 ? 1 : 0.4 }]} disabled={!canNext1} onPress={() => setStep(2)}>
                 <Text style={styles.btnText}>Devam Et →</Text>
               </TouchableOpacity>
@@ -207,37 +177,32 @@ export default function RegisterScreen({ navigation }) {
 
           {step === 2 && (
             <View style={styles.section}>
-              <Field label="Spor Dalı *">
-                <ChipSelect options={SPOR_DALLARI} value={sporDali} onChange={setSporDali} />
+              <Field label="Branşın *"><AraSec liste={BRANSLAR} value={sporDali} onChange={setSporDali} ipucu="Branş ara: yüzme, güreş…" /></Field>
+              <Field label="İlin *"><AraSec liste={ILLER} value={sehir} onChange={setSehir} ipucu="İl ara: Samsun, İzmir…" /></Field>
+              <Field label="Kulübün">
+                {!kulupYok && (
+                  <TextInput style={styles.inp} placeholder="Kulüp adı" placeholderTextColor="#4a6fa5" value={kulup} onChangeText={setKulup} />
+                )}
+                <TouchableOpacity style={styles.checkRow} onPress={() => setKulupYok(!kulupYok)}>
+                  <View style={[styles.checkbox, kulupYok && styles.checkboxOn]}>{kulupYok && <Text style={styles.checkMark}>✓</Text>}</View>
+                  <Text style={styles.checkLabel}>Kulübüm yok</Text>
+                </TouchableOpacity>
               </Field>
-              <Field label="Kariyer Yılı *"><TextInput style={styles.inp} placeholder="8" placeholderTextColor="#4a6fa5" keyboardType="number-pad" value={kariyerYili} onChangeText={setKariyerYili} /></Field>
-              <Field label="Rekabet Seviyesi *">
-                <ChipSelect options={SEVIYELER} value={seviye} onChange={setSeviye} />
-              </Field>
-              <TouchableOpacity style={styles.btn} onPress={() => setStep(3)}><Text style={styles.btnText}>Devam Et →</Text></TouchableOpacity>
+              <TouchableOpacity style={[styles.btn, { opacity: canNext2 ? 1 : 0.4 }]} disabled={!canNext2} onPress={() => setStep(3)}>
+                <Text style={styles.btnText}>Devam Et →</Text>
+              </TouchableOpacity>
             </View>
           )}
 
           {step === 3 && (
             <View style={styles.section}>
-              <Field label="Aylık Gelir Beklentisi">
-                <ChipSelect options={GELIR_ARALIKLARI} value={gelirBeklentisi} onChange={setGelirBeklentisi} vertical />
-              </Field>
-              <Field label="Aylık Video Sayısı">
-                <ChipSelect options={['2', '4', '6']} labels={{ '2': '2 video/ay', '4': '4 video/ay', '6': '6 video/ay' }} value={videoSayisi} onChange={setVideoSayisi} />
-              </Field>
-              <Field label="Instagram Takipçi"><TextInput style={styles.inp} placeholder="5000" placeholderTextColor="#4a6fa5" keyboardType="number-pad" value={instagram} onChangeText={setInstagram} /></Field>
-              <TouchableOpacity style={styles.btn} onPress={() => setStep(4)}><Text style={styles.btnText}>Devam Et →</Text></TouchableOpacity>
-            </View>
-          )}
-
-          {step === 4 && (
-            <View style={styles.section}>
-              <Text style={styles.stepIcon}>📄</Text>
-              <Text style={styles.stepTitle}>Son Adım</Text>
-              <View style={styles.kvkkBox}>
-                <Text style={styles.kvkkText}>KVKK kapsamında verileriniz korunmaktadır.</Text>
-              </View>
+              <Text style={styles.stepTitle}>Kart fotoğrafın</Text>
+              <TouchableOpacity onPress={fotoSec} style={styles.fotoKutu} activeOpacity={0.85}>
+                {foto?.uri
+                  ? <Image source={{ uri: foto.uri }} style={styles.fotoKutu} />
+                  : <Text style={styles.label}>+ Fotoğraf seç (sonra da ekleyebilirsin)</Text>}
+              </TouchableOpacity>
+              <Text style={styles.minorText}>Sosyal medya hesaplarını ve tanıtım videonu kayıttan sonra "Sporcu Kartım" ekranından eklersin.</Text>
               <TouchableOpacity style={styles.checkRow} onPress={() => setKvkkOnay(!kvkkOnay)}>
                 <View style={[styles.checkbox, kvkkOnay && styles.checkboxOn]}>{kvkkOnay && <Text style={styles.checkMark}>✓</Text>}</View>
                 <Text style={styles.checkLabel}>KVKK Aydınlatma Metnini okudum, kabul ediyorum.</Text>
@@ -250,7 +215,7 @@ export default function RegisterScreen({ navigation }) {
                 <View style={styles.centerBox}><ActivityIndicator color="#c9a227" size="large" /><Text style={styles.loadMsg}>Kaydediliyor...</Text></View>
               ) : (
                 <TouchableOpacity style={[styles.btn, { opacity: kvkkOnay && kosullarOnay ? 1 : 0.4 }]} disabled={!kvkkOnay || !kosullarOnay} onPress={handleComplete}>
-                  <Text style={styles.btnText}>🎉 Kayıt Tamamla!</Text>
+                  <Text style={styles.btnText}>Kaydı Tamamla</Text>
                 </TouchableOpacity>
               )}
             </View>
@@ -259,6 +224,32 @@ export default function RegisterScreen({ navigation }) {
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>
+  );
+}
+
+// Uzun listeden (75 branş, 81 il) ara-seç: yazdıkça en fazla 8 öneri.
+function AraSec({ liste, value, onChange, ipucu }) {
+  const [q, setQ] = useState('');
+  const kucult = (s) => s.toLocaleLowerCase('tr-TR');
+  const sonuc = q ? liste.filter((x) => kucult(x).includes(kucult(q))).slice(0, 8) : [];
+  if (value) {
+    return (
+      <TouchableOpacity style={[styles.chip, styles.chipOn, { alignSelf: 'flex-start' }]} onPress={() => { onChange(''); setQ(''); }}>
+        <Text style={[styles.chipText, styles.chipTextOn]}>{value}  ×</Text>
+      </TouchableOpacity>
+    );
+  }
+  return (
+    <View style={{ gap: 8 }}>
+      <TextInput style={styles.inp} placeholder={ipucu} placeholderTextColor="#4a6fa5" value={q} onChangeText={setQ} />
+      <View style={styles.chipRow}>
+        {sonuc.map((x) => (
+          <TouchableOpacity key={x} style={styles.chip} onPress={() => onChange(x)}>
+            <Text style={styles.chipText}>{x}</Text>
+          </TouchableOpacity>
+        ))}
+      </View>
+    </View>
   );
 }
 
@@ -330,4 +321,5 @@ const styles = StyleSheet.create({
   checkLabel: { flex: 1, color: '#c8d8ff', fontSize: 12, lineHeight: 18 },
   centerBox: { alignItems: 'center', gap: 12, paddingTop: 20 },
   loadMsg: { color: '#fff', fontSize: 14 },
+  fotoKutu: { width: 160, height: 200, borderRadius: 14, backgroundColor: renk.yuzey, alignSelf: 'center', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
 });

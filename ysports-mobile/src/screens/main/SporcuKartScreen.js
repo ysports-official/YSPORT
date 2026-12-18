@@ -1,0 +1,163 @@
+/**
+ * SPORCU KARTI — sponsorun gördüğü tek sayfa (TASARIM_sade_kayit_kart_odeme.md §3)
+ *
+ * Foto · branş/il/kulüp · 1 tanıtım videosu · sosyal medya hesapları.
+ * Sosyal hesap sponsora yalnızca sahipliği doğrulanınca gösterilir; sporcu
+ * kendi kartında "doğrulama bekliyor" ve biyografiye yazacağı kodu görür.
+ * Video oynatıcı native modül istediği için (OTA ile gelmez) video şimdilik
+ * telefonun oynatıcısında açılır.
+ */
+import React, { useEffect, useState } from 'react';
+import {
+  View, Text, Image, TextInput, TouchableOpacity, StyleSheet, ScrollView,
+  Alert, Linking, Share, ActivityIndicator,
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { doc, onSnapshot, setDoc, serverTimestamp } from 'firebase/firestore';
+import { db } from '../../services/FirebaseConfig';
+import { watchVideos } from '../../services/VideoService';
+import { fotografSec, fotografYukle } from '../../services/FotografService';
+import { SOSYAL_AGLAR, kullaniciAdiTemizle, dogrulamaKodu, kartTamamlanma } from '../../services/kartKurallari';
+import { kartLinki } from '../../services/odemeKurallari';
+import { renk } from '../../theme';
+
+export default function SporcuKartScreen({ route, navigation }) {
+  const uid = route?.params?.uid || '';
+  const [k, setK] = useState(null);
+  const [video, setVideo] = useState(null);
+  const [duzenle, setDuzenle] = useState(false);
+  const [taslak, setTaslak] = useState({});
+  const [mesgul, setMesgul] = useState(false);
+
+  useEffect(() => {
+    if (!uid) return undefined;
+    const a = onSnapshot(doc(db, 'sporcular', uid), (s) => setK(s.exists() ? s.data() : {}), () => setK({}));
+    const b = watchVideos(uid, (l) => setVideo(l?.[0] || null), () => setVideo(null));
+    return () => { a(); b?.(); };
+  }, [uid]);
+
+  if (!k) return <SafeAreaView style={st.kap}><ActivityIndicator color={renk.vurgu} style={{ marginTop: 80 }} /></SafeAreaView>;
+
+  const sosyal = k.sosyal || {};
+  const dogru = k.sosyalDogrulama || {};
+  const { yuzde, eksik } = kartTamamlanma({ ...k, videoVar: !!video });
+  const ad = [k.ad, k.soyad].filter(Boolean).join(' ') || 'Sporcu';
+
+  const fotoDegistir = async () => {
+    try {
+      const sec = await fotografSec();
+      if (!sec) return;
+      setMesgul(true);
+      await fotografYukle(uid, sec);
+    } catch (e) { Alert.alert('Fotoğraf yüklenemedi', e.message); }
+    setMesgul(false);
+  };
+
+  const sosyalKaydet = async () => {
+    const yeni = {};
+    for (const { ag, ad: agAd } of SOSYAL_AGLAR) {
+      const ham = (taslak[ag] ?? sosyal[ag] ?? '').trim();
+      if (!ham) { yeni[ag] = ''; continue; }
+      const r = kullaniciAdiTemizle(ag, ham);
+      if (!r.ok) { Alert.alert(agAd, r.hata); return; }
+      yeni[ag] = r.kullanici;
+    }
+    try {
+      await setDoc(doc(db, 'sporcular', uid), { sosyal: yeni, updatedAt: serverTimestamp() }, { merge: true });
+      setDuzenle(false); setTaslak({});
+    } catch (e) { Alert.alert('Kaydedilemedi', e.message); }
+  };
+
+  const paylas = () => Share.share({ message: `${ad} — Y SPORTS kartı: ${kartLinki(ad, uid)}` });
+
+  return (
+    <SafeAreaView style={st.kap} edges={['top']}>
+      <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
+        <View style={st.ust}>
+          <TouchableOpacity onPress={() => navigation.goBack()} hitSlop={12}><Text style={st.geri}>‹</Text></TouchableOpacity>
+          <Text style={st.baslik}>Sporcu Kartım</Text>
+          <TouchableOpacity onPress={paylas} hitSlop={12}><Text style={st.link}>Paylaş</Text></TouchableOpacity>
+        </View>
+
+        {yuzde < 100 && (
+          <View style={st.bar}>
+            <Text style={st.barYazi}>Kartını tamamla · %{yuzde}</Text>
+            <View style={st.barZemin}><View style={[st.barDolu, { width: `${yuzde}%` }]} /></View>
+            <Text style={st.solgun}>Eksik: {eksik.join(', ')}</Text>
+          </View>
+        )}
+
+        <TouchableOpacity onPress={fotoDegistir} activeOpacity={0.85}>
+          {k.fotoUrl
+            ? <Image source={{ uri: k.fotoUrl }} style={st.foto} />
+            : <View style={[st.foto, st.fotoBos]}><Text style={st.solgun}>+ Kart fotoğrafı ekle</Text></View>}
+          {mesgul && <ActivityIndicator style={StyleSheet.absoluteFill} color={renk.metin} />}
+        </TouchableOpacity>
+
+        <Text style={st.ad}>{ad}</Text>
+        <Text style={st.alt}>{[k.sporDali, k.sehir].filter(Boolean).join(' · ') || 'Branş ve il eksik'}</Text>
+        <Text style={st.solgun}>Kulüp: {k.kulup || 'Kulübü yok'}</Text>
+
+        <Text style={st.bolum}>Tanıtım videosu</Text>
+        {video?.url ? (
+          <TouchableOpacity style={st.video} onPress={() => Linking.openURL(video.url)}>
+            <Text style={st.oynat}>▶</Text><Text style={st.alt}>{video.title || 'Tanıtım videosu'}</Text>
+          </TouchableOpacity>
+        ) : (
+          <TouchableOpacity style={[st.video, st.fotoBos]} onPress={() => navigation.navigate('MediaCenter', { uid, role: 'sporcu' })}>
+            <Text style={st.link}>+ 1 tanıtım videosu yükle (en fazla 60 sn)</Text>
+          </TouchableOpacity>
+        )}
+
+        <View style={st.satir}>
+          <Text style={st.bolum}>Sosyal medya</Text>
+          <TouchableOpacity onPress={() => (duzenle ? sosyalKaydet() : setDuzenle(true))}>
+            <Text style={st.link}>{duzenle ? 'Kaydet' : 'Düzenle'}</Text>
+          </TouchableOpacity>
+        </View>
+        {SOSYAL_AGLAR.map(({ ag, ad: agAd, url }) => (
+          <View key={ag} style={st.hesap}>
+            <Text style={st.agAd}>{agAd}</Text>
+            {duzenle ? (
+              <TextInput style={st.inp} autoCapitalize="none" autoCorrect={false}
+                placeholder="@kullaniciadi veya link" placeholderTextColor={renk.metinSolgun}
+                value={taslak[ag] ?? sosyal[ag] ?? ''} onChangeText={(t) => setTaslak({ ...taslak, [ag]: t })} />
+            ) : sosyal[ag] ? (
+              <TouchableOpacity style={{ flex: 1 }} onPress={() => Linking.openURL(url(sosyal[ag]))}>
+                <Text style={st.alt}>@{sosyal[ag]} {dogru[ag] ? <Text style={{ color: renk.basari }}>doğrulandı</Text> : <Text style={st.solgun}>· doğrulama bekliyor</Text>}</Text>
+              </TouchableOpacity>
+            ) : <Text style={st.solgun}>—</Text>}
+          </View>
+        ))}
+        <Text style={[st.solgun, { marginTop: 8 }]}>
+          Sponsorlar yalnızca doğrulanmış hesapları görür. Doğrulamak için hesabının biyografisine
+          bu kodu yaz: <Text style={{ color: renk.metin, fontWeight: '800' }}>{dogrulamaKodu(uid)}</Text> — il temsilcin kontrol edip onaylar.
+        </Text>
+      </ScrollView>
+    </SafeAreaView>
+  );
+}
+
+const st = StyleSheet.create({
+  kap: { flex: 1, backgroundColor: renk.zemin },
+  ust: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 },
+  geri: { color: renk.metin, fontSize: 30, width: 40 },
+  baslik: { color: renk.metin, fontSize: 18, fontWeight: '800' },
+  link: { color: renk.metinIkinci, fontWeight: '700' },
+  bar: { backgroundColor: renk.yuzey, borderRadius: 12, padding: 12, marginBottom: 12 },
+  barYazi: { color: renk.metin, fontWeight: '700', marginBottom: 6 },
+  barZemin: { height: 8, backgroundColor: renk.yuzey2, borderRadius: 4, marginBottom: 6 },
+  barDolu: { height: 8, backgroundColor: renk.basari, borderRadius: 4 },
+  foto: { width: '100%', aspectRatio: 4 / 5, borderRadius: 16, backgroundColor: renk.yuzey },
+  fotoBos: { alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: renk.cizgi, borderStyle: 'dashed' },
+  ad: { color: renk.metin, fontSize: 24, fontWeight: '900', marginTop: 12 },
+  alt: { color: renk.metinIkinci, fontSize: 15 },
+  solgun: { color: renk.metinSolgun, fontSize: 13 },
+  bolum: { color: renk.metin, fontSize: 16, fontWeight: '800', marginTop: 20, marginBottom: 8 },
+  video: { height: 120, borderRadius: 12, backgroundColor: renk.yuzey, alignItems: 'center', justifyContent: 'center' },
+  oynat: { color: renk.metin, fontSize: 36 },
+  satir: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' },
+  hesap: { flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: renk.cizgi },
+  agAd: { color: renk.metin, width: 90, fontWeight: '700' },
+  inp: { flex: 1, color: renk.metin, backgroundColor: renk.yuzey, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 8 },
+});

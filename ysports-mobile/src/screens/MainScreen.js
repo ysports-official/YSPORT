@@ -28,6 +28,7 @@ import PerformansGirisScreen   from './main/PerformansGirisScreen';
 import AdminPanelScreen        from './main/AdminPanelScreen';
 import PanelGezginiScreen      from './main/PanelGezginiScreen';
 import HesapSilScreen          from './main/HesapSilScreen';
+import SporcuKartScreen        from './main/SporcuKartScreen';
 // AIScreen lazy loaded — WebView/FileSystem native modülleri startup'ta yüklenmesin
 
 const Tab   = createBottomTabNavigator();
@@ -60,6 +61,7 @@ function HomeStack({ route }) {
       <Stack.Screen name="PerformansGiris"   component={PerformansGirisScreen}   />
       <Stack.Screen name="AdminPanel"        component={AdminPanelScreen}        />
       <Stack.Screen name="PanelGezgini"      component={PanelGezginiScreen}      />
+      <Stack.Screen name="SporcuKart"        component={SporcuKartScreen}        />
       {/* Hesap silme Ayarlar'dan açılır; Ayarlar bu stack'te olduğu için
           burada kayıtlı olmak zorunda (kardeş stack'e navigate edilemez). */}
       <Stack.Screen
