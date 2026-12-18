@@ -69,8 +69,8 @@ export function dagitimTarihi(odemeMs) {
 }
 
 /** Bugün dağıtılabilir mi? İtiraz varsa asla. */
-export function dagitilabilirMi({ odemeMs, itirazVar, simdiMs }) {
-  if (itirazVar) return false;
+export function dagitilabilirMi({ odemeMs, itirazVar, iadeEdildi = false, simdiMs }) {
+  if (iadeEdildi || itirazVar) return false;
   return simdiMs >= dagitimTarihi(odemeMs);
 }
 
@@ -81,4 +81,31 @@ export function dagitilabilirMi({ odemeMs, itirazVar, simdiMs }) {
 export function sponsorGorebilirMi({ yas, veliOnayli }) {
   if (!Number.isInteger(yas) || yas < 0) return false;
   return yas >= 18 || veliOnayli === true;
+}
+
+/** İtiraz bu kadar gün çözülmezse admin'e yükselir (sistem kendisi karar vermez). */
+export const ITIRAZ_YUKSELTME_GUN = 14;
+export function itirazYukseltilsinMi({ itirazMs, cozuldu, simdiMs }) {
+  return !cozuldu && simdiMs >= itirazMs + ITIRAZ_YUKSELTME_GUN * 24 * 60 * 60 * 1000;
+}
+
+/** Aynı ödeme + aynı hata için admin'e yalnızca BİR uyarı gider. */
+export function uyariGonderilsinMi(gonderilenler, odemeNo, hata) {
+  const anahtar = odemeNo + '|' + hata;
+  if (gonderilenler.has(anahtar)) return false;
+  gonderilenler.add(anahtar);
+  return true;
+}
+
+/** Sosyal medya hesabı yalnızca sahipliği doğrulandıysa (bio kodu) sponsora gösterilir. */
+export function gosterilecekHesaplar(hesaplar = []) {
+  return hesaplar.filter((h) => h && h.dogrulandi === true && typeof h.kullanici === 'string' && h.kullanici.trim());
+}
+
+/** Paylaşılabilir kart linki: ysports.app/sporcu/<ad>-<kısa id> (Türkçe harf sadeleşir). */
+export function kartLinki(ad, id) {
+  const tr = { ç: 'c', ğ: 'g', ı: 'i', İ: 'i', ö: 'o', ş: 's', ü: 'u' };
+  const slug = String(ad).replace(/[çğıİöşü]/gi, (c) => tr[c] ?? tr[c.toLowerCase()] ?? c).toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  return `https://ysports.app/sporcu/${slug}-${String(id).slice(0, 6)}`;
 }

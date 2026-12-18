@@ -1,6 +1,6 @@
 // Y SPORTS — 5 sporcu bot simülasyonu (sahte veri, gerçek para YOK)
 // Çalıştır: node docs/simulasyon/simulasyon.mjs  → docs/simulasyon/rapor.html
-import { odemeDagit, dagitilabilirMi, sponsorGorebilirMi } from '../../ysports-mobile/src/services/odemeKurallari.js';
+import { odemeDagit, dagitilabilirMi, sponsorGorebilirMi, itirazYukseltilsinMi, uyariGonderilsinMi, gosterilecekHesaplar, kartLinki } from '../../ysports-mobile/src/services/odemeKurallari.js';
 import { writeFileSync } from 'node:fs';
 
 const GUN = 86400000;
@@ -24,7 +24,9 @@ const IBAN_ONAYSIZ = { bugra: 'kulup' };
 
 const defter = [];       // append-only: her satır bir para hareketi
 const olaylar = [];      // gece görevi günlüğü
-const islenen = new Set(); // idempotency: aynı ödeme 2 kez dağıtılmaz
+const islenen = new Set();
+const uyarilar = new Set(); // aynı hata için tek uyarı
+const yukseltilen = new Set(); // idempotency: aynı ödeme 2 kez dağıtılmaz
 
 const odemeler = sporcular.filter((s) => sponsorGorebilirMi(s)).map((s) => ({ no: 'OD-' + s.id, s, tutar: 100_000_00, odemeMs: T0, durum: 'bekliyor' }));
 
@@ -33,13 +35,17 @@ function geceGorevi(gun) {
   for (const o of odemeler) {
     if (islenen.has(o.no)) continue;
     if (!dagitilabilirMi({ odemeMs: o.odemeMs, itirazVar: ITIRAZ.has(o.s.id), simdiMs: simdi })) {
-      if (ITIRAZ.has(o.s.id) && gun >= 10) { o.durum = 'itirazda'; olaylar.push(`Gün ${gun}: ${o.no} itirazda → bekletildi`); }
+      if (ITIRAZ.has(o.s.id) && gun >= 10) {
+        if (o.durum !== 'itirazda') olaylar.push(`Gün ${gun}: ${o.no} itirazda → bekletildi`);
+        o.durum = 'itirazda';
+        if (!yukseltilen.has(o.no) && itirazYukseltilsinMi({ itirazMs: T0 + 10 * GUN, cozuldu: false, simdiMs: simdi })) { yukseltilen.add(o.no); olaylar.push(`Gün ${gun}: ${o.no} itirazı 14 gündür çözülmedi → admin'e yükseltildi`); }
+      }
       continue;
     }
     const iban = (r) => ({ id: r, ibanOnayli: IBAN_ONAYSIZ[o.s.id] !== r });
     const al = { sporcu: iban('sporcu'), kulup: o.s.kulup ? iban('kulup') : null, federasyon: iban('federasyon'), temsilci: iban('temsilci') };
     const r = odemeDagit(o.tutar, al);
-    if (!r.ok) { o.durum = 'hata'; olaylar.push(`Gün ${gun}: ${o.no} DURDU → ${r.hata} (admin'e bildirim)`); continue; }
+    if (!r.ok) { o.durum = 'hata'; if (uyariGonderilsinMi(uyarilar, o.no, r.hata)) olaylar.push(`Gün ${gun}: ${o.no} DURDU → ${r.hata} (admin'e bildirim)`); continue; }
     const kime = { sporcu: o.s.yas < 18 ? `${o.s.ad} (veli IBAN)` : o.s.ad, kulup: o.s.kulup, federasyon: o.s.federasyon, temsilci: o.s.temsilci, platform: 'Y SPORTS' };
     for (const [rol, k] of Object.entries(r.paylar)) if (k > 0) defter.push({ gun, odeme: o.no, rol, kime: kime[rol], kurus: k });
     islenen.add(o.no); o.durum = 'dağıtıldı';
@@ -47,7 +53,7 @@ function geceGorevi(gun) {
   }
 }
 // 1..12. günleri çalıştır; 10. gün iki kez çalıştır (çift ödeme testi)
-for (let g = 1; g <= 12; g++) { geceGorevi(g); if (g === 10) geceGorevi(10); }
+for (let g = 1; g <= 25; g++) { geceGorevi(g); if (g === 10) geceGorevi(10); }
 
 // Kontroller
 const toplamDefter = defter.reduce((a, r) => a + r.kurus, 0);
@@ -59,6 +65,9 @@ const kontroller = [
   ['İtirazlı ödeme (Yusra) dağıtılmadı', !defter.some((r) => r.odeme === 'OD-yusra')],
   ['IBAN onaysız (Buğra kulübü) → dağıtım durdu', odemeler.find((o) => o.s.id === 'bugra').durum === 'hata'],
   ['Veli onayı olmayan (Eyüp) sponsora gizli, ödeme yok', !odemeler.some((o) => o.s.id === 'eyup')],
+  ['Buğra hatası için admin\'e tek uyarı gitti', olaylar.filter((x) => x.includes('OD-bugra DURDU')).length === 1],
+  ['Yusra itirazı 24. gün admin\'e yükseltildi', olaylar.some((x) => x.startsWith('Gün 24: OD-yusra itirazı'))],
+  ['Doğrulanmamış hesap (Eymen TikTok) kartta yok', !kart(sporcular.find((x) => x.id === 'eymen')).includes('TikTok')],
   ['Kulüpsüz sporcu (Eymen) %80 aldı', defter.find((r) => r.odeme === 'OD-eymen' && r.rol === 'sporcu')?.kurus === 80_000_00],
 ];
 
@@ -73,16 +82,18 @@ const tablo = (rol, baslik) => {
   return `<h3>${baslik}</h3><table><tr><th>Kim</th><th>Ödeme</th><th>Aldığı</th></tr>${satir || '<tr><td colspan=3>—</td></tr>'}</table>`;
 };
 
-const kart = (s) => {
+function kart(s) {
   const o = odemeler.find((x) => x.s.id === s.id);
   if (!o) return `<div class=kart style="opacity:.5"><img src="img/${s.id}.png"><b>${s.ad}</b> · ${s.yas} yaş<br>${s.brans} — ${s.il}<hr><small class=d-x>Veli onayı bekleniyor → sponsora GİZLİ</small></div>`;
-  const sm = [s.insta && `Instagram ${s.insta}`, s.tiktok && `TikTok ${s.tiktok}`, s.youtube && `YouTube ${s.youtube}`].filter(Boolean).join(' · ');
-  return `<div class=kart><img src="img/${s.id}.png"><b>${s.ad}</b> · ${s.yas} yaş<br>${s.brans} — ${s.il}<br><small>Kulüp: ${s.kulup ?? '<i>yok</i>'}</small><br><small>${sm}</small><br><small>▶ 1 tanıtım videosu · 6 foto</small><hr><small>Sponsor: ${s.sponsor}<br>100.000 TL → <b class="d-${o.durum === 'dağıtıldı' ? 'ok' : 'x'}">${o.durum}</b></small></div>`;
+  const ham = [{ ag: 'Instagram', kullanici: s.insta }, { ag: 'TikTok', kullanici: s.tiktok }, { ag: 'YouTube', kullanici: s.youtube }]
+    .map((h) => ({ ...h, dogrulandi: !(s.id === 'eymen' && h.ag === 'TikTok') }));
+  const sm = gosterilecekHesaplar(ham).map((h) => `${h.ag} ${h.kullanici} ✔`).join(' · ') || '<i>doğrulanmış hesap yok</i>';
+  return `<div class=kart><img src="img/${s.id}.png"><b>${s.ad}</b> · ${s.yas} yaş<br>${s.brans} — ${s.il}<br><small>Kulüp: ${s.kulup ?? '<i>yok</i>'}</small><br><small>${sm}</small><br><small>▶ 1 tanıtım videosu · 6 foto</small><br><small><a style=color:#93c5fd>${kartLinki(s.ad, s.id + 'x1y2z3')}</a></small><hr><small>Sponsor: ${s.sponsor}<br>100.000 TL → <b class="d-${o.durum === 'dağıtıldı' ? 'ok' : 'x'}">${o.durum}</b></small></div>`;
 };
 
 const html = `<!doctype html><meta charset=utf-8><title>Y SPORTS bot simülasyonu</title>
 <style>body{font-family:system-ui;max-width:1100px;margin:auto;padding:16px;background:#0b1220;color:#e5e7eb}h1,h2{color:#facc15}
-.kartlar{display:flex;gap:12px;flex-wrap:wrap}.kart{background:#111a2e;border-radius:12px;padding:10px;width:190px}.kart img{width:100%;border-radius:8px;aspect-ratio:1;object-fit:cover}
+.kartlar{display:flex;gap:12px;flex-wrap:wrap}.kart{background:#111a2e;border-radius:12px;padding:10px;width:190px}.kart img{width:100%;border-radius:8px;aspect-ratio:1;object-fit:cover;object-position:top}
 table{border-collapse:collapse;width:100%;margin-bottom:12px}td,th{border-bottom:1px solid #243049;padding:6px;text-align:left}.r{text-align:right}
 .d-ok{color:#4ade80}.d-x{color:#f87171}.ok{color:#4ade80}.no{color:#f87171}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}</style>
 <h1>Y SPORTS — 5 sporcu bot simülasyonu</h1><p>Sahte veri. 18 altı kart sponsora yalnızca veli onayıyla görünür; parası veli IBAN'ına gider. Onaylı her sporcuya 100.000 TL sponsor, 1 Aralık 2026'da ödeme. Dağıtım: sporcu %75 · kulüp %5 · federasyon %5 · temsilci %5 · Y SPORTS %10, 10 gün sonra.</p>

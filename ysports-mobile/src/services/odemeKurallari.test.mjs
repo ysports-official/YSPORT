@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { odemeDagit, dagitilabilirMi, dagitimTarihi, sponsorGorebilirMi, VARSAYILAN_ORANLAR } from './odemeKurallari.js';
+import { odemeDagit, dagitilabilirMi, dagitimTarihi, sponsorGorebilirMi, itirazYukseltilsinMi, uyariGonderilsinMi, gosterilecekHesaplar, kartLinki, VARSAYILAN_ORANLAR } from './odemeKurallari.js';
 
 const tam = {
   sporcu: { id: 's', ibanOnayli: true },
@@ -65,4 +65,32 @@ test('18 altı kart sponsora yalnızca veli onayıyla görünür', () => {
   assert.equal(sponsorGorebilirMi({ yas: 16, veliOnayli: true }), true);
   assert.equal(sponsorGorebilirMi({ yas: 18 }), true);
   assert.equal(sponsorGorebilirMi({ yas: undefined, veliOnayli: true }), false);
+});
+
+test('iade edilen ödeme hiç dağıtılmaz', () => {
+  assert.equal(dagitilabilirMi({ odemeMs: 0, itirazVar: false, iadeEdildi: true, simdiMs: 99 * 86400000 }), false);
+});
+
+test('itiraz 14 gün çözülmezse admin\'e yükselir', () => {
+  const g = 86400000;
+  assert.equal(itirazYukseltilsinMi({ itirazMs: 0, cozuldu: false, simdiMs: 13 * g }), false);
+  assert.equal(itirazYukseltilsinMi({ itirazMs: 0, cozuldu: false, simdiMs: 14 * g }), true);
+  assert.equal(itirazYukseltilsinMi({ itirazMs: 0, cozuldu: true, simdiMs: 30 * g }), false);
+});
+
+test('aynı hata için tek uyarı', () => {
+  const s = new Set();
+  assert.equal(uyariGonderilsinMi(s, 'OD-1', 'IBAN'), true);
+  assert.equal(uyariGonderilsinMi(s, 'OD-1', 'IBAN'), false);
+  assert.equal(uyariGonderilsinMi(s, 'OD-1', 'baska'), true);
+});
+
+test('doğrulanmamış sosyal hesap gösterilmez', () => {
+  const r = gosterilecekHesaplar([{ ag: 'instagram', kullanici: '@a', dogrulandi: true }, { ag: 'tiktok', kullanici: '@b', dogrulandi: false }, null]);
+  assert.deepEqual(r.map((h) => h.ag), ['instagram']);
+});
+
+test('kart linki Türkçe harfleri sadeleştirir', () => {
+  assert.equal(kartLinki('Buğra Şükrü', 'abc123xyz'), 'https://ysports.app/sporcu/bugra-sukru-abc123');
+  assert.equal(kartLinki('İlkin Öz', 'q1'), 'https://ysports.app/sporcu/ilkin-oz-q1');
 });

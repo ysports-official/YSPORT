@@ -90,3 +90,11 @@ Sponsor teklif verir → Sporcu (ve 18 altıysa veli) + kulüp onaylar
 - Ödeme sağlayıcısı: iyzico mu PayTR mi?
 - Varsayılan dağıtım oranları.
 - Ödeme ne zaman bölünsün: peşin mi, aylık mı, hedefe bağlı mı?
+
+## 7. Bot testinden sonra eklenen kurallar (2026-12-18)
+- **İade:** iade edilen ödeme hiç dağıtılmaz (`dagitilabilirMi({ iadeEdildi })`).
+- **İtiraz süresi:** 14 gün çözülmeyen itiraz admin'e yükselir; sistem kendisi karar vermez (`itirazYukseltilsinMi`).
+- **Tek uyarı:** aynı ödeme + aynı hata için admin'e yalnızca bir bildirim (`uyariGonderilsinMi`).
+- **Sosyal medya:** sahipliği bio koduyla doğrulanmamış hesap sponsora gösterilmez (`gosterilecekHesaplar`).
+- **Paylaşılabilir kart linki:** `ysports.app/sporcu/<ad>-<id>` (`kartLinki`).
+- Açık kalanlar (kod değil, karar/iş): federasyon sponsorluk izni, kulüp onayı, sponsor logosu/rozeti, sponsor görünürlük raporu, fatura/stopaj (muhasebeci).
