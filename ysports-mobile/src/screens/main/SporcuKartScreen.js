@@ -25,6 +25,8 @@ export default function SporcuKartScreen({ route, navigation }) {
   const uid = route?.params?.uid || auth.currentUser?.uid || '';
   const [k, setK] = useState(null);
   const [video, setVideo] = useState(null);
+  // Eski hesaplarda ad/il/branş users/ kaydında; kart ikisini birleştirir.
+  const [u, setU] = useState({});
   const [duzenle, setDuzenle] = useState(false);
   const [taslak, setTaslak] = useState({});
   const [mesgul, setMesgul] = useState(false);
@@ -32,16 +34,18 @@ export default function SporcuKartScreen({ route, navigation }) {
   useEffect(() => {
     if (!uid) { setK({}); return undefined; }
     const a = onSnapshot(doc(db, 'sporcular', uid), (s) => setK(s.exists() ? s.data() : {}), () => setK({}));
+    const c = onSnapshot(doc(db, 'users', uid), (s) => setU(s.exists() ? s.data() : {}), () => {});
     const b = watchVideos(uid, (l) => setVideo(l?.[0] || null), () => setVideo(null));
-    return () => { a(); b?.(); };
+    return () => { a(); b?.(); c(); };
   }, [uid]);
 
   if (!k) return <SafeAreaView style={st.kap}><ActivityIndicator color={renk.vurgu} style={{ marginTop: 80 }} /></SafeAreaView>;
 
+  const kk = { ...u, ...Object.fromEntries(Object.entries(k).filter(([, v]) => v !== null && v !== '')) };
   const sosyal = k.sosyal || {};
   const dogru = k.sosyalDogrulama || {};
-  const { yuzde, eksik } = kartTamamlanma({ ...k, videoVar: !!video });
-  const ad = [k.ad, k.soyad].filter(Boolean).join(' ') || 'Sporcu';
+  const { yuzde, eksik } = kartTamamlanma({ ...kk, videoVar: !!video });
+  const ad = [kk.ad, kk.soyad].filter(Boolean).join(' ') || kk.fullName || kk.displayName || 'Sporcu';
 
   const fotoDegistir = async () => {
     try {
@@ -95,8 +99,8 @@ export default function SporcuKartScreen({ route, navigation }) {
         </TouchableOpacity>
 
         <Text style={st.ad}>{ad}</Text>
-        <Text style={st.alt}>{[k.sporDali, k.sehir].filter(Boolean).join(' · ') || 'Branş ve il eksik'}</Text>
-        <Text style={st.solgun}>Kulüp: {k.kulup || 'Kulübü yok'}</Text>
+        <Text style={st.alt}>{[kk.sporDali, kk.sehir].filter(Boolean).join(' · ') || 'Branş ve il eksik'}</Text>
+        <Text style={st.solgun}>Kulüp: {kk.kulup || 'Kulübü yok'}</Text>
 
         <Text style={st.bolum}>Tanıtım videosu</Text>
         {video?.url ? (
@@ -148,7 +152,7 @@ const st = StyleSheet.create({
   barYazi: { color: renk.metin, fontWeight: '700', marginBottom: 6 },
   barZemin: { height: 8, backgroundColor: renk.yuzey2, borderRadius: 4, marginBottom: 6 },
   barDolu: { height: 8, backgroundColor: renk.basari, borderRadius: 4 },
-  foto: { width: '100%', aspectRatio: 4 / 5, borderRadius: 16, backgroundColor: renk.yuzey },
+  foto: { width: '70%', alignSelf: 'center', aspectRatio: 4 / 5, borderRadius: 16, backgroundColor: renk.yuzey },
   fotoBos: { alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: renk.cizgi, borderStyle: 'dashed' },
   ad: { color: renk.metin, fontSize: 24, fontWeight: '900', marginTop: 12 },
   alt: { color: renk.metinIkinci, fontSize: 15 },

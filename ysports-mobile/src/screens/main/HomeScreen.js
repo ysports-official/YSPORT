@@ -154,9 +154,9 @@ export default function HomeScreen({ navigation, route }) {
 
         {role === 'sporcu' && (
           <>
-            <MenuKart ikon="ID" baslik="Sporcu Kartım" alt="Fotoğraf, tanıtım videosu, sosyal medya — sponsorun gördüğü"
+            <MenuKart ikon="🏅" baslik="Sporcu Kartım" alt="Fotoğraf, tanıtım videosu, sosyal medya — sponsorun gördüğü"
               renk="#c9a227" onPress={() => navigation.navigate('SporcuKart', { uid, role })} />
-            <MenuKart ikon="🏅" baslik="Profilim ve Videolarım" alt="Puanın, videoların, sözleşmelerin"
+            <MenuKart ikon="📊" baslik="Profilim ve Videolarım" alt="Puanın, videoların, sözleşmelerin"
               renk="#00b97a" onPress={() => navigation.navigate('SporcuDashboard', { uid, role })} />
             <MenuKart ikon="🤖" baslik="AI ile Ölç" alt="Kamerayla tekrar, tempo ve sıçrama ölçümü"
               renk="#1a4fff" onPress={() => navigation.navigate('AICamera', { uid, role })} />
