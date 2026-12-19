@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import {
   View, Text, TextInput, TouchableOpacity, StyleSheet, Image,
   SafeAreaView, KeyboardAvoidingView, Platform, ScrollView,
-  ActivityIndicator, Alert, StatusBar,
+  ActivityIndicator, Alert, StatusBar, Modal,
 } from 'react-native';
 import { getFirestore, doc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { getApp } from 'firebase/app';
@@ -11,6 +11,8 @@ import { signUp, ageFromBirthDate, authErrorMessage, MIN_AGE } from '../services
 import { fotografSec, fotografYukle } from '../services/FotografService';
 import { ILLER } from '../services/kartKurallari';
 import { SPORTS_CATALOG } from '../data/sportsCatalog';
+import { BELGELER, SOZLESMELER } from '../data/legalTexts';
+import MarkdownMetin from '../components/MarkdownMetin';
 
 // Sade kayıt (TASARIM_sade_kayit_kart_odeme.md §2): 3 adım.
 // TC, telefon, boy, gelir beklentisi gibi alanlar kayıttan çıkarıldı —
@@ -31,6 +33,7 @@ export default function RegisterScreen({ navigation }) {
   const [dogumGun, setDogumGun] = useState('');
   const [email, setEmail] = useState('');
   const [sifre, setSifre] = useState('');
+  const [sifreGoster, setSifreGoster] = useState(false);
   const [veliEposta, setVeliEposta] = useState('');
   const [cinsiyet, setCinsiyet] = useState('Erkek');   // SGD normu için
 
@@ -40,6 +43,7 @@ export default function RegisterScreen({ navigation }) {
   const [kulupYok, setKulupYok] = useState(false);
 
   const [foto, setFoto] = useState(null);
+  const [belge, setBelge] = useState(null);   // uygulama içinde okunan metin
   const [kvkkOnay, setKvkkOnay] = useState(false);
   const [kosullarOnay, setKosullarOnay] = useState(false);
 
@@ -82,13 +86,18 @@ export default function RegisterScreen({ navigation }) {
       }, { merge: true });
 
       // SGD normu cinsiyete göre değişir ve panel profili users/ dokümanından okur.
-      await setDoc(doc(db, 'users', uid), {
+      // Hesap artık açıldı: bu yazma reddedilirse kaydı "başarısız" gösterme
+      // (tekrar denemek 'e-posta kullanımda' hatası verir).
+      try { await setDoc(doc(db, 'users', uid), {
         cinsiyet: cinsiyet === 'Kadın' ? 'k' : 'e',
         updatedAt: serverTimestamp(),
-      }, { merge: true });
+      }, { merge: true }); } catch (_) { /* cinsiyet profilden düzeltilebilir */ }
 
       // Kart fotoğrafı isteğe bağlı: yüklenemezse kayıt bozulmaz, karttan eklenir.
-      if (foto) { try { await fotografYukle(uid, foto); } catch (_) { /* karttan tekrar denenir */ } }
+      if (foto) {
+        try { await fotografYukle(uid, foto); }
+        catch (_) { Alert.alert('Fotoğraf yüklenemedi', 'Hesabın açıldı. Fotoğrafını "Sporcu Kartım" ekranından ekleyebilirsin.'); }
+      }
 
       if (minor) {
         // Hesap KISITLI açılır: veli onaylayana kadar kart sponsora görünmez.
@@ -137,9 +146,9 @@ export default function RegisterScreen({ navigation }) {
               </View>
               <Field label="Doğum tarihi * (gün / ay / yıl)">
                 <View style={styles.row2}>
-                  <TextInput style={[styles.inp, { flex: 1 }]} placeholder="15" placeholderTextColor="#4a6fa5" keyboardType="number-pad" maxLength={2} value={dogumGun} onChangeText={setDogumGun} />
-                  <TextInput style={[styles.inp, { flex: 1 }]} placeholder="04" placeholderTextColor="#4a6fa5" keyboardType="number-pad" maxLength={2} value={dogumAy} onChangeText={setDogumAy} />
-                  <TextInput style={[styles.inp, { flex: 1.5 }]} placeholder="2010" placeholderTextColor="#4a6fa5" keyboardType="number-pad" maxLength={4} value={dogumYili} onChangeText={setDogumYili} />
+                  <TextInput style={[styles.inp, { flex: 1 }]} placeholder="Gün" placeholderTextColor="#4a6fa5" keyboardType="number-pad" maxLength={2} value={dogumGun} onChangeText={setDogumGun} />
+                  <TextInput style={[styles.inp, { flex: 1 }]} placeholder="Ay" placeholderTextColor="#4a6fa5" keyboardType="number-pad" maxLength={2} value={dogumAy} onChangeText={setDogumAy} />
+                  <TextInput style={[styles.inp, { flex: 1.5 }]} placeholder="Yıl" placeholderTextColor="#4a6fa5" keyboardType="number-pad" maxLength={4} value={dogumYili} onChangeText={setDogumYili} />
                 </View>
               </Field>
               {yas !== null && yas < MIN_AGE && (
@@ -166,8 +175,13 @@ export default function RegisterScreen({ navigation }) {
                   value={email} onChangeText={setEmail} />
               </Field>
               <Field label="Şifre * (en az 6 karakter)">
-                <TextInput style={styles.inp} placeholder="••••••" placeholderTextColor="#4a6fa5"
-                  secureTextEntry autoCapitalize="none" value={sifre} onChangeText={setSifre} />
+                <View style={styles.row2}>
+                  <TextInput style={[styles.inp, { flex: 1 }]} placeholder="En az 6 karakter" placeholderTextColor="#4a6fa5"
+                    secureTextEntry={!sifreGoster} autoCapitalize="none" value={sifre} onChangeText={setSifre} />
+                  <TouchableOpacity style={[styles.chip, { justifyContent: 'center' }]} onPress={() => setSifreGoster(!sifreGoster)}>
+                    <Text style={styles.chipText}>{sifreGoster ? 'Gizle' : 'Göster'}</Text>
+                  </TouchableOpacity>
+                </View>
               </Field>
               <TouchableOpacity style={[styles.btn, { opacity: canNext1 ? 1 : 0.4 }]} disabled={!canNext1} onPress={() => setStep(2)}>
                 <Text style={styles.btnText}>Devam Et →</Text>
@@ -205,11 +219,11 @@ export default function RegisterScreen({ navigation }) {
               <Text style={styles.minorText}>Sosyal medya hesaplarını ve tanıtım videonu kayıttan sonra "Sporcu Kartım" ekranından eklersin.</Text>
               <TouchableOpacity style={styles.checkRow} onPress={() => setKvkkOnay(!kvkkOnay)}>
                 <View style={[styles.checkbox, kvkkOnay && styles.checkboxOn]}>{kvkkOnay && <Text style={styles.checkMark}>✓</Text>}</View>
-                <Text style={styles.checkLabel}>KVKK Aydınlatma Metnini okudum, kabul ediyorum.</Text>
+                <Text style={styles.checkLabel}><Text style={styles.belgeLink} onPress={() => setBelge(BELGELER.aydinlatma)}>KVKK Aydınlatma Metni</Text>'ni okudum, kabul ediyorum.</Text>
               </TouchableOpacity>
               <TouchableOpacity style={styles.checkRow} onPress={() => setKosullarOnay(!kosullarOnay)}>
                 <View style={[styles.checkbox, kosullarOnay && styles.checkboxOn]}>{kosullarOnay && <Text style={styles.checkMark}>✓</Text>}</View>
-                <Text style={styles.checkLabel}>Kullanım Koşullarını kabul ediyorum.</Text>
+                <Text style={styles.checkLabel}><Text style={styles.belgeLink} onPress={() => setBelge(SOZLESMELER.sporcu)}>Sporcu Sözleşmesi</Text>'ni kabul ediyorum.</Text>
               </TouchableOpacity>
               {saving ? (
                 <View style={styles.centerBox}><ActivityIndicator color="#c9a227" size="large" /><Text style={styles.loadMsg}>Kaydediliyor...</Text></View>
@@ -223,6 +237,15 @@ export default function RegisterScreen({ navigation }) {
 
         </ScrollView>
       </KeyboardAvoidingView>
+      <Modal visible={!!belge} animationType="slide" onRequestClose={() => setBelge(null)}>
+        <SafeAreaView style={styles.container}>
+          <View style={styles.topRow}>
+            <Text style={styles.title}>{belge?.baslik}</Text>
+            <TouchableOpacity style={styles.backBtn} onPress={() => setBelge(null)}><Text style={styles.backArrow}>×</Text></TouchableOpacity>
+          </View>
+          <ScrollView contentContainerStyle={styles.scroll}>{belge && <MarkdownMetin metin={belge.metin} />}</ScrollView>
+        </SafeAreaView>
+      </Modal>
     </SafeAreaView>
   );
 }
@@ -295,11 +318,11 @@ const styles = StyleSheet.create({
   tab:  { flex: 1, paddingVertical: 8, borderRadius: 10, backgroundColor: '#161d2e', alignItems: 'center' },
   tabOn: { backgroundColor: '#1a4fff' },
   tabDone: { backgroundColor: '#16324f' },
-  tabText: { color: '#4a6fa5', fontSize: 9, fontWeight: '700' },
+  tabText: { color: '#4a6fa5', fontSize: 12, fontWeight: '700' },
   tabTextOn: { color: '#fff' },
   section: { gap: 12 },
   row2: { flexDirection: 'row', gap: 10 },
-  label: { color: '#8ba8d4', fontSize: 12, fontWeight: '700', letterSpacing: 0.5 },
+  label: { color: '#8ba8d4', fontSize: 13, fontWeight: '700', letterSpacing: 0.5 },
   inp: { backgroundColor: '#161d2e', borderRadius: 12, paddingHorizontal: 16, paddingVertical: 14, color: '#fff', fontSize: 15, borderWidth: 1, borderColor: '#1e2d4a' },
   chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   chipCol: { gap: 8 },
@@ -314,11 +337,12 @@ const styles = StyleSheet.create({
   stepTitle: { color: '#fff', fontSize: 15, fontWeight: '700', textAlign: 'center', marginBottom: 16 },
   kvkkBox: { backgroundColor: 'rgba(74,63,255,.08)', borderWidth: 1, borderColor: 'rgba(74,63,255,.2)', borderRadius: 12, padding: 12, marginBottom: 12 },
   kvkkText: { color: '#a78bfa', fontSize: 11, lineHeight: 18 },
-  checkRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 10, marginBottom: 12 },
+  checkRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 12, minHeight: 44 },
+  belgeLink: { color: renk.uyari, textDecorationLine: 'underline' },
   checkbox: { width: 20, height: 20, borderRadius: 5, borderWidth: 1, borderColor: '#4a6fa5', justifyContent: 'center', alignItems: 'center', marginTop: 2 },
   checkboxOn: { backgroundColor: '#1a4fff', borderColor: '#1a4fff' },
   checkMark: { color: '#fff', fontSize: 13, fontWeight: '900' },
-  checkLabel: { flex: 1, color: '#c8d8ff', fontSize: 12, lineHeight: 18 },
+  checkLabel: { flex: 1, color: '#c8d8ff', fontSize: 13, lineHeight: 20 },
   centerBox: { alignItems: 'center', gap: 12, paddingTop: 20 },
   loadMsg: { color: '#fff', fontSize: 14 },
   fotoKutu: { width: 160, height: 200, borderRadius: 14, backgroundColor: renk.yuzey, alignSelf: 'center', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },

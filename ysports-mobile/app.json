@@ -67,6 +67,7 @@
       "enabled": true,
       "checkAutomatically": "ON_LOAD",
       "fallbackToCacheTimeout": 0
-    }
+    },
+    "description": "Y SPORTS, sporcuları sponsorlarla buluşturan Türk spor platformudur. Ücretsiz sporcu kartı: fotoğraf, tanıtım videosu, doğrulanmış sosyal medya hesapları."
   }
 }

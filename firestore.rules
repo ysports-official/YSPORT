@@ -117,7 +117,10 @@ service cloud.firestore {
       // kendisi dolduramaz.
       allow create: if isSelf(uid) && rolu(uid) == 'sporcu'
                     && !request.resource.data.keys().hasAny(dogrulanmisAlanlar());
-      allow update: if isStaff() || isAdmin() ||
+      // Kurum, 18 altı profili herkese açamaz / onay durumunu değiştiremez.
+      allow update: if isAdmin() ||
+                    (isStaff() && !request.resource.data.diff(resource.data).affectedKeys()
+                        .hasAny(['visibility', 'consentStatus', 'isMinor', 'birthDate'])) ||
                     (isSelf(uid) && !request.resource.data.diff(resource.data).affectedKeys().hasAny(dogrulanmisAlanlar()));
       allow delete: if isSelf(uid);
 
@@ -313,7 +316,8 @@ service cloud.firestore {
     match /matches/{matchId} {
       allow get:    if isAuth() && (resource.data.scoutId == request.auth.uid
                                  || resource.data.athleteId == request.auth.uid);
-      allow list:   if isAuth();           // sorgu scoutId/athleteId ile daraltılır
+      allow list:   if isAuth() && (resource.data.scoutId == request.auth.uid
+                                 || resource.data.athleteId == request.auth.uid);
       allow create: if isAuth() && request.resource.data.scoutId == request.auth.uid;
       allow update: if isAuth() && (resource.data.scoutId == request.auth.uid
                                  || resource.data.athleteId == request.auth.uid);
@@ -357,7 +361,9 @@ service cloud.firestore {
       allow get:    if isAuth() && (resource.data.athleteId == request.auth.uid
                                  || resource.data.clubId == request.auth.uid
                                  || isStaff());
-      allow list:   if isAuth();
+      // 20 Ara 2026: eskiden list herkese açıktı (tüm sözleşmeler okunabiliyordu)
+      allow list:   if isStaff() || (isAuth() && (resource.data.athleteId == request.auth.uid
+                                               || resource.data.clubId == request.auth.uid));
       allow create: if isStaff();
       allow update: if isStaff();
       allow delete: if false;
@@ -380,14 +386,17 @@ service cloud.firestore {
     }
     match /pendingAthletes/{id} {
       allow read:  if isStaff();
-      allow create: if isAuth();
+      allow create: if isAuth() && request.resource.data.get('uid', request.auth.uid) == request.auth.uid;
       allow update, delete: if isStaff();
     }
     match /sponsorTeklifleri/{id} {
       allow get:    if isAuth() && (resource.data.athleteId == request.auth.uid || isStaff());
-      allow list:   if isAuth();
+      allow list:   if isStaff() || (isAuth() && resource.data.athleteId == request.auth.uid);
       allow create: if isStaff();
-      allow update: if isAuth() && resource.data.athleteId == request.auth.uid;
+      // Sporcu yalnızca yanıt verir; tutarı/sponsoru değiştiremez.
+      allow update: if isStaff() || (isAuth() && resource.data.athleteId == request.auth.uid
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['durum', 'yanitTarihi'])
+                    && request.resource.data.durum in ['kabul', 'red']);
       allow delete: if isStaff();
     }
 

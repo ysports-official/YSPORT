@@ -14,7 +14,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { doc, onSnapshot, setDoc, serverTimestamp } from 'firebase/firestore';
-import { db } from '../../services/FirebaseConfig';
+import { db, auth } from '../../services/FirebaseConfig';
 import { watchVideos } from '../../services/VideoService';
 import { fotografSec, fotografYukle } from '../../services/FotografService';
 import { SOSYAL_AGLAR, kullaniciAdiTemizle, dogrulamaKodu, kartTamamlanma } from '../../services/kartKurallari';
@@ -22,7 +22,7 @@ import { kartLinki } from '../../services/odemeKurallari';
 import { renk } from '../../theme';
 
 export default function SporcuKartScreen({ route, navigation }) {
-  const uid = route?.params?.uid || '';
+  const uid = route?.params?.uid || auth.currentUser?.uid || '';
   const [k, setK] = useState(null);
   const [video, setVideo] = useState(null);
   const [duzenle, setDuzenle] = useState(false);
@@ -30,7 +30,7 @@ export default function SporcuKartScreen({ route, navigation }) {
   const [mesgul, setMesgul] = useState(false);
 
   useEffect(() => {
-    if (!uid) return undefined;
+    if (!uid) { setK({}); return undefined; }
     const a = onSnapshot(doc(db, 'sporcular', uid), (s) => setK(s.exists() ? s.data() : {}), () => setK({}));
     const b = watchVideos(uid, (l) => setVideo(l?.[0] || null), () => setVideo(null));
     return () => { a(); b?.(); };
@@ -124,7 +124,7 @@ export default function SporcuKartScreen({ route, navigation }) {
                 value={taslak[ag] ?? sosyal[ag] ?? ''} onChangeText={(t) => setTaslak({ ...taslak, [ag]: t })} />
             ) : sosyal[ag] ? (
               <TouchableOpacity style={{ flex: 1 }} onPress={() => Linking.openURL(url(sosyal[ag]))}>
-                <Text style={st.alt}>@{sosyal[ag]} {dogru[ag] ? <Text style={{ color: renk.basari }}>doğrulandı</Text> : <Text style={st.solgun}>· doğrulama bekliyor</Text>}</Text>
+                <Text style={st.alt}>@{sosyal[ag]} {dogru[ag] ? <Text style={{ color: renk.basari }}>doğrulandı</Text> : <Text style={st.solgun}>· il temsilcisi onayı bekleniyor</Text>}</Text>
               </TouchableOpacity>
             ) : <Text style={st.solgun}>—</Text>}
           </View>

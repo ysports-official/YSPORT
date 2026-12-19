@@ -33,11 +33,17 @@ service firebase.storage {
     // Kurum hesabı — firestore.rules'taki isStaff/isAdmin ile AYNI desen:
     // ilgili koleksiyonda kayıt VARSA kurumdur. Yetki uygulamadan verilemez.
     // En sona konuldu: 4 adede kadar okuma yapıyor, ucuz koşullar önce dener.
+    // 20 Ara 2026: yalnızca VARLIK değil, yönetici onayı (onayli==true) da
+    // şart — Firestore'daki 7 Kas düzeltmesinin Storage karşılığı.
+    function onayliKurum(kol) {
+      let p = /databases/(default)/documents/$(kol)/$(request.auth.uid);
+      return firestore.exists(p) && firestore.get(p).data.get('onayli', false) == true;
+    }
     function kurum() {
       return auth() && (
-        firestore.exists(/databases/(default)/documents/kulupler/$(request.auth.uid)) ||
-        firestore.exists(/databases/(default)/documents/federasyonlar/$(request.auth.uid)) ||
-        firestore.exists(/databases/(default)/documents/ilTemsilcileri/$(request.auth.uid)) ||
+        onayliKurum('kulupler') ||
+        onayliKurum('federasyonlar') ||
+        onayliKurum('ilTemsilcileri') ||
         firestore.exists(/databases/(default)/documents/admins/$(request.auth.uid))
       );
     }
