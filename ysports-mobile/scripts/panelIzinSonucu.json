@@ -1,0 +1,346 @@
+[
+  {
+    "kim": "sporcu",
+    "ad": "kendi kartını okur",
+    "beklenen": "izin",
+    "gercek": "izin",
+    "ok": true,
+    "not": "1 kayıt"
+  },
+  {
+    "kim": "sporcu",
+    "ad": "kendi sosyal hesabını yazar",
+    "beklenen": "izin",
+    "gercek": "izin",
+    "ok": true,
+    "not": ""
+  },
+  {
+    "kim": "sporcu",
+    "ad": "kendi hesabını \"doğrulandı\" yapamaz",
+    "beklenen": "red",
+    "gercek": "red",
+    "ok": true,
+    "not": "permission-denied"
+  },
+  {
+    "kim": "sporcu",
+    "ad": "SGD puanını kendi yazamaz",
+    "beklenen": "red",
+    "gercek": "red",
+    "ok": true,
+    "not": "permission-denied"
+  },
+  {
+    "kim": "sporcu",
+    "ad": "başka sporcunun kartını değiştiremez",
+    "beklenen": "red",
+    "gercek": "red",
+    "ok": true,
+    "not": "permission-denied"
+  },
+  {
+    "kim": "sporcu",
+    "ad": "tüm sözleşmeleri listeleyemez",
+    "beklenen": "red",
+    "gercek": "red",
+    "ok": true,
+    "not": "permission-denied"
+  },
+  {
+    "kim": "sporcu",
+    "ad": "kendi sözleşmelerini listeler",
+    "beklenen": "izin",
+    "gercek": "izin",
+    "ok": true,
+    "not": "0 kayıt"
+  },
+  {
+    "kim": "sporcu",
+    "ad": "tüm sponsor tekliflerini listeleyemez",
+    "beklenen": "red",
+    "gercek": "red",
+    "ok": true,
+    "not": "permission-denied"
+  },
+  {
+    "kim": "sporcu",
+    "ad": "kendi tekliflerini listeler",
+    "beklenen": "izin",
+    "gercek": "izin",
+    "ok": true,
+    "not": "5 kayıt"
+  },
+  {
+    "kim": "sporcu",
+    "ad": "tüm eşleşmeleri listeleyemez",
+    "beklenen": "red",
+    "gercek": "red",
+    "ok": true,
+    "not": "permission-denied"
+  },
+  {
+    "kim": "sporcu",
+    "ad": "kendi rolünü yönetici yapamaz",
+    "beklenen": "red",
+    "gercek": "red",
+    "ok": true,
+    "not": "permission-denied"
+  },
+  {
+    "kim": "sporcu",
+    "ad": "kendini yönetici yapamaz",
+    "beklenen": "red",
+    "gercek": "red",
+    "ok": true,
+    "not": "permission-denied"
+  },
+  {
+    "kim": "kulup",
+    "ad": "kendi kulüp kaydını okur",
+    "beklenen": "izin",
+    "gercek": "izin",
+    "ok": true,
+    "not": "1 kayıt"
+  },
+  {
+    "kim": "kulup",
+    "ad": "kulübünün sporcularını listeler",
+    "beklenen": "izin",
+    "gercek": "izin",
+    "ok": true,
+    "not": "2 kayıt"
+  },
+  {
+    "kim": "kulup",
+    "ad": "sponsorlar alt listesini okur",
+    "beklenen": "izin",
+    "gercek": "izin",
+    "ok": true,
+    "not": "0 kayıt"
+  },
+  {
+    "kim": "kulup",
+    "ad": "takvim alt listesini okur",
+    "beklenen": "izin",
+    "gercek": "izin",
+    "ok": true,
+    "not": "0 kayıt"
+  },
+  {
+    "kim": "kulup",
+    "ad": "haberleri okur",
+    "beklenen": "izin",
+    "gercek": "izin",
+    "ok": true,
+    "not": "0 kayıt"
+  },
+  {
+    "kim": "kulup",
+    "ad": "sponsor teklifi oluşturur",
+    "beklenen": "izin",
+    "gercek": "izin",
+    "ok": true,
+    "not": ""
+  },
+  {
+    "kim": "kulup",
+    "ad": "panelden sporcu adayı ekler (pendingAthletes)",
+    "beklenen": "izin",
+    "gercek": "izin",
+    "ok": true,
+    "not": ""
+  },
+  {
+    "kim": "kulup",
+    "ad": "sporcuyu herkese açık yapamaz",
+    "beklenen": "red",
+    "gercek": "red",
+    "ok": true,
+    "not": "permission-denied"
+  },
+  {
+    "kim": "kulup",
+    "ad": "onaylayan alanını değiştiremez",
+    "beklenen": "red",
+    "gercek": "red",
+    "ok": true,
+    "not": "permission-denied"
+  },
+  {
+    "kim": "kulupOnaysiz",
+    "ad": "kendini onaylayamaz",
+    "beklenen": "red",
+    "gercek": "red",
+    "ok": true,
+    "not": "permission-denied"
+  },
+  {
+    "kim": "kulup",
+    "ad": "kendi onayını geri alamaz/oynayamaz",
+    "beklenen": "red",
+    "gercek": "red",
+    "ok": true,
+    "not": "permission-denied"
+  },
+  {
+    "kim": "kulup",
+    "ad": "sosyal hesabı doğrulayabilir",
+    "beklenen": "izin",
+    "gercek": "izin",
+    "ok": true,
+    "not": ""
+  },
+  {
+    "kim": "kulupOnaysiz",
+    "ad": "sporcuları toplu listeleyemez (yalnız public)",
+    "beklenen": "red",
+    "gercek": "red",
+    "ok": true,
+    "not": "permission-denied"
+  },
+  {
+    "kim": "kulupOnaysiz",
+    "ad": "sosyal hesap doğrulayamaz",
+    "beklenen": "red",
+    "gercek": "red",
+    "ok": true,
+    "not": "permission-denied"
+  },
+  {
+    "kim": "federasyon",
+    "ad": "kendi kaydını okur",
+    "beklenen": "izin",
+    "gercek": "izin",
+    "ok": true,
+    "not": "1 kayıt"
+  },
+  {
+    "kim": "federasyon",
+    "ad": "tüm sporcuları listeler (panel)",
+    "beklenen": "izin",
+    "gercek": "izin",
+    "ok": true,
+    "not": "4 kayıt"
+  },
+  {
+    "kim": "federasyon",
+    "ad": "duyurularını listeler",
+    "beklenen": "izin",
+    "gercek": "izin",
+    "ok": true,
+    "not": "5 kayıt"
+  },
+  {
+    "kim": "federasyon",
+    "ad": "onay bekleyenleri listeler",
+    "beklenen": "izin",
+    "gercek": "izin",
+    "ok": true,
+    "not": "0 kayıt"
+  },
+  {
+    "kim": "federasyon",
+    "ad": "lisans kaydı ekler",
+    "beklenen": "izin",
+    "gercek": "izin",
+    "ok": true,
+    "not": ""
+  },
+  {
+    "kim": "federasyon",
+    "ad": "duyuru yayınlar",
+    "beklenen": "izin",
+    "gercek": "izin",
+    "ok": true,
+    "not": ""
+  },
+  {
+    "kim": "temsilci",
+    "ad": "kendi kaydını okur",
+    "beklenen": "izin",
+    "gercek": "izin",
+    "ok": true,
+    "not": "1 kayıt"
+  },
+  {
+    "kim": "temsilci",
+    "ad": "ilindeki sporcuları (il) listeler",
+    "beklenen": "izin",
+    "gercek": "izin",
+    "ok": true,
+    "not": "1 kayıt"
+  },
+  {
+    "kim": "temsilci",
+    "ad": "ilindeki sporcuları (sehir) listeler",
+    "beklenen": "izin",
+    "gercek": "izin",
+    "ok": true,
+    "not": "1 kayıt"
+  },
+  {
+    "kim": "temsilci",
+    "ad": "ilindeki kulüpleri listeler",
+    "beklenen": "izin",
+    "gercek": "izin",
+    "ok": true,
+    "not": "2 kayıt"
+  },
+  {
+    "kim": "temsilci",
+    "ad": "bekleyen sporcuları listeler",
+    "beklenen": "izin",
+    "gercek": "izin",
+    "ok": true,
+    "not": "0 kayıt"
+  },
+  {
+    "kim": "temsilci",
+    "ad": "SGD doğrular",
+    "beklenen": "izin",
+    "gercek": "izin",
+    "ok": true,
+    "not": ""
+  },
+  {
+    "kim": "temsilci",
+    "ad": "sosyal hesabı doğrular",
+    "beklenen": "izin",
+    "gercek": "izin",
+    "ok": true,
+    "not": ""
+  },
+  {
+    "kim": "izleyici",
+    "ad": "herkese açık sporcuları listeler",
+    "beklenen": "izin",
+    "gercek": "izin",
+    "ok": true,
+    "not": "3 kayıt"
+  },
+  {
+    "kim": "izleyici",
+    "ad": "süzgeçsiz sporcu listesi alamaz",
+    "beklenen": "red",
+    "gercek": "red",
+    "ok": true,
+    "not": "permission-denied"
+  },
+  {
+    "kim": "izleyici",
+    "ad": "sporcu kartına yazamaz",
+    "beklenen": "red",
+    "gercek": "red",
+    "ok": true,
+    "not": "permission-denied"
+  },
+  {
+    "kim": "izleyici",
+    "ad": "video yükleme kaydı açamaz",
+    "beklenen": "red",
+    "gercek": "red",
+    "ok": true,
+    "not": "permission-denied"
+  }
+]
