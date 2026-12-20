@@ -3,3 +3,6 @@ ysports-mobile/dist/
 # Python onbellegi — uretilmis, izlenmemeli
 __pycache__/
 *.pyc
+
+# Uretilen videolar diskte kalir, depoya girmez
+docs/video/**/*.mp4
