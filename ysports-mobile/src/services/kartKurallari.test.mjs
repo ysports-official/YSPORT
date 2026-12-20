@@ -34,5 +34,5 @@ test('kart tamamlanma yüzdesi', () => {
 test('81 il ve 4 ağ', () => {
   assert.equal(ILLER.length, 81);
   assert.equal(new Set(ILLER).size, 81);
-  assert.deepEqual(SOSYAL_AGLAR.map((a) => a.ag), ['instagram', 'tiktok', 'youtube', 'x']);
+  assert.deepEqual(SOSYAL_AGLAR.map((a) => a.ag), ['instagram', 'tiktok', 'youtube', 'x', 'facebook']);
 });

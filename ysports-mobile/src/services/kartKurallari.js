@@ -12,6 +12,7 @@ export const SOSYAL_AGLAR = Object.freeze([
   { ag: 'tiktok',    ad: 'TikTok',    url: (k) => `https://www.tiktok.com/@${k}` },
   { ag: 'youtube',   ad: 'YouTube',   url: (k) => `https://youtube.com/@${k}` },
   { ag: 'x',         ad: 'X',         url: (k) => `https://x.com/${k}` },
+  { ag: 'facebook',  ad: 'Facebook',  url: (k) => `https://facebook.com/${k}` },
 ]);
 
 const ALANLAR = {
@@ -19,6 +20,7 @@ const ALANLAR = {
   tiktok: ['tiktok.com', 'www.tiktok.com'],
   youtube: ['youtube.com', 'www.youtube.com', 'm.youtube.com'],
   x: ['x.com', 'twitter.com', 'www.x.com', 'www.twitter.com'],
+  facebook: ['facebook.com', 'www.facebook.com', 'm.facebook.com', 'fb.com'],
 };
 
 /**
