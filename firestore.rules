@@ -168,9 +168,9 @@ service cloud.firestore {
       // sosyalGonderiler/ yollarına da uyar. Dışlanmazsa yukarıdaki "yalnızca
       // sporcu yükler" ve "sporcu kendi gönderisini onaylayamaz" kuralları
       // buradan delinirdi.
-      match /{sub=**} {
+      match /{alt}/{rest=**} {   // en az 1 alt parça: belgenin kendisine UYMAZ
         allow read:  if isSelf(uid) || isStaff();
-        allow write: if isSelf(uid) && !(sub[0] in ['videolar', 'sosyalGonderiler']);
+        allow write: if isSelf(uid) && !(alt in ['videolar', 'sosyalGonderiler']);
       }
     }
 
@@ -290,7 +290,9 @@ service cloud.firestore {
       allow create: if kurumOlusturur(uid);
       allow update: if kurumGunceller(uid);
       allow delete: if isSelf(uid) || isAdmin();
-      match /{sub=**} {
+      // 20 Ara 2026: '{sub=**}' rules v2'de SIFIR parçayla da eşleşir → kurum
+      // belgesinin kendisine "isSelf yazar" izni veriyor, onayli delinmişti.
+      match /{alt}/{rest=**} {
         allow read:  if isSelf(uid);
         allow write: if isSelf(uid);
       }
@@ -302,7 +304,9 @@ service cloud.firestore {
       allow create: if kurumOlusturur(uid);
       allow update: if kurumGunceller(uid);
       allow delete: if isSelf(uid) || isAdmin();
-      match /{sub=**} {
+      // 20 Ara 2026: '{sub=**}' rules v2'de SIFIR parçayla da eşleşir → kurum
+      // belgesinin kendisine "isSelf yazar" izni veriyor, onayli delinmişti.
+      match /{alt}/{rest=**} {
         allow read:  if isSelf(uid);
         allow write: if isSelf(uid);
       }
@@ -314,7 +318,9 @@ service cloud.firestore {
       allow create: if kurumOlusturur(uid);
       allow update: if kurumGunceller(uid);
       allow delete: if isSelf(uid) || isAdmin();
-      match /{sub=**} {
+      // 20 Ara 2026: '{sub=**}' rules v2'de SIFIR parçayla da eşleşir → kurum
+      // belgesinin kendisine "isSelf yazar" izni veriyor, onayli delinmişti.
+      match /{alt}/{rest=**} {
         allow read:  if isSelf(uid);
         allow write: if isSelf(uid);
       }

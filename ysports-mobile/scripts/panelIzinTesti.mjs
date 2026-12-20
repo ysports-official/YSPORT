@@ -76,7 +76,7 @@ for (const h of HESAPLAR) {
   if (KOL[h.role]) {
     await setDoc(doc(db, KOL[h.role], cred.user.uid), {
       uid: cred.user.uid, fullName: h.ad, isMinor: false, visibility: 'public', il: h.il, test: true,
-      ...(h.role === 'sporcu' ? { ad: h.ad.split(' ')[0], soyad: 'Test', sehir: h.il, sporDali: 'Güreş', kulup: 'YS Test Kulübü' } : { onayli: false }),
+      ...(h.role === 'sporcu' ? { ad: h.ad.split(' ')[0], soyad: 'Test', sehir: h.il, sporDali: 'Güreş', kulup: 'YS Test Kulübü' } : {}),
       ...(h.role === 'kulup' ? { kulupAdi: h.ad } : {}),
       updatedAt: serverTimestamp(),
     }, { merge: true });
@@ -84,7 +84,7 @@ for (const h of HESAPLAR) {
   await signOut(auth);
 }
 writeFileSync(SIFRE_DOSYASI, JSON.stringify(sifreler, null, 2));
-for (const h of HESAPLAR) if (h.onayli) await sahipYaz(`${KOL[h.role]}/${uid[h.k]}`, { onayli: true });
+for (const h of HESAPLAR) if (KOL[h.role] && h.role !== 'sporcu') await sahipYaz(`${KOL[h.role]}/${uid[h.k]}`, { onayli: !!h.onayli });
 
 // ── 2) izin matrisi ──
 const sonuc = [];
