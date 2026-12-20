@@ -73,3 +73,14 @@ konfigürasyon olarak eklenir.
 Kullanılan: **MediaPipe (Apache-2.0)**, NumPy (BSD), OpenCV (Apache-2.0).
 Kaçınılan: Ultralytics YOLO (AGPL-3.0 — sunucuda çalıştırmak bile kaynak
 açma yükümlülüğü doğurur), OpenPose (ticari ücretli), SORT/DeepSORT (GPL-3.0).
+
+## Yapay zeka araçları (güvenli yol)
+
+```bash
+python egitim.py olc ../docs/video        # "en iyi an" ölçümleri (ısı korumalı, önbellekli)
+python egitim.py egit etiketler.csv       # eğit; kural motorundan iyiyse kaydeder (--deneme: sahte etiket)
+python gemma_kayit.py kayit.json "soru"   # Gemma kayıttan okur; uydurma sayı / tahmin cümlesi reddedilir
+python takip.py video.mp4 0.42 0.55       # dokun-takip: yüz tanıma yok, sadece kutu konumu → odak_x
+python test_ai.py                         # testler (Ollama gerekmez)
+```
+Kurulum: `py -3.12 -m venv .venv` → `.venv/Scripts/python -m pip install -r requirements.txt`

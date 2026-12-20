@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { SPORTS_CATALOG, STANDART_TEST, VIDEO_OLCUM } from '../data/sportsCatalog.js';
-import { AILE_PROFILI, bransDegerlendir, gelisimSkoru, MIN_KAPSAMA } from './bransDegerlendirme.js';
+import { AILE_PROFILI, bransDegerlendir, degisimYuzdesi, gelisimSkoru, MIN_KAPSAMA, yuzdelikDilimi } from './bransDegerlendirme.js';
 
 const TESTLER = new Set(STANDART_TEST.alanlar.map((a) => a.key));
 const METRIKLER = new Set(VIDEO_OLCUM.alanlar.map((a) => a.key));
@@ -101,4 +101,20 @@ test('30 fps sıçrama yüksekliği puana girmez, 240 fps girer', () => {
 
 test('bilinmeyen branş hata döner', () => {
   assert.equal(bransDegerlendir(9999).ok, false);
+});
+
+test('degisimYuzdesi: artış, düşük-iyi yön, geçersiz', () => {
+  assert.equal(degisimYuzdesi(48, 52), 8.3);
+  assert.equal(degisimYuzdesi(10, 9, 'dusuk'), 10);
+  assert.equal(degisimYuzdesi(0, 5), null);
+  assert.equal(degisimYuzdesi(undefined, 5), null);
+});
+
+test('yuzdelikDilimi: üst dilim yazılır, alt yarı etiketlenmez', () => {
+  assert.equal(yuzdelikDilimi(82), 'ilk %20');
+  assert.equal(yuzdelikDilimi(97), 'ilk %5');
+  assert.equal(yuzdelikDilimi(55), 'ilk %45');
+  assert.equal(yuzdelikDilimi(50), null);
+  assert.equal(yuzdelikDilimi(30), null);
+  assert.equal(yuzdelikDilimi(120), null);
 });

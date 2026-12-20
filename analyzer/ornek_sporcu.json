@@ -1,0 +1,14 @@
+{
+  "_not": "KURGUSAL örnek kayıt (video serisi karakteri), gerçek sporcu değil.",
+  "ad": "Eyüp",
+  "brans": "Voleybol",
+  "sehir": "İstanbul",
+  "donem": "Kasım–Aralık 2026",
+  "video_sayisi": 12,
+  "olcumler": [
+    {"ad": "Dikey sıçrama", "once": 48, "simdi": 52, "birim": "cm", "degisim_yuzde": 8.3},
+    {"ad": "Zirve eklem hızı", "once": 2.4, "simdi": 2.6, "birim": "gövde boyu/sn", "degisim_yuzde": 8.3},
+    {"ad": "Şınav", "once": 25, "simdi": 31, "birim": "tekrar", "degisim_yuzde": 24}
+  ],
+  "standart_test_yuzdelik": {"dikey_sicrama": 82, "dilim": "ilk %20", "yas_bandi": "U16 erkek"}
+}

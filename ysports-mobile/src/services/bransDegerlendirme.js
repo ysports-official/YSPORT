@@ -90,6 +90,20 @@ export function gelisimSkoru(simdi, once, yon) {
   return Math.round(50 + 50 * Math.tanh(oran * 5));
 }
 
+/** Okunur gelişim: "%8,3 arttı" için yüzde değişim (1 ondalık). yon 'dusuk' ise düşüş iyileşmedir. */
+export function degisimYuzdesi(once, simdi, yon = 'yuksek') {
+  if (![once, simdi].every(Number.isFinite) || once === 0) return null;
+  const oran = ((simdi - once) / Math.abs(once)) * 100;
+  return Math.round((yon === 'dusuk' ? -oran : oran) * 10) / 10;
+}
+
+/** Norm yüzdeliği → "ilk %20" dilimi (5'lik basamağa yukarı yuvarlanır). Tahmin değil, ölçüm sırasıdır. */
+export function yuzdelikDilimi(p) {
+  if (!Number.isFinite(p) || p < 0 || p > 100) return null;
+  const ust = Math.min(100, Math.max(5, Math.ceil((100 - p) / 5) * 5));
+  return ust >= 50 ? null : `ilk %${ust}`;  // alt yarı için dilim yazılmaz (çocuğu etiketlememek için)
+}
+
 function agirlikliOrtalama(agirliklar, degerler) {
   let top = 0, w = 0;
   for (const [k, a] of Object.entries(agirliklar)) {
