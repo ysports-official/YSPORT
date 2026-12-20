@@ -47,6 +47,38 @@ def test_takip_dogru_kisiyi_izler():
         assert set(r) == {"kutular", "odak_x", "kayip_orani"}, "kimlik/biyometrik alan olmamalı"
 
 
+def test_etiket_oneri_denetimi():
+    from etiket_oneri import brans_esle, oneri_satiri
+    assert brans_esle("volebol") == "Voleybol" and brans_esle("YÜZME") == "Yüzme"
+    assert brans_esle("Koşu") == "Atletizm" and brans_esle("sprint") == "Atletizm"
+    assert brans_esle("uzay yürüyüşü") is None
+    # zirve kural motorundan (orta=3.0), branş Gemma'dan
+    r = oneri_satiri({"brans": "volebol", "guven": 0.8}, 3.0, 7.9, "eyup/s1.mp4")
+    assert (r["bas"], r["bit"], r["brans"], r["brans_ham"], r["onay"]) == (2.0, 4.0, "Voleybol", "volebol", "")
+    assert oneri_satiri({"brans": "uzay"}, 7.5, 7.9, "a")["bit"] == 7.9          # süreyi aşmaz
+    r = oneri_satiri(None, 0.4, 7.9, "a")                                            # Gemma yok
+    assert r["bas"] == 0.0 and r["brans"] == "" and r["guven"] == 0.0
+
+
+def test_onaysiz_oneri_egitime_girmez():
+    import csv, egitim, numpy as np
+    with tempfile.TemporaryDirectory() as d:
+        f = os.path.join(d, "e.csv")
+        with open(f, "w", encoding="utf-8", newline="") as h:
+            w = csv.writer(h); w.writerow(["video", "bas", "bit", "brans", "guven", "kaynak", "onay"])
+            w.writerow(["a.mp4", 1, 2, "Voleybol", 0.9, "gemma", ""])
+            w.writerow(["b.mp4", 1, 2, "Voleybol", 0.9, "gemma", "evet"])
+        eski = egitim.ONBELLEK
+        egitim.ONBELLEK = Path(d)
+        for ad in ("a.mp4", "b.mp4"):
+            np.savez_compressed(Path(d) / f"{ad}.npz", X=np.zeros((3, 10)), bas=np.arange(3.0), ad=ad)
+        try:
+            etiket, _ = egitim.yukle_etiketler(f, False)
+        finally:
+            egitim.ONBELLEK = eski
+        assert set(etiket) == {"b.mp4"}, etiket
+
+
 if __name__ == "__main__":
     for ad, f in list(globals().items()):
         if ad.startswith("test_"):

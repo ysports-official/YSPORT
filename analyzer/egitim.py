@@ -4,6 +4,7 @@ Y SPORTS — "en iyi an" modeli: ölçüm çıkar → eğit → altın sette kur
     python egitim.py olc  ../docs/video            # klasördeki videolardan ölçüm çıkar (önbellekli)
     python egitim.py egit etiketler.csv            # eğit + değerlendir; kuraldan iyiyse model kaydedilir
     python egitim.py egit --deneme                 # etiket yokken hattı sınamak için sahte etiketle
+    python egitim.py egit etiketler_oneri.csv      # Gemma önerileri: yalnızca onay=evet satırlar kullanılır
 
 etiketler.csv (hocaların doldurduğu):  video,bas,bit,brans
     eyup/s1.mp4,3.2,5.5,Voleybol        (video yolu video köküne göre, saniye cinsinden en iyi an)
@@ -161,6 +162,8 @@ def yukle_etiketler(dosya, deneme):
     etiket = {}
     with open(dosya, encoding="utf-8") as fh:
         for r in csv.DictReader(fh):
+            if "onay" in r and (r["onay"] or "").strip().lower() != "evet":
+                continue  # Gemma önerisi hoca onayı almadan eğitime girmez
             ad = r["video"].replace("\\", "/")
             if ad in veriler:
                 etiket[ad] = (*veriler[ad], float(r["bas"]), float(r["bit"]))
