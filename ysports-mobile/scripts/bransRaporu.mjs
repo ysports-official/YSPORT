@@ -1,0 +1,13 @@
+import { SPORTS_CATALOG, STANDART_TEST, VIDEO_OLCUM } from '../src/data/sportsCatalog.js';
+import { AILE_PROFILI } from '../src/services/bransDegerlendirme.js';
+import { writeFileSync } from 'node:fs';
+const ad = Object.fromEntries([...STANDART_TEST.alanlar, ...VIDEO_OLCUM.alanlar].map((a) => [a.key, a.label]));
+const yz = (o) => Object.entries(o).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${ad[k] || k} %${Math.round(v * 100)}`).join(', ') || '—';
+let md = `# Branş bazında başarı değerlendirmesi (75 branş)\n\nÜretildi: \`node scripts/bransRaporu.mjs\` · Kaynak: \`src/services/bransDegerlendirme.js\`\n\n`;
+md += `Puan = branş sonucu gelişimi + ortak fiziksel test norm yüzdeliği + video AI gelişimi (aileye göre ağırlıklı). Branş sonucu ve video yalnızca sporcunun **kendi geçmişiyle** karşılaştırılır; yetenek/gelecek tahmini yapılmaz (KVKK Aydınlatma m.8.2). Verinin yarısından azı varsa puan verilmez.\n\n## Aileler\n\n| Aile | Branş / Test / Video | Öne çıkan testler | Video metrikleri | Gerekçe |\n|---|---|---|---|---|\n`;
+for (const [a, p] of Object.entries(AILE_PROFILI)) md += `| ${a} | %${p.katman.brans * 100} / %${p.katman.standart * 100} / %${p.katman.video * 100} | ${yz(p.test)} | ${yz(p.video)} | ${p.neden} |\n`;
+md += `\n## 75 branş\n\n| # | Branş | Aile | Branş sonucu alanları (yön) | Güven |\n|---|---|---|---|---|\n`;
+for (const s of SPORTS_CATALOG) md += `| ${s.id} | ${s.name} | ${s.aile} | ${s.alanlar.map((x) => `${x.label} (${x.yon})`).join(', ')} | ${s.guven} |\n`;
+md += `\n## Katalogda düzeltilmesi önerilen aile atamaları\n\n- **Buz Hokeyi**: \`zaman\` → \`takim\` olmalı (takım sporu).\n- **Buz Pateni**: artistik patinaj \`hakem\`, sürat pateni \`zaman\`; ikiye ayrılmalı.\n- **Kızak / Kayak**: \`zaman\` doğru; Snowboard \`hakem\` doğru.\n\n(Katalog \`data/build_catalog.py\` ile üretiliyor; bu değişiklik oradan yapılmalı.)\n`;
+writeFileSync(new URL('../../docs/BRANS_DEGERLENDIRME.md', import.meta.url), md);
+console.log('yazıldı', SPORTS_CATALOG.length, 'branş');

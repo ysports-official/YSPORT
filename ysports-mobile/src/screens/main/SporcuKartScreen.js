@@ -67,7 +67,7 @@ export default function SporcuKartScreen({ route, navigation }) {
       yeni[ag] = r.kullanici;
     }
     try {
-      await setDoc(doc(db, 'sporcular', uid), { sosyal: yeni, updatedAt: serverTimestamp() }, { merge: true });
+      await setDoc(doc(db, 'sporcular', uid), { sosyal: yeni, sosyalVar: Object.values(yeni).some(Boolean), updatedAt: serverTimestamp() }, { merge: true });
       setDuzenle(false); setTaslak({});
     } catch (e) { Alert.alert('Kaydedilemedi', e.message); }
   };

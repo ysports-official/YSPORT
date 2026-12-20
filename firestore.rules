@@ -47,12 +47,19 @@ service cloud.firestore {
     }
 
     // Kurum kendi profilini düzenleyebilir ama KENDİNİ ONAYLAYAMAZ.
-    function kurumYazar(uid) {
-      return isAdmin() || (isSelf(uid) && (
-        resource == null
-          ? request.resource.data.get('onayli', false) == false
-          : !request.resource.data.diff(resource.data).affectedKeys().hasAny(['onayli', 'onaylayan', 'onayTarihi'])
-      ));
+    // 20 Ara 2026: eski hâli (resource == null ? ... : diff) canlı testte
+    // DELİNDİ — onaysız kulüp kendine onayli:true yazabildi. Artık oluşturma
+    // ve güncelleme ayrı fonksiyon; onay alanları açık eşitlikle kilitli.
+    function kurumOlusturur(uid) {
+      return isAdmin() || (isSelf(uid)
+        && request.resource.data.get('onayli', false) == false
+        && !request.resource.data.keys().hasAny(['onaylayan', 'onayTarihi']));
+    }
+    function kurumGunceller(uid) {
+      return isAdmin() || (isSelf(uid)
+        && request.resource.data.get('onayli', false) == resource.data.get('onayli', false)
+        && request.resource.data.get('onaylayan', null) == resource.data.get('onaylayan', null)
+        && request.resource.data.get('onayTarihi', null) == resource.data.get('onayTarihi', null));
     }
 
     // Kullanıcının kendi users kaydındaki rolü
@@ -65,7 +72,7 @@ service cloud.firestore {
     // Aksi halde sporcu kendi piyasa değerini elle yükseltebilirdi.
     function dogrulanmisAlanlar() {
       return ['sgdScore', 'sgdTestSayisi', 'sgdBant', 'sgdGuncelleme', 'sgdDogrulayan',
-              'kocPuani', 'kocNotu', 'kocDegerlendiren', 'piyasaBandi', 'sosyalDogrulama'];
+              'kocPuani', 'kocNotu', 'kocDegerlendiren', 'piyasaBandi', 'sosyalDogrulama', 'sosyalTakipci', 'sosyalSupheli', 'sosyalKontrolMs'];
     }
 
     // ─── users ──────────────────────────────────────────────────────────
@@ -280,7 +287,8 @@ service cloud.firestore {
     match /kulupler/{uid} {
       allow get:    if isAuth();           // kulüp adı herkese görünür
       allow list:   if isAuth();
-      allow create, update: if kurumYazar(uid);
+      allow create: if kurumOlusturur(uid);
+      allow update: if kurumGunceller(uid);
       allow delete: if isSelf(uid) || isAdmin();
       match /{sub=**} {
         allow read:  if isSelf(uid);
@@ -291,7 +299,8 @@ service cloud.firestore {
     match /federasyonlar/{uid} {
       allow get:    if isAuth();
       allow list:   if isAuth();
-      allow create, update: if kurumYazar(uid);
+      allow create: if kurumOlusturur(uid);
+      allow update: if kurumGunceller(uid);
       allow delete: if isSelf(uid) || isAdmin();
       match /{sub=**} {
         allow read:  if isSelf(uid);
@@ -302,7 +311,8 @@ service cloud.firestore {
     match /ilTemsilcileri/{uid} {
       allow get:    if isSelf(uid) || isStaff() || isAdmin();
       allow list:   if isStaff() || isAdmin();
-      allow create, update: if kurumYazar(uid);
+      allow create: if kurumOlusturur(uid);
+      allow update: if kurumGunceller(uid);
       allow delete: if isSelf(uid) || isAdmin();
       match /{sub=**} {
         allow read:  if isSelf(uid);
