@@ -1,8 +1,426 @@
 rules_version = '2';
+
+// ═══════════════════════════════════════════════════════════════════════════
+// Y SPORTS — Firestore Güvenlik Kuralları
+// 3 Ağustos 2026
+//
+// ÖNCEKİ DURUM (tehlikeli):
+//   match /{document=**} { allow read, write: if request.auth != null; }
+//
+// Yani giriş yapan HERKES her şeyi okuyup yazabiliyordu:
+//   • 18 yaş altı sporcuların profilleri herkese açıktı
+//   • Bir kullanıcı kendi kaydına consentStatus:'approved' yazıp veli onayını
+//     kendisi verebiliyordu
+//   • Herkes başkasının profilini, sözleşmesini, ölçümünü değiştirebiliyordu
+//
+// TASARIM İLKESİ: varsayılan REDDET, gereken en dar izni aç.
+// ═══════════════════════════════════════════════════════════════════════════
+
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    // ─── Yardımcılar ────────────────────────────────────────────────────
+    function isAuth() { return request.auth != null; }
+    function isSelf(uid) { return isAuth() && request.auth.uid == uid; }
+
+    // Yönetici: KM'deki desen — admins/{uid} belgesi VARSA yönetici.
+    // Yetki uygulamadan verilemez, yalnızca konsoldan bu kayıt açılır.
+    function isAdmin() {
+      return isAuth() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    // Kurum hesapları: kendi kapsamındaki sporcuları görebilmeli
+    //
+    // ⚠️ 7 Kas 2026 GÜVENLİK DÜZELTMESİ: eskiden belgenin VAR OLMASI yetiyordu.
+    // Kurum belgesini kişi kendisi açabildiği için herkes kendini il temsilcisi
+    // yapıp 18 yaş altı profilleri okuyabiliyor, sporcu kayıtlarını
+    // değiştirebiliyordu. Artık yalnızca YÖNETİCİNİN onayladığı (onayli==true)
+    // kurum yetkili. `onayli` alanını yalnızca yönetici yazabilir (kurumYazar).
+    function onayliKurum(kol) {
+      let yol = /databases/$(database)/documents/$(kol)/$(request.auth.uid);
+      return exists(yol) && get(yol).data.get('onayli', false) == true;
+    }
+    function isStaff() {
+      return isAuth() && (
+        onayliKurum('kulupler') || onayliKurum('federasyonlar') || onayliKurum('ilTemsilcileri')
+      );
+    }
+
+    // Kurum kendi profilini düzenleyebilir ama KENDİNİ ONAYLAYAMAZ.
+    // 20 Ara 2026: eski hâli (resource == null ? ... : diff) canlı testte
+    // DELİNDİ — onaysız kulüp kendine onayli:true yazabildi. Artık oluşturma
+    // ve güncelleme ayrı fonksiyon; onay alanları açık eşitlikle kilitli.
+    function kurumOlusturur(uid) {
+      return isAdmin() || (isSelf(uid)
+        && request.resource.data.get('onayli', false) == false
+        && !request.resource.data.keys().hasAny(['onaylayan', 'onayTarihi']));
+    }
+    function kurumGunceller(uid) {
+      return isAdmin() || (isSelf(uid)
+        && request.resource.data.get('onayli', false) == resource.data.get('onayli', false)
+        && request.resource.data.get('onaylayan', null) == resource.data.get('onaylayan', null)
+        && request.resource.data.get('onayTarihi', null) == resource.data.get('onayTarihi', null));
+    }
+
+    // Kullanıcının kendi users kaydındaki rolü
+    function rolu(uid) {
+      return get(/databases/$(database)/documents/users/$(uid)).data.get('role', '');
+    }
+
+    // Sporcu kaydında DOĞRULANMIŞ değer alanları — sporcu kendisi yazamaz,
+    // yalnızca onaylı kurum (il temsilcisi/koç) veya yönetici yazar.
+    // Aksi halde sporcu kendi piyasa değerini elle yükseltebilirdi.
+    function dogrulanmisAlanlar() {
+      return ['sgdScore', 'sgdTestSayisi', 'sgdBant', 'sgdGuncelleme', 'sgdDogrulayan',
+              'kocPuani', 'kocNotu', 'kocDegerlendiren', 'piyasaBandi', 'sosyalDogrulama', 'sosyalTakipci', 'sosyalSupheli', 'sosyalKontrolMs'];
+    }
+
+    // ─── users ──────────────────────────────────────────────────────────
+    // Kimse başkasının hesap kaydını okuyamaz/yazamaz.
+    // Veli onayı da BURADAN verilemez: veli başkasının kaydına yazamaz,
+    // onayı parentalConsents'e yazar; çocuğun uygulaması onu görüp KENDİ
+    // kaydını günceller (kendi kaydı olduğu için izinli).
+    match /users/{uid} {
+      allow get:    if isSelf(uid);
+      allow list:   if false;              // e-posta ile arama YASAK
+      // Rol kayıtta seçilir ve SONRA DEĞİŞTİRİLEMEZ (izleyici kendini sporcu
+      // yapıp video yükleyemesin). Yönetici yetkisi rolden DEĞİL admins/'ten gelir.
+      allow create: if isSelf(uid)
+                    && request.resource.data.get('role', '') in ['sporcu', 'izleyici', 'kulup', 'federasyon', 'temsilci', 'admin'];
+      allow update: if isSelf(uid)
+                    && request.resource.data.get('role', '') == resource.data.get('role', '');
+      allow delete: if isSelf(uid);
+    }
+
+    // ─── sporcular ──────────────────────────────────────────────────────
+    // Halka açık keşif (ScoutFeed, Athletes, SportDetail) yalnızca
+    // visibility=='public' olanları görür. 18 yaş altı hesaplar
+    // 'restricted' açıldığı için buraya DÜŞMEZ.
+    match /sporcular/{uid} {
+      allow get:    if isSelf(uid) || isStaff() || resource.data.visibility == 'public';
+
+      // ⚠️ BURASI BİR ÇOCUK GÜVENLİĞİ KURALIDIR — gevşetilmemeli.
+      //
+      // Eskiden yalnızca `isAuth() && request.query.limit <= 100` vardı:
+      // `get` görünürlüğü denetlerken `list` DENETLEMİYORDU. Giriş yapmış
+      // herhangi bir kullanıcı limiti 100'de tutarak koleksiyonu tarayıp
+      // 'restricted' işaretli 18 YAŞ ALTI PROFİLLERİ de listeleyebiliyordu.
+      // Sözleşme m.8.1, KVKK metni m.7.2 ve gizlilik politikası "küçüklerin
+      // profili varsayılan kısıtlı görünürlüktedir" diyor — kural bunu
+      // söylediğimiz gibi zorlamıyordu. Videolarda aynı hata yapılmamıştı
+      // (aşağıdaki koleksiyon grubu kuralı doğru yazılmış).
+      //
+      // Bu şart aynı zamanda İSTEMCİYİ ZORLAR: Firestore, kuralda geçen
+      // `visibility` şartını sorguda görmezse `list`i tümden reddeder. Yani
+      // süzgeci unutan bir ekran sessizce fazla veri çekemez, hata verir.
+      // Tüm halka açık ekranlar (Keşfet, Yetenek Avı, Piyasa, Spor Detay,
+      // Sporcular) bu süzgeci zaten kullanıyor; kurum panelleri isStaff()
+      // üzerinden geçtiği için etkilenmez.
+      allow list:   if isStaff() ||
+                       (isAuth()
+                        && request.query.limit <= 100
+                        && resource.data.visibility == 'public');
+      // Yalnızca sporcu rolü sporcu kaydı açabilir ve doğrulanmış alanları
+      // kendisi dolduramaz.
+      allow create: if isSelf(uid) && rolu(uid) == 'sporcu'
+                    && !request.resource.data.keys().hasAny(dogrulanmisAlanlar());
+      // Kurum, 18 altı profili herkese açamaz / onay durumunu değiştiremez.
+      allow update: if isAdmin() ||
+                    (isStaff() && !request.resource.data.diff(resource.data).affectedKeys()
+                        .hasAny(['visibility', 'consentStatus', 'isMinor', 'birthDate'])) ||
+                    (isSelf(uid) && !request.resource.data.diff(resource.data).affectedKeys().hasAny(dogrulanmisAlanlar()));
+      allow delete: if isSelf(uid);
+
+      // Performans ölçümleri — sporcunun kendisi ve kurum hesapları
+      match /performans/{docId} {
+        allow read:  if isSelf(uid) || isStaff();
+        allow write: if isSelf(uid);
+      }
+
+      // Videolar — sahibi ve kurumlar her şeyi görür.
+      // Halka açık Keşfet akışı AŞAĞIDAKİ koleksiyon grubu kuralından geçer.
+      match /videolar/{vid} {
+        allow read:  if isSelf(uid) || isStaff() || isAdmin() || resource.data.visibility == 'public';
+        // KEŞFET KURALI: yalnızca SPORCU rolü video paylaşır. İzleyici,
+        // kulüp, sponsor vb. hesaplar izler ama yükleyemez.
+        allow create: if isSelf(uid) && rolu(uid) == 'sporcu';
+        allow delete: if isSelf(uid);
+        // Yönetici YALNIZCA inceleme alanlarını değiştirebilir — videonun
+        // kendisine, adresine veya görünürlüğüne dokunamaz.
+        allow update: if isSelf(uid) ||
+          (isAdmin() && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['reviewStatus', 'reviewedBy', 'reviewedAt']));
+      }
+      // Sosyal medya gönderileri — sporcunun bildirdiği Instagram/TikTok
+      // bağlantıları. Yönetici inceler; videolardaki desenin aynısı.
+      match /sosyalGonderiler/{gid} {
+        allow read:   if isSelf(uid) || isStaff() || isAdmin();
+        allow create: if isSelf(uid)
+                      && request.resource.data.reviewStatus == 'pending';
+        allow delete: if isSelf(uid);
+        // Sporcu KENDİ gönderisini onaylayamaz — yalnızca yönetici
+        // inceleme alanlarına dokunabilir, bağlantıyı DEĞİŞTİREMEZ.
+        allow update: if isAdmin() && request.resource.data.diff(resource.data)
+                        .affectedKeys().hasOnly(['reviewStatus', 'reviewedBy', 'reviewedAt']);
+      }
+
+      // ⚠️ Kurallar VEYA ile birleşir: bu genel blok videolar/ ve
+      // sosyalGonderiler/ yollarına da uyar. Dışlanmazsa yukarıdaki "yalnızca
+      // sporcu yükler" ve "sporcu kendi gönderisini onaylayamaz" kuralları
+      // buradan delinirdi.
+      match /{alt}/{rest=**} {   // en az 1 alt parça: belgenin kendisine UYMAZ
+        allow read:  if isSelf(uid) || isStaff();
+        allow write: if isSelf(uid) && !(alt in ['videolar', 'sosyalGonderiler']);
+      }
+    }
+
+    // ─── sosyalGonderiler (KOLEKSİYON GRUBU) — yönetici kuyruğu ─────────
+    // Yukarıdaki alt koleksiyon kuralı collectionGroup sorgusuna BAKMAZ;
+    // videolar'da olduğu gibi ayrı yazılmak zorunda.
+    // Yalnızca yönetici: bu bağlantılar halka açık bir akış beslemiyor.
+    match /{path=**}/sosyalGonderiler/{gid} {
+      allow read: if isAdmin();
+    }
+
+    // ─── videolar (KOLEKSİYON GRUBU) — Keşfet akışı ─────────────────────
+    // collectionGroup('videolar') sorgusu YUKARIDAKİ alt koleksiyon kuralına
+    // DEĞİL, buraya bakar. Ayrı yazılmazsa Keşfet izin hatası verir.
+    //
+    // Yalnızca visibility=='public'. 18 yaş altı sporcuların videoları
+    // 'restricted' yüklenir (VideoService.js) — yani buraya düşmez.
+    // İstemciye güvenmiyoruz: sunucu da aynı şartı arıyor.
+    match /{path=**}/videolar/{vid} {
+      // Yönetici inceleme kuyruğu için TÜM videoları görebilmeli (gizli olanlar
+      // da denetlenmeli); herkes yalnızca herkese açık olanları görür.
+      allow read: if isAdmin() || (isAuth() && resource.data.visibility == 'public');
+    }
+
+    // ─── admins ─────────────────────────────────────────────────────────
+    // Kayıt YALNIZCA konsoldan açılır. Uygulama kendine yönetici yapamaz.
+    match /admins/{uid} {
+      allow get:   if isSelf(uid) || isAdmin();
+      allow list:  if isAdmin();
+      allow write: if false;
+    }
+
+    // ─── bildirimler ────────────────────────────────────────────────────
+    // "yeni video paylaşıldı" akışı. Herkes okur; yalnızca kendi adına yazılır.
+    // Silme kapalı: bildirim geçmişi push açıldığında kaynak olacak.
+    match /bildirimler/{id} {
+      allow read:   if isAuth();
+      allow create: if isAuth() && request.resource.data.sporcuUid == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    // ─── parentalConsents ───────────────────────────────────────────────
+    // DOKÜMAN KİMLİĞİ = 8 karakterlik onay anahtarı (31^8 ≈ 8.5x10^11).
+    //
+    // GÜVENLİĞİN DAYANDIĞI NOKTA: `list` KAPALI. Yani koleksiyon
+    // taranamaz; yalnızca anahtarı BİLEN kişi tek bir dokümana erişebilir.
+    // Anahtar tahmin edilemez, e-posta ikinci doğrulama katmanıdır.
+    //
+    // Veli anonim oturumla gelir; bu yüzden get/update auth yeterlidir.
+    // SÜRE KURALLARI — tek kaynak consentRules.js:
+    //   JETON_GECERLILIK_SAAT = 72   → expiresAt alanı, SUNUCU saatiyle denetlenir
+    //   CAYMA_SURESI_SAAT     = 24   → onaydan sonra gerekçesiz geri alma penceresi
+    // Bu iki sayı orada değişirse BURASI DA değişmeli.
+    match /parentalConsents/{token} {
+      // Onay anahtarı hâlâ geçerli mi? expiresAt YOKSA geçersiz sayılır —
+      // süresiz jeton bırakmaktansa yeniden anahtar ürettirmek doğrudur.
+      // (İstemci expiresAt'ı ileri atabilir ama bu yalnızca KENDİ hesabını
+      //  etkiler; başkasının jetonunu uzatamaz, çünkü create tek seferliktir.)
+      function jetonGecerli() {
+        return 'expiresAt' in resource.data
+            && request.time < resource.data.expiresAt;
+      }
+
+      // Kanıt kaydı: onay anında YAZILIR, sonra DEĞİŞTİRİLEMEZ.
+      function kanitYazildi() {
+        return 'consentProof' in request.resource.data
+            && 'jetonKimligi'   in request.resource.data.consentProof
+            && 'metinSurumleri' in request.resource.data.consentProof
+            && 'onayZamani'     in request.resource.data.consentProof
+            && request.resource.data.consentProof.jetonKimligi == token;
+      }
+      function kanitDegismedi() {
+        return !('consentProof' in resource.data)
+            || request.resource.data.consentProof == resource.data.consentProof;
+      }
+
+      // 1) ONAY: yalnızca pending → approved, SÜRESİ DOLMAMIŞ jetonla ve
+      //    kanıt kaydı YAZILARAK. Kanıtsız onay kabul edilmez.
+      function onayVerme() {
+        return resource.data.status == 'pending'
+            && request.resource.data.status == 'approved'
+            && request.resource.data.uid == resource.data.uid
+            && jetonGecerli()
+            && kanitYazildi();
+      }
+
+      // 2) CAYMA: approved → revoked, onaydan sonraki 24 saat içinde.
+      //    Kanıt kaydına DOKUNULAMAZ — onayın verilmiş olduğu gerçeği silinmez,
+      //    yalnızca durumu 'revoked' olur.
+      function cayma() {
+        return resource.data.status == 'approved'
+            && request.resource.data.status == 'revoked'
+            && request.resource.data.uid == resource.data.uid
+            && 'approvedAt' in resource.data
+            && request.time < resource.data.approvedAt + duration.value(24, 'h')
+            && kanitDegismedi();
+      }
+
+      allow get:    if isAuth();
+      allow list:   if false;              // ← koleksiyon taraması YASAK
+      // Kayıt sırasında sporcu oluşturur. Son kullanma tarihi ZORUNLU,
+      // kanıt alanı oluşturma anında YASAK (kanıt yalnızca onayla doğar).
+      allow create: if isAuth()
+                    && request.resource.data.status == 'pending'
+                    && 'expiresAt' in request.resource.data
+                    && !('consentProof' in request.resource.data);
+      // Başka hiçbir güncelleme yolu yok: onaylanmış kayıt 24 saat sonra
+      // dondurulur, silinemez.
+      allow update: if isAuth() && (onayVerme() || cayma());
+      allow delete: if false;
+    }
+
+    // ─── kurum hesapları ────────────────────────────────────────────────
+    match /kulupler/{uid} {
+      allow get:    if isAuth();           // kulüp adı herkese görünür
+      allow list:   if isAuth();
+      allow create: if kurumOlusturur(uid);
+      allow update: if kurumGunceller(uid);
+      allow delete: if isSelf(uid) || isAdmin();
+      // 20 Ara 2026: '{sub=**}' rules v2'de SIFIR parçayla da eşleşir → kurum
+      // belgesinin kendisine "isSelf yazar" izni veriyor, onayli delinmişti.
+      match /{alt}/{rest=**} {
+        allow read:  if isSelf(uid);
+        allow write: if isSelf(uid);
+      }
+    }
+
+    match /federasyonlar/{uid} {
+      allow get:    if isAuth();
+      allow list:   if isAuth();
+      allow create: if kurumOlusturur(uid);
+      allow update: if kurumGunceller(uid);
+      allow delete: if isSelf(uid) || isAdmin();
+      // 20 Ara 2026: '{sub=**}' rules v2'de SIFIR parçayla da eşleşir → kurum
+      // belgesinin kendisine "isSelf yazar" izni veriyor, onayli delinmişti.
+      match /{alt}/{rest=**} {
+        allow read:  if isSelf(uid);
+        allow write: if isSelf(uid);
+      }
+    }
+
+    match /ilTemsilcileri/{uid} {
+      allow get:    if isSelf(uid) || isStaff() || isAdmin();
+      allow list:   if isStaff() || isAdmin();
+      allow create: if kurumOlusturur(uid);
+      allow update: if kurumGunceller(uid);
+      allow delete: if isSelf(uid) || isAdmin();
+      // 20 Ara 2026: '{sub=**}' rules v2'de SIFIR parçayla da eşleşir → kurum
+      // belgesinin kendisine "isSelf yazar" izni veriyor, onayli delinmişti.
+      match /{alt}/{rest=**} {
+        allow read:  if isSelf(uid);
+        allow write: if isSelf(uid);
+      }
+    }
+
+    // ─── matches (scout ↔ sporcu eşleşmesi) ─────────────────────────────
+    // DİKKAT: burası CANLI MAÇ değil. Canlı yayınlar `liveEvents`'te.
+    // Eşleşme kaydını yalnızca tarafları görür.
+    match /matches/{matchId} {
+      allow get:    if isAuth() && (resource.data.scoutId == request.auth.uid
+                                 || resource.data.athleteId == request.auth.uid);
+      allow list:   if isAuth() && (resource.data.scoutId == request.auth.uid
+                                 || resource.data.athleteId == request.auth.uid);
+      allow create: if isAuth() && request.resource.data.scoutId == request.auth.uid;
+      allow update: if isAuth() && (resource.data.scoutId == request.auth.uid
+                                 || resource.data.athleteId == request.auth.uid);
+      // HESAP SİLME: sporcu da kendi eşleşmesini silebilmeli. Eşleşme kaydı
+      // sporcunun ADINI ve ŞEHRİNİ taşıyor; yalnızca gözlemci silebilseydi
+      // hesap kapandıktan sonra bu kişisel veri ortada kalırdı (KVKK m.7).
+      allow delete: if isAuth() && (resource.data.scoutId == request.auth.uid
+                                 || resource.data.athleteId == request.auth.uid);
+    }
+
+    // ─── sikayetler (içerik moderasyonu) ────────────────────────────────
+    // Google Play kullanıcı türetimli içerik politikası: her açık akışta
+    // şikâyet ve engelleme yolu bulunmak zorunda.
+    //
+    // OKUMA YALNIZCA YÖNETİCİDE — şikâyet edenin kimliği hedefe SIZMAMALI.
+    // Şikâyet eden kişi kendi kaydını bile geri okuyamaz; okuyabilseydi
+    // `list` açmak gerekirdi ve o da tüm kuyruğu görünür kılardı.
+    //
+    // Kayıt DEĞİŞTİRİLEMEZ: şikâyet eden sonradan sebebi değiştirip
+    // incelemeyi yanıltamaz. Yalnızca yönetici `durum` alanını ilerletir.
+    match /sikayetler/{id} {
+      allow get, list: if isAdmin();
+      allow create: if isAuth()
+                    && request.resource.data.bildirenUid == request.auth.uid
+                    && request.resource.data.durum == 'pending'
+                    && request.resource.data.hedefTur in ['video', 'sporcu'];
+      allow update: if isAdmin() && request.resource.data.diff(resource.data)
+                      .affectedKeys().hasOnly(['durum', 'inceleyen', 'incelendiAt', 'karar']);
+      allow delete: if false;
+    }
+
+    // ─── liveEvents ─────────────────────────────────────────────────────
+    // Yayın verisi yalnızca konsoldan/sunucudan yazılır.
+    match /liveEvents/{id} {
+      allow read:  if isAuth();
+      allow write: if false;
+    }
+
+    // ─── sozlesmeler ────────────────────────────────────────────────────
+    match /sozlesmeler/{id} {
+      allow get:    if isAuth() && (resource.data.athleteId == request.auth.uid
+                                 || resource.data.clubId == request.auth.uid
+                                 || isStaff());
+      // 20 Ara 2026: eskiden list herkese açıktı (tüm sözleşmeler okunabiliyordu)
+      allow list:   if isStaff() || (isAuth() && (resource.data.athleteId == request.auth.uid
+                                               || resource.data.clubId == request.auth.uid));
+      allow create: if isStaff();
+      allow update: if isStaff();
+      allow delete: if false;
+    }
+
+    // ─── duyurular / haberler ───────────────────────────────────────────
+    match /duyurular/{id} {
+      allow read:  if isAuth();
+      allow write: if isStaff();
+    }
+    match /haberler/{id} {
+      allow read:  if isAuth();
+      allow write: if false;               // içerik konsoldan girilir
+    }
+
+    // ─── lisanslar / pendingAthletes / sponsorTeklifleri ────────────────
+    match /lisanslar/{id} {
+      allow read:  if isAuth();
+      allow write: if isStaff();
+    }
+    match /pendingAthletes/{id} {
+      allow read:  if isStaff();
+      allow create: if isAuth() && request.resource.data.get('uid', request.auth.uid) == request.auth.uid;
+      allow update, delete: if isStaff();
+    }
+    match /sponsorTeklifleri/{id} {
+      allow get:    if isAuth() && (resource.data.athleteId == request.auth.uid || isStaff());
+      allow list:   if isStaff() || (isAuth() && resource.data.athleteId == request.auth.uid);
+      allow create: if isStaff();
+      // Sporcu yalnızca yanıt verir; tutarı/sponsoru değiştiremez.
+      allow update: if isStaff() || (isAuth() && resource.data.athleteId == request.auth.uid
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['durum', 'yanitTarihi'])
+                    && request.resource.data.durum in ['kabul', 'red']);
+      allow delete: if isStaff();
+    }
+
+    // ─── VARSAYILAN: her şey kapalı ─────────────────────────────────────
+    // Yeni bir koleksiyon eklendiğinde kural yazılmadan çalışmaz.
+    // Bu bilinçlidir: unutulan koleksiyon açıkta kalmasın.
     match /{document=**} {
-      allow read, write: if request.auth != null;
+      allow read, write: if false;
     }
   }
 }

@@ -1,52 +1,82 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { renk } from '../../theme';
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet, StatusBar, Alert, ActivityIndicator, RefreshControl } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { supabase } from '../../services/SupabaseConfig';
+import { collection, query, where, orderBy, limit, getDocs } from 'firebase/firestore';
+import { db } from '../../services/FirebaseConfig';
+import { DESTEK_EPOSTA } from '../../data/iletisim';
+import { piyasaDegeri, bantMetni } from '../../services/piyasaDegeri';
 
-// ponytail: mock data — Supabase paused/hata verince göster
-const MOCK_ATHLETES = [
-  { id: 1, name: 'Ahmet Yılmaz',  sport: 'Boks',      sgd_score: 87, city: 'İstanbul', age: 22, verified: true,  color: '#e84545', trend: '+5%' },
-  { id: 2, name: 'Elif Kaya',     sport: 'Voleybol',   sgd_score: 79, city: 'Ankara',   age: 19, verified: true,  color: '#8b2fff', trend: '+12%' },
-  { id: 3, name: 'Mert Demir',    sport: 'Futbol',     sgd_score: 72, city: 'İzmir',    age: 25, verified: false, color: '#00b97a', trend: '-2%' },
-  { id: 4, name: 'Zeynep Arslan', sport: 'Atletizm',   sgd_score: 68, city: 'Bursa',    age: 20, verified: true,  color: '#1a4fff', trend: '+8%' },
-];
-const MOCK_PACKAGES = [
+/**
+ * 2 Ağu 2026 — SUPABASE KALDIRILDI.
+ * Supabase projesi (ubdsrjeewmzcpxrcqbif.supabase.co) SİLİNMİŞ; alan adı artık
+ * çözümlenmiyor (Non-existent domain). Ücretsiz katmanda proje 1 hafta hareketsizlikte
+ * duraklar, 90 gün sonra silinir. Bu ekran o günden beri kalıcı olarak sahte veri
+ * gösteriyordu — köşedeki 9 puntoluk "Demo" rozeti bunu yeterince belli etmiyordu.
+ *
+ * Sporcu listesi artık Firestore `sporcular` koleksiyonundan geliyor.
+ * Veri yoksa UYDURMA SPORCU GÖSTERİLMEZ — dürüst boş durum gösterilir.
+ * Gerekçe: bir kuruma/sponsora uydurma sporcu ve uydurma skor göstermek,
+ * o toplantıda kaybedilecek en pahalı şeydir.
+ */
+
+// Sponsorluk paketleri platformun KENDİ fiyat listesidir — uydurma veri değildir,
+// bu yüzden sabit kalabilir. Fiyat değişiminde burası güncellenir.
+const PACKAGES = [
   { id: 1, name: 'Başlangıç Sponsoru', price: '₺5.000/ay',  features: ['Logo', '3 Sporcu', 'Aylık Rapor'],                              sort_order: 1, color: '#1a4fff', active: true },
   { id: 2, name: 'Pro Sponsor',        price: '₺15.000/ay', features: ['Logo + Video', '10 Sporcu', 'Haftalık Rapor', 'AI Analiz'],       sort_order: 2, color: '#8b2fff', active: true },
   { id: 3, name: 'Elite Partner',      price: '₺40.000/ay', features: ['Tam Paket', 'Sınırsız Sporcu', 'Gerçek Zamanlı AI', 'Özel Danışman'], sort_order: 3, color: '#c9a227', active: true },
 ];
 
-export default function MarketScreen({ navigation }) {
+export default function MarketScreen({ navigation, route }) {
+  const role = route?.params?.role || 'sporcu';
   const [tab, setTab]           = useState('piyasa');
   const [athletes,  setAthletes]  = useState([]);
   const [packages,  setPackages]  = useState([]);
   const [loading,   setLoading]   = useState(true);
   const [refreshing, setRefreshing] = useState(false);
-  const [isDemo,    setIsDemo]    = useState(false);
+  const [err,       setErr]       = useState('');
+
+  const SPORT_COLORS = ['#1a4fff', '#8b2fff', '#00b97a', '#c9a227', '#e84545'];
 
   const fetchData = useCallback(async (silent = false) => {
     if (!silent) setLoading(true);
+    setErr('');
     try {
-      if (!supabase) throw new Error('no supabase');
-      const [athRes, pkgRes] = await Promise.all([
-        supabase.from('market_athletes').select('*').order('sgd_score', { ascending: false }),
-        supabase.from('sponsorship_packages').select('*').eq('active', true).order('sort_order'),
-      ]);
-
-      if (athRes.error) throw athRes.error;
-      if (pkgRes.error) throw pkgRes.error;
-
-      const aths = athRes.data || [];
-      const pkgs = pkgRes.data || [];
-      if (aths.length === 0 && pkgs.length === 0) throw new Error('empty');
-      setAthletes(aths);
-      setPackages(pkgs);
-      setIsDemo(false);
+      // Yalnızca profili herkese açık olan sporcular listelenir.
+      // 18 yaş altı hesaplar varsayılan 'restricted' olduğu için buraya DÜŞMEZ —
+      // veli onayı ve açık görünürlük izni verilmedikçe piyasada görünmezler.
+      const q = query(
+        collection(db, 'sporcular'),
+        where('visibility', '==', 'public'),
+        limit(50),
+      );
+      const snap = await getDocs(q);
+      const rows = snap.docs.map((d, i) => {
+        const v = d.data();
+        return {
+          id: d.id,
+          name: v.fullName || [v.ad, v.soyad].filter(Boolean).join(' ') || 'İsimsiz sporcu',
+          sport: v.sporDali || '—',
+          city: v.sehir || '—',
+          // Ölçüm yoksa skor UYDURULMAZ; null kalır ve arayüzde "—" gösterilir
+          sgd_score: typeof v.sgdScore === 'number' ? v.sgdScore : null,
+          trend: v.trend || null,
+          deger: piyasaDegeri({ sgd: v.sgdScore, gelisim: v.sgdGelisim, kocPuani: v.kocPuani }),
+          color: SPORT_COLORS[i % SPORT_COLORS.length],
+        };
+      });
+      // Piyasada YALNIZCA puanı il temsilcisince doğrulanmış sporcular yer alır;
+      // isimsiz/ölçümsüz "?" kartları sponsora gösterilmez. Değere göre sıralı.
+      setAthletes(rows.filter(r => r.deger && r.name !== 'İsimsiz sporcu')
+        .sort((a, b) => b.deger.puan - a.deger.puan));
+      setPackages(PACKAGES);
     } catch (e) {
-      console.warn('MarketScreen Supabase error — demo mod:', e.message);
-      setAthletes(MOCK_ATHLETES); // ponytail: fallback to mock
-      setPackages(MOCK_PACKAGES);
-      setIsDemo(true);
+      console.warn('MarketScreen fetch:', e.message);
+      // Hata durumunda SAHTE VERİ GÖSTERİLMEZ — hata dürüstçe söylenir.
+      setAthletes([]);
+      setPackages(PACKAGES);
+      setErr('Sporcu listesi yüklenemedi. İnternet bağlantını kontrol edip tekrar dene.');
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -62,7 +92,7 @@ export default function MarketScreen({ navigation }) {
       <SafeAreaView style={s.safe}>
         <StatusBar barStyle="light-content" backgroundColor="#090b11" />
         <View style={s.topbar}>
-          <Text style={s.title}>💰 Piyasa & Sponsorluk</Text>
+          <Text style={s.title}>💰 Piyasa</Text>
         </View>
         <View style={s.center}>
           <ActivityIndicator color="#1a4fff" size="large" />
@@ -76,15 +106,11 @@ export default function MarketScreen({ navigation }) {
     <SafeAreaView style={s.safe}>
       <StatusBar barStyle="light-content" backgroundColor="#090b11" />
       <View style={s.topbar}>
-        <Text style={s.title}>💰 Piyasa & Sponsorluk</Text>
-        {isDemo ? (
-          <View style={s.demoBadge}><Text style={s.demoText}>Demo</Text></View>
-        ) : (
-          <View style={s.liveIndicator}>
-            <View style={s.liveDot} />
-            <Text style={s.liveText}>Canlı</Text>
-          </View>
-        )}
+        <Text style={s.title}>💰 Piyasa</Text>
+        <View style={s.liveIndicator}>
+          <View style={s.liveDot} />
+          <Text style={s.liveText}>{athletes.length} sporcu</Text>
+        </View>
       </View>
 
       {/* Sub Tabs */}
@@ -104,9 +130,17 @@ export default function MarketScreen({ navigation }) {
         {tab === 'piyasa' ? (
           <>
             <Text style={s.sectionTitle}>GÜNCEL SGD PUANLARI</Text>
-            {athletes.length === 0 ? (
+            {err ? (
               <View style={s.emptyBox}>
-                <Text style={s.emptyText}>Henüz sporcu verisi yok.</Text>
+                <Text style={s.errText}>{err}</Text>
+              </View>
+            ) : athletes.length === 0 ? (
+              <View style={s.emptyBox}>
+                <Text style={s.emptyText}>Henüz doğrulanmış sporcu yok.</Text>
+                <Text style={s.emptyHint}>
+                  Piyasa değeri, il temsilcisi sporcunun ölçümlerini doğrulayınca oluşur.
+                  18 yaşından küçük sporcular, veli onayı olsa bile burada görünmez.
+                </Text>
               </View>
             ) : (
               athletes.map((a, i) => (
@@ -119,13 +153,21 @@ export default function MarketScreen({ navigation }) {
                   </View>
                   <View style={{ flex: 1, marginLeft: 12 }}>
                     <Text style={s.athleteName}>{a.name}</Text>
-                    <Text style={s.athleteSport}>{a.sport}</Text>
+                    <Text style={s.athleteSport}>{a.sport} · {a.city}</Text>
+                    <Text style={[s.athleteSport, { color: renk.uyari, marginTop: 2 }]}>{bantMetni(a.deger)}</Text>
                   </View>
                   <View style={{ alignItems: 'flex-end' }}>
-                    <Text style={[s.sgdScore, { color: a.color || '#1a4fff' }]}>{a.sgd_score}</Text>
-                    <Text style={[s.trend, { color: (a.trend || '+0%').startsWith('+') ? '#00b97a' : '#e84545' }]}>
-                      {a.trend || '+0%'}
+                    {/* Ölçüm yoksa uydurma skor gösterilmez */}
+                    <Text style={[s.sgdScore, { color: a.sgd_score == null ? '#2a3a5a' : (a.color || '#1a4fff') }]}>
+                      {a.sgd_score == null ? '—' : a.sgd_score}
                     </Text>
+                    {a.trend ? (
+                      <Text style={[s.trend, { color: a.trend.startsWith('+') ? '#00b97a' : '#e84545' }]}>
+                        {a.trend}
+                      </Text>
+                    ) : (
+                      <Text style={[s.trend, { color: '#2a3a5a' }]}>ölçüm yok</Text>
+                    )}
                   </View>
                 </View>
               ))
@@ -158,7 +200,15 @@ export default function MarketScreen({ navigation }) {
                       style={[s.pkgBtn, { backgroundColor: pkg.color || '#1a4fff' }]}
                       onPress={() => Alert.alert(
                         `${pkg.name} Paketi`,
-                        `Fiyat: ${pkg.price}\n\nBaşvuru için:\ninfo@ysports.com\n\nYakında online başvuru aktif olacak.`,
+                        // 4 Eyl 2026: burada elle yazılmış bir "info@" adresi
+                        // vardı ve O ADRES ÇALIŞMIYORDU — kurumsal alan adının
+                        // MX kaydı yok, yani e-posta ALAMIYOR. Sponsor
+                        // "başvurdum" sanıp cevap bekliyordu. Ağustos'ta aynı
+                        // hata destek adresinde bulunup `data/iletisim.js` tek
+                        // kaynağı açılmıştı; bu ekran onu kullanmamış.
+                        // (Adresler burada YAZILMIYOR: iletisim.test.mjs kodda
+                        //  geçen çalışmayan adresi yakalıyor, yorum da koddur.)
+                        `Fiyat: ${pkg.price}\n\nBaşvuru için:\n${DESTEK_EPOSTA}\n\nYakında online başvuru aktif olacak.`,
                         [{ text: 'Tamam' }]
                       )}
                     >
@@ -171,25 +221,27 @@ export default function MarketScreen({ navigation }) {
           </>
         )}
 
-        {/* Scout Feed Banner */}
-        <TouchableOpacity
+        {/* Scout Feed Banner — sadece kurum/admin */}
+        {role !== 'sporcu' && <TouchableOpacity
           style={s.scoutBanner}
           onPress={() => navigation.navigate('Scout')}
           activeOpacity={0.85}
         >
           <Text style={s.scoutBannerIcon}>🔍</Text>
           <View style={{ flex: 1, marginLeft: 12 }}>
-            <Text style={s.scoutBannerTitle}>Scout Feed</Text>
+            <Text style={s.scoutBannerTitle}>Yetenek Avı</Text>
             <Text style={s.scoutBannerSub}>Sporcuları kaydır, beğen, eşleş</Text>
           </View>
           <Text style={s.scoutBannerArrow}>›</Text>
-        </TouchableOpacity>
+        </TouchableOpacity>}
       </ScrollView>
     </SafeAreaView>
   );
 }
 
 const s = StyleSheet.create({
+  emptyHint: { color: '#4a6fa5', fontSize: 11.5, lineHeight: 17, textAlign: 'center', marginTop: 8 },
+  errText:   { color: '#e84545', fontSize: 13, textAlign: 'center', lineHeight: 19 },
   safe:          { flex: 1, backgroundColor: '#090b11' },
   center:        { flex: 1, justifyContent: 'center', alignItems: 'center', gap: 12 },
   loadingText:   { color: '#4a6fa5', fontSize: 13, marginTop: 8 },

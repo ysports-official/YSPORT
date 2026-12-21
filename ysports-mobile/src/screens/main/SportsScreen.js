@@ -27,7 +27,7 @@ const SPORTS = [
   { id: 22, icon: '⛷️', name: 'Kayak',             cat: 'Kış' },
   { id: 23, icon: '🏂', name: 'Snowboard',         cat: 'Kış' },
   { id: 24, icon: '🛷', name: 'Kızak',             cat: 'Kış' },
-  { id: 25, icon: '⛸️', name: 'Buz Pateni',        cat: 'Kış' },
+  { id: 25, icon: '⛸️', name: 'Buz Pateni (Sürat)', cat: 'Kış' },
   { id: 26, icon: '🏒', name: 'Buz Hokeyi',        cat: 'Kış' },
   { id: 27, icon: '🚣', name: 'Kürek',             cat: 'Su' },
   { id: 28, icon: '🏄', name: 'Sörf',              cat: 'Su' },
@@ -67,6 +67,23 @@ const SPORTS = [
   { id: 62, icon: '🏋️', name: 'Powerlifting',      cat: 'Bireysel' },
   { id: 63, icon: '🤸', name: 'Parkur',            cat: 'Bireysel' },
   { id: 64, icon: '🏊', name: 'Triatlon',          cat: 'Bireysel' },
+
+  // ── 4 Eyl 2026: Bakanlığın resmî listesinde federasyonu OLAN ama
+  // katalogda karşılığı bulunmayan 11 dal eklendi. Hepsinin federasyon
+  // adresi fedcheck.py ile doğrulandı; uydurma dal yok.
+  { id: 65, icon: '💃', name: 'Dans Sporları',     cat: 'Bireysel' },
+  { id: 66, icon: '🪗', name: 'Halk Oyunları',     cat: 'Takım' },
+  { id: 67, icon: '🪂', name: 'Hava Sporları',     cat: 'Bireysel' },
+  { id: 68, icon: '🛹', name: 'Kaykay',            cat: 'Bireysel' },
+  { id: 69, icon: '🎽', name: 'Modern Pentatlon',  cat: 'Bireysel' },
+  { id: 70, icon: '🥊', name: 'Muay Thai',         cat: 'Bireysel' },
+  { id: 71, icon: '🧭', name: 'Oryantiring',       cat: 'Bireysel' },
+  { id: 72, icon: '🏎️', name: 'Otomobil Sporları', cat: 'Bireysel' },
+  { id: 73, icon: '🐉', name: 'Wushu KungFu',      cat: 'Bireysel' },
+  { id: 74, icon: '🤼', name: 'Geleneksel Güreşler', cat: 'Bireysel' },
+  { id: 75, icon: '🐎', name: 'Geleneksel Atlı Sporlar', cat: 'Bireysel' },
+  // 21 Ara 2026: Buz Pateni ikiye ayrıldı — sürat (25, derece) ve artistik (76, hakem puanı).
+  { id: 76, icon: '⛸️', name: 'Buz Pateni (Artistik)', cat: 'Kış' },
 ];
 
 const CATS = ['Tümü', 'Takım', 'Bireysel', 'Dövüş', 'Kış', 'Su', 'Geleneksel', 'Dijital', 'Zihinsel', 'Diğer'];
@@ -86,7 +103,7 @@ export default function SportsScreen({ navigation }) {
       <StatusBar barStyle="light-content" backgroundColor="#090b11" />
       <View style={s.topbar}>
         <Text style={s.title}>🏆 Spor Dalları</Text>
-        <Text style={s.count}>{filtered.length}/64</Text>
+        <Text style={s.count}>{filtered.length}/{SPORTS.length}</Text>
       </View>
 
       <TextInput
@@ -100,6 +117,7 @@ export default function SportsScreen({ navigation }) {
       {/* Kategori scroll */}
       <FlatList
         horizontal
+        style={{ flexGrow: 0, flexShrink: 0 }}
         data={CATS}
         keyExtractor={i => i}
         showsHorizontalScrollIndicator={false}

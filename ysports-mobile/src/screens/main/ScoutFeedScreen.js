@@ -11,6 +11,8 @@ import {
   addDoc, doc, where, serverTimestamp,
 } from 'firebase/firestore';
 import { getApp } from 'firebase/app';
+import SikayetSheet from '../../components/SikayetSheet';
+import { engellenenleriOku, engellileriEle } from '../../services/ModerasyonService';
 
 const { width: W, height: H } = Dimensions.get('window');
 const SWIPE_THRESHOLD = W * 0.28;
@@ -152,7 +154,7 @@ function AthleteCard({ athlete, style, isTop }) {
       {/* BOTTOM BAND */}
       <View style={[s.bottomBand, { borderTopColor: ac + '44' }]}>
         <View style={s.bandLeft}>
-          <Text style={[s.premText, { color: ac }]}>★ Y SPORTS SCOUT</Text>
+          <Text style={[s.premText, { color: ac }]}>★ Y SPORTS GÖZLEMCİ</Text>
         </View>
         <View style={s.bandRight}>
           <Text style={s.cardNum}>#{(athlete.id || '000000').slice(-6).toUpperCase()}</Text>
@@ -166,7 +168,7 @@ function AthleteCard({ athlete, style, isTop }) {
 }
 
 // ─── Athlete Detail Modal ─────────────────────────────────────────────────────
-function AthleteModal({ athlete, visible, onClose, onScout, uid }) {
+function AthleteModal({ athlete, visible, onClose, onScout, onBildir, uid }) {
   if (!athlete) return null;
   const name  = athlete.displayName || `${athlete.ad||''} ${athlete.soyad||''}`.trim() || '?';
   const sport = athlete.sporDali || '—';
@@ -218,7 +220,12 @@ function AthleteModal({ athlete, visible, onClose, onScout, uid }) {
 
           {/* Actions */}
           <TouchableOpacity style={[m.btn, { backgroundColor: C.green }]} onPress={onScout}>
-            <Text style={m.btnText}>💚 Scout Listeme Ekle</Text>
+            <Text style={m.btnText}>💚 Listeme Ekle</Text>
+          </TouchableOpacity>
+          {/* Şikâyet/engelle — Google Play kullanıcı türetimli içerik
+              politikası bunu profilin GÖRÜNDÜĞÜ yerde istiyor. */}
+          <TouchableOpacity style={[m.btn, m.btnCerceve]} onPress={onBildir}>
+            <Text style={[m.btnText, { color: C.red }]}>Bildir / Engelle</Text>
           </TouchableOpacity>
           <TouchableOpacity style={[m.btn, { backgroundColor: C.dim, marginTop: 8 }]} onPress={onClose}>
             <Text style={[m.btnText, { color: C.text2 }]}>Kapat</Text>
@@ -275,7 +282,7 @@ function DoneScreen({ matchCount, passCount, onReset, onViewList }) {
       <Animated.View style={{ transform: [{ scale: scaleAnim }] }}>
         <Text style={s.doneTrophy}>🏆</Text>
       </Animated.View>
-      <Text style={s.doneTitle}>Scout Tamamlandı!</Text>
+      <Text style={s.doneTitle}>Tarama Tamamlandı!</Text>
       <Text style={s.doneSub}>Tüm sporcuları değerlendirdiniz</Text>
       <View style={s.doneStats}>
         <View style={s.doneStatBox}>
@@ -289,7 +296,7 @@ function DoneScreen({ matchCount, passCount, onReset, onViewList }) {
         </View>
       </View>
       <TouchableOpacity style={[s.doneBtn, { backgroundColor: C.green }]} onPress={onViewList}>
-        <Text style={s.doneBtnText}>💚 Scout Listemi Gör</Text>
+        <Text style={s.doneBtnText}>💚 Listemi Gör</Text>
       </TouchableOpacity>
       <TouchableOpacity style={[s.doneBtn, { backgroundColor: C.dim, marginTop: 10 }]} onPress={onReset}>
         <Text style={[s.doneBtnText, { color: C.text2 }]}>🔄 Yeniden Başla</Text>
@@ -311,6 +318,9 @@ export default function ScoutFeedScreen({ navigation }) {
   const [showFilter, setShowFilter] = useState(false);
   const [filterSp,   setFilterSp]   = useState('Tümü');
   const [swiping,    setSwiping]    = useState(false);
+  // Engellenen sporcular akışa GİRMEZ (Play UGC politikası). Süzme cihazda:
+  // Firestore sorgusu "şu uid'ler HARİÇ" diyemez.
+  const [sikayetHedef, setSikayetHedef] = useState(null);
 
   // Swipe animation values — refs to avoid re-renders
   const pan        = useRef(new Animated.Value(0)).current;
@@ -330,14 +340,33 @@ export default function ScoutFeedScreen({ navigation }) {
         const u = auth.currentUser;
         if (u) setUid(u.uid);
 
-        const db   = getFirestore(getApp());
+        const db = getFirestore(getApp());
+        // GÖRÜNÜRLÜK FİLTRESİ (3 Ağu 2026) — önceden YOKTU.
+        // 18 yaş altı sporcuların profilleri, veli onayı olmasa bile bu kaydırma
+        // akışında yetişkin scoutlara gösteriliyordu. Sözleşme Madde 8.1 ve veli
+        // muvafakatnamesindeki taahhüt bunun tersini söylüyor.
+        //
+        // orderBy KALDIRILDI: eşitlik filtresi + farklı alanda sıralama bileşik
+        // dizin ister. Tek eşitlik filtresiyle çekip sıralamayı cihazda yapıyoruz.
         const snap = await getDocs(query(
           collection(db, 'sporcular'),
-          orderBy('updatedAt', 'desc'),
+          where('visibility', '==', 'public'),
           limit(100),
         ));
         if (cancelled) return;
-        const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        const engel = await engellenenleriOku();
+        if (cancelled) return;
+        const list = engellileriEle(
+          snap.docs
+            .map(d => ({ id: d.id, ...d.data() }))
+            // Savunma katmanı: 'visibility' alanı bir şekilde yanlışsa bile
+            // reşit olmayan profil akışa GİRMEZ.
+            .filter(a => a.isMinor !== true)
+            // Profili eksik (isim veya dal yok) sporcu "?" kartı olarak çıkmasın.
+            .filter(a => (a.fullName || a.ad) && a.sporDali),
+          engel,
+          'id',   // sporcu belgesinin kimliği = sahibinin uid'i
+        ).sort((a, b) => (b.updatedAt?.seconds || 0) - (a.updatedAt?.seconds || 0));
         setAthletes(list);
         setFiltered(list);
       } catch (e) {
@@ -461,6 +490,20 @@ export default function ScoutFeedScreen({ navigation }) {
     resetAnimValues();
   }, [filtered, idx, saveMatch, resetAnimValues]);
 
+  /**
+   * Engelleme sonrası: kart hemen gitmeli.
+   *
+   * `athletes` listesini süzmek YANLIŞ olurdu — filtre useEffect'i `filtered`ı
+   * baştan kurar ve idx'i 0'a çeker, yani kullanıcı taramaya en baştan başlar.
+   * Engellenen kişi zaten EKRANDAKİ kart olduğu için bir sonrakine geçmek
+   * yeterli; kalıcı süzme bir sonraki yüklemede engellenenleriOku() ile olur.
+   */
+  const engellendi = useCallback((hedefUid) => {
+    setSikayetHedef(null);
+    setIdx(prev => (filtered[prev]?.id === hedefUid ? prev + 1 : prev));
+    resetAnimValues();
+  }, [filtered, resetAnimValues]);
+
   const handleReset = useCallback(() => {
     setIdx(0);
     setMatchCount(0);
@@ -522,7 +565,7 @@ export default function ScoutFeedScreen({ navigation }) {
       {/* ── HEADER ── */}
       <View style={s.header}>
         <View>
-          <Text style={s.headerTitle}>🔍 SCOUT FEED</Text>
+          <Text style={s.headerTitle}>🔍 YETENEK AVI</Text>
           <Text style={s.headerSub}>{filterSp === 'Tümü' ? 'Tüm Spor Dalları' : filterSp}</Text>
         </View>
         <View style={s.headerRight}>
@@ -644,8 +687,26 @@ export default function ScoutFeedScreen({ navigation }) {
         athlete={modalAth}
         visible={!!modalAth}
         onClose={() => setModalAth(null)}
-        onScout={() => { saveMatch(modalAth, false); setModalAth(null); Alert.alert('✓', 'Scout listene eklendi!'); }}
+        onScout={() => { saveMatch(modalAth, false); setModalAth(null); Alert.alert('✓', 'Listene eklendi!'); }}
+        onBildir={() => {
+          const a = modalAth;
+          // Önce profil penceresini kapat: iki modal üst üste açılırsa
+          // Android'de alttaki dokunmaları yutuyor.
+          setModalAth(null);
+          setSikayetHedef({
+            tur: 'sporcu',
+            id: a.id,
+            sahipUid: a.id,
+            baslik: a.displayName || `${a.ad || ''} ${a.soyad || ''}`.trim(),
+          });
+        }}
         uid={uid}
+      />
+
+      <SikayetSheet
+        hedef={sikayetHedef}
+        onKapat={() => setSikayetHedef(null)}
+        onEngellendi={engellendi}
       />
 
       <FilterModal
@@ -812,6 +873,7 @@ const m = StyleSheet.create({
   rowLabel:   { color: C.text2, fontSize: 13 },
   rowVal:     { color: C.white, fontSize: 13, fontWeight: '600' },
   btn:        { paddingVertical: 14, borderRadius: 12, alignItems: 'center', marginTop: 16 },
+  btnCerceve: { marginTop: 8, borderWidth: 1, borderColor: C.red + '55' },
   btnText:    { color: C.white, fontSize: 15, fontWeight: '800' },
 
   // Filter modal

@@ -1,4 +1,5 @@
 import { auth } from '../../services/FirebaseConfig';
+import { renk } from '../../theme';
 import React, { useState, useEffect, useCallback } from 'react';
 import {
   View, Text, ScrollView, TouchableOpacity, StyleSheet,
@@ -10,14 +11,31 @@ import {
   query, where, orderBy, limit, updateDoc, serverTimestamp,
 } from 'firebase/firestore';
 import { getApp } from 'firebase/app';
+import { sgdHesapla, sgdBandi, MIN_TEST } from '../../services/SgdService';
 
 const DB  = () => getFirestore(getApp());
 const BG  = '#090b11';
 const CARD = '#161d2e';
 const BDR  = '#1e2d4a';
 
-const SGD_COLOR = (s) =>
-  s >= 71 ? '#00b97a' : s >= 41 ? '#c9a227' : '#e84545';
+/**
+ * Performans kayıtlarından ölçüm haritası çıkarır: her test için EN GÜNCEL değer.
+ * Eski ölçüm yeniyi ezmesin diye tarihe göre sıralanır.
+ */
+function guncelOlcumler(perfDocs) {
+  const sirali = [...perfDocs].sort((a, b) => {
+    const ta = a.createdAt?.toDate?.() ?? 0;
+    const tb = b.createdAt?.toDate?.() ?? 0;
+    return ta - tb;                       // eskiden yeniye — sonraki üsttekini ezer
+  });
+  const out = {};
+  for (const d of sirali) {
+    for (const [k, v] of Object.entries(d.olcumler || {})) {
+      if (typeof v === 'number') out[k] = v;
+    }
+  }
+  return out;
+}
 
 // ponytail: simple month filter — works for current month only
 const thisMonth = (ts) => {
@@ -32,6 +50,7 @@ export default function SporcuDashboardScreen({ navigation }) {
   const [profile,   setProfile]   = useState(null);
   const [videoCount,setVideoCount] = useState(0);
   const [lastVideos,setLastVideos] = useState([]);
+  const [perfDocs,  setPerfDocs]  = useState([]);   // SGD hesabı için ham performans kayıtları
   const [contracts, setContracts] = useState([]);
   const [matches,   setMatches]   = useState([]);
   const [uid,       setUid]       = useState(null);
@@ -67,10 +86,11 @@ export default function SporcuDashboardScreen({ navigation }) {
 
         if (profileSnap.exists()) setProfile(profileSnap.data());
 
-        const perfDocs = perfSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-        setVideoCount(perfDocs.filter(d => thisMonth(d.createdAt)).length);
+        const perf = perfSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+        setPerfDocs(perf);
+        setVideoCount(perf.filter(d => thisMonth(d.createdAt)).length);
         // ponytail: last 2 videos for media preview — already fetched, no extra query
-        setLastVideos(perfDocs.sort((a, b) => {
+        setLastVideos([...perf].sort((a, b) => {
           const ta = a.createdAt?.toDate?.() ?? 0;
           const tb = b.createdAt?.toDate?.() ?? 0;
           return tb - ta;
@@ -99,6 +119,33 @@ export default function SporcuDashboardScreen({ navigation }) {
     }
   }, []);
 
+  // ⚠️ TÜM HOOK'LAR ERKEN return'DEN ÖNCE ÇAĞRILMALI.
+  // Bu blok eskiden `if (loading) return ...` satırının ALTINDAydı: ilk
+  // render'da (loading=true) erken çıkıldığı için 10 hook, yükleme bitince
+  // 11 hook çağrılıyordu. React bunu
+  //   "Rendered more hooks than during the previous render"
+  // hatasıyla reddediyor — yani Sporcu Paneli veri gelir gelmez ÇÖKÜYORDU.
+  const name    = profile?.displayName || profile?.ad || 'Sporcu';
+  const sport   = profile?.sporDali || '';
+  const city    = profile?.sehir    || '';
+  const age     = profile?.yas      || '';
+  const initial = name.charAt(0).toUpperCase();
+  const pct     = Math.min(100, Math.round((videoCount / 2) * 100));
+
+  // SGD artık profildeki (hiç yazılmayan) sgdScore alanından değil, gerçek
+  // ölçümlerden hesaplanıyor. Yeterli ölçüm yoksa puan ÜRETİLMİYOR.
+  const sonuc  = sgdHesapla(guncelOlcumler(perfDocs), {
+    yas: Number(profile?.yas) || 0,
+    cinsiyet: profile?.cinsiyet,          // SgdService normalize ediyor
+    boyCm: Number(profile?.boyCm) || 0,
+    tahminiEriskinBoyCm: Number(profile?.tahminiEriskinBoyCm) || 0,
+  });
+  const bant   = sgdBandi(sonuc.sgd);
+  const sgdCol = bant.renk;
+
+  // Puanı herkese açık kayda artık SPORCU yazmıyor — il temsilcisi doğrular
+  // (SgdSync.sgdDogrula). Burada gösterilen, cihazda hesaplanan ön izlemedir.
+
   if (loading) {
     return (
       <SafeAreaView style={s.safe}>
@@ -106,16 +153,6 @@ export default function SporcuDashboardScreen({ navigation }) {
       </SafeAreaView>
     );
   }
-
-  const name    = profile?.displayName || profile?.ad || 'Sporcu';
-  const sport   = profile?.sporDali || '';
-  const city    = profile?.sehir    || '';
-  const age     = profile?.yas      || '';
-  const sgd     = typeof profile?.sgdScore === 'number' ? profile.sgdScore : 0;
-  const marketV = profile?.marketValue || '—';
-  const initial = name.charAt(0).toUpperCase();
-  const pct     = Math.min(100, Math.round((videoCount / 2) * 100));
-  const sgdCol  = SGD_COLOR(sgd);
 
   return (
     <SafeAreaView style={s.safe}>
@@ -139,14 +176,32 @@ export default function SporcuDashboardScreen({ navigation }) {
 
         {/* SGD Skor Kartı */}
         <View style={[s.card, { borderColor: sgdCol + '44', alignItems: 'center', paddingVertical: 24 }]}>
-          <Text style={[s.sgdNumber, { color: sgdCol }]}>{sgd}</Text>
-          <Text style={s.sgdLabel}>SGD Skoru</Text>
-          <Text style={[s.sgdMarket, { color: '#4a6fa5' }]}>Piyasa Değeri: <Text style={{ color: '#00b97a' }}>{marketV}</Text></Text>
+          <Text style={[s.sgdNumber, { color: sgdCol }]}>
+            {sonuc.sgd === null ? '—' : sonuc.sgd}
+          </Text>
+          <Text style={s.sgdLabel}>{bant.etiket}</Text>
+          <Text style={[s.sgdMarket, { color: '#4a6fa5' }]}>
+            {sonuc.sgd === null
+              ? sonuc.uyari
+              : `${sonuc.testSayisi} ölçüm · olgunluk bandı: ${sonuc.bant}`}
+          </Text>
+          {sonuc.sgd !== null && (
+            <Text style={[s.sgdMarket, { color: renk.uyari, marginTop: 6 }]}>
+              Ön izleme · il temsilcin doğrulayınca piyasada yayınlanır
+            </Text>
+          )}
           <TouchableOpacity
             style={[s.outlineBtn, { borderColor: sgdCol, marginTop: 12 }]}
             onPress={() => Alert.alert(
-              'SGD Skoru Nedir?',
-              'Sporcu Gelişim ve Değer (SGD) skoru; performans videoları, sözleşme geçmişi, antrenman tutarlılığı ve scout değerlendirmelerine göre hesaplanan 0-100 arası bir endekstir.\n\n0-40: Gelişim aşaması\n41-70: Yükselen sporcu\n71-100: Profesyonel seviye',
+              'SGD Nedir?',
+              'SGD bir YETENEK TAHMİNİ DEĞİLDİR. Yaptığın ölçümlerin, aynı yaş ve '
+              + 'olgunluk seviyesindeki sporculara göre yüzdelik özetidir.\n\n'
+              + '"65" demek: yaşıtlarının yaklaşık %65\'i senin ölçümlerinin altında.\n\n'
+              + 'Karşılaştırma kronolojik yaşa değil biyolojik olgunluğa göre yapılır — '
+              + 'geç gelişen sporcular haksız yere geride görünmesin diye.\n\n'
+              + `Puan için en az ${MIN_TEST} ölçüm gerekir; eksik veri tahminle doldurulmaz.\n\n`
+              + `Referans: ${sonuc.kaynak}. Türk gençleri için yayınlanmış norm tablosu `
+              + 'henüz yok; kendi verimiz biriktikçe güncellenecek.',
             )}
           >
             <Text style={[s.outlineBtnText, { color: sgdCol }]}>SGD Skoru Nedir?</Text>
@@ -190,10 +245,12 @@ export default function SporcuDashboardScreen({ navigation }) {
           <View style={s.emptyCard}>
             <Text style={s.emptyText}>Henüz sözleşme yok</Text>
             <TouchableOpacity
-              onPress={() => navigation.navigate('ScoutFeed', { uid })}
+              // Ekranın navigator'daki adı 'Scout' (alt sekme), 'ScoutFeed' DEĞİL.
+              // ScoutFeedScreen route parametresi almıyor, uid göndermenin anlamı yok.
+              onPress={() => navigation.navigate('Kesfet')}
               style={[s.outlineBtn, { borderColor: '#1a4fff', marginTop: 8 }]}
             >
-              <Text style={[s.outlineBtnText, { color: '#1a4fff' }]}>Scout Feed'e Git</Text>
+              <Text style={[s.outlineBtnText, { color: '#1a4fff' }]}>Keşfet'te kendini göster</Text>
             </TouchableOpacity>
           </View>
         ) : (
@@ -232,7 +289,7 @@ export default function SporcuDashboardScreen({ navigation }) {
             {matches.map(m => (
               <View key={m.id} style={s.listCard}>
                 <View style={{ flex: 1 }}>
-                  <Text style={s.cardTitle}>{m.scoutAd || m.scoutId || 'Scout'}</Text>
+                  <Text style={s.cardTitle}>{m.scoutAd || m.scoutId || 'Gözlemci'}</Text>
                   <Text style={s.cardSub}>{m.createdAt?.toDate?.()?.toLocaleDateString('tr-TR') || ''}</Text>
                 </View>
                 <View style={{ flexDirection: 'row', gap: 6 }}>

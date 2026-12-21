@@ -1,0 +1,119 @@
+/**
+ * Y SPORTS — Video yükleme
+ *
+ * Zincirin ilk halkası: video olmadan ölçüm de SGD puanı da havada kalır.
+ *
+ * Depolama yolu: videos/{uid}/{timestamp}.{ext}
+ * Kayıt:        sporcular/{uid}/videolar/{docId}
+ *
+ * 18 yaş altı: video `visibility: 'restricted'` yüklenir — sporcu kaydındaki
+ * visibility neyse video da onu alır (tek kaynak, ayrı yaş hesabı yapılmaz).
+ */
+import * as ImagePicker from 'expo-image-picker';
+import { ref, uploadBytesResumable, getDownloadURL } from 'firebase/storage';
+import {
+  collection, addDoc, getDoc, doc, query, orderBy, onSnapshot, serverTimestamp,
+} from 'firebase/firestore';
+import { storage, db } from './FirebaseConfig';
+import { validateAsset, dosyaUzantisi, icerikTuru } from './videoRules';
+
+/** Galeriden video seçtirir. İptal edilirse null döner. */
+export async function pickVideo() {
+  const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
+  if (!perm.granted) throw new Error('Galeri izni verilmedi. Ayarlardan izin verin.');
+
+  const res = await ImagePicker.launchImageLibraryAsync({
+    mediaTypes: ImagePicker.MediaTypeOptions.Videos,
+    videoMaxDuration: 180,
+    quality: 1,
+  });
+  if (res.canceled || !res.assets?.length) return null;
+
+  const a = res.assets[0];
+  const err = validateAsset({ fileSize: a.fileSize, durationMs: a.duration });
+  if (err) throw new Error(err);
+
+  return {
+    uri: a.uri,
+    seconds: a.duration ? Math.round(a.duration / 1000) : null,
+    sizeBytes: a.fileSize ?? null,
+  };
+}
+
+/**
+ * Seçilen videoyu Storage'a yükler, Firestore'a kaydını yazar.
+ * @param onProgress (0-100) yüzde
+ * @returns kaydedilen doküman verisi
+ */
+export async function uploadVideo(uid, asset, title, onProgress, yayinlayanAdi) {
+  if (!uid) throw new Error('Oturum bulunamadı.');
+
+  // Görünürlük sporcu kaydından gelir — reşit olmayan otomatik 'restricted'
+  const snap = await getDoc(doc(db, 'sporcular', uid));
+  const visibility = snap.exists() && snap.data().visibility === 'public'
+    ? 'public'
+    : 'restricted';
+
+  // Uzantı çıkarımı videoRules'ta ve test ediliyor: URI'de nokta yoksa eski
+  // kod TÜM URI'yi uzantı sanıyordu ve yola '/' girince storage.rules'taki
+  // videos/{uid}/{file} kalıbı eşleşmediği için yükleme reddediliyordu.
+  const ext  = dosyaUzantisi(asset.uri);
+  const path = `videos/${uid}/${Date.now()}.${ext}`;
+
+  // RN'de dosyayı blob'a çevirmenin tek yolu fetch
+  const blob = await (await fetch(asset.uri)).blob();
+
+  const task = uploadBytesResumable(ref(storage, path), blob, { contentType: icerikTuru(ext) });
+  await new Promise((resolve, reject) => {
+    task.on('state_changed',
+      s => onProgress?.(Math.round((s.bytesTransferred / s.totalBytes) * 100)),
+      reject,
+      resolve,
+    );
+  });
+  blob.close?.();
+
+  const url = await getDownloadURL(task.snapshot.ref);
+  const data = {
+    title: title?.trim() || 'Taahhüt Videosu',
+    url, path, visibility,
+    durationSec: asset.seconds,
+    sizeBytes: asset.sizeBytes,
+    // ponytail: AI onayı henüz yok — insan/otomasyon sonradan 'approved' yazar
+    reviewStatus: 'pending',
+    createdAt: serverTimestamp(),
+  };
+  const created = await addDoc(collection(db, 'sporcular', uid, 'videolar'), data);
+
+  // Herkese açık video → bildirim kaydı. Şu an uygulama içinde "yeni video"
+  // rozetini besliyor; telefon bildirimi için iki şey daha gerekiyor:
+  //   1) expo-notifications (native modül → yeni APK)
+  //   2) Cloud Functions ile dağıtım (Blaze planı gerekiyor, proje Kıvılcım'da)
+  // Kayıt bugünden tutuluyor ki push açıldığında geçmiş kaybolmasın.
+  if (visibility === 'public') {
+    try {
+      await addDoc(collection(db, 'bildirimler'), {
+        tur: 'yeni_video',
+        sporcuUid: uid,
+        sporcuAdi: yayinlayanAdi || 'Bir sporcu',
+        videoId: created.id,
+        videoBaslik: data.title,
+        createdAt: serverTimestamp(),
+      });
+    } catch (e) {
+      // Bildirim yazılamazsa video yine de yüklenmiş sayılır
+      console.warn('[bildirim]', e.message);
+    }
+  }
+
+  return { id: created.id, ...data };
+}
+
+/** Sporcunun videolarını canlı dinler. Aboneliği iptal eden fonksiyon döner. */
+export function watchVideos(uid, cb, onError) {
+  const q = query(collection(db, 'sporcular', uid, 'videolar'), orderBy('createdAt', 'desc'));
+  return onSnapshot(q,
+    snap => cb(snap.docs.map(d => ({ id: d.id, ...d.data() }))),
+    onError,
+  );
+}

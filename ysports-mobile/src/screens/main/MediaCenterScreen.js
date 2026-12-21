@@ -1,52 +1,80 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View, Text, ScrollView, TouchableOpacity, TextInput,
-  StyleSheet, StatusBar, Alert,
+  StyleSheet, StatusBar, Alert, ActivityIndicator, Linking,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { pickVideo, uploadVideo, watchVideos } from '../../services/VideoService';
+import { gonderiBildir, gonderileriIzle } from '../../services/SocialService';
+import { PLATFORM_ADI } from '../../services/sosyalRules';
 
-const SAMPLE_VIDEOS = [
-  { id: 1, title: 'Karate Kata Temel Çalışma Seansı', date: '12 Mayıs 2026', views: '1.2K', duration: '0:35', icon: '🥋', approved: true },
-];
+const fmtDuration = sec =>
+  sec == null ? '—' : `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+
+const fmtDate = ts => {
+  const d = ts?.toDate?.();
+  return d ? d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }) : 'Yükleniyor…';
+};
 
 export default function MediaCenterScreen({ navigation, route }) {
   const uid  = route?.params?.uid  || '';
   const role = route?.params?.role || 'sporcu';
 
-  const [scanState,   setScanState]   = useState('idle'); // idle | scanning | done
-  const [scanResult,  setScanResult]  = useState(null);
-  const [socialLink,  setSocialLink]  = useState('');
-  const [socialScan,  setSocialScan]  = useState('idle');
-  const [socialResult,setSocialResult]= useState(null);
+  const [videos,   setVideos]   = useState([]);
+  const [loading,  setLoading]  = useState(true);
+  const [progress, setProgress] = useState(null); // null = yükleme yok
 
-  const triggerScan = () => {
-    setScanState('scanning');
-    setScanResult(null);
-    const steps = ['Süre Doğrulanıyor...', 'Sponsor Marka Varlığı Aranıyor...', 'Sonuç Hesaplanıyor...'];
-    steps.forEach((step, i) => {
-      setTimeout(() => {
-        if (i === steps.length - 1) {
-          setScanState('done');
-          setScanResult({ ok: true, label: '✓ AI ONAYLANDI', color: '#00b97a' });
-        }
-      }, (i + 1) * 1200);
-    });
+  useEffect(() => {
+    if (!uid) { setLoading(false); return; }
+    const unsub = watchVideos(uid, list => { setVideos(list); setLoading(false); },
+      err => { setLoading(false); Alert.alert('Videolar yüklenemedi', err.message); });
+    return unsub;
+  }, [uid]);
+
+  const handleUpload = async () => {
+    try {
+      const asset = await pickVideo();
+      if (!asset) return;
+      setProgress(0);
+      const saved = await uploadVideo(uid, asset, null, setProgress, route?.params?.adSoyad);
+      setProgress(null);
+      if (saved.visibility === 'restricted') {
+        Alert.alert('Yüklendi',
+          'Videon yüklendi. 18 yaş altı olduğun için herkese açık listelerde görünmez; yalnızca sen ve yetkili kurumlar görebilir.');
+      }
+    } catch (e) {
+      setProgress(null);
+      Alert.alert('Video yüklenemedi', e.message);
+    }
   };
 
-  const triggerSocialScan = () => {
-    if (!socialLink.trim()) {
-      Alert.alert('Link Gerekli', 'Lütfen bir Instagram veya TikTok linki girin.');
-      return;
+  // ── Sosyal medya gönderisi bildirme ──────────────────────────────────
+  // Burada eskiden "AI taraması" vardı ama sonucu Math.random() ile
+  // atılan yazı-turaydı. Instagram/TikTok gönderi içeriğini programatik
+  // olarak vermediği için gerçek bir tarama MÜMKÜN DEĞİL; sahte sonuç
+  // göstermek yerine gönderi yöneticinin incelemesine düşüyor.
+  const [socialLink, setSocialLink] = useState('');
+  const [gonderiyor, setGonderiyor] = useState(false);
+  const [gonderiler, setGonderiler] = useState([]);
+
+  useEffect(() => {
+    if (!uid) return;
+    return gonderileriIzle(uid, setGonderiler, err =>
+      Alert.alert('Gönderiler yüklenemedi', err.message));
+  }, [uid]);
+
+  const gonderiyiBildir = async () => {
+    setGonderiyor(true);
+    try {
+      await gonderiBildir(uid, socialLink);
+      setSocialLink('');
+      Alert.alert('Alındı',
+        'Gönderin inceleme kuyruğuna eklendi. Sonucu aşağıdaki listeden takip edebilirsin.');
+    } catch (e) {
+      Alert.alert('Gönderilemedi', e.message);
+    } finally {
+      setGonderiyor(false);
     }
-    setSocialScan('scanning');
-    setSocialResult(null);
-    setTimeout(() => {
-      setSocialScan('done');
-      setSocialResult({
-        ok: Math.random() > 0.3,
-        label: Math.random() > 0.3 ? '✓ @ysports etiketi bulundu' : '✗ Etiket bulunamadı',
-      });
-    }, 3000);
   };
 
   return (
@@ -64,40 +92,23 @@ export default function MediaCenterScreen({ navigation, route }) {
 
       <ScrollView contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
 
-        {/* AI Scan Widget */}
+        {/* Yükleme kuralları — AI analizi henüz yok, sahte sonuç gösterilmiyor */}
         <View style={s.scanWidget}>
-          <Text style={s.scanLabel}>🤖 AI Video Taahhüt Analizi</Text>
-          {scanState === 'idle' && (
-            <Text style={s.scanIdle}>Yeni video yüklemek için aşağıdaki butonu kullanın.</Text>
-          )}
-          {scanState === 'scanning' && (
-            <View style={s.scanChecks}>
-              <Text style={s.scanCheckItem}>⏳ Süre Doğrulanıyor (Min 15 sn)...</Text>
-              <Text style={s.scanCheckItem}>⏳ Sponsor Marka Varlığı Aranıyor...</Text>
-              <Text style={s.scanCheckItem}>⏳ Sonuç: Hesaplanıyor...</Text>
-            </View>
-          )}
-          {scanState === 'done' && scanResult && (
-            <View style={[s.scanResult, { borderColor: scanResult.ok ? '#00b97a44' : '#e8454544' }]}>
-              <Text style={[s.scanResultText, { color: scanResult.ok ? '#00b97a' : '#e84545' }]}>
-                {scanResult.label}
-              </Text>
-            </View>
-          )}
+          <Text style={s.scanLabel}>📋 Taahhüt Videosu Kuralları</Text>
+          <Text style={s.scanIdle}>
+            En az 15 saniye · en fazla 200 MB · yüklenen videolar incelemeden sonra onaylanır.
+          </Text>
         </View>
 
         {/* Upload Button */}
         <TouchableOpacity
-          style={s.uploadBtn}
-          onPress={() => {
-            Alert.alert(
-              'Video Yükle',
-              'Dosya seçici yakında aktif olacak. Şimdilik simüle ediyoruz.',
-              [{ text: 'Tamam', onPress: triggerScan }]
-            );
-          }}
+          style={[s.uploadBtn, progress !== null && { opacity: 0.6 }]}
+          disabled={progress !== null}
+          onPress={handleUpload}
         >
-          <Text style={s.uploadBtnText}>+ Yeni Taahhüt Videosu Yükle</Text>
+          <Text style={s.uploadBtnText}>
+            {progress !== null ? `Yükleniyor… %${progress}` : '+ Yeni Taahhüt Videosu Yükle'}
+          </Text>
         </TouchableOpacity>
 
         <Text style={s.uploadHint}>
@@ -106,33 +117,62 @@ export default function MediaCenterScreen({ navigation, route }) {
 
         {/* Video Archive */}
         <Text style={s.sectionTitle}>VİDEO ARŞİVİ</Text>
-        {SAMPLE_VIDEOS.map(v => (
-          <TouchableOpacity key={v.id} style={s.videoCard} activeOpacity={0.8}>
+        {loading && <ActivityIndicator color="#1a4fff" style={{ marginVertical: 20 }} />}
+        {!loading && videos.length === 0 && (
+          <Text style={s.emptyText}>Henüz video yüklemedin. İlk taahhüt videonu yükle.</Text>
+        )}
+        {videos.map(v => (
+          // 4 Eyl 2026: bu kart TIKLANABİLİR GÖRÜNÜP hiçbir şey yapmıyordu
+          // (activeOpacity vardı, onPress yoktu). Sporcu kendi videosuna
+          // basıyor, ekran hiç tepki vermiyordu — "uygulama dondu" sanılan
+          // türden bir kusur. Oynatıcı ekranı henüz yok; video sistemin kendi
+          // oynatıcısında açılıyor. Adres yoksa SESSİZ KALMIYOR, sebebini
+          // söylüyor.
+          <TouchableOpacity
+            key={v.id}
+            style={s.videoCard}
+            activeOpacity={0.8}
+            onPress={async () => {
+              if (!v.url) {
+                Alert.alert('Video açılamıyor', 'Bu kaydın video adresi yok. Yükleme yarım kalmış olabilir.');
+                return;
+              }
+              try {
+                await Linking.openURL(v.url);
+              } catch (e) {
+                Alert.alert('Video açılamadı', e.message);
+              }
+            }}
+          >
             <View style={s.videoThumb}>
-              <Text style={s.videoThumbIcon}>{v.icon}</Text>
-              <Text style={s.videoDuration}>{v.duration}</Text>
-              {v.approved && (
-                <View style={s.approvedBadge}>
-                  <Text style={s.approvedText}>AI ONAYLANDI ✓</Text>
+              <Text style={s.videoThumbIcon}>🎬</Text>
+              <Text style={s.videoDuration}>{fmtDuration(v.durationSec)}</Text>
+              <View style={[s.approvedBadge, v.reviewStatus !== 'approved' && s.pendingBadge]}>
+                <Text style={s.approvedText}>
+                  {v.reviewStatus === 'approved' ? 'ONAYLANDI ✓' : 'İNCELEMEDE'}
+                </Text>
+              </View>
+              {v.visibility === 'restricted' && (
+                <View style={s.restrictedBadge}>
+                  <Text style={s.approvedText}>🔒 GİZLİ</Text>
                 </View>
               )}
             </View>
             <View style={s.videoInfo}>
               <Text style={s.videoTitle}>{v.title}</Text>
               <View style={s.videoMeta}>
-                <Text style={s.videoDate}>{v.date}</Text>
-                <Text style={s.videoViews}>👁 {v.views}</Text>
+                <Text style={s.videoDate}>{fmtDate(v.createdAt)}</Text>
               </View>
             </View>
           </TouchableOpacity>
         ))}
 
-        {/* Social Media Validator */}
+        {/* Sosyal medya gönderisi bildirme — otomatik tarama YOK, insan inceler */}
         <View style={s.socialCard}>
           <View style={s.socialHeader}>
             <View style={s.socialTitleRow}>
               <Text style={s.socialIcon}>📱</Text>
-              <Text style={s.socialTitle}>AI Sosyal Medya Doğrulayıcı</Text>
+              <Text style={s.socialTitle}>Sosyal Medya Gönderisi Bildir</Text>
             </View>
             <View style={s.privacyBadge}>
               <Text style={s.privacyText}>Gizlilik Dostu</Text>
@@ -143,6 +183,7 @@ export default function MediaCenterScreen({ navigation, route }) {
             Hesabınızı bağlamanıza gerek yok! Instagram veya TikTok gönderinizde{' '}
             <Text style={{ color: '#818cf8', fontWeight: '700' }}>@ysports</Text>{' '}
             etiketini kullanın, gönderinin açık linkini aşağıya yapıştırın.
+            Gönderiniz bir yetkili tarafından incelenir.
           </Text>
 
           <View style={s.socialInputRow}>
@@ -153,28 +194,33 @@ export default function MediaCenterScreen({ navigation, route }) {
               value={socialLink}
               onChangeText={setSocialLink}
               autoCapitalize="none"
+              autoCorrect={false}
+              keyboardType="url"
             />
-            <TouchableOpacity style={s.socialBtn} onPress={triggerSocialScan}>
-              <Text style={s.socialBtnText}>AI Doğrula</Text>
+            <TouchableOpacity
+              style={[s.socialBtn, (gonderiyor || !socialLink.trim()) && { opacity: 0.5 }]}
+              disabled={gonderiyor || !socialLink.trim()}
+              onPress={gonderiyiBildir}
+            >
+              <Text style={s.socialBtnText}>{gonderiyor ? '…' : 'Gönder'}</Text>
             </TouchableOpacity>
           </View>
 
-          {socialScan === 'scanning' && (
-            <View style={s.socialStatus}>
-              <Text style={s.socialStatusText}>⏳ Taranıyor...</Text>
-              <Text style={s.socialCheck}>⚪ Gönderi açık verileri çekiliyor...</Text>
-              <Text style={s.socialCheck}>⚪ @ysports etiket veya hashtag araması...</Text>
-              <Text style={s.socialCheck}>⚪ Vision AI: Logo & Yüz tanıma...</Text>
-            </View>
-          )}
-
-          {socialScan === 'done' && socialResult && (
-            <View style={[s.socialResult, { borderColor: socialResult.ok ? '#00b97a44' : '#e8454544' }]}>
-              <Text style={[s.socialResultText, { color: socialResult.ok ? '#00b97a' : '#e84545' }]}>
-                {socialResult.label}
-              </Text>
-            </View>
-          )}
+          {gonderiler.map(g => {
+            const bekliyor  = g.reviewStatus === 'pending';
+            const onaylandi = g.reviewStatus === 'approved';
+            const renk = bekliyor ? '#8ba8d4' : onaylandi ? '#00b97a' : '#e84545';
+            return (
+              <View key={g.id} style={[s.socialResult, { borderColor: renk + '44' }]}>
+                <Text style={[s.socialResultText, { color: renk }]}>
+                  {bekliyor  ? '⏳ İnceleniyor'
+                   : onaylandi ? '✓ Onaylandı'
+                   : '✗ Onaylanmadı — @ysports etiketi bulunamadı'}
+                  {'  ·  '}{PLATFORM_ADI[g.platform] || g.platform}
+                </Text>
+              </View>
+            );
+          })}
         </View>
 
       </ScrollView>
@@ -208,7 +254,10 @@ const s = StyleSheet.create({
   videoThumbIcon:  { fontSize: 40 },
   videoDuration:   { position: 'absolute', bottom: 8, right: 8, backgroundColor: 'rgba(0,0,0,0.75)', color: '#fff', fontSize: 10, paddingHorizontal: 7, paddingVertical: 2, borderRadius: 6, fontWeight: '700' },
   approvedBadge:   { position: 'absolute', top: 8, left: 8, backgroundColor: 'rgba(0,200,140,0.9)', borderRadius: 6, paddingHorizontal: 8, paddingVertical: 2 },
+  pendingBadge:    { backgroundColor: 'rgba(120,130,160,0.9)' },
+  restrictedBadge: { position: 'absolute', top: 8, right: 8, backgroundColor: 'rgba(232,69,69,0.9)', borderRadius: 6, paddingHorizontal: 8, paddingVertical: 2 },
   approvedText:    { color: '#fff', fontSize: 9, fontWeight: '700' },
+  emptyText:       { color: '#4a6fa5', fontSize: 12, textAlign: 'center', marginVertical: 20 },
   videoInfo:       { padding: 12 },
   videoTitle:      { color: '#fff', fontSize: 12, fontWeight: '700' },
   videoMeta:       { flexDirection: 'row', gap: 12, marginTop: 4 },

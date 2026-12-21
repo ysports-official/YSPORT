@@ -107,9 +107,9 @@ export default function ScoutListScreen({ navigation }) {
       >
         {filtered.length === 0 ? (
           <View style={s.emptyBox}>
-            <Text style={s.emptyText}>Henüz eşleşme yok — Scout Feed'e git</Text>
+            <Text style={s.emptyText}>Henüz eşleşme yok — Yetenek Avı'na git</Text>
             <TouchableOpacity style={s.emptyBtn} onPress={() => navigation.navigate('Scout')}>
-              <Text style={s.emptyBtnText}>Scout Feed'e Git →</Text>
+              <Text style={s.emptyBtnText}>Yetenek Avı'na Git →</Text>
             </TouchableOpacity>
           </View>
         ) : (

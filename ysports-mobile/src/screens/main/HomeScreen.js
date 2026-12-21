@@ -8,7 +8,44 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { getFirestore, doc, getDoc, collection, getDocs, query, orderBy, limit } from 'firebase/firestore';
 import { getApp } from 'firebase/app';
 
+import Ikon from '../../theme/Ikon';
+import { renk } from '../../theme';
+
 const LOGO = require('../../../assets/icon.png');
+import { SPORTS_CATALOG } from '../../data/sportsCatalog';
+import { sporcuSiradakiAdim } from '../../services/sporcuAdim';
+
+// Tek tip menü kartı — her kartta bir başlık, bir alt satır.
+function MenuKart({ ikon, baslik, alt, renk: r, onPress }) {
+  return (
+    <TouchableOpacity style={[s.aiBtn, { borderColor: r + '44', marginBottom: 12 }]} onPress={onPress} activeOpacity={0.85}>
+      <Text style={s.aiBtnIcon}>{ikon}</Text>
+      <View style={{ flex: 1, marginLeft: 12 }}>
+        <Text style={s.aiBtnTitle}>{baslik}</Text>
+        <Text style={s.aiBtnSub}>{alt}</Text>
+      </View>
+      <Text style={[s.aiBtnArrow, { color: r }]}>›</Text>
+    </TouchableOpacity>
+  );
+}
+
+/**
+ * Rol -> kurum paneli. Anahtarlar RoleSelectScreen'deki `key` değerleriyle
+ * BİREBİR aynı olmalı; uyuşmazsa kullanıcı panelini yine göremez.
+ * 'sporcu' burada YOK — sporcunun paneli zaten ana sayfanın kendisi.
+ * 'admin' AYRI tutuldu: yönetici bir kurum değil, iç personeldir.
+ */
+// `ikon` degerleri EMOJI DEGIL, src/theme/Ikon.js adlaridir. RoleSelectScreen
+// de ayni seti kullaniyor; emoji her Android surumunde farkli ciziliyor ve
+// ikon.test.mjs emoji sayisinin artmasini engelliyor.
+const KURUM_PANELLERI = {
+  kulup:      { ekran: 'KulupPanel',        ikon: 'kulup',      baslik: 'Kulüp Paneli',
+                alt: 'Sporcularını ve eşleşmeleri yönet' },
+  federasyon: { ekran: 'FederasyonPanel',   ikon: 'federasyon', baslik: 'Federasyon Paneli',
+                alt: 'Lisans doğrulama ve toplu istatistik' },
+  temsilci:   { ekran: 'IlTemsilcisiPanel', ikon: 'temsilci',   baslik: 'İl Temsilcisi Paneli',
+                alt: 'Görev ilindeki sporcular ve etkinlikler' },
+};
 
 export default function HomeScreen({ navigation, route }) {
   const role = route?.params?.role || 'sporcu';
@@ -16,7 +53,7 @@ export default function HomeScreen({ navigation, route }) {
 
   const [profile, setProfile]   = useState(null);
   const [loading, setLoading]   = useState(true);
-  const [stats,   setStats]     = useState({ sgd: 0, videos: 0, contracts: 0 });
+  const [stats,   setStats]     = useState({ sgd: null, olcum: 0, videos: 0, contracts: 0 });
   const pulse = useRef(new Animated.Value(1)).current;
 
   useEffect(() => {
@@ -37,11 +74,23 @@ export default function HomeScreen({ navigation, route }) {
         const db = getFirestore(getApp());
         const snap = await getDoc(doc(db, 'users', u.uid));
         if (snap.exists()) setProfile(snap.data());
-        // basit stat
-        const perfSnap = await getDocs(
-          query(collection(db, 'sporcular', u.uid, 'performans'), orderBy('timestamp', 'desc'), limit(10))
-        ).catch(() => ({ docs: [] }));
-        setStats(s => ({ ...s, videos: perfSnap.docs.length }));
+        if (role === 'sporcu') {
+          // Eskiden "Performans Videoları" sayısı aslında ÖLÇÜM sayısıydı ve
+          // SGD hiç okunmuyordu (hep 0). Artık her biri kendi kaynağından.
+          const bos = { docs: [] };
+          const [sp, perf, vid] = await Promise.all([
+            getDoc(doc(db, 'sporcular', u.uid)).catch(() => null),
+            getDocs(query(collection(db, 'sporcular', u.uid, 'performans'), limit(20))).catch(() => bos),
+            getDocs(query(collection(db, 'sporcular', u.uid, 'videolar'), limit(20))).catch(() => bos),
+          ]);
+          const spv = sp?.exists() ? sp.data() : {};
+          setStats({
+            sgd: typeof spv.sgdScore === 'number' ? spv.sgdScore : null,
+            olcum: perf.docs.length,
+            videos: vid.docs.length,
+            contracts: 0,
+          });
+        }
       } catch (e) {
         console.warn('HomeScreen load error:', e.message);
       } finally {
@@ -50,7 +99,7 @@ export default function HomeScreen({ navigation, route }) {
     })();
   }, [uid]);
 
-  const displayName = profile?.displayName || profile?.ad || 'Sporcu';
+  const displayName = profile?.fullName || profile?.displayName || profile?.ad || '';
   const city        = profile?.sehir || '';
   const branch      = profile?.sporDali || '';
 
@@ -77,93 +126,99 @@ export default function HomeScreen({ navigation, route }) {
               <Text style={s.sub}>{[branch, city].filter(Boolean).join(' • ')}</Text>
             ) : null}
           </View>
-          <View style={s.sgdBadge}>
-            <Text style={s.sgdNum}>{stats.sgd}</Text>
-            <Text style={s.sgdLbl}>SGD</Text>
-          </View>
-        </View>
-
-        {/* Stat Kartları */}
-        <View style={s.statRow}>
-          {[
-            { label: 'Performans\nVideoları', value: stats.videos, color: '#1a4fff' },
-            { label: 'Aktif\nSözleşme', value: stats.contracts, color: '#c9a227' },
-            { label: 'Skor\nPuanı', value: stats.sgd, color: '#00b97a' },
-          ].map((item, i) => (
-            <View key={i} style={[s.statCard, { borderColor: item.color + '44' }]}>
-              <Text style={[s.statVal, { color: item.color }]}>{item.value}</Text>
-              <Text style={s.statLbl}>{item.label}</Text>
+          {role === 'sporcu' && (
+            <View style={s.sgdBadge}>
+              <Text style={s.sgdNum}>{stats.sgd ?? '—'}</Text>
+              <Text style={s.sgdLbl}>SGD</Text>
             </View>
-          ))}
+          )}
         </View>
 
-        {/* Sporcu Paneli Butonu */}
-        <TouchableOpacity
-          style={[s.aiBtn, { borderColor: '#00b97a44', marginBottom: 12 }]}
-          onPress={() => navigation.navigate('SporcuDashboard', { uid, role })}
-          activeOpacity={0.85}
-        >
-          <Text style={s.aiBtnIcon}>🏅</Text>
-          <View style={{ flex: 1, marginLeft: 12 }}>
-            <Text style={s.aiBtnTitle}>Sporcu Paneli</Text>
-            <Text style={s.aiBtnSub}>Dashboard, sözleşme ve medya merkezi</Text>
-          </View>
-          <Text style={[s.aiBtnArrow, { color: '#00b97a' }]}>›</Text>
-        </TouchableOpacity>
-
-        {/* AI Kamera Butonu */}
-        <TouchableOpacity
-          style={s.aiBtn}
-          onPress={() => navigation.navigate('AICamera', { uid, role })}
-          activeOpacity={0.85}
-        >
-          <Text style={s.aiBtnIcon}>🤖</Text>
-          <View style={{ flex: 1, marginLeft: 12 }}>
-            <Text style={s.aiBtnTitle}>AI Performans Analizi</Text>
-            <Text style={s.aiBtnSub}>MediaPipe ile gerçek zamanlı analiz</Text>
-          </View>
-          <Text style={s.aiBtnArrow}>›</Text>
-        </TouchableOpacity>
-
-        {/* Keşfet Butonu */}
-        <Animated.View style={{ transform: [{ scale: pulse }] }}>
-        <TouchableOpacity
-          style={s.kesfetBtn}
-          onPress={() => navigation.navigate('Scout')}
-          activeOpacity={0.85}
-        >
-          <Text style={s.kesfetIcon}>🔍</Text>
-          <View style={{ flex: 1, marginLeft: 14 }}>
-            <Text style={s.kesfetTitle}>Keşfet — Scout Feed</Text>
-            <Text style={s.kesfetSub}>Sporcuları kaydır, beğen, eşleş</Text>
-          </View>
-          <View style={s.kesfetBadge}>
-            <Text style={s.kesfetBadgeText}>YENİ</Text>
-          </View>
-          <Text style={[s.aiBtnArrow, { color: '#8b2fff' }]}>›</Text>
-        </TouchableOpacity>
-        </Animated.View>
-
-        {/* Hızlı Linkler */}
-        <Text style={s.sectionTitle}>HIZLI ERİŞİM</Text>
-        <View style={s.quickGrid}>
-          {[
-            { icon: '💰', label: 'Piyasa',      tab: 'Market' },
-            { icon: '🔍', label: 'Scout Feed',  tab: 'Scout'  },
-            { icon: '🏆', label: 'Spor Dalları',tab: 'Sports' },
-            { icon: '🔴', label: 'Canlı',       tab: 'Live'   },
-          ].map((item, i) => (
+        {/* SPORCU: ekranın tek büyük işi — sıradaki adım (Oura "one big thing").
+            Boş ekran "0" göstermez, ne yapılacağını söyler. */}
+        {role === 'sporcu' && (() => {
+          const adim = sporcuSiradakiAdim(stats);
+          return (
             <TouchableOpacity
-              key={i}
-              style={s.quickCard}
-              onPress={() => navigation.navigate(item.tab)}
-              activeOpacity={0.8}
+              style={s.adimKart}
+              onPress={() => navigation.navigate(adim.ekran, { uid, role })}
+              activeOpacity={0.85}
             >
-              <Text style={s.quickIcon}>{item.icon}</Text>
-              <Text style={s.quickLabel}>{item.label}</Text>
+              <Text style={s.adimUst}>SIRADAKİ ADIM · {adim.ilerleme}</Text>
+              <Text style={s.adimBaslik}>{adim.baslik}</Text>
+              <Text style={s.adimAlt}>{adim.alt}</Text>
+              <View style={s.adimBtn}><Text style={s.adimBtnText}>{adim.buton}  ›</Text></View>
             </TouchableOpacity>
-          ))}
-        </View>
+          );
+        })()}
+
+        {role === 'sporcu' && (
+          <>
+            <MenuKart ikon="🏅" baslik="Sporcu Kartım" alt="Fotoğraf, tanıtım videosu, sosyal medya — sponsorun gördüğü"
+              renk="#c9a227" onPress={() => navigation.navigate('SporcuKart', { uid, role })} />
+            <MenuKart ikon="📊" baslik="Profilim ve Videolarım" alt="Puanın, videoların, sözleşmelerin"
+              renk="#00b97a" onPress={() => navigation.navigate('SporcuDashboard', { uid, role })} />
+            <MenuKart ikon="🤖" baslik="AI ile Ölç" alt="Kamerayla tekrar, tempo ve sıçrama ölçümü"
+              renk="#1a4fff" onPress={() => navigation.navigate('AICamera', { uid, role })} />
+          </>
+        )}
+
+        {/* Yetenek Avı yalnızca kurumlar ve yönetici içindir */}
+        {(KURUM_PANELLERI[role] || role === 'admin') && (
+          <MenuKart ikon="🔍" baslik="Yetenek Avı" alt="Sporcuları kaydır, beğen, eşleş"
+            renk="#8b2fff" onPress={() => navigation.navigate('Scout')} />
+        )}
+
+        <MenuKart ikon="🏆" baslik="Spor Dalları" alt={`${SPORTS_CATALOG.length} branş · dala dokun, sporcuları gör`}
+          renk="#c9a227" onPress={() => navigation.navigate('Sports')} />
+
+        {role === 'izleyici' && (
+          <MenuKart ikon="⚙️" baslik="Ayarlar" alt="Hesap, bildirimler, gizlilik"
+            renk="#94a3b8" onPress={() => navigation.navigate('ProfileSettings', { uid, role })} />
+        )}
+
+        {/* Yönetici — yalnızca admin rolünde görünür. Yetki yine de sunucuda
+            kontrol edilir; bu düğmeyi görmek yetki vermez. */}
+        {role === 'admin' && (
+          <TouchableOpacity
+            style={[s.aiBtn, { borderColor: '#94a3b855', marginTop: 12 }]}
+            onPress={() => navigation.navigate('AdminPanel')}
+            activeOpacity={0.85}
+          >
+            <Text style={s.aiBtnIcon}>🛠️</Text>
+            <View style={{ flex: 1, marginLeft: 12 }}>
+              <Text style={s.aiBtnTitle}>Yönetici Paneli</Text>
+              <Text style={s.aiBtnSub}>Video onayı ve platform yönetimi</Text>
+            </View>
+            <Text style={[s.aiBtnArrow, { color: '#94a3b8' }]}>›</Text>
+          </TouchableOpacity>
+        )}
+
+        {/* KURUM PANELLERİ — 4 Eyl 2026'da eklendi.
+            Öncesinde bu üç panel navigatöre kayıtlıydı, ekranları yazılmıştı,
+            sözleşmeleri ve gelir payları (%5 kulüp, %3 temsilci) tanımlıydı ama
+            ÜRETİMDE HİÇBİR YOLDAN AÇILAMIYORDU: tek giriş, yalnızca yönetici
+            ve 'preview' kanalında çalışan Panel Gezgini test aracıydı.
+            Yani gerçek bir kulüp hesabı giriş yapıp sporcu ana sayfasına
+            düşüyor ve panelini hiç göremiyordu.
+
+            Yönetici düğmesindeki desen aynen izleniyor: düğmeyi GÖRMEK yetki
+            vermez, yetki Firestore kurallarında uid'e göre kontrol edilir. */}
+        {KURUM_PANELLERI[role] && (
+          <TouchableOpacity
+            style={[s.aiBtn, { borderColor: renk.vurguSis, marginTop: 12 }]}
+            onPress={() => navigation.navigate(KURUM_PANELLERI[role].ekran)}
+            activeOpacity={0.85}
+          >
+            <Ikon ad={KURUM_PANELLERI[role].ikon} boyut={24} renkli={renk.vurgu} />
+            <View style={{ flex: 1, marginLeft: 12 }}>
+              <Text style={s.aiBtnTitle}>{KURUM_PANELLERI[role].baslik}</Text>
+              <Text style={s.aiBtnSub}>{KURUM_PANELLERI[role].alt}</Text>
+            </View>
+            <Text style={[s.aiBtnArrow, { color: renk.vurgu }]}>›</Text>
+          </TouchableOpacity>
+        )}
+
 
         {/* Footer */}
         <Text style={s.footer}>Y SPORTS © 2026 — Küresel Sporcu Değerleme Ekosistemi</Text>
@@ -173,6 +228,12 @@ export default function HomeScreen({ navigation, route }) {
 }
 
 const s = StyleSheet.create({
+  adimKart:    { backgroundColor: renk.yuzey, borderRadius: 20, padding: 20, marginBottom: 16, borderWidth: 1, borderColor: renk.vurgu },
+  adimUst:     { color: renk.metinIkinci, fontSize: 12, fontWeight: '800', letterSpacing: 1 },
+  adimBaslik:  { color: renk.metin, fontSize: 24, fontWeight: '900', marginTop: 8 },
+  adimAlt:     { color: renk.metinIkinci, fontSize: 15, marginTop: 6, lineHeight: 21 },
+  adimBtn:     { backgroundColor: renk.vurgu, borderRadius: 14, paddingVertical: 14, alignItems: 'center', marginTop: 16 },
+  adimBtnText: { color: renk.metin, fontSize: 17, fontWeight: '800' },
   safe:        { flex: 1, backgroundColor: '#090b11' },
   center:      { flex: 1, backgroundColor: '#090b11', justifyContent: 'center', alignItems: 'center' },
   scroll:      { padding: 20, paddingBottom: 40 },

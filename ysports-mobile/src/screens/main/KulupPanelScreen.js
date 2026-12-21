@@ -154,11 +154,19 @@ export default function KulupPanelScreen({ navigation, route }) {
     if (!ad.trim() || !soyad.trim() || !sporDali.trim()) {
       Alert.alert('Hata', 'Ad, Soyad ve Spor Dalı zorunlu'); return;
     }
-    await addDoc(collection(db(), 'sporcular'), {
-      ad, soyad, sporDali, dogumYili,
-      kulup: kulup.kulupAdi,
-      createdAt: serverTimestamp(),
-    });
+    // Kulüp başkası adına sporcu HESABI açamaz (kural: sporcular/{uid} yalnız
+    // sahibi). Bunun yerine il temsilcisinin onay kuyruğuna aday düşer;
+    // sporcu kendi hesabını açınca eşleşir. Eskiden bu çağrı sessizce reddediliyordu.
+    try {
+      await addDoc(collection(db(), 'pendingAthletes'), {
+        ad, soyad, sporDali, dogumYili,
+        kulup: kulup.kulupAdi, il: kulup.sehir || '', ekleyenKulup: uid,
+        durum: 'bekliyor', createdAt: serverTimestamp(),
+      });
+      Alert.alert('Gönderildi', 'Sporcu il temsilcisinin onayına gönderildi. Sporcu kendi hesabını açınca kartı oluşur.');
+    } catch (e) {
+      Alert.alert('Eklenemedi', e.message); return;
+    }
     setYeniSporcu({ ad: '', soyad: '', sporDali: '', dogumYili: '' });
     setSporcuModal(false);
     loadAll();

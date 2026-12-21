@@ -1,22 +1,35 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet, StatusBar, Animated, Alert, ActivityIndicator } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { supabase } from '../../services/SupabaseConfig';
+import { collection, query, where, onSnapshot } from 'firebase/firestore';
+import { db } from '../../services/FirebaseConfig';
 
-// ponytail: mock data — Supabase paused/hata verince göster
-const MOCK_EVENTS = [
-  { id: 1, title: 'Türkiye Şampiyonası — Finaller', sport: 'Boks',       status: 'live',     location: 'İstanbul', home_team: 'Ahmet Y.',    away_team: 'Mert D.',    score: '3-2', time_info: '21:00', sport_emoji: '🥊', color: '#e84545' },
-  { id: 2, title: 'Süper Lig Kapışması',            sport: 'Futbol',     status: 'live',     location: 'Ankara',   home_team: 'Ankara FC',   away_team: 'İstanbul SK', score: '1-1', time_info: "45'",   sport_emoji: '⚽', color: '#00b97a' },
-  { id: 3, title: 'Basketbol Ligi Playoff',          sport: 'Basketbol',  status: 'upcoming', location: 'İzmir',    home_team: 'İzmir BB',    away_team: 'Bursa BS',   score: '-',   time_info: 'Yarın 18:00', sport_emoji: '🏀', color: '#1a4fff' },
-  { id: 4, title: 'Voleybol Devler Ligi',            sport: 'Voleybol',   status: 'upcoming', location: 'Bursa',    home_team: 'Bursa BBSK',  away_team: 'Ankara DSİ', score: '-',   time_info: '16:30', sport_emoji: '🏐', color: '#8b2fff' },
-];
+/**
+ * 2 Ağu 2026 — SUPABASE KALDIRILDI.
+ * Supabase projesi silinmiş (alan adı çözümlenmiyor), bu ekran o günden beri kalıcı
+ * olarak uydurma maç gösteriyordu. Artık Firestore `matches` koleksiyonundan geliyor
+ * ve Firestore'un kendi canlı dinlemesi (onSnapshot) kullanılıyor — Supabase realtime
+ * aboneliğine gerek kalmadı.
+ *
+ * Maç yoksa UYDURMA MAÇ GÖSTERİLMEZ; dürüst boş durum gösterilir.
+ *
+ * ⚠️ 3 Ağu 2026 DÜZELTMESİ: ilk taşımada yanlışlıkla 'matches' koleksiyonu
+ * kullanılmıştı. Y SPORTS'ta 'matches' CANLI MAÇ değil, ScoutFeed'in yazdığı
+ * SCOUT↔SPORCU EŞLEŞMESİ demek (scoutId/athleteId/status:'pending'). Bu ekran
+ * onları sorguluyor olacaktı — hem yanlış veri hem de scoutların özel
+ * eşleşme kayıtlarının herkese sorgulanması. Doğru koleksiyon: 'liveEvents'.
+ */
+const SPORT_EMOJI = {
+  Boks: '🥊', Futbol: '⚽', Basketbol: '🏀', Voleybol: '🏐',
+  Atletizm: '🏃', Yüzme: '🏊', Güreş: '🤼', Karate: '🥋',
+};
+const SPORT_COLOR = ['#e84545', '#00b97a', '#1a4fff', '#8b2fff', '#c9a227'];
 
 export default function LiveScreen() {
   const [events,   setEvents]   = useState([]);
   const [loading,  setLoading]  = useState(true);
-  const [isDemo,   setIsDemo]   = useState(false);
+  const [err,      setErr]      = useState('');
   const [dot]                   = useState(new Animated.Value(1));
-  const channelRef              = useRef(null);
 
   // Canlı dot animasyonu
   useEffect(() => {
@@ -28,57 +41,44 @@ export default function LiveScreen() {
     ).start();
   }, []);
 
-  // İlk veri yükle
-  const fetchEvents = async () => {
-    try {
-      if (!supabase) throw new Error('no supabase');
-      const { data, error } = await supabase
-        .from('live_events')
-        .select('*')
-        .in('status', ['live', 'upcoming'])
-        .order('status', { ascending: false }) // live önce
-        .order('created_at');
-      if (error) throw error;
-      const rows = data || [];
-      if (rows.length === 0) throw new Error('empty');
-      setEvents(rows);
-      setIsDemo(false);
-    } catch (e) {
-      console.warn('LiveScreen fetch error — demo mod:', e.message);
-      setEvents(MOCK_EVENTS); // ponytail: fallback to mock
-      setIsDemo(true);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  // Realtime subscription
+  // Firestore canlı dinleme — Supabase realtime aboneliğinin yerini aldı
   useEffect(() => {
-    fetchEvents();
-
-    // Supabase realtime — live_events tablosuna abone ol
-    if (!supabase) return;
-    channelRef.current = supabase
-      .channel('live_events_changes')
-      .on(
-        'postgres_changes',
-        { event: '*', schema: 'public', table: 'live_events' },
-        (payload) => {
-          console.log('[Realtime] live_events change:', payload.eventType);
-          // Her değişiklikte tüm listeyi güncelle
-          fetchEvents();
-        }
-      )
-      .subscribe((status) => {
-        console.log('[Realtime] subscription status:', status);
-      });
-
-    return () => {
-      if (channelRef.current) {
-        supabase.removeChannel(channelRef.current);
-        channelRef.current = null;
-      }
-    };
+    const q = query(
+      collection(db, 'liveEvents'),
+      where('status', 'in', ['live', 'upcoming']),
+    );
+    const unsub = onSnapshot(
+      q,
+      (snap) => {
+        const rows = snap.docs.map((d, i) => {
+          const v = d.data();
+          return {
+            id: d.id,
+            title: v.title || 'Karşılaşma',
+            sport: v.sport || '—',
+            status: v.status,
+            location: v.location || '',
+            home_team: v.homeTeam || v.home_team || '',
+            away_team: v.awayTeam || v.away_team || '',
+            score: v.score || '-',
+            time_info: v.timeInfo || v.time_info || '',
+            sport_emoji: SPORT_EMOJI[v.sport] || '🏅',
+            color: SPORT_COLOR[i % SPORT_COLOR.length],
+          };
+        });
+        setEvents(rows);
+        setErr('');
+        setLoading(false);
+      },
+      (e) => {
+        console.warn('LiveScreen matches:', e.message);
+        // Hata durumunda SAHTE MAÇ GÖSTERİLMEZ
+        setEvents([]);
+        setErr('Karşılaşmalar yüklenemedi. Bağlantını kontrol edip tekrar dene.');
+        setLoading(false);
+      },
+    );
+    return unsub;
   }, []);
 
   const live     = events.filter(e => e.status === 'live');
@@ -106,11 +106,7 @@ export default function LiveScreen() {
       <View style={s.topbar}>
         <Animated.View style={[s.liveDot, { opacity: dot }]} />
         <Text style={s.title}>CANLI YAYINLAR</Text>
-        {isDemo ? (
-          <View style={s.demoBadge}><Text style={s.demoText}>Demo</Text></View>
-        ) : (
-          <View style={s.realtimeBadge}><Text style={s.realtimeText}>🔄 Realtime</Text></View>
-        )}
+        <View style={s.realtimeBadge}><Text style={s.realtimeText}>🔄 Canlı</Text></View>
         <Text style={s.liveCount}>{live.length} canlı</Text>
       </View>
 
@@ -129,13 +125,19 @@ export default function LiveScreen() {
           </>
         )}
 
-        {events.length === 0 && (
+        {err ? (
+          <View style={s.emptyBox}>
+            <Text style={s.emptyIcon}>⚠️</Text>
+            <Text style={s.emptyTitle}>Yüklenemedi</Text>
+            <Text style={s.emptySub}>{err}</Text>
+          </View>
+        ) : events.length === 0 ? (
           <View style={s.emptyBox}>
             <Text style={s.emptyIcon}>📡</Text>
             <Text style={s.emptyTitle}>Şu an aktif maç yok</Text>
             <Text style={s.emptySub}>Maç başladığında otomatik güncellenecek</Text>
           </View>
-        )}
+        ) : null}
 
         <View style={s.comingSoon}>
           <Text style={s.csIcon}>📡</Text>

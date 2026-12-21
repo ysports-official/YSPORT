@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import {
   View, Text, ScrollView, TouchableOpacity,
-  StyleSheet, StatusBar, FlatList, Alert, ActivityIndicator,
+  StyleSheet, StatusBar, FlatList, Alert, ActivityIndicator, Linking,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { collection, query, where, limit, getDocs } from 'firebase/firestore';
 import { db } from '../../services/FirebaseConfig';
+import { sporBul } from '../../data/sportsCatalog';
 
 const CAT_COLORS = {
   Takım: '#1a4fff', Bireysel: '#00b97a', Dövüş: '#e84545',
@@ -13,29 +14,13 @@ const CAT_COLORS = {
   Dijital: '#8b2fff', Zihinsel: '#ec4899', Diğer: '#6b82a8',
 };
 
-// ponytail: hardcoded fed data — no API needed, changes maybe once a decade
-const FED_INFO = {
-  'Futbol':     { fed: 'Türkiye Futbol Federasyonu',         kurul: 1923, web: 'tff.org',      lisansli: 850000 },
-  'Basketbol':  { fed: 'Türkiye Basketbol Federasyonu',      kurul: 1937, web: 'tbf.org.tr',   lisansli: 45000  },
-  'Voleybol':   { fed: 'Türkiye Voleybol Federasyonu',       kurul: 1958, web: 'tvf.org.tr',   lisansli: 120000 },
-  'Güreş':      { fed: 'Türkiye Güreş Federasyonu',          kurul: 1923, web: 'tgf.gov.tr',   lisansli: 95000  },
-  'Boks':       { fed: 'Türkiye Boks Federasyonu',           kurul: 1949, web: 'tbf.gov.tr',   lisansli: 35000  },
-  'Yüzme':      { fed: 'Türkiye Yüzme Federasyonu',          kurul: 1957, web: 'tyf.org.tr',   lisansli: 28000  },
-  'Atletizm':   { fed: 'Türkiye Atletizm Federasyonu',       kurul: 1922, web: 'taf.org.tr',   lisansli: 62000  },
-  'Tenis':      { fed: 'Türkiye Tenis Federasyonu',          kurul: 1923, web: 'ttf.org.tr',   lisansli: 18000  },
-  'Taekwondo':  { fed: 'Türkiye Taekwondo Federasyonu',      kurul: 1989, web: 'ttkf.org.tr',  lisansli: 120000 },
-  'Karate':     { fed: 'Türkiye Karate Federasyonu',         kurul: 1971, web: 'tkf.org.tr',   lisansli: 95000  },
-  'Judo':       { fed: 'Türkiye Judo Federasyonu',           kurul: 1958, web: 'tjf.org.tr',   lisansli: 32000  },
-  'Halter':     { fed: 'Türkiye Halter Federasyonu',         kurul: 1947, web: 'thf.org.tr',   lisansli: 12000  },
-  'Bisiklet':   { fed: 'Türkiye Bisiklet Federasyonu',       kurul: 1923, web: 'tbf.org.tr',   lisansli: 8000   },
-  'Masa Tenisi':{ fed: 'Türkiye Masa Tenisi Federasyonu',    kurul: 1952, web: 'tmtf.org.tr',  lisansli: 15000  },
-  'Badminton':  { fed: 'Türkiye Badminton Federasyonu',      kurul: 1990, web: 'tbf.org.tr',   lisansli: 5000   },
-};
-const DEFAULT_FED = { fed: 'Türkiye Spor Federasyonu', kurul: 2000, web: 'gsb.gov.tr', lisansli: 5000 };
 
 export default function SportDetailScreen({ route, navigation }) {
   const { sport } = route.params;
-  const fed = FED_INFO[sport.name] || DEFAULT_FED;
+  // Federasyon bilgisi ÜRETİLMİŞ katalogdan gelir; adres yalnızca siteye
+  // bağlanıp başlığı doğrulandıysa doludur. Eskiden 49 dal uydurma bir
+  // "Türkiye Spor Federasyonu / gsb.gov.tr / 5000 lisanslı" kaydına düşüyordu.
+  const fed = sporBul(sport.id)?.federasyon || { ad: null, web: null, not: null };
   const color = CAT_COLORS[sport.cat] || '#4a6fa5';
 
   const [sporcular, setSporcular] = useState([]);
@@ -45,9 +30,22 @@ export default function SportDetailScreen({ route, navigation }) {
     getDocs(query(
       collection(db, 'sporcular'),
       where('sporDali', '==', sport.name),
+      // GÖRÜNÜRLÜK FİLTRESİ (3 Ağu 2026): iki eşitlik filtresi birlikte
+      // bileşik dizin gerektirmez, Firestore tek alan dizinleriyle karşılar.
+      where('visibility', '==', 'public'),
       limit(10)
     ))
-      .then(snap => setSporcular(snap.docs.map(d => ({ id: d.id, ...d.data() }))))
+      .then(snap => setSporcular(
+        snap.docs.map(d => ({ id: d.id, ...d.data() }))
+          .filter(a => a.isMinor !== true)
+          // SGD SIRASI: yüksekten düşüğe. Puanı olmayanlar EN SONA —
+          // "puan yok" ile "puan düşük" karıştırılmasın diye null'ı 0 saymıyoruz.
+          .sort((a, b) => {
+            const x = typeof a.sgdScore === 'number' ? a.sgdScore : -1;
+            const y = typeof b.sgdScore === 'number' ? b.sgdScore : -1;
+            return y - x;
+          })
+      ))
       .catch(() => {}) // hata sessiz — UI boş gösterir
       .finally(() => setLoading(false));
   }, [sport.name]);
@@ -77,22 +75,31 @@ export default function SportDetailScreen({ route, navigation }) {
         <View style={s.section}>
           <Text style={s.sectionTitle}>🏛️ Federasyon Bilgisi</Text>
           <View style={s.card}>
-            <InfoRow icon="🏛️" label="Federasyon" value={fed.fed} />
-            <InfoRow icon="📅" label="Kuruluş Yılı" value={String(fed.kurul)} />
+            <InfoRow icon="🏛️" label="Federasyon" value={fed.ad || 'Doğrulanmadı'} />
             <InfoRow
               icon="🌐"
               label="Web Sitesi"
-              value={fed.web}
-              onPress={() => Alert.alert('Web Sitesi', `https://${fed.web}`)}
-              pressable
+              value={fed.web || '—'}
+              onPress={fed.web ? () => Linking.openURL(`https://${fed.web}`) : undefined}
+              pressable={!!fed.web}
             />
-            <InfoRow icon="👥" label="Lisanslı Sporcu" value={fed.lisansli.toLocaleString('tr-TR') + ' kişi'} last />
+            {/* Kuruluş yılı ve lisanslı sporcu sayısı KALDIRILDI: kaynaksızdı,
+                uydurma rakamlardı. Doğrulanabilir kaynak bulununca geri gelir. */}
+            <InfoRow
+              icon="🪪"
+              label="Lisans Sorgulama"
+              value="Spor Bilgi Sistemi"
+              onPress={() => Linking.openURL('https://spor.gsb.gov.tr')}
+              pressable
+              last={!fed.not}
+            />
+            {fed.not ? <InfoRow icon="ℹ️" label="Not" value={fed.not} last /> : null}
           </View>
         </View>
 
         {/* Bu Branştaki Sporcular */}
         <View style={s.section}>
-          <Text style={s.sectionTitle}>👤 Bu Branştaki Sporcular</Text>
+          <Text style={s.sectionTitle}>👤 Bu Branştaki Sporcular · SGD sırasıyla</Text>
           {loading ? (
             <ActivityIndicator color="#1a4fff" style={{ marginTop: 20 }} />
           ) : sporcular.length === 0 ? (
@@ -100,24 +107,43 @@ export default function SportDetailScreen({ route, navigation }) {
               <Text style={s.emptyText}>Henüz bu branşta sporcu kaydı yok</Text>
             </View>
           ) : (
-            sporcular.map(sp => (
+            sporcular.map((sp, i) => (
               <View key={sp.id} style={s.sporcuRow}>
+                <Text style={s.sira}>{i + 1}</Text>
                 <View style={s.sporcuAvatar}>
                   <Text style={{ fontSize: 16 }}>{sport.icon}</Text>
                 </View>
                 <View style={{ flex: 1 }}>
                   <Text style={s.sporcuName}>{sp.ad || sp.displayName || 'İsimsiz'}</Text>
-                  <Text style={s.sporcuSub}>{sp.sehir || sp.city || '—'}</Text>
+                  <Text style={s.sporcuSub}>
+                    {sp.sehir || sp.city || '—'}
+                    {typeof sp.sgdScore === 'number' && sp.sgdTestSayisi
+                      ? ` · ${sp.sgdTestSayisi} ölçüm` : ''}
+                  </Text>
                 </View>
-                {sp.sgdScore != null && (
+                {typeof sp.sgdScore === 'number' ? (
                   <View style={s.sgdBadge}>
                     <Text style={s.sgdText}>{sp.sgdScore} SGD</Text>
+                  </View>
+                ) : (
+                  // Puanı olmayanı "0" göstermek yanlış olur — ölçüm yok demek
+                  <View style={[s.sgdBadge, { backgroundColor: '#1e2d4a' }]}>
+                    <Text style={[s.sgdText, { color: '#4a6fa5' }]}>ölçüm yok</Text>
                   </View>
                 )}
               </View>
             ))
           )}
         </View>
+
+        {/* Performans girişi — alanlar bu dala göre değişir (sportsCatalog.js) */}
+        <TouchableOpacity
+          style={[s.scoutBtn, { borderColor: color, backgroundColor: color + '18' }]}
+          onPress={() => navigation.navigate('PerformansGiris', { sporId: sport.id })}
+          activeOpacity={0.8}
+        >
+          <Text style={[s.scoutBtnText, { color }]}>📊 Ölçüm Gir</Text>
+        </TouchableOpacity>
 
         {/* Scout CTA */}
         <TouchableOpacity
@@ -169,6 +195,7 @@ const s = StyleSheet.create({
   infoValue:     { color: '#fff', fontSize: 13, fontWeight: '600' },
   empty:         { backgroundColor: '#161d2e', borderRadius: 14, padding: 24, alignItems: 'center', borderWidth: 1, borderColor: '#1e2d4a' },
   emptyText:     { color: '#4a6fa5', fontSize: 13 },
+  sira:          { color: '#4a6fa5', fontSize: 12, fontWeight: '800', width: 22 },
   sporcuRow:     { flexDirection: 'row', alignItems: 'center', backgroundColor: '#161d2e', borderRadius: 12, padding: 12, marginBottom: 8, borderWidth: 1, borderColor: '#1e2d4a' },
   sporcuAvatar:  { width: 38, height: 38, borderRadius: 19, backgroundColor: '#1e2d4a', alignItems: 'center', justifyContent: 'center', marginRight: 12 },
   sporcuName:    { color: '#fff', fontSize: 13, fontWeight: '700' },

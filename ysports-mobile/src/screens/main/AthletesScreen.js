@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, FlatList, TouchableOpacity, StyleSheet, StatusBar, TextInput, ActivityIndicator, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { getFirestore, collection, getDocs, query, orderBy, limit } from 'firebase/firestore';
+import { getFirestore, collection, where, getDocs, query, orderBy, limit } from 'firebase/firestore';
 import { getApp } from 'firebase/app';
 
 export default function AthletesScreen() {
@@ -13,10 +13,18 @@ export default function AthletesScreen() {
     (async () => {
       try {
         const db = getFirestore(getApp());
+        // GÖRÜNÜRLÜK FİLTRESİ (3 Ağu 2026) — önceden yoktu; reşit olmayan
+        // profiller veli onayı olmadan bu listede görünüyordu.
+        // orderBy kaldırıldı (bileşik dizin gerektirir), sıralama cihazda.
         const snap = await getDocs(
-          query(collection(db, 'sporcular'), orderBy('updatedAt', 'desc'), limit(50))
+          query(collection(db, 'sporcular'), where('visibility', '==', 'public'), limit(50))
         );
-        setAthletes(snap.docs.map(d => ({ id: d.id, ...d.data() })));
+        setAthletes(
+          snap.docs
+            .map(d => ({ id: d.id, ...d.data() }))
+            .filter(a => a.isMinor !== true)   // savunma katmanı
+            .sort((a, b) => (b.updatedAt?.seconds || 0) - (a.updatedAt?.seconds || 0))
+        );
       } catch (e) {
         console.warn('AthletesScreen error:', e.message);
       } finally {

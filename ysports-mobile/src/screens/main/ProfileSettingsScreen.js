@@ -1,12 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import {
   View, Text, ScrollView, TouchableOpacity, TextInput,
-  StyleSheet, StatusBar, Switch, Alert, ActivityIndicator,
+  StyleSheet, StatusBar, Switch, Alert, ActivityIndicator, Image,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { getFirestore, doc, getDoc, setDoc } from 'firebase/firestore';
 import { getApp } from 'firebase/app';
 import { auth } from '../../services/FirebaseConfig';
+import { rizalariOku, rizaDegistir } from '../../services/ConsentService';
+import { RIZALAR, SOZLESMELER } from '../../data/legalTexts';
+import { engellenenleriOku, engelKaldir } from '../../services/ModerasyonService';
+import { fotografSec, fotografYukle, fotografKaldir } from '../../services/FotografService';
+import { renk } from '../../theme';
 
 export default function ProfileSettingsScreen({ navigation, route }) {
   const uid  = route?.params?.uid  || '';
@@ -18,6 +23,20 @@ export default function ProfileSettingsScreen({ navigation, route }) {
   const [darkMode, setDarkMode] = useState(true);
   const [wearable, setWearable] = useState(true);
   const [devMode,  setDevMode]  = useState(false);
+
+  // Açık rıza kalemleri — KVKK'da rıza HER ZAMAN geri alınabilir olmalı.
+  // Onay kapısında "istediğin zaman ayarlardan değiştirebilirsin" yazıyor;
+  // o söz burada karşılanıyor.
+  const [rizalar,   setRizalar]   = useState({});
+  const [rizaIslem, setRizaIslem] = useState(null);   // işlenen kalemin anahtarı
+
+  // Profil fotoğrafı. fotoYuzde null = işlem yok; sayı = yükleme sürüyor.
+  const [fotoUrl,   setFotoUrl]   = useState(null);
+  const [fotoYuzde, setFotoYuzde] = useState(null);
+
+  // Engellediklerim — Play politikası engellemenin GERİ ALINABİLİR olmasını da
+  // istiyor. Tek yönlü engelleme, kullanıcıyı kendi kararına hapsederdi.
+  const [engelliler, setEngelliler] = useState([]);
 
   const [ad,      setAd]      = useState('');
   const [soyad,   setSoyad]   = useState('');
@@ -41,6 +60,18 @@ export default function ProfileSettingsScreen({ navigation, route }) {
           setSehir(d.sehir || '');
           setBranch(d.sporDali || '');
         }
+        setRizalar(await rizalariOku(u.uid));
+        setEngelliler(await engellenenleriOku());
+
+        // Fotoğraf `sporcular/{uid}` altında durur — storage.rules görünürlüğü
+        // oradan okuyor, VideoService de aynı kaydı kullanıyor. `users` ile
+        // ikiye bölünürse biri güncellenip diğeri unutulur.
+        try {
+          const sp = await getDoc(doc(getFirestore(getApp()), 'sporcular', u.uid));
+          if (sp.exists()) setFotoUrl(sp.data().fotoUrl || null);
+        } catch (e) {
+          console.warn('foto oku:', e.message);
+        }
       } catch (e) {
         console.warn('ProfileSettings load:', e.message);
       } finally {
@@ -48,6 +79,63 @@ export default function ProfileSettingsScreen({ navigation, route }) {
       }
     })();
   }, [uid]);
+
+  /** Galeriden fotoğraf seç, yükle, ekranı güncelle. */
+  const fotografiDegistir = async () => {
+    try {
+      const secim = await fotografSec();
+      if (!secim) return;                       // kullanıcı vazgeçti
+      const u = auth.currentUser;
+      if (!u) { Alert.alert('Oturum bulunamadı.'); return; }
+
+      setFotoYuzde(0);
+      const { url } = await fotografYukle(u.uid, secim, setFotoYuzde);
+      setFotoUrl(url);
+    } catch (e) {
+      // Kullanıcıya sebebi söylenir: "bir şeyler ters gitti" hata ayıklanamaz.
+      Alert.alert('Fotoğraf yüklenemedi', e.message);
+    } finally {
+      setFotoYuzde(null);
+    }
+  };
+
+  const fotografiKaldir = () => {
+    Alert.alert('Resmi kaldır', 'Profil fotoğrafın silinsin mi?', [
+      { text: 'Vazgeç', style: 'cancel' },
+      {
+        text: 'Kaldır',
+        style: 'destructive',
+        onPress: async () => {
+          try {
+            await fotografKaldir(auth.currentUser?.uid);
+            setFotoUrl(null);
+          } catch (e) {
+            Alert.alert('Kaldırılamadı', e.message);
+          }
+        },
+      },
+    ]);
+  };
+
+  /**
+   * Tek bir rızayı açar/kapatır. Kaydet düğmesine BAĞLI DEĞİL: rıza geri alma
+   * anında geçerli olmalı, "kaydet"e basmayı beklememeli.
+   * Sunucu yazımı başarısız olursa arayüz eski haline döner — kullanıcı
+   * kapattığını sanıp açık kalmasın.
+   */
+  const rizayiDegistir = async (anahtar, yeniDeger) => {
+    const eski = rizalar[anahtar] === true;
+    setRizalar(p => ({ ...p, [anahtar]: yeniDeger }));
+    setRizaIslem(anahtar);
+    try {
+      await rizaDegistir(auth.currentUser?.uid, anahtar, yeniDeger);
+    } catch (e) {
+      setRizalar(p => ({ ...p, [anahtar]: eski }));
+      Alert.alert('Değiştirilemedi', e.message);
+    } finally {
+      setRizaIslem(null);
+    }
+  };
 
   const save = async () => {
     setSaving(true);
@@ -92,12 +180,33 @@ export default function ProfileSettingsScreen({ navigation, route }) {
 
       <ScrollView contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
 
-        {/* Profile Avatar */}
+        {/* Profil fotoğrafı — 3 Eyl 2026'ya kadar "Resim Değiştir" butonu
+            hiçbir şeye bağlı DEĞİLDİ; basınca hiçbir şey olmuyordu. */}
         <View style={s.avatarSection}>
-          <View style={s.avatar}><Text style={s.avatarIcon}>🧑</Text></View>
-          <TouchableOpacity style={s.changePhotoBtn}>
-            <Text style={s.changePhotoText}>Resim Değiştir</Text>
+          <View style={s.avatar}>
+            {fotoUrl
+              ? <Image source={{ uri: fotoUrl }} style={s.avatarFoto} />
+              : <Text style={s.avatarIcon}>🧑</Text>}
+            {fotoYuzde !== null && (
+              <View style={s.fotoOrtu}><Text style={s.fotoYuzdeYazi}>%{fotoYuzde}</Text></View>
+            )}
+          </View>
+
+          <TouchableOpacity
+            style={s.changePhotoBtn}
+            disabled={fotoYuzde !== null}
+            onPress={fotografiDegistir}
+          >
+            <Text style={s.changePhotoText}>
+              {fotoYuzde !== null ? 'Yükleniyor…' : (fotoUrl ? 'Resmi Değiştir' : 'Resim Ekle')}
+            </Text>
           </TouchableOpacity>
+
+          {fotoUrl && fotoYuzde === null && (
+            <TouchableOpacity onPress={fotografiKaldir} style={{ marginTop: 6 }}>
+              <Text style={{ color: renk.hata, fontSize: 12, fontWeight: '600' }}>Resmi kaldır</Text>
+            </TouchableOpacity>
+          )}
         </View>
 
         {/* Hesap Ayarları */}
@@ -142,10 +251,18 @@ export default function ProfileSettingsScreen({ navigation, route }) {
         {/* Hukuk & Sözleşmeler */}
         <Text style={s.sectionHeader}>Hukuk & Resmi Sözleşmeler</Text>
         <View style={s.group}>
+          {/* Kullanıcıya YALNIZCA kendi rolünün sözleşmesi gösterilir.
+              Eskiden role bakılmaksızın üç sabit satır vardı ve biri
+              ('sponsor') hiç var olmayan bir metne gidiyordu; sporcu da
+              kendisini ilgilendirmeyen "Kulüp İzleme Lisansı"nı görüyordu. */}
           {[
-            { icon: '🏃', title: 'Sporcu İmaj Sözleşmesi', sub: 'Performans ve KVKK Metni', type: 'sporcu', color: '#1a4fff' },
-            { icon: '🤝', title: 'Sponsorluk Anlaşması',   sub: 'Küresel Rekabet Yasakları', type: 'sponsor', color: '#00b97a' },
-            { icon: '🛡️', title: 'Kulüp İzleme Lisansı',  sub: 'Yetiştirme Bedeli Taahhüdü',type: 'kulup',  color: '#8b2fff' },
+            SOZLESMELER[role]
+              ? { icon: '📄', title: SOZLESMELER[role].baslik,
+                  sub: `sürüm ${SOZLESMELER[role].surum} · onayladığın metin`,
+                  type: role, color: '#1a4fff' }
+              : { icon: '📄', title: 'Sözleşme yok',
+                  sub: 'Bu rol için sözleşme metni tanımlı değil',
+                  type: role, color: '#4a6fa5' },
           ].map((item, i, arr) => (
             <TouchableOpacity
               key={item.type}
@@ -161,6 +278,75 @@ export default function ProfileSettingsScreen({ navigation, route }) {
               </View>
               <Text style={s.rowArrow}>›</Text>
             </TouchableOpacity>
+          ))}
+        </View>
+
+        {/* ── AÇIK RIZA İZİNLERİ ────────────────────────────────────────
+            KVKK'da açık rıza HER ZAMAN geri alınabilir; süreye bağlanamaz.
+            Onay kapısında kullanıcıya "istediğin zaman ayarlardan
+            değiştirebilirsin" sözü veriliyor — burası o sözün karşılığı.
+            Değişiklik ANINDA yazılır, "Kaydet" düğmesini beklemez. */}
+        <Text style={s.sectionHeader}>Veri İzinlerim</Text>
+        <View style={s.group}>
+          {RIZALAR.map((r, i, arr) => (
+            <View
+              key={r.anahtar}
+              style={[s.rizaSatir, i < arr.length - 1 && s.contractRowBorder]}
+            >
+              <View style={{ flex: 1, paddingRight: 12 }}>
+                <Text style={s.contractTitle}>{r.baslik}</Text>
+                <Text style={s.contractSub}>{r.aciklama}</Text>
+                <Text style={s.rizaSonuc}>{r.sonucu}</Text>
+              </View>
+              {rizaIslem === r.anahtar
+                ? <ActivityIndicator color="#1a4fff" />
+                : (
+                  <Switch
+                    value={rizalar[r.anahtar] === true}
+                    onValueChange={v => rizayiDegistir(r.anahtar, v)}
+                    trackColor={{ false: '#1e2d4a', true: '#00b97a66' }}
+                    thumbColor={rizalar[r.anahtar] ? '#00b97a' : '#4a6fa5'}
+                  />
+                )}
+            </View>
+          ))}
+        </View>
+        <Text style={s.rizaDipnot}>
+          İzinlerini istediğin zaman kapatabilirsin. Geri alman, o güne kadar
+          yapılmış işlemleri etkilemez.
+        </Text>
+
+        {/* ── ENGELLEDİKLERİM ───────────────────────────────────────────
+            Engelleme geri alınabilir olmak zorunda.
+            DİKKAT — İSİM GÖSTERİLEMİYOR: güvenlik kuralları başkasının `users`
+            kaydını okumaya izin vermiyor (bilerek — e-posta ile kullanıcı
+            arama yolu açılmasın diye). Elimizde yalnızca uid var. İsim
+            gerekirse engelleme anında adı da kaydetmek gerekir. */}
+        <Text style={s.sectionHeader}>Engellediklerim</Text>
+        <View style={s.group}>
+          {engelliler.length === 0 ? (
+            <Text style={s.bosDurum}>
+              Kimseyi engellemedin. Keşfet veya Yetenek Avı akışında bir içeriğin
+              yanındaki menüden birini engelleyebilirsin.
+            </Text>
+          ) : engelliler.map((eu, i, arr) => (
+            <View key={eu} style={[s.rizaSatir, i < arr.length - 1 && s.contractRowBorder]}>
+              <View style={{ flex: 1, paddingRight: 12 }}>
+                <Text style={s.contractTitle}>Kullanıcı {eu.slice(0, 6)}…</Text>
+                <Text style={s.contractSub}>İçeriği sana gösterilmiyor</Text>
+              </View>
+              <TouchableOpacity
+                style={s.engelKaldirBtn}
+                onPress={async () => {
+                  try {
+                    await engelKaldir(eu);
+                    setEngelliler(p => p.filter(x => x !== eu));
+                  } catch (e) { Alert.alert('Kaldırılamadı', e.message); }
+                }}
+              >
+                <Text style={s.engelKaldirText}>Engeli kaldır</Text>
+              </TouchableOpacity>
+            </View>
           ))}
         </View>
 
@@ -189,6 +375,19 @@ export default function ProfileSettingsScreen({ navigation, route }) {
           ])}
         >
           <Text style={s.logoutText}>Hesaptan Çıkış Yap</Text>
+        </TouchableOpacity>
+
+        {/* ── HESAP SİLME ───────────────────────────────────────────────
+            Google Play, hesap açtıran her uygulamadan uygulama İÇİNDE silme
+            yolu istiyor; KVKK m.7 ve GDPR m.17 de aynı hakkı veriyor.
+            Ayrı ekrana götürülüyor: geri alınamaz işlem, çıkış düğmesinin
+            hemen yanında tek dokunuşluk olmamalı. */}
+        <TouchableOpacity
+          style={s.hesapSilBtn}
+          onPress={() => navigation.navigate('HesapSil', { uid, role })}
+        >
+          <Text style={s.hesapSilText}>Hesabımı Sil</Text>
+          <Text style={s.hesapSilAlt}>Verilerin kalıcı olarak kaldırılır</Text>
         </TouchableOpacity>
 
       </ScrollView>
@@ -238,7 +437,10 @@ const s = StyleSheet.create({
   scroll:        { padding: 16, paddingBottom: 40 },
 
   avatarSection: { alignItems: 'center', marginBottom: 20 },
-  avatar:        { width: 70, height: 70, borderRadius: 35, backgroundColor: '#1a4fff22', justifyContent: 'center', alignItems: 'center', borderWidth: 2, borderColor: '#1a4fff44', marginBottom: 8 },
+  avatar:        { width: 70, height: 70, borderRadius: 35, backgroundColor: '#1a4fff22', justifyContent: 'center', alignItems: 'center', borderWidth: 2, borderColor: '#1a4fff44', marginBottom: 8, overflow: 'hidden' },
+  avatarFoto:    { width: '100%', height: '100%' },
+  fotoOrtu:      { ...StyleSheet.absoluteFillObject, backgroundColor: renk.perde, justifyContent: 'center', alignItems: 'center' },
+  fotoYuzdeYazi: { color: renk.metin, fontWeight: '800', fontSize: 13 },
   avatarIcon:    { fontSize: 36 },
   changePhotoBtn:{ paddingHorizontal: 14, paddingVertical: 5, borderRadius: 8, borderWidth: 1, borderColor: '#1e2d4a' },
   changePhotoText:{ color: '#8ba8d4', fontSize: 11 },
@@ -253,11 +455,25 @@ const s = StyleSheet.create({
   contractIcon:  { width: 36, height: 36, borderRadius: 10, justifyContent: 'center', alignItems: 'center' },
   contractIconText:{ fontSize: 18 },
   contractTitle: { color: '#fff', fontSize: 13, fontWeight: '700' },
+  rizaSatir:   { flexDirection: 'row', alignItems: 'center', paddingVertical: 14, paddingHorizontal: 14 },
+  rizaSonuc:   { color: '#4a6fa5', fontSize: 10, lineHeight: 14, marginTop: 5, fontStyle: 'italic' },
+  rizaDipnot:  { color: '#4a6fa5', fontSize: 10, lineHeight: 15, paddingHorizontal: 16, marginTop: 8 },
   contractSub:   { color: '#8ba8d4', fontSize: 10, marginTop: 1 },
   rowArrow:      { color: '#2a3a5a', fontSize: 18 },
 
   logoutBtn:     { borderWidth: 1, borderColor: '#e8454544', borderRadius: 14, paddingVertical: 16, alignItems: 'center', marginTop: 4 },
   logoutText:    { color: '#e84545', fontSize: 14, fontWeight: '700' },
+
+  // Yeni eklenen bölümler tema tokenlarını kullanıyor. Dosyanın geri kalanı
+  // hâlâ çıplak hex; `tema.test.mjs` cırcırı yeni hex EKLENMESİNİ engelliyor,
+  // eski satırlar kademeli taşınacak.
+  bosDurum:        { color: renk.metinIkinci, fontSize: 11, lineHeight: 16, padding: 14 },
+  engelKaldirBtn:  { borderWidth: 1, borderColor: renk.cizgi, borderRadius: 8, paddingHorizontal: 12, paddingVertical: 8 },
+  engelKaldirText: { color: renk.metinIkinci, fontSize: 11, fontWeight: '700' },
+
+  hesapSilBtn:   { backgroundColor: renk.hataSis, borderWidth: 1, borderColor: renk.hataSis, borderRadius: 14, paddingVertical: 14, alignItems: 'center', marginTop: 12 },
+  hesapSilText:  { color: renk.hata, fontSize: 14, fontWeight: '800' },
+  hesapSilAlt:   { color: renk.metinSolgun, fontSize: 10, marginTop: 2 },
 });
 
 const styles = StyleSheet.create({
