@@ -112,7 +112,7 @@ export default function PerformansGirisScreen({ navigation, route }) {
         <View style={[s.badge, { borderColor: guven.color + '55' }]}>
           <Text style={[s.badgeText, { color: guven.color }]}>{guven.text}</Text>
         </View>
-        <Text style={s.aileText}>{AILE_ACIKLAMA[spor.aile]}</Text>
+        <Text style={s.aileText}>{spor.aileAciklama || AILE_ACIKLAMA[spor.aile]}</Text>
 
         {spor.uyari && (
           <View style={s.uyariBox}>

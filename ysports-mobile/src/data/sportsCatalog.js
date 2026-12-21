@@ -297,6 +297,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -371,6 +372,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -431,6 +433,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -484,6 +487,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": "ITF/ATP/WTA sıralama puanı",
     "puanNotu": "Yaş kategorisine göre ayrı tablo",
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -551,6 +555,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -625,6 +630,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -686,6 +692,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": "World Aquatics (FINA) Points",
     "puanNotu": "P = 1000 × (Baz süre / Derece)³ — baz süre sezon başı dünya rekoru. Kısa (25m) ve uzun (50m) kulvar AYRI tablodur, karıştırma",
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -747,6 +754,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -795,8 +803,9 @@ export const SPORTS_CATALOG = [
       }
     ],
     "puanSistemi": "Sinclair katsayısı",
-    "puanNotu": "Vücut ağırlığına göre normalize eder — farklı sıkletteki halterciyi karşılaştırmanın tek dürüst yolu",
+    "puanNotu": "Farklı sıkletleri karşılaştırmak için kullanılır. Güncel katsayılar doğrulanmadığı için uygulama HESAPLAMAZ; puanı resmî belgeden gir.",
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -850,6 +859,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -889,6 +899,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "secili",
     "testler": [
       "dikey_sicrama",
@@ -945,6 +956,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": "BWF sıralama puanı",
     "puanNotu": null,
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -998,6 +1010,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": "ITTF sıralama puanı",
     "puanNotu": null,
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -1058,6 +1071,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": "IJF Dünya Sıralama Listesi",
     "puanNotu": null,
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -1118,6 +1132,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": "World Taekwondo Olimpiyat Sıralaması",
     "puanNotu": null,
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -1185,6 +1200,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -1246,6 +1262,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "secili",
     "testler": [
       "el_kavrama",
@@ -1317,6 +1334,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -1371,6 +1389,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "secili",
     "testler": [
       "el_kavrama",
@@ -1443,6 +1462,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": "WHS handikap",
     "puanNotu": "Golf handikabı DÜŞÜK olan iyi — ters yön",
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "secili",
     "testler": [
       "dikey_sicrama",
@@ -1480,6 +1500,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": "AT FAKTÖRÜ: sonucun ne kadarı biniciye ait ölçülemez. Sporcu sıralamasında kullanma.",
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -1541,6 +1562,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": "FIS puanı",
     "puanNotu": "DİKKAT: FIS puanında DÜŞÜK olan iyidir (0 = dünya rekoru seviyesi) — ters yön",
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -1580,6 +1602,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": "Snowboard: alpine dalları ZAMAN, freestyle dalları HAKEM. Alt dal seçilmeden kaydetme.",
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -1613,6 +1636,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -1653,6 +1677,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": "ISU sürat pateni sıralaması",
     "puanNotu": "Derece esas; artistik patinaj ayrı dal (76)",
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -1713,6 +1738,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": "Buz hokeyi: bireysel istatistik takım gücüne aşırı bağımlı.",
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -1782,6 +1808,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -1821,6 +1848,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": "Sörf yarışları heat bazlı hakem puanıdır; dalga koşulu her heat'te farklı.",
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -1854,6 +1882,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": "Dalış burada SCUBA/serbest dalış. Yarışma değil; sertifika seviyesi (CMAS/PADI) kaydedilir.",
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -1887,6 +1916,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": "Sonuç tekne sınıfına ve rüzgâr koşuluna bağlı; sınıf belirtilmeden puan anlamsız.",
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -1948,6 +1978,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": "World Athletics Scoring Tables",
     "puanNotu": "1000 puan ≈ güçlü ulusal seviye. Koşu: P=a(B-T)^c, atma/atlama: P=a(M-b)^c",
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -2008,6 +2039,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -2054,6 +2086,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -2107,6 +2140,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": "Kriket istatistiği çok zengin ama Türkiye'de altyapı ligi yok; veri kaynağı sorunlu.",
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -2146,6 +2180,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -2227,6 +2262,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -2301,6 +2337,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": "Curling takım sporu; bireysel isabet yüzdesi kaydedilebilir ama takımdan ayrıştırılamaz.",
+    "aileAciklama": null,
     "standartTest": "yok",
     "testler": [],
     "federasyon": {
@@ -2348,6 +2385,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": "IBU puanı",
     "puanNotu": null,
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -2387,6 +2425,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": "Vücut geliştirme hakem puanıdır, objektif ölçüm değil. Genç sporcuda ayrıca sağlık riski var.",
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -2454,6 +2493,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -2521,6 +2561,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -2588,6 +2629,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -2648,6 +2690,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -2681,6 +2724,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": "Tırmanma üç ayrı disiplindir (zorluk / hız / boulder). Hız objektif, diğerleri derece skalası.",
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -2714,6 +2758,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -2747,6 +2792,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -2780,6 +2826,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": "Yarışma standardı yok ve sonuç şansa çok bağlı. Sadece katılım kaydı.",
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -2813,6 +2860,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": "World Aquatics Points",
     "puanNotu": "Açık suda standart mesafe/koşul yok; puan yalnızca havuz dereceleri için geçerli",
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -2873,6 +2921,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -2912,6 +2961,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -2945,6 +2995,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": "World Athletics Scoring Tables",
     "puanNotu": "Yürüyüş branşları tabloda mevcut",
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -2978,6 +3029,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": "World Athletics Scoring Tables",
     "puanNotu": "Kros için doğrudan tablo yok; eşdeğer mesafe koşusuyla yaklaşık",
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -3025,6 +3077,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "secili",
     "testler": [
       "el_kavrama",
@@ -3062,6 +3115,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": "Köy oyunları (yağlı güreş, cirit) yerel kurallı. Federasyon kaydı varsa geçerli sayılır.",
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -3095,6 +3149,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": "Geleneksel kılıç oyunlarında ulusal puan sistemi doğrulanamadı.",
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -3134,6 +3189,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": "Gösteri sporlarında sıralama yapılmaz; yalnızca portföy/video.",
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -3188,6 +3244,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": "E-Spor: MMR/ladder oyun içi sistemdir, doğrulanamaz. Ekran görüntüsü kanıt sayılmaz.",
+    "aileAciklama": null,
     "standartTest": "yok",
     "testler": [],
     "federasyon": {
@@ -3249,6 +3306,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": "FIDE Elo",
     "puanNotu": "Zaten normalize reyting; başka bir puana çevirme",
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "yok",
     "testler": [],
     "federasyon": {
@@ -3303,6 +3361,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": "Briç masterpoint birikimlidir — yaşla artar, yeteneği değil kıdemi ölçer.",
+    "aileAciklama": null,
     "standartTest": "yok",
     "testler": [],
     "federasyon": {
@@ -3357,6 +3416,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "yok",
     "testler": [],
     "federasyon": {
@@ -3418,6 +3478,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "yok",
     "testler": [],
     "federasyon": {
@@ -3480,8 +3541,9 @@ export const SPORTS_CATALOG = [
       }
     ],
     "puanSistemi": "IPF GL puanı",
-    "puanNotu": "Powerlifting'de ağırlık normalizasyonu; eski Wilks'in yerini aldı",
+    "puanNotu": "Ağırlık normalizasyonu. Güncel katsayılar doğrulanmadığı için uygulama HESAPLAMAZ; puanı resmî belgeden gir.",
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -3521,6 +3583,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": "Parkur yarışmaları hakemli; standart bir 'derece' yok.",
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -3554,6 +3617,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": "World Triathlon puanı",
     "puanNotu": null,
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -3593,6 +3657,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -3632,6 +3697,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -3665,6 +3731,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -3704,6 +3771,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -3766,6 +3834,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -3833,6 +3902,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -3866,6 +3936,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -3899,6 +3970,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "yok",
     "testler": [],
     "federasyon": {
@@ -3938,6 +4010,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -3983,6 +4056,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -4016,6 +4090,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": null,
     "puanNotu": null,
     "uyari": null,
+    "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
@@ -4071,6 +4146,7 @@ export const SPORTS_CATALOG = [
     "puanSistemi": "ISU Judging System",
     "puanNotu": "TES (teknik) + PCS (program bileşenleri); puanı hakem verir, uygulama hesaplamaz",
     "uyari": null,
+    "aileAciklama": "Hakem puanı. Teknik puan (TES) ve program bileşenleri (PCS) AYRI kaydedilmeli — toplanmış puan gelişimi gizler.",
     "standartTest": "tam",
     "testler": [],
     "federasyon": {

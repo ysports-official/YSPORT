@@ -283,6 +283,12 @@ GENEL_IZLEME = {
     ],
 }
 
+# Aile açıklaması dala uymuyorsa dala özel açıklama (formun üstünde gösterilir)
+AILE_ACIKLAMA_DAL = {
+    76: "Hakem puanı. Teknik puan (TES) ve program bileşenleri (PCS) AYRI kaydedilmeli — "
+        "toplanmış puan gelişimi gizler.",
+}
+
 # Kilo bilgisi taşıyan alanlar: çocuk/genç uyarısı (PLAN_KOD.md §6)
 KILO_ALANLARI = {"siklet_kg", "vucut_agirligi_kg"}
 KILO_UYARI = ("18 yaş altında kilo takibi yalnız antrenör/sağlık personeli ve veli bilgisiyle "
@@ -301,8 +307,8 @@ SCORING = {
          "https://www.worldaquatics.com/swimming/points"),
     48: ("World Aquatics Points", "Açık suda standart mesafe/koşul yok; puan yalnızca havuz dereceleri için geçerli",
          "https://www.worldaquatics.com/swimming/points"),
-    9:  ("Sinclair katsayısı", "Vücut ağırlığına göre normalize eder — farklı sıkletteki halterciyi karşılaştırmanın tek dürüst yolu", None),
-    62: ("IPF GL puanı", "Powerlifting'de ağırlık normalizasyonu; eski Wilks'in yerini aldı", None),
+    9:  ("Sinclair katsayısı", "Farklı sıkletleri karşılaştırmak için kullanılır. Güncel katsayılar doğrulanmadığı için uygulama HESAPLAMAZ; puanı resmî belgeden gir.", None),
+    62: ("IPF GL puanı", "Ağırlık normalizasyonu. Güncel katsayılar doğrulanmadığı için uygulama HESAPLAMAZ; puanı resmî belgeden gir.", None),
     58: ("FIDE Elo", "Zaten normalize reyting; başka bir puana çevirme", None),
     4:  ("ITF/ATP/WTA sıralama puanı", "Yaş kategorisine göre ayrı tablo", None),
     12: ("BWF sıralama puanı", None, None),
@@ -587,6 +593,7 @@ def write_js(catalog):
         "puanSistemi": (c["resmi_puan_sistemi"] or {}).get("ad"),
         "puanNotu": (c["resmi_puan_sistemi"] or {}).get("not"),
         "uyari": c["uyari"],
+        "aileAciklama": AILE_ACIKLAMA_DAL.get(c["id"]),
         "standartTest": c["standartTest"],
         "testler": c["testler"],
         "federasyon": c["federasyon"],

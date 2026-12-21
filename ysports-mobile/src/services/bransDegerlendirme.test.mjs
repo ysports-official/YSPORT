@@ -178,3 +178,10 @@ test('Buz Pateni ikiye ayrık: sürat zaman, artistik hakem (TES/PCS)', () => {
   for (const x of ['tes', 'pcs', 'toplam']) assert.ok(k.includes(x), x);
   assert.ok(!k.includes('d_puani'));
 });
+
+test('artistik pateninde dala özel açıklama; Sinclair/GL notu hesaplanmadığını söyler', () => {
+  const by = (id) => SPORTS_CATALOG.find((x) => x.id === id);
+  assert.match(by(76).aileAciklama, /TES/);
+  assert.match(by(9).puanNotu, /HESAPLAMAZ/);
+  assert.match(by(62).puanNotu, /HESAPLAMAZ/);
+});

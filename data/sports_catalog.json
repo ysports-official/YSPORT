@@ -826,7 +826,7 @@
       ],
       "resmi_puan_sistemi": {
         "ad": "Sinclair katsayısı",
-        "not": "Vücut ağırlığına göre normalize eder — farklı sıkletteki halterciyi karşılaştırmanın tek dürüst yolu",
+        "not": "Farklı sıkletleri karşılaştırmak için kullanılır. Güncel katsayılar doğrulanmadığı için uygulama HESAPLAMAZ; puanı resmî belgeden gir.",
         "kaynak": null
       },
       "uyari": null,
@@ -3938,7 +3938,7 @@
       ],
       "resmi_puan_sistemi": {
         "ad": "IPF GL puanı",
-        "not": "Powerlifting'de ağırlık normalizasyonu; eski Wilks'in yerini aldı",
+        "not": "Ağırlık normalizasyonu. Güncel katsayılar doğrulanmadığı için uygulama HESAPLAMAZ; puanı resmî belgeden gir.",
         "kaynak": null
       },
       "uyari": null,
