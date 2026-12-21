@@ -1625,7 +1625,7 @@ export const SPORTS_CATALOG = [
   {
     "id": 25,
     "icon": "⛸️",
-    "name": "Buz Pateni",
+    "name": "Buz Pateni (Sürat)",
     "cat": "Kış",
     "aile": "zaman",
     "guven": "yuksek",
@@ -1641,10 +1641,17 @@ export const SPORTS_CATALOG = [
         "label": "Yarış mesafesi",
         "birim": "metre",
         "yon": "bilgi"
+      },
+      {
+        "key": "dusme_dq",
+        "label": "Düşme / diskalifiye",
+        "birim": "metin",
+        "yon": "bilgi",
+        "kaynak": "federasyon"
       }
     ],
-    "puanSistemi": "ISU puanı",
-    "puanNotu": "Hız pateni derece, artistik patinaj hakem puanı — aynı dal altında İKİ FARKLI sistem",
+    "puanSistemi": "ISU sürat pateni sıralaması",
+    "puanNotu": "Derece esas; artistik patinaj ayrı dal (76)",
     "uyari": null,
     "standartTest": "tam",
     "testler": [],
@@ -4014,6 +4021,61 @@ export const SPORTS_CATALOG = [
     "federasyon": {
       "ad": "Türkiye Geleneksel Atlı Spor Dalları Federasyonu",
       "web": "tgasdf.gov.tr",
+      "webDogrulandi": true,
+      "not": null
+    }
+  },
+  {
+    "id": 76,
+    "icon": "⛸️",
+    "name": "Buz Pateni (Artistik)",
+    "cat": "Kış",
+    "aile": "hakem",
+    "guven": "orta",
+    "alanlar": [
+      {
+        "key": "toplam",
+        "label": "Toplam segment puanı",
+        "birim": "puan",
+        "yon": "yuksek"
+      },
+      {
+        "key": "tes",
+        "label": "Teknik puan (TES)",
+        "birim": "puan",
+        "yon": "yuksek",
+        "kaynak": "federasyon"
+      },
+      {
+        "key": "pcs",
+        "label": "Program bileşenleri (PCS)",
+        "birim": "puan",
+        "yon": "yuksek",
+        "kaynak": "federasyon"
+      },
+      {
+        "key": "segment",
+        "label": "Segment (kısa program / serbest)",
+        "birim": "metin",
+        "yon": "bilgi",
+        "kaynak": "federasyon"
+      },
+      {
+        "key": "dusus_sayisi",
+        "label": "Düşüş sayısı",
+        "birim": "adet",
+        "yon": "dusuk",
+        "kaynak": "federasyon"
+      }
+    ],
+    "puanSistemi": "ISU Judging System",
+    "puanNotu": "TES (teknik) + PCS (program bileşenleri); puanı hakem verir, uygulama hesaplamaz",
+    "uyari": null,
+    "standartTest": "tam",
+    "testler": [],
+    "federasyon": {
+      "ad": "Türkiye Buz Pateni Federasyonu",
+      "web": "buzpateni.org.tr",
       "webDogrulandi": true,
       "not": null
     }

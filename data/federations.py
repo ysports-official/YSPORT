@@ -144,6 +144,7 @@ SPOR_FED = {
     # ile "resmi listede yok" ayni sey degil; ikincisi daha kesin bir bilgi.
     24: (None, "Resmî federasyon listesinde ayrı bir kızak federasyonu yok (3 Eyl 2026 kontrolü); Kayak Federasyonu bünyesinde olabilir — teyit edilmedi"),
     25: ("buzpateni", None),
+    76: ("buzpateni", None),
     26: ("buzhokeyi", None),
     27: ("kurek", None),
     28: (None, "Resmî federasyon listesinde ayrı bir sörf federasyonu yok (3 Eyl 2026 kontrolü); rüzgâr sörfü Yelken Federasyonu bünyesinde olabilir — teyit edilmedi"),

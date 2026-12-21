@@ -250,7 +250,7 @@ export default function RegisterScreen({ navigation }) {
   );
 }
 
-// Uzun listeden (75 branş, 81 il) ara-seç: yazdıkça en fazla 8 öneri.
+// Uzun listeden (76 branş, 81 il) ara-seç: yazdıkça en fazla 8 öneri.
 function AraSec({ liste, value, onChange, ipucu }) {
   const [q, setQ] = useState('');
   const kucult = (s) => s.toLocaleLowerCase('tr-TR');

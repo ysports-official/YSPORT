@@ -1,7 +1,7 @@
 /**
  * Y SPORTS — BRANŞ BAZINDA BAŞARI DEĞERLENDİRMESİ (saf fonksiyonlar)
  *
- * 75 branşın her biri 9 aileden birine bağlı (sportsCatalog.aile). Her aile için
+ * 76 branşın her biri 9 aileden birine bağlı (sportsCatalog.aile). Her aile için
  * üç katman farklı ağırlıklanır:
  *   1) BRANŞ SONUCU  — kataloğun branşa özel alanları (derece, galibiyet, skor…)
  *   2) STANDART TEST — 8 ortak fiziksel test, yaş/cinsiyet norm YÜZDELİĞİ (SgdService)

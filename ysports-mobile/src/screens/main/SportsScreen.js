@@ -27,7 +27,7 @@ const SPORTS = [
   { id: 22, icon: '⛷️', name: 'Kayak',             cat: 'Kış' },
   { id: 23, icon: '🏂', name: 'Snowboard',         cat: 'Kış' },
   { id: 24, icon: '🛷', name: 'Kızak',             cat: 'Kış' },
-  { id: 25, icon: '⛸️', name: 'Buz Pateni',        cat: 'Kış' },
+  { id: 25, icon: '⛸️', name: 'Buz Pateni (Sürat)', cat: 'Kış' },
   { id: 26, icon: '🏒', name: 'Buz Hokeyi',        cat: 'Kış' },
   { id: 27, icon: '🚣', name: 'Kürek',             cat: 'Su' },
   { id: 28, icon: '🏄', name: 'Sörf',              cat: 'Su' },
@@ -82,6 +82,8 @@ const SPORTS = [
   { id: 73, icon: '🐉', name: 'Wushu KungFu',      cat: 'Bireysel' },
   { id: 74, icon: '🤼', name: 'Geleneksel Güreşler', cat: 'Bireysel' },
   { id: 75, icon: '🐎', name: 'Geleneksel Atlı Sporlar', cat: 'Bireysel' },
+  // 21 Ara 2026: Buz Pateni ikiye ayrıldı — sürat (25, derece) ve artistik (76, hakem puanı).
+  { id: 76, icon: '⛸️', name: 'Buz Pateni (Artistik)', cat: 'Kış' },
 ];
 
 const CATS = ['Tümü', 'Takım', 'Bireysel', 'Dövüş', 'Kış', 'Su', 'Geleneksel', 'Dijital', 'Zihinsel', 'Diğer'];

@@ -46,7 +46,7 @@ Puan = branş sonucu gelişimi + ortak fiziksel test norm yüzdeliği + video AI
 | 22 | Kayak | zaman | Resmî derece (dusuk), Yarış mesafesi (bilgi), Disiplin (bilgi), Atlama mesafesi (yuksek), Stil puanı (hakem) (yuksek), FIS puanı (belgeden; düşük iyi) (bilgi) | yuksek |
 | 23 | Snowboard | hakem | Zorluk puanı (D) (yuksek), Uygulama puanı (E) (yuksek), Toplam puan (yuksek) | orta |
 | 24 | Kızak | zaman | Resmî derece (dusuk), Yarış mesafesi (bilgi) | yuksek |
-| 25 | Buz Pateni | zaman | Resmî derece (dusuk), Yarış mesafesi (bilgi) | yuksek |
+| 25 | Buz Pateni (Sürat) | zaman | Resmî derece (dusuk), Yarış mesafesi (bilgi), Düşme / diskalifiye (bilgi) | yuksek |
 | 26 | Buz Hokeyi | takim | Oynanan maç (yuksek), Sahada geçen süre (yuksek), Mevki (bilgi), Gol (bilgi), Asist (bilgi), Ceza dakikası (bilgi) | dusuk |
 | 27 | Kürek | zaman | Resmî derece (dusuk), Yarış mesafesi (bilgi), Tekne sınıfı (1x, 2-, 4x…) (bilgi), Ergometre 2000 m (dusuk), Ergometre ortalama güç (yuksek), Güç/ağırlık (yuksek), Vücut ağırlığı (bilgi) | yuksek |
 | 28 | Sörf | hakem | Zorluk puanı (D) (yuksek), Uygulama puanı (E) (yuksek), Toplam puan (yuksek) | orta |
@@ -97,11 +97,9 @@ Puan = branş sonucu gelişimi + ortak fiziksel test norm yüzdeliği + video AI
 | 73 | Wushu KungFu | hakem | Zorluk puanı (D) (yuksek), Uygulama puanı (E) (yuksek), Toplam puan (yuksek) | orta |
 | 74 | Geleneksel Güreşler | musabaka | Galibiyet (yuksek), Mağlubiyet (bilgi), Kategori (sıklet/boy) (bilgi), Müsabaka sayısı (yuksek) | orta |
 | 75 | Geleneksel Atlı Sporlar | katilim | Katıldığı etkinlik (yuksek), Belge/sertifika (bilgi) | dusuk |
+| 76 | Buz Pateni (Artistik) | hakem | Toplam segment puanı (yuksek), Teknik puan (TES) (yuksek), Program bileşenleri (PCS) (yuksek), Segment (kısa program / serbest) (bilgi), Düşüş sayısı (dusuk) | orta |
 
-## Katalogda düzeltilmesi önerilen aile atamaları
+## Katalog düzeltmeleri (21 Ara 2026, yapıldı)
 
-- **Buz Hokeyi**: `zaman` → `takim` olmalı (takım sporu).
-- **Buz Pateni**: artistik patinaj `hakem`, sürat pateni `zaman`; ikiye ayrılmalı.
-- **Kızak / Kayak**: `zaman` doğru; Snowboard `hakem` doğru.
-
-(Katalog `data/build_catalog.py` ile üretiliyor; bu değişiklik oradan yapılmalı.)
+- **Buz Hokeyi**: `zaman` → `takim`.
+- **Buz Pateni**: ikiye ayrıldı — Sürat (25, `zaman`) ve Artistik (76, `hakem`, TES/PCS).

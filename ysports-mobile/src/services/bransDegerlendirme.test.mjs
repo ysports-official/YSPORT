@@ -7,8 +7,8 @@ const TESTLER = new Set(STANDART_TEST.alanlar.map((a) => a.key));
 const METRIKLER = new Set(VIDEO_OLCUM.alanlar.map((a) => a.key));
 const yakin = (a, b) => Math.abs(a - b) < 1e-9;
 
-test('75 branşın her birinin aile profili var', () => {
-  assert.equal(SPORTS_CATALOG.length, 75);
+test('76 branşın her birinin aile profili var', () => {
+  assert.equal(SPORTS_CATALOG.length, 76);
   for (const s of SPORTS_CATALOG) assert.ok(AILE_PROFILI[s.aile], `${s.name}: profil yok (${s.aile})`);
 });
 
@@ -44,7 +44,7 @@ test('veri yoksa puan verilmez', () => {
 
 // Tekrar tekrar: her branş için 300 rastgele senaryo
 function rastgele(seed) { let x = seed; return () => ((x = (x * 1103515245 + 12345) % 2147483648) / 2147483648); }
-test('75 branş × 300 rastgele senaryo: puan 0-100, deterministik, kapsama kuralı', () => {
+test('76 branş × 300 rastgele senaryo: puan 0-100, deterministik, kapsama kuralı', () => {
   const r = rastgele(42);
   let puanli = 0;
   for (const s of SPORTS_CATALOG) {
@@ -63,7 +63,7 @@ test('75 branş × 300 rastgele senaryo: puan 0-100, deterministik, kapsama kura
       } else assert.ok(a.kapsama < MIN_KAPSAMA, `${s.name}: kapsama ${a.kapsama} ama puan yok`);
     }
   }
-  assert.ok(puanli > 75 * 300 * 0.5, `çok az puanlı senaryo: ${puanli}`);
+  assert.ok(puanli > SPORTS_CATALOG.length * 300 * 0.5, `çok az puanlı senaryo: ${puanli}`);
 });
 
 test('her branşta iyileşme puanı artırır (monotonluk)', () => {
@@ -167,4 +167,14 @@ test('§5 genel izleme: puana girmez, kilo/kalori yok, seans yükü', async () =
   const a = bransDegerlendir(7, { brans: { derece_sn: { simdi: 60, once: 62 } } });
   const b = bransDegerlendir(7, { brans: { derece_sn: { simdi: 60, once: 62 }, uyku_suresi: { simdi: 9, once: 5 } } });
   assert.equal(a.puan, b.puan);
+});
+
+test('Buz Pateni ikiye ayrık: sürat zaman, artistik hakem (TES/PCS)', () => {
+  const surat = SPORTS_CATALOG.find((x) => x.id === 25);
+  const art = SPORTS_CATALOG.find((x) => x.id === 76);
+  assert.equal(surat.aile, 'zaman');
+  assert.equal(art.aile, 'hakem');
+  const k = art.alanlar.map((a) => a.key);
+  for (const x of ['tes', 'pcs', 'toplam']) assert.ok(k.includes(x), x);
+  assert.ok(!k.includes('d_puani'));
 });

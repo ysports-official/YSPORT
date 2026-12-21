@@ -119,7 +119,8 @@ FAMILY_OF = {
                  65,   # Dans Sporlari — hakem puani
                  66,   # Halk Oyunlari — hakem puani
                  68,   # Kaykay — park/street hakem puani
-                 73],  # Wushu KungFu — taolu (form) hakem puani
+                 73,   # Wushu KungFu — taolu (form) hakem puani
+                 76],  # Buz Pateni (Artistik) — TES + PCS hakem puani
     "isabet":   [17, 19, 20, 53, 60, 61],
     "musabaka": [5, 6, 14, 15, 16, 18, 40, 41, 42, 43,
                  70,   # Muay Thai — dovus, SIKLET olmadan anlamsiz
@@ -150,8 +151,9 @@ STANDART_TEST_SECILI = {
 
 # Aileden gelen alanı dala göre çıkar/değiştir (araştırma: eskrimde ağırlık sınıfı yok;
 # geleneksel güreşte yağlı güreş "boy" kategorisiyle yapılır).
-ALAN_CIKAR = {18: {"siklet_kg"}, 9: {"sonuc"}, 62: {"sonuc"}}
-ALAN_DEGISTIR = {69: {"sonuc": ("toplam_puan", "Toplam puan (federasyon)", "puan", "yuksek")},
+ALAN_CIKAR = {18: {"siklet_kg"}, 76: {"d_puani", "e_puani"}, 9: {"sonuc"}, 62: {"sonuc"}}
+ALAN_DEGISTIR = {76: {"toplam": ("toplam", "Toplam segment puanı", "puan", "yuksek")},
+                 69: {"sonuc": ("toplam_puan", "Toplam puan (federasyon)", "puan", "yuksek")},
                  74: {"siklet_kg": ("kategori", "Kategori (sıklet/boy)", "metin", "bilgi")}}
 
 
@@ -183,6 +185,9 @@ EK_ALANLAR = {
          ("ruzgar_ms", "Rüzgâr", "m/sn", "bilgi"),
          ("alet_agirligi", "Alet ağırlığı (atmalarda)", "kg", "bilgi"),
          ("resmi_puan", "World Athletics puanı (belgeden)", "puan", "bilgi")],
+    25: [("dusme_dq", "Düşme / diskalifiye", _M, "bilgi")],
+    76: [("tes", "Teknik puan (TES)", "puan", "yuksek"), ("pcs", "Program bileşenleri (PCS)", "puan", "yuksek"),
+         ("segment", "Segment (kısa program / serbest)", _M, "bilgi"), ("dusus_sayisi", "Düşüş sayısı", "adet", "dusuk")],
     38: [("atis_isabeti", "Atış isabeti", "%", "yuksek"), ("ceza_turu", "Ceza turu", "adet", "dusuk")],
     # --- olculen
     9:  [("koparma_kg", "Koparma", "kg", "yuksek"), ("silkme_kg", "Silkme", "kg", "yuksek"),
@@ -304,7 +309,8 @@ SCORING = {
     13: ("ITTF sıralama puanı", None, None),
     22: ("FIS puanı", "DİKKAT: FIS puanında DÜŞÜK olan iyidir (0 = dünya rekoru seviyesi) — ters yön", None),
     38: ("IBU puanı", None, None),
-    25: ("ISU puanı", "Hız pateni derece, artistik patinaj hakem puanı — aynı dal altında İKİ FARKLI sistem", None),
+    25: ("ISU sürat pateni sıralaması", "Derece esas; artistik patinaj ayrı dal (76)", None),
+    76: ("ISU Judging System", "TES (teknik) + PCS (program bileşenleri); puanı hakem verir, uygulama hesaplamaz", None),
     64: ("World Triathlon puanı", None, None),
     14: ("IJF Dünya Sıralama Listesi", None, None),
     15: ("World Taekwondo Olimpiyat Sıralaması", None, None),

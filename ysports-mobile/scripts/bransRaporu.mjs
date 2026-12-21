@@ -8,6 +8,6 @@ md += `Puan = branş sonucu gelişimi + ortak fiziksel test norm yüzdeliği + v
 for (const [a, p] of Object.entries(AILE_PROFILI)) md += `| ${a} | %${p.katman.brans * 100} / %${p.katman.standart * 100} / %${p.katman.video * 100} | ${yz(p.test)} | ${yz(p.video)} | ${p.neden} |\n`;
 md += `\n## 75 branş\n\n| # | Branş | Aile | Branş sonucu alanları (yön) | Güven |\n|---|---|---|---|---|\n`;
 for (const s of SPORTS_CATALOG) md += `| ${s.id} | ${s.name} | ${s.aile} | ${s.alanlar.map((x) => `${x.label} (${x.yon})`).join(', ')} | ${s.guven} |\n`;
-md += `\n## Katalogda düzeltilmesi önerilen aile atamaları\n\n- **Buz Hokeyi**: \`zaman\` → \`takim\` olmalı (takım sporu).\n- **Buz Pateni**: artistik patinaj \`hakem\`, sürat pateni \`zaman\`; ikiye ayrılmalı.\n- **Kızak / Kayak**: \`zaman\` doğru; Snowboard \`hakem\` doğru.\n\n(Katalog \`data/build_catalog.py\` ile üretiliyor; bu değişiklik oradan yapılmalı.)\n`;
+md += `\n## Katalog düzeltmeleri (21 Ara 2026, yapıldı)\n\n- **Buz Hokeyi**: \`zaman\` → \`takim\`.\n- **Buz Pateni**: ikiye ayrıldı — Sürat (25, \`zaman\`) ve Artistik (76, \`hakem\`, TES/PCS).\n`;
 writeFileSync(new URL('../../docs/BRANS_DEGERLENDIRME.md', import.meta.url), md);
 console.log('yazıldı', SPORTS_CATALOG.length, 'branş');

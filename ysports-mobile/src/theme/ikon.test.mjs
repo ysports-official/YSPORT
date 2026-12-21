@@ -40,8 +40,11 @@ const IKONLAR = new Function(`return ${sozlukMetni}`)();
  * değildir. Ikon.js'te karşılığı olan bir şey için emoji kullanılırsa
  * (kurum panelleri düğmesinde olduğu gibi) düzeltilecek yer koddur,
  * burası değil.
+ *
+ * 320 -> 322 (21 Ara 2026): Buz Pateni ikiye ayrıldı, 76. dalın simgesi
+ * (⛸️ = 2 kod noktası) SportsScreen.js'e eklendi.
  */
-const TAVAN = 320;
+const TAVAN = 322;
 
 /**
  * `data/` KAPSAM DIŞI. Oradaki emoji İÇERİKTİR, ikon değil:
