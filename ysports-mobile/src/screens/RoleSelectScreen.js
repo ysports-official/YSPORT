@@ -11,6 +11,9 @@ const ROLES = [
   { key: 'sporcu',     ikon: 'sporcu',  label: 'Sporcu Girişi',        sub: 'Lisans, SGD değerleme ve video takibi', color: '#1a4fff' },
   // İzleyici: Keşfet'i izler, sporcuları takip eder — VİDEO YÜKLEYEMEZ.
   { key: 'izleyici',   ikon: 'kesfet',  label: 'İzleyici Girişi',      sub: 'Sporcuları izle ve keşfet', color: renk.hata },
+  // Sponsor: Piyasa'daki sporcu kartlarını görür; ölçüm ve sağlık verisi görmez
+  // (Sponsor Aracılık Sözleşmesi m.8.2 → services/sponsorGorunum.js).
+  { key: 'sponsor',    ikon: 'piyasa',  label: 'Sponsor Girişi',       sub: 'Sporcu kartlarını incele, iletişime geç', color: '#c9a227' },
   { key: 'federasyon', ikon: 'federasyon', label: 'Federasyon Girişi',    sub: 'Lisans tescil ve hakem kurulu kontrolü', color: '#8b2fff' },
   { key: 'kulup',      ikon: 'kulup', label: 'Kulüp Girişi',         sub: 'Altyapı, transfer ve yetenek gelişimi', color: '#c9a227' },
   { key: 'temsilci',   ikon: 'temsilci', label: 'İl Temsilcisi Girişi', sub: 'Akıllı şehir spor koordinasyonu', color: '#00b97a' },

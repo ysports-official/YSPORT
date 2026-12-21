@@ -3,12 +3,17 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createStackNavigator } from '@react-navigation/stack';
 // `Text` ve `Platform` kaldırıldı: sekme ikonları emoji metni olmaktan
 // çıkıp gerçek ikon bileşenine dönüşünce ikisi de kullanılmaz oldu.
-import { View } from 'react-native';
+import { View, Alert } from 'react-native';
+import { renk } from '../theme';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Ikon from '../theme/Ikon';
 
 import HomeScreen            from './main/HomeScreen';
-import MarketScreen          from './main/MarketScreen';
+import MarketScreen, { PaketlerScreen } from './main/MarketScreen';
+import BanaOzelScreen        from './main/BanaOzelScreen';
+import ProfilScreen          from './main/ProfilScreen';
+import SporcuListesiScreen   from './main/SporcuListesiScreen';
+import SozlesmeImzaScreen    from './main/SozlesmeImzaScreen';
 import AthletesScreen        from './main/AthletesScreen';
 import ScoutFeedScreen       from './main/ScoutFeedScreen';
 import KesfetScreen          from './main/KesfetScreen';
@@ -29,6 +34,7 @@ import AdminPanelScreen        from './main/AdminPanelScreen';
 import PanelGezginiScreen      from './main/PanelGezginiScreen';
 import HesapSilScreen          from './main/HesapSilScreen';
 import SporcuKartScreen        from './main/SporcuKartScreen';
+import SporcuDetayScreen       from './main/SporcuDetayScreen';
 // AIScreen lazy loaded — WebView/FileSystem native modülleri startup'ta yüklenmesin
 
 const Tab   = createBottomTabNavigator();
@@ -62,6 +68,7 @@ function HomeStack({ route }) {
       <Stack.Screen name="AdminPanel"        component={AdminPanelScreen}        />
       <Stack.Screen name="PanelGezgini"      component={PanelGezginiScreen}      />
       <Stack.Screen name="SporcuKart"        component={SporcuKartScreen}        />
+      <Stack.Screen name="SporcuListesi"     component={SporcuListesiScreen}     />
       {/* Hesap silme Ayarlar'dan açılır; Ayarlar bu stack'te olduğu için
           burada kayıtlı olmak zorunda (kardeş stack'e navigate edilemez). */}
       <Stack.Screen
@@ -69,6 +76,38 @@ function HomeStack({ route }) {
         component={HesapSilScreen}
         initialParams={{ uid, role }}
       />
+    </Stack.Navigator>
+  );
+}
+
+// ─── BanaOzelStack: kişisel alan ve açtığı ekranlar ───
+// 21 Ara 2026: bu ekranlar önce Home stack'ine gidiyordu; alt menüde
+// "Ana Sayfa" seçili görünüyor, geri tuşu Bana Özel'e dönmüyordu. Kendi
+// stack'inde aynı ekranlar yeniden kayıtlı (navigator başına ayrı kayıt).
+function BanaOzelStack({ role, uid }) {
+  const p = { role, uid };
+  return (
+    <Stack.Navigator screenOptions={{ headerShown: false }}>
+      {/* Instagram tarzı profil denemesi. Geri almak: BanaOzelAna → BanaOzelScreen. */}
+      <Stack.Screen name="BanaOzelAna"       component={ProfilScreen}            initialParams={p} />
+      <Stack.Screen name="BanaOzelMenu"      component={BanaOzelScreen}          initialParams={p} />
+      <Stack.Screen name="Bildirimler"       getComponent={() => require('./main/BildirimlerScreen').default} initialParams={p} />
+      <Stack.Screen name="ProfileSettings"   component={ProfileSettingsScreen}   initialParams={p} />
+      <Stack.Screen name="ContractView"      component={ContractScreen}          initialParams={p} />
+      <Stack.Screen name="HesapSil"          component={HesapSilScreen}          initialParams={p} />
+      <Stack.Screen name="SporcuKart"        component={SporcuKartScreen}        initialParams={p} />
+      <Stack.Screen name="SporcuDashboard"   component={SporcuDashboardScreen}   initialParams={p} />
+      <Stack.Screen name="MediaCenter"       component={MediaCenterScreen}       initialParams={p} />
+      <Stack.Screen name="AICamera"          getComponent={() => require('./main/AIScreen').default} />
+      <Stack.Screen name="KulupPanel"        component={KulupPanelScreen}        initialParams={p} />
+      <Stack.Screen name="FederasyonPanel"   component={FederasyonPanelScreen}   initialParams={p} />
+      <Stack.Screen name="IlTemsilcisiPanel" component={IlTemsilcisiPanelScreen} initialParams={p} />
+      <Stack.Screen name="ScoutList"         component={ScoutListScreen}         initialParams={p} />
+      <Stack.Screen name="AdminPanel"        component={AdminPanelScreen}        initialParams={p} />
+      <Stack.Screen name="PanelGezgini"      component={PanelGezginiScreen}      initialParams={p} />
+      <Stack.Screen name="SporcuListesi"     component={SporcuListesiScreen}     initialParams={p} />
+      <Stack.Screen name="Paketler"          component={PaketlerScreen} />
+      <Stack.Screen name="SozlesmeImza"      component={SozlesmeImzaScreen}      initialParams={p} />
     </Stack.Navigator>
   );
 }
@@ -91,15 +130,22 @@ function TabIcon({ ad, focused, color }) {
 // araştırması: sekme azaldıkça kaybolma azalır (Oura 5 → 3). Her rol yalnızca
 // KENDİ işine yarayan 3 sekmeyi görür; diğer ekranlara Ana Sayfa'dan gidilir.
 // "Canlı" veri gelene kadar menüde yok (boş sekme güven kaybettirir).
+// 21 Ara 2026: her rolün EN SAĞDA "Bana Özel" sekmesi var (hesap, sözleşme,
+// çıkış, hesap silme tek yerde — Serkanla Takas kıyası). İzleyici ve sponsorun
+// Ana Sayfa'sı yalnız ayarlara giden yoldu; onların Home'u menüden kalktı.
 export const ROL_SEKMELERI = {
-  sporcu:     ['Home', 'Kesfet', 'Market'],
-  izleyici:   ['Kesfet', 'Sports', 'Home'],
-  kulup:      ['Home', 'Scout', 'Market'],
-  federasyon: ['Home', 'Scout', 'Sports'],
-  temsilci:   ['Home', 'Scout', 'Market'],
-  admin:      ['Home', 'Kesfet', 'Scout'],
+  // 21 Ara 2026: sporcu Instagram/TikTok düzeni — Akış · Spor Dalları · ➕ · Piyasa · Profil.
+  sporcu:     ['Kesfet', 'Sports', 'Ekle', 'Market', 'BanaOzel'],
+  izleyici:   ['Kesfet', 'Sports', 'BanaOzel'],
+  sponsor:    ['Market', 'BanaOzel'],
+  kulup:      ['Home', 'Scout', 'Market', 'BanaOzel'],
+  federasyon: ['Home', 'Scout', 'Sports', 'BanaOzel'],
+  temsilci:   ['Home', 'Scout', 'Market', 'BanaOzel'],
+  admin:      ['Home', 'Kesfet', 'Scout', 'BanaOzel'],
 };
-const SEKME_ETIKETI = { sporcu: 'Ben', izleyici: 'Hesabım', kulup: 'Panel', federasyon: 'Panel', temsilci: 'Sporcularım', admin: 'Yönetim' };
+const SEKME_ETIKETI = { sporcu: 'Ana Sayfa', kulup: 'Panel', federasyon: 'Panel', temsilci: 'Sporcularım', admin: 'Yönetim' };
+
+const BosEkran = () => null;
 
 export default function MainScreen({ route }) {
   const role = route?.params?.role || 'sporcu';
@@ -140,9 +186,11 @@ export default function MainScreen({ route }) {
         <Tab.Screen
           name="Kesfet"
           component={KesfetScreen}
+          initialParams={{ role }}
           options={{
-            tabBarLabel: 'Keşfet',
-            tabBarIcon: ({ focused, color }) => <TabIcon ad="kesfet" focused={focused} color={color} />,
+            // Instagram gibi: sporcu ve izleyicide ilk sekme ev ikonu, içerik video akışı.
+            tabBarLabel: (role === 'sporcu' || role === 'izleyici') ? 'Ana Sayfa' : 'Keşfet',
+            tabBarIcon: ({ focused, color }) => <TabIcon ad={(role === 'sporcu' || role === 'izleyici') ? 'anasayfa' : 'kesfet'} focused={focused} color={color} />,
           }}
         />
         <Tab.Screen
@@ -154,18 +202,9 @@ export default function MainScreen({ route }) {
           }}
         />
         <Tab.Screen
-          name="Market"
-          component={MarketScreen}
-          initialParams={{ role }}
-          options={{
-            tabBarLabel: 'Piyasa',
-            tabBarIcon: ({ focused, color }) => <TabIcon ad="piyasa" focused={focused} color={color} />,
-          }}
-        />
-        <Tab.Screen
           name="Sports"
           options={{
-            tabBarLabel: 'Spor Dalları',
+            tabBarLabel: 'Branşlar',
             tabBarIcon: ({ focused, color }) => <TabIcon ad="sporDallari" focused={focused} color={color} />,
           }}
         >
@@ -184,6 +223,46 @@ export default function MainScreen({ route }) {
           )}
         </Tab.Screen>
         <Tab.Screen
+          name="Ekle"
+          component={BosEkran}
+          options={{
+            tabBarLabel: () => null,
+            tabBarIcon: () => (
+              <View style={{ width: 52, height: 36, borderRadius: 12, backgroundColor: renk.vurgu, alignItems: 'center', justifyContent: 'center', marginTop: 8 }}>
+                <Ikon ad="ekle" boyut={26} renkli={renk.metin} />
+              </View>
+            ),
+          }}
+          listeners={({ navigation }) => ({
+            // Ekran açmaz; iki iş sunar. Ekranlar Bana Özel stack'inde (altında profil kalır).
+            tabPress: (e) => {
+              e.preventDefault();
+              const git = (ekran) => navigation.navigate('BanaOzel', { screen: ekran, initial: false, params: { role, uid } });
+              Alert.alert('Ne yapmak istersin?', undefined, [
+                { text: 'Vazgeç', style: 'cancel' },
+                { text: 'AI ile ölç', onPress: () => git('AICamera') },
+                { text: 'Video yükle', onPress: () => git('MediaCenter') },
+              ], { cancelable: true });
+            },
+          })}
+        />
+        <Tab.Screen
+          name="Market"
+          options={{
+            tabBarLabel: 'Piyasa',
+            tabBarIcon: ({ focused, color }) => <TabIcon ad="piyasa" focused={focused} color={color} />,
+          }}
+        >
+          {/* Karttan sporcu detayına geçilebilsin diye Piyasa kendi stack'inde */}
+          {() => (
+            <Stack.Navigator screenOptions={{ headerShown: false }}>
+              <Stack.Screen name="MarketList"  component={MarketScreen} initialParams={{ role }} />
+              <Stack.Screen name="SporcuDetay" component={SporcuDetayScreen} />
+              <Stack.Screen name="Paketler"    component={PaketlerScreen} />
+            </Stack.Navigator>
+          )}
+        </Tab.Screen>
+        <Tab.Screen
           name="Live"
           component={LiveScreen}
           options={{
@@ -191,6 +270,15 @@ export default function MainScreen({ route }) {
             tabBarIcon: ({ focused, color }) => <TabIcon ad="canli" focused={focused} color={color} />,
           }}
         />
+        <Tab.Screen
+          name="BanaOzel"
+          options={{
+            tabBarLabel: 'Bana Özel',
+            tabBarIcon: ({ focused, color }) => <TabIcon ad="banaOzel" focused={focused} color={color} />,
+          }}
+        >
+          {() => <BanaOzelStack role={role} uid={uid} />}
+        </Tab.Screen>
     </Tab.Navigator>
   );
 }

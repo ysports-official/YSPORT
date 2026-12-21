@@ -1,11 +1,14 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { renk } from '../../theme';
-import { View, Text, ScrollView, TouchableOpacity, StyleSheet, StatusBar, Alert, ActivityIndicator, RefreshControl } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, StyleSheet, StatusBar, Alert, ActivityIndicator, RefreshControl, Image, FlatList } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { collection, query, where, orderBy, limit, getDocs } from 'firebase/firestore';
 import { db } from '../../services/FirebaseConfig';
 import { DESTEK_EPOSTA } from '../../data/iletisim';
 import { piyasaDegeri, bantMetni } from '../../services/piyasaDegeri';
+import { sponsoraGorunurMu, sponsorProfili } from '../../services/sponsorGorunum';
+import { kaydedilenler, kaydetDegistir } from '../../services/sponsorKaydet';
+import Ikon from '../../theme/Ikon';
 
 /**
  * 2 Ağu 2026 — SUPABASE KALDIRILDI.
@@ -22,15 +25,130 @@ import { piyasaDegeri, bantMetni } from '../../services/piyasaDegeri';
 
 // Sponsorluk paketleri platformun KENDİ fiyat listesidir — uydurma veri değildir,
 // bu yüzden sabit kalabilir. Fiyat değişiminde burası güncellenir.
-const PACKAGES = [
-  { id: 1, name: 'Başlangıç Sponsoru', price: '₺5.000/ay',  features: ['Logo', '3 Sporcu', 'Aylık Rapor'],                              sort_order: 1, color: '#1a4fff', active: true },
-  { id: 2, name: 'Pro Sponsor',        price: '₺15.000/ay', features: ['Logo + Video', '10 Sporcu', 'Haftalık Rapor', 'AI Analiz'],       sort_order: 2, color: '#8b2fff', active: true },
-  { id: 3, name: 'Elite Partner',      price: '₺40.000/ay', features: ['Tam Paket', 'Sınırsız Sporcu', 'Gerçek Zamanlı AI', 'Özel Danışman'], sort_order: 3, color: '#c9a227', active: true },
-];
+import { PAKETLER, tl } from '../../services/sponsorPaketleri';
+
+const PACKAGES = PAKETLER.map((k, i) => ({
+  id: k.id, name: k.ad, price: `${tl(k.taban[0])}+ / ${k.birim}`,
+  features: [`Sponsor verir: ${k.sponsor}`, `Sporcu verir: ${k.sporcu}`, k.cocuk ? '18 yaş altı: veli onayıyla' : 'Yalnız 18 yaş ve üstü',
+    'Fiyat her sporcu için ayrı hesaplanır (sporcunun sayfasında)'],
+  sort_order: i, active: true,
+}));
 
 export default function MarketScreen({ navigation, route }) {
   const role = route?.params?.role || 'sporcu';
-  const [tab, setTab]           = useState('piyasa');
+  if (role === 'sponsor') return <SponsorPiyasa navigation={navigation} route={route} />;
+  return <GenelPiyasa navigation={navigation} role={role} />;
+}
+
+/** Sponsorun Bana Özel → "Sponsorluk paketleri" satırı: yalnız paket listesi. */
+export function PaketlerScreen({ navigation }) {
+  return <GenelPiyasa navigation={navigation} role="sponsor" ilkSekme="sponsorluk" />;
+}
+
+/**
+ * SPONSOR PİYASASI (21 Ara 2026) — kart ızgarası.
+ * Kartta yalnız foto, ad, branş, il, yaş grubu. Puan, sıra ve değer bandı YOK:
+ * sponsora ölçüm verisi gitmez (Sponsor Aracılık Sözleşmesi m.8.2) ve sıralama
+ * bir yetenek tahmini gibi okunur. Veri sponsorGorunum.js süzgecinden geçer.
+ */
+function SponsorPiyasa({ navigation, route }) {
+  const [liste, setListe] = useState(null);
+  const [err, setErr] = useState('');
+  const [kayitli, setKayitli] = useState([]);
+  const [filtre, setFiltre] = useState(route?.params?.filtre || 'Tümü');
+  // Bana Özel → "Takip ettiğim sporcular" bu sekmeyi Kaydedilenler filtresiyle açar
+  useEffect(() => { if (route?.params?.filtre) setFiltre(route.params.filtre); }, [route?.params?.filtre]);
+  const [yenile, setYenile] = useState(false);
+
+  const yukle = useCallback(async () => {
+    setErr('');
+    try {
+      const snap = await getDocs(query(collection(db, 'sporcular'), where('visibility', '==', 'public'), limit(100)));
+      setListe(snap.docs
+        .filter((d) => sponsoraGorunurMu(d.data()))
+        .map((d) => ({ p: sponsorProfili(d.id, d.data()), ms: d.data().updatedAt?.toMillis?.() || 0 }))
+        .filter((x) => x.p.ad)
+        .sort((a, b) => b.ms - a.ms)            // en son güncellenen önce — puan sırası yok
+        .map((x) => x.p));
+    } catch (e) {
+      console.warn('SponsorPiyasa:', e.message);
+      setListe([]);
+      setErr('Sporcular yüklenemedi. İnternet bağlantını kontrol edip tekrar dene.');
+    }
+    setYenile(false);
+  }, []);
+
+  useEffect(() => { yukle(); kaydedilenler().then(setKayitli); }, [yukle]);
+  // Detayda kaydedip geri dönünce kalp güncel olsun
+  useEffect(() => navigation.addListener('focus', () => { kaydedilenler().then(setKayitli); }), [navigation]);
+
+  const branslar = ['Tümü', 'Kaydedilenler', ...[...new Set((liste || []).map((p) => p.sporDali).filter(Boolean))].sort()];
+  const gorunen = (liste || []).filter((p) =>
+    filtre === 'Tümü' ? true : filtre === 'Kaydedilenler' ? kayitli.includes(p.id) : p.sporDali === filtre);
+
+  const kalp = async (id) => setKayitli(await kaydetDegistir(id));
+
+  return (
+    <SafeAreaView style={s.safe} edges={['top']}>
+      <StatusBar barStyle="light-content" backgroundColor="#090b11" />
+      <View style={s.topbar}>
+        <Text style={s.title}>Sporcular</Text>
+        {liste && <Text style={s.liveText}>{gorunen.length} sporcu</Text>}
+      </View>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flexGrow: 0 }} contentContainerStyle={s.cipSatir}>
+        {branslar.map((b) => (
+          <TouchableOpacity key={b} style={[s.cip, filtre === b && s.cipAktif]} onPress={() => setFiltre(b)}>
+            <Text style={[s.cipYazi, filtre === b && { color: renk.metin }]}>{b}</Text>
+          </TouchableOpacity>
+        ))}
+      </ScrollView>
+      {liste === null ? (
+        <ActivityIndicator color={renk.vurgu} size="large" style={{ marginTop: 60 }} />
+      ) : (
+        <FlatList
+          data={gorunen}
+          keyExtractor={(p) => p.id}
+          numColumns={2}
+          columnWrapperStyle={{ gap: 12 }}
+          contentContainerStyle={{ padding: 16, gap: 12, paddingBottom: 40 }}
+          refreshControl={<RefreshControl refreshing={yenile} onRefresh={() => { setYenile(true); yukle(); }} tintColor={renk.vurgu} />}
+          ListEmptyComponent={(
+            <View style={s.emptyBox}>
+              <Text style={err ? s.errText : s.emptyText}>
+                {err || (filtre === 'Kaydedilenler' ? 'Henüz sporcu kaydetmedin.' : 'Şu an gösterilecek sporcu yok.')}
+              </Text>
+            </View>
+          )}
+          renderItem={({ item: p }) => (
+            <TouchableOpacity style={s.gKart} activeOpacity={0.85}
+              onPress={() => navigation.navigate('SporcuDetay', { id: p.id })}>
+              {p.fotoUrl
+                ? <Image source={{ uri: p.fotoUrl }} style={s.gFoto} />
+                : <View style={[s.gFoto, s.gFotoBos]}><Text style={s.avatarText}>{p.ad[0]}</Text></View>}
+              <TouchableOpacity style={s.gKalp} hitSlop={10} onPress={() => kalp(p.id)}>
+                <Ikon ad={kayitli.includes(p.id) ? 'kaydedildi' : 'kaydet'} boyut={18}
+                  renkli={kayitli.includes(p.id) ? renk.hata : renk.metin} />
+              </TouchableOpacity>
+              <View style={{ padding: 10 }}>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+                  <Text style={[s.athleteName, { flexShrink: 1 }]} numberOfLines={1}>{p.ad}</Text>
+                  {p.dogrulanmis && <Ikon ad="dogrulanmis" boyut={16} renkli={renk.vurgu} />}
+                </View>
+                <Text style={s.athleteSport} numberOfLines={1}>{[p.sporDali, p.sehir].filter(Boolean).join(' · ')}</Text>
+                {p.dogrulanmis && (
+                  <View style={s.gRozet}><Ikon ad="onay" boyut={12} renkli={renk.basari} /><Text style={s.gRozetYazi}>Doğrulanmış hesap</Text></View>
+                )}
+              </View>
+            </TouchableOpacity>
+          )}
+        />
+      )}
+    </SafeAreaView>
+  );
+}
+
+function GenelPiyasa({ navigation, role, ilkSekme }) {
+  const [tab, setTab]           = useState(ilkSekme || 'piyasa');
   const [athletes,  setAthletes]  = useState([]);
   const [packages,  setPackages]  = useState([]);
   const [loading,   setLoading]   = useState(true);
@@ -92,7 +210,7 @@ export default function MarketScreen({ navigation, route }) {
       <SafeAreaView style={s.safe}>
         <StatusBar barStyle="light-content" backgroundColor="#090b11" />
         <View style={s.topbar}>
-          <Text style={s.title}>💰 Piyasa</Text>
+          <Text style={s.title}>Piyasa</Text>
         </View>
         <View style={s.center}>
           <ActivityIndicator color="#1a4fff" size="large" />
@@ -106,21 +224,21 @@ export default function MarketScreen({ navigation, route }) {
     <SafeAreaView style={s.safe}>
       <StatusBar barStyle="light-content" backgroundColor="#090b11" />
       <View style={s.topbar}>
-        <Text style={s.title}>💰 Piyasa</Text>
+        <Text style={s.title}>Piyasa</Text>
         <View style={s.liveIndicator}>
           <View style={s.liveDot} />
           <Text style={s.liveText}>{athletes.length} sporcu</Text>
         </View>
       </View>
 
-      {/* Sub Tabs */}
-      <View style={s.tabRow}>
+      {/* Sub Tabs — paket ekranı (ilkSekme) tek sekmeli */}
+      {!ilkSekme && <View style={s.tabRow}>
         {[['piyasa', 'Sporcu Piyasası'], ['sponsorluk', 'Sponsorluk Paketleri']].map(([key, label]) => (
           <TouchableOpacity key={key} style={[s.tab, tab === key && s.tabActive]} onPress={() => setTab(key)}>
             <Text style={[s.tabText, tab === key && s.tabTextActive]}>{label}</Text>
           </TouchableOpacity>
         ))}
-      </View>
+      </View>}
 
       <ScrollView
         contentContainerStyle={s.scroll}
@@ -192,7 +310,7 @@ export default function MarketScreen({ navigation, route }) {
                     </View>
                     {features.map((f, i) => (
                       <View key={i} style={s.featureRow}>
-                        <Text style={[s.featureDot, { color: pkg.color || '#1a4fff' }]}>✓</Text>
+                        <Ikon ad="onay" boyut={16} renkli={renk.vurgu} />
                         <Text style={s.featureText}>{f}</Text>
                       </View>
                     ))}
@@ -208,7 +326,7 @@ export default function MarketScreen({ navigation, route }) {
                         // kaynağı açılmıştı; bu ekran onu kullanmamış.
                         // (Adresler burada YAZILMIYOR: iletisim.test.mjs kodda
                         //  geçen çalışmayan adresi yakalıyor, yorum da koddur.)
-                        `Fiyat: ${pkg.price}\n\nBaşvuru için:\n${DESTEK_EPOSTA}\n\nYakında online başvuru aktif olacak.`,
+                        `Başlangıç: ${pkg.price} (tahmini)\n\nSporcuya özel fiyat, Piyasa'da sporcunun sayfasında görünür. Oradan pakete dokunarak talep gönderebilirsin.`,
                         [{ text: 'Tamam' }]
                       )}
                     >
@@ -222,7 +340,7 @@ export default function MarketScreen({ navigation, route }) {
         )}
 
         {/* Scout Feed Banner — sadece kurum/admin */}
-        {role !== 'sporcu' && <TouchableOpacity
+        {role !== 'sporcu' && role !== 'sponsor' && <TouchableOpacity
           style={s.scoutBanner}
           onPress={() => navigation.navigate('Scout')}
           activeOpacity={0.85}
@@ -271,12 +389,12 @@ const s = StyleSheet.create({
   sgdScore:      { fontSize: 20, fontWeight: '900' },
   trend:         { fontSize: 11, fontWeight: '700' },
   pkgCard:       { backgroundColor: '#161d2e', borderRadius: 16, padding: 18, marginBottom: 14, borderWidth: 1 },
-  pkgHeader:     { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 },
+  pkgHeader:     { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', columnGap: 12, marginBottom: 14 },
   pkgName:       { fontSize: 18, fontWeight: '900' },
   pkgPrice:      { color: '#fff', fontSize: 14, fontWeight: '700' },
   featureRow:    { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 8 },
   featureDot:    { fontSize: 14, fontWeight: '900' },
-  featureText:   { color: '#8ba8d4', fontSize: 13 },
+  featureText:   { color: '#8ba8d4', fontSize: 13, flex: 1 },
   pkgBtn:        { marginTop: 14, borderRadius: 12, paddingVertical: 14, alignItems: 'center' },
   pkgBtnText:    { color: '#fff', fontSize: 14, fontWeight: '900' },
   scoutBanner:      { backgroundColor: '#130820', borderRadius: 16, padding: 16, flexDirection: 'row', alignItems: 'center', marginTop: 8, borderWidth: 1.5, borderColor: '#8b2fff88', shadowColor: '#8b2fff', shadowRadius: 10, shadowOpacity: 0.25, elevation: 6 },
@@ -284,4 +402,14 @@ const s = StyleSheet.create({
   scoutBannerTitle: { color: '#fff', fontSize: 15, fontWeight: '800' },
   scoutBannerSub:   { color: '#8b2fff99', fontSize: 11, marginTop: 2 },
   scoutBannerArrow: { color: '#8b2fff', fontSize: 28, fontWeight: '700' },
+  cipSatir:   { paddingHorizontal: 16, paddingVertical: 12, gap: 8 },
+  cip:        { paddingHorizontal: 14, paddingVertical: 7, borderRadius: 16, backgroundColor: renk.yuzey, borderWidth: 1, borderColor: renk.cizgi },
+  cipAktif:   { backgroundColor: renk.vurgu, borderColor: renk.vurgu },
+  cipYazi:    { color: renk.metinIkinci, fontSize: 12, fontWeight: '700' },
+  gKart:      { flex: 1, maxWidth: '50%', backgroundColor: renk.yuzey, borderRadius: 14, overflow: 'hidden', borderWidth: 1, borderColor: renk.cizgi },
+  gFoto:      { width: '100%', aspectRatio: 4 / 5, backgroundColor: renk.cizgi },
+  gFotoBos:   { alignItems: 'center', justifyContent: 'center' },
+  gKalp:      { position: 'absolute', top: 8, right: 8, backgroundColor: renk.perde, borderRadius: 14, width: 28, height: 28, alignItems: 'center', justifyContent: 'center' },
+  gRozet:     { flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 6 },
+  gRozetYazi: { color: renk.basari, fontSize: 10, fontWeight: '700' },
 });

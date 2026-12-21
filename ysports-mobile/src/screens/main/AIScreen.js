@@ -16,11 +16,20 @@ export default function AIScreen({ route, navigation }) {
 
   React.useEffect(() => {
     if (!assets?.[0]) return;
-    const dest   = FileSystem.documentDirectory + 'app_bundle.html';
+    // Duzeltme betigi HTML'in telefondaki KOPYASINA <head> icine yazilir. Android, WebView'i
+    // ikinci kez acinca injectedJavaScript* betiklerini atlayabiliyordu; o zaman eski web
+    // sitesinin giris sayfasi (sahte sayilar, sahte sponsor seridi) aciliyordu.
+    // Asset dosyasi degismez (OTA hash dogrulamasi icin).
+    const dest   = FileSystem.documentDirectory + 'ai_sayfa.html';
     const srcUri = assets[0].localUri || assets[0].uri;
-    FileSystem.copyAsync({ from: srcUri, to: dest })
-      .then(() => setFileUri(dest))
-      .catch(() => srcUri ? setFileUri(srcUri) : setError('Dosya yüklenemedi'));
+    (async () => {
+      const html = await FileSystem.readAsStringAsync(srcUri);
+      const i = html.indexOf('<head>');
+      if (i < 0) throw new Error('head yok');
+      const yeni = html.slice(0, i + 6) + '<script>' + injectedJS + '</script>' + html.slice(i + 6);
+      await FileSystem.writeAsStringAsync(dest, yeni);
+      setFileUri(dest);
+    })().catch((e) => setError('AI ekranı hazırlanamadı: ' + e.message));
   }, [assets]);
 
   /**
@@ -44,20 +53,29 @@ export default function AIScreen({ route, navigation }) {
    */
   const injectedJS = `
     (function() {
+      // Android bazen "yukleme oncesi" betigi atliyor; ayni betik yuklemeden sonra da verilir, bir kez calisir.
+      if (window.__ysAiHazir) return; window.__ysAiHazir = true;
       window.ysportsNativeUser = { uid: "${uid}", role: "${role}" };
 
       // Paketteki sahte "X markasi sponsor oldu" seridi gizlenir (gercek marka adlari yaniltici).
       // HTML dosyasi degistirilmiyor: degisince OTA asset hash dogrulamasi telefonda basarisiz oluyor.
       var gizle = document.createElement('style');
-      gizle.textContent = '.ticker-band{display:none !important} #pg50 .bnav,.notch,.statusbar{display:none !important} #pg50 .topbar{padding-top:36px !important} #pg50 .topbar + div{padding-right:110px !important}';
-      document.addEventListener('DOMContentLoaded', function () {
-        document.head.appendChild(gizle);
+      gizle.textContent = '.ticker-band{display:none !important} #splash-screen,.screen:not(#pg50){display:none !important} #pg50 .bnav,.notch,.statusbar{display:none !important} #pg50 .topbar{padding-top:36px !important} #pg50 .topbar + div{padding-right:110px !important}';
+      // Stil hemen eklenir: DOMContentLoaded'i beklemek eski acilis resminin bir an gorunmesine yol aciyordu.
+      (document.head || document.documentElement).appendChild(gizle);
+      var domHazir = function () {
+        if (gizle.parentNode !== document.head) document.head.appendChild(gizle);
+        // Paketin geri tusu eski web sayfasina (pg4) gidiyordu; uygulamanin geri islemine baglanir.
+        var geri = document.querySelector('#pg50 .back-btn');
+        if (geri) { geri.removeAttribute('onclick'); geri.onclick = function (e) { e.preventDefault(); bildir('geri', 'pg50'); }; }
         // HTML'de fazla bir kapanis etiketi yuzunden #pg50 .screen-wrap DISINDA kaliyor ve
         // gorunur alanin altina ciziliyordu (AI ekrani siyah aciliyordu). Yerine tasiniyor.
         var sayfa = document.getElementById('pg50');
         var kap = document.querySelector('.screen-wrap');
         if (sayfa && kap && sayfa.parentElement !== kap) kap.appendChild(sayfa);
-      });
+      };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', domHazir);
+      else domHazir();
 
       var bildir = function (tur, mesaj) {
         try { window.ReactNativeWebView.postMessage(JSON.stringify({ tur: tur, mesaj: mesaj })); } catch (e) {}
@@ -73,7 +91,13 @@ export default function AIScreen({ route, navigation }) {
         gecen += 200;
         if (typeof pg === 'function') {
           clearInterval(zamanlayici);
-          try { pg('pg50'); bildir('hazir', 'pg50'); }
+          try {
+            pg('pg50'); bildir('hazir', 'pg50');
+            // Paketin geri tusu (pg4) ve diger yollar eski web sayfalarina gidiyordu
+            // (farkli resimli ekranlar). pg50 disi her gecis native geri olur.
+            var asilPg = pg;
+            window.pg = pg = function (id) { if (id === 'pg50') return asilPg(id); bildir('geri', id); };
+          }
           catch (e) { bildir('hata', 'pg50 açılamadı: ' + e.message); }
         } else if (gecen >= 20000) {
           clearInterval(zamanlayici);
@@ -114,7 +138,8 @@ export default function AIScreen({ route, navigation }) {
       </TouchableOpacity>
       <WebView
         source={{ uri: fileUri }}
-        injectedJavaScriptBeforeContentLoaded={injectedJS}
+        // Betik HTML kopyasina yazili (yukarida). injectedJavaScript* KULLANILMAZ: Android onu
+        // sayfa bosken calistirip hata verdiriyor, "calisti" isareti yuzunden asil betik atlaniyordu.
         javaScriptEnabled={true}
         domStorageEnabled={true}
         originWhitelist={['*']}
@@ -131,7 +156,8 @@ export default function AIScreen({ route, navigation }) {
           let veri;
           try { veri = JSON.parse(e.nativeEvent.data); } catch (_) { return; }
 
-          if (veri.tur === 'hata') setError('AI ekranı yüklenemedi: ' + veri.mesaj);
+          if (veri.tur === 'geri') navigation.goBack();
+          else if (veri.tur === 'hata') setError('AI ekranı yüklenemedi: ' + veri.mesaj);
           else if (veri.tur === 'zamanasimi') {
             setError('AI ekranı açılamadı. İnternet bağlantını kontrol et — '
                    + 'poz tanıma modeli çevrimiçi yükleniyor.');

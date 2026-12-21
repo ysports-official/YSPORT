@@ -49,6 +49,11 @@ ROLE_DOC = {
     "federasyon": HERE / "03_Federasyon_Isbirligi_Protokolu.md",
     # Yönetici bir platform kullanıcısı değil, iç personeldir: kullanıcı
     # sözleşmesi imzalamaz. KVKK aydınlatma ve açık rızayı yine de onaylar.
+    # Sponsor: aracılık ve hizmet sözleşmesi (sponsorluk sözleşmesinin kendisi değil).
+    # İzleyici yalnız izler, sözleşme imzalamaz; KVKK aydınlatmayı onaylar
+    # (uygulamadaki mevcut davranış: gerekenBelgeler yalnız aydınlatma döner).
+    "izleyici": None,
+    "sponsor": HERE / "05_Sponsor_Aracilik_ve_Hizmet_Sozlesmesi.md",
     "admin": None,
 }
 
@@ -57,6 +62,8 @@ ROLE_ETIKET = {
     "kulup": "Kulüp İşbirliği Sözleşmesi",
     "federasyon": "Federasyon İşbirliği Protokolü",
     "temsilci": "İl Temsilcisi Sözleşmesi",
+    "izleyici": None,
+    "sponsor": "Sponsor Aracılık ve Hizmet Sözleşmesi",
     "admin": None,
 }
 
@@ -99,6 +106,72 @@ def build():
             "kaynak": yol.name,
         }
     return belgeler, sozlesmeler
+
+
+# ─── YAZDIRILABİLİR SAYFALAR (21 Ara 2026) ─────────────────────────────
+# Uygulama sözleşmeyi yazdıramıyor (expo-print yok, OTA ile gelmez). Her
+# sözleşme site/sozlesme/<anahtar>.html olarak, AYNI kaynaktan üretilir;
+# uygulama bu sayfayı tarayıcıda açar, kullanıcı "Yazdır / PDF" der.
+# Kişisel bilgiler (ad, tarih, imza çizgisi) adresin # kısmında gelir:
+# tarayıcı # sonrasını SUNUCUYA GÖNDERMEZ, sayfa onları yalnız ekrana basar.
+SITE_SOZ = HERE.parent / "site" / "sozlesme"
+
+SAYFA = """<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{baslik} — Y SPORTS</title>
+<style>
+body{{font-family:Georgia,'Times New Roman',serif;max-width:780px;margin:0 auto;padding:24px;color:#111;line-height:1.5;font-size:15px}}
+h1{{font-size:22px}} h2{{font-size:18px;margin-top:28px}} h3{{font-size:15px}}
+table{{border-collapse:collapse;margin:12px 0}} td,th{{border:1px solid #999;padding:4px 8px}}
+blockquote{{color:#444;border-left:3px solid #bbb;margin:8px 0;padding-left:12px}}
+.ust{{display:flex;justify-content:space-between;align-items:center;font-family:Arial,sans-serif;font-size:12px;color:#555;border-bottom:1px solid #ccc;padding-bottom:8px}}
+.btn{{font-family:Arial,sans-serif;font-size:16px;padding:10px 18px;border:0;border-radius:8px;background:#1a4fff;color:#fff}}
+.imza{{margin-top:40px;border:1px solid #333;padding:16px;page-break-inside:avoid;font-family:Arial,sans-serif}}
+.imza svg{{width:260px;height:110px;border-bottom:1px solid #333}}
+@media print{{.btn,.yalnizEkran{{display:none}} body{{padding:0}}}}
+</style></head><body>
+<div class="ust"><span>Y SPORTS · {baslik} · sürüm {surum}</span>
+<button class="btn" onclick="window.print()">Yazdır / PDF</button></div>
+{govde}
+<div class="imza" id="imza">
+<b>ELEKTRONİK ONAY VE İMZA</b>
+<p>Ad Soyad: <span id="ad">..............................</span></p>
+<p>Onay zamanı: <span id="tarih">..............................</span></p>
+<p>Belge sürümü: {surum} <span id="surumUyari" style="color:#b00"></span></p>
+<div id="cizim"><p>İmza: ..............................</p></div>
+<p style="font-size:11px;color:#555">Bu belge Y SPORTS uygulamasında basit elektronik imza ile onaylanmıştır
+(5070 sayılı Kanun ve TBK m.14 çerçevesinde; güvenli elektronik imza değildir). Onay kaydı sunucu saatiyle saklanır.</p>
+</div>
+<script>
+(function(){{
+  var h=new URLSearchParams(location.hash.slice(1));
+  function yaz(id,v){{if(v)document.getElementById(id).textContent=v;}}
+  yaz('ad',h.get('ad')); yaz('tarih',h.get('tarih'));
+  if(h.get('surum')&&h.get('surum')!=='{surum}')
+    document.getElementById('surumUyari').textContent='(imzalanan sürüm '+h.get('surum')+' — metin sonradan değişti)';
+  var y=h.get('imza');
+  if(y&&/^[ML0-9 .,]+$/.test(y)){{
+    document.getElementById('cizim').innerHTML='<p>İmza:</p><svg viewBox="0 0 300 120"><path d="'+y+'" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  }}
+}})();
+</script>
+</body></html>
+"""
+
+
+def yazdirilabilir(belgeler, sozlesmeler):
+    import html as _h
+    import markdown
+    SITE_SOZ.mkdir(parents=True, exist_ok=True)
+    hepsi = {"aydinlatma": belgeler["aydinlatma"], "acik_riza": belgeler["acik_riza"]}
+    hepsi.update({k: v for k, v in sozlesmeler.items() if v})
+    for anahtar, b in hepsi.items():
+        govde = markdown.markdown(b["metin"], extensions=["tables"])
+        (SITE_SOZ / f"{anahtar}.html").write_text(
+            SAYFA.format(baslik=_h.escape(b["baslik"]), surum=b["surum"], govde=govde), encoding="utf-8")
+    return len(hepsi)
 
 
 ROLE_SCREEN = HERE.parent / "ysports-mobile" / "src" / "screens" / "RoleSelectScreen.js"
@@ -290,8 +363,7 @@ def main():
             # Sebep role gore farkli: admin ic personel, federasyon ise metni
             # HENUZ YAZILMADI. Ikisini ayni cumleyle gecistirmek, eksigin
             # unutulmasina yol acar.
-            sebep = ("ic personel" if rol == "admin"
-                     else "METIN YAZILMADI — 03_Federasyon_Isbirligi_Protokolu.md bekliyor")
+            sebep = {"admin": "ic personel", "izleyici": "izleyici, yalniz KVKK"}.get(rol, "METIN YAZILMADI")
             print(f"  {rol:12s} sozlesme YOK ({sebep})")
         else:
             print(f"  {rol:12s} surum {s['surum']}  {len(s['metin']):>6} karakter  <- {s['kaynak']}")
@@ -299,6 +371,8 @@ def main():
     if not args.check:
         yaz(belgeler, sozlesmeler)
         print(f"-> {OUT.name} yazildi ({OUT.stat().st_size // 1024} KB)")
+        n = yazdirilabilir(belgeler, sozlesmeler)
+        print(f"-> site/sozlesme/ {n} yazdirilabilir sayfa")
     return 0
 
 

@@ -7,6 +7,8 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { getFirestore, collection, getDocs, query, where, orderBy, limit } from 'firebase/firestore';
 import { getApp } from 'firebase/app';
+import { MaterialCommunityIcons as I } from '@expo/vector-icons';
+import { renk } from '../../theme';
 
 const TABS = [
   { key: 'all',      label: 'Tümü'    },
@@ -27,10 +29,10 @@ function relativeTime(ts) {
 }
 
 function statusBadge(status, superMatch) {
-  if (superMatch) return { label: '⭐ SÜPER MATCH', color: '#c9a227', bg: '#c9a22722' };
-  if (status === 'accepted') return { label: 'Kabul ✓',      color: '#00b97a', bg: '#00b97a22' };
-  if (status === 'rejected') return { label: 'Reddedildi ✕', color: '#e84545', bg: '#e8454522' };
-  return { label: 'Bekliyor ⏳', color: '#4a6fa5', bg: '#4a6fa522' };
+  if (superMatch) return { label: 'SÜPER MATCH', color: '#c9a227', bg: '#c9a22722' };
+  if (status === 'accepted') return { label: 'Kabul',      color: '#00b97a', bg: '#00b97a22' };
+  if (status === 'rejected') return { label: 'Reddedildi', color: '#e84545', bg: '#e8454522' };
+  return { label: 'Bekliyor', color: '#4a6fa5', bg: '#4a6fa522' };
 }
 
 export default function ScoutListScreen({ navigation }) {
@@ -85,7 +87,7 @@ export default function ScoutListScreen({ navigation }) {
 
       {/* Header */}
       <View style={s.topbar}>
-        <Text style={s.title}>💚 Scout Listem</Text>
+        <Text style={s.title}><I name="heart" size={18} color={renk.basari} /> Scout Listem</Text>
         <View style={s.countBadge}>
           <Text style={s.countText}>{matches.length}</Text>
         </View>

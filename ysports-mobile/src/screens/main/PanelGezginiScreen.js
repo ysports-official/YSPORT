@@ -10,6 +10,9 @@ import {
   deleteDoc, serverTimestamp,
 } from 'firebase/firestore';
 import { auth, db } from '../../services/FirebaseConfig';
+import { MaterialCommunityIcons as I } from '@expo/vector-icons';
+import { sporIkonu } from '../../theme/sporIkonu';
+import { renk } from '../../theme';
 
 /**
  * PANEL GEZGİNİ — test hızlandırıcı.
@@ -33,16 +36,16 @@ const KANAL = Constants.expoConfig?.updates?.requestHeaders?.['expo-channel-name
 export const gezginAcikMi = () => KANAL !== 'production';
 
 const PANELLER = [
-  { ad: 'Sporcu Paneli',        ekran: 'SporcuDashboard',  ikon: '🏅' },
-  { ad: 'Medya Merkezi',        ekran: 'MediaCenter',      ikon: '🎬' },
-  { ad: 'Kulüp Paneli',         ekran: 'KulupPanel',       ikon: '🛡️' },
-  { ad: 'Federasyon Paneli',    ekran: 'FederasyonPanel',  ikon: '🏛️' },
-  { ad: 'İl Temsilcisi Paneli', ekran: 'IlTemsilcisiPanel',ikon: '🏙️' },
-  { ad: 'Eşleşme Listesi',        ekran: 'ScoutList',        ikon: '🔍' },
-  { ad: 'Sözleşme',             ekran: 'ContractView',     ikon: '📄' },
-  { ad: 'Profil Ayarları',      ekran: 'ProfileSettings',  ikon: '⚙️' },
-  { ad: 'Ölçüm Girişi (Futbol)',ekran: 'PerformansGiris',  ikon: '📊', params: { sporId: 1 } },
-  { ad: 'Ölçüm Girişi (Yüzme)', ekran: 'PerformansGiris',  ikon: '🏊', params: { sporId: 7 } },
+  { ad: 'Sporcu Paneli',        ekran: 'SporcuDashboard',  ikon: 'medal' },
+  { ad: 'Medya Merkezi',        ekran: 'MediaCenter',      ikon: 'movie-open' },
+  { ad: 'Kulüp Paneli',         ekran: 'KulupPanel',       ikon: 'shield-half-full' },
+  { ad: 'Federasyon Paneli',    ekran: 'FederasyonPanel',  ikon: 'bank' },
+  { ad: 'İl Temsilcisi Paneli', ekran: 'IlTemsilcisiPanel',ikon: 'city' },
+  { ad: 'Eşleşme Listesi',        ekran: 'ScoutList',        ikon: 'magnify' },
+  { ad: 'Sözleşme',             ekran: 'ContractView',     ikon: 'file-document-outline' },
+  { ad: 'Profil Ayarları',      ekran: 'ProfileSettings',  ikon: 'cog' },
+  { ad: 'Ölçüm Girişi (Futbol)',ekran: 'PerformansGiris',  ikon: 'chart-bar', params: { sporId: 1 } },
+  { ad: 'Ölçüm Girişi (Yüzme)', ekran: 'PerformansGiris',  ikon: sporIkonu('Yüzme'), params: { sporId: 7 } },
 ];
 
 // Örnek veri — hepsi test:true, tek düğmeyle silinebilsin
@@ -59,7 +62,7 @@ export default function PanelGezginiScreen({ navigation }) {
     return (
       <SafeAreaView style={s.safe}>
         <View style={s.center}>
-          <Text style={s.kapaliIkon}>🔒</Text>
+          <I name="lock" size={40} color={renk.metinIkinci} style={s.kapaliIkon} />
           <Text style={s.kapaliText}>
             Panel Gezgini üretim sürümünde kapalıdır.{'\n'}
             Yalnızca test kanalında açılır.
@@ -117,7 +120,7 @@ export default function PanelGezginiScreen({ navigation }) {
         <TouchableOpacity onPress={() => navigation.goBack()} style={{ width: 40 }}>
           <Text style={s.geri}>‹</Text>
         </TouchableOpacity>
-        <Text style={s.baslik}>🧭 Panel Gezgini</Text>
+        <Text style={s.baslik}><I name="compass-outline" size={18} color={renk.metin} /> Panel Gezgini</Text>
         <View style={{ width: 40 }} />
       </View>
 
@@ -138,7 +141,7 @@ export default function PanelGezginiScreen({ navigation }) {
             onPress={() => navigation.navigate(p.ekran, { uid, role: 'admin', ...(p.params || {}) })}
             activeOpacity={0.8}
           >
-            <Text style={s.ikon}>{p.ikon}</Text>
+            <I name={p.ikon} size={20} color={renk.metinIkinci} style={s.ikon} />
             <Text style={s.satirText}>{p.ad}</Text>
             <Text style={s.ok}>›</Text>
           </TouchableOpacity>
@@ -182,12 +185,12 @@ const s = StyleSheet.create({
   bolum:     { color: '#4a6fa5', fontSize: 10, fontWeight: '700', letterSpacing: 2, marginTop: 10, marginBottom: 8 },
   bolumAlt:  { color: '#8ba8d4', fontSize: 11, lineHeight: 16, marginBottom: 10 },
   satir:     { flexDirection: 'row', alignItems: 'center', backgroundColor: '#161d2e', borderRadius: 10, borderWidth: 1, borderColor: '#1e2d4a', paddingHorizontal: 14, paddingVertical: 13, marginBottom: 8 },
-  ikon:      { fontSize: 18, marginRight: 12 },
+  ikon:      { marginRight: 12 },
   satirText: { color: '#fff', fontSize: 13, fontWeight: '600', flex: 1 },
   ok:        { color: '#4a6fa5', fontSize: 22 },
   btn:       { borderWidth: 1, borderRadius: 12, paddingVertical: 13, alignItems: 'center', marginBottom: 10 },
   btnText:   { fontSize: 12, fontWeight: '800' },
-  kapaliIkon:{ fontSize: 40, marginBottom: 12 },
+  kapaliIkon:{ marginBottom: 12 },
   kapaliText:{ color: '#8ba8d4', fontSize: 12, lineHeight: 18, textAlign: 'center' },
   dipnot:    { color: '#4a6fa5', fontSize: 10, textAlign: 'center', marginTop: 12 },
 });

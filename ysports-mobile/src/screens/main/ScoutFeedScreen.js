@@ -6,6 +6,8 @@ import {
   Modal, Alert, StatusBar, ScrollView,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { MaterialCommunityIcons as I } from '@expo/vector-icons';
+import { sporIkonu } from '../../theme/sporIkonu';
 import {
   getFirestore, collection, getDocs, query, orderBy, limit,
   addDoc, doc, where, serverTimestamp,
@@ -43,11 +45,6 @@ const SPORTS = [
   'Yüzme','Atletizm','Tenis','Güreş','Jimnastik',
 ];
 
-const SPORT_ICONS = {
-  Futbol:'⚽',Basketbol:'🏀',Voleybol:'🏐',Karate:'🥋',Boks:'🥊',
-  Yüzme:'🏊',Atletizm:'🏃',Tenis:'🎾',Güreş:'🤼',Jimnastik:'🤸',
-};
-const sportIcon = (s) => SPORT_ICONS[s] || '⚡';
 
 const CAT = { Karate:'Dövüş', Boks:'Dövüş', Güreş:'Dövüş',
               Futbol:'Takım',  Basketbol:'Takım', Voleybol:'Takım' };
@@ -79,7 +76,7 @@ const cd = StyleSheet.create({
 function StatBox({ icon, value, label }) {
   return (
     <View style={s.statBox}>
-      <Text style={s.statIcon}>{icon}</Text>
+      <I name={icon} size={18} color={C.text2} style={s.statIcon} />
       <Text style={s.statValue} numberOfLines={1}>{value || '—'}</Text>
       <Text style={s.statLabel}>{label}</Text>
     </View>
@@ -109,7 +106,7 @@ function AthleteCard({ athlete, style, isTop }) {
       {/* TOP CHIPS */}
       <View style={s.topChips}>
         <View style={[s.chip, { backgroundColor: ac + '22', borderColor: ac }]}>
-          <Text style={[s.chipText, { color: ac }]}>{sportIcon(sport)} {sport.toUpperCase()}</Text>
+          <Text style={[s.chipText, { color: ac }]}><I name={sporIkonu(sport)} size={14} color={ac} /> {sport.toUpperCase()}</Text>
         </View>
         <View style={[s.chip, { backgroundColor: '#c9a22722', borderColor: C.gold }]}>
           <Text style={[s.chipText, { color: C.gold }]}>SGD {sgd}</Text>
@@ -135,26 +132,26 @@ function AthleteCard({ athlete, style, isTop }) {
       {/* ATHLETE INFO */}
       <Text style={s.athleteName} numberOfLines={1}>{name}</Text>
       <View style={s.infoRow}>
-        <Text style={s.infoText}>📍 {city}</Text>
+        <Text style={s.infoText}><I name="map-marker" size={13} color={C.text2} /> {city}</Text>
         <Text style={s.infoDot}>·</Text>
-        <Text style={s.infoText}>🎂 {age}</Text>
+        <Text style={s.infoText}><I name="cake-variant" size={13} color={C.text2} /> {age}</Text>
         <Text style={s.infoDot}>·</Text>
-        <Text style={s.infoText}>🏢 {club}</Text>
+        <Text style={s.infoText}><I name="office-building" size={13} color={C.text2} /> {club}</Text>
       </View>
 
       {/* STATS ROW */}
       <View style={s.statsRow}>
-        <StatBox icon="🎂" value={String(age)} label="Yaş" />
+        <StatBox icon="cake-variant" value={String(age)} label="Yaş" />
         <View style={s.statDivider} />
-        <StatBox icon="🏢" value={club} label="Kulüp" />
+        <StatBox icon="office-building" value={club} label="Kulüp" />
         <View style={s.statDivider} />
-        <StatBox icon="📍" value={city} label="Şehir" />
+        <StatBox icon="map-marker" value={city} label="Şehir" />
       </View>
 
       {/* BOTTOM BAND */}
       <View style={[s.bottomBand, { borderTopColor: ac + '44' }]}>
         <View style={s.bandLeft}>
-          <Text style={[s.premText, { color: ac }]}>★ Y SPORTS GÖZLEMCİ</Text>
+          <Text style={[s.premText, { color: ac }]}><I name="star" size={12} color={ac} /> Y SPORTS GÖZLEMCİ</Text>
         </View>
         <View style={s.bandRight}>
           <Text style={s.cardNum}>#{(athlete.id || '000000').slice(-6).toUpperCase()}</Text>
@@ -195,7 +192,7 @@ function AthleteModal({ athlete, visible, onClose, onScout, onBildir, uid }) {
           </View>
           <Text style={m.name}>{name}</Text>
           <View style={[m.sportChip, { backgroundColor: ac + '22', borderColor: ac }]}>
-            <Text style={[m.sportChipText, { color: ac }]}>{sportIcon(sport)} {sport}</Text>
+            <Text style={[m.sportChipText, { color: ac }]}><I name={sporIkonu(sport)} size={14} color={ac} /> {sport}</Text>
           </View>
 
           {/* SGD Score */}
@@ -206,11 +203,11 @@ function AthleteModal({ athlete, visible, onClose, onScout, onBildir, uid }) {
 
           {/* Detail rows */}
           {[
-            ['📍 Şehir', city],
-            ['🎂 Yaş', String(age)],
-            ['🏢 Kulüp', club],
-            ['⚡ Spor', sport],
-            ['🏷️ Kategori', catOf(sport)],
+            ['Şehir', city],
+            ['Yaş', String(age)],
+            ['Kulüp', club],
+            ['Spor', sport],
+            ['Kategori', catOf(sport)],
           ].map(([label, val]) => (
             <View key={label} style={m.row}>
               <Text style={m.rowLabel}>{label}</Text>
@@ -220,7 +217,7 @@ function AthleteModal({ athlete, visible, onClose, onScout, onBildir, uid }) {
 
           {/* Actions */}
           <TouchableOpacity style={[m.btn, { backgroundColor: C.green }]} onPress={onScout}>
-            <Text style={m.btnText}>💚 Listeme Ekle</Text>
+            <Text style={m.btnText}>Listeme Ekle</Text>
           </TouchableOpacity>
           {/* Şikâyet/engelle — Google Play kullanıcı türetimli içerik
               politikası bunu profilin GÖRÜNDÜĞÜ yerde istiyor. */}
@@ -244,7 +241,7 @@ function FilterModal({ visible, selected, onSelect, onClose }) {
       <View style={m.overlay}>
         <View style={[m.sheet, { paddingBottom: 32 }]}>
           <View style={m.handle} />
-          <Text style={m.filterTitle}>🔎 Filtrele</Text>
+          <Text style={m.filterTitle}>Filtrele</Text>
           <ScrollView showsVerticalScrollIndicator={false}>
             {SPORTS.map(sp => (
               <TouchableOpacity
@@ -253,9 +250,9 @@ function FilterModal({ visible, selected, onSelect, onClose }) {
                 onPress={() => setLocal(sp)}
               >
                 <Text style={[m.filterText, local === sp && { color: C.purple }]}>
-                  {sp === 'Tümü' ? '🌐 Tümü' : `${sportIcon(sp)} ${sp}`}
+                  <I name={sp === 'Tümü' ? 'earth' : sporIkonu(sp)} size={16} color={C.text2} /> {sp}
                 </Text>
-                {local === sp && <Text style={{ color: C.purple }}>✓</Text>}
+                {local === sp && <I name="check" size={18} color={C.purple} />}
               </TouchableOpacity>
             ))}
           </ScrollView>
@@ -280,7 +277,7 @@ function DoneScreen({ matchCount, passCount, onReset, onViewList }) {
   return (
     <View style={s.doneWrap}>
       <Animated.View style={{ transform: [{ scale: scaleAnim }] }}>
-        <Text style={s.doneTrophy}>🏆</Text>
+        <I name="trophy" size={72} color={C.gold} style={s.doneTrophy} />
       </Animated.View>
       <Text style={s.doneTitle}>Tarama Tamamlandı!</Text>
       <Text style={s.doneSub}>Tüm sporcuları değerlendirdiniz</Text>
@@ -296,10 +293,10 @@ function DoneScreen({ matchCount, passCount, onReset, onViewList }) {
         </View>
       </View>
       <TouchableOpacity style={[s.doneBtn, { backgroundColor: C.green }]} onPress={onViewList}>
-        <Text style={s.doneBtnText}>💚 Listemi Gör</Text>
+        <Text style={s.doneBtnText}>Listemi Gör</Text>
       </TouchableOpacity>
       <TouchableOpacity style={[s.doneBtn, { backgroundColor: C.dim, marginTop: 10 }]} onPress={onReset}>
-        <Text style={[s.doneBtnText, { color: C.text2 }]}>🔄 Yeniden Başla</Text>
+        <Text style={[s.doneBtnText, { color: C.text2 }]}>Yeniden Başla</Text>
       </TouchableOpacity>
     </View>
   );
@@ -525,7 +522,7 @@ export default function ScoutFeedScreen({ navigation }) {
       Alert.alert(
         `Scout Listem (${list.length})`,
         list.slice(0, 8).map(m =>
-          `${m.superMatch ? '⭐' : '💚'} ${m.athleteName || '?'} — ${m.sport || ''}`
+          `${m.superMatch ? 'Süper · ' : ''}${m.athleteName || '?'} — ${m.sport || ''}`
         ).join('\n') || 'Henüz match yok',
       );
     } catch (e) {
@@ -565,15 +562,15 @@ export default function ScoutFeedScreen({ navigation }) {
       {/* ── HEADER ── */}
       <View style={s.header}>
         <View>
-          <Text style={s.headerTitle}>🔍 YETENEK AVI</Text>
+          <Text style={s.headerTitle}>YETENEK AVI</Text>
           <Text style={s.headerSub}>{filterSp === 'Tümü' ? 'Tüm Spor Dalları' : filterSp}</Text>
         </View>
         <View style={s.headerRight}>
           <View style={s.matchBadge}>
-            <Text style={s.matchBadgeText}>💚 {matchCount}</Text>
+            <Text style={s.matchBadgeText}><I name="heart" size={13} color={C.green} /> {matchCount}</Text>
           </View>
           <TouchableOpacity style={s.filterBtn} onPress={() => setShowFilter(true)}>
-            <Text style={s.filterBtnText}>⚙️</Text>
+            <I name="tune-variant" size={20} color={C.text2} />
           </TouchableOpacity>
         </View>
       </View>
@@ -633,12 +630,12 @@ export default function ScoutFeedScreen({ navigation }) {
 
               {/* MATCH label */}
               <Animated.View style={[s.matchLabel, { opacity: matchLabelOp }]}>
-                <Text style={s.matchLabelText}>MATCH 💚</Text>
+                <Text style={s.matchLabelText}>MATCH</Text>
               </Animated.View>
 
               {/* PASS label */}
               <Animated.View style={[s.passLabel, { opacity: passLabelOp }]}>
-                <Text style={s.passLabelText}>PASS ✕</Text>
+                <Text style={s.passLabelText}>PASS</Text>
               </Animated.View>
             </Animated.View>
           )}
@@ -653,7 +650,7 @@ export default function ScoutFeedScreen({ navigation }) {
             style={[s.actionBtn, s.actionLarge, { borderColor: C.red, shadowColor: C.red }]}
             onPress={handlePass}
           >
-            <Text style={s.actionIcon}>✕</Text>
+            <I name="close" size={30} color={C.white} />
           </TouchableOpacity>
 
           {/* SUPER MATCH */}
@@ -677,7 +674,7 @@ export default function ScoutFeedScreen({ navigation }) {
             style={[s.actionBtn, s.actionLarge, { borderColor: C.green, shadowColor: C.green }]}
             onPress={handleMatch}
           >
-            <Text style={s.actionIcon}>♥</Text>
+            <I name="heart" size={28} color={C.white} />
           </TouchableOpacity>
         </View>
       )}
@@ -687,7 +684,7 @@ export default function ScoutFeedScreen({ navigation }) {
         athlete={modalAth}
         visible={!!modalAth}
         onClose={() => setModalAth(null)}
-        onScout={() => { saveMatch(modalAth, false); setModalAth(null); Alert.alert('✓', 'Listene eklendi!'); }}
+        onScout={() => { saveMatch(modalAth, false); setModalAth(null); Alert.alert('Eklendi', 'Listene eklendi!'); }}
         onBildir={() => {
           const a = modalAth;
           // Önce profil penceresini kapat: iki modal üst üste açılırsa
@@ -841,7 +838,7 @@ const s = StyleSheet.create({
 
   // Done screen
   doneWrap:      { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 32 },
-  doneTrophy:    { fontSize: 72, textAlign: 'center' },
+  doneTrophy:    { alignSelf: 'center' },
   doneTitle:     { color: C.white, fontSize: 24, fontWeight: '900', marginTop: 16, textAlign: 'center' },
   doneSub:       { color: C.text2, fontSize: 14, marginTop: 6, textAlign: 'center' },
   doneStats:     { flexDirection: 'row', marginTop: 28, backgroundColor: C.card, borderRadius: 16, padding: 20, borderWidth: 1, borderColor: C.dim },

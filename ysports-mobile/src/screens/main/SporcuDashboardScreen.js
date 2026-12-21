@@ -1,5 +1,6 @@
 import { auth } from '../../services/FirebaseConfig';
 import { renk } from '../../theme';
+import { MaterialCommunityIcons as I } from '@expo/vector-icons';
 import React, { useState, useEffect, useCallback } from 'react';
 import {
   View, Text, ScrollView, TouchableOpacity, StyleSheet,
@@ -119,7 +120,7 @@ export default function SporcuDashboardScreen({ navigation }) {
     }
   }, []);
 
-  // ⚠️ TÜM HOOK'LAR ERKEN return'DEN ÖNCE ÇAĞRILMALI.
+  // DİKKAT: TÜM HOOK'LAR ERKEN return'DEN ÖNCE ÇAĞRILMALI.
   // Bu blok eskiden `if (loading) return ...` satırının ALTINDAydı: ilk
   // render'da (loading=true) erken çıkıldığı için 10 hook, yükleme bitince
   // 11 hook çağrılıyordu. React bunu
@@ -336,10 +337,10 @@ export default function SporcuDashboardScreen({ navigation }) {
         <Text style={s.sectionTitle}>HIZLI ERİŞİM</Text>
         <View style={s.quickGrid}>
           {[
-            { icon: '🎬', label: 'Medya Merkezi',   screen: 'MediaCenter'     },
-            { icon: '📄', label: 'Sözleşmeler',     screen: 'ContractView'    },
-            { icon: '🤖', label: 'AI Analiz',        screen: 'AICamera'        },
-            { icon: '⚙️', label: 'Profil Ayarları', screen: 'ProfileSettings' },
+            { icon: 'movie-open', label: 'Medya Merkezi',   screen: 'MediaCenter'     },
+            { icon: 'file-document-outline', label: 'Sözleşmeler',     screen: 'ContractView'    },
+            { icon: 'robot', label: 'AI Analiz',        screen: 'AICamera'        },
+            { icon: 'cog', label: 'Profil Ayarları', screen: 'ProfileSettings' },
           ].map(({ icon, label, screen }) => (
             <TouchableOpacity
               key={screen}
@@ -347,7 +348,7 @@ export default function SporcuDashboardScreen({ navigation }) {
               onPress={() => navigation.navigate(screen, { uid })}
               activeOpacity={0.8}
             >
-              <Text style={s.quickIcon}>{icon}</Text>
+              <I name={icon} size={28} color={renk.metinIkinci} style={s.quickIcon} />
               <Text style={s.quickLabel}>{label}</Text>
             </TouchableOpacity>
           ))}
@@ -398,6 +399,6 @@ const s = StyleSheet.create({
   sectionTitle:  { color: '#4a6fa5', fontSize: 10, fontWeight: '700', letterSpacing: 2, marginBottom: 10, marginTop: 4 },
   quickGrid:     { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   quickCard:     { width: '47%', backgroundColor: CARD, borderRadius: 14, padding: 18, alignItems: 'center', borderWidth: 1, borderColor: BDR },
-  quickIcon:     { fontSize: 28, marginBottom: 8 },
+  quickIcon:     { marginBottom: 8 },
   quickLabel:    { color: '#fff', fontSize: 12, fontWeight: '700', textAlign: 'center' },
 });

@@ -14,6 +14,8 @@ import {
   KeyboardAvoidingView, Platform, ActivityIndicator, Alert, StatusBar,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { MaterialCommunityIcons as I } from '@expo/vector-icons';
+import { renk } from '../theme';
 import { submitParentalConsent, withdrawParentalConsent } from '../services/AuthService';
 import { CAYMA_SURESI_SAAT, kalanSureMetni } from '../services/consentRules';
 import { DESTEK_EPOSTA } from '../data/iletisim';
@@ -64,7 +66,7 @@ export default function ParentConsentScreen({ navigation }) {
       }
 
       Alert.alert(
-        already ? 'Zaten onaylanmış' : 'Onay tamamlandı ✓',
+        already ? 'Zaten onaylanmış' : 'Onay tamamlandı',
         already
           ? (caymaAcik
               ? `Bu hesap daha önce onaylanmış. Geri alma süreniz sürüyor `
@@ -176,7 +178,7 @@ export default function ParentConsentScreen({ navigation }) {
             <Check on={pAcik} set={setPAcik}
               t="Videolarının HERKESE AÇIK keşif akışında gösterilmesine izin veriyorum." />
             <Text style={s.warnText}>
-              ⚠️ Bu izni vermezseniz çocuğunuzun içerikleri yalnızca doğrulanmış kulüp ve
+              <I name="alert" size={13} color={renk.uyari} /> Bu izni vermezseniz çocuğunuzun içerikleri yalnızca doğrulanmış kulüp ve
               akademi hesaplarına görünür. Önerimiz: kapalı bırakın.
             </Text>
           </View>
@@ -229,7 +231,7 @@ function Field({ label, children }) {
 function Check({ on, set, t, required }) {
   return (
     <TouchableOpacity style={s.checkRow} onPress={() => set(v => !v)} activeOpacity={0.7}>
-      <View style={[s.box, on && s.boxOn]}>{on ? <Text style={s.tick}>✓</Text> : null}</View>
+      <View style={[s.box, on && s.boxOn]}>{on ? <I name="check" size={14} color={renk.metin} /> : null}</View>
       <Text style={s.checkText}>
         {t}{required ? <Text style={{ color: '#e84545' }}> *</Text> : null}
       </Text>

@@ -4,7 +4,12 @@ import {
   StatusBar, ActivityIndicator, RefreshControl, Linking, Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { collectionGroup, collection, query, where, getDocs, limit, onSnapshot } from 'firebase/firestore';
+import { collectionGroup, collection, query, where, getDocs, limit, onSnapshot, doc, getDoc } from 'firebase/firestore';
+import { WebView } from 'react-native-webview';
+import { akisHtml } from './akisHtml';
+import { Share } from 'react-native';
+import { kaydedilenler, kaydetDegistir } from '../../services/sponsorKaydet';
+import { kartLinki } from '../../services/odemeKurallari';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { db } from '../../services/FirebaseConfig';
 import Ikon from '../../theme/Ikon';
@@ -36,7 +41,15 @@ const fmtDate = ts => {
 const fmtDur = sec =>
   sec == null ? '' : `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
 
-export default function KesfetScreen() {
+export default function KesfetScreen({ navigation, route }) {
+  const role = route?.params?.role;
+  // Piyasa sekmesi olan rollerde sporcu sayfasına geçilebilir (SporcuDetay Piyasa stack'inde)
+  const profilEtiketi = role === 'sponsor' ? 'Sponsor ol' : ['sporcu', 'kulup', 'temsilci'].includes(role) ? 'Profili gör' : null;
+  const [kayitli, setKayitli] = useState([]);
+  // Instagram 'Senin için / Takip ettiklerin' gibi. Takip = Kaydet'e dokunulan sporcular (yalnız bu cihazda).
+  const [mod, setMod] = useState('sizin');
+  const modSec = (m) => { setMod(m); kaydedilenler().then(setKayitli); };
+  useEffect(() => { kaydedilenler().then(setKayitli); }, []);
   const [videos,  setVideos]  = useState([]);
   const [loading, setLoading] = useState(true);
   const [error,   setError]   = useState(null);
@@ -101,7 +114,12 @@ export default function KesfetScreen() {
         engel,
         'uid',
       ).sort((a, b) => (b.createdAt?.toDate?.() ?? 0) - (a.createdAt?.toDate?.() ?? 0));
-      setVideos(list);
+      // Akışta sporcunun adı ve branşı görünsün: kart (sporcular/{uid}) herkese açık alanlar.
+      const kimler = {};
+      await Promise.all([...new Set(list.map(v => v.uid).filter(Boolean))].map(async (u) => {
+        try { const d = (await getDoc(doc(db, 'sporcular', u))).data() || {}; kimler[u] = { ad: d.ad || d.fullName || '', dal: d.sporDali || '' }; } catch (_) {}
+      }));
+      setVideos(list.map(v => ({ ...v, sporcuAd: kimler[v.uid]?.ad || '', dal: kimler[v.uid]?.dal || '' })));
     } catch (e) {
       setError(e.message);
     } finally {
@@ -151,7 +169,7 @@ export default function KesfetScreen() {
           <Text style={s.duration}>{fmtDur(item.durationSec)}</Text>
         )}
         {item.reviewStatus === 'approved' && (
-          <View style={s.badge}><Text style={s.badgeText}>ONAYLANDI ✓</Text></View>
+          <View style={s.badge}><Text style={s.badgeText}>ONAYLANDI</Text></View>
         )}
       </View>
       <Text style={s.title} numberOfLines={2}>{item.title || 'Taahhüt Videosu'}</Text>
@@ -159,19 +177,31 @@ export default function KesfetScreen() {
     </TouchableOpacity>
   );
 
+  const gosterilen = mod === 'takip' ? videos.filter(v => kayitli.includes(v.uid)) : videos;
+
   return (
     <SafeAreaView style={s.safe}>
       <StatusBar barStyle="light-content" backgroundColor={C.bg} />
 
       <View style={s.topbar}>
-        <Text style={s.header}>🔥 Keşfet</Text>
-        <Text style={s.sub}>{videos.length} video</Text>
+        <View style={s.modlar}>
+          {[['sizin', 'Senin için'], ['takip', 'Takip']].map(([k, ad]) => (
+            <TouchableOpacity key={k} onPress={() => modSec(k)} hitSlop={8} accessibilityRole="tab" accessibilityState={{ selected: mod === k }}>
+              <Text style={[s.mod, mod === k && s.modSecili]}>{ad}</Text>
+            </TouchableOpacity>
+          ))}
+        </View>
+        <TouchableOpacity hitSlop={12} accessibilityLabel="Bildirimler"
+          onPress={() => navigation.navigate('BanaOzel', { screen: 'Bildirimler', initial: false, params: { role } })}>
+          <Ikon ad="bildirim" boyut={26} renkli={C.text} />
+          {yeniler.length > 0 && <View style={s.zilRozet}><Text style={s.zilRozetYazi}>{Math.min(yeniler.length, 9)}</Text></View>}
+        </TouchableOpacity>
       </View>
 
       {yeniler.length > 0 && (
         <TouchableOpacity style={s.yeniSerit} onPress={okunduIsaretle} activeOpacity={0.85}>
           <Text style={s.yeniSeritText}>
-            🆕 {yeniler.length} yeni video
+            {yeniler.length} yeni video
             {yeniler[0]?.sporcuAdi ? ` · ${yeniler[0].sporcuAdi} paylaştı` : ''}
           </Text>
           <Text style={s.yeniSeritAlt}>Görmek için dokun</Text>
@@ -188,9 +218,15 @@ export default function KesfetScreen() {
             <Text style={s.retryText}>Tekrar dene</Text>
           </TouchableOpacity>
         </View>
+      ) : mod === 'takip' && gosterilen.length === 0 ? (
+        <View style={s.center}>
+          <View style={s.emptyIcon}><Ikon ad="kaydet" boyut={56} renkli={C.text2} /></View>
+          <Text style={s.emptyTitle}>Takip ettiğin sporcu yok</Text>
+          <Text style={s.emptyText}>Bir videoda Kaydet'e dokun; o sporcunun videoları burada toplanır.</Text>
+        </View>
       ) : videos.length === 0 ? (
         <View style={s.center}>
-          <Text style={s.emptyIcon}>🎬</Text>
+          <View style={s.emptyIcon}><Ikon ad="video" boyut={56} renkli={C.text2} /></View>
           <Text style={s.emptyTitle}>Henüz paylaşılan video yok</Text>
           <Text style={s.emptyText}>
             Medya Merkezi'nden video yükleyen sporcuların videoları burada görünür.
@@ -198,16 +234,29 @@ export default function KesfetScreen() {
           </Text>
         </View>
       ) : (
-        <FlatList
-          data={videos}
-          keyExtractor={i => i.id}
-          renderItem={renderItem}
-          numColumns={2}
-          columnWrapperStyle={{ gap: 10 }}
-          contentContainerStyle={s.list}
-          refreshControl={
-            <RefreshControl refreshing={loading} onRefresh={load} tintColor={C.accent} />
-          }
+        // TikTok tarzı dikey akış. Oynatıcı paketi APK'da yok; WebView <video> ile oynatıyor
+        // (OTA ile geldi). Şikâyet düğmesi her videonun üstünde (Play UGC politikası).
+        <WebView
+          style={{ flex: 1, backgroundColor: C.bg }}
+          originWhitelist={['*']}
+          source={{ html: akisHtml(gosterilen.map(v => ({
+            id: v.id, uid: v.uid, url: v.url, baslik: v.title || 'Taahhüt Videosu',
+            ad: v.sporcuAd, dal: v.dal, onayli: v.reviewStatus === 'approved',
+          })), { kayitli, profilEtiketi }) }}
+          allowsInlineMediaPlayback
+          mediaPlaybackRequiresUserAction={false}
+          onMessage={(e) => {
+            let m; try { m = JSON.parse(e.nativeEvent.data); } catch (_) { return; }
+            const v = videos.find(x => x.id === m.id);
+            if (m.tur === 'sikayet' && v) setSikayetHedef({ tur: 'video', id: v.id, sahipUid: v.uid, baslik: v.title || 'Taahhüt Videosu' });
+            if (m.tur === 'yenile') load();
+            if (!v) return;
+            // Kaydet: durum WebView içinde anında değişir; burada yalnız kalıcı listeye yazılır
+            // (state değişmez, yoksa sayfa yeniden yüklenip baştaki videoya döner).
+            if (m.tur === 'kaydet') kaydetDegistir(v.uid);
+            if (m.tur === 'paylas') Share.share({ message: `${v.sporcuAd || 'Sporcu'} · Y SPORTS\n${kartLinki(v.sporcuAd || 'sporcu', v.uid)}` });
+            if (m.tur === 'profil' && profilEtiketi) navigation.navigate('Market', { screen: 'SporcuDetay', params: { id: v.uid }, initial: false });
+          }}
         />
       )}
 
@@ -225,6 +274,11 @@ const s = StyleSheet.create({
   topbar:    { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: C.bdr },
   header:    { color: C.text, fontSize: 18, fontWeight: '800' },
   sub:       { color: C.dim, fontSize: 11 },
+  modlar:    { flexDirection: 'row', gap: 20, alignItems: 'center' },
+  mod:       { color: C.dim, fontSize: 18, fontWeight: '800' },
+  modSecili: { color: C.text, textDecorationLine: 'underline' },
+  zilRozet:  { position: 'absolute', top: -4, right: -6, minWidth: 16, height: 16, borderRadius: 8, backgroundColor: C.accent, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 3 },
+  zilRozetYazi: { color: C.text, fontSize: 10, fontWeight: '800' },
   yeniSerit:    { backgroundColor: '#1a4fff', paddingHorizontal: 16, paddingVertical: 10 },
   yeniSeritText:{ color: '#fff', fontSize: 12, fontWeight: '800' },
   yeniSeritAlt: { color: '#cfe0ff', fontSize: 10, marginTop: 2 },
@@ -241,7 +295,7 @@ const s = StyleSheet.create({
   title:     { color: C.text, fontSize: 11, fontWeight: '600', paddingHorizontal: 8, paddingTop: 8 },
   meta:      { color: C.dim, fontSize: 9, paddingHorizontal: 8, paddingBottom: 8, paddingTop: 3 },
 
-  emptyIcon: { fontSize: 40, marginBottom: 12 },
+  emptyIcon: { marginBottom: 12 },
   emptyTitle:{ color: C.text, fontSize: 14, fontWeight: '700', marginBottom: 8 },
   emptyText: { color: C.dim, fontSize: 11, lineHeight: 17, textAlign: 'center' },
   errText:   { color: '#e84545', fontSize: 13, fontWeight: '700', marginBottom: 6 },

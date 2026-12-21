@@ -8,6 +8,9 @@
  * Telefon ve Google girişi native derleme gerektirdiği için ikinci aşamada
  * (bkz. AuthService.js dosya başı notu).
  */
+import Ikon from '../theme/Ikon';
+import { renk } from '../theme';
+import { MaterialCommunityIcons as I } from '@expo/vector-icons';
 import React, { useState } from 'react';
 import {
   View, Text, TextInput, TouchableOpacity, StyleSheet,
@@ -32,11 +35,11 @@ function otaStamp() {
 }
 
 const ROLE_META = {
-  sporcu:     { icon: '🏃',  color: '#1a4fff' },
-  izleyici:   { icon: '👀',  color: '#e84545' },
-  federasyon: { icon: '🏛️', color: '#8b2fff' },
-  kulup:      { icon: '🛡️', color: '#c9a227' },
-  temsilci:   { icon: '🏙️', color: '#00b97a' },
+  sporcu:     { icon: 'run-fast',  color: '#1a4fff' },
+  izleyici:   { icon: 'eye',  color: '#e84545' },
+  federasyon: { icon: 'bank', color: '#8b2fff' },
+  kulup:      { icon: 'shield-half-full', color: '#c9a227' },
+  temsilci:   { icon: 'city', color: '#00b97a' },
 };
 
 export default function LoginScreen({ navigation, route }) {
@@ -128,7 +131,9 @@ export default function LoginScreen({ navigation, route }) {
           </TouchableOpacity>
 
           <View style={[s.badge, { borderColor: roleColor + '60', backgroundColor: roleColor + '18' }]}>
-            <Text style={s.badgeIcon}>{meta.icon}</Text>
+            {ROLE_META[role]
+              ? <I name={meta.icon} size={18} color={roleColor} />
+              : <Ikon ad="piyasa" boyut={16} renkli={roleColor} />}
             <Text style={[s.badgeLabel, { color: roleColor }]}>{roleLabel}</Text>
           </View>
 
@@ -217,7 +222,7 @@ export default function LoginScreen({ navigation, route }) {
                 onPress={() => navigation.navigate('ParentConsent')}
                 disabled={busy}
               >
-                <Text style={s.parentText}>👨‍👩‍👦  Veliyim, çocuğumun hesabını onaylayacağım</Text>
+                <Text style={s.parentText}><I name="account-child" size={14} color={renk.metinIkinci} />  Veliyim, çocuğumun hesabını onaylayacağım</Text>
               </TouchableOpacity>
             )}
 
@@ -238,7 +243,6 @@ const s = StyleSheet.create({
   backArrow: { color: '#fff', fontSize: 32, fontWeight: '300' },
 
   badge: { flexDirection: 'row', alignItems: 'center', gap: 8, alignSelf: 'flex-start', borderWidth: 1, borderRadius: 12, paddingHorizontal: 14, paddingVertical: 8, marginBottom: 20 },
-  badgeIcon:  { fontSize: 18 },
   badgeLabel: { fontSize: 13, fontWeight: '700' },
 
   title: { color: '#fff', fontSize: 26, fontWeight: '900', marginBottom: 6 },

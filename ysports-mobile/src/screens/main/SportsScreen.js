@@ -1,6 +1,10 @@
 import React, { useState } from 'react';
 import { View, Text, FlatList, TouchableOpacity, StyleSheet, StatusBar, TextInput } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { sporIkonu } from '../../theme/sporIkonu';
+import SonAramalar, { useSonAramalar } from '../../components/SonAramalar';
+import { sadelestir } from '../../services/aramaGecmisi';
 
 const SPORTS = [
   { id: 1,  icon: '⚽', name: 'Futbol',           cat: 'Takım' },
@@ -91,18 +95,19 @@ const CAT_COLORS = { Takım: '#1a4fff', Bireysel: '#00b97a', Dövüş: '#e84545'
 
 export default function SportsScreen({ navigation }) {
   const [search, setSearch]   = useState('');
+  const sonAra = useSonAramalar('brans');
   const [cat,    setCat]      = useState('Tümü');
 
   const filtered = SPORTS.filter(sp =>
     (cat === 'Tümü' || sp.cat === cat) &&
-    sp.name.toLowerCase().includes(search.toLowerCase())
+    sadelestir(sp.name).includes(sadelestir(search.trim()))
   );
 
   return (
     <SafeAreaView style={s.safe}>
       <StatusBar barStyle="light-content" backgroundColor="#090b11" />
       <View style={s.topbar}>
-        <Text style={s.title}>🏆 Spor Dalları</Text>
+        <Text style={s.title}>Spor Dalları</Text>
         <Text style={s.count}>{filtered.length}/{SPORTS.length}</Text>
       </View>
 
@@ -112,7 +117,10 @@ export default function SportsScreen({ navigation }) {
         placeholderTextColor="#2a3a5a"
         value={search}
         onChangeText={setSearch}
+        returnKeyType="search"
+        onSubmitEditing={() => sonAra.ekle(search)}
       />
+      {!search && <SonAramalar arama={sonAra} onSec={setSearch} />}
 
       {/* Kategori scroll */}
       <FlatList
@@ -144,9 +152,9 @@ export default function SportsScreen({ navigation }) {
             <TouchableOpacity
               style={[s.card, { borderColor: color + '33' }]}
               activeOpacity={0.8}
-              onPress={() => navigation.navigate('SportDetail', { sport: item })}
+              onPress={() => { sonAra.ekle(search); navigation.navigate('SportDetail', { sport: item }); }}
             >
-              <Text style={s.cardIcon}>{item.icon}</Text>
+              <View style={[s.cardIcon, { backgroundColor: color + '22' }]}><MaterialCommunityIcons name={sporIkonu(item.name, item.cat)} size={26} color={color} /></View>
               <Text style={s.cardName}>{item.name}</Text>
               <View style={[s.catTag, { backgroundColor: color + '22' }]}>
                 <Text style={[s.catTagText, { color }]}>{item.cat}</Text>
@@ -170,7 +178,7 @@ const s = StyleSheet.create({
   catText:     { color: '#4a6fa5', fontSize: 12, fontWeight: '700' },
   grid:        { paddingHorizontal: 16, paddingBottom: 40 },
   card:        { flex: 1, backgroundColor: '#161d2e', borderRadius: 14, padding: 16, alignItems: 'center', marginBottom: 10, borderWidth: 1 },
-  cardIcon:    { fontSize: 28, marginBottom: 8 },
+  cardIcon:    { width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center', marginBottom: 8 },
   cardName:    { color: '#fff', fontSize: 12, fontWeight: '700', textAlign: 'center', marginBottom: 8 },
   catTag:      { paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8 },
   catTagText:  { fontSize: 9, fontWeight: '700' },

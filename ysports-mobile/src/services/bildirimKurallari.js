@@ -1,0 +1,45 @@
+/**
+ * Bildirim merkezi — "Sistem" bölümü kullanıcının KENDİ verisinden hesaplanır.
+ * Sunucuda kişiye özel bildirim kaydı yok (Cloud Functions yok); uydurma bildirim gösterilmez.
+ * Her öğe: { id, ikon, baslik, alt, onem: 'uyari'|'bilgi'|'tamam', hedef: { ekran, params } }
+ */
+export function sistemBildirimleri({ role, user = {}, sporcu = {}, videolar = [], belgeler = [] }) {
+  const l = [];
+  if (user.isMinor !== false && role === 'sporcu') {
+    const d = user.consentStatus;
+    if (d === 'approved') l.push({ id: 'veli', ikon: 'onay', baslik: 'Velin onay verdi', alt: 'Profilin sponsorlara görünebilir', onem: 'tamam' });
+    else l.push({ id: 'veli', ikon: 'kilit', baslik: d === 'revoked' ? 'Veli onayı geri alındı' : 'Veli onayı bekleniyor',
+      alt: 'Onay gelene kadar profilin herkese kapalı', onem: 'uyari' });
+  }
+  for (const b of belgeler) {
+    const k = user.imzalar?.[b.anahtar];
+    if (!k) l.push({ id: 'imza-' + b.anahtar, ikon: 'sozlesme', baslik: `${b.baslik} imzanı bekliyor`, alt: 'Oku ve imzala', onem: 'uyari',
+      hedef: { ekran: 'SozlesmeImza', params: { anahtar: b.anahtar } } });
+    else if (k.surum !== b.surum) l.push({ id: 'imza-' + b.anahtar, ikon: 'sozlesme', baslik: `${b.baslik} güncellendi`, alt: 'Yeni metni oku, yeniden imzala', onem: 'uyari',
+      hedef: { ekran: 'SozlesmeImza', params: { anahtar: b.anahtar } } });
+  }
+  if (role === 'sporcu') {
+    const eksik = [!(sporcu.fotoUrl || user.photoURL) && 'fotoğraf', !(sporcu.sporDali || user.sport) && 'branş',
+      !(sporcu.sehir || user.city) && 'il', !sporcu.sporcuNotu && 'not'].filter(Boolean);
+    if (eksik.length) l.push({ id: 'kart', ikon: 'sporcu', baslik: 'Sporcu kartın eksik', alt: `${eksik.join(', ')} ekle`, onem: 'bilgi',
+      hedef: { ekran: 'SporcuKart' } });
+    for (const v of videolar) {
+      const ad = v.title || v.baslik || 'Videon';
+      if (v.reviewStatus === 'approved') l.push({ id: 'v-' + v.id, ikon: 'onay', baslik: `"${ad}" onaylandı`, alt: 'Akışta ve kartında görünüyor', onem: 'tamam' });
+      else if (v.reviewStatus === 'rejected') l.push({ id: 'v-' + v.id, ikon: 'uyari', baslik: `"${ad}" yayınlanmadı`, alt: 'İnceleme sonucu: uygun bulunmadı', onem: 'uyari',
+        hedef: { ekran: 'MediaCenter' } });
+      else if (v.visibility === 'public') l.push({ id: 'v-' + v.id, ikon: 'bekle', baslik: `"${ad}" inceleniyor`, alt: 'Onaylanınca herkese görünür', onem: 'bilgi' });
+    }
+  }
+  const sira = { uyari: 0, bilgi: 1, tamam: 2 };
+  return l.sort((a, b) => sira[a.onem] - sira[b.onem]);
+}
+
+/** Aktivite: başkalarının yeni videoları; kendi videosu ve engellenenler çıkar. */
+export function aktiviteBildirimleri(kayitlar = [], { uid, engelliler = [] } = {}) {
+  return kayitlar
+    .filter((b) => b.tur === 'yeni_video' && b.sporcuUid !== uid && !engelliler.includes(b.sporcuUid))
+    .map((b) => ({ id: b.id, ikon: 'video', baslik: `${b.sporcuAdi || 'Bir sporcu'} yeni video paylaştı`, alt: b.videoBaslik || '',
+      ms: b.createdAt?.toMillis?.() ?? b.ms ?? 0 }))
+    .sort((a, b) => b.ms - a.ms);
+}

@@ -12,6 +12,7 @@ import { RIZALAR, SOZLESMELER } from '../../data/legalTexts';
 import { engellenenleriOku, engelKaldir } from '../../services/ModerasyonService';
 import { fotografSec, fotografYukle, fotografKaldir } from '../../services/FotografService';
 import { renk } from '../../theme';
+import { MaterialCommunityIcons as I } from '@expo/vector-icons';
 
 export default function ProfileSettingsScreen({ navigation, route }) {
   const uid  = route?.params?.uid  || '';
@@ -174,7 +175,7 @@ export default function ProfileSettingsScreen({ navigation, route }) {
         <TouchableOpacity onPress={() => navigation.goBack()} style={s.backBtn}>
           <Text style={s.backText}>‹</Text>
         </TouchableOpacity>
-        <Text style={s.title}>⚙️ Ayarlar</Text>
+        <Text style={s.title}><I name="cog" size={18} color={renk.metin} /> Ayarlar</Text>
         <View style={{ width: 36 }} />
       </View>
 
@@ -186,7 +187,7 @@ export default function ProfileSettingsScreen({ navigation, route }) {
           <View style={s.avatar}>
             {fotoUrl
               ? <Image source={{ uri: fotoUrl }} style={s.avatarFoto} />
-              : <Text style={s.avatarIcon}>🧑</Text>}
+              : <I name="account" size={36} color={renk.metinIkinci} />}
             {fotoYuzde !== null && (
               <View style={s.fotoOrtu}><Text style={s.fotoYuzdeYazi}>%{fotoYuzde}</Text></View>
             )}
@@ -257,10 +258,10 @@ export default function ProfileSettingsScreen({ navigation, route }) {
               kendisini ilgilendirmeyen "Kulüp İzleme Lisansı"nı görüyordu. */}
           {[
             SOZLESMELER[role]
-              ? { icon: '📄', title: SOZLESMELER[role].baslik,
+              ? { icon: 'file-document-outline', title: SOZLESMELER[role].baslik,
                   sub: `sürüm ${SOZLESMELER[role].surum} · onayladığın metin`,
                   type: role, color: '#1a4fff' }
-              : { icon: '📄', title: 'Sözleşme yok',
+              : { icon: 'file-document-outline', title: 'Sözleşme yok',
                   sub: 'Bu rol için sözleşme metni tanımlı değil',
                   type: role, color: '#4a6fa5' },
           ].map((item, i, arr) => (
@@ -270,7 +271,7 @@ export default function ProfileSettingsScreen({ navigation, route }) {
               onPress={() => navigation.navigate('ContractView', { uid, role, contractType: item.type })}
             >
               <View style={[s.contractIcon, { backgroundColor: item.color + '22' }]}>
-                <Text style={s.contractIconText}>{item.icon}</Text>
+                <I name={item.icon} size={18} color={item.color} />
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={s.contractTitle}>{item.title}</Text>
@@ -441,7 +442,6 @@ const s = StyleSheet.create({
   avatarFoto:    { width: '100%', height: '100%' },
   fotoOrtu:      { ...StyleSheet.absoluteFillObject, backgroundColor: renk.perde, justifyContent: 'center', alignItems: 'center' },
   fotoYuzdeYazi: { color: renk.metin, fontWeight: '800', fontSize: 13 },
-  avatarIcon:    { fontSize: 36 },
   changePhotoBtn:{ paddingHorizontal: 14, paddingVertical: 5, borderRadius: 8, borderWidth: 1, borderColor: '#1e2d4a' },
   changePhotoText:{ color: '#8ba8d4', fontSize: 11 },
 
@@ -453,7 +453,6 @@ const s = StyleSheet.create({
   contractRow:   { flexDirection: 'row', alignItems: 'center', padding: 12, gap: 10 },
   contractRowBorder:{ borderBottomWidth: 1, borderBottomColor: 'rgba(255,255,255,0.05)' },
   contractIcon:  { width: 36, height: 36, borderRadius: 10, justifyContent: 'center', alignItems: 'center' },
-  contractIconText:{ fontSize: 18 },
   contractTitle: { color: '#fff', fontSize: 13, fontWeight: '700' },
   rizaSatir:   { flexDirection: 'row', alignItems: 'center', paddingVertical: 14, paddingHorizontal: 14 },
   rizaSonuc:   { color: '#4a6fa5', fontSize: 10, lineHeight: 14, marginTop: 5, fontStyle: 'italic' },

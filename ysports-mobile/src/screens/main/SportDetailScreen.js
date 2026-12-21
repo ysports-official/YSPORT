@@ -4,6 +4,8 @@ import {
   StyleSheet, StatusBar, FlatList, Alert, ActivityIndicator, Linking,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { sporIkonu } from '../../theme/sporIkonu';
 import { collection, query, where, limit, getDocs } from 'firebase/firestore';
 import { db } from '../../services/FirebaseConfig';
 import { sporBul } from '../../data/sportsCatalog';
@@ -64,7 +66,7 @@ export default function SportDetailScreen({ route, navigation }) {
       <ScrollView contentContainerStyle={s.content}>
         {/* Hero */}
         <View style={s.hero}>
-          <Text style={s.heroIcon}>{sport.icon}</Text>
+          <View style={[s.heroIcon, { backgroundColor: color + '22' }]}><MaterialCommunityIcons name={sporIkonu(sport.name, sport.cat)} size={52} color={color} /></View>
           <Text style={s.heroName}>{sport.name}</Text>
           <View style={[s.catBadge, { backgroundColor: color + '22' }]}>
             <Text style={[s.catBadgeText, { color }]}>{sport.cat}</Text>
@@ -73,11 +75,11 @@ export default function SportDetailScreen({ route, navigation }) {
 
         {/* Federasyon Kartı */}
         <View style={s.section}>
-          <Text style={s.sectionTitle}>🏛️ Federasyon Bilgisi</Text>
+          <Text style={s.sectionTitle}>Federasyon Bilgisi</Text>
           <View style={s.card}>
-            <InfoRow icon="🏛️" label="Federasyon" value={fed.ad || 'Doğrulanmadı'} />
+            <InfoRow icon="bank" label="Federasyon" value={fed.ad || 'Doğrulanmadı'} />
             <InfoRow
-              icon="🌐"
+              icon="web"
               label="Web Sitesi"
               value={fed.web || '—'}
               onPress={fed.web ? () => Linking.openURL(`https://${fed.web}`) : undefined}
@@ -86,20 +88,20 @@ export default function SportDetailScreen({ route, navigation }) {
             {/* Kuruluş yılı ve lisanslı sporcu sayısı KALDIRILDI: kaynaksızdı,
                 uydurma rakamlardı. Doğrulanabilir kaynak bulununca geri gelir. */}
             <InfoRow
-              icon="🪪"
+              icon="card-account-details"
               label="Lisans Sorgulama"
               value="Spor Bilgi Sistemi"
               onPress={() => Linking.openURL('https://spor.gsb.gov.tr')}
               pressable
               last={!fed.not}
             />
-            {fed.not ? <InfoRow icon="ℹ️" label="Not" value={fed.not} last /> : null}
+            {fed.not ? <InfoRow icon="information-outline" label="Not" value={fed.not} last /> : null}
           </View>
         </View>
 
         {/* Bu Branştaki Sporcular */}
         <View style={s.section}>
-          <Text style={s.sectionTitle}>👤 Bu Branştaki Sporcular · SGD sırasıyla</Text>
+          <Text style={s.sectionTitle}>Bu Branştaki Sporcular · SGD sırasıyla</Text>
           {loading ? (
             <ActivityIndicator color="#1a4fff" style={{ marginTop: 20 }} />
           ) : sporcular.length === 0 ? (
@@ -111,7 +113,7 @@ export default function SportDetailScreen({ route, navigation }) {
               <View key={sp.id} style={s.sporcuRow}>
                 <Text style={s.sira}>{i + 1}</Text>
                 <View style={s.sporcuAvatar}>
-                  <Text style={{ fontSize: 16 }}>{sport.icon}</Text>
+                  <MaterialCommunityIcons name={sporIkonu(sport.name, sport.cat)} size={18} color={color} />
                 </View>
                 <View style={{ flex: 1 }}>
                   <Text style={s.sporcuName}>{sp.ad || sp.displayName || 'İsimsiz'}</Text>
@@ -142,7 +144,7 @@ export default function SportDetailScreen({ route, navigation }) {
           onPress={() => navigation.navigate('PerformansGiris', { sporId: sport.id })}
           activeOpacity={0.8}
         >
-          <Text style={[s.scoutBtnText, { color }]}>📊 Ölçüm Gir</Text>
+          <Text style={[s.scoutBtnText, { color }]}>Ölçüm Gir</Text>
         </TouchableOpacity>
 
         {/* Scout CTA */}
@@ -151,7 +153,7 @@ export default function SportDetailScreen({ route, navigation }) {
           onPress={() => navigation.navigate('Scout')}
           activeOpacity={0.8}
         >
-          <Text style={[s.scoutBtnText, { color }]}>🔍 Bu Branşı Scout Et</Text>
+          <Text style={[s.scoutBtnText, { color }]}>Bu Branşı Scout Et</Text>
         </TouchableOpacity>
       </ScrollView>
     </SafeAreaView>
@@ -161,7 +163,7 @@ export default function SportDetailScreen({ route, navigation }) {
 function InfoRow({ icon, label, value, onPress, pressable, last }) {
   const content = (
     <View style={[s.infoRow, last && { borderBottomWidth: 0 }]}>
-      <Text style={s.infoIcon}>{icon}</Text>
+      <MaterialCommunityIcons name={icon} size={20} color="#4a6fa5" style={s.infoIcon} />
       <View style={{ flex: 1 }}>
         <Text style={s.infoLabel}>{label}</Text>
         <Text style={[s.infoValue, pressable && { color: '#4a6fa5', textDecorationLine: 'underline' }]}>
@@ -182,7 +184,7 @@ const s = StyleSheet.create({
   backText:      { color: '#4a6fa5', fontSize: 14, fontWeight: '700' },
   content:       { paddingBottom: 40 },
   hero:          { alignItems: 'center', paddingVertical: 28, borderBottomWidth: 1, borderBottomColor: '#1e2d4a' },
-  heroIcon:      { fontSize: 64, marginBottom: 12 },
+  heroIcon:      { width: 96, height: 96, borderRadius: 48, alignItems: 'center', justifyContent: 'center', marginBottom: 12 },
   heroName:      { color: '#fff', fontSize: 24, fontWeight: '800', marginBottom: 10 },
   catBadge:      { paddingHorizontal: 14, paddingVertical: 5, borderRadius: 20 },
   catBadgeText:  { fontSize: 13, fontWeight: '700' },

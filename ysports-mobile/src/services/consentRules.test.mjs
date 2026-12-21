@@ -59,7 +59,10 @@ for (const rol of SOZLESMELI) {
 // federasyon 3 Eyl 2026'da bu listeden CIKTI: metni yazildi
 // (03_Federasyon_Isbirligi_Protokolu.md) ve ROLE_DOC'a baglandi.
 // Artik sozlesmesiz kalan tek rol admin olmali.
-assert.deepStrictEqual(SOZLESMESIZ.sort(), ['admin'],
+//   izleyici → yalniz izler, odeme/eslesme yok; KVKK aydinlatmayi onaylar.
+//   21 Ara 2026: ROLE_DOC'ta hic yoktu, build_legal.py bu yuzden duruyordu;
+//   uygulamadaki davranis (yalniz aydinlatma) degismeden tabloya yazildi.
+assert.deepStrictEqual(SOZLESMESIZ.sort(), ['admin', 'izleyici'],
   'Sozlesmesiz rol listesi degismis. Yeni bir rol sozlesmesiz kaldiysa SEBEBI '
   + 'build_legal.py ROLE_DOC icinde yazili olmali; federasyon metni yazildiysa '
   + 'bu liste guncellenmeli.');

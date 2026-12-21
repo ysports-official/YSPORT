@@ -6,6 +6,7 @@ import {
 } from 'react-native';
 import { getFirestore, doc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { getApp } from 'firebase/app';
+import { MaterialCommunityIcons as I } from '@expo/vector-icons';
 import { renk } from '../theme';
 import { signUp, ageFromBirthDate, authErrorMessage, MIN_AGE } from '../services/AuthService';
 import { fotografSec, fotografYukle } from '../services/FotografService';
@@ -152,11 +153,11 @@ export default function RegisterScreen({ navigation }) {
                 </View>
               </Field>
               {yas !== null && yas < MIN_AGE && (
-                <Text style={styles.warnBox}>⚠️ Y SPORTS {MIN_AGE} yaşından küçükler için uygun değildir.</Text>
+                <Text style={styles.warnBox}><I name="alert" size={14} color={renk.hata} /> Y SPORTS {MIN_AGE} yaşından küçükler için uygun değildir.</Text>
               )}
               {kucuk && yas >= MIN_AGE && (
                 <View style={styles.minorBox}>
-                  <Text style={styles.minorTitle}>👨‍👩‍👦  {yas} yaşındasın — veli onayı gerekiyor</Text>
+                  <Text style={styles.minorTitle}><I name="account-child" size={14} color={renk.metinIkinci} />  {yas} yaşındasın — veli onayı gerekiyor</Text>
                   <Text style={styles.minorText}>
                     Hesabın hemen açılır; velin onaylayana kadar kartın sponsorlara görünmez.
                     Sponsor parası velinin hesabına yatar.
@@ -198,7 +199,7 @@ export default function RegisterScreen({ navigation }) {
                   <TextInput style={styles.inp} placeholder="Kulüp adı" placeholderTextColor="#4a6fa5" value={kulup} onChangeText={setKulup} />
                 )}
                 <TouchableOpacity style={styles.checkRow} onPress={() => setKulupYok(!kulupYok)}>
-                  <View style={[styles.checkbox, kulupYok && styles.checkboxOn]}>{kulupYok && <Text style={styles.checkMark}>✓</Text>}</View>
+                  <View style={[styles.checkbox, kulupYok && styles.checkboxOn]}>{kulupYok && <I name="check" size={13} color={renk.metin} />}</View>
                   <Text style={styles.checkLabel}>Kulübüm yok</Text>
                 </TouchableOpacity>
               </Field>
@@ -218,11 +219,11 @@ export default function RegisterScreen({ navigation }) {
               </TouchableOpacity>
               <Text style={styles.minorText}>Sosyal medya hesaplarını ve tanıtım videonu kayıttan sonra "Sporcu Kartım" ekranından eklersin.</Text>
               <TouchableOpacity style={styles.checkRow} onPress={() => setKvkkOnay(!kvkkOnay)}>
-                <View style={[styles.checkbox, kvkkOnay && styles.checkboxOn]}>{kvkkOnay && <Text style={styles.checkMark}>✓</Text>}</View>
+                <View style={[styles.checkbox, kvkkOnay && styles.checkboxOn]}>{kvkkOnay && <I name="check" size={13} color={renk.metin} />}</View>
                 <Text style={styles.checkLabel}><Text style={styles.belgeLink} onPress={() => setBelge(BELGELER.aydinlatma)}>KVKK Aydınlatma Metni</Text>'ni okudum, kabul ediyorum.</Text>
               </TouchableOpacity>
               <TouchableOpacity style={styles.checkRow} onPress={() => setKosullarOnay(!kosullarOnay)}>
-                <View style={[styles.checkbox, kosullarOnay && styles.checkboxOn]}>{kosullarOnay && <Text style={styles.checkMark}>✓</Text>}</View>
+                <View style={[styles.checkbox, kosullarOnay && styles.checkboxOn]}>{kosullarOnay && <I name="check" size={13} color={renk.metin} />}</View>
                 <Text style={styles.checkLabel}><Text style={styles.belgeLink} onPress={() => setBelge(SOZLESMELER.sporcu)}>Sporcu Sözleşmesi</Text>'ni kabul ediyorum.</Text>
               </TouchableOpacity>
               {saving ? (

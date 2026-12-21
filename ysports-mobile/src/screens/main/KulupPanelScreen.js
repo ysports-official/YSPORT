@@ -12,6 +12,7 @@ import {
   serverTimestamp,
 } from 'firebase/firestore';
 import { getApp } from 'firebase/app';
+import { MaterialCommunityIcons as I } from '@expo/vector-icons';
 
 // ponytail: lazy getter — avoids module-level getApp() before Firebase init
 const db = () => getFirestore(getApp());
@@ -214,7 +215,7 @@ export default function KulupPanelScreen({ navigation, route }) {
       )
     );
     setSaving(false);
-    Alert.alert('✓', 'Takvim kaydedildi');
+    Alert.alert('Kaydedildi', 'Takvim kaydedildi');
   };
 
   if (loading) {
@@ -233,7 +234,7 @@ export default function KulupPanelScreen({ navigation, route }) {
 
         {/* ── 1. Header ── */}
         <Card style={s.headerCard}>
-          <Text style={s.logo}>🏟️</Text>
+          <I name="stadium" size={56} color={C.sec} style={s.logo} />
           {editMode ? (
             <>
               <Input
@@ -254,7 +255,7 @@ export default function KulupPanelScreen({ navigation, route }) {
               <Btn label="Düzenle" onPress={() => setEditMode(true)} color={C.sec} style={s.editBtn} />
             </>
           )}
-          {saved && <Text style={s.savedMsg}>✓ Kaydedildi</Text>}
+          {saved && <Text style={s.savedMsg}><I name="check" size={14} color={C.green} /> Kaydedildi</Text>}
         </Card>
 
         {/* ── 2. Özet İstatistikler ── */}
@@ -352,7 +353,7 @@ export default function KulupPanelScreen({ navigation, route }) {
             onPress={saveKulup}
             style={{ marginTop: 4 }}
           />
-          {saved && <Text style={s.savedMsg}>✓ Kaydedildi</Text>}
+          {saved && <Text style={s.savedMsg}><I name="check" size={14} color={C.green} /> Kaydedildi</Text>}
         </Card>
       </ScrollView>
 
@@ -434,7 +435,7 @@ const s = StyleSheet.create({
   scroll:      { padding: 16 },
   card:        { backgroundColor: C.card, borderRadius: 12, borderWidth: 1, borderColor: C.border, padding: 14, marginBottom: 12 },
   headerCard:  { alignItems: 'center', marginBottom: 16 },
-  logo:        { fontSize: 56, marginBottom: 8 },
+  logo:        { marginBottom: 8 },
   kulupAdi:    { fontSize: 22, fontWeight: '800', color: C.white, textAlign: 'center' },
   kulupMeta:   { fontSize: 13, color: C.sec, marginTop: 4, marginBottom: 10 },
   editBtn:     { paddingHorizontal: 24, paddingVertical: 6 },

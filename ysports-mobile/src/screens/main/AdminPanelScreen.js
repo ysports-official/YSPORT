@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { renk } from '../../theme';
+import { MaterialCommunityIcons as I } from '@expo/vector-icons';
 import {
   View, Text, ScrollView, TouchableOpacity, StyleSheet,
   StatusBar, ActivityIndicator, Alert, Linking,
@@ -115,7 +116,7 @@ export default function AdminPanelScreen({ navigation }) {
     return (
       <SafeAreaView style={s.safe}>
         <View style={s.center}>
-          <Text style={s.redIcon}>🔒</Text>
+          <I name="lock" size={40} color={renk.hata} style={s.redIcon} />
           <Text style={s.errTitle}>Yönetici yetkisi yok</Text>
           <Text style={s.errText}>
             Bu hesap yönetici olarak tanımlı değil. Yetki Firestore'daki
@@ -133,7 +134,7 @@ export default function AdminPanelScreen({ navigation }) {
     <SafeAreaView style={s.safe}>
       <StatusBar barStyle="light-content" backgroundColor={C.bg} />
       <View style={s.topbar}>
-        <Text style={s.header}>🛠️ Yönetici Paneli</Text>
+        <Text style={s.header}><I name="wrench" size={18} color={renk.metin} /> Yönetici Paneli</Text>
         <Text style={s.sub}>{videolar.length + gonderiler.length} inceleme bekliyor</Text>
       </View>
 
@@ -141,7 +142,7 @@ export default function AdminPanelScreen({ navigation }) {
         {/* Test hızlandırıcı — yalnızca test kanalında görünür */}
         {gezginAcikMi() && (
           <TouchableOpacity style={s.gezginBtn} onPress={() => navigation.navigate('PanelGezgini')}>
-            <Text style={s.gezginText}>🧭 Panel Gezgini — tüm panellere tek ekrandan</Text>
+            <Text style={s.gezginText}><I name="compass-outline" size={14} color={renk.metinIkinci} /> Panel Gezgini — tüm panellere tek ekrandan</Text>
           </TouchableOpacity>
         )}
 
@@ -169,7 +170,7 @@ export default function AdminPanelScreen({ navigation }) {
                   finally { setIslem(null); }
                 }}
               >
-                <Text style={[s.btnText, { color: renk.basari }]}>Onayla ✓</Text>
+                <Text style={[s.btnText, { color: renk.basari }]}>Onayla</Text>
               </TouchableOpacity>
             </View>
           </View>
@@ -177,7 +178,7 @@ export default function AdminPanelScreen({ navigation }) {
 
         <Text style={[s.sectionTitle, { marginTop: 28 }]}>VİDEO ONAYI</Text>
         <Text style={s.sectionSub}>
-          Onaylanan videolar Keşfet'te "ONAYLANDI ✓" rozetiyle görünür.
+          Onaylanan videolar Keşfet'te "ONAYLANDI" rozetiyle görünür.
           Reddedilenler akışta kalır ama rozet almaz — sporcunun içeriğini
           silmiyoruz, yalnızca onaylamıyoruz.
         </Text>
@@ -239,7 +240,7 @@ export default function AdminPanelScreen({ navigation }) {
             <Text style={s.kartMeta}>{fmtDate(g.createdAt)}</Text>
 
             <TouchableOpacity onPress={() => Linking.openURL(g.url)}>
-              <Text style={s.izle} numberOfLines={2}>🔗 {g.url}</Text>
+              <Text style={s.izle} numberOfLines={2}><I name="link-variant" size={12} color={renk.metinIkinci} /> {g.url}</Text>
             </TouchableOpacity>
 
             <View style={s.butonlar}>
@@ -290,7 +291,7 @@ const s = StyleSheet.create({
   btn:         { flex: 1, borderWidth: 1, borderRadius: 10, paddingVertical: 10, alignItems: 'center' },
   btnText:     { fontSize: 12, fontWeight: '800' },
 
-  redIcon:     { fontSize: 40, marginBottom: 12 },
+  redIcon:     { marginBottom: 12 },
   errTitle:    { color: C.text, fontSize: 15, fontWeight: '800', marginBottom: 8 },
   errText:     { color: C.dim, fontSize: 11, lineHeight: 17, textAlign: 'center', marginBottom: 16 },
   retry:       { borderWidth: 1, borderColor: C.accent, borderRadius: 10, paddingHorizontal: 20, paddingVertical: 9 },

@@ -298,10 +298,10 @@ export default function FederasyonPanelScreen({ navigation, route }) {
         {/* Sporcu Yönetimi */}
         <SectionTitle>Sporcu Yönetimi</SectionTitle>
         <View style={s.card}>
-          <TouchableOpacity activeOpacity={0.85} style={s.btnPrimary} onPress={sporcuListesiGor}>
+          <TouchableOpacity activeOpacity={0.85} style={s.btnPrimary} onPress={() => navigation.navigate('SporcuListesi')}>
             <Text style={s.btnText}>Sporcu Listesi Gör</Text>
           </TouchableOpacity>
-          <TouchableOpacity activeOpacity={0.85} style={[s.btnPrimary, s.btnPurple, s.mt8]} onPress={onaylariGor}>
+          <TouchableOpacity activeOpacity={0.85} style={[s.btnPrimary, s.btnPurple, s.mt8]} onPress={() => navigation.navigate('SporcuListesi', { filtre: 'bekliyor' })}>
             <Text style={s.btnText}>Yeni Sporcu Onayla</Text>
           </TouchableOpacity>
           <TouchableOpacity activeOpacity={0.85} style={[s.btnPrimary, s.btnGold, s.mt8]} onPress={() => setLisansModal(true)}>
@@ -337,11 +337,13 @@ export default function FederasyonPanelScreen({ navigation, route }) {
         <SectionTitle>Raporlar</SectionTitle>
         <View style={s.card}>
           <TouchableOpacity activeOpacity={0.85} style={[s.btnPrimary, s.btnGold]}
-            onPress={() => Alert.alert('Rapor', 'PDF raporu hazırlanıyor...')}>
+            // 21 Ara 2026: eskiden "PDF raporu hazırlanıyor..." diyordu ama hiçbir rapor
+            // üretilmiyordu — kullanıcı bekleyip duruyordu. Özellik yok; dürüstçe söylenir.
+            onPress={() => Alert.alert('Aylık rapor', 'Aylık rapor henüz hazır değil. Şimdilik sporcu listesini kullanabilirsin.')}>
             <Text style={s.btnText}>Aylık Rapor İndir</Text>
           </TouchableOpacity>
           <TouchableOpacity activeOpacity={0.85} style={[s.btnPrimary, s.btnPurple, s.mt8]}
-            onPress={() => Alert.alert('AI Analiz', 'Performans analizi yakında aktif olacak.')}>
+            onPress={() => Alert.alert('Performans analizi', 'Bu özellik henüz yok. Sporcu performansı yalnız sporcunun kendi geçmişiyle karşılaştırılır; sporcular arası tahmin yapılmaz.')}>
             <Text style={s.btnText}>Performans Analizi</Text>
           </TouchableOpacity>
         </View>

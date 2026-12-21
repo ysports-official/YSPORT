@@ -47,6 +47,9 @@ export const IKONLAR = {
   performans:  'chart-bar',
   bildirim:    'bell',
   kilit:       'lock',
+  bekle:       'clock-outline',
+  kapat:       'close',
+  dogrulanmis: 'check-decagram',
   uyari:       'alert-circle',
   onay:        'check-circle',
   geriDon:     'chevron-left',
@@ -57,7 +60,17 @@ export const IKONLAR = {
   engel:       'account-cancel',    // kullanıcıyı engelle
   engelKaldir: 'account-check',     // engeli geri al
   sil:         'delete-forever',    // hesap silme
-  dahaFazla:   'dots-vertical',     // kart üstü eylem menüsü
+  dahaFazla:   'dots-vertical',
+  banaOzel:    'account-circle',    // alt sekme: kişisel alan
+  cikis:       'logout',
+  yardim:      'help-circle-outline',
+  guvenlik:    'shield-check',
+  liste:       'format-list-bulleted',
+  kaydet:      'heart-outline',     // sponsor: sporcuyu kaydet
+  kaydedildi:  'heart',     // kart üstü eylem menüsü
+  menu:        'menu',
+  ekle:        'plus',
+  oynat:       'play',
 };
 
 /**

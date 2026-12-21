@@ -7,20 +7,23 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { getFirestore, doc, setDoc } from 'firebase/firestore';
 import { getApp } from 'firebase/app';
+import { MaterialCommunityIcons as I } from '@expo/vector-icons';
+import { sporIkonu } from '../../theme/sporIkonu';
+import { renk } from '../../theme';
 
 const SPORTS = [
-  { value: 'Futbol',     label: '⚽ Futbol' },
-  { value: 'Basketbol',  label: '🏀 Basketbol' },
-  { value: 'Halter',     label: '🏋️ Halter' },
-  { value: 'Okçuluk',    label: '🏹 Okçuluk' },
-  { value: 'Yüzme',      label: '🏊 Yüzme' },
-  { value: 'E-Spor',     label: '🎮 E-Spor' },
-  { value: 'Karate',     label: '🥋 Karate' },
-  { value: 'Jimnastik',  label: '🤸 Jimnastik' },
-  { value: 'Atletizm',   label: '🏃 Atletizm' },
-  { value: 'Boks',       label: '🥊 Boks' },
-  { value: 'Voleybol',   label: '🏐 Voleybol' },
-  { value: 'Diğer',      label: '🌟 Diğer Branşlar...' },
+  { value: 'Futbol',     label: 'Futbol' },
+  { value: 'Basketbol',  label: 'Basketbol' },
+  { value: 'Halter',     label: 'Halter' },
+  { value: 'Okçuluk',    label: 'Okçuluk' },
+  { value: 'Yüzme',      label: 'Yüzme' },
+  { value: 'E-Spor',     label: 'E-Spor' },
+  { value: 'Karate',     label: 'Karate' },
+  { value: 'Jimnastik',  label: 'Jimnastik' },
+  { value: 'Atletizm',   label: 'Atletizm' },
+  { value: 'Boks',       label: 'Boks' },
+  { value: 'Voleybol',   label: 'Voleybol' },
+  { value: 'Diğer',      label: 'Diğer Branşlar...' },
 ];
 
 const SPORT_FIELDS = {
@@ -81,7 +84,7 @@ export default function OnboardingScreen({ navigation, route }) {
 
         {/* Hero */}
         <View style={s.hero}>
-          <Text style={s.heroEmoji}>🚀</Text>
+          <I name="rocket-launch" size={40} color={renk.metin} style={s.heroEmoji} />
           <Text style={s.heroTitle}>Profilini Tamamla</Text>
           <Text style={s.heroSub}>
             Y SPORTS dünyasına hoş geldin! Seni daha iyi eşleştirmemiz için branşını ve atletik özelliklerini bilmemiz gerekiyor.
@@ -95,7 +98,8 @@ export default function OnboardingScreen({ navigation, route }) {
           onPress={() => setShowPicker(!showPicker)}
         >
           <Text style={[s.pickerText, !selectedSport && { color: '#2a3a5a' }]}>
-            {selectedSport
+            {selectedSport ? <I name={sporIkonu(selectedSport)} size={16} color={renk.metin} /> : null}
+            {selectedSport ? ' ' : ''}{selectedSport
               ? SPORTS.find(x => x.value === selectedSport)?.label || selectedSport
               : 'Seçiniz...'}
           </Text>
@@ -110,7 +114,7 @@ export default function OnboardingScreen({ navigation, route }) {
                 style={[s.dropdownItem, selectedSport === sp.value && s.dropdownItemActive]}
                 onPress={() => { setSelectedSport(sp.value); setShowPicker(false); setFieldValues({}); }}
               >
-                <Text style={[s.dropdownText, selectedSport === sp.value && { color: '#fff' }]}>{sp.label}</Text>
+                <Text style={[s.dropdownText, selectedSport === sp.value && { color: '#fff' }]}><I name={sporIkonu(sp.value)} size={16} color={selectedSport === sp.value ? renk.metin : renk.metinIkinci} /> {sp.label}</Text>
               </TouchableOpacity>
             ))}
           </View>
@@ -141,7 +145,7 @@ export default function OnboardingScreen({ navigation, route }) {
             <TouchableOpacity style={s.submitBtn} onPress={complete} disabled={saving}>
               {saving
                 ? <ActivityIndicator color="#fff" />
-                : <Text style={s.submitBtnText}>Sisteme Giriş Yap 🚀</Text>}
+                : <Text style={s.submitBtnText}>Sisteme Giriş Yap</Text>}
             </TouchableOpacity>
           </View>
         )}
@@ -150,7 +154,7 @@ export default function OnboardingScreen({ navigation, route }) {
           <TouchableOpacity style={s.submitBtn} onPress={complete} disabled={saving}>
             {saving
               ? <ActivityIndicator color="#fff" />
-              : <Text style={s.submitBtnText}>Sisteme Giriş Yap 🚀</Text>}
+              : <Text style={s.submitBtnText}>Sisteme Giriş Yap</Text>}
           </TouchableOpacity>
         )}
 
@@ -164,7 +168,7 @@ const s = StyleSheet.create({
   scroll:         { padding: 16, paddingBottom: 60 },
 
   hero:           { alignItems: 'center', paddingVertical: 24 },
-  heroEmoji:      { fontSize: 40, marginBottom: 12 },
+  heroEmoji:      { marginBottom: 12 },
   heroTitle:      { color: '#fff', fontSize: 22, fontWeight: '800', marginBottom: 6 },
   heroSub:        { color: '#8ba8d4', fontSize: 11, textAlign: 'center', lineHeight: 16, paddingHorizontal: 16 },
 

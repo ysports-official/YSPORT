@@ -13,6 +13,8 @@ import {
   ActivityIndicator, Alert, StatusBar,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { MaterialCommunityIcons as I } from '@expo/vector-icons';
+import { renk } from '../theme';
 import { doc, onSnapshot, getDoc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { db } from '../services/FirebaseConfig';
 import { signOut, onayJetonunuYenile } from '../services/AuthService';
@@ -106,7 +108,7 @@ export default function ConsentPendingScreen({ route, navigation }) {
       <StatusBar barStyle="light-content" backgroundColor="#090b11" />
       <ScrollView contentContainerStyle={s.scroll}>
 
-        <Text style={s.emoji}>👨‍👩‍👦</Text>
+        <I name="account-child" size={52} color={renk.metinIkinci} style={s.emoji} />
         <Text style={s.title}>Veli onayı bekleniyor</Text>
         <Text style={s.sub}>
           Merhaba {profileParam.fullName || 'sporcu'}! Hesabın oluşturuldu, ama 18 yaşından
@@ -208,7 +210,7 @@ const s = StyleSheet.create({
   safe:   { flex: 1, backgroundColor: '#090b11' },
   scroll: { padding: 24, paddingBottom: 48 },
 
-  emoji: { fontSize: 52, textAlign: 'center', marginTop: 20, marginBottom: 12 },
+  emoji: { alignSelf: 'center', marginTop: 20, marginBottom: 12 },
   title: { color: '#fff', fontSize: 24, fontWeight: '900', textAlign: 'center', marginBottom: 10 },
   sub:   { color: '#8ba8d4', fontSize: 14, textAlign: 'center', lineHeight: 21, marginBottom: 24 },
 

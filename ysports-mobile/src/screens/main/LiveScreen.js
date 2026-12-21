@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet, StatusBar, Animated, Alert, ActivityIndicator } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { MaterialCommunityIcons as I } from '@expo/vector-icons';
+import { sporIkonu } from '../../theme/sporIkonu';
 import { collection, query, where, onSnapshot } from 'firebase/firestore';
 import { db } from '../../services/FirebaseConfig';
 
@@ -13,16 +15,12 @@ import { db } from '../../services/FirebaseConfig';
  *
  * Maç yoksa UYDURMA MAÇ GÖSTERİLMEZ; dürüst boş durum gösterilir.
  *
- * ⚠️ 3 Ağu 2026 DÜZELTMESİ: ilk taşımada yanlışlıkla 'matches' koleksiyonu
+ * DİKKAT 3 Ağu 2026 DÜZELTMESİ: ilk taşımada yanlışlıkla 'matches' koleksiyonu
  * kullanılmıştı. Y SPORTS'ta 'matches' CANLI MAÇ değil, ScoutFeed'in yazdığı
  * SCOUT↔SPORCU EŞLEŞMESİ demek (scoutId/athleteId/status:'pending'). Bu ekran
  * onları sorguluyor olacaktı — hem yanlış veri hem de scoutların özel
  * eşleşme kayıtlarının herkese sorgulanması. Doğru koleksiyon: 'liveEvents'.
  */
-const SPORT_EMOJI = {
-  Boks: '🥊', Futbol: '⚽', Basketbol: '🏀', Voleybol: '🏐',
-  Atletizm: '🏃', Yüzme: '🏊', Güreş: '🤼', Karate: '🥋',
-};
 const SPORT_COLOR = ['#e84545', '#00b97a', '#1a4fff', '#8b2fff', '#c9a227'];
 
 export default function LiveScreen() {
@@ -62,7 +60,6 @@ export default function LiveScreen() {
             away_team: v.awayTeam || v.away_team || '',
             score: v.score || '-',
             time_info: v.timeInfo || v.time_info || '',
-            sport_emoji: SPORT_EMOJI[v.sport] || '🏅',
             color: SPORT_COLOR[i % SPORT_COLOR.length],
           };
         });
@@ -106,41 +103,41 @@ export default function LiveScreen() {
       <View style={s.topbar}>
         <Animated.View style={[s.liveDot, { opacity: dot }]} />
         <Text style={s.title}>CANLI YAYINLAR</Text>
-        <View style={s.realtimeBadge}><Text style={s.realtimeText}>🔄 Canlı</Text></View>
+        <View style={s.realtimeBadge}><Text style={s.realtimeText}>Canlı</Text></View>
         <Text style={s.liveCount}>{live.length} canlı</Text>
       </View>
 
       <ScrollView contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
         {live.length > 0 && (
           <>
-            <Text style={s.sectionTitle}>🔴 DEVAM EDEN</Text>
+            <Text style={s.sectionTitle}>DEVAM EDEN</Text>
             {live.map(e => <EventCard key={e.id} event={e} />)}
           </>
         )}
 
         {upcoming.length > 0 && (
           <>
-            <Text style={s.sectionTitle}>🕐 YAKLAŞAN</Text>
+            <Text style={s.sectionTitle}>YAKLAŞAN</Text>
             {upcoming.map(e => <EventCard key={e.id} event={e} />)}
           </>
         )}
 
         {err ? (
           <View style={s.emptyBox}>
-            <Text style={s.emptyIcon}>⚠️</Text>
+            <I name="alert-circle-outline" size={48} color="#4a6fa5" style={s.emptyIcon} />
             <Text style={s.emptyTitle}>Yüklenemedi</Text>
             <Text style={s.emptySub}>{err}</Text>
           </View>
         ) : events.length === 0 ? (
           <View style={s.emptyBox}>
-            <Text style={s.emptyIcon}>📡</Text>
+            <I name="access-point" size={48} color="#4a6fa5" style={s.emptyIcon} />
             <Text style={s.emptyTitle}>Şu an aktif maç yok</Text>
             <Text style={s.emptySub}>Maç başladığında otomatik güncellenecek</Text>
           </View>
         ) : null}
 
         <View style={s.comingSoon}>
-          <Text style={s.csIcon}>📡</Text>
+          <I name="broadcast" size={32} color="#4a6fa5" style={s.csIcon} />
           <Text style={s.csTitle}>Canlı Yayın Geliyor</Text>
           <Text style={s.csSub}>Gerçek zamanlı maç akışı yakında aktif olacak</Text>
         </View>
@@ -156,14 +153,14 @@ function EventCard({ event: e }) {
       activeOpacity={0.8}
       onPress={() => Alert.alert(
         `${e.home_team}  vs  ${e.away_team}`,
-        `Skor: ${e.score}\n${e.status === 'live' ? '🔴 Canlı — ' + e.time_info : '🕐 Başlangıç: ' + e.time_info}\n\nGerçek zamanlı maç akışı yakında aktif olacak.`,
+        `Skor: ${e.score}\n${e.status === 'live' ? 'Canlı — ' + e.time_info : 'Başlangıç: ' + e.time_info}\n\nGerçek zamanlı maç akışı yakında aktif olacak.`,
         [{ text: 'Tamam' }]
       )}
     >
       <View style={s.cardTop}>
-        <Text style={s.sportIcon}>{e.sport_emoji || '🏅'}</Text>
+        <I name={sporIkonu(e.sport)} size={22} color={e.color || '#4a6fa5'} />
         {e.status === 'live' ? (
-          <View style={s.liveBadge}><Text style={s.liveBadgeText}>🔴 CANLI</Text></View>
+          <View style={s.liveBadge}><Text style={s.liveBadgeText}>● CANLI</Text></View>
         ) : (
           <Text style={[s.minText, { color: '#4a6fa5' }]}>{e.time_info}</Text>
         )}

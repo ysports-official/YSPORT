@@ -30,6 +30,7 @@ export default function SporcuKartScreen({ route, navigation }) {
   const [duzenle, setDuzenle] = useState(false);
   const [taslak, setTaslak] = useState({});
   const [mesgul, setMesgul] = useState(false);
+  const [not, setNot] = useState(null);   // null: kayıttaki not düzenlenmiyor
 
   useEffect(() => {
     if (!uid) { setK({}); return undefined; }
@@ -72,6 +73,13 @@ export default function SporcuKartScreen({ route, navigation }) {
     } catch (e) { Alert.alert('Kaydedilemedi', e.message); }
   };
 
+  const notKaydet = async () => {
+    try {
+      await setDoc(doc(db, 'sporcular', uid), { sporcuNotu: (not || '').trim().slice(0, 1000), updatedAt: serverTimestamp() }, { merge: true });
+      setNot(null);
+    } catch (e) { Alert.alert('Kaydedilemedi', e.message); }
+  };
+
   const paylas = () => Share.share({ message: `${ad} — Y SPORTS kartı: ${kartLinki(ad, uid)}` });
 
   return (
@@ -111,6 +119,20 @@ export default function SporcuKartScreen({ route, navigation }) {
           <TouchableOpacity style={[st.video, st.fotoBos]} onPress={() => navigation.navigate('MediaCenter', { uid, role: 'sporcu' })}>
             <Text style={st.link}>+ 1 tanıtım videosu yükle (en fazla 60 sn)</Text>
           </TouchableOpacity>
+        )}
+
+        <View style={st.satir}>
+          <Text style={st.bolum}>Sponsorlara notun</Text>
+          <TouchableOpacity onPress={() => (not === null ? setNot(k.sporcuNotu || '') : notKaydet())}>
+            <Text style={st.link}>{not === null ? 'Düzenle' : 'Kaydet'}</Text>
+          </TouchableOpacity>
+        </View>
+        {not === null ? (
+          <Text style={k.sporcuNotu ? st.alt : st.solgun}>{k.sporcuNotu || 'Hedeflerini, başarılarını, neden sponsor aradığını yaz. Sağlık bilgisi yazma.'}</Text>
+        ) : (
+          <TextInput style={[st.inp, { minHeight: 90, textAlignVertical: 'top' }]} multiline maxLength={1000}
+            placeholder="En fazla 1000 karakter" placeholderTextColor={renk.metinSolgun}
+            value={not} onChangeText={setNot} />
         )}
 
         <View style={st.satir}>

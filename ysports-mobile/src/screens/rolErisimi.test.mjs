@@ -45,6 +45,10 @@ for (const rol of roller) {
     if (!/izleyici:\s*\['Kesfet'/.test(navigator)) kapisiz.push(rol);
     continue;
   }
+  if (rol === 'sponsor') {                              // kendi ekranı Piyasa sekmesi
+    if (!/sponsor:\s*\['Market'/.test(navigator)) kapisiz.push(rol);
+    continue;
+  }
   if (rol === 'admin') {
     if (!/role === 'admin'/.test(anaSayfa)) kapisiz.push(rol);
     continue;
@@ -57,6 +61,35 @@ assert.deepStrictEqual(
   + 'HomeScreen icindeki KURUM_PANELLERI tablosuna giris eklenmeli. '
   + 'Panel Gezgini SAYILMAZ: o yalnizca yoneticiye ve preview kanalina acik bir test aracidir.',
 );
+
+/* ── 2b. Her rolün "Bana Özel" sekmesi olmalı ─────────────────────── */
+// Çıkış, sözleşme ve hesap silme her rolde AYNI yerde (21 Ara 2026).
+// Yeni rol eklenip bu sekme unutulursa o rol çıkış yapamaz / hesabını silemez.
+for (const rol of roller) {
+  const m = navigator.match(new RegExp(`\\b${rol}:\\s*\\[([^\\]]*)\\]`));
+  assert.ok(m, `ROL_SEKMELERI icinde '${rol}' yok`);
+  assert.ok(/'BanaOzel'\s*$/.test(m[1].trim()), `'${rol}' rolunun son sekmesi 'BanaOzel' degil: [${m[1]}]`);
+}
+assert.ok(/Tab\.Screen\s+name="BanaOzel"/.test(navigator), 'BanaOzel sekmesi navigatorde kayitli degil');
+
+/* ── 2c. Bana Özel satırları kayıtlı ekrana gitmeli ───────────────── */
+// Satırın `ekran`ı BanaOzelStack'te, `sekme`si Tab'da kayıtlı değilse dokununca
+// uygulama hata verir. Kayıt listesi MainScreen'deki BanaOzelStack fonksiyonundan okunur.
+const banaOzel = oku('main/BanaOzelScreen.js');
+const yigin = navigator.slice(navigator.indexOf('function BanaOzelStack'), navigator.indexOf('// ─── Sekme ikonu'));
+const yiginEkran = new Set([...yigin.matchAll(/name="([A-Za-z]+)"/g)].map((m) => m[1]));
+const sekmeler = new Set([...navigator.matchAll(/Tab\.Screen\s+name="([A-Za-z]+)"/g)].map((m) => m[1]));
+const tablo = banaOzel.slice(banaOzel.indexOf('const KURUM ='), banaOzel.indexOf('const KURUM_KOLEKSIYONU'));
+for (const m of tablo.matchAll(/\{[^{}]*baslik: '([^']+)'[^{}]*\}/g)) {
+  const satir = m[0];
+  const sekme = satir.match(/sekme: '([A-Za-z]+)'/)?.[1];
+  const ekran = satir.match(/ekran(?:: '|: panel)([A-Za-z]*)/)?.[1];
+  if (sekme) assert.ok(sekmeler.has(sekme), `Bana Ozel '${m[1]}': '${sekme}' sekmesi yok`);
+  else if (ekran) assert.ok(yiginEkran.has(ekran), `Bana Ozel '${m[1]}': '${ekran}' BanaOzelStack'te kayitli degil`);
+}
+for (const e of ['KulupPanel', 'FederasyonPanel', 'IlTemsilcisiPanel', 'ProfileSettings', 'ContractView', 'HesapSil', 'SporcuListesi', 'Paketler', 'SozlesmeImza']) {
+  assert.ok(yiginEkran.has(e), `BanaOzelStack'te '${e}' kayitli degil`);
+}
 
 /* ── 3. Gösterilen ekran navigatörde GERÇEKTEN kayıtlı olmalı ───── */
 // Kayıtsız bir ekrana navigate etmek çalışma anında hata verir; kullanıcı

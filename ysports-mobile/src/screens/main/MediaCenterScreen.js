@@ -4,6 +4,8 @@ import {
   StyleSheet, StatusBar, Alert, ActivityIndicator, Linking,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { MaterialCommunityIcons as I } from '@expo/vector-icons';
+import { renk as tema } from '../../theme';
 import { pickVideo, uploadVideo, watchVideos } from '../../services/VideoService';
 import { gonderiBildir, gonderileriIzle } from '../../services/SocialService';
 import { PLATFORM_ADI } from '../../services/sosyalRules';
@@ -86,7 +88,7 @@ export default function MediaCenterScreen({ navigation, route }) {
         <TouchableOpacity onPress={() => navigation.goBack()} style={s.backBtn}>
           <Text style={s.backText}>‹</Text>
         </TouchableOpacity>
-        <Text style={s.title}>🎬 Medya Merkezi</Text>
+        <Text style={s.title}><I name="movie-open" size={18} color={tema.metin} /> Medya Merkezi</Text>
         <View style={{ width: 36 }} />
       </View>
 
@@ -94,7 +96,7 @@ export default function MediaCenterScreen({ navigation, route }) {
 
         {/* Yükleme kuralları — AI analizi henüz yok, sahte sonuç gösterilmiyor */}
         <View style={s.scanWidget}>
-          <Text style={s.scanLabel}>📋 Taahhüt Videosu Kuralları</Text>
+          <Text style={s.scanLabel}><I name="clipboard-text-outline" size={14} color={tema.mor} /> Taahhüt Videosu Kuralları</Text>
           <Text style={s.scanIdle}>
             En az 15 saniye · en fazla 200 MB · yüklenen videolar incelemeden sonra onaylanır.
           </Text>
@@ -145,16 +147,16 @@ export default function MediaCenterScreen({ navigation, route }) {
             }}
           >
             <View style={s.videoThumb}>
-              <Text style={s.videoThumbIcon}>🎬</Text>
+              <I name="movie-open" size={40} color={tema.metinIkinci} />
               <Text style={s.videoDuration}>{fmtDuration(v.durationSec)}</Text>
               <View style={[s.approvedBadge, v.reviewStatus !== 'approved' && s.pendingBadge]}>
                 <Text style={s.approvedText}>
-                  {v.reviewStatus === 'approved' ? 'ONAYLANDI ✓' : 'İNCELEMEDE'}
+                  {v.reviewStatus === 'approved' ? 'ONAYLANDI' : 'İNCELEMEDE'}
                 </Text>
               </View>
               {v.visibility === 'restricted' && (
                 <View style={s.restrictedBadge}>
-                  <Text style={s.approvedText}>🔒 GİZLİ</Text>
+                  <Text style={s.approvedText}><I name="lock" size={10} color={tema.metin} /> GİZLİ</Text>
                 </View>
               )}
             </View>
@@ -171,7 +173,7 @@ export default function MediaCenterScreen({ navigation, route }) {
         <View style={s.socialCard}>
           <View style={s.socialHeader}>
             <View style={s.socialTitleRow}>
-              <Text style={s.socialIcon}>📱</Text>
+              <I name="cellphone" size={16} color={tema.metin} style={s.socialIcon} />
               <Text style={s.socialTitle}>Sosyal Medya Gönderisi Bildir</Text>
             </View>
             <View style={s.privacyBadge}>
@@ -213,9 +215,9 @@ export default function MediaCenterScreen({ navigation, route }) {
             return (
               <View key={g.id} style={[s.socialResult, { borderColor: renk + '44' }]}>
                 <Text style={[s.socialResultText, { color: renk }]}>
-                  {bekliyor  ? '⏳ İnceleniyor'
-                   : onaylandi ? '✓ Onaylandı'
-                   : '✗ Onaylanmadı — @ysports etiketi bulunamadı'}
+                  {bekliyor  ? 'İnceleniyor'
+                   : onaylandi ? 'Onaylandı'
+                   : 'Onaylanmadı — @ysports etiketi bulunamadı'}
                   {'  ·  '}{PLATFORM_ADI[g.platform] || g.platform}
                 </Text>
               </View>
@@ -251,7 +253,6 @@ const s = StyleSheet.create({
   sectionTitle:    { color: '#4a6fa5', fontSize: 10, fontWeight: '700', letterSpacing: 2, marginBottom: 10 },
   videoCard:       { backgroundColor: '#161d2e', borderRadius: 14, marginBottom: 10, borderWidth: 1, borderColor: '#1e2d4a', overflow: 'hidden' },
   videoThumb:      { height: 110, backgroundColor: '#0d1117', justifyContent: 'center', alignItems: 'center', position: 'relative' },
-  videoThumbIcon:  { fontSize: 40 },
   videoDuration:   { position: 'absolute', bottom: 8, right: 8, backgroundColor: 'rgba(0,0,0,0.75)', color: '#fff', fontSize: 10, paddingHorizontal: 7, paddingVertical: 2, borderRadius: 6, fontWeight: '700' },
   approvedBadge:   { position: 'absolute', top: 8, left: 8, backgroundColor: 'rgba(0,200,140,0.9)', borderRadius: 6, paddingHorizontal: 8, paddingVertical: 2 },
   pendingBadge:    { backgroundColor: 'rgba(120,130,160,0.9)' },
@@ -267,7 +268,7 @@ const s = StyleSheet.create({
   socialCard:      { backgroundColor: 'rgba(99,102,241,0.05)', borderRadius: 14, padding: 14, borderWidth: 1, borderColor: 'rgba(99,102,241,0.25)', marginTop: 6 },
   socialHeader:    { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 },
   socialTitleRow:  { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  socialIcon:      { fontSize: 16 },
+  socialIcon:      { marginRight: 6 },
   socialTitle:     { color: '#fff', fontSize: 12, fontWeight: '700' },
   privacyBadge:    { backgroundColor: '#1a4fff22', paddingHorizontal: 7, paddingVertical: 2, borderRadius: 6 },
   privacyText:     { color: '#1a4fff', fontSize: 9, fontWeight: '700' },

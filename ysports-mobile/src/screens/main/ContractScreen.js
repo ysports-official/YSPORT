@@ -1,27 +1,30 @@
 import React from 'react';
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet, StatusBar } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { SOZLESMELER } from '../../data/legalTexts';
+import { MaterialCommunityIcons as I } from '@expo/vector-icons';
+import { renk } from '../../theme';
+import { SOZLESMELER, BELGELER } from '../../data/legalTexts';
 import MarkdownMetin from '../../components/MarkdownMetin';
 import { DESTEK_EPOSTA } from '../../data/iletisim';
 
 /**
  * SÖZLEŞME GÖRÜNTÜLEYİCİ
  *
- * ⚠️ Bu ekranda eskiden GÖMÜLÜ, UYDURMA sözleşme metinleri vardı:
+ * DİKKAT: Bu ekranda eskiden GÖMÜLÜ, UYDURMA sözleşme metinleri vardı:
  *   - Gerçek hukuki metinler (legal/*.md → legalTexts.js) DEĞİLDİ
  *   - Sahte belge numaraları taşıyordu ("DOCID: YS-2026-9482X")
  *   - KVKK Aydınlatma Metni ile ÇELİŞİYORDU: Madde 2 ve 4 biyometrik verinin
  *     işlendiğini söylüyordu, aydınlatma ise "biyometrik kimlik verisi
  *     işlenmez" diyor
- *   - Sürüm takibi yoktu ve "AKTİF & ONAYLANDI ✓" rozeti gösteriyordu
+ *   - Sürüm takibi yoktu ve "AKTİF & ONAYLANDI" rozeti gösteriyordu
  *
  * Yani kullanıcı onay kapısında A metnini onaylayıp Ayarlar'da B metnini
  * "kendi sözleşmesi" diye okuyordu. Artık TEK KAYNAK legalTexts.js.
  */
 export default function ContractScreen({ navigation, route }) {
   const tur = route?.params?.contractType || 'sporcu';
-  const sozlesme = SOZLESMELER[tur] || null;
+  // 'aydinlatma' / 'acik_riza': KVKK metinleri (Bana Özel → Sözleşmeler). Aynı tek kaynaktan.
+  const sozlesme = BELGELER[tur] || SOZLESMELER[tur] || null;
 
   return (
     <SafeAreaView style={s.safe}>
@@ -31,7 +34,7 @@ export default function ContractScreen({ navigation, route }) {
         <TouchableOpacity onPress={() => navigation.goBack()} style={s.backBtn}>
           <Text style={s.backText}>‹</Text>
         </TouchableOpacity>
-        <Text style={s.topTitle}>📄 Sözleşme</Text>
+        <Text style={s.topTitle}><I name="file-document-outline" size={18} color={renk.metin} /> Sözleşme</Text>
         <View style={{ width: 36 }} />
       </View>
 
@@ -50,7 +53,7 @@ export default function ContractScreen({ navigation, route }) {
           <>
             <View style={s.contractWrap}>
               <View style={s.sealHeader}>
-                <Text style={s.sealEmoji}>📄</Text>
+                <I name="file-document-outline" size={28} color={renk.metinIkinci} style={s.sealEmoji} />
                 <Text style={s.sealTitle}>{sozlesme.baslik}</Text>
                 <Text style={s.sealDocId}>sürüm {sozlesme.surum}</Text>
               </View>
@@ -65,7 +68,7 @@ export default function ContractScreen({ navigation, route }) {
                 değişir ve yeniden onayınız istenir.
               </Text>
               <Text style={[s.typeNote, { marginTop: 8 }]}>
-                ⚠️ Metinler avukat onayından geçmemiştir.
+                <I name="alert" size={12} color={renk.uyari} /> Metinler avukat onayından geçmemiştir.
               </Text>
             </View>
           </>
@@ -86,7 +89,7 @@ const s = StyleSheet.create({
   contractWrap:  { backgroundColor: 'rgba(30,41,59,0.98)', borderRadius: 20, padding: 18, borderWidth: 1, borderColor: 'rgba(255,255,255,0.08)', marginBottom: 16 },
 
   sealHeader:    { alignItems: 'center', borderBottomWidth: 2, borderBottomColor: 'rgba(255,255,255,0.06)', paddingBottom: 14, marginBottom: 16 },
-  sealEmoji:     { fontSize: 28, marginBottom: 6 },
+  sealEmoji:     { marginBottom: 6 },
   sealTitle:     { color: '#c9a227', fontSize: 14, fontWeight: '800', letterSpacing: 0.5, textAlign: 'center' },
   sealDocId:     { color: '#4a6fa5', fontSize: 9, textTransform: 'uppercase', marginTop: 4 },
 

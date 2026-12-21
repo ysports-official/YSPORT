@@ -9,6 +9,7 @@ import { getFirestore, doc, getDoc, collection, getDocs, query, orderBy, limit }
 import { getApp } from 'firebase/app';
 
 import Ikon from '../../theme/Ikon';
+import { MaterialCommunityIcons as I } from '@expo/vector-icons';
 import { renk } from '../../theme';
 
 const LOGO = require('../../../assets/icon.png');
@@ -19,7 +20,7 @@ import { sporcuSiradakiAdim } from '../../services/sporcuAdim';
 function MenuKart({ ikon, baslik, alt, renk: r, onPress }) {
   return (
     <TouchableOpacity style={[s.aiBtn, { borderColor: r + '44', marginBottom: 12 }]} onPress={onPress} activeOpacity={0.85}>
-      <Text style={s.aiBtnIcon}>{ikon}</Text>
+      <I name={ikon} size={28} color={r} />
       <View style={{ flex: 1, marginLeft: 12 }}>
         <Text style={s.aiBtnTitle}>{baslik}</Text>
         <Text style={s.aiBtnSub}>{alt}</Text>
@@ -120,7 +121,7 @@ export default function HomeScreen({ navigation, route }) {
         <View style={s.header}>
           <Image source={LOGO} style={s.logo} />
           <View style={{ flex: 1, marginLeft: 12 }}>
-            <Text style={s.greeting}>Merhaba 👋</Text>
+            <Text style={s.greeting}>Merhaba</Text>
             <Text style={s.name}>{displayName}</Text>
             {(city || branch) ? (
               <Text style={s.sub}>{[branch, city].filter(Boolean).join(' • ')}</Text>
@@ -154,26 +155,26 @@ export default function HomeScreen({ navigation, route }) {
 
         {role === 'sporcu' && (
           <>
-            <MenuKart ikon="🏅" baslik="Sporcu Kartım" alt="Fotoğraf, tanıtım videosu, sosyal medya — sponsorun gördüğü"
+            <MenuKart ikon="medal" baslik="Sporcu Kartım" alt="Fotoğraf, tanıtım videosu, sosyal medya — sponsorun gördüğü"
               renk="#c9a227" onPress={() => navigation.navigate('SporcuKart', { uid, role })} />
-            <MenuKart ikon="📊" baslik="Profilim ve Videolarım" alt="Puanın, videoların, sözleşmelerin"
+            <MenuKart ikon="chart-bar" baslik="Profilim ve Videolarım" alt="Puanın, videoların, sözleşmelerin"
               renk="#00b97a" onPress={() => navigation.navigate('SporcuDashboard', { uid, role })} />
-            <MenuKart ikon="🤖" baslik="AI ile Ölç" alt="Kamerayla tekrar, tempo ve sıçrama ölçümü"
+            <MenuKart ikon="robot" baslik="AI ile Ölç" alt="Kamerayla tekrar, tempo ve sıçrama ölçümü"
               renk="#1a4fff" onPress={() => navigation.navigate('AICamera', { uid, role })} />
           </>
         )}
 
         {/* Yetenek Avı yalnızca kurumlar ve yönetici içindir */}
         {(KURUM_PANELLERI[role] || role === 'admin') && (
-          <MenuKart ikon="🔍" baslik="Yetenek Avı" alt="Sporcuları kaydır, beğen, eşleş"
+          <MenuKart ikon="magnify" baslik="Yetenek Avı" alt="Sporcuları kaydır, beğen, eşleş"
             renk="#8b2fff" onPress={() => navigation.navigate('Scout')} />
         )}
 
-        <MenuKart ikon="🏆" baslik="Spor Dalları" alt={`${SPORTS_CATALOG.length} branş · dala dokun, sporcuları gör`}
+        <MenuKart ikon="trophy" baslik="Spor Dalları" alt={`${SPORTS_CATALOG.length} branş · dala dokun, sporcuları gör`}
           renk="#c9a227" onPress={() => navigation.navigate('Sports')} />
 
         {role === 'izleyici' && (
-          <MenuKart ikon="⚙️" baslik="Ayarlar" alt="Hesap, bildirimler, gizlilik"
+          <MenuKart ikon="cog" baslik="Ayarlar" alt="Hesap, bildirimler, gizlilik"
             renk="#94a3b8" onPress={() => navigation.navigate('ProfileSettings', { uid, role })} />
         )}
 
@@ -185,7 +186,7 @@ export default function HomeScreen({ navigation, route }) {
             onPress={() => navigation.navigate('AdminPanel')}
             activeOpacity={0.85}
           >
-            <Text style={s.aiBtnIcon}>🛠️</Text>
+            <I name="wrench" size={28} color={renk.metinIkinci} />
             <View style={{ flex: 1, marginLeft: 12 }}>
               <Text style={s.aiBtnTitle}>Yönetici Paneli</Text>
               <Text style={s.aiBtnSub}>Video onayı ve platform yönetimi</Text>
@@ -250,7 +251,6 @@ const s = StyleSheet.create({
   statVal:     { fontSize: 22, fontWeight: '900', marginBottom: 4 },
   statLbl:     { color: '#4a6fa5', fontSize: 9, fontWeight: '700', textAlign: 'center', lineHeight: 13 },
   aiBtn:       { backgroundColor: '#161d2e', borderRadius: 16, padding: 18, flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderColor: '#1a4fff44', marginBottom: 24 },
-  aiBtnIcon:   { fontSize: 28 },
   aiBtnTitle:  { color: '#fff', fontSize: 15, fontWeight: '800' },
   aiBtnSub:    { color: '#4a6fa5', fontSize: 11, marginTop: 2 },
   aiBtnArrow:  { color: '#1a4fff', fontSize: 28, fontWeight: '700' },

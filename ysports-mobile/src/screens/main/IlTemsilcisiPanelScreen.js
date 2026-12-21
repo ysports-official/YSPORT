@@ -1,5 +1,6 @@
 import { auth } from '../../services/FirebaseConfig';
 import { renk } from '../../theme';
+import { MaterialCommunityIcons as I } from '@expo/vector-icons';
 import React, { useEffect, useState, useCallback, useRef } from 'react';
 import {
   ScrollView, View, Text, TextInput, TouchableOpacity,
@@ -215,7 +216,7 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
             <Text style={s.ilAdi}>{temsilci.il || 'İl Belirlenmedi'}</Text>
             <Text style={s.temsilciAdi}>{profile.ad} {profile.soyad}</Text>
             <View style={s.badge}>
-              <Text style={s.badgeText}>📍 İl Temsilcisi</Text>
+              <Text style={s.badgeText}><I name="map-marker" size={13} color={renk.metin} /> İl Temsilcisi</Text>
             </View>
           </View>
           <TouchableOpacity style={s.editBtn} onPress={() => scrollRef.current?.scrollToEnd({ animated: true })}>
@@ -284,7 +285,7 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
                   {[1, 2, 3, 4, 5].map(p => (
                     <TouchableOpacity key={p} onPress={() => handleKocPuani(a, p)}
                       style={[s.smallBtn, { marginLeft: 6, opacity: a.kocPuani === p ? 1 : 0.45 }]}>
-                      <Text style={s.smallBtnText}>{p}★</Text>
+                      <Text style={s.smallBtnText}>{p} <I name="star" size={12} color={renk.metin} /></Text>
                     </TouchableOpacity>
                   ))}
                 </View>
@@ -303,10 +304,10 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
                 <Text style={s.muted}>{a.spor || a.sport || ''}</Text>
               </View>
               <TouchableOpacity style={s.approveBtn} onPress={() => handleApprove(a)}>
-                <Text style={s.approveTxt}>Onayla ✓</Text>
+                <Text style={s.approveTxt}>Onayla</Text>
               </TouchableOpacity>
               <TouchableOpacity style={s.rejectBtn} onPress={() => handleReject(a)}>
-                <Text style={s.rejectTxt}>Reddet ✕</Text>
+                <Text style={s.rejectTxt}>Reddet</Text>
               </TouchableOpacity>
             </View>
           ))
@@ -324,7 +325,7 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
             multiline
           />
           <TouchableOpacity style={s.primaryBtn} onPress={handleDuyuru}>
-            <Text style={s.primaryBtnText}>İle Yayınla 📢</Text>
+            <Text style={s.primaryBtnText}>İle Yayınla</Text>
           </TouchableOpacity>
           {duyurular.map(d => (
             <View key={d.id} style={s.duyuruItem}>
@@ -359,10 +360,10 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
           <TouchableOpacity style={s.primaryBtn} onPress={handleSaveProfile} disabled={saving}>
             {saving
               ? <ActivityIndicator color={C.white} />
-              : <Text style={s.primaryBtnText}>{saved ? 'Kaydedildi ✓' : 'Kaydet'}</Text>
+              : <Text style={s.primaryBtnText}>{saved ? 'Kaydedildi' : 'Kaydet'}</Text>
             }
           </TouchableOpacity>
-          {saved && <Text style={s.savedMsg}>Kaydedildi ✓</Text>}
+          {saved && <Text style={s.savedMsg}>Kaydedildi</Text>}
         </View>
 
         <View style={{ height: 40 }} />
