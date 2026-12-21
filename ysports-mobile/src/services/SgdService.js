@@ -41,7 +41,7 @@ export const NORMS = {
     e: { pre: [18, 7], mid: [25, 9], post: [31, 10] },
     k: { pre: [13, 6], mid: [17, 7], post: [19, 8] },
   },
-  mekik_30sn: {             // adet
+  karin_mekik_30sn: {             // adet
     e: { pre: [18, 5], mid: [22, 5], post: [25, 5] },
     k: { pre: [16, 5], mid: [19, 5], post: [21, 5] },
   },
@@ -53,19 +53,19 @@ export const NORMS = {
     e: { pre: [22, 6], mid: [33, 9], post: [45, 10] },
     k: { pre: [20, 5], mid: [26, 6], post: [29, 6] },
   },
-  mekik_kosu_20m: {         // seviye
+  gidis_gelis_kosu_20m: {         // seviye
     e: { pre: [5.0, 2.0], mid: [7.0, 2.3], post: [9.0, 2.5] },
     k: { pre: [3.8, 1.6], mid: [4.8, 1.8], post: [5.5, 1.9] },
   },
   // DÜŞÜK olan iyi — yon: 'dusuk'
-  mekik_kosu_10x5: {        // saniye
+  gidis_gelis_kosu_10x5: {        // saniye
     e: { pre: [22.0, 1.8], mid: [20.5, 1.6], post: [19.4, 1.5] },
     k: { pre: [23.2, 1.9], mid: [22.0, 1.8], post: [21.4, 1.7] },
   },
 };
 
 /** Süre/hata gibi DÜŞÜK olanın iyi olduğu testler */
-export const TERS_YON = new Set(['mekik_kosu_10x5', 'flamingo_denge']);
+export const TERS_YON = new Set(['gidis_gelis_kosu_10x5', 'flamingo_denge']);
 
 /**
  * Biyolojik olgunluk bandı.
@@ -122,6 +122,14 @@ export function yuzdelik(test, deger, cinsiyet, bant) {
  * @param profil   {yas, cinsiyet:'e'|'k', boyCm?, tahminiEriskinBoyCm?}
  * @returns {sgd, bant, detay[], testSayisi, yeterliVeri, kaynak, uyari}
  */
+// Eski kayıtlarda "mekik" hem karın mekiği hem gidiş-geliş koşusu için kullanılıyordu.
+// Adlar ayrıldı (Aralık 2026); eski anahtarla kaydedilmiş veri puandan düşmesin.
+export const ESKI_ANAHTAR = Object.freeze({
+  mekik_30sn: 'karin_mekik_30sn',
+  mekik_kosu_10x5: 'gidis_gelis_kosu_10x5',
+  mekik_kosu_20m: 'gidis_gelis_kosu_20m',
+});
+
 export function sgdHesapla(olcumler, profil) {
   const { bant, pah, tahmini } = olgunlukBandi(profil);
   const cinsiyet = cinsiyetKodu(profil.cinsiyet);
@@ -134,7 +142,8 @@ export function sgdHesapla(olcumler, profil) {
   // "en az 4 ölçüm gerekli (şu an 3)" yazıyordu. Sporcu 4 saydı, sistem 3
   // dedi ve sebebini hiç söylemedi. Emeği boşa gitti, üstelik farkında değildi.
   const puanaGirmeyen = [];
-  for (const [test, deger] of Object.entries(olcumler || {})) {
+  for (const [eskiTest, deger] of Object.entries(olcumler || {})) {
+    const test = ESKI_ANAHTAR[eskiTest] || eskiTest;
     const sayi = Number(deger);
     const p = yuzdelik(test, sayi, cinsiyet, bant);
     if (p !== null) { detay.push({ test, deger: sayi, yuzdelik: p }); continue; }

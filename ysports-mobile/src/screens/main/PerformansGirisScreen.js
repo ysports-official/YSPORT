@@ -147,6 +147,8 @@ export default function PerformansGirisScreen({ navigation, route }) {
                 />
                 {a.not && <Text style={s.hint}>{a.not}</Text>}
                 {a.yon === 'dusuk' && <Text style={s.hint}>Düşük değer daha iyidir</Text>}
+                {a.kaynak === 'oneri' && <Text style={s.hint}>İsteğe bağlı kayıt — resmî ölçü değil, puana girmez</Text>}
+                {a.uyari && <Text style={s.uyariText}>Uyarı: {a.uyari}</Text>}
               </View>
             ))}
           </View>

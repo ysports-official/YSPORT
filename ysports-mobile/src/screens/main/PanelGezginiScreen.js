@@ -47,8 +47,8 @@ const PANELLER = [
 
 // Örnek veri — hepsi test:true, tek düğmeyle silinebilsin
 const ORNEK_OLCUMLER = [
-  { dikey_sicrama: 42, sinav_60sn: 28, mekik_30sn: 24, otur_uzan: 22 },
-  { dikey_sicrama: 35, sinav_60sn: 20, mekik_30sn: 19, otur_uzan: 18 },
+  { dikey_sicrama: 42, sinav_60sn: 28, karin_mekik_30sn: 24, otur_uzan: 22 },
+  { dikey_sicrama: 35, sinav_60sn: 20, karin_mekik_30sn: 19, otur_uzan: 18 },
 ];
 
 export default function PanelGezginiScreen({ navigation }) {

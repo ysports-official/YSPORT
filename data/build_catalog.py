@@ -110,7 +110,7 @@ FAMILIES = {
 FAMILY_OF = {
     # 65-75: 4 Eyl 2026'da eklenen dallar. Aile secimi olcum semantigini
     # belirliyor (bkz. AILE_ACIKLAMA) ve dolayli olarak AI halkasini da.
-    "zaman":    [7, 8, 22, 24, 25, 26, 27, 31, 38, 45, 46, 48, 51, 52, 64,
+    "zaman":    [7, 8, 22, 24, 25, 27, 31, 38, 45, 46, 48, 51, 52, 64,
                  71,   # Oryantiring — derece saniye, DUSUK iyi
                  72],  # Otomobil Sporlari — tur suresi
     "olculen":  [9, 62,
@@ -124,13 +124,164 @@ FAMILY_OF = {
     "musabaka": [5, 6, 14, 15, 16, 18, 40, 41, 42, 43,
                  70,   # Muay Thai — dovus, SIKLET olmadan anlamsiz
                  74],  # Geleneksel Guresler — ayni sekilde siklet sart
-    "takim":    [1, 2, 3, 11, 32, 33, 34, 35, 36, 37],
+    "takim":    [1, 2, 3, 11, 26, 32, 33, 34, 35, 36, 37],
     "raket":    [4, 12, 13],
     "reyting":  [57, 58, 59],
     "katilim":  [21, 29, 30, 44, 47, 54, 55,
                  67,   # Hava Sporlari — yarisma standardi degisken, katilim kaydi
                  75],  # Geleneksel Atli Sporlar — at + insan ayrismiyor, katilim
 }
+
+
+# Ortak fiziksel test her dalda anlamlı değil (araştırma 1_turk_federasyonlari "Genel fiziksel
+# testler anlamlı mı?" + 21 Ara 2026 onayı). "yok": test formu ve test ağırlığı hiç yok.
+# "secili": yalnız listelenen testler gösterilir ve puana girer. Diğer dallar "tam".
+STANDART_TEST_YOK = {
+    37: "Curling", 57: "E-Spor", 58: "Satranç", 59: "Briç",
+    60: "Bilardo", 61: "Dart", 72: "Karting",
+}
+STANDART_TEST_SECILI = {
+    17: ["el_kavrama", "otur_uzan", "flamingo_denge"],   # Okçuluk
+    19: ["el_kavrama", "otur_uzan", "flamingo_denge"],   # Bowling
+    53: ["el_kavrama", "otur_uzan", "flamingo_denge"],   # Atıcılık
+    20: ["dikey_sicrama", "el_kavrama", "otur_uzan"],    # Golf
+    11: ["dikey_sicrama", "el_kavrama"],                 # Su Topu (kara testi resmî bataryada yok)
+}
+
+# Aileden gelen alanı dala göre çıkar/değiştir (araştırma: eskrimde ağırlık sınıfı yok;
+# geleneksel güreşte yağlı güreş "boy" kategorisiyle yapılır).
+ALAN_CIKAR = {18: {"siklet_kg"}, 9: {"sonuc"}, 62: {"sonuc"}}
+ALAN_DEGISTIR = {69: {"sonuc": ("toplam_puan", "Toplam puan (federasyon)", "puan", "yuksek")},
+                 74: {"siklet_kg": ("kategori", "Kategori (sıklet/boy)", "metin", "bilgi")}}
+
+
+# Dala özel EK alanlar (21 Ara 2026, PLAN_KOD.md §4). Kaynak: YSPORTS_ARASTIRMA/
+# 1_turk_federasyonlari "Ölçüler" bölümleri. YALNIZ alan tanımı: hedef, norm, baraj,
+# katsayı veya puan formülü YOK (Sinclair, IPF GL, WA/FIS/ISU/FIG/UIPM kodlanmaz;
+# resmî puanı sporcu/antrenör belgeden girer). Kategorik alanlar "metin"/"bilgi".
+# 5. öğe "oneri": federasyon belgesinde yok, kaynaksız öneri — yön "bilgi", puana girmez.
+_M = "metin"
+_DERECE = ("derece_sira", "Turnuva/şampiyona derecesi", "sıra", "dusuk")
+_DISIPLIN = ("disiplin", "Disiplin", _M, "bilgi")
+_VA = ("vucut_agirligi_kg", "Vücut ağırlığı", "kg", "bilgi")
+_ONERI = "oneri"
+EK_ALANLAR = {
+    # --- zaman
+    7:  [("kulvar", "Kulvar (25 m / 50 m)", _M, "bilgi"), ("stil", "Stil", _M, "bilgi"),
+         ("elektronik_skorbord", "Elektronik skorbord (evet/hayır)", _M, "bilgi"),
+         ("resmi_puan", "World Aquatics puanı (belgeden)", "puan", "bilgi")],
+    8:  [_DISIPLIN, ("ort_hiz_kmh", "Ortalama hız", "km/s", "yuksek"),
+         ("ort_watt", "Ortalama güç", "watt", "yuksek"), ("watt_kg", "Güç/ağırlık", "watt/kg", "yuksek")],
+    22: [_DISIPLIN, ("atlama_mesafe_m", "Atlama mesafesi", "metre", "yuksek"),
+         ("stil_puani", "Stil puanı (hakem)", "puan", "yuksek"),
+         ("resmi_puan", "FIS puanı (belgeden; düşük iyi)", "puan", "bilgi")],
+    27: [("tekne_sinifi", "Tekne sınıfı (1x, 2-, 4x…)", _M, "bilgi"),
+         ("ergo_2000m_sn", "Ergometre 2000 m", "saniye", "dusuk"),
+         ("ort_watt", "Ergometre ortalama güç", "watt", "yuksek"),
+         ("watt_kg", "Güç/ağırlık", "watt/kg", "yuksek"), _VA],
+    31: [("brans", "Branş (100 m, uzun atlama…)", _M, "bilgi"),
+         ("ruzgar_ms", "Rüzgâr", "m/sn", "bilgi"),
+         ("alet_agirligi", "Alet ağırlığı (atmalarda)", "kg", "bilgi"),
+         ("resmi_puan", "World Athletics puanı (belgeden)", "puan", "bilgi")],
+    38: [("atis_isabeti", "Atış isabeti", "%", "yuksek"), ("ceza_turu", "Ceza turu", "adet", "dusuk")],
+    # --- olculen
+    9:  [("koparma_kg", "Koparma", "kg", "yuksek"), ("silkme_kg", "Silkme", "kg", "yuksek"),
+         ("toplam_kg", "Toplam", "kg", "yuksek"), _VA],
+    62: [("squat_kg", "Squat", "kg", "yuksek"), ("bench_kg", "Bench press", "kg", "yuksek"),
+         ("deadlift_kg", "Deadlift", "kg", "yuksek"), ("toplam_kg", "Toplam", "kg", "yuksek"),
+         ("ekipman", "Classic / Equipped", _M, "bilgi"), _VA],
+    69: [("eskrim_galibiyet", "Eskrim galibiyeti", "adet", "yuksek"),
+         ("yuzme_sn", "Yüzme süresi", "saniye", "dusuk"), ("engel_sn", "Engel süresi", "saniye", "dusuk"),
+         ("laser_run_sira", "Laser-Run bitiş sırası", "sıra", "dusuk"),
+         ("binicilik_puani", "Binicilik puanı", "puan", "yuksek")],
+    # --- hakem (toplam HESAPLANMAZ; FIG formülü doğrulanmadı)
+    10: [("alet", "Alet (yer, halka, atlama…)", _M, "bilgi"), ("ceza", "Ceza", "puan", "dusuk")],
+    49: [("alet", "Alet (top, çember, kurdele…)", _M, "bilgi"),
+         ("a_puani", "Artistik puan (A)", "puan", "yuksek"), ("ceza", "Ceza", "puan", "dusuk")],
+    # --- musabaka
+    5:  [("yas_grubu", "Yaş grubu", _M, "bilgi"), ("bitis_yontemi", "Kazanma yöntemi (puan/RSC/nakavt)", _M, "bilgi"), _DERECE],
+    6:  [("stil", "Stil (serbest/greko/kadın)", _M, "bilgi"), ("kazanma_turu", "Kazanma türü (tuş/teknik üstünlük/sayı)", _M, "bilgi"),
+         ("teknik_puan", "Teknik puan", "puan", "yuksek"), _DERECE],
+    40: [("kazanma_turu", "Kazanma türü (tuş/teknik üstünlük/sayı)", _M, "bilgi"), ("teknik_puan", "Teknik puan", "puan", "yuksek"), _DERECE],
+    41: [("kazanma_turu", "Kazanma türü (tuş/teknik üstünlük/sayı)", _M, "bilgi"), ("teknik_puan", "Teknik puan", "puan", "yuksek"), _DERECE],
+    14: [("kazanma_turu", "Kazanma türü (ippon/waza-ari)", _M, "bilgi"), _DERECE],
+    15: [("kusak", "Kuşak", _M, "bilgi"), _DERECE],
+    16: [("kusak", "Kuşak", _M, "bilgi"), ("kata_puani", "Kata puanı (hakem)", "puan", "yuksek"), _DERECE],
+    18: [("silah", "Silah (epe/flöre/kılıç)", _M, "bilgi"), ("kategori", "Kategori", _M, "bilgi"),
+         ("eleme_turu", "Direkt eleme: ulaşılan tablo", _M, "bilgi"), _DERECE],
+    42: [_DISIPLIN, ("bitis_yontemi", "Kazanma yöntemi", _M, "bilgi"), _DERECE],
+    43: [("bitis_yontemi", "Bitiriş (teslim/TKO/karar)", _M, "bilgi"), _DERECE],
+    70: [_DISIPLIN, ("bitis_yontemi", "Kazanma yöntemi", _M, "bilgi"), _DERECE],
+    # --- raket
+    4:  [("mac_turu", "Tekler / çiftler", _M, "bilgi"), _DERECE],
+    12: [("mac_turu", "Tekler / çiftler / karışık", _M, "bilgi"), _DERECE],
+    13: [("mac_turu", "Tekler / çiftler / karışık / takım", _M, "bilgi"), _DERECE],
+    # --- reyting
+    57: [("oyun_adi", "Oyun", _M, "bilgi"), ("galibiyet_orani", "Galibiyet oranı", "%", "yuksek"), _DERECE],
+    58: [("ukd", "UKD", "puan", "yuksek"), ("unvan", "FIDE unvanı", _M, "bilgi"),
+         ("rapid_elo", "Rapid ELO", "puan", "yuksek"), ("blitz_elo", "Blitz ELO", "puan", "yuksek")],
+    59: [("masterpoint", "Masterpoint", "puan", "bilgi"), ("yuzde_skoru", "İkili yüzde skoru", "%", "yuksek"),
+         ("kategori", "Kategori (açık/kadın/genç…)", _M, "bilgi")],
+    # --- isabet
+    17: [("yay_turu", "Yay türü (klasik/makaralı/barebow)", _M, "bilgi"), ("mesafe_m", "Mesafe", "metre", "bilgi"),
+         ("x_sayisi", "X sayısı", "adet", "yuksek"), ("on_arti_x", "10+X sayısı", "adet", "yuksek")],
+    53: [_DISIPLIN, ("ic_onluk", "İç onluk (X)", "adet", "yuksek")],
+    19: [("seri_toplami", "Seri toplamı", "puan", "yuksek"), ("en_yuksek_oyun", "En yüksek oyun", "puan", "yuksek"),
+         ("ortalama", "Oyun ortalaması", "puan", "yuksek")],
+    20: [("par_farki", "Par'a göre (+/-)", "vuruş", "dusuk"), ("handikap_indeksi", "Handikap indeksi (düşük iyi)", "puan", "dusuk"),
+         ("fairway_yuzde", "Fairway isabeti", "%", "bilgi", _ONERI), ("gir_yuzde", "Green in regulation", "%", "bilgi", _ONERI),
+         ("putt_sayisi", "Putt sayısı", "adet", "bilgi", _ONERI)],
+    60: [_DISIPLIN, ("ortalama_ga", "Genel ortalama (sayı/vuruş)", "puan", "yuksek"), ("en_yuksek_seri", "En yüksek seri", "adet", "yuksek")],
+    61: [("oyun_turu", "Oyun türü (501/Cricket…)", _M, "bilgi"), ("uc_ok_ortalama", "3 ok ortalaması", "puan", "yuksek"),
+         ("checkout_yuzde", "Checkout yüzdesi", "%", "yuksek"), ("yuz_seksen", "180 sayısı", "adet", "yuksek")],
+    # --- takim (bireysel istatistik federasyon belgesinde zorunlu değil: ÖNERİ, puana girmez)
+    1:  [("gol", "Gol", "adet", "bilgi", _ONERI), ("asist", "Asist", "adet", "bilgi", _ONERI), ("ayak", "Kullandığı ayak", _M, "bilgi", _ONERI)],
+    2:  [("sayi", "Sayı", "adet", "bilgi", _ONERI), ("ribaund", "Ribaund", "adet", "bilgi", _ONERI),
+         ("asist", "Asist", "adet", "bilgi", _ONERI), ("top_calma", "Top çalma", "adet", "bilgi", _ONERI), ("blok", "Blok", "adet", "bilgi", _ONERI)],
+    3:  [("smac", "Smaç sayısı", "adet", "bilgi", _ONERI), ("blok", "Blok", "adet", "bilgi", _ONERI), ("servis_sayisi", "Servis sayısı", "adet", "bilgi", _ONERI)],
+    26: [("gol", "Gol", "adet", "bilgi", _ONERI), ("asist", "Asist", "adet", "bilgi", _ONERI), ("ceza_dk", "Ceza dakikası", "dakika", "bilgi", _ONERI)],
+    32: [("gol", "Gol", "adet", "bilgi", _ONERI), ("atis", "Atış", "adet", "bilgi", _ONERI), ("kurtaris", "Kurtarış (kaleci)", "adet", "bilgi", _ONERI)],
+    33: [("gol", "Gol", "adet", "bilgi", _ONERI)],
+    34: [("kosu_run", "Koşu (run)", "adet", "bilgi"), ("out", "Out", "adet", "bilgi")],
+    36: [("sayi_try", "Sayı (try vb.)", "adet", "bilgi"),
+         ("cmj_cm", "Karşı hareket sıçraması (CMJ)", "cm", "yuksek"),
+         ("sprint_10m", "10 m sürat", "saniye", "dusuk"), ("sprint_40m", "40 m sürat", "saniye", "dusuk"),
+         ("yoyo_irt1", "Yo-Yo IRT-1", "seviye", "yuksek"), ("illinois_sn", "Illinois çeviklik", "saniye", "dusuk")],
+    37: [("hiz_kontrol", "Hız kontrol testi", "puan", "yuksek"), ("cizgi_kontrol", "Lazerli çizgi kontrol testi", "puan", "yuksek"),
+         ("dolly_draw", "Dolly-Draw atışları", "puan", "yuksek"), ("take_out", "Take-out atışları", "puan", "yuksek"),
+         ("peel", "Peel atışları", "puan", "yuksek")],
+}
+
+
+# Genel izleme (tüm dallar) — PLAN_KOD.md §5. Kaynak: 3_sampiyonlar "Y SPORTS izleme verisi"
+# bölümlerinde en sık geçenler (uyku 33 dosya, süre+RPE ~20, ağrı ~15, dinlenik nabız 3).
+# PUANA GİRMEZ, HEDEF/NORM YOK: sporcu yalnız kendi kaydını görür. Sağlık verisi = özel
+# nitelikli kişisel veri (KVKK m.6): açık rıza; 18 yaş altında veli onayı; sponsora görünmez.
+# Kilo, vücut yağı, kalori, diyet BİLEREK YOK.
+GENEL_IZLEME = {
+    "ad": "genel_izleme",
+    "puanaGirer": False,
+    "istegeBagli": True,
+    "alanlar": [
+        {"key": "uyku_suresi", "label": "Uyku süresi", "birim": "saat", "siklik": "gunluk", "min": 0, "max": 24},
+        {"key": "antrenman_suresi", "label": "Antrenman süresi", "birim": "dakika", "siklik": "seans", "min": 0, "max": 600},
+        {"key": "seans_rpe", "label": "Seans zorluğu (RPE)", "birim": "0-10", "siklik": "seans", "min": 0, "max": 10},
+        {"key": "agri_bolge", "label": "Ağrı/sakatlık bölgesi", "birim": "metin", "siklik": "haftalik"},
+        {"key": "agri_siddet", "label": "Ağrı şiddeti", "birim": "0-10", "siklik": "haftalik", "min": 0, "max": 10},
+        {"key": "dinlenik_nabiz", "label": "Dinlenik nabız (isteğe bağlı)", "birim": "atım/dk", "siklik": "gunluk", "min": 20, "max": 220},
+    ],
+    "uyarilar": [
+        "Bu kayıtlar puana girmez ve kimseyle karşılaştırılmaz; yalnız kendi gidişatını görmen içindir.",
+        "Beslenme, kalori ve kilo verisi istenmez.",
+        "Ağrı birkaç gün sürüyor ya da artıyorsa antrenörüne ve bir sağlık uzmanına söyle.",
+        "18 yaş altında bu kayıtlar veli onayıyla tutulur ve sponsora gösterilmez.",
+    ],
+}
+
+# Kilo bilgisi taşıyan alanlar: çocuk/genç uyarısı (PLAN_KOD.md §6)
+KILO_ALANLARI = {"siklet_kg", "vucut_agirligi_kg"}
+KILO_UYARI = ("18 yaş altında kilo takibi yalnız antrenör/sağlık personeli ve veli bilgisiyle "
+              "yapılır; kilo verme hedefi konmaz.")
 
 # Resmî puan sistemleri — farklı dalları KARŞILAŞTIRILABİLİR kılan tek şey bunlar
 SCORING = {
@@ -187,7 +338,7 @@ EUROFIT = [
      "video": True,  "not": "Alt vücut patlayıcı gücü"},
     {"key": "dikey_sicrama", "label": "Dikey sıçrama", "birim": "cm", "yon": "yuksek",
      "video": True,  "not": "240 fps yavaş çekim şart; 30 fps'te ±4 cm hata"},
-    {"key": "mekik_30sn", "label": "Mekik (30 sn)", "birim": "adet", "yon": "yuksek",
+    {"key": "karin_mekik_30sn", "label": "Karın mekiği (30 sn)", "birim": "adet", "yon": "yuksek",
      "video": True,  "not": "Karın dayanıklılığı"},
     {"key": "sinav_60sn", "label": "Şınav (60 sn)", "birim": "adet", "yon": "yuksek",
      "video": True,  "not": "Üst vücut dayanıklılığı"},
@@ -195,9 +346,9 @@ EUROFIT = [
      "video": False, "not": "Cetvel gerekir, videodan ölçülemez"},
     {"key": "el_kavrama", "label": "El kavrama kuvveti", "birim": "kg", "yon": "yuksek",
      "video": False, "not": "Dinamometre gerekir"},
-    {"key": "mekik_kosu_10x5", "label": "10×5 m mekik koşusu", "birim": "saniye", "yon": "dusuk",
+    {"key": "gidis_gelis_kosu_10x5", "label": "10×5 m gidiş-geliş koşusu", "birim": "saniye", "yon": "dusuk",
      "video": False, "not": "Çeviklik; kronometre veya işaretli parkur gerekir"},
-    {"key": "mekik_kosu_20m", "label": "20 m mekik koşusu", "birim": "seviye", "yon": "yuksek",
+    {"key": "gidis_gelis_kosu_20m", "label": "20 m gidiş-geliş koşusu (bip testi)", "birim": "seviye", "yon": "yuksek",
      "video": False, "not": "Dayanıklılık (bip testi); sesli protokol gerekir"},
     # 4 Eyl 2026: bu test formda gosteriliyordu ama SgdService.NORMS icinde
     # karsiligi YOKTU. Sporcu 4 test giriyor, ekranda "su an 3" yaziyordu ve
@@ -252,6 +403,31 @@ def read_sports():
     return [{"id": int(i), "icon": ic, "name": n, "cat": c} for i, ic, n, c in rows]
 
 
+def alanlar_of(sid, birincil):
+    out = []
+    for k, l, b, y in birincil:
+        if k in ALAN_CIKAR.get(sid, ()):
+            continue
+        k, l, b, y = ALAN_DEGISTIR.get(sid, {}).get(k, (k, l, b, y))
+        out.append({"key": k, "label": l, "birim": b, "yon": y})
+    for e in EK_ALANLAR.get(sid, []):
+        k, l, b, y = e[:4]
+        a = {"key": k, "label": l, "birim": b, "yon": y, "kaynak": e[4] if len(e) > 4 else "federasyon"}
+        out.append(a)
+    for a in out:
+        if a["key"] in KILO_ALANLARI:
+            a["uyari"] = KILO_UYARI
+    return out
+
+
+def standart_test_of(sid):
+    if sid in STANDART_TEST_YOK:
+        return "yok", []
+    if sid in STANDART_TEST_SECILI:
+        return "secili", STANDART_TEST_SECILI[sid]
+    return "tam", []
+
+
 def family_of(sid):
     for fam, ids in FAMILY_OF.items():
         if sid in ids:
@@ -272,14 +448,15 @@ def build(sports):
             # Katman 1 dala özel; 2-4 tüm dallarda aynı olduğu için kök seviyede
             # ORTAK_KATMANLAR'da bir kez duruyor (64 kez tekrarlamak dosyayı 9 kat şişiriyordu)
             "veri_sirasi": [
-                {"katman": 1, "ad": "resmi_sonuc", "alanlar": [
-                    {"key": k, "label": l, "birim": b, "yon": y} for k, l, b, y in f["birincil"]],
+                {"katman": 1, "ad": "resmi_sonuc", "alanlar": alanlar_of(sp["id"], f["birincil"]),
                  "dogrulama": "federasyon/yarışma kaydı veya lisans belgesi",
                  "guven": f["guven"]},
             ],
             "resmi_puan_sistemi": ({"ad": scoring[0], "not": scoring[1], "kaynak": scoring[2]}
                                    if scoring else None),
             "uyari": NOTES.get(sp["id"]),
+            "standartTest": standart_test_of(sp["id"])[0],
+            "testler": standart_test_of(sp["id"])[1],
             # Federasyon: uydurma yok. Adres yalnizca dogrulandiysa dolu.
             "federasyon": spor_federasyonu(sp["id"]),
         })
@@ -371,6 +548,23 @@ def validate(catalog, sports):
         if not f.get("ad") and not f.get("not"):
             errs.append(f"id {c['id']}: federasyon bilinmiyor ama aciklama notu yok")
 
+    yasak_izleme = {"kilo", "vucut_agirligi_kg", "kalori", "yag_orani", "diyet"}
+    for a in GENEL_IZLEME["alanlar"]:
+        if a["key"] in yasak_izleme:
+            errs.append(f"genel izleme: YASAK alan {a['key']}")
+    if GENEL_IZLEME["puanaGirer"]:
+        errs.append("genel izleme puana girmemeli")
+
+    for c in catalog:
+        keys = [a["key"] for a in c["veri_sirasi"][0]["alanlar"]]
+        if len(keys) != len(set(keys)):
+            errs.append(f"id {c['id']}: tekrar eden alan anahtarı {keys}")
+        for a in c["veri_sirasi"][0]["alanlar"]:
+            if a.get("kaynak") == "oneri" and a["yon"] != "bilgi":
+                errs.append(f"id {c['id']}: kaynaksız öneri alanı puana giriyor — {a['key']}")
+            if a["key"] in YASAK_ALANLAR:
+                errs.append(f"id {c['id']}: YASAK ALAN — {a['key']}")
+
     return errs
 
 
@@ -387,6 +581,8 @@ def write_js(catalog):
         "puanSistemi": (c["resmi_puan_sistemi"] or {}).get("ad"),
         "puanNotu": (c["resmi_puan_sistemi"] or {}).get("not"),
         "uyari": c["uyari"],
+        "standartTest": c["standartTest"],
+        "testler": c["testler"],
         "federasyon": c["federasyon"],
     } for c in catalog]
 
@@ -400,17 +596,32 @@ def write_js(catalog):
         "// Katman 2-4 tüm dallarda ortak\n"
         "export const STANDART_TEST = " + json.dumps(ortak["standart_test"], ensure_ascii=False, indent=2) + ";\n\n"
         "export const VIDEO_OLCUM = " + json.dumps(ortak["video_olcum"], ensure_ascii=False, indent=2) + ";\n\n"
+        "// Genel izleme — tüm dallarda ortak, PUANA GİRMEZ\n"
+        "export const GENEL_IZLEME = " + json.dumps(GENEL_IZLEME, ensure_ascii=False, indent=2) + ";\n\n"
+        "/** Seans yükü = süre (dk) × RPE (0-10). Yalnız gösterim; puana girmez. Geçersizse null. */\n"
+        "export function seansYuku(dakika, rpe) {\n"
+        "  const d = Number(dakika), r = Number(rpe);\n"
+        "  if (!Number.isFinite(d) || !Number.isFinite(r) || d < 0 || d > 600 || r < 0 || r > 10) return null;\n"
+        "  return Math.round(d * r);\n"
+        "}\n\n"
         "export const ISTATISTIK_SISTEMLERI = " + json.dumps(ISTATISTIK_SISTEMLERI, ensure_ascii=False, indent=2) + ";\n\n"
         "export const SPORTS_CATALOG = " + json.dumps(slim, ensure_ascii=False, indent=2) + ";\n\n"
         "export const sporBul = (id) => SPORTS_CATALOG.find(s => s.id === id) || null;\n\n"
+        "/** Dalın ortak fiziksel test alanları: tam / seçili / yok. */\n"
+        "export function testAlanlari(sporId) {\n"
+        "  const s = sporBul(sporId);\n"
+        "  if (!s || s.standartTest === 'yok') return [];\n"
+        "  if (s.standartTest === 'secili') return STANDART_TEST.alanlar.filter((a) => s.testler.includes(a.key));\n"
+        "  return STANDART_TEST.alanlar;\n"
+        "}\n\n"
         "/** Bir dal için giriş formunun alanları: dala özel + ortak batarya. */\n"
         "export function formAlanlari(sporId) {\n"
         "  const s = sporBul(sporId);\n"
         "  if (!s) return [];\n"
-        "  return [\n"
-        "    { baslik: 'Resmî Sonuç', guven: s.guven, alanlar: s.alanlar },\n"
-        "    { baslik: 'Standart Test', guven: 'yuksek', alanlar: STANDART_TEST.alanlar },\n"
-        "  ];\n"
+        "  const gruplar = [{ baslik: 'Resmî Sonuç', guven: s.guven, alanlar: s.alanlar }];\n"
+        "  const testler = testAlanlari(sporId);\n"
+        "  if (testler.length) gruplar.push({ baslik: 'Standart Test', guven: 'yuksek', alanlar: testler });\n"
+        "  return gruplar;\n"
         "}\n"
     )
     OUT_JS.parent.mkdir(parents=True, exist_ok=True)

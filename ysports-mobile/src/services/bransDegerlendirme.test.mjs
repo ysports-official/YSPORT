@@ -77,13 +77,13 @@ test('her branşta iyileşme puanı artırır (monotonluk)', () => {
     const iyi = bransDegerlendir(s.id, { brans, standart: Object.fromEntries(Object.keys(standart).map((k) => [k, 80])), video });
     if (taban.puan === null) continue;
     assert.equal(taban.puan, 50, `${s.name}: değişimsiz ve medyan 50 olmalı`);
-    if (p.katman.standart > 0) assert.ok(iyi.puan > taban.puan, `${s.name}: standart test artışı puanı artırmadı`);
+    if (p.katman.standart > 0 && s.standartTest !== 'yok') assert.ok(iyi.puan > taban.puan, `${s.name}: standart test artışı puanı artırmadı`);
   }
 });
 
 test('katılım ailesi sıralama yapmaz, branş sonucu puana girmez', () => {
   const k = SPORTS_CATALOG.find((s) => s.aile === 'katilim');
-  const r = bransDegerlendir(k.id, { standart: { mekik_kosu_20m: 90, el_kavrama: 90, otur_uzan: 90, mekik_30sn: 90 } });
+  const r = bransDegerlendir(k.id, { standart: { gidis_gelis_kosu_20m: 90, el_kavrama: 90, otur_uzan: 90, karin_mekik_30sn: 90 } });
   assert.equal(r.siralama, false);
   assert.equal(r.katmanlar.find((x) => x.anahtar === 'brans').agirlik, 0);
 });
@@ -101,4 +101,70 @@ test('30 fps sıçrama yüksekliği puana girmez, 240 fps girer', () => {
 
 test('bilinmeyen branş hata döner', () => {
   assert.equal(bransDegerlendir(9999).ok, false);
+});
+
+test('anlamsız genel test: e-spor/satranç/briç/karting/curling testsiz, formda test grubu yok', async () => {
+  const { formAlanlari } = await import('../data/sportsCatalog.js');
+  for (const ad of ['E-Spor', 'Satranç', 'Briç', 'Otomobil Sporları', 'Curling', 'Bilardo', 'Dart']) {
+    const s = SPORTS_CATALOG.find((x) => x.name.startsWith(ad));
+    assert.ok(s, ad);
+    assert.equal(s.standartTest, 'yok', ad);
+    assert.ok(!formAlanlari(s.id).some((g) => g.baslik === 'Standart Test'), `${ad}: test formu kalmış`);
+    const r = bransDegerlendir(s.id, { standart: { dikey_sicrama: 99, karin_mekik_30sn: 99 } });
+    const st = r.katmanlar.find((k) => k.anahtar === 'standart');
+    assert.equal(st.agirlik, 0, `${ad}: test ağırlığı sıfır olmalı`);
+  }
+});
+
+test('seçili test: okçuluk yalnız el kavrama/otur-uzan/denge; sıçrama puana girmez', () => {
+  const s = SPORTS_CATALOG.find((x) => x.name === 'Okçuluk');
+  assert.equal(s.standartTest, 'secili');
+  const sadeceSicrama = bransDegerlendir(s.id, { standart: { dikey_sicrama: 95 } });
+  assert.equal(sadeceSicrama.katmanlar.find((k) => k.anahtar === 'standart').puan, null);
+  const kavrama = bransDegerlendir(s.id, { standart: { el_kavrama: 80 } });
+  assert.equal(kavrama.katmanlar.find((k) => k.anahtar === 'standart').puan, 80);
+});
+
+test('eskrimde sıklet alanı yok; geleneksel güreşte kategori; buz hokeyi takım ailesi', () => {
+  const by = (ad) => SPORTS_CATALOG.find((x) => x.name === ad);
+  assert.ok(!by('Eskrim').alanlar.some((a) => a.key === 'siklet_kg'));
+  assert.ok(by('Geleneksel Güreşler').alanlar.some((a) => a.key === 'kategori'));
+  assert.equal(by('Buz Hokeyi').aile, 'takim');
+});
+
+test('mekik adları ayrık: karın mekiği ≠ gidiş-geliş koşusu', () => {
+  const lbl = Object.fromEntries(STANDART_TEST.alanlar.map((a) => [a.key, a.label]));
+  assert.match(lbl.karin_mekik_30sn, /Karın mekiği/);
+  assert.match(lbl.gidis_gelis_kosu_10x5, /gidiş-geliş/);
+  assert.match(lbl.gidis_gelis_kosu_20m, /gidiş-geliş/);
+  assert.ok(!Object.values(lbl).some((l) => /mekik koşusu/i.test(l)));
+});
+
+test('§4 branş alanları: halter/powerlifting ayrık kaldırışlar, katsayı alanı yok, kilo uyarısı', () => {
+  const by = (ad) => SPORTS_CATALOG.find((x) => x.name === ad);
+  const k = (ad) => by(ad).alanlar.map((a) => a.key);
+  for (const x of ['koparma_kg', 'silkme_kg', 'toplam_kg']) assert.ok(k('Halter').includes(x), x);
+  for (const x of ['squat_kg', 'bench_kg', 'deadlift_kg']) assert.ok(k('Powerlifting').includes(x), x);
+  const hepsi = SPORTS_CATALOG.flatMap((s) => s.alanlar.map((a) => a.key));
+  assert.ok(!hepsi.some((x) => /sinclair|wilks|gl_puan|ipf/i.test(x)), 'katsayı alanı kodlanmamalı');
+  for (const s of SPORTS_CATALOG) for (const a of s.alanlar) {
+    if (['siklet_kg', 'vucut_agirligi_kg'].includes(a.key)) assert.match(a.uyari || '', /18 yaş/, `${s.name} ${a.key}`);
+    if (a.kaynak === 'oneri') assert.equal(a.yon, 'bilgi', `${s.name} ${a.key}: öneri puana girmemeli`);
+  }
+});
+
+test('§5 genel izleme: puana girmez, kilo/kalori yok, seans yükü', async () => {
+  const { GENEL_IZLEME, seansYuku } = await import('../data/sportsCatalog.js');
+  assert.equal(GENEL_IZLEME.puanaGirer, false);
+  const keys = GENEL_IZLEME.alanlar.map((a) => a.key);
+  for (const k of ['uyku_suresi', 'antrenman_suresi', 'seans_rpe', 'agri_siddet']) assert.ok(keys.includes(k), k);
+  assert.ok(!keys.some((k) => /kilo|agirlik|kalori|yag|diyet/.test(k)));
+  assert.ok(GENEL_IZLEME.uyarilar.some((u) => /18 yaş/.test(u)));
+  assert.equal(seansYuku(60, 7), 420);
+  assert.equal(seansYuku(60, 11), null);
+  assert.equal(seansYuku('x', 5), null);
+  // Genel izleme anahtarları branş puanını etkilemez
+  const a = bransDegerlendir(7, { brans: { derece_sn: { simdi: 60, once: 62 } } });
+  const b = bransDegerlendir(7, { brans: { derece_sn: { simdi: 60, once: 62 }, uyku_suresi: { simdi: 9, once: 5 } } });
+  assert.equal(a.puan, b.puan);
 });

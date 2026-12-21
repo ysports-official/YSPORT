@@ -63,7 +63,7 @@ function profilUret(spor) {
     const tablo = NORMS[alan.key];
     if (!tablo) { olcumler[alan.key] = +(rnd() * 5).toFixed(1); continue; } // normsuz test
     const [mu, sigma] = tablo[cinsiyet][bant];
-    const ters = alan.key === 'mekik_kosu_10x5';
+    const ters = alan.key === 'gidis_gelis_kosu_10x5';
     olcumler[alan.key] = +normal(mu + (ters ? -0.35 : 0.35) * sigma, sigma).toFixed(1);
   }
 
@@ -116,7 +116,7 @@ const not = (seviye, m) => bulgular.push({ seviye, m });
   for (const { r } of sonuclar) bantlar[r.bant] = (bantlar[r.bant] || 0) + 1;
   if (Object.keys(bantlar).length < 3) not('UYARI', `Olgunluk bantlarından yalnızca ${Object.keys(bantlar).length} tanesi göründü: ${JSON.stringify(bantlar)}`);
 
-  const ornek = { dikey_sicrama: 40, durarak_uzun_atlama: 190, mekik_30sn: 22, otur_uzan: 22 };
+  const ornek = { dikey_sicrama: 40, durarak_uzun_atlama: 190, karin_mekik_30sn: 22, otur_uzan: 22 };
   const pp = { boyCm: 170, tahminiEriskinBoyCm: 175, yas: 15 };
   if (sgdHesapla(ornek, { ...pp, cinsiyet: 'e' }).sgd === sgdHesapla(ornek, { ...pp, cinsiyet: 'k' }).sgd) {
     not('HATA', 'Aynı ölçüm iki cinsiyette aynı SGD veriyor — norm tablosu cinsiyete göre okunmuyor');

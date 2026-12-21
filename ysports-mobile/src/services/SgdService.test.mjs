@@ -18,26 +18,26 @@ const [m2, s2] = NORMS.dikey_sicrama.e.mid;
 assert.ok(Math.abs(yuzdelik('dikey_sicrama', m2 + s2, 'e', 'mid') - 84.1) < 1);
 
 // ── TERS YÖN: hızlı koşan (düşük saniye) YÜKSEK yüzdelik almalı ──────
-const [mk, sk] = NORMS.mekik_kosu_10x5.e.mid;
-const hizli = yuzdelik('mekik_kosu_10x5', mk - sk, 'e', 'mid');   // 1 sigma hızlı
-const yavas = yuzdelik('mekik_kosu_10x5', mk + sk, 'e', 'mid');
+const [mk, sk] = NORMS.gidis_gelis_kosu_10x5.e.mid;
+const hizli = yuzdelik('gidis_gelis_kosu_10x5', mk - sk, 'e', 'mid');   // 1 sigma hızlı
+const yavas = yuzdelik('gidis_gelis_kosu_10x5', mk + sk, 'e', 'mid');
 assert.ok(hizli > 80, `hizli kosucu yuksek yuzdelik almali, alindi ${hizli}`);
 assert.ok(yavas < 20, `yavas kosucu dusuk almali, alindi ${yavas}`);
 
 // ── MIN_TEST kuralı: 3 ölçümle puan YOK, 4'le var ────────────────────
 const profil = { yas: 15, cinsiyet: 'e', boyCm: 170, tahminiEriskinBoyCm: 178 };
-const uc = sgdHesapla({ dikey_sicrama: 40, sinav_60sn: 25, mekik_30sn: 22 }, profil);
+const uc = sgdHesapla({ dikey_sicrama: 40, sinav_60sn: 25, karin_mekik_30sn: 22 }, profil);
 assert.strictEqual(uc.sgd, null, 'MIN_TEST altinda puan uretilmemeli');
 assert.ok(uc.uyari.includes(String(MIN_TEST)));
 
 const dort = sgdHesapla(
-  { dikey_sicrama: 40, sinav_60sn: 25, mekik_30sn: 22, otur_uzan: 20 }, profil);
+  { dikey_sicrama: 40, sinav_60sn: 25, karin_mekik_30sn: 22, otur_uzan: 20 }, profil);
 assert.ok(dort.yeterliVeri && dort.sgd !== null, 'MIN_TEST ile puan cikmali');
 assert.ok(dort.sgd >= 0 && dort.sgd <= 100);
 
 // Bilinmeyen test sessizce sayılmamalı
 const bilinmeyen = sgdHesapla(
-  { dikey_sicrama: 40, sinav_60sn: 25, mekik_30sn: 22, uydurma_test: 99 }, profil);
+  { dikey_sicrama: 40, sinav_60sn: 25, karin_mekik_30sn: 22, uydurma_test: 99 }, profil);
 assert.strictEqual(bilinmeyen.testSayisi, 3, 'norm tablosunda olmayan test sayilmamali');
 assert.strictEqual(bilinmeyen.sgd, null);
 
@@ -49,7 +49,7 @@ assert.strictEqual(olgunlukBandi({ boyCm: 176, tahminiEriskinBoyCm: 180 }).bant,
 assert.strictEqual(olgunlukBandi({ yas: 16, cinsiyet: 'e' }).tahmini, true);
 
 // ── Aynı ham değer, farklı olgunluk → farklı yüzdelik ────────────────
-const olcum = { dikey_sicrama: 38, sinav_60sn: 22, mekik_30sn: 20, otur_uzan: 20 };
+const olcum = { dikey_sicrama: 38, sinav_60sn: 22, karin_mekik_30sn: 20, otur_uzan: 20 };
 const erken = sgdHesapla(olcum, { yas: 14, cinsiyet: 'e', boyCm: 176, tahminiEriskinBoyCm: 180 });
 const gec   = sgdHesapla(olcum, { yas: 14, cinsiyet: 'e', boyCm: 150, tahminiEriskinBoyCm: 180 });
 assert.ok(gec.sgd > erken.sgd,
@@ -82,7 +82,7 @@ for (const v of ['e', 'Erkek', 'erkek', 'male', '', null, undefined, 'baska']) {
   assert.strictEqual(cinsiyetKodu(v), 'e', `"${v}" varsayilan erkek olmali`);
 }
 // Ham 'Kadın' ile kadin normu gercekten kullaniliyor mu
-const olcumC = { dikey_sicrama: 38, sinav_60sn: 22, mekik_30sn: 20, otur_uzan: 20 };
+const olcumC = { dikey_sicrama: 38, sinav_60sn: 22, karin_mekik_30sn: 20, otur_uzan: 20 };
 const p2 = { yas: 15, boyCm: 165, tahminiEriskinBoyCm: 170 };
 const kadin = sgdHesapla(olcumC, { ...p2, cinsiyet: 'Kadın' });
 const erkek = sgdHesapla(olcumC, { ...p2, cinsiyet: 'Erkek' });
@@ -95,7 +95,7 @@ console.log('OK — cinsiyet toleransi gecti');
 // hiçbir yerde söylenmiyordu.
 {
   const p = { yas: 15, boyCm: 170, tahminiEriskinBoyCm: 175, cinsiyet: 'e' };
-  const r = sgdHesapla({ dikey_sicrama: 40, durarak_uzun_atlama: 190, mekik_30sn: 22, flamingo_denge: 3 }, p);
+  const r = sgdHesapla({ dikey_sicrama: 40, durarak_uzun_atlama: 190, karin_mekik_30sn: 22, flamingo_denge: 3 }, p);
 
   assert.strictEqual(r.girilenSayisi, 4, 'girilen olcum sayisi oldugu gibi bildirilmeli');
   assert.strictEqual(r.testSayisi, 3, 'normu olmayan olcum puana girmemeli');
@@ -106,7 +106,7 @@ console.log('OK — cinsiyet toleransi gecti');
 
   // Puan ciksa BILE uyari devam etmeli; yoksa sporcu o testi bosuna yapar.
   const r2 = sgdHesapla(
-    { dikey_sicrama: 40, durarak_uzun_atlama: 190, mekik_30sn: 22, otur_uzan: 20, flamingo_denge: 3 }, p,
+    { dikey_sicrama: 40, durarak_uzun_atlama: 190, karin_mekik_30sn: 22, otur_uzan: 20, flamingo_denge: 3 }, p,
   );
   assert.ok(r2.sgd !== null, 'dort gecerli olcumle puan cikmali');
   assert.ok(r2.uyari && r2.uyari.includes('flamingo_denge'), 'puan ciksa bile normsuz olcum bildirilmeli');
@@ -135,3 +135,10 @@ console.log('OK — puana girmeyen olcum raporlaniyor');
   );
 }
 console.log('OK — form/norm ayrismasi denetlendi');
+
+// Eski "mekik_30sn" anahtarı yeni karın mekiğine eşlenir, puandan düşmez.
+{
+  const eski = sgdHesapla({ dikey_sicrama: 40, sinav_60sn: 25, mekik_30sn: 22, otur_uzan: 20 }, profil);
+  const yeni = sgdHesapla({ dikey_sicrama: 40, sinav_60sn: 25, karin_mekik_30sn: 22, otur_uzan: 20 }, profil);
+  assert.deepEqual(eski.detay.map((d) => d.yuzdelik), yeni.detay.map((d) => d.yuzdelik));
+}

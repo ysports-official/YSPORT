@@ -12,7 +12,7 @@
  * için Türkiye geneli kaynaklı norm olmadığından, sporcu başkasıyla değil
  * KENDİ önceki ölçümüyle karşılaştırılır (50 = değişim yok).
  */
-import { SPORTS_CATALOG, STANDART_TEST, VIDEO_OLCUM } from '../data/sportsCatalog.js';
+import { SPORTS_CATALOG, STANDART_TEST, VIDEO_OLCUM, testAlanlari } from '../data/sportsCatalog.js';
 
 // Ortak test anahtarları (puana girenler)
 const ST = STANDART_TEST.alanlar.filter((a) => a.puanaGirer !== false).map((a) => a.key);
@@ -24,7 +24,7 @@ const ST = STANDART_TEST.alanlar.filter((a) => a.puanaGirer !== false).map((a) =
 export const AILE_PROFILI = Object.freeze({
   zaman: {
     katman: { brans: 0.6, standart: 0.3, video: 0.1 },
-    test: { mekik_kosu_20m: 0.3, dikey_sicrama: 0.2, durarak_uzun_atlama: 0.2, mekik_kosu_10x5: 0.15, mekik_30sn: 0.15 },
+    test: { gidis_gelis_kosu_20m: 0.3, dikey_sicrama: 0.2, durarak_uzun_atlama: 0.2, gidis_gelis_kosu_10x5: 0.15, karin_mekik_30sn: 0.15 },
     video: { adim_frekansi: 0.4, eklem_hizi: 0.3, aktif_kare_orani: 0.2, hareket_alani: 0.1 },
     neden: 'Derece en objektif veri; dayanıklılık ve tempo öne çıkar.',
   },
@@ -36,31 +36,31 @@ export const AILE_PROFILI = Object.freeze({
   },
   hakem: {
     katman: { brans: 0.5, standart: 0.3, video: 0.2 },
-    test: { otur_uzan: 0.3, dikey_sicrama: 0.25, mekik_30sn: 0.2, sinav_60sn: 0.25 },
+    test: { otur_uzan: 0.3, dikey_sicrama: 0.25, karin_mekik_30sn: 0.2, sinav_60sn: 0.25 },
     video: { hareket_alani: 0.4, eklem_hizi: 0.3, aktif_kare_orani: 0.3 },
     neden: 'Hakem puanı esas; esneklik ve hareket genişliği önemli.',
   },
   isabet: {
     katman: { brans: 0.75, standart: 0.2, video: 0.05 },
-    test: { el_kavrama: 0.5, otur_uzan: 0.2, mekik_30sn: 0.3 },
+    test: { el_kavrama: 0.5, otur_uzan: 0.2, karin_mekik_30sn: 0.3 },
     video: { tekrar_sayisi: 1 },
     neden: 'Skor objektif; video metrikleri nişan kalitesini ölçemez, payı küçük.',
   },
   musabaka: {
     katman: { brans: 0.5, standart: 0.3, video: 0.2 },
-    test: { el_kavrama: 0.25, mekik_kosu_10x5: 0.25, sinav_60sn: 0.2, mekik_30sn: 0.15, dikey_sicrama: 0.15 },
+    test: { el_kavrama: 0.25, gidis_gelis_kosu_10x5: 0.25, sinav_60sn: 0.2, karin_mekik_30sn: 0.15, dikey_sicrama: 0.15 },
     video: { eklem_hizi: 0.35, yon_degistirme: 0.3, aktif_kare_orani: 0.2, tekrar_sayisi: 0.15 },
     neden: 'Galibiyet sikletle birlikte okunur; hız ve çeviklik belirleyici.',
   },
   takim: {
     katman: { brans: 0.3, standart: 0.4, video: 0.3 },
-    test: { mekik_kosu_10x5: 0.3, mekik_kosu_20m: 0.3, dikey_sicrama: 0.2, durarak_uzun_atlama: 0.2 },
+    test: { gidis_gelis_kosu_10x5: 0.3, gidis_gelis_kosu_20m: 0.3, dikey_sicrama: 0.2, durarak_uzun_atlama: 0.2 },
     video: { yon_degistirme: 0.35, adim_frekansi: 0.25, eklem_hizi: 0.2, aktif_kare_orani: 0.2 },
     neden: 'Bireysel maç istatistiği takım gücünden ayrışmaz; fiziksel test ağırlıklı.',
   },
   raket: {
     katman: { brans: 0.5, standart: 0.3, video: 0.2 },
-    test: { mekik_kosu_10x5: 0.4, el_kavrama: 0.2, dikey_sicrama: 0.2, mekik_kosu_20m: 0.2 },
+    test: { gidis_gelis_kosu_10x5: 0.4, el_kavrama: 0.2, dikey_sicrama: 0.2, gidis_gelis_kosu_20m: 0.2 },
     video: { eklem_hizi: 0.35, yon_degistirme: 0.35, adim_frekansi: 0.15, aktif_kare_orani: 0.15 },
     neden: 'Resmî sıralama net; çeviklik ve kol hızı öne çıkar.',
   },
@@ -72,7 +72,7 @@ export const AILE_PROFILI = Object.freeze({
   },
   katilim: {
     katman: { brans: 0, standart: 0.7, video: 0.3 },
-    test: { mekik_kosu_20m: 0.25, el_kavrama: 0.25, otur_uzan: 0.25, mekik_30sn: 0.25 },
+    test: { gidis_gelis_kosu_20m: 0.25, el_kavrama: 0.25, otur_uzan: 0.25, karin_mekik_30sn: 0.25 },
     video: { aktif_kare_orani: 0.5, hareket_alani: 0.5 },
     neden: 'Yarışma verisi standart değil: branş sonucu puana GİRMEZ, sıralama YAPILMAZ.',
     siralamaYok: true,
@@ -115,6 +115,22 @@ export function bransDegerlendir(sporId, veri = {}) {
   if (!p) return { ok: false, hata: `Aile profili yok: ${spor.aile}` };
   const notlar = [p.neden];
 
+  // Dalın anlamsız saydığı genel testler hesaba girmez (E-Spor, Satranç, Curling… "yok";
+  // Okçuluk, Golf… "secili"). Kalan test ağırlıkları yeniden normalleştirilir; test katmanı
+  // tümden yoksa ağırlığı branş ve videoya oransal dağıtılır.
+  const izinli = new Set(testAlanlari(spor.id).map((a) => a.key));
+  const testW = {};
+  let tw = 0;
+  for (const [k, a] of Object.entries(p.test)) if (izinli.has(k)) { testW[k] = a; tw += a; }
+  for (const k of Object.keys(testW)) testW[k] /= tw;
+  const katW = { ...p.katman };
+  if (!tw && katW.standart > 0) {
+    const kalan = katW.brans + katW.video;
+    if (kalan > 0) { katW.brans /= kalan; katW.video /= kalan; katW.standart = 0; }
+    else katW.standart = 0;
+    notlar.push('Bu branşta genel fiziksel test uygulanmaz.');
+  }
+
   // 1) Branş sonucu — kendi geçmişine göre gelişim
   const bransGel = {};
   for (const a of spor.alanlar) {
@@ -126,7 +142,7 @@ export function bransDegerlendir(sporId, veri = {}) {
   const brans = agirlikliOrtalama(bransW, bransGel);
 
   // 2) Standart test — norm yüzdeliği (zaten 0-100)
-  const standart = agirlikliOrtalama(p.test, veri.standart || {});
+  const standart = agirlikliOrtalama(testW, veri.standart || {});
 
   // 3) Video — kendi geçmişi; 30 fps'te güvenilmeyen metrik atlanır
   const guvenilmez = new Set(VIDEO_OLCUM.alanlar.filter((a) => !a.guvenilir_30fps).map((a) => a.key));
@@ -140,9 +156,9 @@ export function bransDegerlendir(sporId, veri = {}) {
   const video = agirlikliOrtalama(p.video, videoGel);
 
   const katmanlar = [
-    { ad: 'Branş sonucu (gelişim)', anahtar: 'brans', agirlik: p.katman.brans, ...brans },
-    { ad: 'Standart test (norm yüzdeliği)', anahtar: 'standart', agirlik: p.katman.standart, ...standart },
-    { ad: 'Video AI (gelişim)', anahtar: 'video', agirlik: p.katman.video, ...video },
+    { ad: 'Branş sonucu (gelişim)', anahtar: 'brans', agirlik: katW.brans, ...brans },
+    { ad: 'Standart test (norm yüzdeliği)', anahtar: 'standart', agirlik: katW.standart, ...standart },
+    { ad: 'Video AI (gelişim)', anahtar: 'video', agirlik: katW.video, ...video },
   ];
   let top = 0, w = 0;
   for (const k of katmanlar) {
