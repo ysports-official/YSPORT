@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   View, Text, ScrollView, TouchableOpacity, TextInput,
   StyleSheet, StatusBar, Switch, Alert, ActivityIndicator, Image,
@@ -15,6 +15,7 @@ import { renk } from '../../theme';
 import { MaterialCommunityIcons as I } from '@expo/vector-icons';
 
 export default function ProfileSettingsScreen({ navigation, route }) {
+  const kaydir = useRef(null);
   const uid  = route?.params?.uid  || '';
   const role = route?.params?.role || 'sporcu';
 
@@ -179,7 +180,7 @@ export default function ProfileSettingsScreen({ navigation, route }) {
         <View style={{ width: 36 }} />
       </View>
 
-      <ScrollView contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
+      <ScrollView ref={kaydir} contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
 
         {/* Profil fotoğrafı — 3 Eyl 2026'ya kadar "Resim Değiştir" butonu
             hiçbir şeye bağlı DEĞİLDİ; basınca hiçbir şey olmuyordu. */}
@@ -287,7 +288,9 @@ export default function ProfileSettingsScreen({ navigation, route }) {
             Onay kapısında kullanıcıya "istediğin zaman ayarlardan
             değiştirebilirsin" sözü veriliyor — burası o sözün karşılığı.
             Değişiklik ANINDA yazılır, "Kaydet" düğmesini beklemez. */}
-        <Text style={s.sectionHeader}>Veri İzinlerim</Text>
+        <Text style={s.sectionHeader}
+          // Menü → "Gizlilik ve veri izinleri" doğrudan bu bölüme gelir
+          onLayout={(e) => { if (route?.params?.bolum === 'izinler') kaydir.current?.scrollTo({ y: e.nativeEvent.layout.y - 12, animated: false }); }}>Veri İzinlerim</Text>
         <View style={s.group}>
           {RIZALAR.map((r, i, arr) => (
             <View

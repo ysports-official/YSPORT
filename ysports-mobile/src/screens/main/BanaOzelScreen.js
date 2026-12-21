@@ -179,7 +179,7 @@ export default function BanaOzelScreen({ navigation, route }) {
         onPress: () => Alert.alert('Veli onayı', VELI_ACIKLAMA, undefined, { cancelable: true }) }] : []),
     ] },
     { baslik: 'Kimler görebilir', satirlar: [
-      { ikon: 'kilit', baslik: 'Gizlilik ve veri izinleri', alt: 'Kim görür, engellediklerin', onPress: () => git({ ekran: 'ProfileSettings' }) },
+      { ikon: 'kilit', baslik: 'Gizlilik ve veri izinleri', alt: 'Veri izinlerin, engellediklerin', onPress: () => git({ ekran: 'ProfileSettings', params: { bolum: 'izinler' } }) },
       { ikon: 'guvenlik', baslik: 'Güvenlik ipuçları', alt: 'Çocuk sporcular ve para talepleri',
         onPress: () => Alert.alert('Güvenlik ipuçları', GUVENLIK, undefined, { cancelable: true }) },
     ] },
