@@ -17,7 +17,7 @@ export const HAREKETLER = {
   // Vuruş, atış, raket
   yumruk:      { ad: 'Gölge boks', cekim: CAPRAZ, sinir: 'Hızlı serilerde bazı yumruklar sayılmayabilir.', ...el({ genlik: 0.28, hiz: 3, gard: true, sayac: 'Yumruk', birlikte: 0.12 }) },
   dirsek_kombo:{ ad: 'El kombinasyonu', cekim: CAPRAZ, ...el({ gard: true, birlikte: 0.12 }) },
-  tekme:       { ad: 'Tekme', cekim: YAN, ...ayak({ sayac: 'Tekme' }) },
+  tekme:       { ad: 'Tekme', cekim: YAN, sinir: 'Dönerek atılan seri tekmeler fazla sayılabilir.', ...ayak({ sayac: 'Tekme', enAlt: -1 }) },
   diz_vurusu:  { ad: 'Diz vuruşu', cekim: YAN, ...dongu('kalca', 45, { yon: 'asagi', taraf: 'ayri', enAz: 0.4, sayac: 'Diz vuruşu', goster: 'alt' }) },
   kata:        { ad: 'Kata / form', cekim: ON, ...el({ sayac: 'El tekniği', birlikte: 0.25 }) },
   kilic:       { ad: 'Kılıç savuruşu', cekim: CAPRAZ, tekTaraf: true, ...el({ sayac: 'Savuruş' }) },
@@ -56,7 +56,7 @@ export const HAREKETLER = {
   // Güç ve teknik tekrar
   squat:       { ad: 'Squat', cekim: YAN, derinlik: 95, ...dongu('diz', 45, { yon: 'asagi', enAz: 0.7, enCok: 10, goster: 'alt' }) },
   deadlift:    { ad: 'Deadlift', cekim: YAN, ...dongu('kalca', 40, { yon: 'asagi', enAz: 0.9, enCok: 12 }) },
-  bench:       { ad: 'Bench press', cekim: YAN, ...dongu('dirsek', 45, { yon: 'asagi', enAz: 0.7, enCok: 10 }) },
+  bench:       { ad: 'Bench press', cekim: YAN, ...dongu('bilekY', 0.55, { yon: 'asagi', enAz: 0.7, enCok: 10 }) },
   halter:      { ad: 'Halter kaldırışı (koparma / silkme)', cekim: CAPRAZ, sinir: 'Bar her tekrarda yerden baş üstüne çıkarsa sayılır; omuzdan itişler sayılmaz.', ...dongu('bilekY', 1.1, { enAz: 1.5, enCok: 30, sayac: 'Kaldırış' }) },
   barfiks:     { ad: 'Barfiks', cekim: ON, ...dongu('dirsek', 50, { yon: 'asagi', enAz: 0.8, enCok: 10, elUstte: 0.01 }) },
   sprawl:      { ad: 'Sprawl', cekim: YAN, ...dongu('kalcaY', 0.7, { yon: 'asagi', enAz: 0.8, enCok: 10, sayac: 'Sprawl' }) },

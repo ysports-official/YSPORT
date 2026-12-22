@@ -2,9 +2,9 @@
 
 **Yöntem.** Bu turun kliplerinde gerçek sayı, uygulama çalıştırılmadan önce karelerden yazıldı. Klipler uygulamanın kendi ölçüm sayfasında, gerçek poz modeliyle (MediaPipe lite) masaüstü Chrome'da işlendi. "Önceki" yazan satırlar aynı oturumun daha eski turundandır.
 
-**Ayar yapılmadı.** Bu turda hiçbir sayım eşiği değişmedi. Bu yüzden önce ve sonra sayıları aynıdır, ayrı bir ayar klibi yoktur. Değişen tek şey halter ekranındaki sınır yazısı.
+**Ayar.** İlk turda (Mixkit) hiçbir sayım eşiği değişmedi. İkinci turda (Pixabay) bench ve tekme düzeltildi; aşağıda "önce → sonra" yazar.
 
-**Lisans.** Tablodaki kliplerin hepsi Mixkit "Stock Video Free License"; her birinin sayfasından tek tek bakıldı. Adres: `https://mixkit.co/free-stock-video/<ad>-<no>/`. Klipler repoda yoktur.
+**Lisans.** İlk tablodaki kliplerin hepsi Mixkit "Stock Video Free License"; her birinin sayfasından tek tek bakıldı. Adres: `https://mixkit.co/free-stock-video/<ad>-<no>/`. Klipler repoda yoktur.
 
 **Karar ölçütü.** *Güvenilir*: en az iki uygun klipte tutuyor. *Sınırlı*: tek klip, uygunsuz çekim ya da bilinen eksik var. *Sınanamadı*: uygun klip yok; yalnız bilgisayar figürüyle sınandı.
 
@@ -26,18 +26,38 @@
 | Boks | Gölge boks | 40145, belden yukarı, kamera hareketli | 9–10 | ölçmeyi reddetti | Sınırlı |
 | Boks | Gölge boks | 40276, torba, ağır çekim (önceki) | ~11 | 6 | Sınırlı: eksik sayar, ekranda yazar |
 | Boks | Yüksek diz | 583 (önceki) | 3 | 3 | Sınırlı: tek klip |
-| Güreş | Sprawl | klip bulunamadı | – | – | Sınanamadı |
+| Güreş | Sprawl | Pixabay 65162, burpee, yandan | 4–5 | 5 | Sınırlı: tek klip; burpee, güreş sprawl'ı değil |
 | Güreş | Dalma girişi | klip bulunamadı | – | – | Sınanamadı |
-| Taekwondo | Tekme | 49634 (önceki) | 1 | 1 | Güvenilir (tek tekme); seri tekme sınanmadı |
+| Taekwondo | Tekme | 49634 (önceki) | 1 | 1 | Güvenilir (tek tekme) |
 | Taekwondo | Tekme | 49630 | 1 | 1 | Güvenilir (tek tekme) |
+| Taekwondo | Seri tekme | Pixabay 203717, kickboks gölge çalışması | 7–8 | 12 → 9 | Sınırlı: fazla sayabilir, ekranda yazar |
 | Taekwondo | Tek ayak denge | uygun klip yok (50062 karanlık ve uzak) | – | – | Sınanamadı |
 | Yüzme | Kulaç | 3168, su altı (önceki) | sayılamadı | ölçmeyi reddetti | Sınanamadı |
+| Yüzme | Kulaç | Pixabay 113675, açık su, yandan | yakın kol 4 | algılamadı | Sınırlı: suda çalışmıyor, karada çekilmeli |
 | Tenis | Raket vuruşu | 877, belden yukarı | 2 | ölçmeyi reddetti | Sınanamadı: tüm vücut klibi yok |
 | Halter | Kaldırış | 44433, belden yukarı | yerden 1, omuzdan 7 itiş | 1 | Sınırlı: yalnız yerden kalkış sayılır |
 | Halter | Kaldırış | 44434, çok yakın (önceki) | 2 | ölçmeyi reddetti | Sınırlı |
-| Halter | Squat | 752 (önceki, yeniden sayıldı) | 2 + yarım | 2 | Sınırlı: bu listede tek serbest klip |
+| Halter | Squat | 752 (önceki, yeniden sayıldı) | 2 + yarım | 2 | Güvenilir (sayım) |
+| Halter | Squat | Pixabay 66366, arkadan | 4 + yarım | 4 | Güvenilir (sayım); arkadan diz açısı yanlış çıkar |
 
-Tablo yalnız **sayımı** doğrular. Açı, hız endeksi ve tempo oranı gibi değerlerin gerçek karşılığı ölçülmedi.
+## Öbür dallar (Pixabay turu)
+Pixabay İçerik Lisansı; adres `https://pixabay.com/videos/id-<no>/`. Bütün sayılar ölçümden önce yazıldı.
+
+| Hareket | Klip | Gerçek | Uygulama | Karar |
+|---|---|---|---|---|
+| Deadlift | 30416, yandan | 5 | 4 | Sınırlı: klip barla başlıyor, ilk kaldırış sayılmadı |
+| Bench press | 66999, çapraz | 7 | 10 → 7 | Sınırlı: yalnız ayar klibinde kanıtlı |
+| Hamle | 66373, yandan | 11–12 | 11 | Güvenilir (52112 ile iki klip) |
+| Şınav | 30418, yandan | 5–6 | 5 | Güvenilir (Mixkit 731 ile iki klip) |
+| Golf | 18528, 227526, 375736 | 1, 1, 1 | 1, 1, 1 | Güvenilir (sayım); baş kayması kamera oynarsa şişer |
+| Barfiks | 58985, çok yakın | 2 | ölçmeyi reddetti | Doğru davranış |
+| Amut | 80550, elleri üstünde yürüyor | duruş yok | en uzun sabit 2,3 sn | Karşılaştırılamadı |
+
+Kalan hareketler için Pixabay'de uygun klip çıkmadı (63 hareketin hepsi arandı). Bench için denenen sınama klibi (Wikimedia, tek kol göğüs itişi: gerçek 8, uygulama 1) uygun değildi: kaldıran kol hiç izlenemedi, eski yöntem de 1 verdi.
+
+**Pixabay sınırı.** Kullanım şartları otomatik veri çıkarımını ve makine öğrenmesi için toplamayı yasaklıyor. Bu yüzden bu kliplerin poz noktaları repoya konmadı ve toplu indirme yapılmadı.
+
+Tablolar yalnız **sayımı** doğrular. Açı, hız endeksi ve tempo oranı gibi değerlerin gerçek karşılığı ölçülmedi.
 
 ## Çıkarılan klipler
 Mixkit'in "Restricted" lisansı yalnız kişisel projeye izin veriyor. Bu lisanstaki 10 klip önce fark edilmeden kullanıldı (45960, 16300, 36015, 36813, 47278, 48541, 13999, 48167, 33192, 38813). Klipler ve poz dosyaları silindi, sonuçları kanıt sayılmadı. Raket vuruşunun önceki doğrulaması da bu yüzden düştü. 48167 ve 33192 hiç ölçülmedi.
@@ -46,7 +66,11 @@ Bu silme ilk 10 dal dışındaki **plank** ve **kürek** ölçümlerinin de tek 
 
 45874 (karanlık boks silueti) ve 32809 (önden koşu) gözle güvenilir sayılamadığı için kullanılmadı.
 
-## Bulunan sorun
+## Bulunan sorunlar
+**Bench press:** Yatan kişide dirsek açısı titriyordu; ölçüm bileğin omza göre yüksekliğine geçti. Bu yüzden dirsek açısı artık gösterilmiyor.
+
+**Tekme:** Adımlar da tekme sayılıyordu. Artık ayak yerden belirgin kalkmazsa sayılmıyor.
+
 **Halter:** Bar omuzdan baş üstüne itilince bilek yaklaşık 0,9 gövde boyu yükseliyor; ölçüm en az 1,1 arıyor. Koparma ve silkme yerden başladığı için eşik doğru. Kullanıcı 7 itiş yapıp 1 görünce şaşırmasın diye sınır ekrana yazıldı.
 
 ## Dala özel eksikler

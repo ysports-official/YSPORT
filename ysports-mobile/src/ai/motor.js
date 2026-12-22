@@ -217,7 +217,7 @@ const TURLER = {
       return olaylar(uz, { genlik: p.genlik, enAz: p.enAz || 0.25 }).map((o) => {
         const h = hiz.slice(Math.max(0, o.i - 12), o.i + 13).filter(Number.isFinite);
         return { ...o, t, hiz: h.length ? Math.max(...h) : 0, y: y[o.i] };
-      }).filter((o) => o.hiz >= p.hiz && (!p.ustte || o.y > 0));
+      }).filter((o) => o.hiz >= p.hiz && (!p.ustte || o.y > 0) && (p.enAlt == null || o.y > p.enAlt));   // enAlt: ayak yerdeyse adımdır, tekme değil
     });
     // Görünmeyen kol/bacak sıfır vuruş demek değildir: sayı eksik çıkar, bunu söylemeden sonuç verme.
     const uzuv = p.uc === 'ayak' ? 'Ayakların' : 'Ellerin';
