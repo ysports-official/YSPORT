@@ -281,7 +281,7 @@ export default function MainScreen({ route }) {
     </Tab.Navigator>
     <EylemSayfasi acik={!!artiGit} baslik="Ne yapmak istersin?" onKapat={() => setArtiGit(null)} eylemler={[
       { ikon: 'video', baslik: 'Video yükle', alt: 'Branşından kısa performans videosu', onPress: () => artiGit('MediaCenter') },
-      { ikon: 'ai', baslik: 'AI ile ölç', alt: 'Kamerayla tekrar ve tempo ölçümü', onPress: () => artiGit('AICamera') },
+      { ikon: 'ai', baslik: 'AI ile ölç', alt: 'Branşına özel hareket ölçümü', onPress: () => artiGit('AICamera') },
     ]} />
     </>
   );

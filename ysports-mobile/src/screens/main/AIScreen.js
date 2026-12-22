@@ -1,205 +1,233 @@
-import { renk } from '../../theme';
-import React, { useState } from 'react';
-import { View, StyleSheet, ActivityIndicator, Text, TouchableOpacity, Alert } from 'react-native';
-import { WebView } from 'react-native-webview';
+/**
+ * AI ANALİZ — dal seç → hareketi seç → kamerayla ya da videodan ölç → sonucu gör, kaydet.
+ *
+ * Poz tahmini WebView'da çalışır (src/ai/sayfa.js); dal listesi, sonuç ve kayıt native.
+ * Ölçüm açık rızaya bağlıdır (RIZALAR.ai_olcum): rıza yoksa kamera hiç açılmaz.
+ */
+import React, { useEffect, useMemo, useState } from 'react';
+import { View, Text, TouchableOpacity, ScrollView, FlatList, TextInput, StyleSheet, ActivityIndicator, BackHandler } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import * as FileSystem from 'expo-file-system/legacy';
-import { useAssets } from 'expo-asset';
-import { aiSeansiKaydet } from '../../services/AiSeansService';
-import { aiCss, AI_METIN_JS } from '../../services/aiGorunum';
+import { WebView } from 'react-native-webview';
+import { doc, getDoc } from 'firebase/firestore';
+import { db, auth } from '../../services/FirebaseConfig';
+import { rizalariOku } from '../../services/ConsentService';
+import { aiSeansiKaydet, aiGecmisi } from '../../services/AiSeansService';
+import { farkYaz } from '../../services/aiSeansKurallari';
+import { sadelestir } from '../../services/aramaGecmisi';
+import { SPORTS_CATALOG } from '../../data/sportsCatalog';
+import { dalHareketleri } from '../../data/aiHareketler';
+import { sayfaHtml } from '../../ai/sayfa';
+import { renk } from '../../theme';
+import Ikon from '../../theme/Ikon';
 
-// AI Kamera ekranı WebView olarak kalır — MediaPipe browser ortamı gerektirir
+const yaz = (n) => String(n).replace('.', ',');
+
 export default function AIScreen({ route, navigation }) {
-  const uid  = route?.params?.uid  || '';
-  const role = route?.params?.role || 'sporcu';
-  const [assets] = useAssets([require('../../../assets/app_bundle.html')]);
-  const [fileUri, setFileUri] = useState(null);
-  const [error,   setError]   = useState(null);
+  const uid = route?.params?.uid || auth.currentUser?.uid || '';
+  const [riza, setRiza] = useState(null);       // null: okunuyor
+  const [dal, setDal] = useState(route?.params?.sporAdi || null);
+  const [dalSec, setDalSec] = useState(false);
+  const [ara, setAra] = useState('');
+  const [hareket, setHareket] = useState(null);
+  const [sonuc, setSonuc] = useState(null);
+  const [gecmis, setGecmis] = useState([]);
+  const [kayit, setKayit] = useState(null);     // null | 'yaziliyor' | 'tamam' | hata metni
 
-  React.useEffect(() => {
-    if (!assets?.[0]) return;
-    // Duzeltme betigi HTML'in telefondaki KOPYASINA <head> icine yazilir. Android, WebView'i
-    // ikinci kez acinca injectedJavaScript* betiklerini atlayabiliyordu; o zaman eski web
-    // sitesinin giris sayfasi (sahte sayilar, sahte sponsor seridi) aciliyordu.
-    // Asset dosyasi degismez (OTA hash dogrulamasi icin).
-    const dest   = FileSystem.documentDirectory + 'ai_sayfa.html';
-    const srcUri = assets[0].localUri || assets[0].uri;
-    (async () => {
-      const html = await FileSystem.readAsStringAsync(srcUri);
-      const i = html.indexOf('<head>');
-      if (i < 0) throw new Error('head yok');
-      const yeni = html.slice(0, i + 6) + '<script>' + injectedJS + '</script>' + html.slice(i + 6);
-      await FileSystem.writeAsStringAsync(dest, yeni);
-      setFileUri(dest);
-    })().catch((e) => setError('AI ekranı hazırlanamadı: ' + e.message));
-  }, [assets]);
+  // Ayarlar'dan rıza verip dönünce ekran kendini yenilesin.
+  useEffect(() => {
+    const oku = () => rizalariOku(uid).then((r) => setRiza(r.ai_olcum === true));
+    oku();
+    return navigation.addListener('focus', oku);
+  }, [uid, navigation]);
 
-  /**
-   * ⚠️ BURADA SESSİZ BİR KİLİTLENME VARDI.
-   * Eski kod şöyleydi:
-   *     if (typeof pg === 'function') pg('pg50');
-   *     else window.addEventListener('ysportsReady', () => pg('pg50'));
-   *
-   * İki sorun birden:
-   *  1. Bu kod `injectedJavaScriptBeforeContentLoaded` ile İÇERİK YÜKLENMEDEN
-   *     ÖNCE çalışıyor; `pg` o anda HİÇBİR ZAMAN tanımlı değil. Yani her
-   *     seferinde `else` dalına giriliyordu.
-   *  2. `ysportsReady` olayı app_bundle.html içinde HİÇ YAYINLANMIYOR
-   *     (dosyada 0 kez geçiyor). Dinleyici asla tetiklenmiyordu.
-   * Sonuç: AI kamera sayfasına HİÇ geçilmiyor, kullanıcı paketin kendi
-   *        açılış ekranında takılı kalıyordu.
-   *
-   * Çözüm: olay beklemek yerine `pg` hazır olana kadar YOKLA. Ayrıca hata ve
-   * zaman aşımı durumunu native tarafa bildir — sessizce takılmak yerine
-   * kullanıcıya ne olduğunu söyleyebilelim.
-   */
-  const injectedJS = `
-    (function() {
-      // Android bazen "yukleme oncesi" betigi atliyor; ayni betik yuklemeden sonra da verilir, bir kez calisir.
-      if (window.__ysAiHazir) return; window.__ysAiHazir = true;
-      window.ysportsNativeUser = { uid: "${uid}", role: "${role}" };
-
-      // Paketteki sahte "X markasi sponsor oldu" seridi gizlenir (gercek marka adlari yaniltici).
-      // HTML dosyasi degistirilmiyor: degisince OTA asset hash dogrulamasi telefonda basarisiz oluyor.
-      var gizle = document.createElement('style');
-      gizle.textContent = '.ticker-band{display:none !important} #splash-screen,.screen:not(#pg50){display:none !important} #pg50 .bnav,.notch,.statusbar{display:none !important} #pg50 .topbar{padding-top:36px !important}${aiCss(renk)}';
-      // Stil hemen eklenir: DOMContentLoaded'i beklemek eski acilis resminin bir an gorunmesine yol aciyordu.
-      (document.head || document.documentElement).appendChild(gizle);
-      var domHazir = function () {
-        if (gizle.parentNode !== document.head) document.head.appendChild(gizle);
-        // Paketin geri tusu eski web sayfasina (pg4) gidiyordu; uygulamanin geri islemine baglanir.
-        var geri = document.querySelector('#pg50 .back-btn');
-        if (geri) { geri.removeAttribute('onclick'); geri.onclick = function (e) { e.preventDefault(); bildir('geri', 'pg50'); }; }
-        // HTML'de fazla bir kapanis etiketi yuzunden #pg50 .screen-wrap DISINDA kaliyor ve
-        // gorunur alanin altina ciziliyordu (AI ekrani siyah aciliyordu). Yerine tasiniyor.
-        var sayfa = document.getElementById('pg50');
-        var kap = document.querySelector('.screen-wrap');
-        if (sayfa && kap && sayfa.parentElement !== kap) kap.appendChild(sayfa);
-        // Emoji ve teknik metinler temizlenir; paket durum yazisini sonradan da degistiriyor.
-        ${AI_METIN_JS}
-        if (sayfa) {
-          var temizle = function () {
-            var g = document.createTreeWalker(sayfa, NodeFilter.SHOW_TEXT), d;
-            while ((d = g.nextNode())) { var y = metinTemizle(d.nodeValue); if (y !== d.nodeValue) d.nodeValue = y; }
-          };
-          temizle();
-          new MutationObserver(temizle).observe(sayfa, { childList: true, characterData: true, subtree: true });
-        }
-      };
-      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', domHazir);
-      else domHazir();
-
-      var bildir = function (tur, mesaj) {
-        try { window.ReactNativeWebView.postMessage(JSON.stringify({ tur: tur, mesaj: mesaj })); } catch (e) {}
-      };
-
-      // Paket içindeki bir hata sessizce yutulmasın.
-      window.addEventListener('error', function (e) {
-        bildir('hata', (e && e.message) || 'bilinmeyen betik hatası');
+  useEffect(() => {
+    if (dal || !uid) return;
+    Promise.all(['users', 'sporcular'].map((k) => getDoc(doc(db, k, uid)).then((s) => s.data()?.sporDali).catch(() => null)))
+      .then(([a, b]) => {
+        const bul = (x) => x && SPORTS_CATALOG.find((s) => sadelestir(s.name) === sadelestir(x).trim())?.name;
+        const bulunan = bul(b) || bul(a);
+        if (bulunan) setDal(bulunan); else setDalSec(true);
       });
+  }, [uid, dal]);
 
-      var gecen = 0;
-      var zamanlayici = setInterval(function () {
-        gecen += 200;
-        if (typeof pg === 'function') {
-          clearInterval(zamanlayici);
-          try {
-            pg('pg50'); bildir('hazir', 'pg50');
-            // Paketin geri tusu (pg4) ve diger yollar eski web sayfalarina gidiyordu
-            // (farkli resimli ekranlar). pg50 disi her gecis native geri olur.
-            var asilPg = pg;
-            window.pg = pg = function (id) { if (id === 'pg50') return asilPg(id); bildir('geri', id); };
-          }
-          catch (e) { bildir('hata', 'pg50 açılamadı: ' + e.message); }
-        } else if (gecen >= 20000) {
-          clearInterval(zamanlayici);
-          bildir('zamanasimi', 'Sayfa 20 saniyede hazır olmadı');
-        }
-      }, 200);
-    })(); true;
-  `;
+  // Telefonun geri tuşu bir adım geri gider; ekrandan ancak listedeyken çıkılır.
+  const geri = () => {
+    if (sonuc) { setSonuc(null); setKayit(null); return true; }
+    if (hareket) { setHareket(null); return true; }
+    if (dalSec && dal) { setDalSec(false); return true; }
+    return false;
+  };
+  useEffect(() => {
+    const d = BackHandler.addEventListener('hardwareBackPress', () => navigation.isFocused() && geri());
+    return () => d.remove();
+  });
 
-  if (error) {
-    return (
-      <SafeAreaView style={s.safe}>
-        <View style={s.center}>
-          <Text style={s.err}>{error}</Text>
-          <TouchableOpacity style={s.backBtn} onPress={() => navigation.goBack()}>
-            <Text style={s.backText}>← Geri Dön</Text>
-          </TouchableOpacity>
-        </View>
-      </SafeAreaView>
-    );
-  }
+  const html = useMemo(() => (hareket ? sayfaHtml(hareket, renk) : ''), [hareket]);
+  const { ozel, kondisyon, not } = useMemo(() => dalHareketleri(dal), [dal]);
 
-  if (!fileUri) {
-    return (
-      <SafeAreaView style={s.safe}>
-        <View style={s.center}>
-          <ActivityIndicator color={renk.vurgu} size="large" />
-          <Text style={s.loading}>AI Kamera yükleniyor...</Text>
-        </View>
-      </SafeAreaView>
-    );
-  }
+  const mesaj = async (e) => {
+    let m; try { m = JSON.parse(e.nativeEvent.data); } catch (_) { return; }
+    if (m.tur === 'uyari' || m.tur === 'hata') console.warn('AI sayfası:', m.mesaj);
+    if (m.tur !== 'sonuc') return;
+    setKayit(null); setGecmis([]);
+    setSonuc({ ...m.veri, hareket: hareket.key, sporAdi: dal });
+    aiGecmisi(uid, hareket.key).then(setGecmis).catch((x) => console.warn('AI geçmişi:', x.message));
+  };
+  const kaydet = async () => {
+    setKayit('yaziliyor');
+    try { await aiSeansiKaydet(uid, sonuc); setKayit('tamam'); } catch (e) { setKayit(e.message); }
+  };
 
-  return (
-    <View style={s.container}>
-      <WebView
-        source={{ uri: fileUri }}
-        // Betik HTML kopyasina yazili (yukarida). injectedJavaScript* KULLANILMAZ: Android onu
-        // sayfa bosken calistirip hata verdiriyor, "calisti" isareti yuzunden asil betik atlaniyordu.
-        javaScriptEnabled={true}
-        domStorageEnabled={true}
-        originWhitelist={['*']}
-        allowFileAccess={true}
-        allowUniversalAccessFromFileURLs={true}
-        allowFileAccessFromFileURLs={true}
-        mixedContentMode="always"
-        mediaPlaybackRequiresUserAction={false}
-        style={s.webview}
-        onError={(e) => setError('WebView hatası: ' + (e.nativeEvent?.description || 'bilinmiyor'))}
-        // Enjekte edilen betik durumu buradan bildiriyor. Sessiz kilitlenme
-        // yerine kullanıcı ne olduğunu görsün.
-        onMessage={async (e) => {
-          let veri;
-          try { veri = JSON.parse(e.nativeEvent.data); } catch (_) { return; }
-
-          if (veri.tur === 'geri') navigation.goBack();
-          else if (veri.tur === 'hata') setError('AI ekranı yüklenemedi: ' + veri.mesaj);
-          else if (veri.tur === 'zamanasimi') {
-            setError('AI ekranı açılamadı. İnternet bağlantını kontrol et — '
-                   + 'poz tanıma modeli çevrimiçi yükleniyor.');
-          } else if (veri.tur === 'olcum') {
-            // Kaydı NATIVE taraf yazar: oturum gerçek kullanıcının ve
-            // firestore.rules devrede. WebView yalnızca ölçüyor.
-            try {
-              await aiSeansiKaydet(uid, veri.veri);
-              Alert.alert('Kaydedildi',
-                'Seansın kaydedildi. Vuruş sayısı ve bağıl hız kendi geçmişinle '
-                + 'karşılaştırılır — mutlak hız ya da kuvvet ölçülmez.');
-            } catch (err) {
-              Alert.alert('Kaydedilemedi', err.message);
-            }
-          } else if (veri.tur === 'girisIstendi' || veri.tur === 'kayitIstendi') {
-            // WebView içindeki eski giriş/kayıt yolları kaldırıldı; kullanıcı
-            // oraya dokunursa sessiz kalmasın.
-            Alert.alert('Uygulama girişi',
-              'Giriş ve kayıt işlemleri uygulama üzerinden yapılır.');
-          }
-        }}
-      />
+  const Ust = ({ baslik }) => (
+    <View style={st.ust}>
+      <TouchableOpacity onPress={() => geri() || navigation.goBack()} hitSlop={12} accessibilityLabel="Geri"><Ikon ad="geriDon" boyut={28} renkli={renk.metin} /></TouchableOpacity>
+      <Text style={st.baslik} numberOfLines={1}>{baslik}</Text>
     </View>
+  );
+
+  if (riza === null) return <SafeAreaView style={st.kap}><ActivityIndicator color={renk.vurgu} style={{ marginTop: 80 }} /></SafeAreaView>;
+
+  if (!riza) {
+    return (
+      <SafeAreaView style={st.kap} edges={['top']}>
+        {Ust({ baslik: 'AI ile ölç' })}
+        <View style={st.orta}>
+          <Ikon ad="ai" boyut={44} renkli={renk.metin} />
+          <Text style={st.buyuk}>Önce iznin gerekiyor</Text>
+          <Text style={st.acik}>Kamera hareketini ölçmek için "Yapay zekâ ile performans ölçümü" iznini aç. Görüntün telefonundan çıkmaz; yalnız sayılar kaydedilir. İzni istediğin an kapatabilirsin.</Text>
+          <TouchableOpacity style={st.dugme} onPress={() => navigation.navigate('ProfileSettings', { uid, role: 'sporcu', bolum: 'izinler' })}><Text style={st.dugmeYazi}>İzinlere git</Text></TouchableOpacity>
+        </View>
+      </SafeAreaView>
+    );
+  }
+
+  if (sonuc) {
+    const son = gecmis[0]?.metrikler || {};
+    const [ilk, ...diger] = sonuc.metrikler;
+    return (
+      <SafeAreaView style={st.kap} edges={['top']}>
+        {Ust({ baslik: hareket.ad })}
+        <ScrollView contentContainerStyle={st.ic}>
+          {!sonuc.gecerli ? (
+            <View style={st.orta}><Ikon ad="uyari" boyut={40} renkli={renk.uyari} /><Text style={st.buyuk}>Ölçülemedi</Text><Text style={st.acik}>{sonuc.neden}</Text></View>
+          ) : (
+            <>
+              <Text style={st.dev}>{yaz(ilk.deger)}<Text style={st.birim}>  {ilk.birim === 'adet' ? ilk.ad.toLocaleLowerCase('tr') : ilk.birim}</Text></Text>
+              {farkYaz(ilk.deger, son[ilk.k]) && <Text style={st.acikSol}>{farkYaz(ilk.deger, son[ilk.k])}</Text>}
+              {(sonuc.uyari || []).map((u) => <Text key={u} style={st.uyari}>{u}</Text>)}
+              <View style={{ marginTop: 14 }}>
+                {diger.map((m) => (
+                  <View key={m.k} style={st.metrik}>
+                    <View style={{ flex: 1 }}>
+                      <Text style={st.metrikAd}>{m.ad}</Text>
+                      {farkYaz(m.deger, son[m.k]) && <Text style={st.kucuk}>{farkYaz(m.deger, son[m.k])}</Text>}
+                    </View>
+                    <Text style={st.metrikDeger}>{yaz(m.deger)}<Text style={st.kucuk}> {m.birim}</Text></Text>
+                  </View>
+                ))}
+              </View>
+              {sonuc.oneriler.length > 0 && <Text style={st.bolum}>Sonraki çalışman için</Text>}
+              {sonuc.oneriler.map((o) => <Text key={o} style={st.oneri}>{o}</Text>)}
+              <Text style={st.dipnot}>
+                Ölçüm yaklaşıktır ve yalnız kendi geçmişinle karşılaştırılır; aynı yerden, aynı açıdan çek. Hız endeksi km/s değildir. {not || ''}
+              </Text>
+            </>
+          )}
+        </ScrollView>
+        <View style={st.altCubuk}>
+          <TouchableOpacity style={[st.dugme, st.ikincil]} onPress={() => { setSonuc(null); setKayit(null); }}><Text style={st.dugmeYazi}>Yeniden ölç</Text></TouchableOpacity>
+          {sonuc.gecerli && (
+            <TouchableOpacity style={[st.dugme, { flex: 1 }, kayit === 'tamam' && st.ikincil]} disabled={kayit === 'yaziliyor' || kayit === 'tamam'} onPress={kaydet}>
+              <Text style={st.dugmeYazi}>{kayit === 'tamam' ? 'Kaydedildi' : kayit === 'yaziliyor' ? 'Kaydediliyor…' : 'Kaydet'}</Text>
+            </TouchableOpacity>
+          )}
+        </View>
+        {kayit && !['tamam', 'yaziliyor'].includes(kayit) && <Text style={st.hata}>Kaydedilemedi: {kayit}</Text>}
+      </SafeAreaView>
+    );
+  }
+
+  if (hareket) {
+    return (
+      <SafeAreaView style={st.kap} edges={['top']}>
+        {Ust({ baslik: hareket.ad })}
+        {/* baseUrl https: tarayıcı kamerayı yalnız güvenli kaynakta açar. */}
+        <WebView source={{ html, baseUrl: 'https://localhost/' }} originWhitelist={['*']} style={{ flex: 1, backgroundColor: renk.zemin }}
+          javaScriptEnabled domStorageEnabled mediaPlaybackRequiresUserAction={false} allowsInlineMediaPlayback
+          mediaCapturePermissionGrantType="grant" onMessage={mesaj} />
+      </SafeAreaView>
+    );
+  }
+
+  if (dalSec) {
+    const liste = SPORTS_CATALOG.filter((s) => sadelestir(s.name).includes(sadelestir(ara).trim()));
+    return (
+      <SafeAreaView style={st.kap} edges={['top']}>
+        {Ust({ baslik: 'Branşını seç' })}
+        <TextInput style={st.ara} placeholder="Branş ara" placeholderTextColor={renk.metinSolgun} value={ara} onChangeText={setAra} />
+        <FlatList data={liste} keyExtractor={(s) => String(s.id)} keyboardShouldPersistTaps="handled" initialNumToRender={16}
+          ListEmptyComponent={<Text style={st.acik}>Bu adla branş yok.</Text>}
+          renderItem={({ item }) => (
+            <TouchableOpacity style={st.dalSatir} onPress={() => { setDal(item.name); setDalSec(false); setAra(''); }}>
+              <Text style={st.metrikAd}>{item.name}</Text>
+              {item.name === dal && <Ikon ad="onay" boyut={20} renkli={renk.vurgu} />}
+            </TouchableOpacity>
+          )} />
+      </SafeAreaView>
+    );
+  }
+
+  const kart = (h) => (
+    <TouchableOpacity key={h.key} style={st.kart} onPress={() => setHareket(h)}>
+      <View style={{ flex: 1 }}><Text style={st.kartAd}>{h.ad}</Text><Text style={st.kucuk}>{h.cekim}</Text></View>
+      <Ikon ad="ileri" boyut={22} renkli={renk.metinSolgun} />
+    </TouchableOpacity>
+  );
+  return (
+    <SafeAreaView style={st.kap} edges={['top']}>
+      {Ust({ baslik: 'AI ile ölç' })}
+      <ScrollView contentContainerStyle={st.ic}>
+        <TouchableOpacity style={st.dalDugme} onPress={() => setDalSec(true)} accessibilityLabel="Branşı değiştir">
+          <Text style={st.buyuk}>{dal || 'Branşını seç'}</Text><Text style={st.link}>Değiştir</Text>
+        </TouchableOpacity>
+        {ozel.length > 0 && <Text style={st.bolum}>Branşına özel</Text>}
+        {ozel.map(kart)}
+        {not && <Text style={st.dipnot}>{not}</Text>}
+        <Text style={st.bolum}>Kondisyon testleri</Text>
+        {kondisyon.map(kart)}
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
-const s = StyleSheet.create({
-  safe:      { flex: 1, backgroundColor: renk.zemin },
-  container: { flex: 1, backgroundColor: renk.zemin },
-  webview:   { flex: 1 },
-  center:    { flex: 1, justifyContent: 'center', alignItems: 'center', gap: 16 },
-  loading:   { color: renk.metinSolgun, fontSize: 14, marginTop: 16 },
-  err:       { color: renk.hata, fontSize: 14, textAlign: 'center', padding: 20 },
-  backBtn:   { backgroundColor: renk.yuzey, borderRadius: 12, paddingHorizontal: 20, paddingVertical: 12 },
-  backText:  { color: renk.metin, fontWeight: '700' },
+const st = StyleSheet.create({
+  kap: { flex: 1, backgroundColor: renk.zemin },
+  ust: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 12, paddingVertical: 12 },
+  baslik: { color: renk.metin, fontSize: 20, fontWeight: '800', flex: 1 },
+  ic: { padding: 16, paddingBottom: 40 },
+  orta: { alignItems: 'center', padding: 28, gap: 12 },
+  buyuk: { color: renk.metin, fontSize: 22, fontWeight: '800' },
+  acik: { color: renk.metinIkinci, fontSize: 15, lineHeight: 22, textAlign: 'center' },
+  acikSol: { color: renk.metinIkinci, fontSize: 14 },
+  dugme: { backgroundColor: renk.vurgu, borderRadius: 12, paddingVertical: 14, paddingHorizontal: 22, alignItems: 'center' },
+  ikincil: { backgroundColor: renk.yuzey2 },
+  dugmeYazi: { color: renk.metin, fontSize: 15, fontWeight: '700' },
+  altCubuk: { flexDirection: 'row', gap: 10, padding: 16 },
+  dev: { color: renk.metin, fontSize: 60, fontWeight: '900' },
+  birim: { fontSize: 18, fontWeight: '600', color: renk.metinIkinci },
+  uyari: { color: renk.uyari, fontSize: 14, marginTop: 6 },
+  metrik: { flexDirection: 'row', alignItems: 'center', paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: renk.cizgi },
+  metrikAd: { color: renk.metin, fontSize: 15 },
+  metrikDeger: { color: renk.metin, fontSize: 18, fontWeight: '800' },
+  kucuk: { color: renk.metinSolgun, fontSize: 13, lineHeight: 18, fontWeight: '400' },
+  bolum: { color: renk.metin, fontSize: 16, fontWeight: '800', marginTop: 20, marginBottom: 10 },
+  oneri: { color: renk.metin, fontSize: 15, lineHeight: 21, backgroundColor: renk.yuzey, borderRadius: 12, padding: 14, marginBottom: 8 },
+  dipnot: { color: renk.metinSolgun, fontSize: 13, lineHeight: 19, marginTop: 12 },
+  hata: { color: renk.hata, fontSize: 14, textAlign: 'center', paddingBottom: 14 },
+  ara: { backgroundColor: renk.yuzey, color: renk.metin, borderRadius: 12, paddingHorizontal: 14, paddingVertical: 11, fontSize: 16, marginHorizontal: 16, marginBottom: 8 },
+  dalSatir: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 15, borderBottomWidth: 1, borderBottomColor: renk.cizgi },
+  dalDugme: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
+  link: { color: renk.vurgu, fontWeight: '700', fontSize: 15 },
+  kart: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: renk.yuzey, borderRadius: 14, padding: 16, marginBottom: 10 },
+  kartAd: { color: renk.metin, fontSize: 16, fontWeight: '700', marginBottom: 3 },
 });
