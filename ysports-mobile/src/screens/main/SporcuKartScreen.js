@@ -107,7 +107,13 @@ export default function SporcuKartScreen({ route, navigation }) {
           {mesgul && <ActivityIndicator style={StyleSheet.absoluteFill} color={renk.metin} />}
         </TouchableOpacity>
 
-        <Text style={st.ad}>{ad}</Text>
+        <View style={st.satir}>
+          <Text style={[st.ad, { flexShrink: 1 }]}>{ad}</Text>
+          <TouchableOpacity hitSlop={12} accessibilityLabel="Ad, şehir, branş ve kulübü düzenle"
+            onPress={() => navigation.navigate('ProfileSettings', { uid, role: 'sporcu' })}>
+            <Text style={st.link}>Düzenle</Text>
+          </TouchableOpacity>
+        </View>
         <Text style={st.alt}>{[kk.sporDali, kk.sehir].filter(Boolean).join(' · ') || 'Branş ve il eksik'}</Text>
         <Text style={st.solgun}>{kk.kulup ? `Kulüp: ${kk.kulup}` : 'Kulüp eklenmedi'}</Text>
 

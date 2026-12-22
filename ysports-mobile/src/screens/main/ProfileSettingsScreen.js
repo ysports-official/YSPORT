@@ -156,6 +156,7 @@ export default function ProfileSettingsScreen({ navigation, route }) {
       // Kulüp, sponsor ve il temsilcisi sporcuyu `sporcular` kaydından görür; eşitlenmezse
       // burada değişen şehir/branş onlara eski hâliyle görünür.
       if (role === 'sporcu') await setDoc(doc(getFirestore(getApp()), 'sporcular', u.uid), {
+        ...(ad.trim() && { ad: ad.trim(), soyad: soyad.trim(), fullName: `${ad} ${soyad}`.trim() }),
         ...(sehir.trim() && { sehir: sehir.trim() }),
         ...(branch.trim() && { sporDali: branch.trim() }),
         ...(kulup !== null && { kulup: kulup.trim() || null }),
