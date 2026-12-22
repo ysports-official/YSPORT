@@ -41,6 +41,7 @@ export default function ProfileSettingsScreen({ navigation, route }) {
   const [yas,     setYas]     = useState('');
   const [sehir,   setSehir]   = useState('');
   const [branch,  setBranch]  = useState('');
+  const [kulup,   setKulup]   = useState(null);   // null: sporcu kaydı okunamadı → kaydederken dokunma
 
   useEffect(() => {
     (async () => {
@@ -66,7 +67,12 @@ export default function ProfileSettingsScreen({ navigation, route }) {
         // ikiye bölünürse biri güncellenip diğeri unutulur.
         try {
           const sp = await getDoc(doc(getFirestore(getApp()), 'sporcular', u.uid));
-          if (sp.exists()) setFotoUrl(sp.data().fotoUrl || null);
+          const k = sp.exists() ? sp.data() : {};
+          setFotoUrl(k.fotoUrl || null);
+          setKulup(k.kulup || '');
+          // Kayıt formu şehir ve branşı yalnız sporcu kaydına yazıyor; burada boş görünüyordu.
+          setSehir((x) => x || k.sehir || '');
+          setBranch((x) => x || k.sporDali || '');
         } catch (e) {
           console.warn('foto oku:', e.message);
         }
@@ -147,7 +153,15 @@ export default function ProfileSettingsScreen({ navigation, route }) {
         sehir, sporDali: branch,
         updatedAt: new Date(),
       }, { merge: true });
-      Alert.alert('Kaydedildi', 'Profiliniz güncellendi.');
+      // Kulüp, sponsor ve il temsilcisi sporcuyu `sporcular` kaydından görür; eşitlenmezse
+      // burada değişen şehir/branş onlara eski hâliyle görünür.
+      if (role === 'sporcu') await setDoc(doc(getFirestore(getApp()), 'sporcular', u.uid), {
+        ...(sehir.trim() && { sehir: sehir.trim() }),
+        ...(branch.trim() && { sporDali: branch.trim() }),
+        ...(kulup !== null && { kulup: kulup.trim() || null }),
+        updatedAt: new Date(),
+      }, { merge: true });
+      Alert.alert('Kaydedildi', 'Profilin güncellendi.');
     } catch (e) {
       Alert.alert('Hata', e.message);
     } finally {
@@ -214,7 +228,8 @@ export default function ProfileSettingsScreen({ navigation, route }) {
           <Field label="Soyad" value={soyad}  onChangeText={setSoyad} />
           <Field label="Yaş"   value={yas}    onChangeText={setYas}    keyboardType="numeric" />
           <Field label="Şehir" placeholder="Örn. İstanbul" value={sehir}  onChangeText={setSehir} />
-          <Field label="Branş" placeholder="Örn. Futbol" value={branch} onChangeText={setBranch} last />
+          <Field label="Branş" placeholder="Örn. Futbol" value={branch} onChangeText={setBranch} last={role !== 'sporcu'} />
+          {role === 'sporcu' && <Field label="Kulüp" placeholder="Kulübün yoksa boş bırak" value={kulup || ''} onChangeText={setKulup} last />}
           <TouchableOpacity style={s.saveBtn} onPress={save} disabled={saving}>
             {saving
               ? <ActivityIndicator color={renk.metin} />

@@ -34,6 +34,7 @@ export const IKONLAR = {
   sporcu:      'run-fast',
   federasyon:  'bank',
   kulup:       'shield-star',
+  duyuru:      'bullhorn',
   temsilci:    'city-variant',
   yonetici:    'cog',
 

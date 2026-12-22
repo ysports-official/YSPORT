@@ -1,5 +1,5 @@
 import assert from 'node:assert';
-import { sistemBildirimleri, aktiviteBildirimleri } from './bildirimKurallari.js';
+import { sistemBildirimleri, aktiviteBildirimleri, duyuruBildirimleri } from './bildirimKurallari.js';
 const belgeler = [{ anahtar: 'sporcu', baslik: 'Sporcu Sözleşmesi', surum: 2 }, { anahtar: 'aydinlatma', baslik: 'Aydınlatma', surum: 1 }];
 const l = sistemBildirimleri({ role: 'sporcu', user: { isMinor: true, consentStatus: 'pending', imzalar: { sporcu: { surum: 1 }, aydinlatma: { surum: 1 } } },
   sporcu: {}, videolar: [{ id: 'a', title: 'Sprint', reviewStatus: 'rejected' }, { id: 'b', title: 'Atlama', reviewStatus: 'approved' }], belgeler });
@@ -13,4 +13,15 @@ const a = aktiviteBildirimleri([
   { id: 1, tur: 'yeni_video', sporcuUid: 'ben', ms: 5 }, { id: 2, tur: 'yeni_video', sporcuUid: 'x', ms: 1 },
   { id: 3, tur: 'yeni_video', sporcuUid: 'engel', ms: 9 }, { id: 4, tur: 'yeni_video', sporcuUid: 'y', ms: 3 }], { uid: 'ben', engelliler: ['engel'] });
 assert.deepStrictEqual(a.map((x) => x.id), [4, 2]);
+// Duyuru: yalnız kendi kulübü ve ili; federasyon ve başkaları çıkar, yeni önce
+const D = [
+  { id: 1, kulupUid: 'k', kulup: 'Işık SK', baslik: 'Antrenman', metin: '18.00', ms: 5 },
+  { id: 2, kulupUid: 'z', kulup: 'Başka SK', baslik: 'X', metin: 'x', ms: 9 },
+  { id: 3, scope: 'il', il: 'İzmir', text: 'Seçmeler', ms: 7 },
+  { id: 4, scope: 'il', il: 'Ankara', text: 'Seçmeler', ms: 8 },
+  { id: 5, fedUid: 'f', metin: 'Genel', ms: 10 },
+];
+assert.deepStrictEqual(duyuruBildirimleri(D, { kulup: ' ışık  sk', il: 'izmir' }).map((x) => x.id), ['d-3', 'd-1']);
+assert.deepStrictEqual(duyuruBildirimleri(D, {}), [], 'kulübü ve ili boş sporcuya duyuru düşmez');
+assert.deepStrictEqual(duyuruBildirimleri([{ id: 6, kulupUid: 'q', kulup: '', metin: 'a' }], { kulup: '' }), []);
 console.log('OK — bildirimKurallari');

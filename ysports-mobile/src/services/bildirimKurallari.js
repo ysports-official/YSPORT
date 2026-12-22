@@ -1,3 +1,5 @@
+import { sadelestir } from './aramaGecmisi.js';
+
 /**
  * Bildirim merkezi — "Sistem" bölümü kullanıcının KENDİ verisinden hesaplanır.
  * Sunucuda kişiye özel bildirim kaydı yok (Cloud Functions yok); uydurma bildirim gösterilmez.
@@ -41,5 +43,29 @@ export function aktiviteBildirimleri(kayitlar = [], { uid, engelliler = [] } = {
     .filter((b) => b.tur === 'yeni_video' && b.sporcuUid !== uid && !engelliler.includes(b.sporcuUid))
     .map((b) => ({ id: b.id, ikon: 'video', baslik: `${b.sporcuAdi || 'Bir sporcu'} yeni video paylaştı`, alt: b.videoBaslik || '',
       ms: b.createdAt?.toMillis?.() ?? b.ms ?? 0 }))
+    .sort((a, b) => b.ms - a.ms);
+}
+
+/** Kulüp ve il adı elle yazılıyor: "deneme  sk" ile "Deneme SK" aynı sayılır. */
+const adAnahtari = (x) => sadelestir(x).replace(/\s+/g, ' ').trim();
+
+/**
+ * Sporcuya düşen duyurular: yalnız KENDİ kulübünün ve KENDİ ilinin duyuruları.
+ * Federasyon duyurusu (fedUid) gösterilmez: kayıtta branş yok, kime ait olduğu bilinemez.
+ */
+export function duyuruBildirimleri(kayitlar = [], { kulup, il } = {}) {
+  const k = adAnahtari(kulup); const i = adAnahtari(il);
+  return kayitlar
+    .map((d) => {
+      const kulupten = !!k && !!d.kulupUid && adAnahtari(d.kulup) === k;
+      const ilden = !!i && d.scope === 'il' && adAnahtari(d.il) === i;
+      if (!kulupten && !ilden) return null;
+      const metin = d.metin || d.text || '';
+      const gonderen = kulupten ? d.kulup : `${d.il} il temsilciliği`;
+      return { id: 'd-' + d.id, ikon: kulupten ? 'kulup' : 'duyuru', baslik: d.baslik || gonderen,
+        alt: d.baslik ? `${gonderen}\n${metin}` : metin, tamMetin: true, onem: 'bilgi',
+        ms: d.createdAt?.toMillis?.() ?? d.ms ?? 0 };
+    })
+    .filter((x) => x && x.alt)
     .sort((a, b) => b.ms - a.ms);
 }

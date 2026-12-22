@@ -1,5 +1,6 @@
 /**
- * BİLDİRİM MERKEZİ — Instagram "Bildirimler" / TikTok "Gelen kutusu" gibi iki bölüm:
+ * BİLDİRİM MERKEZİ — Instagram "Bildirimler" / TikTok "Gelen kutusu" gibi bölümler:
+ *  - Duyurular (yalnız sporcu): kendi kulübünün ve ilinin duyuruları.
  *  - Aktivite: başkalarının yeni videoları (bildirimler koleksiyonu).
  *  - Sistem: kullanıcının kendi durumu (veli onayı, imza, kart, video incelemesi) — hesaplanır.
  */
@@ -7,12 +8,12 @@ import React, { useEffect, useState } from 'react';
 import { View, Text, FlatList, TouchableOpacity, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { collection, query, where, limit, getDocs, doc, getDoc } from 'firebase/firestore';
+import { collection, query, where, orderBy, limit, getDocs, doc, getDoc } from 'firebase/firestore';
 import { db, auth } from '../../services/FirebaseConfig';
 import { watchVideos } from '../../services/VideoService';
 import { engellenenleriOku } from '../../services/ModerasyonService';
 import { rolBelgeleri } from '../../services/imzaBelgeleri';
-import { sistemBildirimleri, aktiviteBildirimleri } from '../../services/bildirimKurallari';
+import { sistemBildirimleri, aktiviteBildirimleri, duyuruBildirimleri } from '../../services/bildirimKurallari';
 import Ikon from '../../theme/Ikon';
 import { renk } from '../../theme';
 
@@ -34,6 +35,7 @@ export default function BildirimlerScreen({ navigation, route }) {
   const [sporcu, setSporcu] = useState({});
   const [videolar, setVideolar] = useState([]);
   const [aktivite, setAktivite] = useState(null);
+  const [duyuruKayit, setDuyuruKayit] = useState(null);   // null: yükleniyor, 'hata': alınamadı
 
   useEffect(() => {
     if (!uid) return undefined;
@@ -51,11 +53,27 @@ export default function BildirimlerScreen({ navigation, route }) {
     })();
     if (role !== 'sporcu') return undefined;
     getDoc(doc(db, 'sporcular', uid)).then((s) => setSporcu(s.data() || {})).catch(() => {});
+    // Süzme cihazda: kulüp/il adı elle yazıldığı için birebir sorgu kaçırıyor.
+    // ponytail: son 100 duyuru; sayı büyürse duyuruya kulupUid/il anahtarıyla sorgu yazılır.
+    getDocs(query(collection(db, 'duyurular'), orderBy('createdAt', 'desc'), limit(100)))
+      .then((s) => setDuyuruKayit(s.docs.map((d) => ({ id: d.id, ...d.data() }))))
+      .catch((e) => { console.warn('duyurular:', e.message); setDuyuruKayit('hata'); });
     return watchVideos(uid, setVideolar, () => setVideolar([]));
   }, [uid, role]);
 
   const sistem = sistemBildirimleri({ role, user, sporcu, videolar, belgeler: rolBelgeleri(role) });
-  const liste = sekme === 'sistem' ? sistem : (aktivite || []);
+  const kulup = sporcu.kulup || user.kulup;
+  const il = user.sehir || sporcu.sehir || sporcu.il || user.city;
+  const duyurular = Array.isArray(duyuruKayit) ? duyuruBildirimleri(duyuruKayit, { kulup, il }) : [];
+  const liste = { sistem, aktivite: aktivite || [], duyuru: duyurular }[sekme];
+  const bosMetin = {
+    sistem: 'Her şey yolunda. Yapman gereken bir şey yok.',
+    aktivite: aktivite === null ? 'Yükleniyor…' : 'Henüz yeni bir paylaşım yok.',
+    duyuru: duyuruKayit === null ? 'Yükleniyor…'
+      : duyuruKayit === 'hata' ? 'Duyurular alınamadı. İnternetini kontrol edip ekranı yeniden aç.'
+        : !kulup && !il ? 'Ayarlar\'dan kulübünü ve şehrini ekleyince duyuruları burada görürsün.'
+          : 'Kulübünden veya ilinden duyuru yok.',
+  }[sekme];
   const uyariSayisi = sistem.filter((x) => x.onem === 'uyari').length;
 
   const satir = ({ item }) => (
@@ -66,7 +84,7 @@ export default function BildirimlerScreen({ navigation, route }) {
       </View>
       <View style={{ flex: 1 }}>
         <Text style={st.baslik}>{item.baslik}</Text>
-        {!!item.alt && <Text style={st.alt} numberOfLines={2}>{item.alt}</Text>}
+        {!!item.alt && <Text style={st.alt} numberOfLines={item.tamMetin ? undefined : 2}>{item.alt}</Text>}
       </View>
       {item.ms ? <Text style={st.zaman}>{zaman(item.ms)}</Text> : item.hedef ? <Ikon ad="ileri" boyut={20} renkli={renk.metinSolgun} /> : null}
     </TouchableOpacity>
@@ -81,7 +99,7 @@ export default function BildirimlerScreen({ navigation, route }) {
         <Text style={st.ustBaslik}>Bildirimler</Text>
       </View>
       <View style={st.sekmeler}>
-        {[['sistem', `Hesabım${uyariSayisi ? ` (${uyariSayisi})` : ''}`], ['aktivite', 'Aktivite']].map(([k, ad]) => (
+        {[['sistem', `Hesabım${uyariSayisi ? ` (${uyariSayisi})` : ''}`], ...(role === 'sporcu' ? [['duyuru', 'Duyurular']] : []), ['aktivite', 'Aktivite']].map(([k, ad]) => (
           <TouchableOpacity key={k} style={[st.sekme, sekme === k && st.sekmeSecili]} onPress={() => setSekme(k)}>
             <Text style={[st.sekmeYazi, sekme === k && { color: renk.metin }]}>{ad}</Text>
           </TouchableOpacity>
@@ -92,10 +110,7 @@ export default function BildirimlerScreen({ navigation, route }) {
         keyExtractor={(x) => String(x.id)}
         renderItem={satir}
         ListEmptyComponent={
-          <Text style={st.bos}>
-            {sekme === 'aktivite' && aktivite === null ? 'Yükleniyor…'
-              : sekme === 'aktivite' ? 'Henüz yeni bir paylaşım yok.' : 'Her şey yolunda. Yapman gereken bir şey yok.'}
-          </Text>
+          <Text style={st.bos}>{bosMetin}</Text>
         }
       />
     </SafeAreaView>
