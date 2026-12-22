@@ -1,6 +1,6 @@
 // node src/services/aiSeans.test.mjs — sayfadan gelen veri güvenilmezdir; yalnız beklenen alanlar kaydedilir.
 import assert from 'node:assert';
-import { seansiDogrula, oncekiler, farkYaz } from './aiSeansKurallari.js';
+import { seansiDogrula, oncekiler, farkYaz, kiyasla } from './aiSeansKurallari.js';
 
 const ham = { gecerli: true, hareket: 'squat', sporAdi: 'Halter', kaynak: 'video', metrikler: [{ k: 'tekrar', deger: 12 }, { k: 'alt', deger: 84 }], kalite: { sure: 30, kareHizi: 28, gorunurluk: 97 } };
 const iyi = seansiDogrula(ham);
@@ -18,4 +18,8 @@ assert.deepEqual(oncekiler([{ createdAt: 1, metrikler: { a: 1 } }, { olcumler: {
 assert.equal(farkYaz(12, 10), 'geçen sefer 10 (+2)');
 assert.equal(farkYaz(1.5, 2), 'geçen sefer 2 (−0,5)');
 assert.equal(farkYaz(3, undefined), null);
+const on = { metrikler: { tekrar: 5, hiz_ort: 15.7, hava: 0.4 }, kareHizi: 30 };
+assert.deepEqual(kiyasla(on, 10), { tekrar: 5 });
+assert.deepEqual(kiyasla(on, 29), on.metrikler);
+assert.deepEqual(kiyasla(undefined, 30), {});
 console.log('OK — ai ölçüm kaydı');

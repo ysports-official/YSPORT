@@ -12,7 +12,7 @@ import { doc, getDoc } from 'firebase/firestore';
 import { db, auth } from '../../services/FirebaseConfig';
 import { rizalariOku } from '../../services/ConsentService';
 import { aiSeansiKaydet, aiGecmisi } from '../../services/AiSeansService';
-import { farkYaz } from '../../services/aiSeansKurallari';
+import { farkYaz, kiyasla } from '../../services/aiSeansKurallari';
 import { sadelestir } from '../../services/aramaGecmisi';
 import { SPORTS_CATALOG } from '../../data/sportsCatalog';
 import { dalHareketleri } from '../../data/aiHareketler';
@@ -102,7 +102,7 @@ export default function AIScreen({ route, navigation }) {
   }
 
   if (sonuc) {
-    const son = gecmis[0]?.metrikler || {};
+    const son = kiyasla(gecmis[0], sonuc.kalite.kareHizi);
     const [ilk, ...diger] = sonuc.metrikler;
     return (
       <SafeAreaView style={st.kap} edges={['top']}>

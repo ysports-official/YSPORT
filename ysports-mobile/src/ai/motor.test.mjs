@@ -69,7 +69,7 @@ const hata = [];
 for (const [key, h] of Object.entries(HAREKETLER)) {
   const s = S[key];
   if (!s) { hata.push(`${key}: test senaryosu yok`); continue; }
-  for (const fps of [30, 18]) {
+  for (const fps of (['vurus', 'sicrama', 'salinim'].includes(h.tur) ? [30, 18] : [30, 12])) {
     const r = analizEt(kukla(s.poz, { kamera: s.k, fps }), h);
     const y = (m) => hata.push(`${key} @${fps}: ${m} — ${r.neden || r.metrikler.map((x) => `${x.k}=${x.deger}`).join(' ')}`);
     if (!r.gecerli) { y('geçersiz'); continue; }

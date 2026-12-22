@@ -24,7 +24,11 @@ export function seansiDogrula(ham) {
 }
 
 const ms = (t) => t?.toMillis?.() ?? (typeof t === 'number' ? t : 0);
-export const oncekiler = (kayitlar) => kayitlar.filter((k) => k.metrikler).map((k) => ({ t: ms(k.createdAt), metrikler: k.metrikler })).sort((a, b) => b.t - a.t);
+export const oncekiler = (kayitlar) => kayitlar.filter((k) => k.metrikler).map((k) => ({ t: ms(k.createdAt), metrikler: k.metrikler, kareHizi: k.kalite?.kareHizi })).sort((a, b) => b.t - a.t);
+
+/** Hız endeksi ve havada kalma kare hızına bağlıdır (aynı servis 30 karede 15,7, 18 karede 10,9 çıkar): farklı hızda çekilenler kıyaslanmaz. */
+export const kiyasla = (onceki, kareHizi) => (onceki ? Object.fromEntries(Object.entries(onceki.metrikler).filter(([k]) =>
+  !/^(hiz|hava|yaklasik)/.test(k) || Math.abs((onceki.kareHizi || 0) - (kareHizi || 0)) <= 3)) : {});
 
 /** Fark metni. İyi/kötü demez: açının ya da temponun büyümesi her harekette iyi değildir. */
 export function farkYaz(deger, onceki) {

@@ -167,6 +167,9 @@ const TURLER = {
       ana = cift && Math.abs(g[0] - g[1]) < 0.15 ? d[0].map((v, i) => ort([v, d[1][i]])) : d[g[1] > g[0] ? 1 : 0];
       tum = olaylar(ana, p);
     }
+    if (doluluk(ana) < 0.5) return { sayac: 0, metrikler: [], neden: 'Bu hareket için gereken eklemler kadrajda değil. Uzaklaş; tüm vücudun görünsün.' };
+    // Barfiks: bardan inince kol bükülmesi tekrar değildir.
+    if (p.elUstte) { const y = [0, 1].map((t) => sinyal(K, S, 'bilekY', t)); tum = tum.filter((o) => Math.max(...y.map((d) => ort(d.slice(Math.max(0, o.i - 5), o.i + 6))).filter(Number.isFinite), -9) > p.elUstte); }
     const tek = p.taraf === 'ayri' ? (L.length >= R.length ? L : R) : tum;
     const ar = aralikSn(tek, p.enCok || 6), met = [M('tekrar', p.sayac || 'Tekrar', tum.length, 'adet')];
     const tempo = 60 / medyan(ar);
@@ -190,7 +193,8 @@ const TURLER = {
     }
     const per = anaPeriyot(ana, p.enAz || 0.3, p.enCok || 6), sayimPer = medyan(ar);
     const uyum = Number.isFinite(per) && Number.isFinite(sayimPer) ? Math.min(Math.abs(per / sayimPer - 1), Math.abs(2 * per / sayimPer - 1), Math.abs(per / sayimPer / 2 - 1)) : NaN;
-    return { sayac: tum.length, metrikler: met, uyumsuz: tum.length > 4 && uyum > 0.25 };
+    return { sayac: tum.length, metrikler: met, uyumsuz: tum.length > 4 && uyum > 0.25,
+      eksik: doluluk(ana) < 0.85 ? 'Gereken eklemler bazı karelerde kadrajdan çıktı; sayı eksik olabilir.' : null };
   },
 
   /** Ani uzanma: yumruk, tekme, smaç, atış. Kol/bacak hem HIZLANMALI hem UZANMALI. */
@@ -390,7 +394,7 @@ function oneriler(h, met, eksik) {
   if (m.gard != null && m.gard < 70) o.push('Ellerin sık sık omuz altına iniyor. Vuruştan sonra elini çenene geri getir.');
   if (m.inis_diz > 150) o.push('İnişte dizlerin neredeyse düz. Dizini bükerek yumuşak in.');
   if (h.derinlik && m.alt > h.derinlik + 10) o.push(`En dipte ${m.alt}° ölçüldü. Rahatsa biraz daha derine inmeyi dene.`);
-  if (m.salinim > 8) o.push('Gövden duruş sırasında oynuyor. Ayaklarını omuz genişliğinde açıp nefesini sakinleştir.');
+  if (m.salinim > 8 && m.salinim <= 25) o.push('Gövden duruş sırasında oynuyor. Nefesini sakinleştir, bakışını tek noktada tut.');
   if (m.oyn_dirsek > 15) o.push('Dirsek açın her tekrarda değişiyor. Yavaşlayıp aynı bitirişi tekrarla.');
   if (m.bas > 40) o.push('Savuruşta başın çok kayıyor. Bakışını topta tut.');
   return o.slice(0, 3);
@@ -411,9 +415,11 @@ function analizEt(kareler, h) {
   if (!(r.sayac > 0)) return { ...bos(r.neden || 'Bu hareket algılanmadı. Çekim açısını ve seçtiğin hareketi kontrol et.'), metrikler: [] };
   const uyari = [];
   if (h.sinir) uyari.push(h.sinir);
-  if (r.eksik && !h.tekTaraf) uyari.push(r.eksik);
+  if (r.eksik && !(h.tekTaraf && h.tur === 'vurus')) uyari.push(r.eksik);
   if (r.uyumsuz) uyari.push('Hareketin ritmi düzensiz; sayı yaklaşık olabilir.');
-  if (kalite.kareHizi < 18 && ['vurus', 'sicrama', 'salinim'].includes(h.tur)) uyari.push('Kare hızı düşük: çok hızlı hareketler kaçmış olabilir.');
+  if (kalite.kareHizi < 18 && ['vurus', 'sicrama', 'salinim'].includes(h.tur)) uyari.push('Kare hızı düşük: hızlı hareketler kaçmış olabilir. "Videodan ölç" daha doğru sayar.');
+  // Bu kadar kayma bir duruşta gövdeden değil, oynayan telefondan gelir.
+  if (met.some((x) => x.k === 'salinim' && x.deger > 25)) uyari.push('Telefon çekim sırasında oynamış olabilir; sabitleyip yeniden ölç.');
   if (gorunen < 0.8) uyari.push('Vücudun bazı karelerde görünmedi.');
   return { gecerli: true, neden: null, sayac: r.sayac, sayacBirim: r.sayacBirim || '', metrikler: met, oneriler: oneriler(h, met, r.eksik || h.sinir), uyari, kalite };
 }

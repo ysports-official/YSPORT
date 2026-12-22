@@ -58,7 +58,7 @@ export const HAREKETLER = {
   deadlift:    { ad: 'Deadlift', cekim: YAN, ...dongu('kalca', 40, { yon: 'asagi', enAz: 0.9, enCok: 12 }) },
   bench:       { ad: 'Bench press', cekim: YAN, ...dongu('dirsek', 45, { yon: 'asagi', enAz: 0.7, enCok: 10 }) },
   halter:      { ad: 'Halter kaldırışı (koparma / silkme)', cekim: CAPRAZ, ...dongu('bilekY', 1.1, { enAz: 1.5, enCok: 30, sayac: 'Kaldırış' }) },
-  barfiks:     { ad: 'Barfiks', cekim: ON, ...dongu('dirsek', 50, { yon: 'asagi', enAz: 0.8, enCok: 10 }) },
+  barfiks:     { ad: 'Barfiks', cekim: ON, ...dongu('dirsek', 50, { yon: 'asagi', enAz: 0.8, enCok: 10, elUstte: 0.01 }) },
   sprawl:      { ad: 'Sprawl', cekim: YAN, ...dongu('kalcaY', 0.7, { yon: 'asagi', enAz: 0.8, enCok: 10, sayac: 'Sprawl' }) },
   dalis_giris: { ad: 'Tek dalma girişi (partnersiz)', cekim: YAN, ...dongu('kalcaY', 0.35, { yon: 'asagi', enAz: 0.7, enCok: 10, sayac: 'Giriş' }) },
   uchikomi:    { ad: 'Uchi-komi (gölge)', cekim: YAN, ...dongu('govde', 18, { enAz: 0.6, enCok: 8, sayac: 'Giriş', goster: 'ust' }) },

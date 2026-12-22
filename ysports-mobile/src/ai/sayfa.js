@@ -58,20 +58,23 @@ async function hazirla() {
   return poz;
 }
 const CIZGI = [[11,12],[11,23],[12,24],[23,24],[11,13],[13,15],[12,14],[14,16],[23,25],[25,27],[24,26],[26,28]];
+// Model kadraj dışındaki eklemi TAHMİN eder ve güvenli gösterir; görülmeyen eklemden ölçüm üretilmez.
+const kadrajda = (p) => p.x > -.02 && p.x < 1.02 && p.y > -.02 && p.y < 1.02;
 function isle(t) {
   const W = v.videoWidth, Y = v.videoHeight;
   if (!W) return;
   if (c.width !== W) { c.width = W; c.height = Y; }
   damga = Math.max(damga + 1, Math.round(t));
   const r = poz.detectForVideo(v, damga), n = r.landmarks[0], w = r.worldLandmarks[0], o = W / Y;
-  kareler.push({ t, n: n ? n.map((p) => [p.x * o, p.y, p.visibility ?? 1]) : null, w: w ? w.map((p) => [p.x, p.y, p.z]) : null });
+  kareler.push({ t, n: n ? n.map((p) => [p.x * o, p.y, kadrajda(p) ? p.visibility ?? 1 : 0]) : null, w: w ? w.map((p) => [p.x, p.y, p.z]) : null });
   g.clearRect(0, 0, W, Y);
   if (!n) return;
   g.lineWidth = Math.max(3, Y / 180); g.strokeStyle = '${renk.vurgu}'; g.fillStyle = 'white'; g.lineCap = 'round';
   for (const [a, b] of CIZGI) if (n[a].visibility > .35 && n[b].visibility > .35) { g.beginPath(); g.moveTo(n[a].x * W, n[a].y * Y); g.lineTo(n[b].x * W, n[b].y * Y); g.stroke(); }
   for (let i = 11; i < 29; i++) if ((i < 17 || i > 22) && n[i].visibility > .35) { g.beginPath(); g.arc(n[i].x * W, n[i].y * Y, g.lineWidth * 1.1, 0, 7); g.fill(); }
 }
-const sayac = () => { const r = analizEt(kareler, H); $('n').textContent = r.sayac; $('nb').textContent = r.gecerli ? (r.sayacBirim === 'sn' ? 'saniye' : r.metrikler[0].ad) : 'Harekete başla'; };
+// Ara sayım bütün çekimi yeniden hesaplar. Dönen değer: bir sonrakine kadar beklenecek ms (sürenin en çok ~%7'si).
+const sayac = () => { const bas = performance.now(), r = analizEt(kareler, H); $('n').textContent = r.sayac; $('nb').textContent = r.gecerli ? (r.sayacBirim === 'sn' ? 'saniye' : r.metrikler[0].ad) : 'Harekete başla'; return Math.max(700, 15 * (performance.now() - bas)); };
 function bitir(kaynak) {
   sira++;
   if (akis) { akis.getTracks().forEach((x) => x.stop()); akis = null; v.srcObject = null; }
@@ -95,12 +98,14 @@ async function kamera() {
     await v.play(); await hazirla();
     for (let i = 5; i > 0; i--) { if (ben !== sira) return; yaz(String(i), 'Yerini al, tüm vücudun görünsün'); isle(performance.now()); await new Promise((r) => setTimeout(r, 1000)); }
     if (ben !== sira) return;
-    yaz(); goster(true); kareler = []; const t0 = performance.now(); let son = 0, kare = -1;
+    yaz(); goster(true); kareler = []; const t0 = performance.now(); let sonraki = 0, sn = -1, kare = -1;
     const dongu = () => {
       if (ben !== sira) return;
       const t = performance.now();
       if (v.currentTime !== kare) { kare = v.currentTime; isle(t); }
-      if (t - son > 700) { son = t; sayac(); const s = Math.floor((t - t0) / 1000); $('sure').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+      if (t > sonraki) sonraki = t + sayac();
+      const s = Math.floor((t - t0) / 1000);
+      if (s !== sn) { sn = s; $('sure').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
       if (t - t0 > 180000) return bitir('canli');
       requestAnimationFrame(dongu);
     };
@@ -117,13 +122,13 @@ async function videodan(dosya) {
     yaz(); $('cub').style.display = 'block'; kareler = [];
     // Video OYNATILMAZ, kare kare gezilir: yavaş telefonda da kare kaçmaz.
     const son = Math.min(v.duration || 0, ${VIDEO_SINIRI_SN}), 
-      // Yavaş harekette 18 kare/sn yeter (motor.test.mjs bu hızda da denetler); telefonda süreyi yarıya yakın indirir.
-      hizli = ['vurus', 'sicrama', 'salinim'].includes(H.tur), adim = hizli ? (son <= 25 ? 1 / 30 : 1 / 20) : ['tutus', 'durus'].includes(H.tur) ? 1 / 12 : 1 / 18, taban = damga + 100; let ekran = 0;
+      // Yavaş harekette 12 kare/sn yeter (motor.test.mjs bu hızda da denetler).
+      hizli = ['vurus', 'sicrama', 'salinim'].includes(H.tur), adim = hizli ? (son <= 25 ? 1 / 30 : 1 / 20) : 1 / 12, taban = damga + 100; let ekran = 0;
     for (let t = 0; t < son; t += adim) {
       if (ben !== sira) return;
       await new Promise((r) => { const z = setTimeout(r, 1500); v.onseeked = () => { clearTimeout(z); r(); }; v.currentTime = t; });
       isle(taban + t * 1000);
-      if (performance.now() - ekran > 500) { ekran = performance.now(); sayac(); $('ci').style.width = 100 * t / son + '%'; $('sure').textContent = '%' + Math.round(100 * t / son); }
+      if (performance.now() > ekran) { ekran = performance.now() + sayac(); $('ci').style.width = 100 * t / son + '%'; $('sure').textContent = '%' + Math.round(100 * t / son); }
     }
     bitir('video');
   } catch (e) { if (ben === sira) { hata(e); if (/açılamadı/.test(e.message)) yaz('Video açılamadı', 'Başka bir video seç. MP4 en güvenlisidir.'); } }
