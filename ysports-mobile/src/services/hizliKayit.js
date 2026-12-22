@@ -24,7 +24,8 @@ function kesir(k, i, tekHane) {
 
 /** "otuz metreyi dört elli iki koştu" → "30 metreyi 4,52 koştu". Rakamlara dokunmaz. */
 export function sayilariCevir(yazi) {
-  const ham = String(yazi).split(/\s+/).filter(Boolean);
+  // "beş on beş çeviklik" test adıdır, 5,15 değil.
+  const ham = String(yazi).replace(/(^|\s)beş on beş(?=\s+(?:çeviklik|test))/gi, '$15-10-5').split(/\s+/).filter(Boolean);
   // Noktalama sayıyı bitirir: "otuz, kırk" iki ayrı sayıdır.
   const p = ham.flatMap((h) => { const m = h.match(/^(.*?)([.,;:!?]*)$/); return m[2] && m[1] ? [m[1], { son: m[2] }] : [h]; });
   const k = p.map((x) => (typeof x === 'string' ? kucuk(x) : x.son)), cik = [];
@@ -70,7 +71,8 @@ export function kayitlariDenetle(kayitlar, not, liste) {
     if (cik.some((c) => c.test === k.test && c.deger === k.deger && c.sporcu === sporcu)) continue;
     cik.push({ sporcu, yazilan: k.sporcu, test: k.test, deger: k.deger, birim: t.birim });
   }
-  return cik;
+  // Aynı sonucu bir de adsız yazdıysa adsız olan fazladır.
+  return cik.filter((c) => c.yazilan || !cik.some((o) => o.yazilan && o.test === c.test && o.deger === c.deger));
 }
 
 // ─── Yapay zekasız tanıma: antrenör ya da sporcu kısa not yazar, tablo çıkar ───
@@ -128,19 +130,32 @@ export function disaridaKalan(yazi, kayitlar) {
   });
 }
 
-/** "30 metre 4,52, dikey 41" → [{ test, deger, birim, taraf }]. taraf gerekli ama yazılmamışsa null. */
-export function notuAyikla(yazi) {
-  const n = sade(sayilariCevir(yazi)), bulunan = [];
-  for (const [test, d] of TANI) for (const m of n.matchAll(d)) {
+/** Sadeleştirilmiş nottaki test adları, yazılış sırasıyla: [{ test, bas, son }]. */
+function testleriBul(n, tani = TANI) {
+  const bulunan = [];
+  for (const [test, d] of tani) for (const m of n.matchAll(d)) {
     const bas = m.index, son = bas + m[0].length;
     if (!bulunan.some((b) => bas < b.son && son > b.bas)) bulunan.push({ test, bas, son });
   }
   bulunan.sort((a, b) => a.bas - b.bas);
   // "5 adım 10 metre" → 10 metre burada sprint değil, sonuçtur.
-  const l = bulunan.filter((b, i) => {
+  return bulunan.filter((b, i) => {
     const o = bulunan[i - 1];
     return !(o && /^sprint_/.test(b.test) && TESTLER[o.test].birim === 'm' && !/\d/.test(n.slice(o.son, b.bas)));
   });
+}
+
+/** Model için: "Ali 30 metre 4,52" → { not: "Ali sprint_30 4,52", testler: ["sprint_30"] }. Model yalnız bu testlerden seçer. */
+export function testleriIsaretle(yazi) {
+  const n = sade(yazi), l = testleriBul(n, [...TANI, ['tepki', /(?<![a-z])tepki[a-z]*(?: suresi[a-z]*)?/g]]);
+  let not = '', i = 0;
+  for (const b of l) { not += yazi.slice(i, b.bas) + b.test; i = b.son; }
+  return { not: not + yazi.slice(i), testler: [...new Set(l.map((b) => b.test))] };
+}
+
+/** "30 metre 4,52, dikey 41" → [{ test, deger, birim, taraf }]. taraf gerekli ama yazılmamışsa null. */
+export function notuAyikla(yazi) {
+  const n = sade(sayilariCevir(yazi)), l = testleriBul(n);
   const cik = [];
   l.forEach((b, i) => {
     const sonra = yabanciyiKes(n.slice(b.son, l[i + 1]?.bas ?? n.length)), once = i ? '' : n.slice(0, b.bas);

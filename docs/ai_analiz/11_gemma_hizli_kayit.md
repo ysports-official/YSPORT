@@ -60,3 +60,23 @@ node scripts/gemma/olc.mjs son
 - "servis 142, tek ayak 180" notunda 180 de servis hızı sayılıyordu. Artık sonuçtan sonra tanınmayan bir ad gelirse sonraki sayı alınmaz.
 - Tabloya girmeyen sayılar ekranda yazılır.
 - Yapay zekasız tanıma tek kişi içindir: "servis Can 142 Buse 118" gibi 5 toplu notta yalnız ilk sonuç alınır. Yukarıdaki 79/80 bu değişiklikten öncedir.
+
+## İkinci tur (22 Aralık 2026)
+
+Yeni 60 not: `zor` (ayar yaparken bakıldı) ve `zorson` (en sona saklandı, bir kez ölçüldü).
+
+| Set | Önceki sürüm | Yeni sürüm |
+|---|---|---|
+| `zorson` (saklı) | 24 / 30 | **28 / 30** |
+| `zor` (ayar) | 24 / 30 | 27 / 30, sonra çift kayıt düzeltildi, yeniden ölçülmedi |
+| `son` | 29 / 30 | 30 / 30 (artık saklı sayılmaz) |
+| `gelistirme` | 50 / 50 | 50 / 50 |
+
+Ne değişti:
+- Test adını kod işaretler (`testleriIsaretle`): "Ali 30 metre 4,52" modele "Ali sprint_30 4,52" gider. Model notta geçmeyen testi seçemez.
+- 5 örnek eklendi (takım listesi, kişi düzeltmesi). Yalnız talimat ve örnek eklemek 25/30'da kaldı.
+- Model ağırlıkları yine değişmedi. Ortanca süre 2,6 sn (işlemci).
+
+Kalan hatalar kişi düzeltmesinde: "Kaan smaç 104, yok o Poyraz" ve "Berk'inki 3,18 olacak". Onay ekranı şart.
+Sınır: iki yeni seti de aynı yapay zeka, benzer kalıplarla yazdı; gerçek antrenör notunda oran daha düşük çıkabilir.
+Eski düzeni ölçmek: `node scripts/gemma/olc.mjs zorson <model> --isaretsiz`.

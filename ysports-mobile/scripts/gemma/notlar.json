@@ -1,917 +1,199 @@
-{
-"gelistirme": {
-"liste": [
-"Ahmet Demir",
-"Ahmet Kaya",
-"Elif Şahin",
-"Mehmet Yıldız",
-"Zeynep Arslan",
-"Can Öztürk",
-"Buse Çelik",
-"Emre Koç"
-],
-"notlar": [
-[
-"basit",
-"Elif Şahin 30 metreyi 4,52 koştu",
-[
-[
-"Elif Şahin",
-"sprint_30",
-4.52
-]
-]
-],
-[
-"basit",
-"Mehmet Yıldız dikey sıçrama 41 santim",
-[
-[
-"Mehmet Yıldız",
-"cmj",
-41
-]
-]
-],
-[
-"basit",
-"Zeynep 10 m sprint 1.98",
-[
-[
-"Zeynep Arslan",
-"sprint_10",
-1.98
-]
-]
-],
-[
-"basit",
-"Can servis hızı 142",
-[
-[
-"Can Öztürk",
-"servis_hizi",
-142
-]
-]
-],
-[
-"basit",
-"Buse blok erişimi 268 cm",
-[
-[
-"Buse Çelik",
-"blok_erisim",
-268
-]
-]
-],
-[
-"basit",
-"Emre Koç 20 metre 3,11 saniye",
-[
-[
-"Emre Koç",
-"sprint_20",
-3.11
-]
-]
-],
-[
-"basit",
-"Elif göğüsten sağlık topu 6,4 metre",
-[
-[
-"Elif Şahin",
-"top_gogus",
-6.4
-]
-]
-],
-[
-"basit",
-"Mehmet yarım T testi 6,72",
-[
-[
-"Mehmet Yıldız",
-"t_yarim",
-6.72
-]
-]
-],
-[
-"basit",
-"Zeynep 5-10-5 çeviklik 5,03 sn",
-[
-[
-"Zeynep Arslan",
-"pro_ceviklik",
-5.03
-]
-]
-],
-[
-"basit",
-"Can squat jump 36,5",
-[
-[
-"Can Öztürk",
-"squat_jump",
-36.5
-]
-]
-],
-[
-"basit",
-"Buse hücum erişimi 281",
-[
-[
-"Buse Çelik",
-"hucum_erisim",
-281
-]
-]
-],
-[
-"basit",
-"Emre beş adım sıçrama 11,85 metre",
-[
-[
-"Emre Koç",
-"bes_adim",
-11.85
-]
-]
-],
-[
-"basit",
-"Elif duvara top atıp tutma 27 adet",
-[
-[
-"Elif Şahin",
-"duvara_top",
-27
-]
-]
-],
-[
-"basit",
-"Mehmet tepki süresi 243 milisaniye",
-[
-[
-"Mehmet Yıldız",
-"tepki",
-243
-]
-]
-],
-[
-"basit",
-"Ahmet Kaya 30 metre 4,31",
-[
-[
-"Ahmet Kaya",
-"sprint_30",
-4.31
-]
-]
-],
-[
-"sozlu",
-"elif otuz metreyi dört elli iki koştu",
-[
-[
-"Elif Şahin",
-"sprint_30",
-4.52
-]
-]
-],
-[
-"sozlu",
-"mehmet dikeyde kırk bir santim sıçradı",
-[
-[
-"Mehmet Yıldız",
-"cmj",
-41
-]
-]
-],
-[
-"sozlu",
-"zeynep on metre bir doksan sekiz",
-[
-[
-"Zeynep Arslan",
-"sprint_10",
-1.98
-]
-]
-],
-[
-"sozlu",
-"can servisi yüz kırk iki kilometre attı",
-[
-[
-"Can Öztürk",
-"servis_hizi",
-142
-]
-]
-],
-[
-"sozlu",
-"buse blokta iki yüz altmış sekiz santime ulaştı",
-[
-[
-"Buse Çelik",
-"blok_erisim",
-268
-]
-]
-],
-[
-"sozlu",
-"emre yirmi metre üç virgül on bir",
-[
-[
-"Emre Koç",
-"sprint_20",
-3.11
-]
-]
-],
-[
-"sozlu",
-"elif sağlık topunu göğüsten altı metre kırk attı",
-[
-[
-"Elif Şahin",
-"top_gogus",
-6.4
-]
-]
-],
-[
-"sozlu",
-"mehmet yarım te testi altı yetmiş iki",
-[
-[
-"Mehmet Yıldız",
-"t_yarim",
-6.72
-]
-]
-],
-[
-"sozlu",
-"can skuat camp otuz altı buçuk",
-[
-[
-"Can Öztürk",
-"squat_jump",
-36.5
-]
-]
-],
-[
-"sozlu",
-"zeynep otuz metre dört sıfır beş",
-[
-[
-"Zeynep Arslan",
-"sprint_30",
-4.05
-]
-]
-],
-[
-"coklu",
-"Elif 30 metre 4,52, dikey sıçrama 38",
-[
-[
-"Elif Şahin",
-"sprint_30",
-4.52
-],
-[
-"Elif Şahin",
-"cmj",
-38
-]
-]
-],
-[
-"coklu",
-"30 metre: Mehmet 4,20 Zeynep 4,66 Can 4,38",
-[
-[
-"Mehmet Yıldız",
-"sprint_30",
-4.2
-],
-[
-"Zeynep Arslan",
-"sprint_30",
-4.66
-],
-[
-"Can Öztürk",
-"sprint_30",
-4.38
-]
-]
-],
-[
-"coklu",
-"Buse blok 268 hücum 281",
-[
-[
-"Buse Çelik",
-"blok_erisim",
-268
-],
-[
-"Buse Çelik",
-"hucum_erisim",
-281
-]
-]
-],
-[
-"coklu",
-"dikey sıçramada emre 47 can 44 elif 35",
-[
-[
-"Emre Koç",
-"cmj",
-47
-],
-[
-"Can Öztürk",
-"cmj",
-44
-],
-[
-"Elif Şahin",
-"cmj",
-35
-]
-]
-],
-[
-"coklu",
-"Zeynep 10 metre 1,98, 20 metre 3,34, 30 metre 4,61",
-[
-[
-"Zeynep Arslan",
-"sprint_10",
-1.98
-],
-[
-"Zeynep Arslan",
-"sprint_20",
-3.34
-],
-[
-"Zeynep Arslan",
-"sprint_30",
-4.61
-]
-]
-],
-[
-"coklu",
-"Ahmet Demir 4,28 Ahmet Kaya 4,31 ikisi de 30 metre",
-[
-[
-"Ahmet Demir",
-"sprint_30",
-4.28
-],
-[
-"Ahmet Kaya",
-"sprint_30",
-4.31
-]
-]
-],
-[
-"coklu",
-"servis hızları can 142 buse 118",
-[
-[
-"Can Öztürk",
-"servis_hizi",
-142
-],
-[
-"Buse Çelik",
-"servis_hizi",
-118
-]
-]
-],
-[
-"coklu",
-"elif sprint 10 m 2,05 ve çeviklik 5-10-5 5,20",
-[
-[
-"Elif Şahin",
-"sprint_10",
-2.05
-],
-[
-"Elif Şahin",
-"pro_ceviklik",
-5.2
-]
-]
-],
-[
-"duzelt",
-"Elif 30 metre 4,52 yok pardon 4,62",
-[
-[
-"Elif Şahin",
-"sprint_30",
-4.62
-]
-]
-],
-[
-"duzelt",
-"Mehmet dikey 41, düzeltiyorum 43 santim",
-[
-[
-"Mehmet Yıldız",
-"cmj",
-43
-]
-]
-],
-[
-"duzelt",
-"Can 142 attı servisi, hayır Can değil Emre attı",
-[
-[
-"Emre Koç",
-"servis_hizi",
-142
-]
-]
-],
-[
-"duzelt",
-"Zeynep 20 metre 3,34 değil 3,43",
-[
-[
-"Zeynep Arslan",
-"sprint_20",
-3.43
-]
-]
-],
-[
-"duzelt",
-"Buse blok 268 diye yazmışım 286 olacak",
-[
-[
-"Buse Çelik",
-"blok_erisim",
-286
-]
-]
-],
-[
-"belirsiz",
-"Ahmet 30 metreyi 4,52 koştu",
-[
-[
-null,
-"sprint_30",
-4.52
-]
-]
-],
-[
-"belirsiz",
-"ahmet dikey sıçrama 44",
-[
-[
-null,
-"cmj",
-44
-]
-]
-],
-[
-"belirsiz",
-"Burak 30 metreyi 4,40 koştu",
-[
-[
-null,
-"sprint_30",
-4.4
-]
-]
-],
-[
-"belirsiz",
-"30 metre 4,52",
-[
-[
-null,
-"sprint_30",
-4.52
-]
-]
-],
-[
-"belirsiz",
-"Selin blok erişimi 255",
-[
-[
-null,
-"blok_erisim",
-255
-]
-]
-],
-[
-"bos",
-"Bugün antrenman çok iyi geçti",
-[]
-],
-[
-"bos",
-"Elif bugün gelmedi, hastaymış",
-[]
-],
-[
-"bos",
-"Yarın 30 metre testi yapacağız",
-[]
-],
-[
-"bos",
-"Mehmet 30 metreyi koşamadı, ayağı burkuldu",
-[]
-],
-[
-"bos",
-"Zeynep çok hızlıydı 30 metrede ama süreyi tutamadım",
-[]
-],
-[
-"bos",
-"Saat 18:30'da salonda buluşalım",
-[]
-],
-[
-"bos",
-"Emre'nin forma numarası 11 olsun",
-[]
-]
-]
-},
-"son": {
-"liste": [
-"Deniz Aksoy",
-"Deniz Güneş",
-"Kerem Bulut",
-"Aslı Toprak",
-"Murat Eren",
-"İrem Doğan",
-"Yusuf Kılıç",
-"Selin Acar"
-],
-"notlar": [
-[
-"basit",
-"Kerem Bulut 10 metre 1,87",
-[
-[
-"Kerem Bulut",
-"sprint_10",
-1.87
-]
-]
-],
-[
-"basit",
-"Aslı uçan 30 metre 3,92",
-[
-[
-"Aslı Toprak",
-"ucan_30",
-3.92
-]
-]
-],
-[
-"basit",
-"Murat smaç hızı 96 km",
-[
-[
-"Murat Eren",
-"smac_hizi",
-96
-]
-]
-],
-[
-"basit",
-"İrem illinois topla 18,4 sn",
-[
-[
-"İrem Doğan",
-"illinois_topla",
-18.4
-]
-]
-],
-[
-"basit",
-"Yusuf baş üstü sağlık topu 7,9 m",
-[
-[
-"Yusuf Kılıç",
-"top_basustu",
-7.9
-]
-]
-],
-[
-"basit",
-"Selin spider testi 17,65",
-[
-[
-"Selin Acar",
-"spider",
-17.65
-]
-]
-],
-[
-"basit",
-"Deniz Güneş 505 dönüş 2,41",
-[
-[
-"Deniz Güneş",
-"c505",
-2.41
-]
-]
-],
-[
-"basit",
-"Murat diz duvar mesafesi 11 santim",
-[
-[
-"Murat Eren",
-"diz_duvar",
-11
-]
-]
-],
-[
-"sozlu",
-"kerem otuz metreyi üç doksan yedi koştu",
-[
-[
-"Kerem Bulut",
-"sprint_30",
-3.97
-]
-]
-],
-[
-"sozlu",
-"aslı dikeyde otuz üç buçuk sıçradı",
-[
-[
-"Aslı Toprak",
-"cmj",
-33.5
-]
-]
-],
-[
-"sozlu",
-"yusuf servisi yüz elli altı attı",
-[
-[
-"Yusuf Kılıç",
-"servis_hizi",
-156
-]
-]
-],
-[
-"sozlu",
-"selin yirmi metre üç kırk dokuz",
-[
-[
-"Selin Acar",
-"sprint_20",
-3.49
-]
-]
-],
-[
-"sozlu",
-"irem blokta iki yüz elli üç",
-[
-[
-"İrem Doğan",
-"blok_erisim",
-253
-]
-]
-],
-[
-"sozlu",
-"murat on metre iki sıfır yedi",
-[
-[
-"Murat Eren",
-"sprint_10",
-2.07
-]
-]
-],
-[
-"coklu",
-"20 metre: Kerem 3,02 Yusuf 3,18 Aslı 3,47",
-[
-[
-"Kerem Bulut",
-"sprint_20",
-3.02
-],
-[
-"Yusuf Kılıç",
-"sprint_20",
-3.18
-],
-[
-"Aslı Toprak",
-"sprint_20",
-3.47
-]
-]
-],
-[
-"coklu",
-"İrem hücum 274 blok 259 dikey 36",
-[
-[
-"İrem Doğan",
-"hucum_erisim",
-274
-],
-[
-"İrem Doğan",
-"blok_erisim",
-259
-],
-[
-"İrem Doğan",
-"cmj",
-36
-]
-]
-],
-[
-"coklu",
-"Deniz Aksoy 4,44 Deniz Güneş 4,39 otuz metrede",
-[
-[
-"Deniz Aksoy",
-"sprint_30",
-4.44
-],
-[
-"Deniz Güneş",
-"sprint_30",
-4.39
-]
-]
-],
-[
-"coklu",
-"squat jump murat 34 selin 27,5",
-[
-[
-"Murat Eren",
-"squat_jump",
-34
-],
-[
-"Selin Acar",
-"squat_jump",
-27.5
-]
-]
-],
-[
-"duzelt",
-"Yusuf 10 metre 1,95 yanlış yazdım 1,85",
-[
-[
-"Yusuf Kılıç",
-"sprint_10",
-1.85
-]
-]
-],
-[
-"duzelt",
-"Selin blok 247, yok yok 257",
-[
-[
-"Selin Acar",
-"blok_erisim",
-257
-]
-]
-],
-[
-"duzelt",
-"Murat 30 metre 4,15 pardon o Kerem'indi",
-[
-[
-"Kerem Bulut",
-"sprint_30",
-4.15
-]
-]
-],
-[
-"belirsiz",
-"Deniz 30 metre 4,41",
-[
-[
-null,
-"sprint_30",
-4.41
-]
-]
-],
-[
-"belirsiz",
-"Tolga dikey sıçrama 45",
-[
-[
-null,
-"cmj",
-45
-]
-]
-],
-[
-"belirsiz",
-"blok erişimi 262",
-[
-[
-null,
-"blok_erisim",
-262
-]
-]
-],
-[
-"bos",
-"Aslı'nın ayakkabısı 38 numara",
-[]
-],
-[
-"bos",
-"Kerem 20 metreyi yarın koşacak",
-[]
-],
-[
-"bos",
-"Selin dikey sıçramada bugün iyiydi",
-[]
-],
-[
-"bos",
-"Hafta sonu 3 maçımız var",
-[]
-],
-[
-"bos",
-"Murat 17 yaşına girdi",
-[]
-],
-[
-"bos",
-"İrem servis çalışmasını yarım bıraktı",
-[]
-]
-]
-}
-}
+{"gelistirme":{"liste":["Ahmet Demir","Ahmet Kaya","Elif Şahin","Mehmet Yıldız","Zeynep Arslan","Can Öztürk","Buse Çelik","Emre Koç"],"notlar":[["basit","Elif Şahin 30 metreyi 4,52 koştu",[["Elif Şahin","sprint_30",4.52]]],
+["basit","Mehmet Yıldız dikey sıçrama 41 santim",[["Mehmet Yıldız","cmj",41]]],
+["basit","Zeynep 10 m sprint 1.98",[["Zeynep Arslan","sprint_10",1.98]]],
+["basit","Can servis hızı 142",[["Can Öztürk","servis_hizi",142]]],
+["basit","Buse blok erişimi 268 cm",[["Buse Çelik","blok_erisim",268]]],
+["basit","Emre Koç 20 metre 3,11 saniye",[["Emre Koç","sprint_20",3.11]]],
+["basit","Elif göğüsten sağlık topu 6,4 metre",[["Elif Şahin","top_gogus",6.4]]],
+["basit","Mehmet yarım T testi 6,72",[["Mehmet Yıldız","t_yarim",6.72]]],
+["basit","Zeynep 5-10-5 çeviklik 5,03 sn",[["Zeynep Arslan","pro_ceviklik",5.03]]],
+["basit","Can squat jump 36,5",[["Can Öztürk","squat_jump",36.5]]],
+["basit","Buse hücum erişimi 281",[["Buse Çelik","hucum_erisim",281]]],
+["basit","Emre beş adım sıçrama 11,85 metre",[["Emre Koç","bes_adim",11.85]]],
+["basit","Elif duvara top atıp tutma 27 adet",[["Elif Şahin","duvara_top",27]]],
+["basit","Mehmet tepki süresi 243 milisaniye",[["Mehmet Yıldız","tepki",243]]],
+["basit","Ahmet Kaya 30 metre 4,31",[["Ahmet Kaya","sprint_30",4.31]]],
+["sozlu","elif otuz metreyi dört elli iki koştu",[["Elif Şahin","sprint_30",4.52]]],
+["sozlu","mehmet dikeyde kırk bir santim sıçradı",[["Mehmet Yıldız","cmj",41]]],
+["sozlu","zeynep on metre bir doksan sekiz",[["Zeynep Arslan","sprint_10",1.98]]],
+["sozlu","can servisi yüz kırk iki kilometre attı",[["Can Öztürk","servis_hizi",142]]],
+["sozlu","buse blokta iki yüz altmış sekiz santime ulaştı",[["Buse Çelik","blok_erisim",268]]],
+["sozlu","emre yirmi metre üç virgül on bir",[["Emre Koç","sprint_20",3.11]]],
+["sozlu","elif sağlık topunu göğüsten altı metre kırk attı",[["Elif Şahin","top_gogus",6.4]]],
+["sozlu","mehmet yarım te testi altı yetmiş iki",[["Mehmet Yıldız","t_yarim",6.72]]],
+["sozlu","can skuat camp otuz altı buçuk",[["Can Öztürk","squat_jump",36.5]]],
+["sozlu","zeynep otuz metre dört sıfır beş",[["Zeynep Arslan","sprint_30",4.05]]],
+["coklu","Elif 30 metre 4,52, dikey sıçrama 38",[["Elif Şahin","sprint_30",4.52],
+["Elif Şahin","cmj",38]]],
+["coklu","30 metre: Mehmet 4,20 Zeynep 4,66 Can 4,38",[["Mehmet Yıldız","sprint_30",4.2],
+["Zeynep Arslan","sprint_30",4.66],
+["Can Öztürk","sprint_30",4.38]]],
+["coklu","Buse blok 268 hücum 281",[["Buse Çelik","blok_erisim",268],
+["Buse Çelik","hucum_erisim",281]]],
+["coklu","dikey sıçramada emre 47 can 44 elif 35",[["Emre Koç","cmj",47],
+["Can Öztürk","cmj",44],
+["Elif Şahin","cmj",35]]],
+["coklu","Zeynep 10 metre 1,98, 20 metre 3,34, 30 metre 4,61",[["Zeynep Arslan","sprint_10",1.98],
+["Zeynep Arslan","sprint_20",3.34],
+["Zeynep Arslan","sprint_30",4.61]]],
+["coklu","Ahmet Demir 4,28 Ahmet Kaya 4,31 ikisi de 30 metre",[["Ahmet Demir","sprint_30",4.28],
+["Ahmet Kaya","sprint_30",4.31]]],
+["coklu","servis hızları can 142 buse 118",[["Can Öztürk","servis_hizi",142],
+["Buse Çelik","servis_hizi",118]]],
+["coklu","elif sprint 10 m 2,05 ve çeviklik 5-10-5 5,20",[["Elif Şahin","sprint_10",2.05],
+["Elif Şahin","pro_ceviklik",5.2]]],
+["duzelt","Elif 30 metre 4,52 yok pardon 4,62",[["Elif Şahin","sprint_30",4.62]]],
+["duzelt","Mehmet dikey 41, düzeltiyorum 43 santim",[["Mehmet Yıldız","cmj",43]]],
+["duzelt","Can 142 attı servisi, hayır Can değil Emre attı",[["Emre Koç","servis_hizi",142]]],
+["duzelt","Zeynep 20 metre 3,34 değil 3,43",[["Zeynep Arslan","sprint_20",3.43]]],
+["duzelt","Buse blok 268 diye yazmışım 286 olacak",[["Buse Çelik","blok_erisim",286]]],
+["belirsiz","Ahmet 30 metreyi 4,52 koştu",[[null,"sprint_30",4.52]]],
+["belirsiz","ahmet dikey sıçrama 44",[[null,"cmj",44]]],
+["belirsiz","Burak 30 metreyi 4,40 koştu",[[null,"sprint_30",4.4]]],
+["belirsiz","30 metre 4,52",[[null,"sprint_30",4.52]]],
+["belirsiz","Selin blok erişimi 255",[[null,"blok_erisim",255]]],
+["bos","Bugün antrenman çok iyi geçti",[]],
+["bos","Elif bugün gelmedi, hastaymış",[]],
+["bos","Yarın 30 metre testi yapacağız",[]],
+["bos","Mehmet 30 metreyi koşamadı, ayağı burkuldu",[]],
+["bos","Zeynep çok hızlıydı 30 metrede ama süreyi tutamadım",[]],
+["bos","Saat 18:30'da salonda buluşalım",[]],
+["bos","Emre'nin forma numarası 11 olsun",[]]]},"son":{"liste":["Deniz Aksoy","Deniz Güneş","Kerem Bulut","Aslı Toprak","Murat Eren","İrem Doğan","Yusuf Kılıç","Selin Acar"],"notlar":[["basit","Kerem Bulut 10 metre 1,87",[["Kerem Bulut","sprint_10",1.87]]],
+["basit","Aslı uçan 30 metre 3,92",[["Aslı Toprak","ucan_30",3.92]]],
+["basit","Murat smaç hızı 96 km",[["Murat Eren","smac_hizi",96]]],
+["basit","İrem illinois topla 18,4 sn",[["İrem Doğan","illinois_topla",18.4]]],
+["basit","Yusuf baş üstü sağlık topu 7,9 m",[["Yusuf Kılıç","top_basustu",7.9]]],
+["basit","Selin spider testi 17,65",[["Selin Acar","spider",17.65]]],
+["basit","Deniz Güneş 505 dönüş 2,41",[["Deniz Güneş","c505",2.41]]],
+["basit","Murat diz duvar mesafesi 11 santim",[["Murat Eren","diz_duvar",11]]],
+["sozlu","kerem otuz metreyi üç doksan yedi koştu",[["Kerem Bulut","sprint_30",3.97]]],
+["sozlu","aslı dikeyde otuz üç buçuk sıçradı",[["Aslı Toprak","cmj",33.5]]],
+["sozlu","yusuf servisi yüz elli altı attı",[["Yusuf Kılıç","servis_hizi",156]]],
+["sozlu","selin yirmi metre üç kırk dokuz",[["Selin Acar","sprint_20",3.49]]],
+["sozlu","irem blokta iki yüz elli üç",[["İrem Doğan","blok_erisim",253]]],
+["sozlu","murat on metre iki sıfır yedi",[["Murat Eren","sprint_10",2.07]]],
+["coklu","20 metre: Kerem 3,02 Yusuf 3,18 Aslı 3,47",[["Kerem Bulut","sprint_20",3.02],
+["Yusuf Kılıç","sprint_20",3.18],
+["Aslı Toprak","sprint_20",3.47]]],
+["coklu","İrem hücum 274 blok 259 dikey 36",[["İrem Doğan","hucum_erisim",274],
+["İrem Doğan","blok_erisim",259],
+["İrem Doğan","cmj",36]]],
+["coklu","Deniz Aksoy 4,44 Deniz Güneş 4,39 otuz metrede",[["Deniz Aksoy","sprint_30",4.44],
+["Deniz Güneş","sprint_30",4.39]]],
+["coklu","squat jump murat 34 selin 27,5",[["Murat Eren","squat_jump",34],
+["Selin Acar","squat_jump",27.5]]],
+["duzelt","Yusuf 10 metre 1,95 yanlış yazdım 1,85",[["Yusuf Kılıç","sprint_10",1.85]]],
+["duzelt","Selin blok 247, yok yok 257",[["Selin Acar","blok_erisim",257]]],
+["duzelt","Murat 30 metre 4,15 pardon o Kerem'indi",[["Kerem Bulut","sprint_30",4.15]]],
+["belirsiz","Deniz 30 metre 4,41",[[null,"sprint_30",4.41]]],
+["belirsiz","Tolga dikey sıçrama 45",[[null,"cmj",45]]],
+["belirsiz","blok erişimi 262",[[null,"blok_erisim",262]]],
+["bos","Aslı'nın ayakkabısı 38 numara",[]],
+["bos","Kerem 20 metreyi yarın koşacak",[]],
+["bos","Selin dikey sıçramada bugün iyiydi",[]],
+["bos","Hafta sonu 3 maçımız var",[]],
+["bos","Murat 17 yaşına girdi",[]],
+["bos","İrem servis çalışmasını yarım bıraktı",[]]]},"zor":{"liste":["Barış Tekin","Ceren Uslu","Ozan Güler","Melis Kara","Hakan Yavuz","Nehir Sönmez","Arda Kaplan","Arda Polat","Derin Ateş","Tuna Bilgin"],"notlar":[["takim","dikey: Barış 44, Ceren 36, Ozan 51, Melis 33, Hakan 47",[["Barış Tekin","cmj",44],
+["Ceren Uslu","cmj",36],
+["Ozan Güler","cmj",51],
+["Melis Kara","cmj",33],
+["Hakan Yavuz","cmj",47]]],
+["takim","Barış 30 metre 4,41 dikey 44. Ceren 30 metre 4,83 dikey 36.",[["Barış Tekin","sprint_30",4.41],
+["Barış Tekin","cmj",44],
+["Ceren Uslu","sprint_30",4.83],
+["Ceren Uslu","cmj",36]]],
+["takim","10 metre Nehir 2,04 Derin 1,96 Tuna 1,91, 20 metre Nehir 3,41 Derin 3,30 Tuna 3,19",[["Nehir Sönmez","sprint_10",2.04],
+["Derin Ateş","sprint_10",1.96],
+["Tuna Bilgin","sprint_10",1.91],
+["Nehir Sönmez","sprint_20",3.41],
+["Derin Ateş","sprint_20",3.3],
+["Tuna Bilgin","sprint_20",3.19]]],
+["takim","servis Hakan 151 smaç Hakan 98, servis Melis 124 smaç Melis 81",[["Hakan Yavuz","servis_hizi",151],
+["Hakan Yavuz","smac_hizi",98],
+["Melis Kara","servis_hizi",124],
+["Melis Kara","smac_hizi",81]]],
+["takim","Arda Kaplan blok 291, Arda Polat blok 284",[["Arda Kaplan","blok_erisim",291],
+["Arda Polat","blok_erisim",284]]],
+["takim","Ozan ile Tuna squat jump yaptı, Ozan 39 Tuna 35,5",[["Ozan Güler","squat_jump",39],
+["Tuna Bilgin","squat_jump",35.5]]],
+["kisi","Barış 30 metre 4,41 pardon o Ozan'ındı",[["Ozan Güler","sprint_30",4.41]]],
+["kisi","Ceren dikey 36 yazdım ama Melis'in sonucuymuş",[["Melis Kara","cmj",36]]],
+["kisi","Tuna servis 139, yanlış oldu Tuna değil Derin",[["Derin Ateş","servis_hizi",139]]],
+["kisi","Hakan blok 288, yok o Barış",[["Barış Tekin","blok_erisim",288]]],
+["kisi","Nehir 10 metre 2,04, Derin 1,96. Nehir'inki 2,14 olacak",[["Nehir Sönmez","sprint_10",2.14],
+["Derin Ateş","sprint_10",1.96]]],
+["kisi","Ozan dikey 51 değil 41, Tuna 38",[["Ozan Güler","cmj",41],
+["Tuna Bilgin","cmj",38]]],
+["yazim","baris 30 mt 4.41",[["Barış Tekin","sprint_30",4.41]]],
+["yazim","ceren dikey sicrama 36cm",[["Ceren Uslu","cmj",36]]],
+["yazim","ozan yarim t 6.58 sn",[["Ozan Güler","t_yarim",6.58]]],
+["yazim","melis duvara top atip tutma 24",[["Melis Kara","duvara_top",24]]],
+["sozlu","hakan servisi yüz elli bir smacı doksan sekiz",[["Hakan Yavuz","servis_hizi",151],
+["Hakan Yavuz","smac_hizi",98]]],
+["sozlu","nehir on metre iki sıfır dört yirmi metre üç kırk bir",[["Nehir Sönmez","sprint_10",2.04],
+["Nehir Sönmez","sprint_20",3.41]]],
+["sozlu","derin dikeyde kırk iki tuna otuz sekiz buçuk",[["Derin Ateş","cmj",42],
+["Tuna Bilgin","cmj",38.5]]],
+["sozlu","tuna beş on beş çeviklik dört doksan üç",[["Tuna Bilgin","pro_ceviklik",4.93]]],
+["tuzak","Barış 3 deneme yaptı, 30 metrede en iyisi 4,41",[["Barış Tekin","sprint_30",4.41]]],
+["tuzak","14 yaşındaki Ceren dikeyde 36 yaptı",[["Ceren Uslu","cmj",36]]],
+["tuzak","7 numara Ozan 20 metre 3,12",[["Ozan Güler","sprint_20",3.12]]],
+["tuzak","Melis 62 kilo oldu, dikey 33",[["Melis Kara","cmj",33]]],
+["tuzak","Hakan geçen ay 47 sıçramıştı, bugün dikey 49",[["Hakan Yavuz","cmj",47],
+["Hakan Yavuz","cmj",49]]],
+["tuzak","hedefimiz 30 metrede 4,20, Tuna 4,37 koştu",[["Tuna Bilgin","sprint_30",4.37]]],
+["bos","Barış haftaya 30 metrede 4,30 koşmak istiyor",[]],
+["bos","Ceren ile Melis 45 dakika çalıştı",[]],
+["bos","Arda dizinden sakat, 3 hafta yok",[]],
+["belirsiz","Arda 30 metre 4,52",[[null,"sprint_30",4.52]]]]},"zorson":{"liste":["Kaan Özer","Defne Çınar","Umut Sezer","Lara Aydın","Berk Tuncer","Ece Korkmaz","Ege Duman","Ege Şen","Sude Altun","Poyraz Işık"],"notlar":[["takim","30 metre: Kaan 4,28, Defne 4,79, Umut 4,35, Lara 4,88, Berk 4,31",[["Kaan Özer","sprint_30",4.28],
+["Defne Çınar","sprint_30",4.79],
+["Umut Sezer","sprint_30",4.35],
+["Lara Aydın","sprint_30",4.88],
+["Berk Tuncer","sprint_30",4.31]]],
+["takim","Kaan servis 158 dikey 49. Lara servis 121 dikey 34.",[["Kaan Özer","servis_hizi",158],
+["Kaan Özer","cmj",49],
+["Lara Aydın","servis_hizi",121],
+["Lara Aydın","cmj",34]]],
+["takim","blok Ece 254 Sude 249 Defne 261, hücum Ece 268 Sude 262 Defne 277",[["Ece Korkmaz","blok_erisim",254],
+["Sude Altun","blok_erisim",249],
+["Defne Çınar","blok_erisim",261],
+["Ece Korkmaz","hucum_erisim",268],
+["Sude Altun","hucum_erisim",262],
+["Defne Çınar","hucum_erisim",277]]],
+["takim","20 metre Berk 3,08 10 metre Berk 1,84, 20 metre Umut 3,15 10 metre Umut 1,89",[["Berk Tuncer","sprint_20",3.08],
+["Berk Tuncer","sprint_10",1.84],
+["Umut Sezer","sprint_20",3.15],
+["Umut Sezer","sprint_10",1.89]]],
+["takim","Ege Duman dikey 46, Ege Şen dikey 42",[["Ege Duman","cmj",46],
+["Ege Şen","cmj",42]]],
+["takim","Poyraz ve Kaan illinois topla yaptı, Poyraz 17,9 Kaan 18,6",[["Poyraz Işık","illinois_topla",17.9],
+["Kaan Özer","illinois_topla",18.6]]],
+["kisi","Umut dikey 43 pardon o Berk'indi",[["Berk Tuncer","cmj",43]]],
+["kisi","Lara 10 metre 2,11 yazdım ama Sude'nin sonucuymuş",[["Sude Altun","sprint_10",2.11]]],
+["kisi","Ece servis 133, yanlış oldu Ece değil Defne",[["Defne Çınar","servis_hizi",133]]],
+["kisi","Kaan smaç 104, yok o Poyraz",[["Poyraz Işık","smac_hizi",104]]],
+["kisi","Berk 20 metre 3,08, Umut 3,15. Berk'inki 3,18 olacak",[["Berk Tuncer","sprint_20",3.18],
+["Umut Sezer","sprint_20",3.15]]],
+["kisi","Sude blok 249 değil 259, Ece 254",[["Sude Altun","blok_erisim",259],
+["Ece Korkmaz","blok_erisim",254]]],
+["yazim","umut 20 mt 3.15",[["Umut Sezer","sprint_20",3.15]]],
+["yazim","defne squat jamp 29cm",[["Defne Çınar","squat_jump",29]]],
+["yazim","poyraz isik ucan 30 3.71 sn",[["Poyraz Işık","ucan_30",3.71]]],
+["yazim","lara gogusten saglik topu 5.8",[["Lara Aydın","top_gogus",5.8]]],
+["sozlu","berk otuz metre dört otuz bir dikeyi kırk yedi",[["Berk Tuncer","sprint_30",4.31],
+["Berk Tuncer","cmj",47]]],
+["sozlu","sude blokta iki yüz kırk dokuz hücumda iki yüz altmış iki",[["Sude Altun","blok_erisim",249],
+["Sude Altun","hucum_erisim",262]]],
+["sozlu","kaan yirmi metre üç sıfır iki poyraz üç on bir",[["Kaan Özer","sprint_20",3.02],
+["Poyraz Işık","sprint_20",3.11]]],
+["sozlu","ece yarım te testi yedi sıfır sekiz",[["Ece Korkmaz","t_yarim",7.08]]],
+["tuzak","Defne 4 kere denedi, dikeyde en iyisi 38",[["Defne Çınar","cmj",38]]],
+["tuzak","15 yaşındaki Umut 10 metreyi 1,89 koştu",[["Umut Sezer","sprint_10",1.89]]],
+["tuzak","9 numara Lara servis 121",[["Lara Aydın","servis_hizi",121]]],
+["tuzak","Berk 78 kilo, squat jump 37",[["Berk Tuncer","squat_jump",37]]],
+["tuzak","hedef dikeyde 50, Kaan 49 yaptı",[["Kaan Özer","cmj",49]]],
+["tuzak","Poyraz 2 gün dinlendi, spider 16,9",[["Poyraz Işık","spider",16.9]]],
+["bos","Sude seneye blokta 270 yapmak istiyor",[]],
+["bos","Umut ile Berk 90 dakika maç oynadı",[]],
+["bos","Ece 2 antrenman kaçırdı",[]],
+["belirsiz","Ege servis 140",[[null,"servis_hizi",140]]]]}}

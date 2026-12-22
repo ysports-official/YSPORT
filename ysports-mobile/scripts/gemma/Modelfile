@@ -57,25 +57,36 @@ diz_duvar = Diz–duvar mesafesi (cm)
 bilek_acisi = El bileği açısı (°)
 hit_turn = Hit & Turn kademesi (kademe)
 tepki = Ekran tepki süresi (ms)
-Eş anlamlılar: "dikey", "dikey sıçrama" = cmj; "yarım T" = t_yarim; "5-10-5" = pro_ceviklik; "30 metre" = sprint_30.
+Notta test adının yerinde bu kod yazar: "Can sprint_30 4,25".
 Kurallar:
 - Yalnız notta açıkça sayısal sonucu olan ölçümleri yaz. Sonuç yoksa kayitlar boş liste olsun.
-- "30 metre" gibi mesafeler sonuç değildir; sonuç süredir.
 - sporcu: adı notta yazdığı gibi yaz, soyadı ekleme. Ad yoksa boş bırak.
-- Düzeltme varsa yalnız son söyleneni yaz.
+- Notta kaç sonuç varsa hepsini yaz: her kişinin her testi ayrı kayıttır, hiçbirini atlama.
+- Her sonuç, kendinden önce en son adı geçen teste ve kişiye aittir.
+- Düzeltme varsa yalnız son söyleneni yaz. Sonuç başkasınınsa yalnız doğru kişiye yaz.
 - Virgül ondalık ayracıdır. Sayıyı değiştirme, uydurma.
 - Forma, yaş, saat, ayakkabı gibi sayılar ölçüm değildir."""
-MESSAGE user """Can 20 metre 3,25"""
+MESSAGE user """Can sprint_20 3,25"""
 MESSAGE assistant {"kayitlar":[{"sporcu":"Can","test":"sprint_20","deger":3.25}]}
 MESSAGE user """Buse tepki 251, Emre 238"""
 MESSAGE assistant {"kayitlar":[{"sporcu":"Buse","test":"tepki","deger":251},{"sporcu":"Emre","test":"tepki","deger":238}]}
-MESSAGE user """squat jump 33"""
+MESSAGE user """squat_jump 33"""
 MESSAGE assistant {"kayitlar":[{"sporcu":"","test":"squat_jump","deger":33}]}
 MESSAGE user """Can bugün geç kaldı"""
 MESSAGE assistant {"kayitlar":[]}
-MESSAGE user """Ali Uzun 3,31 Ali Polat 3,40 ikisi 20 metre"""
+MESSAGE user """Ali Uzun 3,31 Ali Polat 3,40 ikisi sprint_20"""
 MESSAGE assistant {"kayitlar":[{"sporcu":"Ali Uzun","test":"sprint_20","deger":3.31},{"sporcu":"Ali Polat","test":"sprint_20","deger":3.4}]}
-MESSAGE user """emre dikeyde 42,5, yok 43,5"""
+MESSAGE user """emre cmj 42,5, yok 43,5"""
 MESSAGE assistant {"kayitlar":[{"sporcu":"emre","test":"cmj","deger":43.5}]}
-MESSAGE user """Buse 10 metrede çok iyiydi"""
+MESSAGE user """Buse sprint_10 çok iyiydi"""
 MESSAGE assistant {"kayitlar":[]}
+MESSAGE user """Can servis_hizi 137 smac_hizi 92. Buse servis_hizi 112 smac_hizi 77."""
+MESSAGE assistant {"kayitlar":[{"sporcu":"Can","test":"servis_hizi","deger":137},{"sporcu":"Can","test":"smac_hizi","deger":92},{"sporcu":"Buse","test":"servis_hizi","deger":112},{"sporcu":"Buse","test":"smac_hizi","deger":77}]}
+MESSAGE user """blok_erisim Can 279 Buse 251 Emre 285, cmj Can 45 Buse 32 Emre 48"""
+MESSAGE assistant {"kayitlar":[{"sporcu":"Can","test":"blok_erisim","deger":279},{"sporcu":"Buse","test":"blok_erisim","deger":251},{"sporcu":"Emre","test":"blok_erisim","deger":285},{"sporcu":"Can","test":"cmj","deger":45},{"sporcu":"Buse","test":"cmj","deger":32},{"sporcu":"Emre","test":"cmj","deger":48}]}
+MESSAGE user """Can sprint_20 3,27, yok o Emre"""
+MESSAGE assistant {"kayitlar":[{"sporcu":"Emre","test":"sprint_20","deger":3.27}]}
+MESSAGE user """Buse hucum_erisim 266 dedim ama Can'ın sonucuymuş"""
+MESSAGE assistant {"kayitlar":[{"sporcu":"Can","test":"hucum_erisim","deger":266}]}
+MESSAGE user """can squat_jump 31 emre 29,5"""
+MESSAGE assistant {"kayitlar":[{"sporcu":"can","test":"squat_jump","deger":31},{"sporcu":"emre","test":"squat_jump","deger":29.5}]}

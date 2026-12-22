@@ -43,6 +43,7 @@ for (const [a, b] of [
   ['sağ tek bacak dikey 21', 'tek_bacak_dikey:21:sag'],
   ['tek bacak dikey 21', 'tek_bacak_dikey:21:null'],
   ['5-10-5 5,03', 'pro_ceviklik:5.03'],
+  ['beş on beş çeviklik dört doksan üç', 'pro_ceviklik:4.93'],
   ['yarın saat 18:30 30 metre testi', ''],
   ['smaç hızı 900', ''],
   ['servis 142, tek ayak 180', 'servis_hizi:142'],
@@ -55,9 +56,12 @@ const { readFileSync } = await import('node:fs');
 const setler = JSON.parse(readFileSync(new URL('../../scripts/gemma/notlar.json', import.meta.url), 'utf8'));
 // Bir testte birkaç kişi: ekran tek kişinin kaydı, başkasının sonucu alınmaz; yalnız ilk sonuç gelir.
 const TOPLU = /^(30 metre: Mehmet|dikey sıçramada emre|servis hızları can|20 metre: Kerem|squat jump murat)/;
-for (const { notlar } of Object.values(setler)) for (const [, not, bek] of notlar) {
+for (const { notlar } of [setler.gelistirme, setler.son]) for (const [, not, bek] of notlar) {
   const f = (l) => l.map(([t, d]) => t + d).sort().join(' ');
   assert.equal(f(n(not).map((k) => [k.test, k.deger])), f((TOPLU.test(not) ? bek.slice(0, 1) : bek).filter((k) => k[1] !== 'tepki').map((k) => [k[1], k[2]])), not);
 }
 const { disaridaKalan: dk } = await import('./hizliKayit.js');
 for (const [a, b] of [['3090 metre 4,52, dikey 41, tek ayak 180', '3090 4,52 180'], ['30 metre 4,52, dikey 41', ''], ['5-10-5 5,03', ''], ['servis 900', '900']]) assert.equal(dk(a, n(a)).join(' '), b, a);
+const { testleriIsaretle: ti } = await import('./hizliKayit.js');
+assert.deepEqual(ti('İrem 30 metreyi 4,52 koştu, dikeyde 41'), { not: 'İrem sprint_30 4,52 koştu, cmj 41', testler: ['sprint_30', 'cmj'] });
+assert.deepEqual(ti('Bugün iyiydi'), { not: 'Bugün iyiydi', testler: [] });
