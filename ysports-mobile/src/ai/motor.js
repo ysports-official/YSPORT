@@ -415,7 +415,7 @@ function analizEt(kareler, h) {
   if (r.uyumsuz) uyari.push('Hareketin ritmi düzensiz; sayı yaklaşık olabilir.');
   if (kalite.kareHizi < 18 && ['vurus', 'sicrama', 'salinim'].includes(h.tur)) uyari.push('Kare hızı düşük: çok hızlı hareketler kaçmış olabilir.');
   if (gorunen < 0.8) uyari.push('Vücudun bazı karelerde görünmedi.');
-  return { gecerli: true, neden: null, sayac: r.sayac, sayacBirim: r.sayacBirim || '', metrikler: met, oneriler: oneriler(h, met, r.eksik), uyari, kalite };
+  return { gecerli: true, neden: null, sayac: r.sayac, sayacBirim: r.sayacBirim || '', metrikler: met, oneriler: oneriler(h, met, r.eksik || h.sinir), uyari, kalite };
 }
 
 export { analizEt, donusler, esitle, aci };

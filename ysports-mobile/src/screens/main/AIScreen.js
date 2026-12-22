@@ -108,6 +108,7 @@ export default function AIScreen({ route, navigation }) {
       <SafeAreaView style={st.kap} edges={['top']}>
         {Ust({ baslik: hareket.ad })}
         <ScrollView contentContainerStyle={st.ic}>
+          <Text style={st.kucuk}>{yaz(sonuc.kalite.sure)} sn · {sonuc.kalite.kareHizi} kare/sn · görünürlük %{sonuc.kalite.gorunurluk}</Text>
           {!sonuc.gecerli ? (
             <View style={st.orta}><Ikon ad="uyari" boyut={40} renkli={renk.uyari} /><Text style={st.buyuk}>Ölçülemedi</Text><Text style={st.acik}>{sonuc.neden}</Text></View>
           ) : (

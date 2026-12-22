@@ -39,7 +39,7 @@ button,label{flex:1;border:0;border-radius:12px;padding:15px 8px;font:700 15px s
 <button id="cev" class="dar" aria-label="Kamerayı çevir">⇄</button><button id="bit" class="ana yok">Bitir</button></div>
 <script type="module">
 ${MOTOR}
-const H = ${guvenli({ ad: hareket.ad, cekim: hareket.cekim, tur: hareket.tur, p: hareket.p, tekTaraf: hareket.tekTaraf, derinlik: hareket.derinlik })};
+const H = ${guvenli(hareket)};
 const $ = (i) => document.getElementById(i), v = $('v'), c = $('c'), g = c.getContext('2d');
 const bildir = (o) => { window.sonMesaj = o; window.ReactNativeWebView && window.ReactNativeWebView.postMessage(JSON.stringify(o)); };
 const yaz = (b, s) => { $('b').style.display = b || s ? 'flex' : 'none'; $('bb').textContent = b || ''; $('bs').textContent = s || ''; };
@@ -116,7 +116,9 @@ async function videodan(dosya) {
     await new Promise((r, x) => { v.onloadeddata = r; v.onerror = () => x(new Error('Video açılamadı')); });
     yaz(); $('cub').style.display = 'block'; kareler = [];
     // Video OYNATILMAZ, kare kare gezilir: yavaş telefonda da kare kaçmaz.
-    const son = Math.min(v.duration || 0, ${VIDEO_SINIRI_SN}), adim = son <= 25 ? 1 / 30 : 1 / 20, taban = damga + 100; let ekran = 0;
+    const son = Math.min(v.duration || 0, ${VIDEO_SINIRI_SN}), 
+      // Yavaş harekette 18 kare/sn yeter (motor.test.mjs bu hızda da denetler); telefonda süreyi yarıya yakın indirir.
+      hizli = ['vurus', 'sicrama', 'salinim'].includes(H.tur), adim = hizli ? (son <= 25 ? 1 / 30 : 1 / 20) : ['tutus', 'durus'].includes(H.tur) ? 1 / 12 : 1 / 18, taban = damga + 100; let ekran = 0;
     for (let t = 0; t < son; t += adim) {
       if (ben !== sira) return;
       await new Promise((r) => { const z = setTimeout(r, 1500); v.onseeked = () => { clearTimeout(z); r(); }; v.currentTime = t; });

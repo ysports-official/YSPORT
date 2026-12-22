@@ -110,8 +110,13 @@ assert.equal(analizEt(kukla(S.squat.poz, { fps: 5 }), sq).gecerli, false);
 assert.equal(analizEt(kukla(S.squat.poz, { kayip: 0.1 }), sq).gecerli, true, 'ara sıra kaybolan nokta ölçümü bozmaz');
 
 // Tek taraflı çalışma fark edilir
-const tek = analizEt(kukla((t) => ({ kol: [{}, { omuz: 20 + 70 * ani(t, 1), dirsek: 130 - 125 * ani(t, 1) }] }), { kamera: CP }), HAREKETLER.yumruk);
+const tekKol = kukla((t) => ({ kol: [{}, { omuz: 20 + 70 * ani(t, 1), dirsek: 130 - 125 * ani(t, 1) }] }), { kamera: CP });
+const tek = analizEt(tekKol, { ...HAREKETLER.yumruk, sinir: undefined });
 assert.match(tek.oneriler.join(), /Sol tarafını/);
+// Sayımı eksik kalabilen harekette taraf önerisi yanıltır: uyarı çıkar, öneri çıkmaz.
+const sinirli = analizEt(tekKol, HAREKETLER.yumruk);
+assert.ok(sinirli.uyari.includes(HAREKETLER.yumruk.sinir));
+assert.doesNotMatch(sinirli.oneriler.join(), /tarafını/);
 
 assert.equal(fs.readFileSync(new URL('./motorKaynak.uretilmis.js', import.meta.url), 'utf8').replace(/\r\n/g, '\n'), cevir(), 'node src/ai/uret.mjs çalıştır');
 console.log(`motor: ${Object.keys(HAREKETLER).length} hareket × 2 kare hızı, ${adlar.length} dal — tamam`);
