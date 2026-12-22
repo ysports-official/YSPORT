@@ -6,6 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import * as FileSystem from 'expo-file-system/legacy';
 import { useAssets } from 'expo-asset';
 import { aiSeansiKaydet } from '../../services/AiSeansService';
+import { aiCss, AI_METIN_JS } from '../../services/aiGorunum';
 
 // AI Kamera ekranı WebView olarak kalır — MediaPipe browser ortamı gerektirir
 export default function AIScreen({ route, navigation }) {
@@ -61,7 +62,7 @@ export default function AIScreen({ route, navigation }) {
       // Paketteki sahte "X markasi sponsor oldu" seridi gizlenir (gercek marka adlari yaniltici).
       // HTML dosyasi degistirilmiyor: degisince OTA asset hash dogrulamasi telefonda basarisiz oluyor.
       var gizle = document.createElement('style');
-      gizle.textContent = '.ticker-band{display:none !important} #splash-screen,.screen:not(#pg50){display:none !important} #pg50 .bnav,.notch,.statusbar{display:none !important} #pg50 .topbar{padding-top:36px !important}';
+      gizle.textContent = '.ticker-band{display:none !important} #splash-screen,.screen:not(#pg50){display:none !important} #pg50 .bnav,.notch,.statusbar{display:none !important} #pg50 .topbar{padding-top:36px !important}${aiCss(renk)}';
       // Stil hemen eklenir: DOMContentLoaded'i beklemek eski acilis resminin bir an gorunmesine yol aciyordu.
       (document.head || document.documentElement).appendChild(gizle);
       var domHazir = function () {
@@ -74,6 +75,16 @@ export default function AIScreen({ route, navigation }) {
         var sayfa = document.getElementById('pg50');
         var kap = document.querySelector('.screen-wrap');
         if (sayfa && kap && sayfa.parentElement !== kap) kap.appendChild(sayfa);
+        // Emoji ve teknik metinler temizlenir; paket durum yazisini sonradan da degistiriyor.
+        ${AI_METIN_JS}
+        if (sayfa) {
+          var temizle = function () {
+            var g = document.createTreeWalker(sayfa, NodeFilter.SHOW_TEXT), d;
+            while ((d = g.nextNode())) { var y = metinTemizle(d.nodeValue); if (y !== d.nodeValue) d.nodeValue = y; }
+          };
+          temizle();
+          new MutationObserver(temizle).observe(sayfa, { childList: true, characterData: true, subtree: true });
+        }
       };
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', domHazir);
       else domHazir();

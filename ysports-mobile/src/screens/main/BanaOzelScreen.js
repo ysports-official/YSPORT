@@ -174,7 +174,7 @@ export default function BanaOzelScreen({ navigation, route }) {
   const gruplar = [
     ...(bolum ? [{ baslik: bolum.baslik, satirlar: bolum.satirlar.map((r) => ({ ...r, onPress: () => git(r) })) }] : []),
     { baslik: 'Hesabın', satirlar: [
-      { ikon: 'ayarlar', baslik: 'Profil ve ayarlar', alt: 'Bilgilerin, bildirimler', onPress: () => git({ ekran: 'ProfileSettings' }) },
+      { ikon: 'ayarlar', baslik: 'Profil ve ayarlar', alt: 'Bilgilerin, sözleşmen, izinlerin', onPress: () => git({ ekran: 'ProfileSettings' }) },
       ...(cocuk ? [{ ikon: 'kilit', baslik: 'Veli onayı', alt: VELI_DURUMU[profil.consentStatus] || 'Durum bilinmiyor',
         onPress: () => Alert.alert('Veli onayı', VELI_ACIKLAMA, undefined, { cancelable: true }) }] : []),
     ] },

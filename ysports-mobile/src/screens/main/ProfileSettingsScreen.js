@@ -21,10 +21,6 @@ export default function ProfileSettingsScreen({ navigation, route }) {
 
   const [loading,  setLoading]  = useState(true);
   const [saving,   setSaving]   = useState(false);
-  const [notifs,   setNotifs]   = useState(true);
-  const [darkMode, setDarkMode] = useState(true);
-  const [wearable, setWearable] = useState(true);
-  const [devMode,  setDevMode]  = useState(false);
 
   // Açık rıza kalemleri — KVKK'da rıza HER ZAMAN geri alınabilir olmalı.
   // Onay kapısında "istediğin zaman ayarlardan değiştirebilirsin" yazıyor;
@@ -217,37 +213,13 @@ export default function ProfileSettingsScreen({ navigation, route }) {
           <Field label="Ad"    value={ad}     onChangeText={setAd} />
           <Field label="Soyad" value={soyad}  onChangeText={setSoyad} />
           <Field label="Yaş"   value={yas}    onChangeText={setYas}    keyboardType="numeric" />
-          <Field label="Şehir" value={sehir}  onChangeText={setSehir} />
-          <Field label="Branş" value={branch} onChangeText={setBranch} last />
+          <Field label="Şehir" placeholder="Örn. İstanbul" value={sehir}  onChangeText={setSehir} />
+          <Field label="Branş" placeholder="Örn. Futbol" value={branch} onChangeText={setBranch} last />
           <TouchableOpacity style={s.saveBtn} onPress={save} disabled={saving}>
             {saving
               ? <ActivityIndicator color={renk.metin} />
               : <Text style={s.saveBtnText}>Kaydet ve Güncelle</Text>}
           </TouchableOpacity>
-        </View>
-
-        {/* Uygulama Tercihleri */}
-        <Text style={s.sectionHeader}>Uygulama Tercihleri</Text>
-        <View style={s.group}>
-          <PrefRow
-            title="Karanlık Mod (Dark Mode)"
-            desc="Göz yormayan siyah arayüz"
-            value={darkMode}
-            onValueChange={setDarkMode}
-          />
-          <PrefRow
-            title="Push Bildirimleri"
-            desc="Sponsorluk tekliflerini anında al"
-            value={notifs}
-            onValueChange={setNotifs}
-          />
-          <PrefRow
-            title="Giyilebilir Cihaz Senkronu"
-            desc="Apple Watch, WHOOP arka plan veri aktarımı"
-            value={wearable}
-            onValueChange={setWearable}
-            last
-          />
         </View>
 
         {/* Hukuk & Sözleşmeler */}
@@ -354,22 +326,6 @@ export default function ProfileSettingsScreen({ navigation, route }) {
           ))}
         </View>
 
-        {/* Geliştirici Modu */}
-        <Text style={s.sectionHeader}>Geliştirici & Sistem</Text>
-        <View style={s.group}>
-          <PrefRow
-            title="Kaldırım Mühendisi Modu"
-            desc="Hata ayıklama ve derin analiz telemetrisi"
-            value={devMode}
-            onValueChange={(v) => {
-              setDevMode(v);
-              if (v) Alert.alert('KM Modu Aktif!', 'Debug telemetrisi açıldı.');
-            }}
-            titleColor={renk.uyari}
-            last
-          />
-        </View>
-
         {/* Çıkış */}
         <TouchableOpacity
           style={s.logoutBtn}
@@ -399,7 +355,7 @@ export default function ProfileSettingsScreen({ navigation, route }) {
   );
 }
 
-function Field({ label, value, onChangeText, keyboardType, last }) {
+function Field({ label, value, onChangeText, keyboardType, placeholder, last }) {
   return (
     <View style={[styles.field, last && { borderBottomWidth: 0 }]}>
       <Text style={styles.fieldLabel}>{label}</Text>
@@ -408,24 +364,8 @@ function Field({ label, value, onChangeText, keyboardType, last }) {
         value={value}
         onChangeText={onChangeText}
         keyboardType={keyboardType || 'default'}
+        placeholder={placeholder}
         placeholderTextColor={renk.metinSolgun}
-      />
-    </View>
-  );
-}
-
-function PrefRow({ title, desc, value, onValueChange, titleColor, last }) {
-  return (
-    <View style={[styles.prefRow, last && { borderBottomWidth: 0 }]}>
-      <View style={{ flex: 1 }}>
-        <Text style={[styles.prefTitle, titleColor && { color: titleColor }]}>{title}</Text>
-        <Text style={styles.prefDesc}>{desc}</Text>
-      </View>
-      <Switch
-        value={value}
-        onValueChange={onValueChange}
-        trackColor={{ false: renk.cizgi, true: renk.vurgu }}
-        thumbColor={value ? renk.metin : renk.metinSolgun}
       />
     </View>
   );
@@ -446,7 +386,7 @@ const s = StyleSheet.create({
   fotoOrtu:      { ...StyleSheet.absoluteFillObject, backgroundColor: renk.perde, justifyContent: 'center', alignItems: 'center' },
   fotoYuzdeYazi: { color: renk.metin, fontWeight: '800', fontSize: 13 },
   changePhotoBtn:{ paddingHorizontal: 14, paddingVertical: 5, borderRadius: 8, borderWidth: 1, borderColor: renk.cizgi },
-  changePhotoText:{ color: renk.metinIkinci, fontSize: 11 },
+  changePhotoText:{ color: renk.metinIkinci, fontSize: 12.5 },
 
   sectionHeader: { color: renk.metin, fontSize: 16, fontWeight: '800', marginBottom: 8, marginTop: 4 },
   group:         { backgroundColor: renk.yuzey, borderRadius: 14, marginBottom: 20, borderWidth: 1, borderColor: renk.cizgi, overflow: 'hidden' },
@@ -458,9 +398,9 @@ const s = StyleSheet.create({
   contractIcon:  { width: 36, height: 36, borderRadius: 10, justifyContent: 'center', alignItems: 'center' },
   contractTitle: { color: renk.metin, fontSize: 13, fontWeight: '700' },
   rizaSatir:   { flexDirection: 'row', alignItems: 'center', paddingVertical: 14, paddingHorizontal: 14 },
-  rizaSonuc:   { color: renk.metinSolgun, fontSize: 10, lineHeight: 14, marginTop: 5, fontStyle: 'italic' },
-  rizaDipnot:  { color: renk.metinSolgun, fontSize: 10, lineHeight: 15, paddingHorizontal: 16, marginTop: 8 },
-  contractSub:   { color: renk.metinIkinci, fontSize: 10, marginTop: 1 },
+  rizaSonuc:   { color: renk.metinSolgun, fontSize: 12.5, lineHeight: 18, marginTop: 5, fontStyle: 'italic' },
+  rizaDipnot:  { color: renk.metinSolgun, fontSize: 12.5, lineHeight: 18, paddingHorizontal: 16, marginTop: 8, marginBottom: 20 },
+  contractSub:   { color: renk.metinIkinci, fontSize: 12.5, marginTop: 1 },
   rowArrow:      { color: renk.metinSolgun, fontSize: 18 },
 
   logoutBtn:     { borderWidth: 1, borderColor: renk.hataSis, borderRadius: 14, paddingVertical: 16, alignItems: 'center', marginTop: 4 },
@@ -469,20 +409,17 @@ const s = StyleSheet.create({
   // Yeni eklenen bölümler tema tokenlarını kullanıyor. Dosyanın geri kalanı
   // hâlâ çıplak hex; `tema.test.mjs` cırcırı yeni hex EKLENMESİNİ engelliyor,
   // eski satırlar kademeli taşınacak.
-  bosDurum:        { color: renk.metinIkinci, fontSize: 11, lineHeight: 16, padding: 14 },
+  bosDurum:        { color: renk.metinIkinci, fontSize: 12.5, lineHeight: 18, padding: 14 },
   engelKaldirBtn:  { borderWidth: 1, borderColor: renk.cizgi, borderRadius: 8, paddingHorizontal: 12, paddingVertical: 8 },
-  engelKaldirText: { color: renk.metinIkinci, fontSize: 11, fontWeight: '700' },
+  engelKaldirText: { color: renk.metinIkinci, fontSize: 12.5, fontWeight: '700' },
 
   hesapSilBtn:   { backgroundColor: renk.hataSis, borderWidth: 1, borderColor: renk.hataSis, borderRadius: 14, paddingVertical: 14, alignItems: 'center', marginTop: 12 },
   hesapSilText:  { color: renk.hata, fontSize: 14, fontWeight: '800' },
-  hesapSilAlt:   { color: renk.metinSolgun, fontSize: 10, marginTop: 2 },
+  hesapSilAlt:   { color: renk.metinSolgun, fontSize: 12.5, marginTop: 2 },
 });
 
 const styles = StyleSheet.create({
   field:       { borderBottomWidth: 1, borderBottomColor: 'rgba(255,255,255,0.05)', paddingHorizontal: 14, paddingVertical: 12 },
-  fieldLabel:  { color: renk.metinIkinci, fontSize: 10, fontWeight: '700', textTransform: 'uppercase', marginBottom: 4 },
+  fieldLabel:  { color: renk.metinIkinci, fontSize: 12.5, fontWeight: '700', textTransform: 'uppercase', marginBottom: 4 },
   fieldInput:  { color: renk.metin, fontSize: 15, fontWeight: '600' },
-  prefRow:     { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 14, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: 'rgba(255,255,255,0.05)' },
-  prefTitle:   { color: renk.metin, fontSize: 13, fontWeight: '600', marginBottom: 2 },
-  prefDesc:    { color: renk.metinIkinci, fontSize: 10 },
 });
