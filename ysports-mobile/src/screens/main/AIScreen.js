@@ -212,7 +212,7 @@ export default function AIScreen({ route, navigation }) {
 
   const kart = (h) => (
     <TouchableOpacity key={h.key} style={st.kart} onPress={() => setHareket(h)}>
-      <View style={{ flex: 1 }}><Text style={st.kartAd}>{h.ad}</Text><Text style={st.kucuk}>{h.cekim}</Text></View>
+      <View style={{ flex: 1 }}><Text style={st.kartAd}>{h.ad}</Text><Text style={st.kucuk}>{h.sinir ? `${h.cekim} ${h.sinir}` : h.cekim}</Text></View>
       <Ikon ad="ileri" boyut={22} renkli={renk.metinSolgun} />
     </TouchableOpacity>
   );
