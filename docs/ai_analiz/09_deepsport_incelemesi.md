@@ -13,7 +13,7 @@ Metin, görsel, puan formülü ve norm değerleri KOPYALANMAZ; yalnız fikir dü
 - **Kurulum:** çekimden önce 6 madde yeşile dönmeden test başlamaz (sabit, dik, ışık, mesafe, tüm vücut, sıçrama payı).
 
 ## Sağlamlığı
-- Test listesindeki kayıtların yaklaşık 117'sinde "Deneme" etiketi var; oturmuş görünenler 20 kadar.
+- 138 testin 117'inde "Deneme" etiketi var; etiketsiz olan 21.
 - Makale: 12 elit erkek basketbolcu, yalnız iki sıçrama testi. Tekrarlanabilirlik (ICC) 0,92–0,96.
   Site "eş zamanlı ölçtü" diyor; makale ölçümlerin ARDIŞIK yapıldığını sınırlılık olarak yazıyor ve bazı
   eklem noktalarının elle düzeltildiğini belirtiyor. Sprint, çeviklik, postür için sitede ayrı kanıt görmedik.
@@ -45,3 +45,18 @@ Metin, görsel, puan formülü ve norm değerleri KOPYALANMAZ; yalnız fikir dü
 ## Almayacaklarımız
 - Çocuğa "sana en uygun 3 spor" puanı: yetenek tahmini yapmama kararımız.
 - Ölçülmeyen beceriyi tahminle doldurma. Kanıtı olmayan watt, kuvvet, sakatlık riski değerleri.
+
+## Test kütüphanesi: 138 testin eşleştirmesi
+
+Kaynak: deepsportapp.com/testler. 117 testte "Deneme" etiketi var, 21 testte yok.
+Gruplama bizim değerlendirmemizdir; sayı testin bizde çalıştığı anlamına gelmez.
+
+| Grup | Test sayısı | Hangileri |
+|---|---|---|
+| Bizde var (kamera ya da ölçüm formu) | 20 | Dikey sıçrama (yaklaşık), durarak uzun atlama, tekme, el kavrama, Yo-Yo IR1, şınav, mekik, 20 m mekik koşusu, plank, tek ayak denge, amut, pivot dönüş, otur-uzan, koşu tekniği, 10 m sprint, T-test, Illinois, eskrim hamlesi. Protokolleri birebir aynı değil. |
+| 1. Video kronometre ile | 28 | Squat jump, tek bacak sıçrama, 10/5 RSI, 15 ve 60 sn tekrarlı sıçrama, plyometrik şınav, 6 m sıçrama, 20–30 m ve uçan 30 m sprint, topla sprint, tekrarlı sprint, 5-10-5, 505, ADA, T-yarım, MAT, lane agility, spider, eskrim ayak işi, line drill, top sürme slalomu. |
+| 2. Mevcut AI motoruna yeni hareket / açı | 37 | Plank türleri, yan plank, sırt kaldırma, topuk yükseltme, asılma, L-oturuş, gözler kapalı denge, relevé, eklem hareket açıklığı, split, köprü, bacak kaldırma, overhead squat, yanal mekik. Her biri gerçek videoyla sınanmadan açılmaz. |
+| 3. Elle giriş alanı | 28 | Drop jump, erişim/smaç/blok sıçraması, tek bacak ve üçlü sıçrama mesafesi, sağlık topu atışları, servis hızı (radar), Y denge, diz-duvar, altıgen, yana sıçrama, duvara top atma-tutma, omuz ve kalça kuvveti (dinamometre), boy-kol ölçüleri. |
+| 4. Ekran ve sesli tepki | 12 | Ekran tepki testi tek başına yapılabilir. Yöne göre koşu/kayma/hamle testleri için oku gösteren ikinci ekran ve video kronometre gerekir. |
+| 5. Sesli tempo | 3 | Yo-Yo IR2, 30-15 IFT, çocuk Yo-Yo. Ses kayıtlarının lisansına bakılmalı. |
+| Uzman ve hukuk onayı olmadan eklenmez | 10 | Postür skoru, diz içe kayması, sallanma, sarsıntı denge testi (mBESS), diz ağrısı, kürek kemiği hareketi, koşuda kalça düşmesi, Nordic ve Kopenhag. Sağlık verisine ya da sakatlık yorumuna giriyor; bazıları çocukta yapılmaz. |
