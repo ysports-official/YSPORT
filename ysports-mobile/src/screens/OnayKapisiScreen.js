@@ -1,3 +1,4 @@
+import { renk } from '../theme';
 import React, { useState, useEffect, useCallback } from 'react';
 import {
   View, Text, ScrollView, TouchableOpacity, StyleSheet,
@@ -19,9 +20,9 @@ import MarkdownMetin from '../components/MarkdownMetin';
  */
 
 const C = {
-  bg: '#090b11', card: '#161d2e', bdr: '#1e2d4a',
-  text: '#fff', text2: '#8ba8d4', dim: '#4a6fa5',
-  accent: '#1a4fff', ok: '#00b97a', warn: '#c9a227',
+  bg: renk.zemin, card: renk.yuzey, bdr: renk.cizgi,
+  text: renk.metin, text2: renk.metinIkinci, dim: renk.metinSolgun,
+  accent: renk.vurgu, ok: renk.basari, warn: renk.uyari,
 };
 
 export default function OnayKapisiScreen({ uid, rol, onTamamlandi }) {
@@ -174,7 +175,7 @@ export default function OnayKapisiScreen({ uid, rol, onTamamlandi }) {
           onPress={devam}
         >
           {saving
-            ? <ActivityIndicator color="#fff" />
+            ? <ActivityIndicator color={renk.metin} />
             : <Text style={s.devamText}>Onayla ve Devam Et</Text>}
         </TouchableOpacity>
 
@@ -230,11 +231,11 @@ const s = StyleSheet.create({
   kutuSatir:  { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, paddingBottom: 14 },
   kutu:       { width: 22, height: 22, borderRadius: 6, borderWidth: 2, borderColor: C.dim, justifyContent: 'center', alignItems: 'center' },
   kutuDolu:   { backgroundColor: C.ok, borderColor: C.ok },
-  tik:        { color: '#fff', fontSize: 13, fontWeight: '900' },
+  tik:        { color: renk.metin, fontSize: 13, fontWeight: '900' },
   kutuYazi:   { color: C.text2, fontSize: 12, fontWeight: '600' },
 
   devamBtn:   { backgroundColor: C.accent, borderRadius: 14, paddingVertical: 16, alignItems: 'center', marginTop: 10 },
-  devamText:  { color: '#fff', fontSize: 14, fontWeight: '800' },
+  devamText:  { color: renk.metin, fontSize: 14, fontWeight: '800' },
   rizaBaslikKutu:{ marginTop: 26, marginBottom: 10 },
   rizaBaslik:  { color: C.text, fontSize: 15, fontWeight: '800' },
   rizaAlt:     { color: C.text2, fontSize: 11, lineHeight: 16, marginTop: 4 },
@@ -249,5 +250,5 @@ const s = StyleSheet.create({
   modalGovde: { padding: 18, paddingBottom: 30 },
   metin:      { color: C.text2, fontSize: 12, lineHeight: 20 },
   modalBtn:   { backgroundColor: C.ok, margin: 16, borderRadius: 14, paddingVertical: 15, alignItems: 'center' },
-  modalBtnText:{ color: '#fff', fontSize: 13, fontWeight: '800' },
+  modalBtnText:{ color: renk.metin, fontSize: 13, fontWeight: '800' },
 });

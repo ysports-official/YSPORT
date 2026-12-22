@@ -162,21 +162,21 @@ export default function ProfileSettingsScreen({ navigation, route }) {
   if (loading) {
     return (
       <SafeAreaView style={s.safe}>
-        <View style={s.center}><ActivityIndicator color="#1a4fff" size="large" /></View>
+        <View style={s.center}><ActivityIndicator color={renk.vurgu} size="large" /></View>
       </SafeAreaView>
     );
   }
 
   return (
     <SafeAreaView style={s.safe}>
-      <StatusBar barStyle="light-content" backgroundColor="#090b11" />
+      <StatusBar barStyle="light-content" backgroundColor={renk.zemin} />
 
       {/* Header */}
       <View style={s.topbar}>
         <TouchableOpacity onPress={() => navigation.goBack()} style={s.backBtn}>
           <Text style={s.backText}>‹</Text>
         </TouchableOpacity>
-        <Text style={s.title}><I name="cog" size={18} color={renk.metin} /> Ayarlar</Text>
+        <Text style={s.title}>Ayarlar</Text>
         <View style={{ width: 36 }} />
       </View>
 
@@ -221,7 +221,7 @@ export default function ProfileSettingsScreen({ navigation, route }) {
           <Field label="Branş" value={branch} onChangeText={setBranch} last />
           <TouchableOpacity style={s.saveBtn} onPress={save} disabled={saving}>
             {saving
-              ? <ActivityIndicator color="#fff" />
+              ? <ActivityIndicator color={renk.metin} />
               : <Text style={s.saveBtnText}>Kaydet ve Güncelle</Text>}
           </TouchableOpacity>
         </View>
@@ -261,10 +261,10 @@ export default function ProfileSettingsScreen({ navigation, route }) {
             SOZLESMELER[role]
               ? { icon: 'file-document-outline', title: SOZLESMELER[role].baslik,
                   sub: `sürüm ${SOZLESMELER[role].surum} · onayladığın metin`,
-                  type: role, color: '#1a4fff' }
+                  type: role, color: renk.vurgu }
               : { icon: 'file-document-outline', title: 'Sözleşme yok',
                   sub: 'Bu rol için sözleşme metni tanımlı değil',
-                  type: role, color: '#4a6fa5' },
+                  type: role, color: renk.metinSolgun },
           ].map((item, i, arr) => (
             <TouchableOpacity
               key={item.type}
@@ -303,13 +303,13 @@ export default function ProfileSettingsScreen({ navigation, route }) {
                 <Text style={s.rizaSonuc}>{r.sonucu}</Text>
               </View>
               {rizaIslem === r.anahtar
-                ? <ActivityIndicator color="#1a4fff" />
+                ? <ActivityIndicator color={renk.vurgu} />
                 : (
                   <Switch
                     value={rizalar[r.anahtar] === true}
                     onValueChange={v => rizayiDegistir(r.anahtar, v)}
-                    trackColor={{ false: '#1e2d4a', true: '#00b97a66' }}
-                    thumbColor={rizalar[r.anahtar] ? '#00b97a' : '#4a6fa5'}
+                    trackColor={{ false: renk.cizgi, true: renk.basari }}
+                    thumbColor={rizalar[r.anahtar] ? renk.basari : renk.metinSolgun}
                   />
                 )}
             </View>
@@ -365,7 +365,7 @@ export default function ProfileSettingsScreen({ navigation, route }) {
               setDevMode(v);
               if (v) Alert.alert('KM Modu Aktif!', 'Debug telemetrisi açıldı.');
             }}
-            titleColor="#c9a227"
+            titleColor={renk.uyari}
             last
           />
         </View>
@@ -408,7 +408,7 @@ function Field({ label, value, onChangeText, keyboardType, last }) {
         value={value}
         onChangeText={onChangeText}
         keyboardType={keyboardType || 'default'}
-        placeholderTextColor="#2a3a5a"
+        placeholderTextColor={renk.metinSolgun}
       />
     </View>
   );
@@ -424,47 +424,47 @@ function PrefRow({ title, desc, value, onValueChange, titleColor, last }) {
       <Switch
         value={value}
         onValueChange={onValueChange}
-        trackColor={{ false: '#1e2d4a', true: '#1a4fff' }}
-        thumbColor={value ? '#fff' : '#4a6fa5'}
+        trackColor={{ false: renk.cizgi, true: renk.vurgu }}
+        thumbColor={value ? renk.metin : renk.metinSolgun}
       />
     </View>
   );
 }
 
 const s = StyleSheet.create({
-  safe:          { flex: 1, backgroundColor: '#090b11' },
+  safe:          { flex: 1, backgroundColor: renk.zemin },
   center:        { flex: 1, justifyContent: 'center', alignItems: 'center' },
-  topbar:        { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: '#1e2d4a' },
+  topbar:        { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: renk.cizgi },
   backBtn:       { width: 36, height: 36, justifyContent: 'center' },
-  backText:      { color: '#fff', fontSize: 28, lineHeight: 32 },
-  title:         { color: '#fff', fontSize: 16, fontWeight: '800' },
+  backText:      { color: renk.metin, fontSize: 28, lineHeight: 32 },
+  title:         { color: renk.metin, fontSize: 16, fontWeight: '800' },
   scroll:        { padding: 16, paddingBottom: 40 },
 
   avatarSection: { alignItems: 'center', marginBottom: 20 },
-  avatar:        { width: 70, height: 70, borderRadius: 35, backgroundColor: '#1a4fff22', justifyContent: 'center', alignItems: 'center', borderWidth: 2, borderColor: '#1a4fff44', marginBottom: 8, overflow: 'hidden' },
+  avatar:        { width: 70, height: 70, borderRadius: 35, backgroundColor: renk.vurguSis, justifyContent: 'center', alignItems: 'center', borderWidth: 2, borderColor: renk.vurguSis, marginBottom: 8, overflow: 'hidden' },
   avatarFoto:    { width: '100%', height: '100%' },
   fotoOrtu:      { ...StyleSheet.absoluteFillObject, backgroundColor: renk.perde, justifyContent: 'center', alignItems: 'center' },
   fotoYuzdeYazi: { color: renk.metin, fontWeight: '800', fontSize: 13 },
-  changePhotoBtn:{ paddingHorizontal: 14, paddingVertical: 5, borderRadius: 8, borderWidth: 1, borderColor: '#1e2d4a' },
-  changePhotoText:{ color: '#8ba8d4', fontSize: 11 },
+  changePhotoBtn:{ paddingHorizontal: 14, paddingVertical: 5, borderRadius: 8, borderWidth: 1, borderColor: renk.cizgi },
+  changePhotoText:{ color: renk.metinIkinci, fontSize: 11 },
 
-  sectionHeader: { color: '#8ba8d4', fontSize: 10, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 8, marginTop: 4 },
-  group:         { backgroundColor: '#161d2e', borderRadius: 14, marginBottom: 20, borderWidth: 1, borderColor: '#1e2d4a', overflow: 'hidden' },
-  saveBtn:       { backgroundColor: '#1a4fff', margin: 12, borderRadius: 12, paddingVertical: 14, alignItems: 'center' },
-  saveBtnText:   { color: '#fff', fontSize: 14, fontWeight: '800' },
+  sectionHeader: { color: renk.metin, fontSize: 16, fontWeight: '800', marginBottom: 8, marginTop: 4 },
+  group:         { backgroundColor: renk.yuzey, borderRadius: 14, marginBottom: 20, borderWidth: 1, borderColor: renk.cizgi, overflow: 'hidden' },
+  saveBtn:       { backgroundColor: renk.vurgu, margin: 12, borderRadius: 12, paddingVertical: 14, alignItems: 'center' },
+  saveBtnText:   { color: renk.metin, fontSize: 14, fontWeight: '800' },
 
   contractRow:   { flexDirection: 'row', alignItems: 'center', padding: 12, gap: 10 },
   contractRowBorder:{ borderBottomWidth: 1, borderBottomColor: 'rgba(255,255,255,0.05)' },
   contractIcon:  { width: 36, height: 36, borderRadius: 10, justifyContent: 'center', alignItems: 'center' },
-  contractTitle: { color: '#fff', fontSize: 13, fontWeight: '700' },
+  contractTitle: { color: renk.metin, fontSize: 13, fontWeight: '700' },
   rizaSatir:   { flexDirection: 'row', alignItems: 'center', paddingVertical: 14, paddingHorizontal: 14 },
-  rizaSonuc:   { color: '#4a6fa5', fontSize: 10, lineHeight: 14, marginTop: 5, fontStyle: 'italic' },
-  rizaDipnot:  { color: '#4a6fa5', fontSize: 10, lineHeight: 15, paddingHorizontal: 16, marginTop: 8 },
-  contractSub:   { color: '#8ba8d4', fontSize: 10, marginTop: 1 },
-  rowArrow:      { color: '#2a3a5a', fontSize: 18 },
+  rizaSonuc:   { color: renk.metinSolgun, fontSize: 10, lineHeight: 14, marginTop: 5, fontStyle: 'italic' },
+  rizaDipnot:  { color: renk.metinSolgun, fontSize: 10, lineHeight: 15, paddingHorizontal: 16, marginTop: 8 },
+  contractSub:   { color: renk.metinIkinci, fontSize: 10, marginTop: 1 },
+  rowArrow:      { color: renk.metinSolgun, fontSize: 18 },
 
-  logoutBtn:     { borderWidth: 1, borderColor: '#e8454544', borderRadius: 14, paddingVertical: 16, alignItems: 'center', marginTop: 4 },
-  logoutText:    { color: '#e84545', fontSize: 14, fontWeight: '700' },
+  logoutBtn:     { borderWidth: 1, borderColor: renk.hataSis, borderRadius: 14, paddingVertical: 16, alignItems: 'center', marginTop: 4 },
+  logoutText:    { color: renk.hata, fontSize: 14, fontWeight: '700' },
 
   // Yeni eklenen bölümler tema tokenlarını kullanıyor. Dosyanın geri kalanı
   // hâlâ çıplak hex; `tema.test.mjs` cırcırı yeni hex EKLENMESİNİ engelliyor,
@@ -480,9 +480,9 @@ const s = StyleSheet.create({
 
 const styles = StyleSheet.create({
   field:       { borderBottomWidth: 1, borderBottomColor: 'rgba(255,255,255,0.05)', paddingHorizontal: 14, paddingVertical: 12 },
-  fieldLabel:  { color: '#8ba8d4', fontSize: 10, fontWeight: '700', textTransform: 'uppercase', marginBottom: 4 },
-  fieldInput:  { color: '#fff', fontSize: 15, fontWeight: '600' },
+  fieldLabel:  { color: renk.metinIkinci, fontSize: 10, fontWeight: '700', textTransform: 'uppercase', marginBottom: 4 },
+  fieldInput:  { color: renk.metin, fontSize: 15, fontWeight: '600' },
   prefRow:     { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 14, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: 'rgba(255,255,255,0.05)' },
-  prefTitle:   { color: '#fff', fontSize: 13, fontWeight: '600', marginBottom: 2 },
-  prefDesc:    { color: '#8ba8d4', fontSize: 10 },
+  prefTitle:   { color: renk.metin, fontSize: 13, fontWeight: '600', marginBottom: 2 },
+  prefDesc:    { color: renk.metinIkinci, fontSize: 10 },
 });

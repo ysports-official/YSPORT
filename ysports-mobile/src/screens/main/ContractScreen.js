@@ -28,7 +28,7 @@ export default function ContractScreen({ navigation, route }) {
 
   return (
     <SafeAreaView style={s.safe}>
-      <StatusBar barStyle="light-content" backgroundColor="#090b11" />
+      <StatusBar barStyle="light-content" backgroundColor={renk.zemin} />
 
       <View style={s.topbar}>
         <TouchableOpacity onPress={() => navigation.goBack()} style={s.backBtn}>
@@ -79,28 +79,28 @@ export default function ContractScreen({ navigation, route }) {
 }
 
 const s = StyleSheet.create({
-  safe:          { flex: 1, backgroundColor: '#090b11' },
-  topbar:        { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: '#1e2d4a' },
+  safe:          { flex: 1, backgroundColor: renk.zemin },
+  topbar:        { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: renk.cizgi },
   backBtn:       { width: 36, height: 36, justifyContent: 'center' },
-  backText:      { color: '#fff', fontSize: 28, lineHeight: 32 },
-  topTitle:      { color: '#fff', fontSize: 16, fontWeight: '800' },
+  backText:      { color: renk.metin, fontSize: 28, lineHeight: 32 },
+  topTitle:      { color: renk.metin, fontSize: 16, fontWeight: '800' },
   scroll:        { padding: 16, paddingBottom: 40 },
 
   contractWrap:  { backgroundColor: 'rgba(30,41,59,0.98)', borderRadius: 20, padding: 18, borderWidth: 1, borderColor: 'rgba(255,255,255,0.08)', marginBottom: 16 },
 
   sealHeader:    { alignItems: 'center', borderBottomWidth: 2, borderBottomColor: 'rgba(255,255,255,0.06)', paddingBottom: 14, marginBottom: 16 },
   sealEmoji:     { marginBottom: 6 },
-  sealTitle:     { color: '#c9a227', fontSize: 14, fontWeight: '800', letterSpacing: 0.5, textAlign: 'center' },
-  sealDocId:     { color: '#4a6fa5', fontSize: 9, textTransform: 'uppercase', marginTop: 4 },
+  sealTitle:     { color: renk.uyari, fontSize: 14, fontWeight: '800', letterSpacing: 0.5, textAlign: 'center' },
+  sealDocId:     { color: renk.metinSolgun, fontSize: 9, textTransform: 'uppercase', marginTop: 4 },
 
-  contractText:  { color: '#e2e8f0', fontSize: 11, fontFamily: 'monospace', lineHeight: 18, textAlign: 'justify' },
+  contractText:  { color: renk.metin, fontSize: 11, fontFamily: 'monospace', lineHeight: 18, textAlign: 'justify' },
 
   footer:        { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 16, paddingTop: 12, borderTopWidth: 1, borderTopColor: 'rgba(255,255,255,0.06)' },
-  footerLabel:   { color: '#4a6fa5', fontSize: 9 },
-  activeBadge:   { backgroundColor: 'rgba(0,185,122,0.15)', paddingHorizontal: 8, paddingVertical: 3, borderRadius: 6, borderWidth: 1, borderColor: '#00b97a44' },
-  activeBadgeText:{ color: '#00b97a', fontSize: 9, fontWeight: '700' },
+  footerLabel:   { color: renk.metinSolgun, fontSize: 9 },
+  activeBadge:   { backgroundColor: 'rgba(0,185,122,0.15)', paddingHorizontal: 8, paddingVertical: 3, borderRadius: 6, borderWidth: 1, borderColor: renk.basariSis },
+  activeBadgeText:{ color: renk.basari, fontSize: 9, fontWeight: '700' },
 
-  typeBox:       { backgroundColor: '#161d2e', borderRadius: 12, padding: 14, borderWidth: 1, borderColor: '#1e2d4a' },
-  typeText:      { color: '#8ba8d4', fontSize: 12, fontWeight: '700', marginBottom: 4 },
-  typeNote:      { color: '#4a6fa5', fontSize: 10, lineHeight: 14 },
+  typeBox:       { backgroundColor: renk.yuzey, borderRadius: 12, padding: 14, borderWidth: 1, borderColor: renk.cizgi },
+  typeText:      { color: renk.metinIkinci, fontSize: 12, fontWeight: '700', marginBottom: 4 },
+  typeNote:      { color: renk.metinSolgun, fontSize: 10, lineHeight: 14 },
 });

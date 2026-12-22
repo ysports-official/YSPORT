@@ -105,7 +105,7 @@ export default function ConsentPendingScreen({ route, navigation }) {
 
   return (
     <SafeAreaView style={s.safe}>
-      <StatusBar barStyle="light-content" backgroundColor="#090b11" />
+      <StatusBar barStyle="light-content" backgroundColor={renk.zemin} />
       <ScrollView contentContainerStyle={s.scroll}>
 
         <I name="account-child" size={52} color={renk.metinIkinci} style={s.emoji} />
@@ -116,7 +116,7 @@ export default function ConsentPendingScreen({ route, navigation }) {
         </Text>
 
         {loading ? (
-          <ActivityIndicator color="#1a4fff" size="large" style={{ marginVertical: 30 }} />
+          <ActivityIndicator color={renk.vurgu} size="large" style={{ marginVertical: 30 }} />
         ) : (
           <View style={[s.codeBox, suresiDoldu && s.codeBoxDead]}>
             <Text style={s.codeLabel}>ONAY ANAHTARI</Text>
@@ -130,7 +130,7 @@ export default function ConsentPendingScreen({ route, navigation }) {
                   disabled={yenileniyor}
                 >
                   {yenileniyor
-                    ? <ActivityIndicator color="#fff" />
+                    ? <ActivityIndicator color={renk.metin} />
                     : <Text style={s.renewText}>Yeni anahtar oluştur</Text>}
                 </TouchableOpacity>
               </>
@@ -207,41 +207,41 @@ function Step({ n, t }) {
 }
 
 const s = StyleSheet.create({
-  safe:   { flex: 1, backgroundColor: '#090b11' },
+  safe:   { flex: 1, backgroundColor: renk.zemin },
   scroll: { padding: 24, paddingBottom: 48 },
 
   emoji: { alignSelf: 'center', marginTop: 20, marginBottom: 12 },
-  title: { color: '#fff', fontSize: 24, fontWeight: '900', textAlign: 'center', marginBottom: 10 },
-  sub:   { color: '#8ba8d4', fontSize: 14, textAlign: 'center', lineHeight: 21, marginBottom: 24 },
+  title: { color: renk.metin, fontSize: 24, fontWeight: '900', textAlign: 'center', marginBottom: 10 },
+  sub:   { color: renk.metinIkinci, fontSize: 14, textAlign: 'center', lineHeight: 21, marginBottom: 24 },
 
-  codeBox:   { backgroundColor: '#161d2e', borderRadius: 16, padding: 22, alignItems: 'center', borderWidth: 1, borderColor: '#1a4fff55', marginBottom: 24 },
-  codeLabel: { color: '#4a6fa5', fontSize: 11, fontWeight: '800', letterSpacing: 1.5 },
-  code:      { color: '#1a4fff', fontSize: 32, fontWeight: '900', letterSpacing: 4, marginVertical: 8 },
-  codeHint:  { color: '#4a6fa5', fontSize: 12 },
+  codeBox:   { backgroundColor: renk.yuzey, borderRadius: 16, padding: 22, alignItems: 'center', borderWidth: 1, borderColor: renk.vurguSis, marginBottom: 24 },
+  codeLabel: { color: renk.metinSolgun, fontSize: 11, fontWeight: '800', letterSpacing: 1.5 },
+  code:      { color: renk.vurgu, fontSize: 32, fontWeight: '900', letterSpacing: 4, marginVertical: 8 },
+  codeHint:  { color: renk.metinSolgun, fontSize: 12 },
 
-  codeBoxDead: { borderColor: '#e8454555' },
-  codeDead:    { color: '#4a6fa5', textDecorationLine: 'line-through' },
-  expired:     { color: '#e84545', fontSize: 12.5, fontWeight: '700', marginBottom: 12 },
-  renewBtn:    { backgroundColor: '#1a4fff', borderRadius: 12, paddingVertical: 12, paddingHorizontal: 22 },
-  renewText:   { color: '#fff', fontSize: 13, fontWeight: '800' },
+  codeBoxDead: { borderColor: renk.hataSis },
+  codeDead:    { color: renk.metinSolgun, textDecorationLine: 'line-through' },
+  expired:     { color: renk.hata, fontSize: 12.5, fontWeight: '700', marginBottom: 12 },
+  renewBtn:    { backgroundColor: renk.vurgu, borderRadius: 12, paddingVertical: 12, paddingHorizontal: 22 },
+  renewText:   { color: renk.metin, fontSize: 13, fontWeight: '800' },
 
   steps:      { gap: 12, marginBottom: 24 },
-  stepsTitle: { color: '#fff', fontSize: 15, fontWeight: '800', marginBottom: 4 },
+  stepsTitle: { color: renk.metin, fontSize: 15, fontWeight: '800', marginBottom: 4 },
   stepRow:    { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
-  stepNum:    { width: 24, height: 24, borderRadius: 12, backgroundColor: '#1a4fff22', alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: '#1a4fff55' },
-  stepNumText:{ color: '#7ca4ff', fontSize: 12, fontWeight: '800' },
-  stepText:   { color: '#8ba8d4', fontSize: 13, flex: 1, lineHeight: 19 },
+  stepNum:    { width: 24, height: 24, borderRadius: 12, backgroundColor: renk.vurguSis, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: renk.vurguSis },
+  stepNumText:{ color: renk.vurgu, fontSize: 12, fontWeight: '800' },
+  stepText:   { color: renk.metinIkinci, fontSize: 13, flex: 1, lineHeight: 19 },
 
-  note:      { backgroundColor: '#c9a2270f', borderRadius: 12, padding: 14, borderWidth: 1, borderColor: '#c9a22733', marginBottom: 20 },
-  noteTitle: { color: '#c9a227', fontSize: 13, fontWeight: '800', marginBottom: 4 },
-  noteText:  { color: '#8ba8d4', fontSize: 12, lineHeight: 18 },
+  note:      { backgroundColor: renk.uyariSis, borderRadius: 12, padding: 14, borderWidth: 1, borderColor: renk.uyariSis, marginBottom: 20 },
+  noteTitle: { color: renk.uyari, fontSize: 13, fontWeight: '800', marginBottom: 4 },
+  noteText:  { color: renk.metinIkinci, fontSize: 12, lineHeight: 18 },
 
-  pe: { color: '#4a6fa5', fontSize: 12, textAlign: 'center', marginBottom: 20 },
+  pe: { color: renk.metinSolgun, fontSize: 12, textAlign: 'center', marginBottom: 20 },
 
-  limits:      { backgroundColor: '#161d2e', borderRadius: 12, padding: 16, gap: 6, marginBottom: 24 },
-  limitsTitle: { color: '#fff', fontSize: 13, fontWeight: '800', marginBottom: 4 },
-  limitsItem:  { color: '#8ba8d4', fontSize: 12.5, lineHeight: 19 },
+  limits:      { backgroundColor: renk.yuzey, borderRadius: 12, padding: 16, gap: 6, marginBottom: 24 },
+  limitsTitle: { color: renk.metin, fontSize: 13, fontWeight: '800', marginBottom: 4 },
+  limitsItem:  { color: renk.metinIkinci, fontSize: 12.5, lineHeight: 19 },
 
   outBtn:  { alignItems: 'center', paddingVertical: 14 },
-  outText: { color: '#4a6fa5', fontSize: 13, fontWeight: '600' },
+  outText: { color: renk.metinSolgun, fontSize: 13, fontWeight: '600' },
 });

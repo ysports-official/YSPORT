@@ -1,3 +1,4 @@
+import { renk } from '../../theme';
 import React, { useState, useEffect, useCallback } from 'react';
 import {
   ScrollView, View, Text, TextInput,
@@ -192,15 +193,15 @@ export default function FederasyonPanelScreen({ navigation, route }) {
   if (loading) {
     return (
       <SafeAreaView style={s.root}>
-        <StatusBar barStyle="light-content" backgroundColor="#090b11" />
-        <ActivityIndicator color="#1a4fff" style={{ flex: 1 }} />
+        <StatusBar barStyle="light-content" backgroundColor={renk.zemin} />
+        <ActivityIndicator color={renk.vurgu} style={{ flex: 1 }} />
       </SafeAreaView>
     );
   }
 
   return (
     <SafeAreaView style={s.root}>
-      <StatusBar barStyle="light-content" backgroundColor="#090b11" />
+      <StatusBar barStyle="light-content" backgroundColor={renk.zemin} />
 
       {/* Sporcu Modal */}
       <Modal visible={sporcuModal} animationType="slide" transparent>
@@ -255,20 +256,20 @@ export default function FederasyonPanelScreen({ navigation, route }) {
             <TextInput
               style={s.input}
               placeholder="Sporcu Adı"
-              placeholderTextColor="#4a6fa5"
+              placeholderTextColor={renk.metinSolgun}
               value={lisansAdi}
               onChangeText={setLisansAdi}
             />
             <TextInput
               style={s.input}
               placeholder="Lisans Numarası"
-              placeholderTextColor="#4a6fa5"
+              placeholderTextColor={renk.metinSolgun}
               value={lisansNo}
               onChangeText={setLisansNo}
             />
             <TouchableOpacity activeOpacity={0.85} style={s.btnPrimary} onPress={lisansVer} disabled={lisansSaving}>
               {lisansSaving
-                ? <ActivityIndicator color="#fff" />
+                ? <ActivityIndicator color={renk.metin} />
                 : <Text style={s.btnText}>Lisans Kaydet</Text>}
             </TouchableOpacity>
             <TouchableOpacity activeOpacity={0.85} style={s.btnClose} onPress={() => setLisansModal(false)}>
@@ -289,10 +290,10 @@ export default function FederasyonPanelScreen({ navigation, route }) {
 
         {/* İstatistikler */}
         <View style={s.statsRow}>
-          <StatCard label="Sporcu" value={stats.sporcu} color="#1a4fff" />
-          <StatCard label="Kulüp"  value={stats.kulup}  color="#8b2fff" />
-          <StatCard label="Lisans" value={stats.lisans} color="#c9a227" />
-          <StatCard label="SGD Ort" value={stats.sgd}   color="#00b97a" />
+          <StatCard label="Sporcu" value={stats.sporcu} color={renk.vurgu} />
+          <StatCard label="Kulüp"  value={stats.kulup}  color={renk.mor} />
+          <StatCard label="Lisans" value={stats.lisans} color={renk.uyari} />
+          <StatCard label="SGD Ort" value={stats.sgd}   color={renk.basari} />
         </View>
 
         {/* Sporcu Yönetimi */}
@@ -315,7 +316,7 @@ export default function FederasyonPanelScreen({ navigation, route }) {
           <TextInput
             style={[s.input, s.textArea]}
             placeholder="Duyuru metni..."
-            placeholderTextColor="#4a6fa5"
+            placeholderTextColor={renk.metinSolgun}
             multiline
             numberOfLines={4}
             value={duyuruText}
@@ -323,7 +324,7 @@ export default function FederasyonPanelScreen({ navigation, route }) {
           />
           <TouchableOpacity activeOpacity={0.85} style={[s.btnPrimary, s.mt8]} onPress={duyuruYayinla} disabled={duyuruSaving}>
             {duyuruSaving
-              ? <ActivityIndicator color="#fff" />
+              ? <ActivityIndicator color={renk.metin} />
               : <Text style={s.btnText}>Yayınla</Text>}
           </TouchableOpacity>
           {duyurular.map(d => (
@@ -353,18 +354,18 @@ export default function FederasyonPanelScreen({ navigation, route }) {
         <View style={s.card}>
           <Text style={s.label}>Federasyon Adı</Text>
           <TextInput style={s.input} value={fedAdi} onChangeText={setFedAdi}
-            placeholder="Federasyon adı" placeholderTextColor="#4a6fa5" />
+            placeholder="Federasyon adı" placeholderTextColor={renk.metinSolgun} />
           <Text style={[s.label, s.mt8]}>E-posta</Text>
           <TextInput style={s.input} value={email} onChangeText={setEmail}
-            placeholder="iletisim@federasyon.org" placeholderTextColor="#4a6fa5"
+            placeholder="iletisim@federasyon.org" placeholderTextColor={renk.metinSolgun}
             keyboardType="email-address" autoCapitalize="none" />
           <Text style={[s.label, s.mt8]}>Telefon</Text>
           <TextInput style={s.input} value={telefon} onChangeText={setTelefon}
-            placeholder="+90 5xx xxx xx xx" placeholderTextColor="#4a6fa5"
+            placeholder="+90 5xx xxx xx xx" placeholderTextColor={renk.metinSolgun}
             keyboardType="phone-pad" />
           <TouchableOpacity activeOpacity={0.85} style={[s.btnPrimary, s.mt8]} onPress={kaydet} disabled={saving}>
             {saving
-              ? <ActivityIndicator color="#fff" />
+              ? <ActivityIndicator color={renk.metin} />
               : <Text style={s.btnText}>Kaydet</Text>}
           </TouchableOpacity>
         </View>
@@ -389,48 +390,48 @@ function SectionTitle({ children }) {
 }
 
 const s = StyleSheet.create({
-  root:         { flex: 1, backgroundColor: '#090b11' },
+  root:         { flex: 1, backgroundColor: renk.zemin },
   scroll:       { padding: 16 },
   header:       { alignItems: 'center', marginBottom: 24 },
   headerEmoji:  { fontSize: 48, marginBottom: 8 },
-  headerTitle:  { fontSize: 22, fontWeight: '800', color: '#fff', textAlign: 'center' },
-  headerSub:    { fontSize: 13, color: '#4a6fa5', marginTop: 4 },
+  headerTitle:  { fontSize: 22, fontWeight: '800', color: renk.metin, textAlign: 'center' },
+  headerSub:    { fontSize: 13, color: renk.metinSolgun, marginTop: 4 },
 
   statsRow:     { flexDirection: 'row', gap: 8, marginBottom: 24 },
-  statCard:     { flex: 1, backgroundColor: '#161d2e', borderRadius: 12, padding: 12,
+  statCard:     { flex: 1, backgroundColor: renk.yuzey, borderRadius: 12, padding: 12,
                   borderTopWidth: 3, alignItems: 'center',
-                  borderColor: '#1e2d4a', borderWidth: 1 },
+                  borderColor: renk.cizgi, borderWidth: 1 },
   statValue:    { fontSize: 20, fontWeight: '800' },
-  statLabel:    { fontSize: 10, color: '#4a6fa5', marginTop: 4 },
+  statLabel:    { fontSize: 10, color: renk.metinSolgun, marginTop: 4 },
 
-  sectionTitle: { fontSize: 14, fontWeight: '700', color: '#4a6fa5',
+  sectionTitle: { fontSize: 14, fontWeight: '700', color: renk.metinSolgun,
                   textTransform: 'uppercase', letterSpacing: 1, marginBottom: 8 },
-  card:         { backgroundColor: '#161d2e', borderRadius: 16, padding: 16,
-                  borderWidth: 1, borderColor: '#1e2d4a', marginBottom: 24 },
+  card:         { backgroundColor: renk.yuzey, borderRadius: 16, padding: 16,
+                  borderWidth: 1, borderColor: renk.cizgi, marginBottom: 24 },
 
-  label:        { fontSize: 12, color: '#4a6fa5', marginBottom: 4 },
-  input:        { backgroundColor: '#0d1520', borderWidth: 1, borderColor: '#1e2d4a',
-                  borderRadius: 10, padding: 12, color: '#fff', fontSize: 14 },
+  label:        { fontSize: 12, color: renk.metinSolgun, marginBottom: 4 },
+  input:        { backgroundColor: renk.yuzey2, borderWidth: 1, borderColor: renk.cizgi,
+                  borderRadius: 10, padding: 12, color: renk.metin, fontSize: 14 },
   textArea:     { height: 90, textAlignVertical: 'top' },
 
-  btnPrimary:   { backgroundColor: '#1a4fff', borderRadius: 10, padding: 14, alignItems: 'center' },
-  btnPurple:    { backgroundColor: '#8b2fff' },
-  btnGold:      { backgroundColor: '#c9a227' },
-  btnGreen:     { backgroundColor: '#00b97a', borderRadius: 8, padding: 8 },
-  btnClose:     { backgroundColor: '#1e2d4a', borderRadius: 10, padding: 12,
+  btnPrimary:   { backgroundColor: renk.vurgu, borderRadius: 10, padding: 14, alignItems: 'center' },
+  btnPurple:    { backgroundColor: renk.mor },
+  btnGold:      { backgroundColor: renk.uyari },
+  btnGreen:     { backgroundColor: renk.basari, borderRadius: 8, padding: 8 },
+  btnClose:     { backgroundColor: renk.yuzey2, borderRadius: 10, padding: 12,
                   alignItems: 'center', marginTop: 8 },
-  btnText:      { color: '#fff', fontWeight: '700', fontSize: 14 },
+  btnText:      { color: renk.metin, fontWeight: '700', fontSize: 14 },
   mt8:          { marginTop: 8 },
 
-  duyuruItem:   { marginTop: 12, borderTopWidth: 1, borderTopColor: '#1e2d4a', paddingTop: 10 },
-  duyuruText:   { color: '#fff', fontSize: 13, lineHeight: 20 },
+  duyuruItem:   { marginTop: 12, borderTopWidth: 1, borderTopColor: renk.cizgi, paddingTop: 10 },
+  duyuruText:   { color: renk.metin, fontSize: 13, lineHeight: 20 },
 
   modalOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.7)', justifyContent: 'flex-end' },
-  modalBox:     { backgroundColor: '#161d2e', borderTopLeftRadius: 20, borderTopRightRadius: 20,
+  modalBox:     { backgroundColor: renk.yuzey, borderTopLeftRadius: 20, borderTopRightRadius: 20,
                   padding: 20, maxHeight: '75%' },
-  modalTitle:   { fontSize: 18, fontWeight: '800', color: '#fff', marginBottom: 16 },
-  modalItem:    { color: '#fff', fontSize: 14, paddingVertical: 8,
-                  borderBottomWidth: 1, borderBottomColor: '#1e2d4a' },
+  modalTitle:   { fontSize: 18, fontWeight: '800', color: renk.metin, marginBottom: 16 },
+  modalItem:    { color: renk.metin, fontSize: 14, paddingVertical: 8,
+                  borderBottomWidth: 1, borderBottomColor: renk.cizgi },
   onayRow:      { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  emptyText:    { color: '#4a6fa5', textAlign: 'center', paddingVertical: 20 },
+  emptyText:    { color: renk.metinSolgun, textAlign: 'center', paddingVertical: 20 },
 });

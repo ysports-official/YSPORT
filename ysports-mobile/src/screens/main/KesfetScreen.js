@@ -1,3 +1,4 @@
+import { renk } from '../../theme';
 import React, { useState, useEffect, useCallback } from 'react';
 import {
   View, Text, FlatList, TouchableOpacity, StyleSheet,
@@ -29,8 +30,8 @@ import { engellenenleriOku, engellileriEle } from '../../services/ModerasyonServ
  */
 
 const C = {
-  bg: '#090b11', card: '#161d2e', bdr: '#1e2d4a',
-  text: '#fff', text2: '#8ba8d4', dim: '#4a6fa5', accent: '#1a4fff',
+  bg: renk.zemin, card: renk.yuzey, bdr: renk.cizgi,
+  text: renk.metin, text2: renk.metinIkinci, dim: renk.metinSolgun, accent: renk.vurgu,
 };
 
 const fmtDate = ts => {
@@ -279,26 +280,26 @@ const s = StyleSheet.create({
   modSecili: { color: C.text, textDecorationLine: 'underline' },
   zilRozet:  { position: 'absolute', top: -4, right: -6, minWidth: 16, height: 16, borderRadius: 8, backgroundColor: C.accent, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 3 },
   zilRozetYazi: { color: C.text, fontSize: 10, fontWeight: '800' },
-  yeniSerit:    { backgroundColor: '#1a4fff', paddingHorizontal: 16, paddingVertical: 10 },
-  yeniSeritText:{ color: '#fff', fontSize: 12, fontWeight: '800' },
-  yeniSeritAlt: { color: '#cfe0ff', fontSize: 10, marginTop: 2 },
+  yeniSerit:    { backgroundColor: renk.vurgu, paddingHorizontal: 16, paddingVertical: 10 },
+  yeniSeritText:{ color: renk.metin, fontSize: 12, fontWeight: '800' },
+  yeniSeritAlt: { color: renk.metin, fontSize: 10, marginTop: 2 },
   center:    { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 32 },
   list:      { padding: 16, gap: 10 },
 
   card:      { flex: 1, backgroundColor: C.card, borderRadius: 12, borderWidth: 1, borderColor: C.bdr, overflow: 'hidden' },
-  thumb:     { height: 150, backgroundColor: '#0d1117', justifyContent: 'center', alignItems: 'center' },
+  thumb:     { height: 150, backgroundColor: renk.zemin, justifyContent: 'center', alignItems: 'center' },
   thumbIcon: { fontSize: 32, color: C.text2 },
-  duration:  { position: 'absolute', bottom: 6, right: 6, backgroundColor: 'rgba(0,0,0,0.75)', color: '#fff', fontSize: 9, paddingHorizontal: 6, paddingVertical: 2, borderRadius: 5, fontWeight: '700' },
+  duration:  { position: 'absolute', bottom: 6, right: 6, backgroundColor: 'rgba(0,0,0,0.75)', color: renk.metin, fontSize: 9, paddingHorizontal: 6, paddingVertical: 2, borderRadius: 5, fontWeight: '700' },
   bildirBtn: { position: 'absolute', top: 4, right: 4, width: 28, height: 28, borderRadius: 14, backgroundColor: 'rgba(0,0,0,0.55)', alignItems: 'center', justifyContent: 'center' },
   badge:     { position: 'absolute', top: 6, left: 6, backgroundColor: 'rgba(0,185,122,0.9)', borderRadius: 5, paddingHorizontal: 6, paddingVertical: 2 },
-  badgeText: { color: '#fff', fontSize: 8, fontWeight: '700' },
+  badgeText: { color: renk.metin, fontSize: 8, fontWeight: '700' },
   title:     { color: C.text, fontSize: 11, fontWeight: '600', paddingHorizontal: 8, paddingTop: 8 },
   meta:      { color: C.dim, fontSize: 9, paddingHorizontal: 8, paddingBottom: 8, paddingTop: 3 },
 
   emptyIcon: { marginBottom: 12 },
   emptyTitle:{ color: C.text, fontSize: 14, fontWeight: '700', marginBottom: 8 },
   emptyText: { color: C.dim, fontSize: 11, lineHeight: 17, textAlign: 'center' },
-  errText:   { color: '#e84545', fontSize: 13, fontWeight: '700', marginBottom: 6 },
+  errText:   { color: renk.hata, fontSize: 13, fontWeight: '700', marginBottom: 6 },
   errDetail: { color: C.dim, fontSize: 10, textAlign: 'center', marginBottom: 14 },
   retry:     { borderWidth: 1, borderColor: C.accent, borderRadius: 10, paddingHorizontal: 18, paddingVertical: 8 },
   retryText: { color: C.accent, fontSize: 12, fontWeight: '700' },

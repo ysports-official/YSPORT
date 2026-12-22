@@ -20,6 +20,7 @@ import { fotografSec, fotografYukle } from '../../services/FotografService';
 import { SOSYAL_AGLAR, kullaniciAdiTemizle, dogrulamaKodu, kartTamamlanma } from '../../services/kartKurallari';
 import { kartLinki } from '../../services/odemeKurallari';
 import { renk } from '../../theme';
+import Ikon from '../../theme/Ikon';
 
 export default function SporcuKartScreen({ route, navigation }) {
   const uid = route?.params?.uid || auth.currentUser?.uid || '';
@@ -86,7 +87,7 @@ export default function SporcuKartScreen({ route, navigation }) {
     <SafeAreaView style={st.kap} edges={['top']}>
       <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
         <View style={st.ust}>
-          <TouchableOpacity onPress={() => navigation.goBack()} hitSlop={12}><Text style={st.geri}>‹</Text></TouchableOpacity>
+          <TouchableOpacity onPress={() => navigation.goBack()} hitSlop={12}><Ikon ad="geriDon" boyut={28} renkli={renk.metin} /></TouchableOpacity>
           <Text style={st.baslik}>Sporcu Kartım</Text>
           <TouchableOpacity onPress={paylas} hitSlop={12}><Text style={st.link}>Paylaş</Text></TouchableOpacity>
         </View>
@@ -102,18 +103,18 @@ export default function SporcuKartScreen({ route, navigation }) {
         <TouchableOpacity onPress={fotoDegistir} activeOpacity={0.85}>
           {k.fotoUrl
             ? <Image source={{ uri: k.fotoUrl }} style={st.foto} />
-            : <View style={[st.foto, st.fotoBos]}><Text style={st.solgun}>+ Kart fotoğrafı ekle</Text></View>}
+            : <View style={[st.foto, st.fotoBos]}><Ikon ad="kamera" boyut={34} renkli={renk.metin} /><Text style={[st.link, { marginTop: 8 }]}>Kart fotoğrafı ekle</Text></View>}
           {mesgul && <ActivityIndicator style={StyleSheet.absoluteFill} color={renk.metin} />}
         </TouchableOpacity>
 
         <Text style={st.ad}>{ad}</Text>
         <Text style={st.alt}>{[kk.sporDali, kk.sehir].filter(Boolean).join(' · ') || 'Branş ve il eksik'}</Text>
-        <Text style={st.solgun}>Kulüp: {kk.kulup || 'Kulübü yok'}</Text>
+        <Text style={st.solgun}>{kk.kulup ? `Kulüp: ${kk.kulup}` : 'Kulüp eklenmedi'}</Text>
 
         <Text style={st.bolum}>Tanıtım videosu</Text>
         {video?.url ? (
           <TouchableOpacity style={st.video} onPress={() => Linking.openURL(video.url)}>
-            <Text style={st.oynat}>▶</Text><Text style={st.alt}>{video.title || 'Tanıtım videosu'}</Text>
+            <Ikon ad="oynat" boyut={36} renkli={renk.metin} /><Text style={st.alt}>{video.title || 'Tanıtım videosu'}</Text>
           </TouchableOpacity>
         ) : (
           <TouchableOpacity style={[st.video, st.fotoBos]} onPress={() => navigation.navigate('MediaCenter', { uid, role: 'sporcu' })}>
@@ -167,22 +168,20 @@ export default function SporcuKartScreen({ route, navigation }) {
 const st = StyleSheet.create({
   kap: { flex: 1, backgroundColor: renk.zemin },
   ust: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 },
-  geri: { color: renk.metin, fontSize: 30, width: 40 },
   baslik: { color: renk.metin, fontSize: 18, fontWeight: '800' },
-  link: { color: renk.metinIkinci, fontWeight: '700' },
+  link: { color: renk.vurgu, fontWeight: '700' },
   bar: { backgroundColor: renk.yuzey, borderRadius: 12, padding: 12, marginBottom: 12 },
   barYazi: { color: renk.metin, fontWeight: '700', marginBottom: 6 },
   barZemin: { height: 8, backgroundColor: renk.yuzey2, borderRadius: 4, marginBottom: 6 },
   barDolu: { height: 8, backgroundColor: renk.basari, borderRadius: 4 },
-  foto: { width: '70%', alignSelf: 'center', aspectRatio: 4 / 5, borderRadius: 16, backgroundColor: renk.yuzey },
+  foto: { width: '56%', alignSelf: 'center', aspectRatio: 4 / 5, borderRadius: 16, backgroundColor: renk.yuzey },
   fotoBos: { alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: renk.cizgi, borderStyle: 'dashed' },
   ad: { color: renk.metin, fontSize: 24, fontWeight: '900', marginTop: 12 },
   alt: { color: renk.metinIkinci, fontSize: 15 },
   solgun: { color: renk.metinSolgun, fontSize: 13 },
   bolum: { color: renk.metin, fontSize: 16, fontWeight: '800', marginTop: 20, marginBottom: 8 },
   video: { height: 120, borderRadius: 12, backgroundColor: renk.yuzey, alignItems: 'center', justifyContent: 'center' },
-  oynat: { color: renk.metin, fontSize: 36 },
-  satir: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' },
+  satir: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
   hesap: { flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: renk.cizgi },
   agAd: { color: renk.metin, width: 90, fontWeight: '700' },
   inp: { flex: 1, color: renk.metin, backgroundColor: renk.yuzey, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 8 },

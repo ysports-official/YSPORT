@@ -23,9 +23,9 @@ import { gezginAcikMi } from './PanelGezginiScreen';
  */
 
 const C = {
-  bg: '#090b11', card: '#161d2e', bdr: '#1e2d4a',
-  text: '#fff', text2: '#8ba8d4', dim: '#4a6fa5',
-  ok: '#00b97a', red: '#e84545', accent: '#1a4fff',
+  bg: renk.zemin, card: renk.yuzey, bdr: renk.cizgi,
+  text: renk.metin, text2: renk.metinIkinci, dim: renk.metinSolgun,
+  ok: renk.basari, red: renk.hata, accent: renk.vurgu,
 };
 
 const fmtDate = ts => {
@@ -277,8 +277,8 @@ const s = StyleSheet.create({
   header:      { color: C.text, fontSize: 18, fontWeight: '800' },
   sub:         { color: C.dim, fontSize: 11 },
   scroll:      { padding: 16, paddingBottom: 40 },
-  gezginBtn:   { backgroundColor: '#1e2d4a', borderRadius: 10, paddingVertical: 12, alignItems: 'center', marginBottom: 16 },
-  gezginText:  { color: '#8ba8d4', fontSize: 12, fontWeight: '700' },
+  gezginBtn:   { backgroundColor: renk.yuzey2, borderRadius: 10, paddingVertical: 12, alignItems: 'center', marginBottom: 16 },
+  gezginText:  { color: renk.metinIkinci, fontSize: 12, fontWeight: '700' },
   sectionTitle:{ color: C.dim, fontSize: 10, fontWeight: '700', letterSpacing: 2, marginBottom: 6 },
   sectionSub:  { color: C.text2, fontSize: 11, lineHeight: 16, marginBottom: 14 },
   bos:         { color: C.dim, fontSize: 12, textAlign: 'center', marginVertical: 24 },

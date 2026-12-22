@@ -115,7 +115,7 @@ export default function PanelGezginiScreen({ navigation }) {
 
   return (
     <SafeAreaView style={s.safe}>
-      <StatusBar barStyle="light-content" backgroundColor="#090b11" />
+      <StatusBar barStyle="light-content" backgroundColor={renk.zemin} />
       <View style={s.topbar}>
         <TouchableOpacity onPress={() => navigation.goBack()} style={{ width: 40 }}>
           <Text style={s.geri}>‹</Text>
@@ -153,18 +153,18 @@ export default function PanelGezginiScreen({ navigation }) {
           ölçüm yazar; hepsi test:true işaretli, tek düğmeyle silinir.
         </Text>
 
-        <TouchableOpacity style={[s.btn, { borderColor: '#00b97a' }]}
+        <TouchableOpacity style={[s.btn, { borderColor: renk.basari }]}
           disabled={!!islem} onPress={veriOlustur}>
           {islem === 'olustur'
-            ? <ActivityIndicator color="#00b97a" />
-            : <Text style={[s.btnText, { color: '#00b97a' }]}>Örnek ölçüm oluştur</Text>}
+            ? <ActivityIndicator color={renk.basari} />
+            : <Text style={[s.btnText, { color: renk.basari }]}>Örnek ölçüm oluştur</Text>}
         </TouchableOpacity>
 
-        <TouchableOpacity style={[s.btn, { borderColor: '#e84545' }]}
+        <TouchableOpacity style={[s.btn, { borderColor: renk.hata }]}
           disabled={!!islem} onPress={veriSil}>
           {islem === 'sil'
-            ? <ActivityIndicator color="#e84545" />
-            : <Text style={[s.btnText, { color: '#e84545' }]}>Test verisini sil</Text>}
+            ? <ActivityIndicator color={renk.hata} />
+            : <Text style={[s.btnText, { color: renk.hata }]}>Test verisini sil</Text>}
         </TouchableOpacity>
 
         <Text style={s.dipnot}>Kanal: {KANAL}</Text>
@@ -174,23 +174,23 @@ export default function PanelGezginiScreen({ navigation }) {
 }
 
 const s = StyleSheet.create({
-  safe:      { flex: 1, backgroundColor: '#090b11' },
+  safe:      { flex: 1, backgroundColor: renk.zemin },
   center:    { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 32 },
-  topbar:    { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 12, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: '#1e2d4a' },
-  geri:      { color: '#fff', fontSize: 28, lineHeight: 32 },
-  baslik:    { color: '#fff', fontSize: 16, fontWeight: '800' },
+  topbar:    { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 12, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: renk.cizgi },
+  geri:      { color: renk.metin, fontSize: 28, lineHeight: 32 },
+  baslik:    { color: renk.metin, fontSize: 16, fontWeight: '800' },
   scroll:    { padding: 16, paddingBottom: 40 },
   uyariKutu: { backgroundColor: 'rgba(201,162,39,0.08)', borderWidth: 1, borderColor: 'rgba(201,162,39,0.3)', borderRadius: 10, padding: 12, marginBottom: 18 },
-  uyariText: { color: '#e2c76a', fontSize: 11, lineHeight: 16 },
-  bolum:     { color: '#4a6fa5', fontSize: 10, fontWeight: '700', letterSpacing: 2, marginTop: 10, marginBottom: 8 },
-  bolumAlt:  { color: '#8ba8d4', fontSize: 11, lineHeight: 16, marginBottom: 10 },
-  satir:     { flexDirection: 'row', alignItems: 'center', backgroundColor: '#161d2e', borderRadius: 10, borderWidth: 1, borderColor: '#1e2d4a', paddingHorizontal: 14, paddingVertical: 13, marginBottom: 8 },
+  uyariText: { color: renk.uyari, fontSize: 11, lineHeight: 16 },
+  bolum:     { color: renk.metinSolgun, fontSize: 10, fontWeight: '700', letterSpacing: 2, marginTop: 10, marginBottom: 8 },
+  bolumAlt:  { color: renk.metinIkinci, fontSize: 11, lineHeight: 16, marginBottom: 10 },
+  satir:     { flexDirection: 'row', alignItems: 'center', backgroundColor: renk.yuzey, borderRadius: 10, borderWidth: 1, borderColor: renk.cizgi, paddingHorizontal: 14, paddingVertical: 13, marginBottom: 8 },
   ikon:      { marginRight: 12 },
-  satirText: { color: '#fff', fontSize: 13, fontWeight: '600', flex: 1 },
-  ok:        { color: '#4a6fa5', fontSize: 22 },
+  satirText: { color: renk.metin, fontSize: 13, fontWeight: '600', flex: 1 },
+  ok:        { color: renk.metinSolgun, fontSize: 22 },
   btn:       { borderWidth: 1, borderRadius: 12, paddingVertical: 13, alignItems: 'center', marginBottom: 10 },
   btnText:   { fontSize: 12, fontWeight: '800' },
   kapaliIkon:{ marginBottom: 12 },
-  kapaliText:{ color: '#8ba8d4', fontSize: 12, lineHeight: 18, textAlign: 'center' },
-  dipnot:    { color: '#4a6fa5', fontSize: 10, textAlign: 'center', marginTop: 12 },
+  kapaliText:{ color: renk.metinIkinci, fontSize: 12, lineHeight: 18, textAlign: 'center' },
+  dipnot:    { color: renk.metinSolgun, fontSize: 10, textAlign: 'center', marginTop: 12 },
 });

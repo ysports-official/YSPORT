@@ -107,14 +107,14 @@ export default function HomeScreen({ navigation, route }) {
   if (loading) {
     return (
       <View style={s.center}>
-        <ActivityIndicator color="#1a4fff" size="large" />
+        <ActivityIndicator color={renk.vurgu} size="large" />
       </View>
     );
   }
 
   return (
     <SafeAreaView style={s.safe}>
-      <StatusBar barStyle="light-content" backgroundColor="#090b11" />
+      <StatusBar barStyle="light-content" backgroundColor={renk.zemin} />
       <ScrollView contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
 
         {/* Header */}
@@ -156,33 +156,33 @@ export default function HomeScreen({ navigation, route }) {
         {role === 'sporcu' && (
           <>
             <MenuKart ikon="medal" baslik="Sporcu Kartım" alt="Fotoğraf, tanıtım videosu, sosyal medya — sponsorun gördüğü"
-              renk="#c9a227" onPress={() => navigation.navigate('SporcuKart', { uid, role })} />
+              renk={renk.uyari} onPress={() => navigation.navigate('SporcuKart', { uid, role })} />
             <MenuKart ikon="chart-bar" baslik="Profilim ve Videolarım" alt="Puanın, videoların, sözleşmelerin"
-              renk="#00b97a" onPress={() => navigation.navigate('SporcuDashboard', { uid, role })} />
+              renk={renk.basari} onPress={() => navigation.navigate('SporcuDashboard', { uid, role })} />
             <MenuKart ikon="robot" baslik="AI ile Ölç" alt="Kamerayla tekrar, tempo ve sıçrama ölçümü"
-              renk="#1a4fff" onPress={() => navigation.navigate('AICamera', { uid, role })} />
+              renk={renk.vurgu} onPress={() => navigation.navigate('AICamera', { uid, role })} />
           </>
         )}
 
         {/* Yetenek Avı yalnızca kurumlar ve yönetici içindir */}
         {(KURUM_PANELLERI[role] || role === 'admin') && (
           <MenuKart ikon="magnify" baslik="Yetenek Avı" alt="Sporcuları kaydır, beğen, eşleş"
-            renk="#8b2fff" onPress={() => navigation.navigate('Scout')} />
+            renk={renk.mor} onPress={() => navigation.navigate('Scout')} />
         )}
 
         <MenuKart ikon="trophy" baslik="Spor Dalları" alt={`${SPORTS_CATALOG.length} branş · dala dokun, sporcuları gör`}
-          renk="#c9a227" onPress={() => navigation.navigate('Sports')} />
+          renk={renk.uyari} onPress={() => navigation.navigate('Sports')} />
 
         {role === 'izleyici' && (
           <MenuKart ikon="cog" baslik="Ayarlar" alt="Hesap, bildirimler, gizlilik"
-            renk="#94a3b8" onPress={() => navigation.navigate('ProfileSettings', { uid, role })} />
+            renk={renk.metinIkinci} onPress={() => navigation.navigate('ProfileSettings', { uid, role })} />
         )}
 
         {/* Yönetici — yalnızca admin rolünde görünür. Yetki yine de sunucuda
             kontrol edilir; bu düğmeyi görmek yetki vermez. */}
         {role === 'admin' && (
           <TouchableOpacity
-            style={[s.aiBtn, { borderColor: '#94a3b855', marginTop: 12 }]}
+            style={[s.aiBtn, { borderColor: renk.cizgi, marginTop: 12 }]}
             onPress={() => navigation.navigate('AdminPanel')}
             activeOpacity={0.85}
           >
@@ -191,7 +191,7 @@ export default function HomeScreen({ navigation, route }) {
               <Text style={s.aiBtnTitle}>Yönetici Paneli</Text>
               <Text style={s.aiBtnSub}>Video onayı ve platform yönetimi</Text>
             </View>
-            <Text style={[s.aiBtnArrow, { color: '#94a3b8' }]}>›</Text>
+            <Text style={[s.aiBtnArrow, { color: renk.metinIkinci }]}>›</Text>
           </TouchableOpacity>
         )}
 
@@ -235,35 +235,35 @@ const s = StyleSheet.create({
   adimAlt:     { color: renk.metinIkinci, fontSize: 15, marginTop: 6, lineHeight: 21 },
   adimBtn:     { backgroundColor: renk.vurgu, borderRadius: 14, paddingVertical: 14, alignItems: 'center', marginTop: 16 },
   adimBtnText: { color: renk.metin, fontSize: 17, fontWeight: '800' },
-  safe:        { flex: 1, backgroundColor: '#090b11' },
-  center:      { flex: 1, backgroundColor: '#090b11', justifyContent: 'center', alignItems: 'center' },
+  safe:        { flex: 1, backgroundColor: renk.zemin },
+  center:      { flex: 1, backgroundColor: renk.zemin, justifyContent: 'center', alignItems: 'center' },
   scroll:      { padding: 20, paddingBottom: 40 },
   header:      { flexDirection: 'row', alignItems: 'center', marginBottom: 24 },
   logo:        { width: 48, height: 48, borderRadius: 12 },
-  greeting:    { color: '#4a6fa5', fontSize: 12 },
-  name:        { color: '#fff', fontSize: 18, fontWeight: '900' },
-  sub:         { color: '#4a6fa5', fontSize: 11, marginTop: 2 },
-  sgdBadge:    { backgroundColor: '#1a4fff22', borderRadius: 12, padding: 10, alignItems: 'center', borderWidth: 1, borderColor: '#1a4fff44' },
-  sgdNum:      { color: '#1a4fff', fontSize: 20, fontWeight: '900' },
-  sgdLbl:      { color: '#4a6fa5', fontSize: 9, fontWeight: '700' },
+  greeting:    { color: renk.metinSolgun, fontSize: 12 },
+  name:        { color: renk.metin, fontSize: 18, fontWeight: '900' },
+  sub:         { color: renk.metinSolgun, fontSize: 11, marginTop: 2 },
+  sgdBadge:    { backgroundColor: renk.vurguSis, borderRadius: 12, padding: 10, alignItems: 'center', borderWidth: 1, borderColor: renk.vurguSis },
+  sgdNum:      { color: renk.vurgu, fontSize: 20, fontWeight: '900' },
+  sgdLbl:      { color: renk.metinSolgun, fontSize: 9, fontWeight: '700' },
   statRow:     { flexDirection: 'row', gap: 10, marginBottom: 20 },
-  statCard:    { flex: 1, backgroundColor: '#161d2e', borderRadius: 14, padding: 14, alignItems: 'center', borderWidth: 1 },
+  statCard:    { flex: 1, backgroundColor: renk.yuzey, borderRadius: 14, padding: 14, alignItems: 'center', borderWidth: 1 },
   statVal:     { fontSize: 22, fontWeight: '900', marginBottom: 4 },
-  statLbl:     { color: '#4a6fa5', fontSize: 9, fontWeight: '700', textAlign: 'center', lineHeight: 13 },
-  aiBtn:       { backgroundColor: '#161d2e', borderRadius: 16, padding: 18, flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderColor: '#1a4fff44', marginBottom: 24 },
-  aiBtnTitle:  { color: '#fff', fontSize: 15, fontWeight: '800' },
-  aiBtnSub:    { color: '#4a6fa5', fontSize: 11, marginTop: 2 },
-  aiBtnArrow:  { color: '#1a4fff', fontSize: 28, fontWeight: '700' },
-  kesfetBtn:   { backgroundColor: '#130820', borderRadius: 16, padding: 18, flexDirection: 'row', alignItems: 'center', borderWidth: 1.5, borderColor: '#8b2fff88', marginBottom: 24, shadowColor: '#8b2fff', shadowRadius: 10, shadowOpacity: 0.25, elevation: 6 },
+  statLbl:     { color: renk.metinSolgun, fontSize: 9, fontWeight: '700', textAlign: 'center', lineHeight: 13 },
+  aiBtn:       { backgroundColor: renk.yuzey, borderRadius: 16, padding: 18, flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderColor: renk.vurguSis, marginBottom: 24 },
+  aiBtnTitle:  { color: renk.metin, fontSize: 15, fontWeight: '800' },
+  aiBtnSub:    { color: renk.metinSolgun, fontSize: 11, marginTop: 2 },
+  aiBtnArrow:  { color: renk.vurgu, fontSize: 28, fontWeight: '700' },
+  kesfetBtn:   { backgroundColor: renk.yuzey, borderRadius: 16, padding: 18, flexDirection: 'row', alignItems: 'center', borderWidth: 1.5, borderColor: renk.morSis, marginBottom: 24, shadowColor: renk.mor, shadowRadius: 10, shadowOpacity: 0.25, elevation: 6 },
   kesfetIcon:  { fontSize: 28 },
-  kesfetTitle: { color: '#fff', fontSize: 15, fontWeight: '800' },
-  kesfetSub:   { color: '#8b2fff99', fontSize: 11, marginTop: 2 },
-  kesfetBadge: { backgroundColor: '#8b2fff', borderRadius: 8, paddingHorizontal: 7, paddingVertical: 3, marginRight: 8 },
-  kesfetBadgeText: { color: '#fff', fontSize: 9, fontWeight: '900', letterSpacing: 1 },
-  sectionTitle:{ color: '#4a6fa5', fontSize: 10, fontWeight: '700', letterSpacing: 2, marginBottom: 12 },
+  kesfetTitle: { color: renk.metin, fontSize: 15, fontWeight: '800' },
+  kesfetSub:   { color: renk.mor, fontSize: 11, marginTop: 2 },
+  kesfetBadge: { backgroundColor: renk.mor, borderRadius: 8, paddingHorizontal: 7, paddingVertical: 3, marginRight: 8 },
+  kesfetBadgeText: { color: renk.metin, fontSize: 9, fontWeight: '900', letterSpacing: 1 },
+  sectionTitle:{ color: renk.metinSolgun, fontSize: 10, fontWeight: '700', letterSpacing: 2, marginBottom: 12 },
   quickGrid:   { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginBottom: 28 },
-  quickCard:   { width: '47%', backgroundColor: '#161d2e', borderRadius: 14, padding: 18, alignItems: 'center', borderWidth: 1, borderColor: '#1e2d4a' },
+  quickCard:   { width: '47%', backgroundColor: renk.yuzey, borderRadius: 14, padding: 18, alignItems: 'center', borderWidth: 1, borderColor: renk.cizgi },
   quickIcon:   { fontSize: 28, marginBottom: 8 },
-  quickLabel:  { color: '#fff', fontSize: 13, fontWeight: '700' },
-  footer:      { color: '#1e2d4a', fontSize: 9, textAlign: 'center' },
+  quickLabel:  { color: renk.metin, fontSize: 13, fontWeight: '700' },
+  footer:      { color: renk.cizgi, fontSize: 9, textAlign: 'center' },
 });

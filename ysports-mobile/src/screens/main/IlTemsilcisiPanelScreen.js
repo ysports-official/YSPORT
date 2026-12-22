@@ -17,9 +17,9 @@ import { piyasaDegeri, bantMetni } from '../../services/piyasaDegeri';
 const db = () => getFirestore(getApp());
 
 const C = {
-  bg: '#090b11', card: '#161d2e', border: '#1e2d4a',
-  primary: '#1a4fff', purple: '#8b2fff', gold: '#c9a227',
-  green: '#00b97a', red: '#e84545', muted: '#4a6fa5', white: '#fff',
+  bg: renk.zemin, card: renk.yuzey, border: renk.cizgi,
+  primary: renk.vurgu, purple: renk.mor, gold: renk.uyari,
+  green: renk.basari, red: renk.hata, muted: renk.metinSolgun, white: renk.metin,
 };
 
 export default function IlTemsilcisiPanelScreen({ navigation, route }) {
@@ -391,7 +391,7 @@ const s = StyleSheet.create({
   ilBig:        { color: C.white, fontSize: 24, fontWeight: '800', marginBottom: 6 },
   ilceler:      { color: C.muted, fontSize: 12, marginBottom: 10 },
   row:          { flexDirection: 'row', alignItems: 'center' },
-  input:        { backgroundColor: '#0d1117', borderWidth: 1, borderColor: C.border, borderRadius: 8, color: C.white, paddingHorizontal: 12, paddingVertical: 10, marginBottom: 10, fontSize: 14 },
+  input:        { backgroundColor: renk.zemin, borderWidth: 1, borderColor: C.border, borderRadius: 8, color: C.white, paddingHorizontal: 12, paddingVertical: 10, marginBottom: 10, fontSize: 14 },
   smallBtn:     { backgroundColor: C.primary, borderRadius: 8, paddingHorizontal: 14, paddingVertical: 10 },
   smallBtnText: { color: C.white, fontWeight: '700', fontSize: 13 },
   primaryBtn:   { backgroundColor: C.primary, borderRadius: 10, paddingVertical: 13, alignItems: 'center', marginTop: 4 },

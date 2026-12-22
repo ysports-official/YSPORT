@@ -20,33 +20,39 @@
  */
 
 /* ── RENK ────────────────────────────────────────────────────────────────
- * Mevcut paletten türetildi; uydurma renk eklenmedi. İsimler ROLE göre,
+ * 22 Ara 2026: lacivert zemin ve mavi-gri metin yerine nötr siyah/gri. Renk
+ * yalnız eylemde ve durumda; içerik (foto, video) öne çıksın diye. İsimler ROLE göre,
  * görünüşe göre DEĞİL: "mavi" değil "vurgu" — tema değişirse isim doğru kalır.
  */
 export const renk = {
   // Zeminler
-  zemin:      '#090b11',   // en arka plan
-  yuzey:      '#161d2e',   // kart
-  yuzey2:     '#1e2d4a',   // kart üstü / seçili
-  cizgi:      '#1e2d4a',   // kenarlık
+  zemin:      '#000000',   // en arka plan
+  yuzey:      '#121214',   // kart
+  yuzey2:     '#1f1f23',   // kart üstü / seçili
+  cizgi:      '#2a2a2e',   // kenarlık
 
   // Metin — üç kademe yeter, dördüncüsü okunurluğu bozuyor
   metin:      '#ffffff',
-  metinIkinci:'#8ba8d4',
-  metinSolgun:'#4a6fa5',
+  metinIkinci:'#b4b4ba',
+  metinSolgun:'#8e8e93',
 
   // Marka ve durum
-  vurgu:      '#1a4fff',   // birincil eylem
+  vurgu:      '#3d6bff',   // birincil eylem
   basari:     '#00b97a',
   uyari:      '#c9a227',
   hata:       '#e84545',
-  mor:        '#8b2fff',   // federasyon / özel rozet
+  mor:        '#a274ff',   // federasyon / özel rozet
 
   // Saydam katmanlar — "renk + 22" gibi elle birleştirme yapılmasın diye
-  vurguSis:   '#1a4fff22',
+  vurguSis:   '#3d6bff2b',
   basariSis:  '#00b97a22',
   uyariSis:   '#c9a22722',
   hataSis:    '#e8454522',
+  morSis:     '#a274ff2b',
+
+  // Branş kategorileri (kış, zihinsel)
+  camgobegi:  '#06b6d4',
+  pembe:      '#ec4899',
 
   /** Modal arkasındaki karartma. Sayfa açıkken arka plan okunmamalı. */
   perde:      '#000000cc',

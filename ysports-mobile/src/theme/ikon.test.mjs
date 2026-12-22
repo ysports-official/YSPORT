@@ -44,7 +44,7 @@ const IKONLAR = new Function(`return ${sozlukMetni}`)();
  * 320 -> 322 (21 Ara 2026): Buz Pateni ikiye ayrıldı, 76. dalın simgesi
  * (⛸️ = 2 kod noktası) SportsScreen.js'e eklendi.
  */
-const TAVAN = 126;
+const TAVAN = 123;
 
 /**
  * `data/` KAPSAM DIŞI. Oradaki emoji İÇERİKTİR, ikon değil:

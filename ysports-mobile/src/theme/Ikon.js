@@ -71,6 +71,15 @@ export const IKONLAR = {
   menu:        'menu',
   ekle:        'plus',
   oynat:       'play',
+  kamera:      'camera-plus-outline',
+  izgara:      'grid',
+  ara:         'magnify',
+  paylas:      'share-variant',
+  // Alt sekmelerin seçili olmayan (çizgi) hâli
+  anasayfaBos:   'home-variant-outline',
+  sporDallariBos:'trophy-outline',
+  banaOzelBos:   'account-circle-outline',
+  kesfetBos:     'compass-outline',
 };
 
 /**

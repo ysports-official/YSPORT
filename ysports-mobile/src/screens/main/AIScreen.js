@@ -1,3 +1,4 @@
+import { renk } from '../../theme';
 import React, { useState } from 'react';
 import { View, StyleSheet, ActivityIndicator, Text, TouchableOpacity, Alert } from 'react-native';
 import { WebView } from 'react-native-webview';
@@ -60,7 +61,7 @@ export default function AIScreen({ route, navigation }) {
       // Paketteki sahte "X markasi sponsor oldu" seridi gizlenir (gercek marka adlari yaniltici).
       // HTML dosyasi degistirilmiyor: degisince OTA asset hash dogrulamasi telefonda basarisiz oluyor.
       var gizle = document.createElement('style');
-      gizle.textContent = '.ticker-band{display:none !important} #splash-screen,.screen:not(#pg50){display:none !important} #pg50 .bnav,.notch,.statusbar{display:none !important} #pg50 .topbar{padding-top:36px !important} #pg50 .topbar + div{padding-right:110px !important}';
+      gizle.textContent = '.ticker-band{display:none !important} #splash-screen,.screen:not(#pg50){display:none !important} #pg50 .bnav,.notch,.statusbar{display:none !important} #pg50 .topbar{padding-top:36px !important}';
       // Stil hemen eklenir: DOMContentLoaded'i beklemek eski acilis resminin bir an gorunmesine yol aciyordu.
       (document.head || document.documentElement).appendChild(gizle);
       var domHazir = function () {
@@ -124,7 +125,7 @@ export default function AIScreen({ route, navigation }) {
     return (
       <SafeAreaView style={s.safe}>
         <View style={s.center}>
-          <ActivityIndicator color="#1a4fff" size="large" />
+          <ActivityIndicator color={renk.vurgu} size="large" />
           <Text style={s.loading}>AI Kamera yükleniyor...</Text>
         </View>
       </SafeAreaView>
@@ -133,9 +134,6 @@ export default function AIScreen({ route, navigation }) {
 
   return (
     <View style={s.container}>
-      <TouchableOpacity style={s.close} onPress={() => navigation.goBack()}>
-        <Text style={s.closeText}>✕ Kapat</Text>
-      </TouchableOpacity>
       <WebView
         source={{ uri: fileUri }}
         // Betik HTML kopyasina yazili (yukarida). injectedJavaScript* KULLANILMAZ: Android onu
@@ -185,14 +183,12 @@ export default function AIScreen({ route, navigation }) {
 }
 
 const s = StyleSheet.create({
-  safe:      { flex: 1, backgroundColor: '#090b11' },
-  container: { flex: 1, backgroundColor: '#090b11' },
+  safe:      { flex: 1, backgroundColor: renk.zemin },
+  container: { flex: 1, backgroundColor: renk.zemin },
   webview:   { flex: 1 },
   center:    { flex: 1, justifyContent: 'center', alignItems: 'center', gap: 16 },
-  loading:   { color: '#4a6fa5', fontSize: 14, marginTop: 16 },
-  err:       { color: '#e84545', fontSize: 14, textAlign: 'center', padding: 20 },
-  close:     { position: 'absolute', top: 50, right: 16, zIndex: 100, backgroundColor: 'rgba(0,0,0,0.7)', paddingHorizontal: 14, paddingVertical: 8, borderRadius: 20 },
-  closeText: { color: '#fff', fontSize: 13, fontWeight: '700' },
-  backBtn:   { backgroundColor: '#161d2e', borderRadius: 12, paddingHorizontal: 20, paddingVertical: 12 },
-  backText:  { color: '#fff', fontWeight: '700' },
+  loading:   { color: renk.metinSolgun, fontSize: 14, marginTop: 16 },
+  err:       { color: renk.hata, fontSize: 14, textAlign: 'center', padding: 20 },
+  backBtn:   { backgroundColor: renk.yuzey, borderRadius: 12, paddingHorizontal: 20, paddingVertical: 12 },
+  backText:  { color: renk.metin, fontWeight: '700' },
 });

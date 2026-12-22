@@ -195,9 +195,9 @@ export function sgdHesapla(olcumler, profil) {
 
 /** Puanı sayı yerine BANT olarak göster — sıralama listesi doğurmasın diye */
 export function sgdBandi(sgd) {
-  if (sgd === null || sgd === undefined) return { etiket: 'Ölçüm yetersiz', renk: '#4a6fa5' };
-  if (sgd < 25) return { etiket: 'Gelişim aşamasında', renk: '#6b82a8' };
-  if (sgd <= 75) return { etiket: 'Yaşıtlarıyla aynı seviyede', renk: '#1a4fff' };
+  if (sgd === null || sgd === undefined) return { etiket: 'Ölçüm yetersiz', renk: '#8e8e93' };
+  if (sgd < 25) return { etiket: 'Gelişim aşamasında', renk: '#b4b4ba' };
+  if (sgd <= 75) return { etiket: 'Yaşıtlarıyla aynı seviyede', renk: '#3d6bff' };
   return { etiket: 'Yaşıtlarının üstünde', renk: '#00b97a' };
 }
 

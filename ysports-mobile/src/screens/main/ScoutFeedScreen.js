@@ -1,3 +1,4 @@
+import { renk } from '../../theme';
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { auth } from '../../services/FirebaseConfig';
 import {
@@ -21,19 +22,19 @@ const SWIPE_THRESHOLD = W * 0.28;
 
 // ─── Design tokens ────────────────────────────────────────────────────────────
 const C = {
-  bg:      '#090b11',
-  card:    '#0d1117',
-  border:  '#8b2fff',
-  primary: '#1a4fff',
-  purple:  '#8b2fff',
-  gold:    '#c9a227',
-  green:   '#00b97a',
-  red:     '#e84545',
-  cyan:    '#06b6d4',
-  sec:     '#4a6fa5',
-  white:   '#fff',
-  dim:     '#2a3a5a',
-  text2:   '#8899bb',
+  bg:      renk.zemin,
+  card:    renk.zemin,
+  border:  renk.mor,
+  primary: renk.vurgu,
+  purple:  renk.mor,
+  gold:    renk.uyari,
+  green:   renk.basari,
+  red:     renk.hata,
+  cyan:    renk.camgobegi,
+  sec:     renk.metinSolgun,
+  white:   renk.metin,
+  dim:     renk.metinSolgun,
+  text2:   renk.metinIkinci,
 };
 
 // ponytail: accent per sporcu initial — deterministic, no storage needed
@@ -50,7 +51,8 @@ const CAT = { Karate:'Dövüş', Boks:'Dövüş', Güreş:'Dövüş',
               Futbol:'Takım',  Basketbol:'Takım', Voleybol:'Takım' };
 const catOf = (s) => CAT[s] || 'Bireysel';
 
-const sgdColor = (n) => n >= 71 ? C.green : n >= 41 ? C.gold : C.red;
+// Ölçümü olmayan sporcu 0 puanlı DEĞİLDİR; kırmızı da gösterilmez.
+const sgdColor = (n) => n === null ? C.sec : n >= 71 ? C.green : n >= 41 ? C.gold : C.red;
 
 // ─── Corner decoration ────────────────────────────────────────────────────────
 function CornerDecor({ color }) {
@@ -90,7 +92,7 @@ function AthleteCard({ athlete, style, isTop }) {
   const city    = athlete.sehir     || '—';
   const age     = athlete.yas       || '—';
   const club    = athlete.kulup     || '—';
-  const sgd     = typeof athlete.sgdScore === 'number' ? athlete.sgdScore : 0;
+  const sgd     = typeof athlete.sgdScore === 'number' ? athlete.sgdScore : null;
   const initial = name[0]?.toUpperCase() || '?';
   const ac      = accent(name);
   const sCol    = sgdColor(sgd);
@@ -108,8 +110,8 @@ function AthleteCard({ athlete, style, isTop }) {
         <View style={[s.chip, { backgroundColor: ac + '22', borderColor: ac }]}>
           <Text style={[s.chipText, { color: ac }]}><I name={sporIkonu(sport)} size={14} color={ac} /> {sport.toUpperCase()}</Text>
         </View>
-        <View style={[s.chip, { backgroundColor: '#c9a22722', borderColor: C.gold }]}>
-          <Text style={[s.chipText, { color: C.gold }]}>SGD {sgd}</Text>
+        <View style={[s.chip, { backgroundColor: renk.uyariSis, borderColor: C.gold }]}>
+          <Text style={[s.chipText, { color: C.gold }]}>{sgd === null ? 'Ölçüm yok' : `SGD ${sgd}`}</Text>
         </View>
       </View>
 
@@ -172,7 +174,7 @@ function AthleteModal({ athlete, visible, onClose, onScout, onBildir, uid }) {
   const city  = athlete.sehir    || '—';
   const age   = athlete.yas      || '—';
   const club  = athlete.kulup    || '—';
-  const sgd   = typeof athlete.sgdScore === 'number' ? athlete.sgdScore : 0;
+  const sgd   = typeof athlete.sgdScore === 'number' ? athlete.sgdScore : null;
   const ac    = accent(name);
   const sCol  = sgdColor(sgd);
   const initial = name[0]?.toUpperCase() || '?';
@@ -197,8 +199,8 @@ function AthleteModal({ athlete, visible, onClose, onScout, onBildir, uid }) {
 
           {/* SGD Score */}
           <View style={[m.sgdBox, { borderColor: sCol + '55' }]}>
-            <Text style={[m.sgdNum, { color: sCol }]}>{sgd}</Text>
-            <Text style={m.sgdLabel}>SGD Skoru</Text>
+            <Text style={[m.sgdNum, { color: sCol }]}>{sgd === null ? '—' : sgd}</Text>
+            <Text style={m.sgdLabel}>{sgd === null ? 'Henüz ölçüm yok' : 'SGD Skoru'}</Text>
           </View>
 
           {/* Detail rows */}
@@ -658,7 +660,7 @@ export default function ScoutFeedScreen({ navigation }) {
             style={[s.actionBtn, s.actionSmall, { borderColor: C.gold, shadowColor: C.gold }]}
             onPress={handleSuperMatch}
           >
-            <Text style={[s.actionIcon, { fontSize: 22 }]}>⭐</Text>
+            <I name="star" size={24} color={C.gold} />
           </TouchableOpacity>
 
           {/* INFO */}
@@ -666,7 +668,7 @@ export default function ScoutFeedScreen({ navigation }) {
             style={[s.actionBtn, s.actionSmall, { borderColor: C.primary, shadowColor: C.primary }]}
             onPress={() => setModalAth(cur)}
           >
-            <Text style={[s.actionIcon, { fontSize: 20 }]}>ℹ️</Text>
+            <I name="information-variant" size={26} color={C.white} />
           </TouchableOpacity>
 
           {/* MATCH */}
@@ -852,8 +854,8 @@ const s = StyleSheet.create({
 
 // ─── Modal Styles ─────────────────────────────────────────────────────────────
 const m = StyleSheet.create({
-  overlay:    { flex: 1, backgroundColor: '#000000cc', justifyContent: 'flex-end' },
-  sheet:      { backgroundColor: '#111827', borderTopLeftRadius: 24, borderTopRightRadius: 24, paddingHorizontal: 24, paddingTop: 12, paddingBottom: 40, maxHeight: H * 0.82 },
+  overlay:    { flex: 1, backgroundColor: renk.perde, justifyContent: 'flex-end' },
+  sheet:      { backgroundColor: renk.yuzey, borderTopLeftRadius: 24, borderTopRightRadius: 24, paddingHorizontal: 24, paddingTop: 12, paddingBottom: 40, maxHeight: H * 0.82 },
   handle:     { width: 40, height: 4, backgroundColor: C.dim, borderRadius: 2, alignSelf: 'center', marginBottom: 20 },
 
   // Athlete modal

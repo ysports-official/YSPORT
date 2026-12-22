@@ -35,17 +35,17 @@ function otaStamp() {
 }
 
 const ROLE_META = {
-  sporcu:     { icon: 'run-fast',  color: '#1a4fff' },
-  izleyici:   { icon: 'eye',  color: '#e84545' },
-  federasyon: { icon: 'bank', color: '#8b2fff' },
-  kulup:      { icon: 'shield-half-full', color: '#c9a227' },
-  temsilci:   { icon: 'city', color: '#00b97a' },
+  sporcu:     { icon: 'run-fast',  color: renk.vurgu },
+  izleyici:   { icon: 'eye',  color: renk.hata },
+  federasyon: { icon: 'bank', color: renk.mor },
+  kulup:      { icon: 'shield-half-full', color: renk.uyari },
+  temsilci:   { icon: 'city', color: renk.basari },
 };
 
 export default function LoginScreen({ navigation, route }) {
   const role      = route?.params?.role      || 'sporcu';
   const roleLabel = route?.params?.roleLabel || 'Sporcu Girişi';
-  const roleColor = route?.params?.roleColor || '#1a4fff';
+  const roleColor = route?.params?.roleColor || renk.vurgu;
   const meta      = ROLE_META[role] || ROLE_META.sporcu;
 
   const [email, setEmail]       = useState('');
@@ -122,7 +122,7 @@ export default function LoginScreen({ navigation, route }) {
 
   return (
     <SafeAreaView style={s.container}>
-      <StatusBar barStyle="light-content" backgroundColor="#090b11" />
+      <StatusBar barStyle="light-content" backgroundColor={renk.zemin} />
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <ScrollView contentContainerStyle={s.scroll} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
 
@@ -145,7 +145,7 @@ export default function LoginScreen({ navigation, route }) {
             <TextInput
               style={s.input}
               placeholder="ornek@eposta.com"
-              placeholderTextColor="#1e2d4a"
+              placeholderTextColor={renk.cizgi}
               keyboardType="email-address"
               autoCapitalize="none"
               autoCorrect={false}
@@ -159,7 +159,7 @@ export default function LoginScreen({ navigation, route }) {
               <TextInput
                 style={[s.input, { flex: 1, marginBottom: 0 }]}
                 placeholder="••••••"
-                placeholderTextColor="#1e2d4a"
+                placeholderTextColor={renk.cizgi}
                 secureTextEntry={!showPass}
                 autoCapitalize="none"
                 value={password}
@@ -179,7 +179,7 @@ export default function LoginScreen({ navigation, route }) {
               disabled={!canSubmit}
             >
               {busy
-                ? <ActivityIndicator color="#fff" />
+                ? <ActivityIndicator color={renk.metin} />
                 : <Text style={s.btnText}>Giriş Yap</Text>}
             </TouchableOpacity>
 
@@ -236,43 +236,43 @@ export default function LoginScreen({ navigation, route }) {
 }
 
 const s = StyleSheet.create({
-  stamp: { color: '#2a3a5a', fontSize: 10, textAlign: 'center', marginTop: 18 },
-  container: { flex: 1, backgroundColor: '#090b11' },
+  stamp: { color: renk.metinSolgun, fontSize: 10, textAlign: 'center', marginTop: 18 },
+  container: { flex: 1, backgroundColor: renk.zemin },
   scroll:    { flexGrow: 1, padding: 20 },
   backBtn:   { marginBottom: 20, width: 40, height: 40, justifyContent: 'center' },
-  backArrow: { color: '#fff', fontSize: 32, fontWeight: '300' },
+  backArrow: { color: renk.metin, fontSize: 32, fontWeight: '300' },
 
   badge: { flexDirection: 'row', alignItems: 'center', gap: 8, alignSelf: 'flex-start', borderWidth: 1, borderRadius: 12, paddingHorizontal: 14, paddingVertical: 8, marginBottom: 20 },
   badgeLabel: { fontSize: 13, fontWeight: '700' },
 
-  title: { color: '#fff', fontSize: 26, fontWeight: '900', marginBottom: 6 },
-  sub:   { color: '#4a6fa5', fontSize: 12, marginBottom: 28 },
+  title: { color: renk.metin, fontSize: 26, fontWeight: '900', marginBottom: 6 },
+  sub:   { color: renk.metinSolgun, fontSize: 12, marginBottom: 28 },
 
   section: { gap: 10 },
-  label:   { color: '#8ba8d4', fontSize: 11, fontWeight: '700', letterSpacing: 0.8, marginTop: 6 },
-  input:   { backgroundColor: '#161d2e', borderRadius: 12, paddingHorizontal: 16, paddingVertical: 15, color: '#fff', fontSize: 15, borderWidth: 1, borderColor: '#1e2d4a' },
+  label:   { color: renk.metinIkinci, fontSize: 11, fontWeight: '700', letterSpacing: 0.8, marginTop: 6 },
+  input:   { backgroundColor: renk.yuzey, borderRadius: 12, paddingHorizontal: 16, paddingVertical: 15, color: renk.metin, fontSize: 15, borderWidth: 1, borderColor: renk.cizgi },
 
   passRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  eyeBtn:  { paddingHorizontal: 14, paddingVertical: 15, backgroundColor: '#161d2e', borderRadius: 12, borderWidth: 1, borderColor: '#1e2d4a' },
-  eyeText: { color: '#4a6fa5', fontSize: 12, fontWeight: '700' },
+  eyeBtn:  { paddingHorizontal: 14, paddingVertical: 15, backgroundColor: renk.yuzey, borderRadius: 12, borderWidth: 1, borderColor: renk.cizgi },
+  eyeText: { color: renk.metinSolgun, fontSize: 12, fontWeight: '700' },
 
-  err: { color: '#e84545', fontSize: 13, marginTop: 4 },
+  err: { color: renk.hata, fontSize: 13, marginTop: 4 },
 
   btn:     { borderRadius: 14, paddingVertical: 17, alignItems: 'center', marginTop: 10 },
-  btnText: { color: '#fff', fontSize: 16, fontWeight: '800' },
+  btnText: { color: renk.metin, fontSize: 16, fontWeight: '800' },
 
   googleBtn:   { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10,
-                 backgroundColor: '#fff', borderRadius: 12, paddingVertical: 13, marginTop: 10 },
+                 backgroundColor: renk.metin, borderRadius: 12, paddingVertical: 13, marginTop: 10 },
   googleIcon:  { color: '#4285F4', fontSize: 18, fontWeight: '900' },
   googleText:  { color: '#1f2937', fontSize: 14, fontWeight: '700' },
   linkRow:  { alignItems: 'center', paddingVertical: 10 },
-  linkText: { color: '#4a6fa5', fontSize: 13 },
+  linkText: { color: renk.metinSolgun, fontSize: 13 },
 
-  divider: { height: 1, backgroundColor: '#1e2d4a', marginVertical: 10 },
+  divider: { height: 1, backgroundColor: renk.yuzey2, marginVertical: 10 },
 
   registerRow:  { alignItems: 'center', paddingVertical: 10 },
-  registerText: { color: '#8ba8d4', fontSize: 13 },
+  registerText: { color: renk.metinIkinci, fontSize: 13 },
 
-  parentRow:  { alignItems: 'center', paddingVertical: 14, marginTop: 4, backgroundColor: '#161d2e', borderRadius: 12, borderWidth: 1, borderColor: '#1e2d4a' },
-  parentText: { color: '#8ba8d4', fontSize: 12, fontWeight: '600' },
+  parentRow:  { alignItems: 'center', paddingVertical: 14, marginTop: 4, backgroundColor: renk.yuzey, borderRadius: 12, borderWidth: 1, borderColor: renk.cizgi },
+  parentText: { color: renk.metinIkinci, fontSize: 12, fontWeight: '600' },
 });

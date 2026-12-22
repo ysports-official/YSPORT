@@ -18,7 +18,7 @@ const BURASI = path.dirname(fileURLToPath(import.meta.url));
 const SRC = path.resolve(BURASI, '..');
 
 /** Bu sayı YALNIZCA AZALABİLİR. Ekran taşındıkça güncelle. */
-const TAVAN = 796;
+const TAVAN = 9;
 
 const jsDosyalari = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => {
   const p = path.join(dir, e.name);

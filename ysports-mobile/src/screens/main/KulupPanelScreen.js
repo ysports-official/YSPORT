@@ -1,3 +1,4 @@
+import { renk } from '../../theme';
 import { auth } from '../../services/FirebaseConfig';
 import React, { useState, useEffect, useCallback } from 'react';
 import {
@@ -18,9 +19,9 @@ import { MaterialCommunityIcons as I } from '@expo/vector-icons';
 const db = () => getFirestore(getApp());
 
 const C = {
-  bg: '#090b11', card: '#161d2e', border: '#1e2d4a',
-  primary: '#1a4fff', purple: '#8b2fff', gold: '#c9a227',
-  green: '#00b97a', red: '#e84545', sec: '#4a6fa5', white: '#fff',
+  bg: renk.zemin, card: renk.yuzey, border: renk.cizgi,
+  primary: renk.vurgu, purple: renk.mor, gold: renk.uyari,
+  green: renk.basari, red: renk.hata, sec: renk.metinSolgun, white: renk.metin,
 };
 
 const DAYS = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
@@ -456,7 +457,7 @@ const s = StyleSheet.create({
   haberBaslik: { color: C.white, fontWeight: '700', marginBottom: 2 },
   haberIcerik: { color: C.sec, fontSize: 12 },
   fieldLabel:  { color: C.sec, fontSize: 11, marginBottom: 4, fontWeight: '600' },
-  input:       { backgroundColor: '#0d1420', borderWidth: 1, borderColor: C.border, borderRadius: 8, color: C.white, paddingHorizontal: 12, paddingVertical: 8, fontSize: 14 },
+  input:       { backgroundColor: renk.yuzey2, borderWidth: 1, borderColor: C.border, borderRadius: 8, color: C.white, paddingHorizontal: 12, paddingVertical: 8, fontSize: 14 },
   btn:         { borderRadius: 8, paddingVertical: 10, paddingHorizontal: 16, alignItems: 'center' },
   btnText:     { color: C.white, fontWeight: '700', fontSize: 14 },
   empty:       { color: C.sec, textAlign: 'center', paddingVertical: 12, fontSize: 13 },

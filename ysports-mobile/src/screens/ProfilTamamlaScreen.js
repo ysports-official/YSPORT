@@ -12,6 +12,7 @@
  * Kaydı kendisi yazmaz; `hesapProfiliniAc()` çağırır — e-posta ile kayıt
  * yolunun kullandığı fonksiyonun AYNISI. Böylece küçük/veli mantığı tek yerde.
  */
+import { renk } from '../theme';
 import React, { useState } from 'react';
 import {
   View, Text, TextInput, TouchableOpacity, StyleSheet, NativeModules,
@@ -22,8 +23,8 @@ import { ageFromBirthDate, hesapProfiliniAc, signOut } from '../services/AuthSer
 import { veliOnayiGerekli, yasCokKucuk, rizaYasi, ulkeKoduNormalize, MUTLAK_ALT_YAS } from '../services/yasKurallari';
 
 const C = {
-  bg: '#090b11', card: '#161d2e', bdr: '#1e2d4a',
-  text: '#fff', dim: '#4a6fa5', accent: '#1a4fff', uyari: '#c9a227',
+  bg: renk.zemin, card: renk.yuzey, bdr: renk.cizgi,
+  text: renk.metin, dim: renk.metinSolgun, accent: renk.vurgu, uyari: renk.uyari,
 };
 
 export default function ProfilTamamlaScreen({ uid, profile, email, displayName }) {
@@ -143,7 +144,7 @@ export default function ProfilTamamlaScreen({ uid, profile, email, displayName }
             disabled={!gecerli || busy}
             onPress={kaydet}
           >
-            {busy ? <ActivityIndicator color="#fff" />
+            {busy ? <ActivityIndicator color={renk.metin} />
                   : <Text style={s.btnText}>Devam et</Text>}
           </TouchableOpacity>
 
@@ -161,20 +162,20 @@ const s = StyleSheet.create({
   safe:       { flex: 1, backgroundColor: C.bg },
   scroll:     { padding: 24, paddingTop: 40 },
   baslik:     { color: C.text, fontSize: 22, fontWeight: '800', marginBottom: 8 },
-  aciklama:   { color: '#8ba8d4', fontSize: 13, lineHeight: 19, marginBottom: 24 },
+  aciklama:   { color: renk.metinIkinci, fontSize: 13, lineHeight: 19, marginBottom: 24 },
   etiket:     { color: C.dim, fontSize: 11, fontWeight: '700', marginBottom: 6, marginTop: 10 },
   satir:      { flexDirection: 'row', gap: 8 },
   inp:        { backgroundColor: C.card, borderWidth: 1, borderColor: C.bdr, borderRadius: 10,
                 color: C.text, paddingHorizontal: 14, paddingVertical: 12, fontSize: 14 },
   ipucu:      { color: C.dim, fontSize: 10, marginTop: 5 },
-  hata:       { color: '#e84545', fontSize: 12, marginTop: 10, fontWeight: '700' },
-  uyariKutu:  { backgroundColor: '#1a1508', borderWidth: 1, borderColor: '#c9a22744',
+  hata:       { color: renk.hata, fontSize: 12, marginTop: 10, fontWeight: '700' },
+  uyariKutu:  { backgroundColor: renk.uyariSis, borderWidth: 1, borderColor: renk.uyariSis,
                 borderRadius: 12, padding: 14, marginTop: 18 },
   uyariBaslik:{ color: C.uyari, fontSize: 13, fontWeight: '800', marginBottom: 6 },
-  uyariMetin: { color: '#c9b98a', fontSize: 12, lineHeight: 17 },
+  uyariMetin: { color: renk.metinIkinci, fontSize: 12, lineHeight: 17 },
   btn:        { backgroundColor: C.accent, borderRadius: 12, paddingVertical: 15,
                 alignItems: 'center', marginTop: 26 },
-  btnText:    { color: '#fff', fontSize: 15, fontWeight: '800' },
+  btnText:    { color: renk.metin, fontSize: 15, fontWeight: '800' },
   cikis:      { alignSelf: 'center', marginTop: 18, padding: 10 },
   cikisText:  { color: C.dim, fontSize: 12, fontWeight: '700' },
 });
