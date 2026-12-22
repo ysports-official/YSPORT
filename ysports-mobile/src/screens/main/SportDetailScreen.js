@@ -10,6 +10,7 @@ import { sporIkonu } from '../../theme/sporIkonu';
 import { collection, query, where, limit, getDocs } from 'firebase/firestore';
 import { db } from '../../services/FirebaseConfig';
 import { sporBul } from '../../data/sportsCatalog';
+import { KANAL, proListe } from '../../data/macAnalizi';
 
 const CAT_COLORS = {
   Takım: renk.vurgu, Bireysel: renk.basari, Dövüş: renk.hata,
@@ -141,6 +142,19 @@ export default function SportDetailScreen({ route, navigation }) {
           )}
         </View>
 
+        {/* Profesyonellerin ölçtükleri ve bizdeki karşılığı (data/macAnalizi.js) */}
+        <View style={s.section}>
+          <Text style={s.sectionTitle}>Profesyoneller neyi ölçer?</Text>
+          <View style={[s.card, { padding: 16, gap: 12 }]}>
+            {Object.keys(KANAL).map((k) => [k, proListe(sport.name).filter((p) => p.kanal === k)]).filter(([, l]) => l.length > 0).map(([k, l]) => (
+              <View key={k}>
+                <Text style={[s.proBaslik, 'saf'.includes(k) && { color: renk.basari }]}>{'saf'.includes(k) ? `Burada ölç: ${KANAL[k]}` : KANAL[k]}</Text>
+                <Text style={s.proYazi}>{l.map((p) => p.ad).join(', ')}</Text>
+              </View>
+            ))}
+          </View>
+        </View>
+
         {/* Performans girişi — alanlar bu dala göre değişir (sportsCatalog.js) */}
         <TouchableOpacity
           style={[s.scoutBtn, s.olcumBtn]}
@@ -207,6 +221,8 @@ const s = StyleSheet.create({
   sporcuSub:     { color: renk.metinSolgun, fontSize: 11, marginTop: 2 },
   sgdBadge:      { backgroundColor: renk.uyariSis, paddingHorizontal: 8, paddingVertical: 4, borderRadius: 8 },
   sgdText:       { color: renk.uyari, fontSize: 11, fontWeight: '700' },
+  proBaslik:     { color: renk.metinSolgun, fontSize: 13, fontWeight: '700', marginBottom: 2 },
+  proYazi:       { color: renk.metin, fontSize: 15, lineHeight: 21 },
   scoutBtn:      { margin: 16, marginBottom: 0, borderRadius: 12, borderWidth: 1, padding: 16, alignItems: 'center' },
   olcumBtn:      { backgroundColor: renk.vurgu, borderColor: renk.vurgu },
   scoutBtnText:  { fontSize: 15, fontWeight: '800' },

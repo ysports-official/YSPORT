@@ -5,16 +5,15 @@
  * Ölçüm açık rızaya bağlıdır (RIZALAR.ai_olcum): rıza yoksa kamera hiç açılmaz.
  */
 import React, { useEffect, useMemo, useState } from 'react';
-import { View, Text, TouchableOpacity, ScrollView, FlatList, TextInput, StyleSheet, ActivityIndicator, BackHandler } from 'react-native';
+import { View, Text, TouchableOpacity, ScrollView, StyleSheet, ActivityIndicator, BackHandler } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { WebView } from 'react-native-webview';
-import { doc, getDoc } from 'firebase/firestore';
-import { db, auth } from '../../services/FirebaseConfig';
+import { auth } from '../../services/FirebaseConfig';
 import { rizalariOku } from '../../services/ConsentService';
 import { aiSeansiKaydet, aiKayitlari } from '../../services/AiSeansService';
 import { farkYaz, kiyasla, aiSerileri, oncekiler } from '../../services/aiSeansKurallari';
-import { sadelestir } from '../../services/aramaGecmisi';
-import { SPORTS_CATALOG } from '../../data/sportsCatalog';
+import { sporcununDali } from '../../services/sporcuDali';
+import DalListesi from '../../components/DalListesi';
 import { dalHareketleri } from '../../data/aiHareketler';
 import { CizgiGrafik } from '../../components/Grafik';
 import { sayfaHtml } from '../../ai/sayfa';
@@ -28,7 +27,6 @@ export default function AIScreen({ route, navigation }) {
   const [riza, setRiza] = useState(null);       // null: okunuyor
   const [dal, setDal] = useState(route?.params?.sporAdi || null);
   const [dalSec, setDalSec] = useState(false);
-  const [ara, setAra] = useState('');
   const [hareket, setHareket] = useState(null);
   const [sonuc, setSonuc] = useState(null);
   const [kayitlar, setKayitlar] = useState([]); // önceki AI ölçümleri
@@ -45,12 +43,7 @@ export default function AIScreen({ route, navigation }) {
 
   useEffect(() => {
     if (dal || !uid) return;
-    Promise.all(['users', 'sporcular'].map((k) => getDoc(doc(db, k, uid)).then((s) => s.data()?.sporDali).catch(() => null)))
-      .then(([a, b]) => {
-        const bul = (x) => x && SPORTS_CATALOG.find((s) => sadelestir(s.name) === sadelestir(x).trim())?.name;
-        const bulunan = bul(b) || bul(a);
-        if (bulunan) setDal(bulunan); else setDalSec(true);
-      });
+    sporcununDali(uid).then((d) => (d ? setDal(d) : setDalSec(true)));
   }, [uid, dal]);
 
   useEffect(() => { aiKayitlari(uid).then(setKayitlar).catch((x) => console.warn('AI geçmişi:', x.message)); }, [uid]);
@@ -193,19 +186,10 @@ export default function AIScreen({ route, navigation }) {
   }
 
   if (dalSec) {
-    const liste = SPORTS_CATALOG.filter((s) => sadelestir(s.name).includes(sadelestir(ara).trim()));
     return (
       <SafeAreaView style={st.kap} edges={['top']}>
         {Ust({ baslik: 'Branşını seç' })}
-        <TextInput style={st.ara} placeholder="Branş ara" placeholderTextColor={renk.metinSolgun} value={ara} onChangeText={setAra} />
-        <FlatList data={liste} keyExtractor={(s) => String(s.id)} keyboardShouldPersistTaps="handled" initialNumToRender={16}
-          ListEmptyComponent={<Text style={st.acik}>Bu adla branş yok.</Text>}
-          renderItem={({ item }) => (
-            <TouchableOpacity style={st.dalSatir} onPress={() => { setDal(item.name); setDalSec(false); setAra(''); }}>
-              <Text style={st.metrikAd}>{item.name}</Text>
-              {item.name === dal && <Ikon ad="onay" boyut={20} renkli={renk.vurgu} />}
-            </TouchableOpacity>
-          )} />
+        <DalListesi secili={dal} onSec={(d) => { setDal(d); setDalSec(false); }} />
       </SafeAreaView>
     );
   }
@@ -238,6 +222,10 @@ export default function AIScreen({ route, navigation }) {
             })}
           </ScrollView>
         )}
+        <TouchableOpacity style={[st.kart, { marginTop: 16, marginBottom: 0 }]} onPress={() => navigation.navigate('MacAnalizi', { uid, sporAdi: dal })}>
+          <View style={{ flex: 1 }}><Text style={st.kartAd}>Maç analizi</Text><Text style={st.kucuk}>Maçını izlerken şut, pas, atak gibi olayları say.</Text></View>
+          <Ikon ad="ileri" boyut={22} renkli={renk.metinSolgun} />
+        </TouchableOpacity>
         {ozel.length > 0 && <Text style={st.bolum}>Branşına özel</Text>}
         {ozel.map(kart)}
         {not && <Text style={st.dipnot}>{not}</Text>}
@@ -272,8 +260,6 @@ const st = StyleSheet.create({
   oneri: { color: renk.metin, fontSize: 15, lineHeight: 21, backgroundColor: renk.yuzey, borderRadius: 12, padding: 14, marginBottom: 8 },
   dipnot: { color: renk.metinSolgun, fontSize: 13, lineHeight: 19, marginTop: 12 },
   hata: { color: renk.hata, fontSize: 14, textAlign: 'center', paddingBottom: 14 },
-  ara: { backgroundColor: renk.yuzey, color: renk.metin, borderRadius: 12, paddingHorizontal: 14, paddingVertical: 11, fontSize: 16, marginHorizontal: 16, marginBottom: 8 },
-  dalSatir: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 15, borderBottomWidth: 1, borderBottomColor: renk.cizgi },
   dalDugme: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
   link: { color: renk.vurgu, fontWeight: '700', fontSize: 15 },
   kart: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: renk.yuzey, borderRadius: 14, padding: 16, marginBottom: 10 },

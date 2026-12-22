@@ -56,6 +56,7 @@ function HomeStack({ route }) {
         name="AICamera"
         getComponent={() => require('./main/AIScreen').default}
       />
+      <Stack.Screen name="MacAnalizi" getComponent={() => require('./main/MacAnaliziScreen').default} />
       <Stack.Screen name="SporcuDashboard" component={SporcuDashboardScreen} />
       <Stack.Screen name="ProfileSettings" component={ProfileSettingsScreen} />
       <Stack.Screen name="ContractView"    component={ContractScreen}        />
@@ -100,6 +101,7 @@ function BanaOzelStack({ role, uid }) {
       <Stack.Screen name="SporcuDashboard"   component={SporcuDashboardScreen}   initialParams={p} />
       <Stack.Screen name="MediaCenter"       component={MediaCenterScreen}       initialParams={p} />
       <Stack.Screen name="AICamera"          getComponent={() => require('./main/AIScreen').default} />
+      <Stack.Screen name="MacAnalizi"        getComponent={() => require('./main/MacAnaliziScreen').default} />
       <Stack.Screen name="KulupPanel"        component={KulupPanelScreen}        initialParams={p} />
       <Stack.Screen name="FederasyonPanel"   component={FederasyonPanelScreen}   initialParams={p} />
       <Stack.Screen name="IlTemsilcisiPanel" component={IlTemsilcisiPanelScreen} initialParams={p} />
@@ -237,7 +239,7 @@ export default function MainScreen({ route }) {
             ),
           }}
           listeners={({ navigation }) => ({
-            // Ekran açmaz; iki iş sunar. Ekranlar Bana Özel stack'inde (altında profil kalır).
+            // Ekran açmaz; üç iş sunar. Ekranlar Bana Özel stack'inde (altında profil kalır).
             tabPress: (e) => {
               e.preventDefault();
               const git = (ekran) => navigation.navigate('BanaOzel', { screen: ekran, initial: false, params: { role, uid } });
@@ -282,6 +284,7 @@ export default function MainScreen({ route }) {
     <EylemSayfasi acik={!!artiGit} baslik="Ne yapmak istersin?" onKapat={() => setArtiGit(null)} eylemler={[
       { ikon: 'video', baslik: 'Video yükle', alt: 'Branşından kısa performans videosu', onPress: () => artiGit('MediaCenter') },
       { ikon: 'ai', baslik: 'AI ile ölç', alt: 'Branşına özel hareket ölçümü', onPress: () => artiGit('AICamera') },
+      { ikon: 'performans', baslik: 'Maç analizi', alt: 'Maçında şut, pas, atak say; oranını gör', onPress: () => artiGit('MacAnalizi') },
     ]} />
     </>
   );
