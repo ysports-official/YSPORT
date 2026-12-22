@@ -22,14 +22,14 @@ function relativeTime(ts) {
   const ms   = ts?.toDate ? ts.toDate().getTime() : new Date(ts).getTime();
   const diff  = Date.now() - ms;
   const mins  = Math.floor(diff / 60000);
-  if (mins < 60)  return `${mins}d önce`;
+  if (mins < 60)  return `${mins} dk önce`;
   const hrs  = Math.floor(mins / 60);
-  if (hrs  < 24)  return `${hrs}s önce`;
+  if (hrs  < 24)  return `${hrs} sa önce`;
   return `${Math.floor(hrs / 24)} gün önce`;
 }
 
 function statusBadge(status, superMatch) {
-  if (superMatch) return { label: 'SÜPER MATCH', color: renk.uyari, bg: renk.uyariSis };
+  if (superMatch) return { label: 'Öncelikli', color: renk.uyari, bg: renk.uyariSis };
   if (status === 'accepted') return { label: 'Kabul',      color: renk.basari, bg: renk.basariSis };
   if (status === 'rejected') return { label: 'Reddedildi', color: renk.hata, bg: renk.hataSis };
   return { label: 'Bekliyor', color: renk.metinSolgun, bg: renk.yuzey2 };

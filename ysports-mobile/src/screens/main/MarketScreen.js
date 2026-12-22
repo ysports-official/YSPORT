@@ -98,7 +98,7 @@ function SponsorPiyasa({ navigation, route }) {
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flexGrow: 0 }} contentContainerStyle={s.cipSatir}>
         {branslar.map((b) => (
           <TouchableOpacity key={b} style={[s.cip, filtre === b && s.cipAktif]} onPress={() => setFiltre(b)}>
-            <Text style={[s.cipYazi, filtre === b && { color: renk.metin }]}>{b}</Text>
+            <Text style={[s.cipYazi, filtre === b && { color: renk.zemin }]}>{b}</Text>
           </TouchableOpacity>
         ))}
       </ScrollView>
@@ -124,7 +124,7 @@ function SponsorPiyasa({ navigation, route }) {
               onPress={() => navigation.navigate('SporcuDetay', { id: p.id })}>
               {p.fotoUrl
                 ? <Image source={{ uri: p.fotoUrl }} style={s.gFoto} />
-                : <View style={[s.gFoto, s.gFotoBos]}><Text style={s.avatarText}>{p.ad[0]}</Text></View>}
+                : <View style={[s.gFoto, s.gFotoBos]}><Text style={s.gHarf}>{p.ad[0]}</Text></View>}
               <TouchableOpacity style={s.gKalp} hitSlop={10} onPress={() => kalp(p.id)}>
                 <Ikon ad={kayitli.includes(p.id) ? 'kaydedildi' : 'kaydet'} boyut={18}
                   renkli={kayitli.includes(p.id) ? renk.hata : renk.metin} />
@@ -404,10 +404,11 @@ const s = StyleSheet.create({
   scoutBannerArrow: { color: renk.mor, fontSize: 28, fontWeight: '700' },
   cipSatir:   { paddingHorizontal: 16, paddingVertical: 12, gap: 8 },
   cip:        { paddingHorizontal: 14, paddingVertical: 7, borderRadius: 16, backgroundColor: renk.yuzey, borderWidth: 1, borderColor: renk.cizgi },
-  cipAktif:   { backgroundColor: renk.vurgu, borderColor: renk.vurgu },
+  cipAktif:   { backgroundColor: renk.metin, borderColor: renk.metin },
   cipYazi:    { color: renk.metinIkinci, fontSize: 12, fontWeight: '700' },
   gKart:      { flex: 1, maxWidth: '50%', backgroundColor: renk.yuzey, borderRadius: 14, overflow: 'hidden', borderWidth: 1, borderColor: renk.cizgi },
   gFoto:      { width: '100%', aspectRatio: 4 / 5, backgroundColor: renk.cizgi },
+  gHarf:      { color: renk.metinIkinci, fontSize: 44, fontWeight: '800' },
   gFotoBos:   { alignItems: 'center', justifyContent: 'center' },
   gKalp:      { position: 'absolute', top: 8, right: 8, backgroundColor: renk.perde, borderRadius: 14, width: 28, height: 28, alignItems: 'center', justifyContent: 'center' },
   gRozet:     { flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 6 },
