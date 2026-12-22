@@ -75,6 +75,19 @@ service cloud.firestore {
               'kocPuani', 'kocNotu', 'kocDegerlendiren', 'piyasaBandi', 'sosyalDogrulama', 'sosyalTakipci', 'sosyalSupheli', 'sosyalKontrolMs'];
     }
 
+    function onayAlanlari() { return ['onaylayan', 'onayTur', 'onayTarihi']; }
+    // Onayı yazan, bu sporcunun kendi kurumu mu? (Kulüp adı ve il, panellerin kullandığı eşleşmenin aynısı.)
+    function onayGecerli(uid) {
+      let d = request.resource.data;
+      let sp = get(/databases/$(database)/documents/sporcular/$(uid)).data;
+      return isAuth() && d.get('onaylayan', '') == request.auth.uid && d.get('onayTarihi', null) == request.time
+        && ((d.get('onayTur', '') == 'kulup' && onayliKurum('kulupler') && sp.get('kulup', '') != ''
+             && sp.get('kulup', '') == get(/databases/$(database)/documents/kulupler/$(request.auth.uid)).data.get('kulupAdi', ''))
+         || (d.get('onayTur', '') == 'temsilci' && onayliKurum('ilTemsilcileri')
+             && get(/databases/$(database)/documents/ilTemsilcileri/$(request.auth.uid)).data.get('il', '') != ''
+             && get(/databases/$(database)/documents/ilTemsilcileri/$(request.auth.uid)).data.get('il', '') in [sp.get('il', ''), sp.get('sehir', '')]));
+    }
+
     // ─── users ──────────────────────────────────────────────────────────
     // Kimse başkasının hesap kaydını okuyamaz/yazamaz.
     // Veli onayı da BURADAN verilemez: veli başkasının kaydına yazamaz,
@@ -132,9 +145,24 @@ service cloud.firestore {
       allow delete: if isSelf(uid);
 
       // Performans ölçümleri — sporcunun kendisi ve kurum hesapları
+      // MAÇ ANALİZİ ONAYI (22 Ara 2026): sporcunun KENDİ onaylı kulübü ya da ilinin
+      // onaylı temsilcisi maç sayımını onaylar veya onun adına sayar. Sporcu onay
+      // alanlarını yazamaz ve onaylanan kaydı değiştiremez (silebilir: hesap silme hakkı).
       match /performans/{docId} {
-        allow read:  if isSelf(uid) || isStaff();
-        allow write: if isSelf(uid);
+        allow read:   if isSelf(uid) || isStaff();
+        allow create: if (isSelf(uid) && !request.resource.data.keys().hasAny(onayAlanlari()))
+                      || (request.resource.data.get('kaynak', '') == 'mac_analizi'
+                          && request.resource.data.keys().hasOnly(['sporAdi', 'sure', 'cekim', 'olaylar', 'kaynak', 'createdAt', 'onaylayan', 'onayTur', 'onayTarihi'])
+                          && request.resource.data.olaylar is list && request.resource.data.olaylar.size() <= 1000
+                          && request.resource.data.createdAt == request.time
+                          && onayGecerli(uid));
+        allow update: if (isSelf(uid) && !resource.data.keys().hasAny(onayAlanlari())
+                          && !request.resource.data.keys().hasAny(onayAlanlari()))
+                      || (resource.data.get('kaynak', '') == 'mac_analizi'
+                          && !resource.data.keys().hasAny(onayAlanlari())
+                          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(onayAlanlari())
+                          && onayGecerli(uid));
+        allow delete: if isSelf(uid);
       }
 
       // Videolar — sahibi ve kurumlar her şeyi görür.
@@ -170,7 +198,7 @@ service cloud.firestore {
       // buradan delinirdi.
       match /{alt}/{rest=**} {   // en az 1 alt parça: belgenin kendisine UYMAZ
         allow read:  if isSelf(uid) || isStaff();
-        allow write: if isSelf(uid) && !(alt in ['videolar', 'sosyalGonderiler']);
+        allow write: if isSelf(uid) && !(alt in ['videolar', 'sosyalGonderiler', 'performans']);
       }
     }
 

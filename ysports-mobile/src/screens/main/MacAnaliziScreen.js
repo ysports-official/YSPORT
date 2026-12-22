@@ -1,5 +1,6 @@
 /**
  * MAÇ ANALİZİ — kulüp analistlerinin yaptığı iş: videoyu izlerken (ya da canlı) olay say, oranı gör, geçmişinle kıyasla.
+ * Kurum (kulüp, il temsilcisi) `onayTur` ile açar: sporcusu için sayar ya da onun sayımını onaylar.
  * Yapay zekâ kullanmaz; saymayı kullanıcı yapar, bu yüzden 76 dalın hepsinde çalışır.
  */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
@@ -7,8 +8,8 @@ import { ActivityIndicator, Alert, BackHandler, ScrollView, StyleSheet, Text, To
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { WebView } from 'react-native-webview';
 import { auth } from '../../services/FirebaseConfig';
-import { macKaydet, macKayitlari } from '../../services/MacService';
-import { macDogrula, macOzeti, macSerileri, macSirala } from '../../services/macKurallari';
+import { macKaydet, macKayitlari, macOnayla } from '../../services/MacService';
+import { macDogrula, macOzeti, macSerileri, macSirala, onayYazi } from '../../services/macKurallari';
 import { farkYaz } from '../../services/aiSeansKurallari';
 import { sporcununDali } from '../../services/sporcuDali';
 import { dalOlaylari } from '../../data/macAnalizi';
@@ -19,6 +20,9 @@ import { renk } from '../../theme';
 import Ikon from '../../theme/Ikon';
 
 const yaz = (n) => String(n).replace('.', ',');
+const tarih = (t) => (t?.toDate?.() ?? new Date(t || 0)).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+const sureYaz = (s) => `${Math.floor(s / 60)} dk ${s % 60} sn`;
+const hataYaz = (e) => (e?.code === 'permission-denied' ? 'Yetkin yok. Hesabın onaylı ve sporcu senin kulübünden ya da ilinden olmalı.' : e.message);
 const degerYaz = (o) => (o.deger === null ? o.yazi : o.birim === '%' ? `%${o.deger}` : `${yaz(o.deger)} ${o.birim}`);
 
 export default function MacAnaliziScreen({ route, navigation }) {
@@ -30,7 +34,9 @@ export default function MacAnaliziScreen({ route, navigation }) {
   const [kayitlar, setKayitlar] = useState([]);
   const [kayit, setKayit] = useState(null);   // null | 'yaziliyor' | 'tamam' | hata metni
   const [olay, setOlay] = useState(null);     // grafikte seçili olay
+  const [acik, setAcik] = useState(null);     // geçmişten açılan kayıt
   const adet = useRef(0);
+  const { onayTur, sporcuAdi } = route?.params || {};   // yalnız kurum açarsa dolu
 
   useEffect(() => { macKayitlari(uid).then(setKayitlar).catch((e) => console.warn('Maç geçmişi:', e.message)); }, [uid]);
   useEffect(() => { if (!dal && uid) sporcununDali(uid).then((d) => (d ? setDal(d) : setDalSec(true))); }, [uid, dal]);
@@ -44,6 +50,7 @@ export default function MacAnaliziScreen({ route, navigation }) {
       else bitir();
       return true;
     }
+    if (acik) { setAcik(null); setKayit(null); return true; }
     if (dalSec && dal) { setDalSec(false); return true; }
     return false;
   };
@@ -65,9 +72,16 @@ export default function MacAnaliziScreen({ route, navigation }) {
   const kaydet = async () => {
     setKayit('yaziliyor');
     try {
-      const v = await macKaydet(uid, { ...sonuc, kaynak: sonuc.cekim }, dal);
+      const v = await macKaydet(uid, { ...sonuc, kaynak: sonuc.cekim }, dal, onayTur);
       setKayitlar((k) => [...k, { ...v, createdAt: Date.now() }]); setKayit('tamam');
-    } catch (e) { setKayit(e.message); }
+    } catch (e) { setKayit(hataYaz(e)); }
+  };
+  const onayla = async () => {
+    setKayit('yaziliyor');
+    try {
+      await macOnayla(uid, acik.id, onayTur);
+      setKayitlar((l) => l.map((k) => (k.id === acik.id ? { ...k, onayTur } : k))); setAcik({ ...acik, onayTur }); setKayit(null);
+    } catch (e) { setKayit(hataYaz(e)); }
   };
 
   const ust = (baslik) => (
@@ -76,6 +90,19 @@ export default function MacAnaliziScreen({ route, navigation }) {
       <Text style={st.baslik} numberOfLines={1}>{baslik}</Text>
     </View>
   );
+
+  const satirlar = (kaynak, eski) => macOzeti(kaynak).map((o) => {
+    const f = farkYaz(o.deger, eski.find((x) => x.k === o.k)?.deger);
+    return (
+      <View key={o.k} style={st.satir}>
+        <View style={{ flex: 1 }}>
+          <Text style={st.ad}>{o.ad}</Text>
+          <Text style={st.kucuk}>{[o.deger === null ? null : o.yazi, o.az && 'az deneme, oran oynak', f].filter(Boolean).join(' · ')}</Text>
+        </View>
+        <Text style={st.deger}>{degerYaz(o)}</Text>
+      </View>
+    );
+  });
 
   if (dalSec) return <SafeAreaView style={st.kap} edges={['top']}>{ust('Branşını seç')}<DalListesi secili={dal} onSec={(d) => { setDal(d); setOlay(null); setDalSec(false); }} /></SafeAreaView>;
   if (!dal) return <SafeAreaView style={st.kap}><ActivityIndicator color={renk.vurgu} style={{ marginTop: 80 }} /></SafeAreaView>;
@@ -92,20 +119,9 @@ export default function MacAnaliziScreen({ route, navigation }) {
         {sonuc && (
           <>
             <ScrollView contentContainerStyle={st.ic}>
-              <Text style={st.kucuk}>{dal} · {Math.floor(sonuc.sure / 60)} dk {sonuc.sure % 60} sn · {sonuc.olaylar.length} olay</Text>
-              {macOzeti(sonuc).map((o) => {
-                const f = farkYaz(o.deger, eski.find((x) => x.k === o.k)?.deger);
-                return (
-                  <View key={o.k} style={st.satir}>
-                    <View style={{ flex: 1 }}>
-                      <Text style={st.ad}>{o.ad}</Text>
-                      <Text style={st.kucuk}>{[o.deger === null ? null : o.yazi, o.az && 'az deneme, oran oynak', f].filter(Boolean).join(' · ')}</Text>
-                    </View>
-                    <Text style={st.deger}>{degerYaz(o)}</Text>
-                  </View>
-                );
-              })}
-              <Text style={st.dipnot}>Sayıları sen girdin; yalnız kendi geçmişinle karşılaştırılır. SGD puanına girmez.</Text>
+              <Text style={st.kucuk}>{dal} · {sureYaz(sonuc.sure)} · {sonuc.olaylar.length} olay</Text>
+              {satirlar(sonuc, eski)}
+              <Text style={st.dipnot}>{onayTur ? 'Kaydedince sporcunun sayfasında onaylı görünür.' : 'Sayıları sen girdin; yalnız kendi geçmişinle karşılaştırılır.'} SGD puanına girmez.</Text>
             </ScrollView>
             {kayit && !['tamam', 'yaziliyor'].includes(kayit) && <Text style={st.hata}>Kaydedilemedi: {kayit}</Text>}
             <View style={st.alt}>
@@ -122,9 +138,27 @@ export default function MacAnaliziScreen({ route, navigation }) {
     );
   }
 
+  if (acik) {
+    return (
+      <SafeAreaView style={st.kap} edges={['top']}>
+        {ust(tarih(acik.createdAt))}
+        <ScrollView contentContainerStyle={st.ic}>
+          <Text style={st.kucuk}>{dal} · {sureYaz(acik.sure)} · {acik.olaylar.length} olay · {acik.cekim === 'video' ? 'videodan' : 'canlı'}</Text>
+          <Text style={[st.onay, acik.onayTur && { color: renk.basari }]}>{onayYazi(acik)}</Text>
+          {satirlar(acik, [])}
+          {onayTur && !acik.onayTur && <Text style={st.dipnot}>Maçı izlediysen ve sayılar doğruysa onayla. Onay geri alınamaz; sporcu bu kaydı artık değiştiremez.</Text>}
+        </ScrollView>
+        {kayit && kayit !== 'yaziliyor' && <Text style={st.hata}>Onaylanamadı: {kayit}</Text>}
+        {onayTur && !acik.onayTur && (
+          <View style={st.alt}><TouchableOpacity style={[st.dugme, { flex: 1 }]} disabled={kayit === 'yaziliyor'} onPress={onayla}><Text style={st.dugmeYazi}>{kayit === 'yaziliyor' ? 'Onaylanıyor…' : 'Onayla'}</Text></TouchableOpacity></View>
+        )}
+      </SafeAreaView>
+    );
+  }
+
   return (
     <SafeAreaView style={st.kap} edges={['top']}>
-      {ust('Maç analizi')}
+      {ust(sporcuAdi || 'Maç analizi')}
       <ScrollView contentContainerStyle={st.ic}>
         <TouchableOpacity style={st.dal} onPress={() => setDalSec(true)} accessibilityLabel="Branşı değiştir">
           <Text style={st.buyuk}>{dal}</Text><Text style={st.link}>Değiştir</Text>
@@ -133,7 +167,7 @@ export default function MacAnaliziScreen({ route, navigation }) {
         <TouchableOpacity style={[st.dugme, { marginTop: 16 }]} onPress={() => setSayiyor(true)}><Text style={st.dugmeYazi}>Yeni analiz</Text></TouchableOpacity>
         {seri && (
           <>
-            <Text style={st.bolum}>Gelişimin · {gecmis.length} analiz</Text>
+            <Text style={st.bolum}>{onayTur ? 'Gelişimi' : 'Gelişimin'} · {gecmis.length} analiz</Text>
             <View style={st.haplar}>
               {seriler.map((s) => (
                 <TouchableOpacity key={s.id} style={[st.hap, s === seri && st.hapSecili]} onPress={() => setOlay(s.id)}>
@@ -144,6 +178,17 @@ export default function MacAnaliziScreen({ route, navigation }) {
             <View style={st.grafik}><CizgiGrafik key={dal + seri.id} seri={seri} /></View>
           </>
         )}
+        {gecmis.length > 0 && <Text style={st.bolum}>Kayıtlar</Text>}
+        {gecmis.slice(0, 20).map((k, i) => (
+          <TouchableOpacity key={k.id || i} style={st.satir} onPress={() => { setKayit(null); setAcik(k); }}>
+            <View style={{ flex: 1 }}>
+              <Text style={st.ad}>{tarih(k.createdAt)}</Text>
+              <Text style={[st.kucuk, k.onayTur && { color: renk.basari }]}>{onayYazi(k)}</Text>
+            </View>
+            <Text style={st.kucuk}>{k.olaylar.length} olay</Text>
+            <Ikon ad="ileri" boyut={22} renkli={renk.metinSolgun} />
+          </TouchableOpacity>
+        ))}
       </ScrollView>
     </SafeAreaView>
   );
@@ -169,6 +214,7 @@ const st = StyleSheet.create({
   bolum: { color: renk.metin, fontSize: 16, fontWeight: '800', marginTop: 24, marginBottom: 10 },
   dipnot: { color: renk.metinSolgun, fontSize: 13, lineHeight: 19, marginTop: 12 },
   hata: { color: renk.hata, fontSize: 14, textAlign: 'center' },
+  onay: { color: renk.metinIkinci, fontSize: 15, fontWeight: '700', marginTop: 4, marginBottom: 6 },
   haplar: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 14 },
   hap: { backgroundColor: renk.yuzey2, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 9 },
   hapSecili: { backgroundColor: renk.metin },

@@ -300,10 +300,11 @@ export default function KulupPanelScreen({ navigation, route }) {
           {sporcular.length === 0
             ? <Empty msg="Henüz sporcu yok" />
             : sporcular.map(sp => (
-              <View key={sp.id} style={s.listRow}>
+              <TouchableOpacity key={sp.id} style={s.listRow} accessibilityLabel={`${sp.fullName || sp.ad || 'Sporcu'}, maç analizi`}
+                onPress={() => navigation.navigate('MacAnalizi', { uid: sp.id, sporcuAdi: sp.fullName || [sp.ad, sp.soyad].filter(Boolean).join(' ') || 'İsimsiz', onayTur: 'kulup' })}>
                 <Text style={s.listName}>{sp.fullName || [sp.ad, sp.soyad].filter(Boolean).join(' ') || 'İsimsiz'}</Text>
-                <Text style={s.listSub}>{sp.sporDali}</Text>
-              </View>
+                <Text style={[s.listSub, { color: C.primary }]}>{[sp.sporDali, 'Maç analizi'].filter(Boolean).join(' · ')}</Text>
+              </TouchableOpacity>
             ))
           }
           <Btn label="+ Sporcu Ekle" onPress={() => setSporcuModal(true)} color={C.ikincil} style={{ marginTop: 10 }} />

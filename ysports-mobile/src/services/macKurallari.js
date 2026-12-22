@@ -43,6 +43,9 @@ export function macOzeti(kayit) {
 const ms = (t) => t?.toMillis?.() ?? (typeof t === 'number' ? t : 0);
 export const macSirala = (kayitlar, dal) => kayitlar.filter((k) => k.sporAdi === dal && Array.isArray(k.olaylar)).sort((a, b) => ms(b.createdAt) - ms(a.createdAt));
 
+export const ONAY_ADI = { kulup: 'Kulüp onaylı', temsilci: 'İl temsilcisi onaylı' };
+export const onayYazi = (k) => (Object.hasOwn(ONAY_ADI, k.onayTur) ? ONAY_ADI[k.onayTur] : 'Sporcunun beyanı');
+
 /** Bir dalın geçmişini grafik serilerine çevirir. */
 export function macSerileri(kayitlar, dal) {
   const seri = new Map(dalOlaylari(dal).map((d) => [d.k, null]));

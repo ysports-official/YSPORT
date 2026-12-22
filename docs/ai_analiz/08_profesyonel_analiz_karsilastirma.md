@@ -30,7 +30,7 @@ Bu yüzden Maç analizi başarılı ve başarısız denemeyi ayrı sayar. Bu ora
 ## Sınırlar
 
 - Yayınların çoğu yalnız arama özetinden okundu, tam metinleri açılmadı.
-- Olayları sporcu sayar; hata yapabilir. Sonuç SGD puanına ve sıralamaya girmez.
+- Olayları sporcu ya da kurumu elle sayar; hata yapılabilir. Sonuç SGD puanına ve sıralamaya girmez.
 - 10'dan az denemede oran oynaktır; ekranda yazar.
 - Geçiş süreleri parmakla basılır, elektronik süre yerine geçmez.
 
@@ -40,7 +40,7 @@ Bu yüzden Maç analizi başarılı ve başarısız denemeyi ayrı sayar. Bu ora
 
 ## Sıradaki adımlar (etki sırasıyla)
 
-1. Antrenörün sporcusu için sayması ve sayımı onaylaması.
+1. (Yapıldı) Kulüp ve il temsilcisi sporcusu için sayar, sporcunun sayımını onaylar. İzinler `firestore.rules` yayınlanınca çalışır; testi `ysports-mobile/scripts/kuralTesti.mjs`.
 2. Şut ve kort haritası: olaya konum eklemek.
 3. Efor ve dinlenme süresi (dövüş dalları).
 4. GPS saatinden veri alma (yeni uygulama sürümü gerekir).

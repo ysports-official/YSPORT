@@ -286,6 +286,10 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
                   <TouchableOpacity style={s.approveBtn} disabled={islem === a.id} onPress={() => handleDogrula(a)}>
                     <Text style={s.approveTxt}>{islem === a.id ? '...' : 'Ölçümleri doğrula'}</Text>
                   </TouchableOpacity>
+                  <TouchableOpacity style={[s.smallBtn, { marginLeft: 6 }]}
+                    onPress={() => navigation.navigate('MacAnalizi', { uid: a.id, sporcuAdi: a.fullName || [a.ad, a.soyad].filter(Boolean).join(' ') || 'İsimsiz', onayTur: 'temsilci' })}>
+                    <Text style={s.smallBtnText}>Maç analizi</Text>
+                  </TouchableOpacity>
                   {[1, 2, 3, 4, 5].map(p => (
                     <TouchableOpacity key={p} onPress={() => handleKocPuani(a, p)}
                       style={[s.smallBtn, { marginLeft: 6, opacity: a.kocPuani === p ? 1 : 0.45 }]}>

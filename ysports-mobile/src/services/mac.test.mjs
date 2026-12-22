@@ -3,7 +3,7 @@ import vm from 'node:vm';
 import { PRO, KANAL, proListe, dalOlaylari } from '../data/macAnalizi.js';
 import { SPORTS_CATALOG } from '../data/sportsCatalog.js';
 import { dalHareketleri } from '../data/aiHareketler.js';
-import { macDogrula, macOzeti, macSerileri } from './macKurallari.js';
+import { macDogrula, macOzeti, macSerileri, onayYazi } from './macKurallari.js';
 import { macSayfaHtml } from '../ai/macSayfa.js';
 
 // Her dal tanımlı; "bizde var" denen her şey gerçekten o dalda var.
@@ -39,4 +39,5 @@ for (const b of [null, {}, { sure: 0, olaylar: [] }, { sure: 10, olaylar: [] }])
 assert.equal(macDogrula(ham, 'constructor'), null);
 const s = macSerileri([{ ...v, createdAt: 2 }, { ...v, olaylar: v.olaylar.slice(1, 2), createdAt: 1 }, { ...y, createdAt: 3 }], 'Futbol');
 assert.deepEqual(s.find((x) => x.id === 'sut').noktalar, [{ t: 1, deger: 100 }, { t: 2, deger: 50 }]);
+assert.equal(onayYazi({ onayTur: 'kulup' }), 'Kulüp onaylı'); assert.equal(onayYazi({ onayTur: 'constructor' }), 'Sporcunun beyanı');
 console.log('mac.test: tamam');
