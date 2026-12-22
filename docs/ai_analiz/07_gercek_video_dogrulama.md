@@ -32,7 +32,7 @@
 | Taekwondo | Tekme | 49630 | 1 | 1 | Güvenilir (tek tekme) |
 | Taekwondo | Tek ayak denge | uygun klip yok (50062 karanlık ve uzak) | – | – | Sınanamadı |
 | Yüzme | Kulaç | 3168, su altı (önceki) | sayılamadı | ölçmeyi reddetti | Sınanamadı |
-| Tenis | Raket vuruşu | serbest lisanslı uygun klip yok | – | – | Sınanamadı |
+| Tenis | Raket vuruşu | 877, belden yukarı | 2 | ölçmeyi reddetti | Sınanamadı: tüm vücut klibi yok |
 | Halter | Kaldırış | 44433, belden yukarı | yerden 1, omuzdan 7 itiş | 1 | Sınırlı: yalnız yerden kalkış sayılır |
 | Halter | Kaldırış | 44434, çok yakın (önceki) | 2 | ölçmeyi reddetti | Sınırlı |
 | Halter | Squat | 752 (önceki, yeniden sayıldı) | 2 + yarım | 2 | Sınırlı: bu listede tek serbest klip |
@@ -41,6 +41,8 @@ Tablo yalnız **sayımı** doğrular. Açı, hız endeksi ve tempo oranı gibi d
 
 ## Çıkarılan klipler
 Mixkit'in "Restricted" lisansı yalnız kişisel projeye izin veriyor. Bu lisanstaki 10 klip önce fark edilmeden kullanıldı (45960, 16300, 36015, 36813, 47278, 48541, 13999, 48167, 33192, 38813). Klipler ve poz dosyaları silindi, sonuçları kanıt sayılmadı. Raket vuruşunun önceki doğrulaması da bu yüzden düştü. 48167 ve 33192 hiç ölçülmedi.
+
+Bu silme ilk 10 dal dışındaki **plank** ve **kürek** ölçümlerinin de tek gerçek video kanıtını düşürdü; ikisi yeniden sınanmalı. Serbest lisanslı yedek arandı (22.12.2026), uygun klip çıkmadı. **Mekik** için serbest lisanslı 4591 (2/2) geçerli, **hamle** için 52112 (gerçek 3 tam ve uçlarda 2 yarım, uygulama 3) geçerli.
 
 45874 (karanlık boks silueti) ve 32809 (önden koşu) gözle güvenilir sayılamadığı için kullanılmadı.
 
