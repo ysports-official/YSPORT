@@ -345,7 +345,8 @@ const TURLER = {
       let ust = o.i;
       for (let i = o.i; i > Math.max(0, o.i - 1.2 * HZ); i--) if (el[i] && el[ust] && el[i][1] < el[ust][1]) ust = i;
       let b = ust; while (b > 0 && b > ust - 2.5 * HZ && !(b < ust - 5 && hiz[b] < 0.35)) b--;
-      if (o.i - ust < 3 || ust - b < 5) continue;
+      // Eller aşağıdan başlamıyorsa savuruşun başı çekimde yoktur: geri alma süresi bilinmez, oran uydurma.
+      if (!el[b] || !el[ust] || el[b][1] - el[ust][1] < 0.6 || o.i - ust < 3 || ust - b < 5) continue;
       oran.push((ust - b) / (o.i - ust));
       const f = K[b], g = K[o.i]; if (f && g) bas.push(100 * uzak(f.n[0].slice(0, 2), g.n[0].slice(0, 2)) / S[o.i]);
     }
