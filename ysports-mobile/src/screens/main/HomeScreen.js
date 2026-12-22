@@ -81,13 +81,14 @@ export default function HomeScreen({ navigation, route }) {
           const bos = { docs: [] };
           const [sp, perf, vid] = await Promise.all([
             getDoc(doc(db, 'sporcular', u.uid)).catch(() => null),
-            getDocs(query(collection(db, 'sporcular', u.uid, 'performans'), limit(20))).catch(() => bos),
+            getDocs(query(collection(db, 'sporcular', u.uid, 'performans'), limit(100))).catch(() => bos),
             getDocs(query(collection(db, 'sporcular', u.uid, 'videolar'), limit(20))).catch(() => bos),
           ]);
           const spv = sp?.exists() ? sp.data() : {};
           setStats({
             sgd: typeof spv.sgdScore === 'number' ? spv.sgdScore : null,
-            olcum: perf.docs.length,
+            // AI kamera kayıtları test ölçümü değildir (`olcumler` taşımaz, SGD'ye girmez).
+            olcum: perf.docs.filter((d) => d.data().olcumler).length,
             videos: vid.docs.length,
             contracts: 0,
           });

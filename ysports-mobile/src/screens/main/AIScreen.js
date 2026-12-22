@@ -11,11 +11,12 @@ import { WebView } from 'react-native-webview';
 import { doc, getDoc } from 'firebase/firestore';
 import { db, auth } from '../../services/FirebaseConfig';
 import { rizalariOku } from '../../services/ConsentService';
-import { aiSeansiKaydet, aiGecmisi } from '../../services/AiSeansService';
-import { farkYaz, kiyasla } from '../../services/aiSeansKurallari';
+import { aiSeansiKaydet, aiKayitlari } from '../../services/AiSeansService';
+import { farkYaz, kiyasla, aiSerileri, oncekiler } from '../../services/aiSeansKurallari';
 import { sadelestir } from '../../services/aramaGecmisi';
 import { SPORTS_CATALOG } from '../../data/sportsCatalog';
 import { dalHareketleri } from '../../data/aiHareketler';
+import { CizgiGrafik } from '../../components/Grafik';
 import { sayfaHtml } from '../../ai/sayfa';
 import { renk } from '../../theme';
 import Ikon from '../../theme/Ikon';
@@ -30,7 +31,9 @@ export default function AIScreen({ route, navigation }) {
   const [ara, setAra] = useState('');
   const [hareket, setHareket] = useState(null);
   const [sonuc, setSonuc] = useState(null);
-  const [gecmis, setGecmis] = useState([]);
+  const [kayitlar, setKayitlar] = useState([]); // önceki AI ölçümleri
+  const [gelisim, setGelisim] = useState(null); // açık olan gelişim sayfası: hareket anahtarı
+  const [metrik, setMetrik] = useState(null);
   const [kayit, setKayit] = useState(null);     // null | 'yaziliyor' | 'tamam' | hata metni
 
   // Ayarlar'dan rıza verip dönünce ekran kendini yenilesin.
@@ -50,10 +53,14 @@ export default function AIScreen({ route, navigation }) {
       });
   }, [uid, dal]);
 
+  useEffect(() => { aiKayitlari(uid).then(setKayitlar).catch((x) => console.warn('AI geçmişi:', x.message)); }, [uid]);
+  const ilerleme = useMemo(() => aiSerileri(kayitlar), [kayitlar]);
+
   // Telefonun geri tuşu bir adım geri gider; ekrandan ancak listedeyken çıkılır.
   const geri = () => {
     if (sonuc) { setSonuc(null); setKayit(null); return true; }
     if (hareket) { setHareket(null); return true; }
+    if (gelisim) { setGelisim(null); return true; }
     if (dalSec && dal) { setDalSec(false); return true; }
     return false;
   };
@@ -69,13 +76,15 @@ export default function AIScreen({ route, navigation }) {
     let m; try { m = JSON.parse(e.nativeEvent.data); } catch (_) { return; }
     if (m.tur === 'uyari' || m.tur === 'hata') console.warn('AI sayfası:', m.mesaj);
     if (m.tur !== 'sonuc') return;
-    setKayit(null); setGecmis([]);
+    setKayit(null);
     setSonuc({ ...m.veri, hareket: hareket.key, sporAdi: dal });
-    aiGecmisi(uid, hareket.key).then(setGecmis).catch((x) => console.warn('AI geçmişi:', x.message));
   };
   const kaydet = async () => {
     setKayit('yaziliyor');
-    try { await aiSeansiKaydet(uid, sonuc); setKayit('tamam'); } catch (e) { setKayit(e.message); }
+    try {
+      const veri = await aiSeansiKaydet(uid, sonuc);
+      setKayitlar((k) => [...k, { ...veri, createdAt: Date.now() }]); setKayit('tamam');
+    } catch (e) { setKayit(e.message); }
   };
 
   const Ust = ({ baslik }) => (
@@ -102,7 +111,9 @@ export default function AIScreen({ route, navigation }) {
   }
 
   if (sonuc) {
-    const son = kiyasla(gecmis[0], sonuc.kalite.kareHizi);
+    // Kaydettikten sonra liste bu ölçümü de içerir; kıyas yine bir öncekiyle yapılır.
+    const eski = oncekiler(kayitlar.filter((k) => k.hareket === hareket.key))[kayit === 'tamam' ? 1 : 0];
+    const son = kiyasla(eski, sonuc.kalite.kareHizi);
     const [ilk, ...diger] = sonuc.metrikler;
     return (
       <SafeAreaView style={st.kap} edges={['top']}>
@@ -160,6 +171,27 @@ export default function AIScreen({ route, navigation }) {
     );
   }
 
+  const acik = gelisim && ilerleme.find((x) => x.hareket === gelisim);
+  if (acik) {
+    const seri = acik.seriler.find((s) => s.id === metrik) || acik.seriler[0];
+    return (
+      <SafeAreaView style={st.kap} edges={['top']}>
+        {Ust({ baslik: acik.ad })}
+        <ScrollView contentContainerStyle={st.ic}>
+          <View style={st.haplar}>
+            {acik.seriler.map((s) => (
+              <TouchableOpacity key={s.id} style={[st.hap, s === seri && st.hapSecili]} onPress={() => setMetrik(s.id)}>
+                <Text style={[st.hapYazi, s === seri && { color: renk.zemin }]}>{s.label}</Text>
+              </TouchableOpacity>
+            ))}
+          </View>
+          <View style={st.grafik}><CizgiGrafik key={seri.id} seri={seri} /></View>
+          <Text style={st.dipnot}>{acik.adet} ölçüm. Yalnız kendi geçmişin; aynı yerden, aynı açıdan çektiklerin karşılaştırılabilir.</Text>
+        </ScrollView>
+      </SafeAreaView>
+    );
+  }
+
   if (dalSec) {
     const liste = SPORTS_CATALOG.filter((s) => sadelestir(s.name).includes(sadelestir(ara).trim()));
     return (
@@ -191,6 +223,21 @@ export default function AIScreen({ route, navigation }) {
         <TouchableOpacity style={st.dalDugme} onPress={() => setDalSec(true)} accessibilityLabel="Branşı değiştir">
           <Text style={st.buyuk}>{dal || 'Branşını seç'}</Text><Text style={st.link}>Değiştir</Text>
         </TouchableOpacity>
+        {ilerleme.length > 0 && <Text style={st.bolum}>Gelişimin</Text>}
+        {ilerleme.length > 0 && (
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10 }}>
+            {ilerleme.map((x) => {
+              const s = x.seriler[0], n = s.noktalar[s.noktalar.length - 1];
+              return (
+                <TouchableOpacity key={x.hareket} style={st.mini} onPress={() => { setMetrik(null); setGelisim(x.hareket); }}>
+                  <Text style={st.miniAd} numberOfLines={1}>{x.ad}</Text>
+                  <Text style={st.miniDeger}>{yaz(n.deger)}<Text style={st.kucuk}> {s.birim}</Text></Text>
+                  <Text style={st.kucuk}>{x.adet} ölçüm</Text>
+                </TouchableOpacity>
+              );
+            })}
+          </ScrollView>
+        )}
         {ozel.length > 0 && <Text style={st.bolum}>Branşına özel</Text>}
         {ozel.map(kart)}
         {not && <Text style={st.dipnot}>{not}</Text>}
@@ -230,5 +277,13 @@ const st = StyleSheet.create({
   dalDugme: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
   link: { color: renk.vurgu, fontWeight: '700', fontSize: 15 },
   kart: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: renk.yuzey, borderRadius: 14, padding: 16, marginBottom: 10 },
+  mini: { width: 150, backgroundColor: renk.yuzey, borderRadius: 14, padding: 14 },
+  miniAd: { color: renk.metinIkinci, fontSize: 13, fontWeight: '600' },
+  miniDeger: { color: renk.metin, fontSize: 24, fontWeight: '800', marginVertical: 2 },
+  haplar: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 14 },
+  hap: { backgroundColor: renk.yuzey2, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 9 },
+  hapSecili: { backgroundColor: renk.metin },
+  hapYazi: { color: renk.metin, fontSize: 13, fontWeight: '700' },
+  grafik: { backgroundColor: renk.yuzey, borderRadius: 14, padding: 16 },
   kartAd: { color: renk.metin, fontSize: 16, fontWeight: '700', marginBottom: 3 },
 });
