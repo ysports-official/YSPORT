@@ -58,6 +58,7 @@ function HomeStack({ route }) {
       />
       <Stack.Screen name="MacAnalizi" getComponent={() => require('./main/MacAnaliziScreen').default} />
       <Stack.Screen name="SahaTesti" getComponent={() => require('./main/SahaTestiScreen').default} />
+      <Stack.Screen name="HizliKayit" getComponent={() => require('./main/HizliKayitScreen').default} />
       <Stack.Screen name="SporcuDashboard" component={SporcuDashboardScreen} />
       <Stack.Screen name="ProfileSettings" component={ProfileSettingsScreen} />
       <Stack.Screen name="ContractView"    component={ContractScreen}        />
@@ -104,6 +105,7 @@ function BanaOzelStack({ role, uid }) {
       <Stack.Screen name="AICamera"          getComponent={() => require('./main/AIScreen').default} />
       <Stack.Screen name="MacAnalizi"        getComponent={() => require('./main/MacAnaliziScreen').default} />
       <Stack.Screen name="SahaTesti"        getComponent={() => require('./main/SahaTestiScreen').default} />
+      <Stack.Screen name="HizliKayit"        getComponent={() => require('./main/HizliKayitScreen').default} />
       <Stack.Screen name="KulupPanel"        component={KulupPanelScreen}        initialParams={p} />
       <Stack.Screen name="FederasyonPanel"   component={FederasyonPanelScreen}   initialParams={p} />
       <Stack.Screen name="IlTemsilcisiPanel" component={IlTemsilcisiPanelScreen} initialParams={p} />
@@ -288,6 +290,7 @@ export default function MainScreen({ route }) {
       { ikon: 'ai', baslik: 'AI ile ölç', alt: 'Branşına özel hareket ölçümü', onPress: () => artiGit('AICamera') },
       { ikon: 'performans', baslik: 'Maç analizi', alt: 'Maçında şut, pas, atak say; oranını gör', onPress: () => artiGit('MacAnalizi') },
       { ikon: 'performans', baslik: 'Saha testi', alt: 'Sprint, sıçrama, çeviklik, tepki süresi', onPress: () => artiGit('SahaTesti') },
+      { ikon: 'performans', baslik: 'Hızlı kayıt', alt: 'Sonucunu yaz, tabloya dönsün; Excel\'e aktar', onPress: () => artiGit('HizliKayit') },
     ]} />
     </>
   );

@@ -48,3 +48,9 @@ node scripts/gemma/uret.mjs
 ollama create ysports-kayit -f scripts/gemma/Modelfile
 node scripts/gemma/olc.mjs son
 ```
+
+## Hızlı kayıt ekranı ve Excel (yapay zekasız ilk sürüm)
+- `HizliKayitScreen`: sporcu kendi sonucunu yazar, tabloyu onaylar, kaydeder. `ExcelService` dosyayı seçilen klasöre yazar.
+- Test ve sonucu kurallarla tanıma aynı 80 notta: 79 / 80 (kişi adı hariç; kalan bir not, bilerek kapalı tutulan tepki süresi).
+- Yani kısa notlar için Gemma gerekmiyor. Gemma'nın payı: birden çok sporcu, serbest cümle ve fotoğraf.
+- Antrenörün sporcusu adına yazması bugünkü `firestore.rules` ile kapalı (yalnız maç analizi açık).

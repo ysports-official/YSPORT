@@ -65,10 +65,66 @@ export function kayitlariDenetle(kayitlar, not, liste) {
     // "30 metre" yazısındaki 30 mesafedir, sonuç değil.
     const mesafe = sayilar(t.ad).includes(k.deger) ? 1 : 0;
     if (adet <= mesafe) continue;
-    if (t.enAz !== undefined && (k.deger < t.enAz || k.deger > t.enCok)) continue;
+    if (!araliktaMi(k.test, k.deger) && t.tur !== 'tepki') continue;
     const sporcu = sporcuBul(k.sporcu, not, liste);
     if (cik.some((c) => c.test === k.test && c.deger === k.deger && c.sporcu === sporcu)) continue;
     cik.push({ sporcu, yazilan: k.sporcu, test: k.test, deger: k.deger, birim: t.birim });
   }
+  return cik;
+}
+
+// ─── Yapay zekasız tanıma: antrenör ya da sporcu kısa not yazar, tablo çıkar ───
+const M = '(?:m|mt|metre[a-z]*)(?![a-z])';
+// Özelden genele: önce eşleşen kazanır. Desenler Türkçe harfleri sadeleştirilmiş yazıda aranır.
+const TANI = [
+  ['ucan_30', `ucan 30(?: ?${M})?`], ['topla_20', `(?:topla 20 ?${M}|20 ?${M} topla)`],
+  ['tek_bacak_6m', `(?:6 ?${M} tek bacak[a-z]*|tek bacak[a-z]* 6 ?${M})`],
+  ['sprint_10', `10 ?${M}`], ['sprint_20', `20 ?${M}`], ['sprint_30', `30 ?${M}`],
+  ['pro_ceviklik', '5 ?- ?10 ?- ?5'], ['c505', '505'], ['t_yarim', 'yarim t[a-z]*'], ['mat', '(?:t[- ]test[a-z]*|mat)(?![a-z])'],
+  ['lane_agility', 'lane[a-z]*'], ['line_drill', 'line drill'], ['spider', 'spider'], ['yildiz_kort', 'kort yildiz[a-z]*'],
+  ['illinois_topla', 'illinois[a-z]*(?: topla)?'], ['slalom_topla', '(?:topla )?slalom[a-z]*'],
+  ['squat_jump', '(?:squat|skuat)(?: (?:jump|camp|camb)[a-z]*)?'], ['tek_bacak_dikey', 'tek bacak dikey[a-z]*'],
+  ['uclu_sicrama', 'tek bacak uclu'], ['capraz_uclu', 'capraz uclu'], ['tek_bacak_mesafe', 'tek bacak ileri'],
+  ['yana_15', '15 ?(?:sn|saniye)[a-z]* yana'], ['yana_sicrama', 'yana sicra[a-z]*'], ['bes_adim', '5 adim'],
+  ['cmj', '(?:cmj|aktif sicra[a-z]*|dikey[a-z]*)'], ['patlayici_sinav', 'patlayici sinav[a-z]*'],
+  ['erisim_yaklasma', 'yaklasmali erisim[a-z]*'], ['erisim_tek', 'tek kol erisim[a-z]*'],
+  ['hucum_erisim', 'hucum[a-z]*'], ['blok_erisim', 'blok[a-z]*'], ['altigen', 'altigen[a-z]*'], ['duvara_top', 'duvara top[a-z]*'],
+  ['top_basustu', 'bas ustu[a-z]*|basustu[a-z]*'], ['top_gogus', 'gogus[a-z]*'], ['top_geri', 'geriye? saglik'], ['top_yan', 'yana? saglik'],
+  ['servis_hizi', 'servis[a-z]*'], ['smac_hizi', 'smac[a-z]*'],
+  ['omuz_dis', 'omuz dis[a-z]*'], ['omuz_ic', 'omuz ic[a-z]*'], ['kalca_ice', 'kalca ic[a-z]*'], ['kalca_disa', 'kalca dis[a-z]*'],
+  ['y_denge_kol', 'y denge[a-z]* kol'], ['y_denge', 'y denge[a-z]*'], ['diz_duvar', 'diz ?[-–]? ?duvar[a-z]*'], ['bilek_acisi', 'bilek aci[a-z]*'], ['hit_turn', 'hit[a-z &]*turn'],
+].map(([id, d]) => [id, new RegExp(`(?<![a-z\\d.,:-])(?:${d})`, 'g')]);
+const DUZELTME = /(?<![a-z])(?:pardon|duzelt|yanlis|degil|hayir|yok|olacak)/;
+const SONUC = /(?<![\d:.,-])\d+(?:[.,]\d+)?(?![\d:-])(?! ?(?:kere|kez|tekrar|deneme|yas|numara|gun|hafta|mac))/g;
+
+/** Elle yazılan sonuç bu test için olabilir mi? */
+export function araliktaMi(test, deger) {
+  const t = Object.hasOwn(TESTLER, test) ? TESTLER[test] : null;
+  const [az, cok] = t?.tur === 'elle' ? [t.enAz, t.enCok] : t?.tur === 'sure' ? [0.3, 180] : t?.tur === 'sicrama' ? [1, 123] : [1, 0];
+  return Number.isFinite(deger) && deger >= az && deger <= cok;
+}
+
+/** "30 metre 4,52, dikey 41" → [{ test, deger, birim, taraf }]. taraf gerekli ama yazılmamışsa null. */
+export function notuAyikla(yazi) {
+  const n = sade(sayilariCevir(yazi)), bulunan = [];
+  for (const [test, d] of TANI) for (const m of n.matchAll(d)) {
+    const bas = m.index, son = bas + m[0].length;
+    if (!bulunan.some((b) => bas < b.son && son > b.bas)) bulunan.push({ test, bas, son });
+  }
+  bulunan.sort((a, b) => a.bas - b.bas);
+  // "5 adım 10 metre" → 10 metre burada sprint değil, sonuçtur.
+  const l = bulunan.filter((b, i) => {
+    const o = bulunan[i - 1];
+    return !(o && /^sprint_/.test(b.test) && TESTLER[o.test].birim === 'm' && !/\d/.test(n.slice(o.son, b.bas)));
+  });
+  const cik = [];
+  l.forEach((b, i) => {
+    const sonra = n.slice(b.son, l[i + 1]?.bas ?? n.length), once = i ? '' : n.slice(0, b.bas);
+    let s = sonra.match(SONUC) ?? [];
+    if (!s.length && l.length === 1) s = once.match(SONUC) ?? [];
+    if (DUZELTME.test(sonra)) s = s.slice(-1);
+    const t = TESTLER[b.test], y = once + ' ' + sonra, taraf = !t.taraf ? undefined : /(?<![a-z])sag(?!lik)/.test(y) ? 'sag' : /(?<![a-z])sol/.test(y) ? 'sol' : null;
+    for (const x of s) { const deger = Number(x.replace(',', '.')); if (araliktaMi(b.test, deger)) cik.push({ test: b.test, deger, birim: t.birim, ...(t.taraf ? { taraf } : {}) }); }
+  });
   return cik;
 }

@@ -31,3 +31,25 @@ assert.equal(d(k('__proto__', 1), 'Elif 1', l).length, 0);
 assert.equal(d(null, 'x', l).length, 0);
 assert.equal(d(k('sprint_30', 4.52, 'Burak'), 'Burak 30 metre 4,52', l)[0].sporcu, null);
 console.log('hizliKayit ok');
+const { notuAyikla: n } = await import('./hizliKayit.js');
+const ozet = (s) => n(s).map((k) => k.test + ':' + k.deger + (k.taraf === undefined ? '' : ':' + k.taraf)).join(' ');
+for (const [a, b] of [
+  ['30 metre 4,52, dikey 41, servis 142', 'sprint_30:4.52 cmj:41 servis_hizi:142'],
+  ['otuz metre dört elli iki', 'sprint_30:4.52'],
+  ['5 adım 10 metre', 'bes_adim:10'],
+  ['30 metre 4,52 yok 4,62', 'sprint_30:4.62'],
+  ['30 metreyi 4 kere koştum', ''],
+  ['41 santim dikey', 'cmj:41'],
+  ['sağ tek bacak dikey 21', 'tek_bacak_dikey:21:sag'],
+  ['tek bacak dikey 21', 'tek_bacak_dikey:21:null'],
+  ['5-10-5 5,03', 'pro_ceviklik:5.03'],
+  ['yarın saat 18:30 30 metre testi', ''],
+  ['smaç hızı 900', ''],
+]) assert.equal(ozet(a), b, a);
+// Üretimdeki gibi baştan sona: 80 uydurma notta test ve değer (kişi hariç). "tepki" bilerek kapalı.
+const { readFileSync } = await import('node:fs');
+const setler = JSON.parse(readFileSync(new URL('../../scripts/gemma/notlar.json', import.meta.url), 'utf8'));
+for (const { notlar } of Object.values(setler)) for (const [, not, bek] of notlar) {
+  const f = (l) => l.map(([t, d]) => t + d).sort().join(' ');
+  assert.equal(f(n(not).map((k) => [k.test, k.deger])), f(bek.filter((k) => k[1] !== 'tepki').map((k) => [k[1], k[2]])), not);
+}
