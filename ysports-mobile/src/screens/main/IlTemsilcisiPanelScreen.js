@@ -274,6 +274,12 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
 
         {/* ── Sporcularım (koç görevi) ── */}
         <Text style={s.sectionTitle}>Sporcularım ({sporcularim.length})</Text>
+        {temsilci.onayli === true && sporcularim.length > 0 && (
+          <TouchableOpacity style={[s.approveBtn, { alignSelf: 'flex-start', marginBottom: 10 }]}
+            onPress={() => navigation.navigate('HizliKayit', { onayTur: 'temsilci', sporcular: sporcularim.map((sp) => ({ id: sp.id, ad: sp.fullName || [sp.ad, sp.soyad].filter(Boolean).join(' ') || 'İsimsiz' })) })}>
+            <Text style={s.approveTxt}>Test sonuçlarını gir</Text>
+          </TouchableOpacity>
+        )}
         {sporcularim.length === 0
           ? <View style={s.card}><Text style={s.muted}>Bu ilde kayıtlı sporcu yok.</Text></View>
           : sporcularim.map(a => {

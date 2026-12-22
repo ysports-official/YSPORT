@@ -80,3 +80,12 @@ Ne değişti:
 Kalan hatalar kişi düzeltmesinde: "Kaan smaç 104, yok o Poyraz" ve "Berk'inki 3,18 olacak". Onay ekranı şart.
 Sınır: iki yeni seti de aynı yapay zeka, benzer kalıplarla yazdı; gerçek antrenör notunda oran daha düşük çıkabilir.
 Eski düzeni ölçmek: `node scripts/gemma/olc.mjs zorson <model> --isaretsiz`.
+
+## Takım kaydı (antrenör ekranı, 22 Aralık 2026)
+
+- Kulüp paneli → "Takım sonuçlarını gir"; il temsilcisi paneli → "Test sonuçlarını gir". `HizliKayitScreen` aynı ekran, `onayTur` ile açılır.
+- Yapay zeka yok (`takimNotu.js`): isimler kadrodan, testler kurallarla tanınır. Not telefondan dışarı çıkmaz.
+- Aynı adlı iki sporcu, listede olmayan ad ya da adsız sonuç: satır "Kim? Seç" olur, seçilmeden kaydedilmez.
+- Ölçüm: eski 140 notta 139 (kod bunlara bakılarak ayarlandı); ilk kez görülen `takim_sinav.json` 29 / 30, hata düzeltildikten sonra 30 / 30. 170 notta yanlış kişiye yazılan sonuç yok. Notların hepsi uydurma.
+- Aynı `zorson` setinde Gemma 28 / 30, kurallar 30 / 30; ama kurallar bu set görülerek ayarlandı, doğrudan karşılaştırma değildir.
+- Kural: kurum yalnız kendi sporcusuna, yalnız elle girilmiş `saha_testi` yazar; sonradan değiştiremez. Sporcu silebilir, değiştiremez. **`firestore.rules` yayınlanmadan kaydetme çalışmaz.**

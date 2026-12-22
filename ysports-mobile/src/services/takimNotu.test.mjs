@@ -1,0 +1,31 @@
+// node src/services/takimNotu.test.mjs [yaz]   → "yaz" verilirse yanlış notları basar
+import assert from 'node:assert';
+import { readFileSync } from 'node:fs';
+import { takimNotuAyikla } from './takimNotu.js';
+import { takimSayfalari } from './testTablosu.js';
+const oku = (f) => JSON.parse(readFileSync(new URL('../../scripts/gemma/' + f, import.meta.url), 'utf8'));
+const yaz = (l) => l.filter((k) => k[1] !== 'tepki').map(([s, t, d]) => `${s ?? '?'}/${t}/${d}`).sort().join(' ');
+let dogru = 0, n = 0;
+for (const { liste, notlar } of [...Object.values(oku('notlar.json')), oku('takim_sinav.json')]) for (const x of notlar) {
+  const [not, bek] = x.slice(-2), bul = takimNotuAyikla(not, liste.map((ad) => ({ ad }))).map((k) => [k.sporcu?.ad, k.test, k.deger]);
+  n++; if (yaz(bul) === yaz(bek)) dogru++; else if (process.argv[2]) console.log('X', not, '| bulunan:', yaz(bul) || 'yok');
+  // En kötü hata: sonucu YANLIŞ kişiye yazmak. Kesin değilse boş kalmalı.
+  for (const [s, t, d] of bul) if (s) assert(bek.some((b) => b[0] === s && b[1] === t && b[2] === d), `yanlış kişi: ${not} → ${s} ${t} ${d}`);
+}
+assert(dogru >= 169, `${dogru}/${n}`);
+
+const l = ['Efe Aslan', 'Zehra Koçak', 'Emir Şimşek', 'Emir Çetin'].map((ad) => ({ ad }));
+const o = (s) => takimNotuAyikla(s, l).map((k) => `${k.sporcu?.ad ?? '?'}:${k.test}:${k.deger}${k.taraf === undefined ? '' : ':' + k.taraf}`).join(' ');
+for (const [a, b] of [
+  ['Efe tek bacak dikey sağ 22 sol 20', 'Efe Aslan:tek_bacak_dikey:22:sag Efe Aslan:tek_bacak_dikey:20:sol'],
+  ['Efe tek bacak dikey 22', 'Efe Aslan:tek_bacak_dikey:22:null'],
+  ['Efe dikey 48 Tolga 51', 'Efe Aslan:cmj:48 ?:cmj:51'],
+  ['Zehra gelmedi, Tolga dikey 51', '?:cmj:51'],
+  ['Efe dikey 48, tek ayak 180', 'Efe Aslan:cmj:48'],
+  ['', ''], ['Efe 41', ''],
+]) assert.equal(o(a), b, a);
+assert.deepEqual(takimNotuAyikla('Efe dikey 41', []).map((k) => k.sporcu), [null]);
+assert.deepEqual(takimNotuAyikla('Emir dikey 41, Tolga 44', l).map((k) => k.adaylar?.map((x) => x.ad)), [['Emir Şimşek', 'Emir Çetin'], undefined]);
+const s = takimSayfalari([{ ad: 'Efe', kayitlar: [{ test: 'cmj', deger: 41, createdAt: 1 }] }, { ad: 'Zehra', kayitlar: [] }]);
+assert.equal(s[1].satirlar.length, 1); assert.equal(s[1].satirlar[0][0], 'Efe'); assert.equal(s[1].basliklar.length, s[1].satirlar[0].length); assert.equal(s[1].genislik.length, s[1].basliklar.length);
+console.log('takimNotu ok', dogru, '/', n);

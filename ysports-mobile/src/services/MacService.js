@@ -5,7 +5,7 @@ import { macDogrula } from './macKurallari';
 
 const yol = (uid) => collection(db, 'sporcular', uid, 'performans');
 
-const onay = (tur) => ({ onaylayan: auth.currentUser?.uid || '', onayTur: tur, onayTarihi: serverTimestamp() });
+export const onay = (tur) => ({ onaylayan: auth.currentUser?.uid || '', onayTur: tur, onayTarihi: serverTimestamp() });
 
 /** @param onayTur 'kulup' | 'temsilci': kurum sporcusu adına sayıyorsa kayıt onaylı doğar. Yetkiyi firestore.rules denetler. */
 export async function macKaydet(uid, ham, dal, onayTur) {

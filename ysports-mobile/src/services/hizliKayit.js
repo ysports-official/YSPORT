@@ -44,8 +44,8 @@ export function sayilariCevir(yazi) {
   return cik.reduce((a, x) => (typeof x === 'string' ? (a ? a + ' ' : '') + x : a + x.son), '');
 }
 
-const sade = (s) => kucuk(s).replace(/[ışğüöç]/g, (c) => 'isguoc'['ışğüöç'.indexOf(c)]);
-const kelimeler = (s) => sade(s).replace(/['’]\S*/g, '').split(/[^\p{L}]+/u).filter(Boolean);
+export const sade = (s) => kucuk(s).replace(/[ışğüöç]/g, (c) => 'isguoc'['ışğüöç'.indexOf(c)]);
+export const kelimeler = (s) => sade(s).replace(/['’]\S*/g, '').split(/[^\p{L}]+/u).filter(Boolean);
 
 /** Modelin yazdığı adı listede arar. Notta geçmeyen soyadı sayılmaz; tek kişi çıkmazsa null. */
 export function sporcuBul(ad, not, liste) {
@@ -96,8 +96,8 @@ const TANI = [
   ['omuz_dis', 'omuz dis[a-z]*'], ['omuz_ic', 'omuz ic[a-z]*'], ['kalca_ice', 'kalca ic[a-z]*'], ['kalca_disa', 'kalca dis[a-z]*'],
   ['y_denge_kol', 'y denge[a-z]* kol'], ['y_denge', 'y denge[a-z]*'], ['diz_duvar', 'diz ?[-–]? ?duvar[a-z]*'], ['bilek_acisi', 'bilek aci[a-z]*'], ['hit_turn', 'hit[a-z &]*turn'],
 ].map(([id, d]) => [id, new RegExp(`(?<![a-z\\d.,:-])(?:${d})`, 'g')]);
-const DUZELTME = /(?<![a-z])(?:pardon|duzelt|yanlis|degil|hayir|yok|olacak)/;
-const SONUC = /(?<![\d:.,-])\d+(?:[.,]\d+)?(?![\d:-])(?! ?(?:kere|kez|tekrar|deneme|yas|numara|gun|hafta|mac))/g;
+export const DUZELTME = /(?<![a-z])(?:pardon|duzelt|yanlis|degil|hayir|yok|olacak)/;
+export const SONUC = /(?<![\d:.,-])\d+(?:[.,]\d+)?(?![\d:-])(?! ?(?:kere|kez|tekrar|deneme|yas|numara|gun|hafta|mac|kilo(?!m)|kg|dakika|dk|antrenman))/g;
 
 /** Elle yazılan sonuç bu test için olabilir mi? */
 export function araliktaMi(test, deger) {
@@ -107,7 +107,7 @@ export function araliktaMi(test, deger) {
 }
 
 // Sonuçtan sonra tanımadığımız bir ad ve sayı gelirse ("servis 142, tek ayak 180") o sayı önceki testin değildir.
-const DOLGU = /^(?:cm|sm|m|metre|santim[a-z]*|sn|saniye[a-z]*|km|sa|saat[a-z]*|kg|derece[a-z]*|puan|sag[a-z]*|sol[a-z]*|ve|da|de|sonra[a-z]*|once|ilk[a-z]*|ikinci[a-z]*|ucuncu[a-z]*|son[a-z]*|en|iyi[a-z]*|bir|daha|tekrar|deneme[a-z]*|bugun|dun|pardon|duzelt[a-z]*|yanlis|degil|hayir|yok|olacak)$/;
+export const DOLGU = /^(?:cm|sm|m|metre|santim[a-z]*|sn|saniye[a-z]*|km|sa|saat[a-z]*|kg|derece[a-z]*|puan|sag[a-z]*|sol[a-z]*|ve|da|de|sonra[a-z]*|once|ilk[a-z]*|ikinci[a-z]*|ucuncu[a-z]*|son[a-z]*|en|iyi[a-z]*|bir|daha|tekrar|deneme[a-z]*|bugun|dun|pardon|duzelt[a-z]*|yanlis|degil|hayir|yok|olacak)$/;
 const yabanciyiKes = (s) => {
   const sayilar = [...s.matchAll(/\d+(?:[.,:]\d+)*/g)];
   for (let i = 1; i < sayilar.length; i++) {
@@ -131,7 +131,7 @@ export function disaridaKalan(yazi, kayitlar) {
 }
 
 /** Sadeleştirilmiş nottaki test adları, yazılış sırasıyla: [{ test, bas, son }]. */
-function testleriBul(n, tani = TANI) {
+export function testleriBul(n, tani = TANI) {
   const bulunan = [];
   for (const [test, d] of tani) for (const m of n.matchAll(d)) {
     const bas = m.index, son = bas + m[0].length;

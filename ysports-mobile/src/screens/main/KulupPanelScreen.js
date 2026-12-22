@@ -308,6 +308,8 @@ export default function KulupPanelScreen({ navigation, route }) {
               </TouchableOpacity>
             ))
           }
+          {sporcular.length > 0 && <Btn label="Takım sonuçlarını gir" style={{ marginTop: 10 }}
+            onPress={() => navigation.navigate('HizliKayit', { onayTur: 'kulup', sporcular: sporcular.map((sp) => ({ id: sp.id, ad: sp.fullName || [sp.ad, sp.soyad].filter(Boolean).join(' ') || 'İsimsiz' })) })} />}
           <Btn label="+ Sporcu Ekle" onPress={() => setSporcuModal(true)} color={C.ikincil} style={{ marginTop: 10 }} />
         </Card>
 

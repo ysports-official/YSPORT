@@ -65,6 +65,26 @@ await dene('yabancı okuyamaz', false, () => getDoc(P('z', 'm1')));
 await dene('kulüp okur', true, () => getDoc(P('kA', 'm1')));
 await dene('sporcu onaylı kaydı silebilir (hesap silme)', true, () => deleteDoc(P('s1', 'm1')));
 await dene('sporcu diğer alt koleksiyona yazar', true, () => setDoc(doc(kim('s1'), 'sporcular/s1/izinler/a'), { x: 1 }));
+// Takım kaydı: kurum, kendi sporcusunun saha testini elle girer.
+const saha = (uid, id, tur, ek = {}, s = 's1') => () => setDoc(P(uid, id, s), { test: 'cmj', deger: 41, ek: [], yontem: 'elle', kaynak: 'saha_testi', createdAt: serverTimestamp(), ...(tur ? onay(uid, tur) : {}), ...ek });
+await dene('kulüp kendi sporcusuna saha testi yazar', true, saha('kA', 'st1', 'kulup'));
+await dene('taraflı test yazar', true, saha('kA', 'st2', 'kulup', { taraf: 'sol' }));
+await dene('temsilci kendi ilindekine yazar', true, saha('tS', 'st3', 'temsilci'));
+await dene('başka kulüp yazamaz', false, saha('kB', 'st4', 'kulup'));
+await dene('onaysız kulüp yazamaz', false, saha('kX', 'st5', 'kulup'));
+await dene('adı boş kulüp, kulüpsüz sporcuya yazamaz', false, saha('kBos', 'st6', 'kulup', {}, 's2'));
+await dene('başka ilin temsilcisi yazamaz', false, saha('tI', 'st7', 'temsilci'));
+await dene('kulüp onaysız biçimde yazamaz', false, saha('kA', 'st8', null));
+await dene('kulüp başkası adına onaylayamaz', false, saha('kA', 'st9', 'kulup', { onaylayan: 'kB' }));
+await dene('kulüp video ölçümü diye yazamaz', false, saha('kA', 'st10', 'kulup', { yontem: 'video' }));
+await dene('fazladan alan yazamaz', false, saha('kA', 'st11', 'kulup', { not: 'x' }));
+await dene('sayı yerine yazı yazamaz', false, saha('kA', 'st12', 'kulup', { deger: '41' }));
+await dene('geçmiş tarih yazamaz', false, saha('kA', 'st13', 'kulup', { createdAt: new Date(2020, 1, 1) }));
+await dene('kulüp yazdığı testi sonradan değiştiremez', false, () => updateDoc(P('kA', 'st1'), { deger: 60 }));
+await dene('sporcu kulübün yazdığını değiştiremez', false, () => updateDoc(P('s1', 'st1'), { deger: 60 }));
+await dene('sporcu kendini kulüp onaylı gösteremez', false, saha('s1', 'st14', 'kulup'));
+await dene('sporcu kendi saha testini yazar', true, saha('s1', 'st15', null));
+await dene('sporcu kulübün yazdığını silebilir', true, () => deleteDoc(P('s1', 'st2')));
 await dene('sporcu performans altına gizli yol açamaz', false, () => setDoc(doc(kim('s1'), 'sporcular/s1/performans/k1/x/y'), { x: 1 }));
 
 // ── Sponsorluk: teklif → yanıt → yatırım onayı → duyuru ──

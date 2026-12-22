@@ -168,6 +168,16 @@ service cloud.firestore {
                           && request.resource.data.keys().hasOnly(['sporAdi', 'sure', 'cekim', 'olaylar', 'kaynak', 'createdAt', 'onaylayan', 'onayTur', 'onayTarihi'])
                           && request.resource.data.olaylar is list && request.resource.data.olaylar.size() <= 1000
                           && request.resource.data.createdAt == request.time
+                          && onayGecerli(uid))
+                      // Antrenörün takım notundan elle girdiği saha testi (yalnız kendi sporcusu).
+                      || (request.resource.data.get('kaynak', '') == 'saha_testi'
+                          && request.resource.data.keys().hasOnly(['test', 'deger', 'ek', 'yontem', 'taraf', 'kaynak', 'createdAt', 'onaylayan', 'onayTur', 'onayTarihi'])
+                          && request.resource.data.test is string && request.resource.data.test.size() <= 40
+                          && request.resource.data.deger is number && request.resource.data.deger > 0 && request.resource.data.deger <= 2000
+                          && request.resource.data.ek is list && request.resource.data.ek.size() == 0
+                          && request.resource.data.yontem == 'elle'
+                          && request.resource.data.get('taraf', 'sag') in ['sag', 'sol']
+                          && request.resource.data.createdAt == request.time
                           && onayGecerli(uid));
         allow update: if (isSelf(uid) && !resource.data.keys().hasAny(onayAlanlari())
                           && !request.resource.data.keys().hasAny(onayAlanlari()))

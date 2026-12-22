@@ -19,3 +19,9 @@ export function testSayfalari(kayitlar) {
       satirlar: l.map((k) => [tarih(k), grubu[k.test], TESTLER[k.test].ad, TARAF[k.taraf] ?? '', k.deger, TESTLER[k.test].birim, k.belirsizlik ?? '', YONTEM[k.yontem] ?? '']) },
   ];
 }
+
+/** Takım: aynı iki sayfa, başında sporcu adıyla. liste: [{ ad, kayitlar }] */
+export function takimSayfalari(liste) {
+  const bos = testSayfalari([]), hepsi = liste.map((s) => [s.ad, testSayfalari(s.kayitlar)]);
+  return bos.map((b, i) => ({ ...b, genislik: [24, ...b.genislik], basliklar: ['Sporcu', ...b.basliklar], satirlar: hepsi.flatMap(([ad, sy]) => sy[i].satirlar.map((r) => [ad, ...r])) }));
+}
