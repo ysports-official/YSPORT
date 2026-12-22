@@ -5,14 +5,15 @@ import {
   StatusBar, ActivityIndicator, RefreshControl, Linking, Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { collectionGroup, collection, query, where, getDocs, limit, onSnapshot, doc, getDoc } from 'firebase/firestore';
+import { collectionGroup, collection, query, where, orderBy, getDocs, limit, onSnapshot, doc, getDoc } from 'firebase/firestore';
 import { WebView } from 'react-native-webview';
 import { akisHtml } from './akisHtml';
 import { Share } from 'react-native';
+import { aktiviteBildirimleri } from '../../services/bildirimKurallari';
 import { kaydedilenler, kaydetDegistir } from '../../services/sponsorKaydet';
 import { kartLinki } from '../../services/odemeKurallari';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { db } from '../../services/FirebaseConfig';
+import { auth, db } from '../../services/FirebaseConfig';
 import Ikon from '../../theme/Ikon';
 import SikayetSheet from '../../components/SikayetSheet';
 import { engellenenleriOku, engellileriEle } from '../../services/ModerasyonService';
@@ -76,13 +77,11 @@ export default function KesfetScreen({ navigation, route }) {
       const sonGorulen = Number(await AsyncStorage.getItem('kesfet_son_gorulen')) || 0;
       if (iptal) return;                  // ekran çoktan kapandı, dinleyici kurma
       unsub = onSnapshot(
-        query(collection(db, 'bildirimler'), where('tur', '==', 'yeni_video'), limit(50)),
+        query(collection(db, 'bildirimler'), orderBy('createdAt', 'desc'), limit(50)),
         snap => {
           const list = snap.docs
-            .map(d => ({ id: d.id, ...d.data() }))
-            .filter(b => (b.createdAt?.toDate?.()?.getTime() ?? 0) > sonGorulen)
-            .sort((a, b) => (b.createdAt?.toDate?.() ?? 0) - (a.createdAt?.toDate?.() ?? 0));
-          setYeniler(list);
+            .map(d => ({ id: d.id, ...d.data() }));
+          setYeniler(aktiviteBildirimleri(list, { uid: auth.currentUser?.uid }).filter(b => b.ms > sonGorulen));
         },
         () => {},
       );
@@ -90,6 +89,10 @@ export default function KesfetScreen({ navigation, route }) {
     return () => { iptal = true; if (unsub) unsub(); };
   }, []);
 
+  const bildirimleriAc = () => {
+    setYeniler([]);   // ekran açılınca görülmüş sayılır
+    navigation.navigate('BanaOzel', { screen: 'Bildirimler', initial: false, params: { role } });
+  };
   const okunduIsaretle = async () => {
     await AsyncStorage.setItem('kesfet_son_gorulen', String(Date.now()));
     setYeniler([]);
@@ -193,17 +196,16 @@ export default function KesfetScreen({ navigation, route }) {
           ))}
         </View>
         <TouchableOpacity hitSlop={12} accessibilityLabel="Bildirimler"
-          onPress={() => navigation.navigate('BanaOzel', { screen: 'Bildirimler', initial: false, params: { role } })}>
+          onPress={bildirimleriAc}>
           <Ikon ad="bildirim" boyut={26} renkli={C.text} />
           {yeniler.length > 0 && <View style={s.zilRozet}><Text style={s.zilRozetYazi}>{Math.min(yeniler.length, 9)}</Text></View>}
         </TouchableOpacity>
       </View>
 
       {yeniler.length > 0 && (
-        <TouchableOpacity style={s.yeniSerit} onPress={okunduIsaretle} activeOpacity={0.85}>
+        <TouchableOpacity style={s.yeniSerit} onPress={yeniler[0].tur === 'sponsorluk' ? bildirimleriAc : okunduIsaretle} activeOpacity={0.85}>
           <Text style={s.yeniSeritText}>
-            {yeniler.length} yeni video
-            {yeniler[0]?.sporcuAdi ? ` · ${yeniler[0].sporcuAdi} paylaştı` : ''}
+            {yeniler.length > 1 ? `${yeniler.length} yeni bildirim · ` : ''}{yeniler[0].baslik}
           </Text>
           <Text style={s.yeniSeritAlt}>Görmek için dokun</Text>
         </TouchableOpacity>

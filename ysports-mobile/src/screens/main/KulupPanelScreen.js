@@ -196,11 +196,12 @@ export default function KulupPanelScreen({ navigation, route }) {
 
   // ── Sponsor teklifi ──
   const addSponsor = async () => {
-    const { sponsorAdi, miktar, sporDali } = yeniSponsor;
+    const { sponsorAdi, miktar, sporDali, athleteId } = yeniSponsor;
     if (!sponsorAdi.trim()) { Alert.alert('Hata', 'Sponsor adı zorunlu'); return; }
     try {
     await addDoc(collection(db(), 'sponsorTeklifleri'), {
-      sponsorAdi, miktar, sporDali,
+      sponsorAdi: sponsorAdi.trim(), miktar, sporDali,
+      ...(athleteId ? { athleteId } : {}),   // sporcunun bildirimlerine düşer
       kulup: kulup.kulupAdi,
       kulupUid: uid,
       createdAt: serverTimestamp(),
@@ -409,6 +410,20 @@ export default function KulupPanelScreen({ navigation, route }) {
         <Input value={yeniSponsor.sponsorAdi} onChangeText={v => setYeniSponsor(p=>({...p,sponsorAdi:v}))} placeholder="Sponsor Adı"     style={s.mInput} />
         <Input value={yeniSponsor.miktar}     onChangeText={v => setYeniSponsor(p=>({...p,miktar:v}))}     placeholder="Teklif Miktarı ₺" style={s.mInput} keyboardType="numeric" />
         <Input value={yeniSponsor.sporDali}   onChangeText={v => setYeniSponsor(p=>({...p,sporDali:v}))}   placeholder="Spor Dalı"        style={s.mInput} />
+        <Text style={{ color: C.sec, fontSize: 13, marginBottom: 6 }}>Kimin için? Seçtiğin sporcuya bildirim gider, yanıtı kendisi verir.</Text>
+        <ScrollView style={{ maxHeight: 170, marginBottom: 10 }} nestedScrollEnabled keyboardShouldPersistTaps="handled">
+          {[{ id: undefined, fullName: 'Kulübün geneli' }, ...sporcular].map(sp => {
+            const secili = yeniSponsor.athleteId === sp.id;
+            return (
+              <TouchableOpacity key={sp.id || 'kulup'} style={{ paddingVertical: 11 }} accessibilityRole="radio" accessibilityState={{ selected: secili }}
+                onPress={() => setYeniSponsor(p => ({ ...p, athleteId: sp.id }))}>
+                <Text style={{ color: secili ? C.primary : C.white, fontSize: 15, fontWeight: secili ? '700' : '400' }}>
+                  {secili ? '● ' : '○ '}{sp.fullName || [sp.ad, sp.soyad].filter(Boolean).join(' ') || 'İsimsiz'}
+                </Text>
+              </TouchableOpacity>
+            );
+          })}
+        </ScrollView>
       </FormModal>
 
       {/* ── Haber Modal ── */}

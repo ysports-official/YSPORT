@@ -11,6 +11,7 @@ import {
   doc, updateDoc, getDoc, serverTimestamp,
 } from 'firebase/firestore';
 import { auth, db } from '../../services/FirebaseConfig';
+import { yatirimBekleyenler, yatirimGeldi } from '../../services/SponsorlukService';
 import { gezginAcikMi } from './PanelGezginiScreen';
 
 /**
@@ -40,6 +41,7 @@ export default function AdminPanelScreen({ navigation }) {
   const [loading, setLoading] = useState(true);
   // KURUM ONAYI — kulüp/federasyon/il temsilcisi hesapları kendini yetkilendiremez.
   const [kurumlar, setKurumlar] = useState([]);
+  const [yatirimlar, setYatirimlar] = useState([]);
   const [islem, setIslem] = useState(null);
 
   const uid = auth.currentUser?.uid;
@@ -77,6 +79,7 @@ export default function AdminPanelScreen({ navigation }) {
       bekleyenleriCek('videolar'),
       bekleyenleriCek('sosyalGonderiler'),
     ]);
+    yatirimBekleyenler().then(setYatirimlar).catch(e => console.warn('yatırımlar:', e.message));
     const KURUM_KOL = { ilTemsilcileri: 'İl Temsilcisi', kulupler: 'Kulüp', federasyonlar: 'Federasyon' };
     const k = await Promise.allSettled(Object.keys(KURUM_KOL).map(kol =>
       getDocs(query(collection(db, kol), where('onayli', '==', false), limit(50)))
@@ -171,6 +174,34 @@ export default function AdminPanelScreen({ navigation }) {
                 }}
               >
                 <Text style={[s.btnText, { color: renk.basari }]}>Onayla</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        ))}
+
+        <Text style={[s.sectionTitle, { marginTop: 28 }]}>SPONSOR YATIRIMI</Text>
+        <Text style={s.sectionSub}>
+          Sporcunun kabul ettiği teklifler. Paranın geldiğini belgeden kontrol etmeden onaylama;
+          sporcu izin verdiyse tüm kullanıcılara duyurulur (tutar yazılmaz).
+        </Text>
+        {yatirimlar.length === 0 ? (
+          <Text style={s.bos}>Yatırım bekleyen teklif yok.</Text>
+        ) : yatirimlar.map(t => (
+          <View key={t.id} style={s.kart}>
+            <Text style={s.kartBaslik}>{t.sporcuAdi || t.athleteId} · {t.sponsorAdi}</Text>
+            <Text style={s.kartMeta}>{[t.miktar, t.kulup, t.duyuruIzni ? 'duyurulacak' : 'sporcu duyuru istemedi'].filter(Boolean).join(' · ')}</Text>
+            <View style={s.butonlar}>
+              <TouchableOpacity style={[s.btn, { borderColor: C.ok }]} disabled={islem === t.id}
+                onPress={() => Alert.alert('Yatırım geldi mi?', t.duyuruIzni ? 'Onaylarsan tüm kullanıcılara duyurulur.' : 'Yalnız sporcuya bildirilir.', [
+                  { text: 'Vazgeç', style: 'cancel' },
+                  { text: 'Geldi, onayla', onPress: async () => {
+                    setIslem(t.id);
+                    try { await yatirimGeldi(t); setYatirimlar(l => l.filter(x => x.id !== t.id)); }
+                    catch (e) { Alert.alert('Onaylanamadı', e.message); }
+                    finally { setIslem(null); }
+                  } },
+                ])}>
+                <Text style={[s.btnText, { color: C.ok }]}>Yatırım geldi</Text>
               </TouchableOpacity>
             </View>
           </View>

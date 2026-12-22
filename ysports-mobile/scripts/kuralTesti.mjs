@@ -1,7 +1,7 @@
 // Firestore kural testi — YEREL emülatör, canlı veriye dokunmaz. Java 17+ gerekir.
 //   npx firebase-tools@13 emulators:exec --only firestore --project demo-ysports "node ysports-mobile/scripts/kuralTesti.mjs"
 import { initializeApp } from 'firebase/app';
-import { getFirestore, connectFirestoreEmulator, doc, setDoc, getDoc, updateDoc, deleteDoc, serverTimestamp, setLogLevel } from 'firebase/firestore';
+import { getFirestore, connectFirestoreEmulator, doc, setDoc, getDoc, updateDoc, deleteDoc, writeBatch, serverTimestamp, setLogLevel } from 'firebase/firestore';
 
 if (!process.env.FIRESTORE_EMULATOR_HOST) { console.error('Emülatör yok, durduruldu.'); process.exit(2); }
 setLogLevel('silent');
@@ -66,5 +66,45 @@ await dene('kulüp okur', true, () => getDoc(P('kA', 'm1')));
 await dene('sporcu onaylı kaydı silebilir (hesap silme)', true, () => deleteDoc(P('s1', 'm1')));
 await dene('sporcu diğer alt koleksiyona yazar', true, () => setDoc(doc(kim('s1'), 'sporcular/s1/izinler/a'), { x: 1 }));
 await dene('sporcu performans altına gizli yol açamaz', false, () => setDoc(doc(kim('s1'), 'sporcular/s1/performans/k1/x/y'), { x: 1 }));
+
+// ── Sponsorluk: teklif → yanıt → yatırım onayı → duyuru ──
+await kur('admins/ad', { x: 1 });
+await kur('users/y1', { role: 'sporcu', isMinor: false });
+await kur('users/c1', { role: 'sporcu', isMinor: true });
+const T = (uid, id) => doc(kim(uid), `sponsorTeklifleri/${id}`);
+const tek = (a) => ({ athleteId: a, sponsorAdi: 'ABC', miktar: '5000' });
+const duyur = (uid, id, s, ek = {}, onayla = true) => () => {
+  const b = writeBatch(kim(uid));
+  if (onayla) b.update(T(uid, id), { yatirimGeldi: true, yatirimTarihi: serverTimestamp() });
+  b.set(doc(kim(uid), `bildirimler/sponsorluk_${id}`), { tur: 'sponsorluk', sporcuUid: s, sporcuAdi: 'Ali', sponsorAdi: 'ABC', teklifId: id, createdAt: serverTimestamp(), ...ek });
+  return b.commit();
+};
+const yanit = (uid, id, durum, duyuruIzni) => () => updateDoc(T(uid, id), { durum, duyuruIzni, yanitTarihi: serverTimestamp() });
+for (const [id, a] of [['t1', 'y1'], ['t2', 'y1'], ['t3', 'c1']]) await dene(`kulüp teklif yazar ${id}`, true, () => setDoc(T('kA', id), tek(a)));
+await dene('kulüp kabul edilmiş teklif uyduramaz', false, () => setDoc(T('kA', 't9'), { ...tek('y1'), durum: 'kabul' }));
+await dene('kulüp sporcu yerine kabul edemez', false, yanit('kA', 't1', 'kabul', true));
+await dene('başka sporcu yanıtlayamaz', false, yanit('s1', 't1', 'kabul', true));
+await dene('18 yaş altı kabul edemez', false, yanit('c1', 't3', 'kabul', true));
+await dene('kabulden önce duyurulamaz', false, duyur('ad', 't1', 'y1'));
+await dene('sporcu kabul eder, duyuruya izin verir', true, yanit('y1', 't1', 'kabul', true));
+await dene('sporcu kabul eder, duyuru istemez', true, yanit('y1', 't2', 'kabul', false));
+await dene('sporcu yanıtını sonradan çeviremez', false, yanit('y1', 't1', 'red', false));
+await dene('kulüp kabul edilmiş teklifi değiştiremez', false, () => updateDoc(T('kA', 't1'), { sponsorAdi: 'X' }));
+await dene('sporcu parayı gelmiş gösteremez', false, () => updateDoc(T('y1', 't1'), { yatirimGeldi: true }));
+await dene('sporcu sponsorluk duyurusu uyduramaz', false, duyur('y1', 't1', 'y1', {}, false));
+await dene('kulüp sponsorluk duyuramaz', false, duyur('kA', 't1', 'y1', {}, false));
+await dene('yatırım onaysız duyurulamaz', false, duyur('ad', 't1', 'y1', {}, false));
+await dene('duyuruya tutar yazılamaz', false, duyur('ad', 't1', 'y1', { miktar: '5000' }));
+await dene('izin yoksa duyurulamaz', false, duyur('ad', 't2', 'y1'));
+await dene('yönetici onaylar ve duyurur', true, duyur('ad', 't1', 'y1'));
+await dene('yönetici duyurusuz onaylar', true, () => updateDoc(T('ad', 't2'), { yatirimGeldi: true, yatirimTarihi: serverTimestamp() }));
+await dene('herkes duyuruyu okur', true, () => getDoc(doc(kim('z'), 'bildirimler/sponsorluk_t1')));
+await dene('yabancı teklifi (tutarı) okuyamaz', false, () => getDoc(T('z', 't1')));
+await dene('yabancı duyuruyu silemez', false, () => deleteDoc(doc(kim('z'), 'bildirimler/sponsorluk_t1')));
+await dene('sporcu duyuru iznini geri alır', true, () => updateDoc(T('y1', 't1'), { duyuruIzni: false }));
+await dene('sporcu duyurusunu kaldırır', true, () => deleteDoc(doc(kim('y1'), 'bildirimler/sponsorluk_t1')));
+await dene('sporcu yeni video bildirimi yazar', true, () => setDoc(doc(kim('y1'), 'bildirimler/v1'), { tur: 'yeni_video', sporcuUid: 'y1' }));
+await kur('sporcular/y1', { visibility: 'restricted' });
+await dene('yönetici kapalı profili okuyamaz', false, () => getDoc(doc(kim('ad'), 'sporcular/y1')));
 console.log(`${n - kaldi}/${n} geçti`);
 process.exit(kaldi ? 1 : 0);

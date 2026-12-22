@@ -24,4 +24,11 @@ const D = [
 assert.deepStrictEqual(duyuruBildirimleri(D, { kulup: ' ışık  sk', il: 'izmir' }).map((x) => x.id), ['d-3', 'd-1']);
 assert.deepStrictEqual(duyuruBildirimleri(D, {}), [], 'kulübü ve ili boş sporcuya duyuru düşmez');
 assert.deepStrictEqual(duyuruBildirimleri([{ id: 6, kulupUid: 'q', kulup: '', metin: 'a' }], { kulup: '' }), []);
+// Sponsorluk: başkasına duyurulur, tutar sızmaz; sporcu kendi teklifini Hesabım'da görür
+const sp = aktiviteBildirimleri([{ id: 7, tur: 'sponsorluk', sporcuUid: 'x', sporcuAdi: 'Ali', sponsorAdi: 'ABC', miktar: '5000', ms: 2 }, { id: 8, tur: 'baska', sporcuUid: 'x' }], { uid: 'ben' });
+assert.deepStrictEqual(sp.map((x) => x.id), [7]);
+assert.ok(sp[0].baslik.includes('Ali sponsor desteği aldı') && !JSON.stringify(sp).includes('5000'));
+const tk = (t, isMinor) => sistemBildirimleri({ role: 'sporcu', user: { isMinor }, teklifler: [{ id: 1, sponsorAdi: 'ABC', ...t }] }).find((x) => x.id === 't-1');
+assert.equal(tk({}, false).onem, 'uyari');
+assert.ok(tk({}, true).alt.includes('velinle') && tk({ durum: 'kabul', yatirimGeldi: true }, false).alt.startsWith('Yalnız'));
 console.log('OK — bildirimKurallari');

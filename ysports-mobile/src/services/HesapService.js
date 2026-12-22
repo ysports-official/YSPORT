@@ -82,6 +82,10 @@ export async function hesabiSil(rol = 'sporcu', ilerleme = () => {}) {
   await altKoleksiyonuSil(['sporcular', uid, 'performans']);
   await altKoleksiyonuSil(['sporcular', uid, 'sosyalGonderiler']);
 
+  // Adını taşıyan duyurular (yeni video, sponsorluk)
+  const duyurular = await getDocs(query(collection(db, 'bildirimler'), where('sporcuUid', '==', uid)));
+  for (const d of duyurular.docs) await deleteDoc(d.ref);
+
   // ─ 2. Eşleşmeler ─
   // İki yönü de silinmeli: kullanıcı hem gözlemci hem hedef olabilir.
   // Hedef taraftaki kayıt sporcunun ADINI ve ŞEHRİNİ taşıyor; bırakılırsa

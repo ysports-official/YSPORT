@@ -5,7 +5,7 @@ import { sadelestir } from './aramaGecmisi.js';
  * Sunucuda kişiye özel bildirim kaydı yok (Cloud Functions yok); uydurma bildirim gösterilmez.
  * Her öğe: { id, ikon, baslik, alt, onem: 'uyari'|'bilgi'|'tamam', hedef: { ekran, params } }
  */
-export function sistemBildirimleri({ role, user = {}, sporcu = {}, videolar = [], belgeler = [] }) {
+export function sistemBildirimleri({ role, user = {}, sporcu = {}, videolar = [], belgeler = [], teklifler = [] }) {
   const l = [];
   if (user.isMinor !== false && role === 'sporcu') {
     const d = user.consentStatus;
@@ -21,6 +21,7 @@ export function sistemBildirimleri({ role, user = {}, sporcu = {}, videolar = []
       hedef: { ekran: 'SozlesmeImza', params: { anahtar: b.anahtar } } });
   }
   if (role === 'sporcu') {
+    for (const t of teklifler) l.push({ id: 't-' + t.id, ikon: 'sozlesme', teklif: t, ...teklifYazi(t, user.isMinor === false) });
     const eksik = [!(sporcu.fotoUrl || user.photoURL) && 'fotoğraf', !(sporcu.sporDali || user.sport) && 'branş',
       !(sporcu.sehir || user.city) && 'il', !sporcu.sporcuNotu && 'not'].filter(Boolean);
     if (eksik.length) l.push({ id: 'kart', ikon: 'sporcu', baslik: 'Sporcu kartın eksik', alt: `${eksik.join(', ')} ekle`, onem: 'bilgi',
@@ -37,11 +38,23 @@ export function sistemBildirimleri({ role, user = {}, sporcu = {}, videolar = []
   return l.sort((a, b) => sira[a.onem] - sira[b.onem]);
 }
 
-/** Aktivite: başkalarının yeni videoları; kendi videosu ve engellenenler çıkar. */
+function teklifYazi(t, yetiskin) {
+  const ad = t.sponsorAdi || 'Bir sponsor';
+  if (t.yatirimGeldi) return { baslik: `${ad} yatırımı geldi`, alt: t.duyuruIzni ? 'Diğer kullanıcılara duyuruldu' : 'Yalnız sen görüyorsun', onem: 'tamam' };
+  if (t.durum === 'kabul') return { baslik: `${ad} teklifini kabul ettin`, alt: 'Yatırım bekleniyor', onem: 'bilgi' };
+  if (t.durum === 'red') return { baslik: `${ad} teklifini reddettin`, alt: '', onem: 'bilgi' };
+  return { baslik: `${ad} sana sponsorluk teklif etti`, onem: 'uyari',
+    alt: [t.miktar && `Teklif: ${t.miktar} ₺`, yetiskin ? 'Yanıtlamak için dokun' : '18 yaşından küçükler için kulübün velinle görüşür'].filter(Boolean).join(' · ') };
+}
+
+/** Aktivite: başkalarının yeni videoları ve aldıkları sponsorluklar; kendi videosu ve engellenenler çıkar. */
 export function aktiviteBildirimleri(kayitlar = [], { uid, engelliler = [] } = {}) {
   return kayitlar
-    .filter((b) => b.tur === 'yeni_video' && b.sporcuUid !== uid && !engelliler.includes(b.sporcuUid))
-    .map((b) => ({ id: b.id, ikon: 'video', baslik: `${b.sporcuAdi || 'Bir sporcu'} yeni video paylaştı`, alt: b.videoBaslik || '',
+    .filter((b) => (b.tur === 'yeni_video' || b.tur === 'sponsorluk') && b.sporcuUid !== uid && !engelliler.includes(b.sporcuUid))
+    .map((b) => ({ id: b.id, tur: b.tur, sporcuAdi: b.sporcuAdi,
+      ...(b.tur === 'sponsorluk'
+        ? { ikon: 'sozlesme', onem: 'tamam', baslik: `${b.sporcuAdi || 'Bir sporcu'} sponsor desteği aldı`, alt: b.sponsorAdi ? `Sponsor: ${b.sponsorAdi}` : '' }
+        : { ikon: 'video', baslik: `${b.sporcuAdi || 'Bir sporcu'} yeni video paylaştı`, alt: b.videoBaslik || '' }),
       ms: b.createdAt?.toMillis?.() ?? b.ms ?? 0 }))
     .sort((a, b) => b.ms - a.ms);
 }
