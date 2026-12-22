@@ -12,7 +12,7 @@ for (const { liste, notlar } of [...Object.values(oku('notlar.json')), oku('taki
   // En kötü hata: sonucu YANLIŞ kişiye yazmak. Kesin değilse boş kalmalı.
   for (const [s, t, d] of bul) if (s) assert(bek.some((b) => b[0] === s && b[1] === t && b[2] === d), `yanlış kişi: ${not} → ${s} ${t} ${d}`);
 }
-assert(dogru >= 169, `${dogru}/${n}`);
+assert(dogru >= 229, `${dogru}/${n}`);
 
 const l = ['Efe Aslan', 'Zehra Koçak', 'Emir Şimşek', 'Emir Çetin'].map((ad) => ({ ad }));
 const o = (s) => takimNotuAyikla(s, l).map((k) => `${k.sporcu?.ad ?? '?'}:${k.test}:${k.deger}${k.taraf === undefined ? '' : ':' + k.taraf}`).join(' ');
@@ -24,6 +24,17 @@ for (const [a, b] of [
   ['Efe dikey 48, tek ayak 180', 'Efe Aslan:cmj:48'],
   ['', ''], ['Efe 41', ''],
 ]) assert.equal(o(a), b, a);
+// Birim kelimesiyle başlayan adlar sonucu kesmesin; satır, sıra numarası, eşittir ve iki nokta bozmasın.
+const l2 = ['Kerem Ak', 'Yasin Er', 'Güneş Su', 'Maciteli Oz'].map((ad) => ({ ad }));
+for (const [a, b] of [
+  ['dikey Yasin 41,5 Kerem 44,5 Güneş 36', 'Yasin Er:41.5 Kerem Ak:44.5 Güneş Su:36'],
+  ['dikey\nKerem 44,5\nYasin 41', 'Kerem Ak:44.5 Yasin Er:41'],
+  ['1) Kerem 44 2) Yasin 41 dikey', 'Kerem Ak:44 Yasin Er:41'],
+  ['dikey\n1. Kerem:44\n2- Yasin=41', 'Kerem Ak:44 Yasin Er:41'],
+  ['Kerem 3 kere denedi, dikey 44', 'Kerem Ak:44'],
+  ['Yasin 14 yaşında, dikey 41', 'Yasin Er:41'],
+  ['dikey Kerem 44, Yasin 41. Yasin iptal', 'Kerem Ak:44'],
+]) assert.equal(takimNotuAyikla(a, l2).map((k) => `${k.sporcu?.ad ?? '?'}:${k.deger}`).join(' '), b, a);
 assert.deepEqual(takimNotuAyikla('Efe dikey 41', []).map((k) => k.sporcu), [null]);
 assert.deepEqual(takimNotuAyikla('Emir dikey 41, Tolga 44', l).map((k) => k.adaylar?.map((x) => x.ad)), [['Emir Şimşek', 'Emir Çetin'], undefined]);
 const s = takimSayfalari([{ ad: 'Efe', kayitlar: [{ test: 'cmj', deger: 41, createdAt: 1 }] }, { ad: 'Zehra', kayitlar: [] }]);

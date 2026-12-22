@@ -89,3 +89,21 @@ Eski düzeni ölçmek: `node scripts/gemma/olc.mjs zorson <model> --isaretsiz`.
 - Ölçüm: eski 140 notta 139 (kod bunlara bakılarak ayarlandı); ilk kez görülen `takim_sinav.json` 29 / 30, hata düzeltildikten sonra 30 / 30. 170 notta yanlış kişiye yazılan sonuç yok. Notların hepsi uydurma.
 - Aynı `zorson` setinde Gemma 28 / 30, kurallar 30 / 30; ama kurallar bu set görülerek ayarlandı, doğrudan karşılaştırma değildir.
 - Kural: kurum yalnız kendi sporcusuna, yalnız elle girilmiş `saha_testi` yazar; sonradan değiştiremez. Sporcu silebilir, değiştiremez. **`firestore.rules` yayınlanmadan kaydetme çalışmaz.**
+
+## Üçüncü tur (23 Aralık 2026)
+
+Yeni 60 not, mesaj ve konuşma diliyle: `saha` (ayar yaparken bakıldı) ve `sahason` (saklı).
+
+| Set | Kurallar | Gemma, 2. tur | Gemma, 7 yeni örnekle |
+|---|---|---|---|
+| `saha` | ilk ölçüm 20 / 30, düzeltmeden sonra 30 / 30 | 22 / 30 | 26 / 30 (ayar seti) |
+| `sahason` (saklı) | **30 / 30** | 26 / 30 | 27 / 30 |
+| `zorson` | 30 / 30 | 28 / 30 (2. tur ölçümü) | 26 / 30 |
+
+- **Yeni örnekler geri alındı:** saklı iki sette toplam 54'ten 53'e indi, yani kazanç yok. Talimat ve örnekle gidilecek yol bitti; sonraki adım gerçek notlarla ağırlık eğitimidir.
+- **Yayındaki kurallarda hata bulundu ve düzeltildi:** birim kelimesiyle başlayan ad sonucu kesiyordu ("4,82 Kerem" → 4, çünkü "kere"). Yasin, Yasemin, Güneş de aynı durumdaydı.
+- Kurallara eklenenler: satır satır liste, "1)" sıra numarası, "Mert:44", "Mert=44", "karıştırdım o Yiğit'in", "48 yap", "sil", "ters yazdım", "geçen ay 41, bugün 45", "elifsu".
+- **Kural ile Gemma aynı tabloyu verdiğinde** 53 notun 53'ü doğruydu; Gemma'nın 7 hatasının hepsinde ikisi farklıydı (deneme modeliyle, `sahason` + `zorson`). Gemma en çok ikinci göz olarak işe yarar.
+- Kurallar bütün setlerde 229 / 230. Kalan not ("geçen ay 47, bugün 49") bilerek farklı: kayıt bugünün tarihiyle yazıldığı için eski sonuç alınmaz.
+- Sınır: notları da kuralları da aynı yapay zeka yazdı; saklı setin kalıpları ilk setinkine benziyor. 30 / 30, gerçek antrenör notunda aynı oranı göstermez.
+- Kuralları ölçmek: `node scripts/gemma/kural.mjs sahason`.

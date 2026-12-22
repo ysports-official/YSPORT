@@ -24,6 +24,10 @@ function kesir(k, i, tekHane) {
 
 /** "otuz metreyi dört elli iki koştu" → "30 metreyi 4,52 koştu". Rakamlara dokunmaz. */
 export function sayilariCevir(yazi) {
+  // Satırlar ayrı kalır; baştaki "1)" "2." sıra numarasıdır, sonuç değil.
+  return String(yazi).split(/\r?\n/).map((s) => satirCevir((s.includes('(') ? s : s.replace(/(^|\s)\d{1,2}\)(?=\s*\p{L})/gu, '$1')).replace(/^\s*\d{1,2}[.-]\s+(?=\p{L})/u, ''))).filter(Boolean).join('\n');
+}
+function satirCevir(yazi) {
   // "beş on beş çeviklik" test adıdır, 5,15 değil.
   const ham = String(yazi).replace(/(^|\s)beş on beş(?=\s+(?:çeviklik|test))/gi, '$15-10-5').split(/\s+/).filter(Boolean);
   // Noktalama sayıyı bitirir: "otuz, kırk" iki ayrı sayıdır.
@@ -47,11 +51,14 @@ export function sayilariCevir(yazi) {
 export const sade = (s) => kucuk(s).replace(/[ışğüöç]/g, (c) => 'isguoc'['ışğüöç'.indexOf(c)]);
 export const kelimeler = (s) => sade(s).replace(/['’]\S*/g, '').split(/[^\p{L}]+/u).filter(Boolean);
 
+/** Listedeki adın aranan kelimeleri; "Elif Su Demir" için bitişik "elifsu" da sayılır. */
+export const adlar = (ad) => { const k = kelimeler(ad); return k.length > 2 ? [...k, k.slice(0, -1).join('')] : k; };
+
 /** Modelin yazdığı adı listede arar. Notta geçmeyen soyadı sayılmaz; tek kişi çıkmazsa null. */
 export function sporcuBul(ad, not, liste) {
   const n = new Set(kelimeler(not)), a = kelimeler(ad).filter((x) => n.has(x));
   if (!a.length) return null;
-  const l = liste.filter((s) => { const t = kelimeler(s.ad); return a.every((x) => t.includes(x)); });
+  const l = liste.filter((s) => { const t = adlar(s.ad); return a.every((x) => t.includes(x)); });
   return l.length === 1 ? l[0] : null;
 }
 
@@ -59,7 +66,7 @@ const sayilar = (s) => (s.match(/\d+(?:[.,]\d+)?/g) ?? []).map((x) => Number(x.r
 
 /** Modelin çıkardığı kayıtları süzer. Notta olmayan sayı atılır; kişi belirsizse antrenör seçer. */
 export function kayitlariDenetle(kayitlar, not, liste) {
-  const s = sayilar(not), cik = [];
+  const s = (sade(not).match(SONUC) ?? []).map((x) => Number(x.replace(',', '.'))), cik = [];
   for (const k of Array.isArray(kayitlar) ? kayitlar : []) {
     if (!Object.hasOwn(TESTLER, k?.test) || !Number.isFinite(k.deger)) continue;
     const t = TESTLER[k.test], adet = s.filter((x) => x === k.deger).length;
@@ -95,9 +102,10 @@ const TANI = [
   ['servis_hizi', 'servis[a-z]*'], ['smac_hizi', 'smac[a-z]*'],
   ['omuz_dis', 'omuz dis[a-z]*'], ['omuz_ic', 'omuz ic[a-z]*'], ['kalca_ice', 'kalca ic[a-z]*'], ['kalca_disa', 'kalca dis[a-z]*'],
   ['y_denge_kol', 'y denge[a-z]* kol'], ['y_denge', 'y denge[a-z]*'], ['diz_duvar', 'diz ?[-–]? ?duvar[a-z]*'], ['bilek_acisi', 'bilek aci[a-z]*'], ['hit_turn', 'hit[a-z &]*turn'],
-].map(([id, d]) => [id, new RegExp(`(?<![a-z\\d.,:-])(?:${d})`, 'g')]);
-export const DUZELTME = /(?<![a-z])(?:pardon|duzelt|yanlis|degil|hayir|yok|olacak)/;
-export const SONUC = /(?<![\d:.,-])\d+(?:[.,]\d+)?(?![\d:-])(?! ?(?:kere|kez|tekrar|deneme|yas|numara|gun|hafta|mac|kilo(?!m)|kg|dakika|dk|antrenman))/g;
+].map(([id, d]) => [id, new RegExp(`(?<![a-z\\d])(?<!\\d[.,:-])(?:${d})`, 'g')]);
+export const DUZELTME = /(?<![a-z])(?:pardon|karistir|duzelt|yanlis|degil|hayir|yok|olacak)/;
+// Birim kelimeleri ekiyle birlikte tam aranır: "4,82 Kerem" içindeki "kere", "Yasin" içindeki "yas" birim değildir.
+export const SONUC = /(?<!\d)(?<!\d[:.,-])\d+(?:[.,]\d+)?(?![\d:-])(?![.,]\d)(?! ?(?:kere|kez|tekrar|set|deneme|yas|numara|gun|hafta|mac|kilo|kg|dakika|dk|antrenman)(?:l[aei]r)?(?:[dt][ae](?:ki)?|dir|dur|l[iu]k|l[iu]|s?inda(?:ki)?|[aei]|y[aei])?(?![a-z]))/g;
 
 /** Elle yazılan sonuç bu test için olabilir mi? */
 export function araliktaMi(test, deger) {
