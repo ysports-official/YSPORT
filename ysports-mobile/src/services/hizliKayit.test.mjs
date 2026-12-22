@@ -1,0 +1,33 @@
+import assert from 'node:assert';
+import { sayilariCevir as c, sporcuBul, kayitlariDenetle as d } from './hizliKayit.js';
+for (const [a, b] of [
+  ['elif otuz metreyi dört elli iki koştu', 'elif 30 metreyi 4,52 koştu'],
+  ['zeynep on metre bir doksan sekiz', 'zeynep 10 metre 1,98'],
+  ['servisi yüz kırk iki attı', 'servisi 142 attı'],
+  ['iki yüz altmış sekiz santim', '268 santim'],
+  ['yirmi metre üç virgül on bir', '20 metre 3,11'],
+  ['altı metre kırk attı', '6,40 attı'],
+  ['skuat otuz altı buçuk', 'skuat 36,5'],
+  ['otuz metre dört sıfır beş', '30 metre 4,05'],
+  ['on bir seksen beş', '11,85'],
+  ['kırk iki buçuk, yok kırk üç buçuk', '42,5, yok 43,5'],
+  ['otuz, kırk', '30, 40'],
+  ['Elif 30 metre 4,52', 'Elif 30 metre 4,52'],
+]) assert.equal(c(a), b);
+const l = ['Ahmet Demir', 'Ahmet Kaya', 'Elif Şahin', 'İrem Doğan'].map((ad, id) => ({ id, ad }));
+assert.equal(sporcuBul('Elif', "Elif'in 30 metresi 4,52", l).id, 2);
+assert.equal(sporcuBul('irem', 'irem blok 250', l).id, 3);
+assert.equal(sporcuBul('Elif Sahin', 'elif sahin 4,5', l).id, 2);
+assert.equal(sporcuBul('Ahmet', 'Ahmet 4,52', l), null, 'iki Ahmet varsa seçim antrenörün');
+assert.equal(sporcuBul('Ahmet Demir', 'Ahmet 4,52', l), null, 'model soyadı uydurursa kabul edilmez');
+assert.equal(sporcuBul('Ahmet Kaya', 'Ahmet Kaya 4,52', l).id, 1);
+assert.equal(sporcuBul('Burak', 'Burak 4,52', l), null);
+const k = (test, deger, sporcu = 'Elif') => [{ sporcu, test, deger }];
+assert.equal(d(k('sprint_30', 4.52), 'Elif 30 metre 4,52', l)[0].sporcu.id, 2);
+assert.equal(d(k('sprint_30', 4.25), 'Elif 30 metre 4,52', l).length, 0, 'notta olmayan sayı');
+assert.equal(d(k('sprint_30', 30), 'Elif 30 metrede iyiydi', l).length, 0, 'mesafe sonuç değildir');
+assert.equal(d(k('servis_hizi', 900), 'Elif servis 900', l).length, 0, 'aralık dışı');
+assert.equal(d(k('__proto__', 1), 'Elif 1', l).length, 0);
+assert.equal(d(null, 'x', l).length, 0);
+assert.equal(d(k('sprint_30', 4.52, 'Burak'), 'Burak 30 metre 4,52', l)[0].sporcu, null);
+console.log('hizliKayit ok');
