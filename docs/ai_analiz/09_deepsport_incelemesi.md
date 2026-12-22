@@ -24,8 +24,8 @@ Metin, görsel, puan formülü ve norm değerleri KOPYALANMAZ; yalnız fikir dü
 |---|---|---|
 | Fiziksel test | 138, çoğu deneme | 8 normlu test, elle giriş |
 | Sıçrama | 60 kare/sn, video | Yaklaşık, ±4 cm |
-| Sprint, çeviklik süresi | Kamera | Elle giriş |
-| Tepki testi | Ekran | Yok |
+| Sprint, çeviklik süresi | Kamera (otomatik) | Videoda kare işaretleyerek |
+| Tepki testi | Ekran | Ekran |
 | Branşa özel hareket tekniği | Az (tekme, hamle, hücum sıçraması) | 76 dal |
 | Maç analizi (olay sayma) | Sitede görülmedi | 76 dal |
 | Kulüp/temsilci onayı, sponsor | Sitede görülmedi | Var |
@@ -33,12 +33,12 @@ Metin, görsel, puan formülü ve norm değerleri KOPYALANMAZ; yalnız fikir dü
 | Toplu test günü, PDF rapor | Var | Yok |
 
 ## Önerilen sıra
-1. **Video kronometre:** ağır çekimde kalkış/iniş ya da start/bitiş karesini işaretle → sıçrama (uçuş süresi), 10–20 m
+1. (Yapıldı) **Video kronometre:** ağır çekimde kalkış/iniş ya da start/bitiş karesini işaretle → sıçrama (uçuş süresi), 10–20 m
    sprint, 5-10-5. Maç analizi sayfasındaki video oynatıcı kullanılır. Kalkış ve iniş karesini elle seçme yöntemi
    MyJump Lab'da 40 sporcuyla sınandı ([kaynak](https://dergipark.org.tr/tr/download/article-file/4427014)); bizim uygulamamız ayrıca sınanmalı.
 2. **Çekim öncesi yeşil kontrol listesi:** AI ölçümünde tüm vücut, mesafe, ışık, sabitlik.
 3. **Sonraki hedef ve yeniden test tarihi:** kendi son sonucuna göre.
-4. **Tepki testi:** ekranda; kamera gerekmez.
+4. (Yapıldı) **Tepki testi:** ekranda; kamera gerekmez.
 5. **Kulüp test günü:** listeden sporcu seç, sırayla ölç, onaylı kaydet; tek sayfa rapor.
 6. **Seans günlüğü:** 1–10 zorlanma (uyku/ağrı sağlık verisidir, hukuk onayı olmadan eklenmez).
 
@@ -60,3 +60,21 @@ Gruplama bizim değerlendirmemizdir; sayı testin bizde çalıştığı anlamın
 | 4. Ekran ve sesli tepki | 12 | Ekran tepki testi tek başına yapılabilir. Yöne göre koşu/kayma/hamle testleri için oku gösteren ikinci ekran ve video kronometre gerekir. |
 | 5. Sesli tempo | 3 | Yo-Yo IR2, 30-15 IFT, çocuk Yo-Yo. Ses kayıtlarının lisansına bakılmalı. |
 | Uzman ve hukuk onayı olmadan eklenmez | 10 | Postür skoru, diz içe kayması, sallanma, sarsıntı denge testi (mBESS), diz ağrısı, kürek kemiği hareketi, koşuda kalça düşmesi, Nordic ve Kopenhag. Sağlık verisine ya da sakatlık yorumuna giriyor; bazıları çocukta yapılmaz. |
+
+## Gelir modeli ve rekabet (22 Aralık 2026)
+- **Model:** ağırlık kuruma lisans (kulüp, okul, belediye, federasyon); ayrıca sporcuya Pro üyelik. Hesabı şirket açıyor,
+  sitede ve mağazada fiyat yok. Yetenek + Atletik birlikte alınınca %30 indirim yazıyor.
+- **Yatırım:** 2021'de 85 bin $ ([Webrazzi](https://webrazzi.com/2021/12/30/yapay-zeka-destekli-yerli-mobil-fitness-uygulamasi-deepsport/)),
+  sonra 3 milyon $ değerlemeyle 270 bin $ ([Swipeline](https://swipeline.co/yerli-mobil-fitness-uygulamasi-deepsport-270-bin-dolar-yatirim-aldi/)); TÜBİTAK desteği.
+- **Ciro:** yayınlanmış rakam bulunamadı.
+- **Ölçek işareti:** yeni mobil uygulama Play'de 100+ indirme, App Store'da 1 değerlendirme (kurum müşterileri web paneli kullanıyor olabilir).
+- **Kategori:** ölçüm tarafında doğrudan rakip. Onlar kuruma ölçüm yazılımı satıyor; bizim gelirimiz sponsorluk payı, müşterimiz sporcu ile sponsor.
+
+## Uygulama içi inceleme sınırı
+Huawei'de yalnız girişsiz ekranlar görüldü (rol seçimi, giriş, hesap açma bilgisi). Hesap yalnız kuruma açılıyor.
+[Kullanım şartları](https://deepathleticapp.com/tr/legal/kullanim-sartlari) tersine mühendisliği, ticari kullanımı ve içerik kopyalamayı
+yasaklıyor; uygulama çözülmedi, içeri girilmedi, girilmeyecek.
+
+## Bizde yapılan: Saha testi
+54 test: 26 videodan kare işaretleyerek, 27 elle, 1 ekranda tepki. Norm ve puan yok, SGD'ye girmez, her video sonucunda ölçüm payı yazar.
+Kare işaretleme 30/60/120/240 karelik, zamanı bilinen videolarla Chrome'da sınandı (işaretler tam karede). Gerçek sporcuyla ve referans cihazla sınanmadı.

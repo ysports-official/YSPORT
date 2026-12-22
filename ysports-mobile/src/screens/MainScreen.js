@@ -57,6 +57,7 @@ function HomeStack({ route }) {
         getComponent={() => require('./main/AIScreen').default}
       />
       <Stack.Screen name="MacAnalizi" getComponent={() => require('./main/MacAnaliziScreen').default} />
+      <Stack.Screen name="SahaTesti" getComponent={() => require('./main/SahaTestiScreen').default} />
       <Stack.Screen name="SporcuDashboard" component={SporcuDashboardScreen} />
       <Stack.Screen name="ProfileSettings" component={ProfileSettingsScreen} />
       <Stack.Screen name="ContractView"    component={ContractScreen}        />
@@ -102,6 +103,7 @@ function BanaOzelStack({ role, uid }) {
       <Stack.Screen name="MediaCenter"       component={MediaCenterScreen}       initialParams={p} />
       <Stack.Screen name="AICamera"          getComponent={() => require('./main/AIScreen').default} />
       <Stack.Screen name="MacAnalizi"        getComponent={() => require('./main/MacAnaliziScreen').default} />
+      <Stack.Screen name="SahaTesti"        getComponent={() => require('./main/SahaTestiScreen').default} />
       <Stack.Screen name="KulupPanel"        component={KulupPanelScreen}        initialParams={p} />
       <Stack.Screen name="FederasyonPanel"   component={FederasyonPanelScreen}   initialParams={p} />
       <Stack.Screen name="IlTemsilcisiPanel" component={IlTemsilcisiPanelScreen} initialParams={p} />
@@ -285,6 +287,7 @@ export default function MainScreen({ route }) {
       { ikon: 'video', baslik: 'Video yükle', alt: 'Branşından kısa performans videosu', onPress: () => artiGit('MediaCenter') },
       { ikon: 'ai', baslik: 'AI ile ölç', alt: 'Branşına özel hareket ölçümü', onPress: () => artiGit('AICamera') },
       { ikon: 'performans', baslik: 'Maç analizi', alt: 'Maçında şut, pas, atak say; oranını gör', onPress: () => artiGit('MacAnalizi') },
+      { ikon: 'performans', baslik: 'Saha testi', alt: 'Sprint, sıçrama, çeviklik, tepki süresi', onPress: () => artiGit('SahaTesti') },
     ]} />
     </>
   );
