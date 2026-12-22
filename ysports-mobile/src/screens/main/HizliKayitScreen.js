@@ -4,7 +4,7 @@ import { Alert, KeyboardAvoidingView, ScrollView, StyleSheet, Text, TextInput, T
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { auth } from '../../services/FirebaseConfig';
 import { testKaydet, testKayitlari } from '../../services/SahaTestService';
-import { notuAyikla } from '../../services/hizliKayit';
+import { disaridaKalan, notuAyikla } from '../../services/hizliKayit';
 import { kayitYap } from '../../services/sahaTestKurallari';
 import { testSayfalari } from '../../services/testTablosu';
 import { excelKaydet } from '../../services/ExcelService';
@@ -18,6 +18,7 @@ export default function HizliKayitScreen({ navigation }) {
   const uid = auth.currentUser?.uid || '';
   const [not, setNot] = useState('');
   const [satirlar, setSatirlar] = useState(null);   // null: henüz çevrilmedi
+  const [atlanan, setAtlanan] = useState([]);
   const [durum, setDurum] = useState('');
   const [mesgul, setMesgul] = useState(false);
   const [kayitlar, setKayitlar] = useState(null);   // null: okunuyor
@@ -27,7 +28,7 @@ export default function HizliKayitScreen({ navigation }) {
   const oku = () => { setOkunamadi(false); testKayitlari(uid).then(setKayitlar).catch((e) => { console.warn('Hızlı kayıt:', e.message); setOkunamadi(true); }); };
   useEffect(oku, [uid]);
 
-  const cevir = () => { Keyboard.dismiss(); setDurum(''); setSatirlar(notuAyikla(not).map((k, i) => ({ ...k, id: i }))); };
+  const cevir = () => { Keyboard.dismiss(); setDurum(''); const l = notuAyikla(not); setAtlanan(disaridaKalan(not, l)); setSatirlar(l.map((k, i) => ({ ...k, id: i }))); };
   const tarafSec = (id, taraf) => setSatirlar((l) => l.map((k) => (k.id === id ? { ...k, taraf } : k)));
   const sil = (id) => setSatirlar((l) => l.filter((k) => k.id !== id));
   const eksik = satirlar?.some((k) => k.taraf === null);
@@ -87,6 +88,7 @@ export default function HizliKayitScreen({ navigation }) {
                   <TouchableOpacity onPress={() => sil(k.id)} disabled={mesgul} hitSlop={12} accessibilityLabel={`${TESTLER[k.test].ad} satırını çıkar`}><Ikon ad="kapat" boyut={22} renkli={renk.metinSolgun} /></TouchableOpacity>
                 </View>
               ))}
+              {atlanan.length > 0 && <Text style={st.bilgi}>Tabloya girmeyen sayılar: {atlanan.join(' · ')}. Gerekliyse test adını düzeltip yeniden çevir.</Text>}
               {eksik && <Text style={st.bilgi}>Sağ ya da sol tarafı seç.</Text>}
               <TouchableOpacity style={[st.dugme, (eksik || mesgul) && st.kapali]} disabled={eksik || mesgul} onPress={kaydet}><Text style={st.dugmeYazi}>{mesgul ? 'Kaydediliyor…' : 'Kaydet'}</Text></TouchableOpacity>
             </>

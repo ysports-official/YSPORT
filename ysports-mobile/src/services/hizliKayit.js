@@ -104,6 +104,30 @@ export function araliktaMi(test, deger) {
   return Number.isFinite(deger) && deger >= az && deger <= cok;
 }
 
+// Sonuçtan sonra tanımadığımız bir ad ve sayı gelirse ("servis 142, tek ayak 180") o sayı önceki testin değildir.
+const DOLGU = /^(?:cm|sm|m|metre|santim[a-z]*|sn|saniye[a-z]*|km|sa|saat[a-z]*|kg|derece[a-z]*|puan|sag[a-z]*|sol[a-z]*|ve|da|de|sonra[a-z]*|once|ilk[a-z]*|ikinci[a-z]*|ucuncu[a-z]*|son[a-z]*|en|iyi[a-z]*|bir|daha|tekrar|deneme[a-z]*|bugun|dun|pardon|duzelt[a-z]*|yanlis|degil|hayir|yok|olacak)$/;
+const yabanciyiKes = (s) => {
+  const sayilar = [...s.matchAll(/\d+(?:[.,:]\d+)*/g)];
+  for (let i = 1; i < sayilar.length; i++) {
+    const bas = sayilar[i - 1].index + sayilar[i - 1][0].length;
+    const ara = s.slice(bas, sayilar[i].index);
+    if (!DUZELTME.test(ara + s.slice(sayilar[i].index)) && (ara.match(/[a-z]+/g) ?? []).some((k) => !DOLGU.test(k))) return s.slice(0, bas);
+  }
+  return s;
+};
+
+/** Nottaki, tabloya girmeyen sayılar; ekranda söylenir ki sessizce kaybolmasın. */
+export function disaridaKalan(yazi, kayitlar) {
+  let n = sade(sayilariCevir(yazi));
+  for (const [, d] of TANI) n = n.replace(d, (x) => ' '.repeat(x.length));
+  const kalan = kayitlar.map((k) => k.deger);
+  return (n.match(/\d+(?:[.,]\d+)?/g) ?? []).filter((x) => {
+    const i = kalan.indexOf(Number(x.replace(',', '.')));
+    if (i >= 0) kalan.splice(i, 1);
+    return i < 0;
+  });
+}
+
 /** "30 metre 4,52, dikey 41" → [{ test, deger, birim, taraf }]. taraf gerekli ama yazılmamışsa null. */
 export function notuAyikla(yazi) {
   const n = sade(sayilariCevir(yazi)), bulunan = [];
@@ -119,7 +143,7 @@ export function notuAyikla(yazi) {
   });
   const cik = [];
   l.forEach((b, i) => {
-    const sonra = n.slice(b.son, l[i + 1]?.bas ?? n.length), once = i ? '' : n.slice(0, b.bas);
+    const sonra = yabanciyiKes(n.slice(b.son, l[i + 1]?.bas ?? n.length)), once = i ? '' : n.slice(0, b.bas);
     let s = sonra.match(SONUC) ?? [];
     if (!s.length && l.length === 1) s = once.match(SONUC) ?? [];
     if (DUZELTME.test(sonra)) s = s.slice(-1);

@@ -54,3 +54,9 @@ node scripts/gemma/olc.mjs son
 - Test ve sonucu kurallarla tanıma aynı 80 notta: 79 / 80 (kişi adı hariç; kalan bir not, bilerek kapalı tutulan tepki süresi).
 - Yani kısa notlar için Gemma gerekmiyor. Gemma'nın payı: birden çok sporcu, serbest cümle ve fotoğraf.
 - Antrenörün sporcusu adına yazması bugünkü `firestore.rules` ile kapalı (yalnız maç analizi açık).
+
+## Telefon denemesi (Huawei, 22 Aralık 2026)
+
+- "servis 142, tek ayak 180" notunda 180 de servis hızı sayılıyordu. Artık sonuçtan sonra tanınmayan bir ad gelirse sonraki sayı alınmaz.
+- Tabloya girmeyen sayılar ekranda yazılır.
+- Yapay zekasız tanıma tek kişi içindir: "servis Can 142 Buse 118" gibi 5 toplu notta yalnız ilk sonuç alınır. Yukarıdaki 79/80 bu değişiklikten öncedir.

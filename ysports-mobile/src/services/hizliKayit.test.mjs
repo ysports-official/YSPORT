@@ -45,11 +45,19 @@ for (const [a, b] of [
   ['5-10-5 5,03', 'pro_ceviklik:5.03'],
   ['yarın saat 18:30 30 metre testi', ''],
   ['smaç hızı 900', ''],
+  ['servis 142, tek ayak 180', 'servis_hizi:142'],
+  ['servis 142 tek ayak 180', 'servis_hizi:142'],
+  ['dikey 41 cm, sonra 43', 'cmj:41 cmj:43'],
+  ['30 metre 4,52 4,60 ve 4,48', 'sprint_30:4.52 sprint_30:4.6 sprint_30:4.48'],
 ]) assert.equal(ozet(a), b, a);
 // Üretimdeki gibi baştan sona: 80 uydurma notta test ve değer (kişi hariç). "tepki" bilerek kapalı.
 const { readFileSync } = await import('node:fs');
 const setler = JSON.parse(readFileSync(new URL('../../scripts/gemma/notlar.json', import.meta.url), 'utf8'));
+// Bir testte birkaç kişi: ekran tek kişinin kaydı, başkasının sonucu alınmaz; yalnız ilk sonuç gelir.
+const TOPLU = /^(30 metre: Mehmet|dikey sıçramada emre|servis hızları can|20 metre: Kerem|squat jump murat)/;
 for (const { notlar } of Object.values(setler)) for (const [, not, bek] of notlar) {
   const f = (l) => l.map(([t, d]) => t + d).sort().join(' ');
-  assert.equal(f(n(not).map((k) => [k.test, k.deger])), f(bek.filter((k) => k[1] !== 'tepki').map((k) => [k[1], k[2]])), not);
+  assert.equal(f(n(not).map((k) => [k.test, k.deger])), f((TOPLU.test(not) ? bek.slice(0, 1) : bek).filter((k) => k[1] !== 'tepki').map((k) => [k[1], k[2]])), not);
 }
+const { disaridaKalan: dk } = await import('./hizliKayit.js');
+for (const [a, b] of [['3090 metre 4,52, dikey 41, tek ayak 180', '3090 4,52 180'], ['30 metre 4,52, dikey 41', ''], ['5-10-5 5,03', ''], ['servis 900', '900']]) assert.equal(dk(a, n(a)).join(' '), b, a);
