@@ -78,7 +78,7 @@ export default function OnboardingScreen({ navigation, route }) {
 
   return (
     <SafeAreaView style={s.safe}>
-      <StatusBar barStyle="light-content" backgroundColor="#090b11" />
+      <StatusBar barStyle="light-content" backgroundColor={renk.zemin} />
 
       <ScrollView contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
 
@@ -97,7 +97,7 @@ export default function OnboardingScreen({ navigation, route }) {
           style={s.picker}
           onPress={() => setShowPicker(!showPicker)}
         >
-          <Text style={[s.pickerText, !selectedSport && { color: '#2a3a5a' }]}>
+          <Text style={[s.pickerText, !selectedSport && { color: renk.metinSolgun }]}>
             {selectedSport ? <I name={sporIkonu(selectedSport)} size={16} color={renk.metin} /> : null}
             {selectedSport ? ' ' : ''}{selectedSport
               ? SPORTS.find(x => x.value === selectedSport)?.label || selectedSport
@@ -114,7 +114,7 @@ export default function OnboardingScreen({ navigation, route }) {
                 style={[s.dropdownItem, selectedSport === sp.value && s.dropdownItemActive]}
                 onPress={() => { setSelectedSport(sp.value); setShowPicker(false); setFieldValues({}); }}
               >
-                <Text style={[s.dropdownText, selectedSport === sp.value && { color: '#fff' }]}><I name={sporIkonu(sp.value)} size={16} color={selectedSport === sp.value ? renk.metin : renk.metinIkinci} /> {sp.label}</Text>
+                <Text style={[s.dropdownText, selectedSport === sp.value && { color: renk.metin }]}><I name={sporIkonu(sp.value)} size={16} color={selectedSport === sp.value ? renk.metin : renk.metinIkinci} /> {sp.label}</Text>
               </TouchableOpacity>
             ))}
           </View>
@@ -136,7 +136,7 @@ export default function OnboardingScreen({ navigation, route }) {
                   style={s.input}
                   value={fieldValues[field.id] || ''}
                   onChangeText={v => setField(field.id, v)}
-                  placeholderTextColor="#2a3a5a"
+                  placeholderTextColor={renk.metinSolgun}
                   placeholder="Giriniz..."
                 />
               </View>
@@ -144,7 +144,7 @@ export default function OnboardingScreen({ navigation, route }) {
 
             <TouchableOpacity style={s.submitBtn} onPress={complete} disabled={saving}>
               {saving
-                ? <ActivityIndicator color="#fff" />
+                ? <ActivityIndicator color={renk.metin} />
                 : <Text style={s.submitBtnText}>Sisteme Giriş Yap</Text>}
             </TouchableOpacity>
           </View>
@@ -153,7 +153,7 @@ export default function OnboardingScreen({ navigation, route }) {
         {selectedSport !== '' && fields.length === 0 && (
           <TouchableOpacity style={s.submitBtn} onPress={complete} disabled={saving}>
             {saving
-              ? <ActivityIndicator color="#fff" />
+              ? <ActivityIndicator color={renk.metin} />
               : <Text style={s.submitBtnText}>Sisteme Giriş Yap</Text>}
           </TouchableOpacity>
         )}
@@ -164,34 +164,34 @@ export default function OnboardingScreen({ navigation, route }) {
 }
 
 const s = StyleSheet.create({
-  safe:           { flex: 1, backgroundColor: '#090b11' },
+  safe:           { flex: 1, backgroundColor: renk.zemin },
   scroll:         { padding: 16, paddingBottom: 60 },
 
   hero:           { alignItems: 'center', paddingVertical: 24 },
   heroEmoji:      { marginBottom: 12 },
-  heroTitle:      { color: '#fff', fontSize: 22, fontWeight: '800', marginBottom: 6 },
-  heroSub:        { color: '#8ba8d4', fontSize: 11, textAlign: 'center', lineHeight: 16, paddingHorizontal: 16 },
+  heroTitle:      { color: renk.metin, fontSize: 22, fontWeight: '800', marginBottom: 6 },
+  heroSub:        { color: renk.metinIkinci, fontSize: 11, textAlign: 'center', lineHeight: 16, paddingHorizontal: 16 },
 
-  fieldLabel:     { color: '#8ba8d4', fontSize: 10, fontWeight: '700', textTransform: 'uppercase', marginBottom: 8 },
+  fieldLabel:     { color: renk.metinIkinci, fontSize: 10, fontWeight: '700', textTransform: 'uppercase', marginBottom: 8 },
 
-  picker:         { backgroundColor: '#161d2e', borderRadius: 14, padding: 14, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', borderWidth: 1, borderColor: '#1e2d4a', marginBottom: 2 },
-  pickerText:     { color: '#fff', fontSize: 14 },
-  pickerArrow:    { color: '#8ba8d4', fontSize: 12 },
+  picker:         { backgroundColor: renk.yuzey, borderRadius: 14, padding: 14, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', borderWidth: 1, borderColor: renk.cizgi, marginBottom: 2 },
+  pickerText:     { color: renk.metin, fontSize: 14 },
+  pickerArrow:    { color: renk.metinIkinci, fontSize: 12 },
 
-  dropdown:       { backgroundColor: '#161d2e', borderRadius: 14, borderWidth: 1, borderColor: '#1e2d4a', marginBottom: 16, overflow: 'hidden' },
+  dropdown:       { backgroundColor: renk.yuzey, borderRadius: 14, borderWidth: 1, borderColor: renk.cizgi, marginBottom: 16, overflow: 'hidden' },
   dropdownItem:   { padding: 14, borderBottomWidth: 1, borderBottomColor: 'rgba(255,255,255,0.04)' },
-  dropdownItemActive: { backgroundColor: '#1a4fff22' },
-  dropdownText:   { color: '#8ba8d4', fontSize: 14 },
+  dropdownItemActive: { backgroundColor: renk.vurguSis },
+  dropdownText:   { color: renk.metinIkinci, fontSize: 14 },
 
-  dynamicSection: { backgroundColor: 'rgba(255,255,255,0.02)', borderRadius: 16, padding: 16, borderWidth: 1, borderColor: '#1e2d4a', marginTop: 12 },
+  dynamicSection: { backgroundColor: 'rgba(255,255,255,0.02)', borderRadius: 16, padding: 16, borderWidth: 1, borderColor: renk.cizgi, marginTop: 12 },
   dynamicHeader:  { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 16 },
-  dividerLine:    { flex: 1, height: 1, backgroundColor: '#1e2d4a' },
-  dynamicTitle:   { color: '#1a4fff', fontSize: 10, fontWeight: '800', letterSpacing: 1 },
+  dividerLine:    { flex: 1, height: 1, backgroundColor: renk.yuzey2 },
+  dynamicTitle:   { color: renk.vurgu, fontSize: 10, fontWeight: '800', letterSpacing: 1 },
 
   fieldWrap:      {},
-  fieldLabel2:    { color: '#8ba8d4', fontSize: 10, fontWeight: '700', textTransform: 'uppercase', marginBottom: 6 },
-  input:          { backgroundColor: '#0d1117', borderRadius: 12, padding: 14, color: '#fff', fontSize: 13, borderWidth: 1, borderColor: '#1e2d4a' },
+  fieldLabel2:    { color: renk.metinIkinci, fontSize: 10, fontWeight: '700', textTransform: 'uppercase', marginBottom: 6 },
+  input:          { backgroundColor: renk.zemin, borderRadius: 12, padding: 14, color: renk.metin, fontSize: 13, borderWidth: 1, borderColor: renk.cizgi },
 
-  submitBtn:      { backgroundColor: '#1a4fff', borderRadius: 14, paddingVertical: 16, alignItems: 'center', marginTop: 24 },
-  submitBtnText:  { color: '#fff', fontSize: 15, fontWeight: '800' },
+  submitBtn:      { backgroundColor: renk.vurgu, borderRadius: 14, paddingVertical: 16, alignItems: 'center', marginTop: 24 },
+  submitBtnText:  { color: renk.metin, fontSize: 15, fontWeight: '800' },
 });

@@ -10,12 +10,12 @@
  * visibility neyse video da onu alır (tek kaynak, ayrı yaş hesabı yapılmaz).
  */
 import * as ImagePicker from 'expo-image-picker';
-import { ref, uploadBytesResumable, getDownloadURL } from 'firebase/storage';
 import {
   collection, addDoc, getDoc, doc, query, orderBy, onSnapshot, serverTimestamp,
 } from 'firebase/firestore';
-import { storage, db } from './FirebaseConfig';
+import { db } from './FirebaseConfig';
 import { validateAsset, dosyaUzantisi, icerikTuru } from './videoRules';
+import { dosyaYukle } from './yerelDosya';
 
 /** Galeriden video seçtirir. İptal edilirse null döner. */
 export async function pickVideo() {
@@ -23,7 +23,7 @@ export async function pickVideo() {
   if (!perm.granted) throw new Error('Galeri izni verilmedi. Ayarlardan izin verin.');
 
   const res = await ImagePicker.launchImageLibraryAsync({
-    mediaTypes: ImagePicker.MediaTypeOptions.Videos,
+    mediaTypes: ['videos'],
     videoMaxDuration: 180,
     quality: 1,
   });
@@ -60,20 +60,7 @@ export async function uploadVideo(uid, asset, title, onProgress, yayinlayanAdi) 
   const ext  = dosyaUzantisi(asset.uri);
   const path = `videos/${uid}/${Date.now()}.${ext}`;
 
-  // RN'de dosyayı blob'a çevirmenin tek yolu fetch
-  const blob = await (await fetch(asset.uri)).blob();
-
-  const task = uploadBytesResumable(ref(storage, path), blob, { contentType: icerikTuru(ext) });
-  await new Promise((resolve, reject) => {
-    task.on('state_changed',
-      s => onProgress?.(Math.round((s.bytesTransferred / s.totalBytes) * 100)),
-      reject,
-      resolve,
-    );
-  });
-  blob.close?.();
-
-  const url = await getDownloadURL(task.snapshot.ref);
+  const url = await dosyaYukle(asset.uri, path, icerikTuru(ext), onProgress);
   const data = {
     title: title?.trim() || 'Taahhüt Videosu',
     url, path, visibility,

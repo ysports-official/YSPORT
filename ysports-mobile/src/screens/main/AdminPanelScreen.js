@@ -11,6 +11,7 @@ import {
   doc, updateDoc, getDoc, serverTimestamp,
 } from 'firebase/firestore';
 import { auth, db } from '../../services/FirebaseConfig';
+import { yatirimBekleyenler, yatirimGeldi } from '../../services/SponsorlukService';
 import { gezginAcikMi } from './PanelGezginiScreen';
 
 /**
@@ -23,9 +24,9 @@ import { gezginAcikMi } from './PanelGezginiScreen';
  */
 
 const C = {
-  bg: '#090b11', card: '#161d2e', bdr: '#1e2d4a',
-  text: '#fff', text2: '#8ba8d4', dim: '#4a6fa5',
-  ok: '#00b97a', red: '#e84545', accent: '#1a4fff',
+  bg: renk.zemin, card: renk.yuzey, bdr: renk.cizgi,
+  text: renk.metin, text2: renk.metinIkinci, dim: renk.metinSolgun,
+  ok: renk.basari, red: renk.hata, accent: renk.vurgu,
 };
 
 const fmtDate = ts => {
@@ -40,6 +41,7 @@ export default function AdminPanelScreen({ navigation }) {
   const [loading, setLoading] = useState(true);
   // KURUM ONAYI — kulüp/federasyon/il temsilcisi hesapları kendini yetkilendiremez.
   const [kurumlar, setKurumlar] = useState([]);
+  const [yatirimlar, setYatirimlar] = useState([]);
   const [islem, setIslem] = useState(null);
 
   const uid = auth.currentUser?.uid;
@@ -77,6 +79,7 @@ export default function AdminPanelScreen({ navigation }) {
       bekleyenleriCek('videolar'),
       bekleyenleriCek('sosyalGonderiler'),
     ]);
+    yatirimBekleyenler().then(setYatirimlar).catch(e => console.warn('yatırımlar:', e.message));
     const KURUM_KOL = { ilTemsilcileri: 'İl Temsilcisi', kulupler: 'Kulüp', federasyonlar: 'Federasyon' };
     const k = await Promise.allSettled(Object.keys(KURUM_KOL).map(kol =>
       getDocs(query(collection(db, kol), where('onayli', '==', false), limit(50)))
@@ -171,6 +174,34 @@ export default function AdminPanelScreen({ navigation }) {
                 }}
               >
                 <Text style={[s.btnText, { color: renk.basari }]}>Onayla</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        ))}
+
+        <Text style={[s.sectionTitle, { marginTop: 28 }]}>SPONSOR YATIRIMI</Text>
+        <Text style={s.sectionSub}>
+          Sporcunun kabul ettiği teklifler. Paranın geldiğini belgeden kontrol etmeden onaylama;
+          sporcu izin verdiyse tüm kullanıcılara duyurulur (tutar yazılmaz).
+        </Text>
+        {yatirimlar.length === 0 ? (
+          <Text style={s.bos}>Yatırım bekleyen teklif yok.</Text>
+        ) : yatirimlar.map(t => (
+          <View key={t.id} style={s.kart}>
+            <Text style={s.kartBaslik}>{t.sporcuAdi || t.athleteId} · {t.sponsorAdi}</Text>
+            <Text style={s.kartMeta}>{[t.miktar, t.kulup, t.duyuruIzni ? 'duyurulacak' : 'sporcu duyuru istemedi'].filter(Boolean).join(' · ')}</Text>
+            <View style={s.butonlar}>
+              <TouchableOpacity style={[s.btn, { borderColor: C.ok }]} disabled={islem === t.id}
+                onPress={() => Alert.alert('Yatırım geldi mi?', t.duyuruIzni ? 'Onaylarsan tüm kullanıcılara duyurulur.' : 'Yalnız sporcuya bildirilir.', [
+                  { text: 'Vazgeç', style: 'cancel' },
+                  { text: 'Geldi, onayla', onPress: async () => {
+                    setIslem(t.id);
+                    try { await yatirimGeldi(t); setYatirimlar(l => l.filter(x => x.id !== t.id)); }
+                    catch (e) { Alert.alert('Onaylanamadı', e.message); }
+                    finally { setIslem(null); }
+                  } },
+                ])}>
+                <Text style={[s.btnText, { color: C.ok }]}>Yatırım geldi</Text>
               </TouchableOpacity>
             </View>
           </View>
@@ -277,8 +308,8 @@ const s = StyleSheet.create({
   header:      { color: C.text, fontSize: 18, fontWeight: '800' },
   sub:         { color: C.dim, fontSize: 11 },
   scroll:      { padding: 16, paddingBottom: 40 },
-  gezginBtn:   { backgroundColor: '#1e2d4a', borderRadius: 10, paddingVertical: 12, alignItems: 'center', marginBottom: 16 },
-  gezginText:  { color: '#8ba8d4', fontSize: 12, fontWeight: '700' },
+  gezginBtn:   { backgroundColor: renk.yuzey2, borderRadius: 10, paddingVertical: 12, alignItems: 'center', marginBottom: 16 },
+  gezginText:  { color: renk.metinIkinci, fontSize: 12, fontWeight: '700' },
   sectionTitle:{ color: C.dim, fontSize: 10, fontWeight: '700', letterSpacing: 2, marginBottom: 6 },
   sectionSub:  { color: C.text2, fontSize: 11, lineHeight: 16, marginBottom: 14 },
   bos:         { color: C.dim, fontSize: 12, textAlign: 'center', marginVertical: 24 },

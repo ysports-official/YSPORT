@@ -119,7 +119,7 @@ export default function RegisterScreen({ navigation }) {
 
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar barStyle="light-content" backgroundColor="#090b11" />
+      <StatusBar barStyle="light-content" backgroundColor={renk.zemin} />
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
 
@@ -142,14 +142,14 @@ export default function RegisterScreen({ navigation }) {
           {step === 1 && (
             <View style={styles.section}>
               <View style={styles.row2}>
-                <Field style={{ flex: 1 }} label="Ad *"><TextInput style={styles.inp} placeholder="Adın" placeholderTextColor="#4a6fa5" value={ad} onChangeText={setAd} /></Field>
-                <Field style={{ flex: 1 }} label="Soyad *"><TextInput style={styles.inp} placeholder="Soyadın" placeholderTextColor="#4a6fa5" value={soyad} onChangeText={setSoyad} /></Field>
+                <Field style={{ flex: 1 }} label="Ad *"><TextInput style={styles.inp} placeholder="Adın" placeholderTextColor={renk.metinSolgun} value={ad} onChangeText={setAd} /></Field>
+                <Field style={{ flex: 1 }} label="Soyad *"><TextInput style={styles.inp} placeholder="Soyadın" placeholderTextColor={renk.metinSolgun} value={soyad} onChangeText={setSoyad} /></Field>
               </View>
               <Field label="Doğum tarihi * (gün / ay / yıl)">
                 <View style={styles.row2}>
-                  <TextInput style={[styles.inp, { flex: 1 }]} placeholder="Gün" placeholderTextColor="#4a6fa5" keyboardType="number-pad" maxLength={2} value={dogumGun} onChangeText={setDogumGun} />
-                  <TextInput style={[styles.inp, { flex: 1 }]} placeholder="Ay" placeholderTextColor="#4a6fa5" keyboardType="number-pad" maxLength={2} value={dogumAy} onChangeText={setDogumAy} />
-                  <TextInput style={[styles.inp, { flex: 1.5 }]} placeholder="Yıl" placeholderTextColor="#4a6fa5" keyboardType="number-pad" maxLength={4} value={dogumYili} onChangeText={setDogumYili} />
+                  <TextInput style={[styles.inp, { flex: 1 }]} placeholder="Gün" placeholderTextColor={renk.metinSolgun} keyboardType="number-pad" maxLength={2} value={dogumGun} onChangeText={setDogumGun} />
+                  <TextInput style={[styles.inp, { flex: 1 }]} placeholder="Ay" placeholderTextColor={renk.metinSolgun} keyboardType="number-pad" maxLength={2} value={dogumAy} onChangeText={setDogumAy} />
+                  <TextInput style={[styles.inp, { flex: 1.5 }]} placeholder="Yıl" placeholderTextColor={renk.metinSolgun} keyboardType="number-pad" maxLength={4} value={dogumYili} onChangeText={setDogumYili} />
                 </View>
               </Field>
               {yas !== null && yas < MIN_AGE && (
@@ -163,7 +163,7 @@ export default function RegisterScreen({ navigation }) {
                     Sponsor parası velinin hesabına yatar.
                   </Text>
                   <Field label="Veli e-postası *">
-                    <TextInput style={styles.inp} placeholder="veli@eposta.com" placeholderTextColor="#4a6fa5"
+                    <TextInput style={styles.inp} placeholder="veli@eposta.com" placeholderTextColor={renk.metinSolgun}
                       keyboardType="email-address" autoCapitalize="none" autoCorrect={false}
                       value={veliEposta} onChangeText={setVeliEposta} />
                   </Field>
@@ -171,13 +171,13 @@ export default function RegisterScreen({ navigation }) {
               )}
               <Field label="Cinsiyet"><ChipSelect options={['Erkek', 'Kadın']} value={cinsiyet} onChange={setCinsiyet} /></Field>
               <Field label="E-posta *">
-                <TextInput style={styles.inp} placeholder="ornek@eposta.com" placeholderTextColor="#4a6fa5"
+                <TextInput style={styles.inp} placeholder="ornek@eposta.com" placeholderTextColor={renk.metinSolgun}
                   keyboardType="email-address" autoCapitalize="none" autoCorrect={false}
                   value={email} onChangeText={setEmail} />
               </Field>
               <Field label="Şifre * (en az 6 karakter)">
                 <View style={styles.row2}>
-                  <TextInput style={[styles.inp, { flex: 1 }]} placeholder="En az 6 karakter" placeholderTextColor="#4a6fa5"
+                  <TextInput style={[styles.inp, { flex: 1 }]} placeholder="En az 6 karakter" placeholderTextColor={renk.metinSolgun}
                     secureTextEntry={!sifreGoster} autoCapitalize="none" value={sifre} onChangeText={setSifre} />
                   <TouchableOpacity style={[styles.chip, { justifyContent: 'center' }]} onPress={() => setSifreGoster(!sifreGoster)}>
                     <Text style={styles.chipText}>{sifreGoster ? 'Gizle' : 'Göster'}</Text>
@@ -196,7 +196,7 @@ export default function RegisterScreen({ navigation }) {
               <Field label="İlin *"><AraSec liste={ILLER} value={sehir} onChange={setSehir} ipucu="İl ara: Samsun, İzmir…" /></Field>
               <Field label="Kulübün">
                 {!kulupYok && (
-                  <TextInput style={styles.inp} placeholder="Kulüp adı" placeholderTextColor="#4a6fa5" value={kulup} onChangeText={setKulup} />
+                  <TextInput style={styles.inp} placeholder="Kulüp adı" placeholderTextColor={renk.metinSolgun} value={kulup} onChangeText={setKulup} />
                 )}
                 <TouchableOpacity style={styles.checkRow} onPress={() => setKulupYok(!kulupYok)}>
                   <View style={[styles.checkbox, kulupYok && styles.checkboxOn]}>{kulupYok && <I name="check" size={13} color={renk.metin} />}</View>
@@ -227,7 +227,7 @@ export default function RegisterScreen({ navigation }) {
                 <Text style={styles.checkLabel}><Text style={styles.belgeLink} onPress={() => setBelge(SOZLESMELER.sporcu)}>Sporcu Sözleşmesi</Text>'ni kabul ediyorum.</Text>
               </TouchableOpacity>
               {saving ? (
-                <View style={styles.centerBox}><ActivityIndicator color="#c9a227" size="large" /><Text style={styles.loadMsg}>Kaydediliyor...</Text></View>
+                <View style={styles.centerBox}><ActivityIndicator color={renk.uyari} size="large" /><Text style={styles.loadMsg}>Kaydediliyor...</Text></View>
               ) : (
                 <TouchableOpacity style={[styles.btn, { opacity: kvkkOnay && kosullarOnay ? 1 : 0.4 }]} disabled={!kvkkOnay || !kosullarOnay} onPress={handleComplete}>
                   <Text style={styles.btnText}>Kaydı Tamamla</Text>
@@ -265,7 +265,7 @@ function AraSec({ liste, value, onChange, ipucu }) {
   }
   return (
     <View style={{ gap: 8 }}>
-      <TextInput style={styles.inp} placeholder={ipucu} placeholderTextColor="#4a6fa5" value={q} onChangeText={setQ} />
+      <TextInput style={styles.inp} placeholder={ipucu} placeholderTextColor={renk.metinSolgun} value={q} onChangeText={setQ} />
       <View style={styles.chipRow}>
         {sonuc.map((x) => (
           <TouchableOpacity key={x} style={styles.chip} onPress={() => onChange(x)}>
@@ -303,48 +303,48 @@ function ChipSelect({ options, labels, value, onChange, vertical }) {
 }
 
 const styles = StyleSheet.create({
-  warnBox:    { color: '#e84545', fontSize: 13, backgroundColor: '#e845451a', borderRadius: 10, padding: 12, borderWidth: 1, borderColor: '#e8454540' },
-  minorBox:   { backgroundColor: '#1a4fff14', borderRadius: 12, padding: 14, borderWidth: 1, borderColor: '#1a4fff40', gap: 8 },
-  minorTitle: { color: '#7ca4ff', fontSize: 13, fontWeight: '800' },
-  minorText:  { color: '#8ba8d4', fontSize: 12, lineHeight: 18 },
-  container: { flex: 1, backgroundColor: '#090b11' },
+  warnBox:    { color: renk.hata, fontSize: 13, backgroundColor: renk.hataSis, borderRadius: 10, padding: 12, borderWidth: 1, borderColor: renk.hataSis },
+  minorBox:   { backgroundColor: renk.vurguSis, borderRadius: 12, padding: 14, borderWidth: 1, borderColor: renk.vurguSis, gap: 8 },
+  minorTitle: { color: renk.vurgu, fontSize: 13, fontWeight: '800' },
+  minorText:  { color: renk.metinIkinci, fontSize: 12, lineHeight: 18 },
+  container: { flex: 1, backgroundColor: renk.zemin },
   scroll:    { flexGrow: 1, padding: 20 },
   topRow:    { flexDirection: 'row', alignItems: 'center', marginBottom: 16 },
   backBtn:   { width: 40, height: 40, justifyContent: 'center' },
-  backArrow: { color: '#fff', fontSize: 32, fontWeight: '300' },
-  title:     { flex: 1, color: '#fff', fontSize: 17, fontWeight: '800', textAlign: 'center', marginRight: 40 },
-  stepBadge: { backgroundColor: 'rgba(74,63,255,.2)', borderWidth: 1, borderColor: 'rgba(74,63,255,.3)', borderRadius: 20, paddingHorizontal: 10, paddingVertical: 3 },
-  stepBadgeText: { color: '#a78bfa', fontSize: 10, fontWeight: '700' },
+  backArrow: { color: renk.metin, fontSize: 32, fontWeight: '300' },
+  title:     { flex: 1, color: renk.metin, fontSize: 17, fontWeight: '800', textAlign: 'center', marginRight: 40 },
+  stepBadge: { backgroundColor: renk.vurguSis, borderWidth: 1, borderColor: renk.vurguSis, borderRadius: 20, paddingHorizontal: 10, paddingVertical: 3 },
+  stepBadgeText: { color: renk.mor, fontSize: 10, fontWeight: '700' },
   tabs: { flexDirection: 'row', gap: 6, marginBottom: 20 },
-  tab:  { flex: 1, paddingVertical: 8, borderRadius: 10, backgroundColor: '#161d2e', alignItems: 'center' },
-  tabOn: { backgroundColor: '#1a4fff' },
-  tabDone: { backgroundColor: '#16324f' },
-  tabText: { color: '#4a6fa5', fontSize: 12, fontWeight: '700' },
-  tabTextOn: { color: '#fff' },
+  tab:  { flex: 1, paddingVertical: 8, borderRadius: 10, backgroundColor: renk.yuzey, alignItems: 'center' },
+  tabOn: { backgroundColor: renk.vurgu },
+  tabDone: { backgroundColor: renk.vurguSis },
+  tabText: { color: renk.metinSolgun, fontSize: 12, fontWeight: '700' },
+  tabTextOn: { color: renk.metin },
   section: { gap: 12 },
   row2: { flexDirection: 'row', gap: 10 },
-  label: { color: '#8ba8d4', fontSize: 13, fontWeight: '700', letterSpacing: 0.5 },
-  inp: { backgroundColor: '#161d2e', borderRadius: 12, paddingHorizontal: 16, paddingVertical: 14, color: '#fff', fontSize: 15, borderWidth: 1, borderColor: '#1e2d4a' },
+  label: { color: renk.metinIkinci, fontSize: 13, fontWeight: '700', letterSpacing: 0.5 },
+  inp: { backgroundColor: renk.yuzey, borderRadius: 12, paddingHorizontal: 16, paddingVertical: 14, color: renk.metin, fontSize: 15, borderWidth: 1, borderColor: renk.cizgi },
   chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   chipCol: { gap: 8 },
-  chip: { paddingHorizontal: 14, paddingVertical: 10, borderRadius: 10, backgroundColor: '#161d2e', borderWidth: 1, borderColor: '#1e2d4a' },
+  chip: { paddingHorizontal: 14, paddingVertical: 10, borderRadius: 10, backgroundColor: renk.yuzey, borderWidth: 1, borderColor: renk.cizgi },
   chipFull: { alignSelf: 'stretch' },
-  chipOn: { backgroundColor: '#1a4fff', borderColor: '#1a4fff' },
-  chipText: { color: '#8ba8d4', fontSize: 13, fontWeight: '600' },
-  chipTextOn: { color: '#fff' },
-  btn: { backgroundColor: '#1a4fff', borderRadius: 14, paddingVertical: 17, alignItems: 'center', marginTop: 8 },
-  btnText: { color: '#fff', fontSize: 16, fontWeight: '800' },
+  chipOn: { backgroundColor: renk.vurgu, borderColor: renk.vurgu },
+  chipText: { color: renk.metinIkinci, fontSize: 13, fontWeight: '600' },
+  chipTextOn: { color: renk.metin },
+  btn: { backgroundColor: renk.vurgu, borderRadius: 14, paddingVertical: 17, alignItems: 'center', marginTop: 8 },
+  btnText: { color: renk.metin, fontSize: 16, fontWeight: '800' },
   stepIcon: { fontSize: 36, textAlign: 'center', marginBottom: 8 },
-  stepTitle: { color: '#fff', fontSize: 15, fontWeight: '700', textAlign: 'center', marginBottom: 16 },
-  kvkkBox: { backgroundColor: 'rgba(74,63,255,.08)', borderWidth: 1, borderColor: 'rgba(74,63,255,.2)', borderRadius: 12, padding: 12, marginBottom: 12 },
-  kvkkText: { color: '#a78bfa', fontSize: 11, lineHeight: 18 },
+  stepTitle: { color: renk.metin, fontSize: 15, fontWeight: '700', textAlign: 'center', marginBottom: 16 },
+  kvkkBox: { backgroundColor: renk.yuzey, borderWidth: 1, borderColor: renk.vurguSis, borderRadius: 12, padding: 12, marginBottom: 12 },
+  kvkkText: { color: renk.mor, fontSize: 11, lineHeight: 18 },
   checkRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 12, minHeight: 44 },
   belgeLink: { color: renk.uyari, textDecorationLine: 'underline' },
-  checkbox: { width: 20, height: 20, borderRadius: 5, borderWidth: 1, borderColor: '#4a6fa5', justifyContent: 'center', alignItems: 'center', marginTop: 2 },
-  checkboxOn: { backgroundColor: '#1a4fff', borderColor: '#1a4fff' },
-  checkMark: { color: '#fff', fontSize: 13, fontWeight: '900' },
-  checkLabel: { flex: 1, color: '#c8d8ff', fontSize: 13, lineHeight: 20 },
+  checkbox: { width: 20, height: 20, borderRadius: 5, borderWidth: 1, borderColor: renk.metinSolgun, justifyContent: 'center', alignItems: 'center', marginTop: 2 },
+  checkboxOn: { backgroundColor: renk.vurgu, borderColor: renk.vurgu },
+  checkMark: { color: renk.metin, fontSize: 13, fontWeight: '900' },
+  checkLabel: { flex: 1, color: renk.metinIkinci, fontSize: 13, lineHeight: 20 },
   centerBox: { alignItems: 'center', gap: 12, paddingTop: 20 },
-  loadMsg: { color: '#fff', fontSize: 14 },
+  loadMsg: { color: renk.metin, fontSize: 14 },
   fotoKutu: { width: 160, height: 200, borderRadius: 14, backgroundColor: renk.yuzey, alignSelf: 'center', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
 });

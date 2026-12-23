@@ -1,12 +1,13 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createStackNavigator } from '@react-navigation/stack';
 // `Text` ve `Platform` kaldırıldı: sekme ikonları emoji metni olmaktan
 // çıkıp gerçek ikon bileşenine dönüşünce ikisi de kullanılmaz oldu.
-import { View, Alert } from 'react-native';
+import { View } from 'react-native';
+import EylemSayfasi from '../components/EylemSayfasi';
 import { renk } from '../theme';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Ikon from '../theme/Ikon';
+import Ikon, { IKONLAR } from '../theme/Ikon';
 
 import HomeScreen            from './main/HomeScreen';
 import MarketScreen, { PaketlerScreen } from './main/MarketScreen';
@@ -55,6 +56,9 @@ function HomeStack({ route }) {
         name="AICamera"
         getComponent={() => require('./main/AIScreen').default}
       />
+      <Stack.Screen name="MacAnalizi" getComponent={() => require('./main/MacAnaliziScreen').default} />
+      <Stack.Screen name="SahaTesti" getComponent={() => require('./main/SahaTestiScreen').default} />
+      <Stack.Screen name="HizliKayit" getComponent={() => require('./main/HizliKayitScreen').default} />
       <Stack.Screen name="SporcuDashboard" component={SporcuDashboardScreen} />
       <Stack.Screen name="ProfileSettings" component={ProfileSettingsScreen} />
       <Stack.Screen name="ContractView"    component={ContractScreen}        />
@@ -99,6 +103,9 @@ function BanaOzelStack({ role, uid }) {
       <Stack.Screen name="SporcuDashboard"   component={SporcuDashboardScreen}   initialParams={p} />
       <Stack.Screen name="MediaCenter"       component={MediaCenterScreen}       initialParams={p} />
       <Stack.Screen name="AICamera"          getComponent={() => require('./main/AIScreen').default} />
+      <Stack.Screen name="MacAnalizi"        getComponent={() => require('./main/MacAnaliziScreen').default} />
+      <Stack.Screen name="SahaTesti"        getComponent={() => require('./main/SahaTestiScreen').default} />
+      <Stack.Screen name="HizliKayit"        getComponent={() => require('./main/HizliKayitScreen').default} />
       <Stack.Screen name="KulupPanel"        component={KulupPanelScreen}        initialParams={p} />
       <Stack.Screen name="FederasyonPanel"   component={FederasyonPanelScreen}   initialParams={p} />
       <Stack.Screen name="IlTemsilcisiPanel" component={IlTemsilcisiPanelScreen} initialParams={p} />
@@ -120,7 +127,7 @@ function BanaOzelStack({ role, uid }) {
 function TabIcon({ ad, focused, color }) {
   return (
     <View style={{ alignItems: 'center', justifyContent: 'center' }}>
-      <Ikon ad={ad} boyut={focused ? 24 : 22} renkli={color} />
+      <Ikon ad={!focused && IKONLAR[`${ad}Bos`] ? `${ad}Bos` : ad} boyut={26} renkli={color} />
     </View>
   );
 }
@@ -151,9 +158,11 @@ export default function MainScreen({ route }) {
   const role = route?.params?.role || 'sporcu';
   const uid  = route?.params?.uid  || '';
   const insets = useSafeAreaInsets();
+  const [artiGit, setArtiGit] = useState(null);   // artı menüsü açıksa gidiş fonksiyonu
   const sekmeler = ROL_SEKMELERI[role] || ROL_SEKMELERI.sporcu;
 
   return (
+    <>
     <Tab.Navigator
       initialRouteName={sekmeler[0]}
       // Gizli sekmeler KAYITLI kalır (Ana Sayfa'daki kartlar onlara gider),
@@ -162,16 +171,16 @@ export default function MainScreen({ route }) {
         headerShown: false,
         ...(sekmeler.includes(r.name) ? {} : { tabBarButton: () => null, tabBarItemStyle: { display: 'none' } }),
         tabBarStyle: {
-          backgroundColor: '#0d1117',
-          borderTopColor: '#1e2d4a',
+          backgroundColor: renk.zemin,
+          borderTopColor: renk.cizgi,
           borderTopWidth: 1,
           paddingBottom: insets.bottom > 0 ? insets.bottom : 8,
           paddingTop: 8,
           height: 56 + (insets.bottom > 0 ? insets.bottom : 8),
         },
-        tabBarActiveTintColor: '#7c6fff',
-        tabBarInactiveTintColor: '#4a6fa5',
-        tabBarLabelStyle: { fontSize: 12, fontWeight: '700' },
+        tabBarActiveTintColor: renk.metin,
+        tabBarInactiveTintColor: renk.metinSolgun,
+        tabBarLabelStyle: { fontSize: 11, fontWeight: '600' },
       })}
     >
         <Tab.Screen
@@ -211,7 +220,7 @@ export default function MainScreen({ route }) {
           {() => (
             <Stack.Navigator screenOptions={{ headerShown: false }}>
               <Stack.Screen name="SportsList"  component={SportsScreen} />
-              <Stack.Screen name="SportDetail" component={SportDetailScreen} />
+              <Stack.Screen name="SportDetail" component={SportDetailScreen} initialParams={{ role }} />
               {/* Bu stack HomeStack'in kardeşi; navigate kardeş stack'e geçemediği
                   için performans girişi burada da kayıtlı olmak zorunda */}
               <Stack.Screen
@@ -234,15 +243,11 @@ export default function MainScreen({ route }) {
             ),
           }}
           listeners={({ navigation }) => ({
-            // Ekran açmaz; iki iş sunar. Ekranlar Bana Özel stack'inde (altında profil kalır).
+            // Ekran açmaz; üç iş sunar. Ekranlar Bana Özel stack'inde (altında profil kalır).
             tabPress: (e) => {
               e.preventDefault();
               const git = (ekran) => navigation.navigate('BanaOzel', { screen: ekran, initial: false, params: { role, uid } });
-              Alert.alert('Ne yapmak istersin?', undefined, [
-                { text: 'Vazgeç', style: 'cancel' },
-                { text: 'AI ile ölç', onPress: () => git('AICamera') },
-                { text: 'Video yükle', onPress: () => git('MediaCenter') },
-              ], { cancelable: true });
+              setArtiGit(() => git);
             },
           })}
         />
@@ -280,5 +285,13 @@ export default function MainScreen({ route }) {
           {() => <BanaOzelStack role={role} uid={uid} />}
         </Tab.Screen>
     </Tab.Navigator>
+    <EylemSayfasi acik={!!artiGit} baslik="Ne yapmak istersin?" onKapat={() => setArtiGit(null)} eylemler={[
+      { ikon: 'video', baslik: 'Video yükle', alt: 'Branşından kısa performans videosu', onPress: () => artiGit('MediaCenter') },
+      { ikon: 'ai', baslik: 'AI ile ölç', alt: 'Branşına özel hareket ölçümü', onPress: () => artiGit('AICamera') },
+      { ikon: 'performans', baslik: 'Maç analizi', alt: 'Maçında şut, pas, atak say; oranını gör', onPress: () => artiGit('MacAnalizi') },
+      { ikon: 'performans', baslik: 'Saha testi', alt: 'Sprint, sıçrama, çeviklik, tepki süresi', onPress: () => artiGit('SahaTesti') },
+      { ikon: 'performans', baslik: 'Hızlı kayıt', alt: 'Sonucunu yaz, tabloya dönsün; Excel\'e aktar', onPress: () => artiGit('HizliKayit') },
+    ]} />
+    </>
   );
 }

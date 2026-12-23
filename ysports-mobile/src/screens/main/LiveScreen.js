@@ -1,3 +1,4 @@
+import { renk } from '../../theme';
 import React, { useState, useEffect } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet, StatusBar, Animated, Alert, ActivityIndicator } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -21,7 +22,7 @@ import { db } from '../../services/FirebaseConfig';
  * onları sorguluyor olacaktı — hem yanlış veri hem de scoutların özel
  * eşleşme kayıtlarının herkese sorgulanması. Doğru koleksiyon: 'liveEvents'.
  */
-const SPORT_COLOR = ['#e84545', '#00b97a', '#1a4fff', '#8b2fff', '#c9a227'];
+const SPORT_COLOR = [renk.hata, renk.basari, renk.vurgu, renk.mor, renk.uyari];
 
 export default function LiveScreen() {
   const [events,   setEvents]   = useState([]);
@@ -84,13 +85,13 @@ export default function LiveScreen() {
   if (loading) {
     return (
       <SafeAreaView style={s.safe}>
-        <StatusBar barStyle="light-content" backgroundColor="#090b11" />
+        <StatusBar barStyle="light-content" backgroundColor={renk.zemin} />
         <View style={s.topbar}>
           <Animated.View style={[s.liveDot, { opacity: dot }]} />
           <Text style={s.title}>CANLI YAYINLAR</Text>
         </View>
         <View style={s.center}>
-          <ActivityIndicator color="#e84545" size="large" />
+          <ActivityIndicator color={renk.hata} size="large" />
           <Text style={s.loadingText}>Canlı veriler yükleniyor...</Text>
         </View>
       </SafeAreaView>
@@ -99,7 +100,7 @@ export default function LiveScreen() {
 
   return (
     <SafeAreaView style={s.safe}>
-      <StatusBar barStyle="light-content" backgroundColor="#090b11" />
+      <StatusBar barStyle="light-content" backgroundColor={renk.zemin} />
       <View style={s.topbar}>
         <Animated.View style={[s.liveDot, { opacity: dot }]} />
         <Text style={s.title}>CANLI YAYINLAR</Text>
@@ -124,20 +125,20 @@ export default function LiveScreen() {
 
         {err ? (
           <View style={s.emptyBox}>
-            <I name="alert-circle-outline" size={48} color="#4a6fa5" style={s.emptyIcon} />
+            <I name="alert-circle-outline" size={48} color={renk.metinSolgun} style={s.emptyIcon} />
             <Text style={s.emptyTitle}>Yüklenemedi</Text>
             <Text style={s.emptySub}>{err}</Text>
           </View>
         ) : events.length === 0 ? (
           <View style={s.emptyBox}>
-            <I name="access-point" size={48} color="#4a6fa5" style={s.emptyIcon} />
+            <I name="access-point" size={48} color={renk.metinSolgun} style={s.emptyIcon} />
             <Text style={s.emptyTitle}>Şu an aktif maç yok</Text>
             <Text style={s.emptySub}>Maç başladığında otomatik güncellenecek</Text>
           </View>
         ) : null}
 
         <View style={s.comingSoon}>
-          <I name="broadcast" size={32} color="#4a6fa5" style={s.csIcon} />
+          <I name="broadcast" size={32} color={renk.metinSolgun} style={s.csIcon} />
           <Text style={s.csTitle}>Canlı Yayın Geliyor</Text>
           <Text style={s.csSub}>Gerçek zamanlı maç akışı yakında aktif olacak</Text>
         </View>
@@ -149,7 +150,7 @@ export default function LiveScreen() {
 function EventCard({ event: e }) {
   return (
     <TouchableOpacity
-      style={[s.card, { borderColor: (e.color || '#4a6fa5') + '44' }]}
+      style={[s.card, { borderColor: (e.color || renk.metinSolgun) + '44' }]}
       activeOpacity={0.8}
       onPress={() => Alert.alert(
         `${e.home_team}  vs  ${e.away_team}`,
@@ -158,16 +159,16 @@ function EventCard({ event: e }) {
       )}
     >
       <View style={s.cardTop}>
-        <I name={sporIkonu(e.sport)} size={22} color={e.color || '#4a6fa5'} />
+        <I name={sporIkonu(e.sport)} size={22} color={e.color || renk.metinSolgun} />
         {e.status === 'live' ? (
           <View style={s.liveBadge}><Text style={s.liveBadgeText}>● CANLI</Text></View>
         ) : (
-          <Text style={[s.minText, { color: '#4a6fa5' }]}>{e.time_info}</Text>
+          <Text style={[s.minText, { color: renk.metinSolgun }]}>{e.time_info}</Text>
         )}
       </View>
       <View style={s.scoreRow}>
         <Text style={s.teamName}>{e.home_team}</Text>
-        <Text style={[s.score, { color: e.color || '#4a6fa5' }]}>{e.score}</Text>
+        <Text style={[s.score, { color: e.color || renk.metinSolgun }]}>{e.score}</Text>
         <Text style={s.teamName}>{e.away_team}</Text>
       </View>
       {e.status === 'live' && (
@@ -178,34 +179,34 @@ function EventCard({ event: e }) {
 }
 
 const s = StyleSheet.create({
-  safe:          { flex: 1, backgroundColor: '#090b11' },
+  safe:          { flex: 1, backgroundColor: renk.zemin },
   center:        { flex: 1, justifyContent: 'center', alignItems: 'center', gap: 12 },
-  loadingText:   { color: '#4a6fa5', fontSize: 13, marginTop: 8 },
-  topbar:        { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 20, paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: '#1e2d4a', gap: 8 },
-  liveDot:       { width: 10, height: 10, borderRadius: 5, backgroundColor: '#e84545' },
-  title:         { color: '#fff', fontSize: 16, fontWeight: '800', flex: 1 },
-  realtimeBadge: { backgroundColor: '#1a4fff22', paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8 },
-  realtimeText:  { color: '#1a4fff', fontSize: 9, fontWeight: '700' },
-  demoBadge:     { backgroundColor: '#c9a22733', paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8 },
-  demoText:      { color: '#c9a227', fontSize: 9, fontWeight: '700' },
-  liveCount:     { color: '#e84545', fontSize: 12, fontWeight: '700', backgroundColor: '#e8454522', paddingHorizontal: 10, paddingVertical: 4, borderRadius: 8 },
+  loadingText:   { color: renk.metinSolgun, fontSize: 13, marginTop: 8 },
+  topbar:        { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 20, paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: renk.cizgi, gap: 8 },
+  liveDot:       { width: 10, height: 10, borderRadius: 5, backgroundColor: renk.hata },
+  title:         { color: renk.metin, fontSize: 16, fontWeight: '800', flex: 1 },
+  realtimeBadge: { backgroundColor: renk.vurguSis, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8 },
+  realtimeText:  { color: renk.vurgu, fontSize: 9, fontWeight: '700' },
+  demoBadge:     { backgroundColor: renk.uyariSis, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8 },
+  demoText:      { color: renk.uyari, fontSize: 9, fontWeight: '700' },
+  liveCount:     { color: renk.hata, fontSize: 12, fontWeight: '700', backgroundColor: renk.hataSis, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 8 },
   scroll:        { padding: 16, paddingBottom: 40 },
-  sectionTitle:  { color: '#4a6fa5', fontSize: 10, fontWeight: '700', letterSpacing: 2, marginBottom: 12, marginTop: 8 },
-  card:          { backgroundColor: '#161d2e', borderRadius: 14, padding: 16, marginBottom: 10, borderWidth: 1 },
+  sectionTitle:  { color: renk.metinSolgun, fontSize: 10, fontWeight: '700', letterSpacing: 2, marginBottom: 12, marginTop: 8 },
+  card:          { backgroundColor: renk.yuzey, borderRadius: 14, padding: 16, marginBottom: 10, borderWidth: 1 },
   cardTop:       { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 },
   sportIcon:     { fontSize: 20 },
-  liveBadge:     { backgroundColor: '#e8454522', paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8 },
-  liveBadgeText: { color: '#e84545', fontSize: 10, fontWeight: '800' },
+  liveBadge:     { backgroundColor: renk.hataSis, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8 },
+  liveBadgeText: { color: renk.hata, fontSize: 10, fontWeight: '800' },
   scoreRow:      { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  teamName:      { color: '#fff', fontSize: 13, fontWeight: '700', flex: 1 },
+  teamName:      { color: renk.metin, fontSize: 13, fontWeight: '700', flex: 1 },
   score:         { fontSize: 20, fontWeight: '900', marginHorizontal: 12 },
-  minText:       { color: '#4a6fa5', fontSize: 12, fontWeight: '700' },
+  minText:       { color: renk.metinSolgun, fontSize: 12, fontWeight: '700' },
   emptyBox:      { alignItems: 'center', paddingTop: 60, paddingBottom: 20 },
   emptyIcon:     { fontSize: 48, marginBottom: 12 },
-  emptyTitle:    { color: '#fff', fontSize: 16, fontWeight: '700', marginBottom: 8 },
-  emptySub:      { color: '#4a6fa5', fontSize: 12, textAlign: 'center' },
+  emptyTitle:    { color: renk.metin, fontSize: 16, fontWeight: '700', marginBottom: 8 },
+  emptySub:      { color: renk.metinSolgun, fontSize: 12, textAlign: 'center' },
   comingSoon:    { alignItems: 'center', paddingTop: 20, paddingBottom: 20 },
   csIcon:        { fontSize: 32, marginBottom: 8 },
-  csTitle:       { color: '#2a3a5a', fontSize: 14, fontWeight: '700', marginBottom: 4 },
-  csSub:         { color: '#1e2d4a', fontSize: 11, textAlign: 'center' },
+  csTitle:       { color: renk.metinSolgun, fontSize: 14, fontWeight: '700', marginBottom: 4 },
+  csSub:         { color: renk.cizgi, fontSize: 11, textAlign: 'center' },
 });

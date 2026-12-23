@@ -14,9 +14,11 @@ import { doc, getDoc } from 'firebase/firestore';
 import { db, auth } from '../../services/FirebaseConfig';
 import { watchVideos } from '../../services/VideoService';
 import { kaydedilenler } from '../../services/sponsorKaydet';
+import { kartTamamlanma } from '../../services/kartKurallari';
 import { kartLinki } from '../../services/odemeKurallari';
 import { ROL_BOLUMLERI } from './BanaOzelScreen';
 import Ikon from '../../theme/Ikon';
+import { Halka } from '../../components/Grafik';
 import { renk } from '../../theme';
 
 const ROL_ADI = {
@@ -65,13 +67,13 @@ export default function ProfilScreen({ navigation, route }) {
     return sporcu ? watchVideos(uid, setVideolar, () => setVideolar([])) : undefined;
   }, [uid, role, sporcu]));
 
-  const ad = k.ad || u.fullName || '';
-  const altSatir = [k.sporDali || u.sport, k.sehir || u.city].filter(Boolean).join(' · ');
+  // Sporcu Kartım ile AYNI birleştirme ve hesap: iki ekranda iki ayrı yüzde olmasın.
+  const kk = { ...u, ...Object.fromEntries(Object.entries(k).filter(([, v]) => v !== null && v !== '')) };
+  const ad = [kk.ad, kk.soyad].filter(Boolean).join(' ') || kk.fullName || kk.displayName || '';
+  const altSatir = [kk.sporDali || kk.sport, kk.sehir || kk.city].filter(Boolean).join(' · ');
   const foto = k.fotoUrl || u.photoURL || null;
   const imzaSayisi = Object.keys(u.imzalar || {}).length;
-  const eksikler = [!foto && 'fotoğraf', !(k.sporDali || u.sport) && 'branş', !(k.sehir || u.city) && 'il',
-    !k.sporcuNotu && 'not', !videolar.length && 'video'].filter(Boolean);
-  const doluluk = Math.round(((5 - eksikler.length) / 5) * 100);
+  const { yuzde: doluluk, eksik: eksikler } = kartTamamlanma({ ...kk, videoVar: videolar.length > 0 });
 
   const git = (r) => {
     const params = { role, uid, ...(r.params || {}) };
@@ -121,7 +123,14 @@ export default function ProfilScreen({ navigation, route }) {
           {altSatir ? <Text style={st.alt}>{altSatir}</Text> : null}
           {k.sporcuNotu ? <Text style={st.not} numberOfLines={3}>{k.sporcuNotu}</Text> : null}
           {sporcu && eksikler.length > 0 && (
-            <Text style={st.eksik} onPress={duzenle}>Kartını tamamla: {eksikler.join(', ')} eksik</Text>
+            <TouchableOpacity style={st.eksik} onPress={duzenle}>
+              <Halka oran={doluluk / 100} boyut={40} kalinlik={4}><Text style={st.eksikYuzde}>{doluluk}</Text></Halka>
+              <View style={{ flex: 1 }}>
+                <Text style={st.ad}>Kartını tamamla</Text>
+                <Text style={st.alt} numberOfLines={2}>Eksik: {eksikler.join(', ')}</Text>
+              </View>
+              <Ikon ad="ileri" boyut={20} renkli={renk.metinSolgun} />
+            </TouchableOpacity>
           )}
         </View>
 
@@ -141,7 +150,7 @@ export default function ProfilScreen({ navigation, route }) {
 
         {sporcu && (
           <>
-            <View style={st.sekme}><Ikon ad="video" boyut={24} renkli={renk.metin} /></View>
+            <View style={st.sekme}><View style={st.sekmeIc}><Ikon ad="izgara" boyut={24} renkli={renk.metin} /></View></View>
             <View style={st.izgara}>
               <TouchableOpacity style={[st.kare, st.kareEkle]} onPress={() => navigation.navigate('MediaCenter', { role, uid })}>
                 <Ikon ad="ekle" boyut={34} renkli={renk.vurgu} />
@@ -171,7 +180,7 @@ const st = StyleSheet.create({
   ust: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 10 },
   ustAd: { color: renk.metin, fontSize: 22, fontWeight: '800', flex: 1, marginRight: 12 },
   bas: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingTop: 6 },
-  avatar: { width: 88, height: 88, borderRadius: 44, borderWidth: 2, borderColor: renk.vurgu },
+  avatar: { width: 88, height: 88, borderRadius: 44, borderWidth: 1, borderColor: renk.cizgi },
   avatarBos: { backgroundColor: renk.yuzey2, alignItems: 'center', justifyContent: 'center' },
   harf: { color: renk.metin, fontSize: 36, fontWeight: '800' },
   sayilar: { flex: 1, flexDirection: 'row', justifyContent: 'space-around', marginLeft: 12 },
@@ -180,21 +189,23 @@ const st = StyleSheet.create({
   sayiEtiket: { color: renk.metinIkinci, fontSize: 13, marginTop: 2 },
   bilgi: { paddingHorizontal: 16, paddingTop: 12 },
   ad: { color: renk.metin, fontSize: 16, fontWeight: '700' },
-  rozet: { color: renk.vurgu, fontSize: 13, fontWeight: '700', marginTop: 2 },
+  rozet: { color: renk.metinSolgun, fontSize: 14, marginTop: 2 },
   alt: { color: renk.metinIkinci, fontSize: 14, marginTop: 2 },
   not: { color: renk.metin, fontSize: 14, marginTop: 6, lineHeight: 20 },
-  eksik: { color: renk.uyari, fontSize: 13, marginTop: 8, fontWeight: '600' },
+  eksik: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: renk.yuzey, borderRadius: 12, padding: 12, marginTop: 12 },
+  eksikYuzde: { color: renk.metin, fontSize: 12, fontWeight: '800' },
   butonlar: { flexDirection: 'row', gap: 8, paddingHorizontal: 16, paddingTop: 14 },
-  buton: { flex: 1, backgroundColor: renk.yuzey, borderRadius: 10, paddingVertical: 9, alignItems: 'center' },
+  buton: { flex: 1, backgroundColor: renk.yuzey2, borderRadius: 10, paddingVertical: 9, alignItems: 'center' },
   butonYazi: { color: renk.metin, fontSize: 14, fontWeight: '700' },
   kisayollar: { paddingHorizontal: 12, paddingVertical: 16, gap: 8 },
   kisayol: { alignItems: 'center', width: KISAYOL },
   daire: { width: KISAYOL - 4, height: KISAYOL - 4, borderRadius: KISAYOL, borderWidth: 1.5, borderColor: renk.cizgi, backgroundColor: renk.yuzey, alignItems: 'center', justifyContent: 'center' },
   kisayolYazi: { color: renk.metin, fontSize: 11, marginTop: 6 },
-  sekme: { alignItems: 'center', paddingVertical: 10, borderTopWidth: 1, borderBottomWidth: 1, borderColor: renk.cizgi },
+  sekme: { alignItems: 'center', borderTopWidth: 1, borderColor: renk.cizgi },
+  sekmeIc: { paddingVertical: 10, paddingHorizontal: 32, borderBottomWidth: 2, borderBottomColor: renk.metin },
   izgara: { flexDirection: 'row', flexWrap: 'wrap', gap: 2, paddingTop: 2 },
   kare: { width: KARE, height: KARE, backgroundColor: renk.yuzey, alignItems: 'center', justifyContent: 'center' },
-  kareEkle: { backgroundColor: renk.vurguSis },
+  kareEkle: { backgroundColor: renk.yuzey2 },
   kareYazi: { color: renk.metinIkinci, fontSize: 11, marginTop: 6, paddingHorizontal: 6 },
   kareDurum: { position: 'absolute', top: 6, right: 6, color: renk.uyari, fontSize: 10, fontWeight: '700' },
   bos: { color: renk.metinSolgun, fontSize: 13, textAlign: 'center', padding: 24, lineHeight: 19 },

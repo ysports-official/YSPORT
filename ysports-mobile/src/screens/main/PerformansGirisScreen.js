@@ -23,9 +23,9 @@ import { collection as coll, getDocs, doc as fdoc, getDoc } from 'firebase/fires
 // SGD artık burada YAZILMIYOR: puanı il temsilcisi doğrular (SgdSync.sgdDogrula).
 
 const GUVEN_ETIKET = {
-  yuksek: { text: 'Doğrulanabilir veri',      color: '#00b97a' },
-  orta:   { text: 'Kısmen doğrulanabilir',    color: '#c9a227' },
-  dusuk:  { text: 'Sıralamada kullanılmaz',   color: '#e84545' },
+  yuksek: { text: 'Doğrulanabilir veri',      color: renk.basari },
+  orta:   { text: 'Kısmen doğrulanabilir',    color: renk.uyari },
+  dusuk:  { text: 'Sıralamada kullanılmaz',   color: renk.hata },
 };
 
 export default function PerformansGirisScreen({ navigation, route }) {
@@ -100,7 +100,7 @@ export default function PerformansGirisScreen({ navigation, route }) {
 
   return (
     <SafeAreaView style={s.safe}>
-      <StatusBar barStyle="light-content" backgroundColor="#090b11" />
+      <StatusBar barStyle="light-content" backgroundColor={renk.zemin} />
 
       <View style={s.topbar}>
         <TouchableOpacity onPress={() => navigation.goBack()} style={s.backBtn}>
@@ -133,17 +133,17 @@ export default function PerformansGirisScreen({ navigation, route }) {
 
         {gruplar.map(g => (
           <View key={g.baslik}>
-            <Text style={s.sectionTitle}>{g.baslik.toUpperCase()}</Text>
+            <Text style={s.sectionTitle}>{g.baslik}</Text>
             {g.alanlar.map(a => (
               <View key={a.key} style={s.field}>
                 <View style={s.labelRow}>
                   <Text style={s.label}>{a.label}</Text>
-                  <Text style={s.unit}>{a.birim}</Text>
+                  <Text style={s.unit}>{a.birim === 'metin' ? '' : a.birim}</Text>
                 </View>
                 <TextInput
                   style={s.input}
                   placeholder={a.birim === 'metin' ? '—' : '0'}
-                  placeholderTextColor="#2a3a5a"
+                  placeholderTextColor={renk.metinSolgun}
                   keyboardType={a.birim === 'metin' ? 'default' : 'decimal-pad'}
                   value={values[a.key] ?? ''}
                   onChangeText={v => set(a.key, v)}
@@ -158,7 +158,7 @@ export default function PerformansGirisScreen({ navigation, route }) {
         ))}
 
         <TouchableOpacity style={[s.saveBtn, saving && { opacity: 0.6 }]} disabled={saving} onPress={save}>
-          {saving ? <ActivityIndicator color="#fff" /> : <Text style={s.saveText}>Ölçümü Kaydet</Text>}
+          {saving ? <ActivityIndicator color={renk.metin} /> : <Text style={s.saveText}>Ölçümü Kaydet</Text>}
         </TouchableOpacity>
 
         <Text style={s.footer}>
@@ -171,35 +171,35 @@ export default function PerformansGirisScreen({ navigation, route }) {
 }
 
 const s = StyleSheet.create({
-  safe:        { flex: 1, backgroundColor: '#090b11' },
-  topbar:      { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: '#1e2d4a' },
+  safe:        { flex: 1, backgroundColor: renk.zemin },
+  topbar:      { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: renk.cizgi },
   backBtn:     { width: 36, height: 36, justifyContent: 'center' },
-  backText:    { color: '#fff', fontSize: 28, lineHeight: 32 },
-  title:       { color: '#fff', fontSize: 16, fontWeight: '800' },
+  backText:    { color: renk.metin, fontSize: 28, lineHeight: 32 },
+  title:       { color: renk.metin, fontSize: 16, fontWeight: '800' },
   scroll:      { padding: 16, paddingBottom: 60 },
-  empty:       { color: '#8ba8d4', fontSize: 13, textAlign: 'center', marginTop: 40 },
+  empty:       { color: renk.metinIkinci, fontSize: 13, textAlign: 'center', marginTop: 40 },
 
   badge:       { alignSelf: 'flex-start', borderWidth: 1, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 4, marginBottom: 6 },
   badgeText:   { fontSize: 10, fontWeight: '800' },
-  aileText:    { color: '#4a6fa5', fontSize: 11, lineHeight: 16, marginBottom: 14 },
+  aileText:    { color: renk.metinIkinci, fontSize: 13, lineHeight: 19, marginBottom: 14 },
 
   uyariBox:    { backgroundColor: 'rgba(232,69,69,0.08)', borderWidth: 1, borderColor: 'rgba(232,69,69,0.3)', borderRadius: 10, padding: 10, marginBottom: 12 },
-  uyariText:   { color: '#ff8b8b', fontSize: 11, lineHeight: 16 },
+  uyariText:   { color: renk.hata, fontSize: 13, lineHeight: 18 },
 
-  puanBox:     { backgroundColor: '#161d2e', borderRadius: 12, padding: 12, marginBottom: 16, borderWidth: 1, borderColor: '#1e2d4a' },
-  puanBaslik:  { color: '#4a6fa5', fontSize: 9, fontWeight: '700', letterSpacing: 1.5, marginBottom: 4 },
-  puanAd:      { color: '#a78bfa', fontSize: 12, fontWeight: '700' },
-  puanNot:     { color: '#8ba8d4', fontSize: 10, lineHeight: 15, marginTop: 4 },
+  puanBox:     { backgroundColor: renk.yuzey, borderRadius: 12, padding: 12, marginBottom: 16, borderWidth: 1, borderColor: renk.cizgi },
+  puanBaslik:  { color: renk.metinSolgun, fontSize: 12, fontWeight: '600', marginBottom: 4 },
+  puanAd:      { color: renk.metin, fontSize: 15, fontWeight: '700' },
+  puanNot:     { color: renk.metinIkinci, fontSize: 13, lineHeight: 18, marginTop: 4 },
 
-  sectionTitle:{ color: '#4a6fa5', fontSize: 10, fontWeight: '700', letterSpacing: 2, marginTop: 8, marginBottom: 10 },
+  sectionTitle:{ color: renk.metin, fontSize: 16, fontWeight: '800', marginTop: 8, marginBottom: 10 },
   field:       { marginBottom: 12 },
   labelRow:    { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 4 },
-  label:       { color: '#fff', fontSize: 12, fontWeight: '600' },
-  unit:        { color: '#4a6fa5', fontSize: 10 },
-  input:       { backgroundColor: '#0d1117', borderRadius: 10, paddingHorizontal: 12, paddingVertical: 10, color: '#fff', fontSize: 13, borderWidth: 1, borderColor: '#1e2d4a' },
-  hint:        { color: '#4a6fa5', fontSize: 9, marginTop: 3 },
+  label:       { color: renk.metin, fontSize: 14, fontWeight: '600' },
+  unit:        { color: renk.metinIkinci, fontSize: 13 },
+  input:       { backgroundColor: renk.yuzey2, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 10, color: renk.metin, fontSize: 16, borderWidth: 1, borderColor: renk.cizgi },
+  hint:        { color: renk.metinSolgun, fontSize: 12, marginTop: 4 },
 
-  saveBtn:     { backgroundColor: '#1a4fff', borderRadius: 14, paddingVertical: 16, alignItems: 'center', marginTop: 12 },
-  saveText:    { color: '#fff', fontSize: 14, fontWeight: '800' },
-  footer:      { color: '#4a6fa5', fontSize: 10, lineHeight: 15, textAlign: 'center', marginTop: 14 },
+  saveBtn:     { backgroundColor: renk.vurgu, borderRadius: 14, paddingVertical: 16, alignItems: 'center', marginTop: 12 },
+  saveText:    { color: renk.metin, fontSize: 14, fontWeight: '800' },
+  footer:      { color: renk.metinSolgun, fontSize: 12, lineHeight: 17, textAlign: 'center', marginTop: 14 },
 });

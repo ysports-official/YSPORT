@@ -1,3 +1,4 @@
+import { renk } from '../../theme';
 import { auth } from '../../services/FirebaseConfig';
 import React, { useState, useEffect, useCallback } from 'react';
 import {
@@ -8,19 +9,20 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   getFirestore, doc, getDoc, setDoc, collection,
-  addDoc, getDocs, query, where, orderBy, limit,
+  addDoc, getDocs, query, where,
   serverTimestamp,
 } from 'firebase/firestore';
 import { getApp } from 'firebase/app';
 import { MaterialCommunityIcons as I } from '@expo/vector-icons';
+import PanelBaslik, { OnayBekliyor } from '../../components/PanelBaslik';
 
 // ponytail: lazy getter — avoids module-level getApp() before Firebase init
 const db = () => getFirestore(getApp());
 
 const C = {
-  bg: '#090b11', card: '#161d2e', border: '#1e2d4a',
-  primary: '#1a4fff', purple: '#8b2fff', gold: '#c9a227',
-  green: '#00b97a', red: '#e84545', sec: '#4a6fa5', white: '#fff',
+  bg: renk.zemin, card: renk.yuzey, border: renk.cizgi,
+  primary: renk.vurgu, purple: renk.mor, gold: renk.uyari,
+  green: renk.basari, red: renk.hata, sec: renk.metinSolgun, white: renk.metin, ikincil: renk.yuzey2,
 };
 
 const DAYS = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
@@ -55,6 +57,7 @@ export default function KulupPanelScreen({ navigation, route }) {
   const [loading,  setLoading]  = useState(true);
   const [saving,   setSaving]   = useState(false);
   const [saved,    setSaved]    = useState(false);
+  const [onayli,   setOnayli]   = useState(true);
   const [editMode, setEditMode] = useState(false);
 
   // Kulüp bilgileri
@@ -79,13 +82,26 @@ export default function KulupPanelScreen({ navigation, route }) {
   const [yeniHaber,   setYeniHaber]   = useState({ baslik: '', icerik: '' });
 
   // ── Yükle ──
+  // Her bölüm AYRI denenir: onaysız kulüpte kurallar sporcu listesini reddeder;
+  // eskiden tek ret bütün yüklemeyi düşürüyor, panel sonsuza kadar dönüyordu.
   const loadAll = useCallback(async () => {
+    const dene = async (ad, is) => { try { await is(); } catch (e) { console.warn('KulupPanel', ad, e.message); } };
     await auth.authStateReady();
     const resolvedUid = auth.currentUser?.uid || uid;
     if (resolvedUid && resolvedUid !== uid) setUid(resolvedUid);
-    const kulupRef = doc(db(), 'kulupler', resolvedUid);
-    const snap = await getDoc(kulupRef);
-    const data = snap.exists() ? snap.data() : {};
+    if (!resolvedUid) { setLoading(false); return; }
+    let data = {};
+    try {
+      const snap = await getDoc(doc(db(), 'kulupler', resolvedUid));
+      data = snap.exists() ? snap.data() : {};
+    } catch (e) {
+      // Boş form gösterilirse kullanıcı kaydedip gerçek bilgisinin üstüne yazabilir.
+      console.warn('KulupPanel bilgi', e.message);
+      setLoading(false);
+      Alert.alert('Yüklenemedi', 'Kulüp bilgileri alınamadı. İnternetini kontrol edip paneli yeniden aç.');
+      return;
+    }
+    setOnayli(data.onayli === true);
     const base = {
       kulupAdi: data.kulupAdi || '',
       sehir: data.sehir || '',
@@ -99,37 +115,32 @@ export default function KulupPanelScreen({ navigation, route }) {
     const kulupAdi = base.kulupAdi;
 
     // Sporcular
-    if (kulupAdi) {
-      const sq = query(collection(db(), 'sporcular'), where('kulup', '==', kulupAdi));
-      const ss = await getDocs(sq);
+    if (kulupAdi && data.onayli === true) await dene('sporcular', async () => {
+      const ss = await getDocs(query(collection(db(), 'sporcular'), where('kulup', '==', kulupAdi)));
       setSporcular(ss.docs.map(d => ({ id: d.id, ...d.data() })));
-    }
+    });
 
     // Sponsorlar
-    const sponsorSnap = await getDocs(collection(db(), 'kulupler', resolvedUid, 'sponsorlar'));
-    setSponsorlar(sponsorSnap.docs.map(d => ({ id: d.id, ...d.data() })));
+    await dene('sponsorlar', async () => {
+      const sponsorSnap = await getDocs(collection(db(), 'kulupler', resolvedUid, 'sponsorlar'));
+      setSponsorlar(sponsorSnap.docs.map(d => ({ id: d.id, ...d.data() })));
+    });
 
-    // Haberler (son 3)
-    if (kulupAdi) {
-      const hq = query(
-        collection(db(), 'haberler'),
-        where('kulup', '==', kulupAdi),
-        orderBy('createdAt', 'desc'),
-        limit(3),
-      );
-      try {
-        const hs = await getDocs(hq);
-        setHaberler(hs.docs.map(d => ({ id: d.id, ...d.data() })));
-      } catch (_) {
-        // index yoksa sessiz geç
-      }
-    }
+    // Duyurular (son 3). `haberler` yalnız konsoldan yazılır (kural); kulübün
+    // yayını, onaylı kuruma açık olan `duyurular`a gider. Sıralama cihazda: dizin istemez.
+    await dene('duyurular', async () => {
+      const hs = await getDocs(query(collection(db(), 'duyurular'), where('kulupUid', '==', resolvedUid)));
+      setHaberler(hs.docs.map(d => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0)).slice(0, 3));
+    });
 
     // Takvim
-    const takSnap = await getDocs(collection(db(), 'kulupler', resolvedUid, 'takvim'));
-    const tak = {};
-    takSnap.docs.forEach(d => { tak[d.id] = d.data().saat || ''; });
-    setTakvim(tak);
+    await dene('takvim', async () => {
+      const takSnap = await getDocs(collection(db(), 'kulupler', resolvedUid, 'takvim'));
+      const tak = {};
+      takSnap.docs.forEach(d => { tak[d.id] = d.data().saat || ''; });
+      setTakvim(tak);
+    });
 
     setLoading(false);
   }, [uid]);
@@ -140,7 +151,13 @@ export default function KulupPanelScreen({ navigation, route }) {
   const saveKulup = async () => {
     if (!editKulup.kulupAdi.trim()) { Alert.alert('Hata', 'Kulüp adı zorunlu'); return; }
     setSaving(true);
-    await setDoc(doc(db(), 'kulupler', uid), editKulup, { merge: true });
+    try {
+      await setDoc(doc(db(), 'kulupler', uid), editKulup, { merge: true });
+    } catch (e) {
+      setSaving(false);
+      Alert.alert('Kaydedilemedi', 'Bilgiler kaydedilemedi. İnternetini kontrol edip tekrar dene.');
+      return;
+    }
     setKulup(editKulup);
     setEditMode(false);
     setSaving(false);
@@ -173,12 +190,18 @@ export default function KulupPanelScreen({ navigation, route }) {
     loadAll();
   };
 
+  const reddedildi = (e) => Alert.alert('Kaydedilemedi', e?.code === 'permission-denied'
+    ? 'Bu işlem için hesabının yönetici tarafından onaylanması gerekiyor.'
+    : 'İnternetini kontrol edip tekrar dene.');
+
   // ── Sponsor teklifi ──
   const addSponsor = async () => {
-    const { sponsorAdi, miktar, sporDali } = yeniSponsor;
+    const { sponsorAdi, miktar, sporDali, athleteId } = yeniSponsor;
     if (!sponsorAdi.trim()) { Alert.alert('Hata', 'Sponsor adı zorunlu'); return; }
+    try {
     await addDoc(collection(db(), 'sponsorTeklifleri'), {
-      sponsorAdi, miktar, sporDali,
+      sponsorAdi: sponsorAdi.trim(), miktar, sporDali,
+      ...(athleteId ? { athleteId } : {}),   // sporcunun bildirimlerine düşer
       kulup: kulup.kulupAdi,
       kulupUid: uid,
       createdAt: serverTimestamp(),
@@ -187,6 +210,7 @@ export default function KulupPanelScreen({ navigation, route }) {
     await addDoc(collection(db(), 'kulupler', uid, 'sponsorlar'), {
       sponsorAdi, miktar, sporDali, createdAt: serverTimestamp(),
     });
+    } catch (e) { reddedildi(e); return; }
     setYeniSponsor({ sponsorAdi: '', miktar: '', sporDali: '' });
     setSponsorModal(false);
     loadAll();
@@ -196,11 +220,12 @@ export default function KulupPanelScreen({ navigation, route }) {
   const addHaber = async () => {
     const { baslik, icerik } = yeniHaber;
     if (!baslik.trim() || !icerik.trim()) { Alert.alert('Hata', 'Başlık ve içerik zorunlu'); return; }
-    await addDoc(collection(db(), 'haberler'), {
-      baslik, icerik,
-      kulup: kulup.kulupAdi,
-      createdAt: serverTimestamp(),
-    });
+    try {
+      await addDoc(collection(db(), 'duyurular'), {
+        baslik, metin: icerik, kulup: kulup.kulupAdi, kulupUid: uid,
+        createdAt: serverTimestamp(),
+      });
+    } catch (e) { reddedildi(e); return; }
     setYeniHaber({ baslik: '', icerik: '' });
     setHaberModal(false);
     loadAll();
@@ -209,13 +234,15 @@ export default function KulupPanelScreen({ navigation, route }) {
   // ── Takvim kaydet ──
   const saveTakvim = async () => {
     setSaving(true);
-    await Promise.all(
-      DAYS.map(gun =>
-        setDoc(doc(db(), 'kulupler', uid, 'takvim', gun), { saat: takvim[gun] || '' }, { merge: true })
-      )
-    );
+    try {
+      await Promise.all(
+        DAYS.map(gun =>
+          setDoc(doc(db(), 'kulupler', uid, 'takvim', gun), { saat: takvim[gun] || '' }, { merge: true })
+        )
+      );
+      Alert.alert('Kaydedildi', 'Takvim kaydedildi');
+    } catch (e) { reddedildi(e); }
     setSaving(false);
-    Alert.alert('Kaydedildi', 'Takvim kaydedildi');
   };
 
   if (loading) {
@@ -230,7 +257,9 @@ export default function KulupPanelScreen({ navigation, route }) {
   return (
     <SafeAreaView style={s.root}>
       <StatusBar barStyle="light-content" backgroundColor={C.bg} />
+      <PanelBaslik baslik="Kulüp Paneli" navigation={navigation} />
       <ScrollView contentContainerStyle={s.scroll}>
+        {!onayli && <OnayBekliyor />}
 
         {/* ── 1. Header ── */}
         <Card style={s.headerCard}>
@@ -245,14 +274,14 @@ export default function KulupPanelScreen({ navigation, route }) {
               />
               <View style={s.row}>
                 <Btn label={saving ? '...' : 'Kaydet'} onPress={saveKulup} style={{ flex: 1, marginRight: 6 }} />
-                <Btn label="İptal" onPress={() => { setEditMode(false); setEditKulup(kulup); }} color={C.sec} style={{ flex: 1 }} />
+                <Btn label="İptal" onPress={() => { setEditMode(false); setEditKulup(kulup); }} color={C.ikincil} style={{ flex: 1 }} />
               </View>
             </>
           ) : (
             <>
               <Text style={s.kulupAdi}>{kulup.kulupAdi || 'Kulüp Adı Yok'}</Text>
               <Text style={s.kulupMeta}>{kulup.sehir}{kulup.sehir && kulup.kurulisYili ? ' · ' : ''}{kulup.kurulisYili ? `Kuruluş ${kulup.kurulisYili}` : ''}</Text>
-              <Btn label="Düzenle" onPress={() => setEditMode(true)} color={C.sec} style={s.editBtn} />
+              <Btn label="Düzenle" onPress={() => setEditMode(true)} color={C.ikincil} style={s.editBtn} />
             </>
           )}
           {saved && <Text style={s.savedMsg}><I name="check" size={14} color={C.green} /> Kaydedildi</Text>}
@@ -261,9 +290,9 @@ export default function KulupPanelScreen({ navigation, route }) {
         {/* ── 2. Özet İstatistikler ── */}
         <SectionTitle title="Özet" />
         <View style={s.statsRow}>
-          <StatBox label="Sporcu"         value={sporcular.length} color={C.primary} />
-          <StatBox label="Sponsor"        value={sponsorlar.length} color={C.gold}   />
-          <StatBox label="Haber"          value={haberler.length}  color={C.purple}  />
+          <StatBox label="Sporcu"         value={sporcular.length} />
+          <StatBox label="Sponsor"        value={sponsorlar.length} />
+          <StatBox label="Duyuru"         value={haberler.length} />
         </View>
 
         {/* ── 3. Kadro ── */}
@@ -272,13 +301,16 @@ export default function KulupPanelScreen({ navigation, route }) {
           {sporcular.length === 0
             ? <Empty msg="Henüz sporcu yok" />
             : sporcular.map(sp => (
-              <View key={sp.id} style={s.listRow}>
-                <Text style={s.listName}>{sp.ad} {sp.soyad}</Text>
-                <Text style={s.listSub}>{sp.sporDali}</Text>
-              </View>
+              <TouchableOpacity key={sp.id} style={s.listRow} accessibilityLabel={`${sp.fullName || sp.ad || 'Sporcu'}, maç analizi`}
+                onPress={() => navigation.navigate('MacAnalizi', { uid: sp.id, sporcuAdi: sp.fullName || [sp.ad, sp.soyad].filter(Boolean).join(' ') || 'İsimsiz', onayTur: 'kulup' })}>
+                <Text style={s.listName}>{sp.fullName || [sp.ad, sp.soyad].filter(Boolean).join(' ') || 'İsimsiz'}</Text>
+                <Text style={[s.listSub, { color: C.primary }]}>{[sp.sporDali, 'Maç analizi'].filter(Boolean).join(' · ')}</Text>
+              </TouchableOpacity>
             ))
           }
-          <Btn label="+ Sporcu Ekle" onPress={() => setSporcuModal(true)} style={{ marginTop: 10 }} />
+          {sporcular.length > 0 && <Btn label="Takım sonuçlarını gir" style={{ marginTop: 10 }}
+            onPress={() => navigation.navigate('HizliKayit', { onayTur: 'kulup', sporcular: sporcular.map((sp) => ({ id: sp.id, ad: sp.fullName || [sp.ad, sp.soyad].filter(Boolean).join(' ') || 'İsimsiz' })) })} />}
+          <Btn label="+ Sporcu Ekle" onPress={() => setSporcuModal(true)} color={C.ikincil} style={{ marginTop: 10 }} />
         </Card>
 
         {/* ── 4. Antrenman Takvimi ── */}
@@ -295,7 +327,7 @@ export default function KulupPanelScreen({ navigation, route }) {
               />
             </View>
           ))}
-          <Btn label={saving ? 'Kaydediliyor...' : 'Takvimi Kaydet'} onPress={saveTakvim} color={C.green} style={{ marginTop: 10 }} />
+          <Btn label={saving ? 'Kaydediliyor...' : 'Takvimi Kaydet'} onPress={saveTakvim} color={C.ikincil} style={{ marginTop: 10 }} />
         </Card>
 
         {/* ── 5. Sponsorluk ── */}
@@ -310,22 +342,22 @@ export default function KulupPanelScreen({ navigation, route }) {
               </View>
             ))
           }
-          <Btn label="+ Yeni Sponsor Teklifi" onPress={() => setSponsorModal(true)} color={C.gold} style={{ marginTop: 10 }} />
+          <Btn label="+ Yeni Sponsor Teklifi" onPress={() => setSponsorModal(true)} color={C.ikincil} style={{ marginTop: 10 }} />
         </Card>
 
         {/* ── 6. Haberler ── */}
-        <SectionTitle title="Haberler & Duyurular" />
+        <SectionTitle title="Duyurular" />
         <Card>
           {haberler.length === 0
-            ? <Empty msg="Henüz haber yok" />
+            ? <Empty msg="Henüz duyuru yok" />
             : haberler.map(h => (
               <View key={h.id} style={s.haberRow}>
                 <Text style={s.haberBaslik}>{h.baslik}</Text>
-                <Text style={s.haberIcerik} numberOfLines={2}>{h.icerik}</Text>
+                <Text style={s.haberIcerik} numberOfLines={2}>{h.metin}</Text>
               </View>
             ))
           }
-          <Btn label="+ Haber Yayınla" onPress={() => setHaberModal(true)} color={C.purple} style={{ marginTop: 10 }} />
+          <Btn label="+ Duyuru Yayınla" onPress={() => setHaberModal(true)} color={C.ikincil} style={{ marginTop: 10 }} />
         </Card>
 
         {/* ── 7. Kulüp Ayarları ── */}
@@ -335,7 +367,7 @@ export default function KulupPanelScreen({ navigation, route }) {
             ['kulupAdi', 'Kulüp Adı'],
             ['sehir', 'Şehir'],
             ['kurulisYili', 'Kuruluş Yılı'],
-            ['email', 'İletişim Email'],
+            ['email', 'İletişim e-postası'],
             ['telefon', 'Telefon'],
           ].map(([field, label]) => (
             <View key={field} style={{ marginBottom: 10 }}>
@@ -380,12 +412,26 @@ export default function KulupPanelScreen({ navigation, route }) {
         <Input value={yeniSponsor.sponsorAdi} onChangeText={v => setYeniSponsor(p=>({...p,sponsorAdi:v}))} placeholder="Sponsor Adı"     style={s.mInput} />
         <Input value={yeniSponsor.miktar}     onChangeText={v => setYeniSponsor(p=>({...p,miktar:v}))}     placeholder="Teklif Miktarı ₺" style={s.mInput} keyboardType="numeric" />
         <Input value={yeniSponsor.sporDali}   onChangeText={v => setYeniSponsor(p=>({...p,sporDali:v}))}   placeholder="Spor Dalı"        style={s.mInput} />
+        <Text style={{ color: C.sec, fontSize: 13, marginBottom: 6 }}>Kimin için? Seçtiğin sporcuya bildirim gider, yanıtı kendisi verir.</Text>
+        <ScrollView style={{ maxHeight: 170, marginBottom: 10 }} nestedScrollEnabled keyboardShouldPersistTaps="handled">
+          {[{ id: undefined, fullName: 'Kulübün geneli' }, ...sporcular].map(sp => {
+            const secili = yeniSponsor.athleteId === sp.id;
+            return (
+              <TouchableOpacity key={sp.id || 'kulup'} style={{ paddingVertical: 11 }} accessibilityRole="radio" accessibilityState={{ selected: secili }}
+                onPress={() => setYeniSponsor(p => ({ ...p, athleteId: sp.id }))}>
+                <Text style={{ color: secili ? C.primary : C.white, fontSize: 15, fontWeight: secili ? '700' : '400' }}>
+                  {secili ? '● ' : '○ '}{sp.fullName || [sp.ad, sp.soyad].filter(Boolean).join(' ') || 'İsimsiz'}
+                </Text>
+              </TouchableOpacity>
+            );
+          })}
+        </ScrollView>
       </FormModal>
 
       {/* ── Haber Modal ── */}
       <FormModal
         visible={haberModal}
-        title="Haber Yayınla"
+        title="Duyuru Yayınla"
         onClose={() => setHaberModal(false)}
         onSave={addHaber}
       >
@@ -411,7 +457,7 @@ function FormModal({ visible, title, onClose, onSave, children }) {
           <Text style={s.modalTitle}>{title}</Text>
           {children}
           <View style={s.row}>
-            <Btn label="İptal"  onPress={onClose} color={C.sec}     style={{ flex: 1, marginRight: 6 }} />
+            <Btn label="İptal"  onPress={onClose} color={C.ikincil}   style={{ flex: 1, marginRight: 6 }} />
             <Btn label="Kaydet" onPress={onSave}  color={C.primary} style={{ flex: 1 }} />
           </View>
         </View>
@@ -420,10 +466,10 @@ function FormModal({ visible, title, onClose, onSave, children }) {
   );
 }
 
-function StatBox({ label, value, color }) {
+function StatBox({ label, value }) {
   return (
-    <View style={[s.statBox, { borderColor: color }]}>
-      <Text style={[s.statVal, { color }]}>{value}</Text>
+    <View style={s.statBox}>
+      <Text style={s.statVal}>{value}</Text>
       <Text style={s.statLabel}>{label}</Text>
     </View>
   );
@@ -441,11 +487,11 @@ const s = StyleSheet.create({
   editBtn:     { paddingHorizontal: 24, paddingVertical: 6 },
   headerInput: { textAlign: 'center', fontSize: 18, fontWeight: '700', marginBottom: 10, width: '100%' },
   savedMsg:    { color: C.green, marginTop: 8, fontWeight: '700' },
-  sectionTitle:{ color: C.sec, fontSize: 12, fontWeight: '700', letterSpacing: 1, marginBottom: 6, marginTop: 4, textTransform: 'uppercase' },
+  sectionTitle:{ color: C.white, fontSize: 16, fontWeight: '800', marginBottom: 8, marginTop: 8 },
   statsRow:    { flexDirection: 'row', gap: 10, marginBottom: 12 },
-  statBox:     { flex: 1, backgroundColor: C.card, borderRadius: 10, borderWidth: 1, padding: 12, alignItems: 'center' },
-  statVal:     { fontSize: 26, fontWeight: '800' },
-  statLabel:   { color: C.sec, fontSize: 11, marginTop: 2 },
+  statBox:     { flex: 1, backgroundColor: C.card, borderRadius: 12, borderWidth: 1, borderColor: C.border, padding: 12, alignItems: 'center' },
+  statVal:     { color: C.white, fontSize: 24, fontWeight: '800' },
+  statLabel:   { color: C.sec, fontSize: 12, marginTop: 2 },
   listRow:     { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: C.border },
   listName:    { color: C.white, fontWeight: '600', fontSize: 14 },
   listSub:     { color: C.sec, fontSize: 12 },
@@ -456,8 +502,8 @@ const s = StyleSheet.create({
   haberBaslik: { color: C.white, fontWeight: '700', marginBottom: 2 },
   haberIcerik: { color: C.sec, fontSize: 12 },
   fieldLabel:  { color: C.sec, fontSize: 11, marginBottom: 4, fontWeight: '600' },
-  input:       { backgroundColor: '#0d1420', borderWidth: 1, borderColor: C.border, borderRadius: 8, color: C.white, paddingHorizontal: 12, paddingVertical: 8, fontSize: 14 },
-  btn:         { borderRadius: 8, paddingVertical: 10, paddingHorizontal: 16, alignItems: 'center' },
+  input:       { backgroundColor: renk.yuzey2, borderWidth: 1, borderColor: C.border, borderRadius: 8, color: C.white, paddingHorizontal: 12, paddingVertical: 8, fontSize: 14 },
+  btn:         { borderRadius: 10, paddingVertical: 12, paddingHorizontal: 16, alignItems: 'center' },
   btnText:     { color: C.white, fontWeight: '700', fontSize: 14 },
   empty:       { color: C.sec, textAlign: 'center', paddingVertical: 12, fontSize: 13 },
   row:         { flexDirection: 'row' },

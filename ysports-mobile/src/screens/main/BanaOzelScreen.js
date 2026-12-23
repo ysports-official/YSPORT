@@ -49,7 +49,7 @@ export const ROL_BOLUMLERI = {
     baslik: 'Sporculuğum',
     satirlar: [
       { ikon: 'sporcu', baslik: 'Sporcu Kartım', alt: 'Fotoğraf, video, not — sponsorun gördüğü', ekran: 'SporcuKart' },
-      { ikon: 'ileri', baslik: 'Kartımı paylaş', alt: 'Bağlantını sosyal medyada paylaş', eylem: 'kartPaylas' },
+      { ikon: 'paylas', baslik: 'Kartımı paylaş', alt: 'Bağlantını sosyal medyada paylaş', eylem: 'kartPaylas' },
       { ikon: 'performans', baslik: 'Profilim ve Videolarım', alt: 'Puanın, videoların, sözleşmelerin', ekran: 'SporcuDashboard' },
       { ikon: 'video', baslik: 'Video yükle', alt: 'Branşından kısa performans videosu', ekran: 'MediaCenter' },
       { ikon: 'sporDallari', baslik: 'Ölçüm gir', alt: 'Branşını seç, resmî sonuç ve testlerini kaydet', sekme: 'Sports' },
@@ -88,7 +88,7 @@ function Satir({ ikon, baslik, alt, onPress, tehlike }) {
   return (
     <TouchableOpacity style={st.satir} onPress={onPress} activeOpacity={0.7}>
       <View style={[st.ikonKutu, tehlike && { backgroundColor: renk.hataSis }]}>
-        <Ikon ad={ikon} boyut={22} renkli={tehlike ? renk.hata : renk.uyari} />
+        <Ikon ad={ikon} boyut={22} renkli={tehlike ? renk.hata : renk.metin} />
       </View>
       <View style={{ flex: 1 }}>
         <Text style={[st.baslik, tehlike && { color: renk.hata }]}>{baslik}</Text>
@@ -174,7 +174,7 @@ export default function BanaOzelScreen({ navigation, route }) {
   const gruplar = [
     ...(bolum ? [{ baslik: bolum.baslik, satirlar: bolum.satirlar.map((r) => ({ ...r, onPress: () => git(r) })) }] : []),
     { baslik: 'Hesabın', satirlar: [
-      { ikon: 'ayarlar', baslik: 'Profil ve ayarlar', alt: 'Bilgilerin, bildirimler', onPress: () => git({ ekran: 'ProfileSettings' }) },
+      { ikon: 'ayarlar', baslik: 'Profil ve ayarlar', alt: 'Bilgilerin, sözleşmen, izinlerin', onPress: () => git({ ekran: 'ProfileSettings' }) },
       ...(cocuk ? [{ ikon: 'kilit', baslik: 'Veli onayı', alt: VELI_DURUMU[profil.consentStatus] || 'Durum bilinmiyor',
         onPress: () => Alert.alert('Veli onayı', VELI_ACIKLAMA, undefined, { cancelable: true }) }] : []),
     ] },
@@ -273,9 +273,9 @@ const st = StyleSheet.create({
   ad: { color: renk.metin, fontSize: 20, fontWeight: '800' },
   rozet: { alignSelf: 'flex-start', backgroundColor: renk.vurguSis, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 3, marginVertical: 4 },
   rozetYazi: { color: renk.metinIkinci, fontSize: 12, fontWeight: '700' },
-  grup: { color: renk.metin, fontSize: 16, fontWeight: '800', backgroundColor: renk.yuzey, paddingHorizontal: 20, paddingVertical: 12, marginTop: 8 },
-  satir: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: 20, paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: renk.cizgi },
-  ikonKutu: { width: 44, height: 44, borderRadius: 22, backgroundColor: renk.uyariSis, alignItems: 'center', justifyContent: 'center' },
+  grup: { color: renk.metinSolgun, fontSize: 14, fontWeight: '700', borderTopWidth: 6, borderTopColor: renk.yuzey, paddingHorizontal: 20, paddingTop: 16, paddingBottom: 6 },
+  satir: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: 20, paddingVertical: 12 },
+  ikonKutu: { width: 44, height: 44, borderRadius: 22, backgroundColor: renk.yuzey2, alignItems: 'center', justifyContent: 'center' },
   baslik: { color: renk.metin, fontSize: 16, fontWeight: '700' },
   alt: { color: renk.metinIkinci, fontSize: 13, marginTop: 2 },
   not: { color: renk.uyari, fontSize: 13, lineHeight: 19, paddingHorizontal: 20, paddingBottom: 8 },

@@ -16,10 +16,11 @@
  * yeniden kodlamaktır (veli onayı sunucusuyla aynı işe bağlı).
  */
 import * as ImagePicker from 'expo-image-picker';
-import { ref, uploadBytesResumable, getDownloadURL, deleteObject } from 'firebase/storage';
+import { ref, deleteObject } from 'firebase/storage';
 import { doc, getDoc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { storage, db } from './FirebaseConfig';
 import { dogrulaGorsel, dosyaUzantisi, icerikTuru, yolOlustur } from './fotografKurallari';
+import { dosyaYukle } from './yerelDosya';
 
 /** Galeriden fotoğraf seçtirir. İptal edilirse null döner. */
 export async function fotografSec() {
@@ -27,7 +28,7 @@ export async function fotografSec() {
   if (!izin.granted) throw new Error('Galeri izni verilmedi. Ayarlardan izin verebilirsin.');
 
   const res = await ImagePicker.launchImageLibraryAsync({
-    mediaTypes: ImagePicker.MediaTypeOptions.Images,
+    mediaTypes: ['images'],
     allowsEditing: true,   // kırpma EXIF'i düşürür (bkz. dosya başlığı)
     aspect: [1, 1],        // profil dairesel gösteriliyor; kare olmayan kırpılır
     quality: 0.8,          // yeniden kodlama + boyut düşürme
@@ -53,21 +54,7 @@ export async function fotografYukle(uid, secim, onProgress) {
   const uz = dosyaUzantisi(secim.uri);
   const yol = yolOlustur(uid, uz);
 
-  // RN'de dosyayı blob'a çevirmenin tek yolu fetch
-  const blob = await (await fetch(secim.uri)).blob();
-
-  const gorev = uploadBytesResumable(ref(storage, yol), blob, { contentType: icerikTuru(uz) });
-  await new Promise((tamam, hata) => {
-    gorev.on(
-      'state_changed',
-      (s) => onProgress?.(Math.round((s.bytesTransferred / s.totalBytes) * 100)),
-      hata,
-      tamam,
-    );
-  });
-  blob.close?.();
-
-  const url = await getDownloadURL(gorev.snapshot.ref);
+  const url = await dosyaYukle(secim.uri, yol, icerikTuru(uz), onProgress);
 
   // Eski fotoğrafın yolunu al ki yükleme başarılı olduktan SONRA silelim.
   // Önce silip sonra yüklersek, yükleme patladığında kullanıcı fotoğrafsız kalır.

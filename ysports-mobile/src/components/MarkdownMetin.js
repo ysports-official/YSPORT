@@ -1,3 +1,4 @@
+import { renk } from '../theme';
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 
@@ -23,8 +24,8 @@ import { View, Text, StyleSheet } from 'react-native';
  */
 
 const C = {
-  text: '#e8eefc', text2: '#b9cbe8', dim: '#7f9ec9',
-  bdr: '#1e2d4a', vurgu: '#8ab4ff',
+  text: renk.metin, text2: renk.metinIkinci, dim: renk.metinSolgun,
+  bdr: renk.cizgi, vurgu: renk.vurgu,
 };
 
 /** `**kalın**` parçalarını ayırıp Text dizisine çevirir. */
@@ -103,8 +104,8 @@ export default function MarkdownMetin({ metin, style }) {
 }
 
 const s = StyleSheet.create({
-  h1:        { color: '#fff', fontSize: 17, fontWeight: '900', marginTop: 18, marginBottom: 6 },
-  h2:        { color: '#fff', fontSize: 15, fontWeight: '800', marginTop: 14, marginBottom: 5 },
+  h1:        { color: renk.metin, fontSize: 17, fontWeight: '900', marginTop: 18, marginBottom: 6 },
+  h2:        { color: renk.metin, fontSize: 15, fontWeight: '800', marginTop: 14, marginBottom: 5 },
   h3:        { color: C.vurgu, fontSize: 13, fontWeight: '800', marginTop: 10, marginBottom: 4 },
   p:         { color: C.text2, fontSize: 12.5, lineHeight: 19 },
   liste:     { color: C.text2, fontSize: 12.5, lineHeight: 19, paddingLeft: 8 },

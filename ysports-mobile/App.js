@@ -1,3 +1,4 @@
+import { renk } from './src/theme';
 import 'react-native-url-polyfill/auto';
 import React, { useState, useEffect } from 'react';
 import { View, Text, ActivityIndicator } from 'react-native';
@@ -31,9 +32,9 @@ class ErrorBoundary extends React.Component {
   render() {
     if (this.state.error) {
       return (
-        <View style={{ flex: 1, backgroundColor: '#090b11', justifyContent: 'center', alignItems: 'center', padding: 24 }}>
-          <Text style={{ color: '#e84545', fontSize: 16, fontWeight: '700', textAlign: 'center', marginBottom: 12 }}>Uygulama Hatası</Text>
-          <Text style={{ color: '#4a6fa5', fontSize: 12, textAlign: 'center' }}>{this.state.error.message}</Text>
+        <View style={{ flex: 1, backgroundColor: renk.zemin, justifyContent: 'center', alignItems: 'center', padding: 24 }}>
+          <Text style={{ color: renk.hata, fontSize: 16, fontWeight: '700', textAlign: 'center', marginBottom: 12 }}>Uygulama Hatası</Text>
+          <Text style={{ color: renk.metinSolgun, fontSize: 12, textAlign: 'center' }}>{this.state.error.message}</Text>
         </View>
       );
     }
@@ -43,8 +44,8 @@ class ErrorBoundary extends React.Component {
 
 function Loading() {
   return (
-    <View style={{ flex: 1, backgroundColor: '#090b11', justifyContent: 'center', alignItems: 'center' }}>
-      <ActivityIndicator color="#1a4fff" size="large" />
+    <View style={{ flex: 1, backgroundColor: renk.zemin, justifyContent: 'center', alignItems: 'center' }}>
+      <ActivityIndicator color={renk.vurgu} size="large" />
     </View>
   );
 }

@@ -1,5 +1,6 @@
+import { renk } from '../../theme';
 import React, { useState } from 'react';
-import { View, Text, FlatList, TouchableOpacity, StyleSheet, StatusBar, TextInput } from 'react-native';
+import { View, Text, FlatList, TouchableOpacity, StyleSheet, StatusBar, TextInput, Dimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { sporIkonu } from '../../theme/sporIkonu';
@@ -90,8 +91,9 @@ const SPORTS = [
   { id: 76, name: 'Buz Pateni (Artistik)', cat: 'Kış' },
 ];
 
+const KARE = (Dimensions.get('window').width - 4) / 3;
 const CATS = ['Tümü', 'Takım', 'Bireysel', 'Dövüş', 'Kış', 'Su', 'Geleneksel', 'Dijital', 'Zihinsel', 'Diğer'];
-const CAT_COLORS = { Takım: '#1a4fff', Bireysel: '#00b97a', Dövüş: '#e84545', Kış: '#06b6d4', Su: '#3b82f6', Geleneksel: '#c9a227', Dijital: '#8b2fff', Zihinsel: '#ec4899', Diğer: '#6b82a8' };
+const CAT_COLORS = { Takım: renk.vurgu, Bireysel: renk.basari, Dövüş: renk.hata, Kış: renk.camgobegi, Su: renk.vurgu, Geleneksel: renk.uyari, Dijital: renk.mor, Zihinsel: renk.pembe, Diğer: renk.metinSolgun };
 
 export default function SportsScreen({ navigation }) {
   const [search, setSearch]   = useState('');
@@ -105,7 +107,7 @@ export default function SportsScreen({ navigation }) {
 
   return (
     <SafeAreaView style={s.safe}>
-      <StatusBar barStyle="light-content" backgroundColor="#090b11" />
+      <StatusBar barStyle="light-content" backgroundColor={renk.zemin} />
       <View style={s.topbar}>
         <Text style={s.title}>Spor Dalları</Text>
         <Text style={s.count}>{filtered.length}/{SPORTS.length}</Text>
@@ -114,7 +116,7 @@ export default function SportsScreen({ navigation }) {
       <TextInput
         style={s.search}
         placeholder="Spor dalı ara..."
-        placeholderTextColor="#2a3a5a"
+        placeholderTextColor={renk.metinSolgun}
         value={search}
         onChangeText={setSearch}
         returnKeyType="search"
@@ -132,10 +134,10 @@ export default function SportsScreen({ navigation }) {
         contentContainerStyle={s.catList}
         renderItem={({ item }) => (
           <TouchableOpacity
-            style={[s.catBtn, cat === item && { backgroundColor: CAT_COLORS[item] || '#1a4fff' }]}
+            style={[s.catBtn, cat === item && { backgroundColor: renk.metin, borderColor: renk.metin }]}
             onPress={() => setCat(item)}
           >
-            <Text style={[s.catText, cat === item && { color: '#fff' }]}>{item}</Text>
+            <Text style={[s.catText, cat === item && { color: renk.zemin }]}>{item}</Text>
           </TouchableOpacity>
         )}
       />
@@ -143,22 +145,19 @@ export default function SportsScreen({ navigation }) {
       <FlatList
         data={filtered}
         keyExtractor={i => String(i.id)}
-        numColumns={2}
+        numColumns={3}
         contentContainerStyle={s.grid}
-        columnWrapperStyle={{ gap: 10 }}
+        columnWrapperStyle={{ gap: 2 }}
         renderItem={({ item }) => {
-          const color = CAT_COLORS[item.cat] || '#4a6fa5';
+          const color = CAT_COLORS[item.cat] || renk.metinSolgun;
           return (
             <TouchableOpacity
-              style={[s.card, { borderColor: color + '33' }]}
+              style={s.card}
               activeOpacity={0.8}
               onPress={() => { sonAra.ekle(search); navigation.navigate('SportDetail', { sport: item }); }}
             >
-              <View style={[s.cardIcon, { backgroundColor: color + '22' }]}><MaterialCommunityIcons name={sporIkonu(item.name, item.cat)} size={26} color={color} /></View>
-              <Text style={s.cardName}>{item.name}</Text>
-              <View style={[s.catTag, { backgroundColor: color + '22' }]}>
-                <Text style={[s.catTagText, { color }]}>{item.cat}</Text>
-              </View>
+              <View style={[s.cardIcon, { backgroundColor: color + '22' }]}><MaterialCommunityIcons name={sporIkonu(item.name, item.cat)} size={30} color={color} /></View>
+              <Text style={s.cardName} numberOfLines={2}>{item.name}</Text>
             </TouchableOpacity>
           );
         }}
@@ -168,18 +167,16 @@ export default function SportsScreen({ navigation }) {
 }
 
 const s = StyleSheet.create({
-  safe:        { flex: 1, backgroundColor: '#090b11' },
-  topbar:      { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 20, paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: '#1e2d4a' },
-  title:       { color: '#fff', fontSize: 16, fontWeight: '800' },
-  count:       { color: '#4a6fa5', fontSize: 13, fontWeight: '700' },
-  search:      { margin: 16, marginBottom: 8, backgroundColor: '#161d2e', borderRadius: 12, padding: 14, color: '#fff', fontSize: 14, borderWidth: 1, borderColor: '#1e2d4a' },
+  safe:        { flex: 1, backgroundColor: renk.zemin },
+  topbar:      { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 20, paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: renk.cizgi },
+  title:       { color: renk.metin, fontSize: 22, fontWeight: '800' },
+  count:       { color: renk.metinSolgun, fontSize: 13, fontWeight: '700' },
+  search:      { margin: 16, marginBottom: 8, backgroundColor: renk.yuzey, borderRadius: 12, padding: 14, color: renk.metin, fontSize: 14, borderWidth: 1, borderColor: renk.cizgi },
   catList:     { paddingHorizontal: 16, paddingBottom: 12, gap: 8 },
-  catBtn:      { paddingHorizontal: 14, paddingVertical: 7, borderRadius: 20, backgroundColor: '#161d2e', borderWidth: 1, borderColor: '#1e2d4a' },
-  catText:     { color: '#4a6fa5', fontSize: 12, fontWeight: '700' },
-  grid:        { paddingHorizontal: 16, paddingBottom: 40 },
-  card:        { flex: 1, backgroundColor: '#161d2e', borderRadius: 14, padding: 16, alignItems: 'center', marginBottom: 10, borderWidth: 1 },
-  cardIcon:    { width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center', marginBottom: 8 },
-  cardName:    { color: '#fff', fontSize: 12, fontWeight: '700', textAlign: 'center', marginBottom: 8 },
-  catTag:      { paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8 },
-  catTagText:  { fontSize: 9, fontWeight: '700' },
+  catBtn:      { paddingHorizontal: 14, paddingVertical: 7, borderRadius: 20, backgroundColor: renk.yuzey, borderWidth: 1, borderColor: renk.cizgi },
+  catText:     { color: renk.metin, fontSize: 13, fontWeight: '700' },
+  grid:        { paddingBottom: 40 },
+  card:        { width: KARE, height: KARE, backgroundColor: renk.yuzey, alignItems: 'center', justifyContent: 'center', padding: 8, marginBottom: 2 },
+  cardIcon:    { width: 52, height: 52, borderRadius: 26, alignItems: 'center', justifyContent: 'center', marginBottom: 8 },
+  cardName:    { color: renk.metin, fontSize: 12, fontWeight: '700', textAlign: 'center' },
 });

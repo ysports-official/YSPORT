@@ -90,7 +90,7 @@ function SponsorPiyasa({ navigation, route }) {
 
   return (
     <SafeAreaView style={s.safe} edges={['top']}>
-      <StatusBar barStyle="light-content" backgroundColor="#090b11" />
+      <StatusBar barStyle="light-content" backgroundColor={renk.zemin} />
       <View style={s.topbar}>
         <Text style={s.title}>Sporcular</Text>
         {liste && <Text style={s.liveText}>{gorunen.length} sporcu</Text>}
@@ -98,7 +98,7 @@ function SponsorPiyasa({ navigation, route }) {
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flexGrow: 0 }} contentContainerStyle={s.cipSatir}>
         {branslar.map((b) => (
           <TouchableOpacity key={b} style={[s.cip, filtre === b && s.cipAktif]} onPress={() => setFiltre(b)}>
-            <Text style={[s.cipYazi, filtre === b && { color: renk.metin }]}>{b}</Text>
+            <Text style={[s.cipYazi, filtre === b && { color: renk.zemin }]}>{b}</Text>
           </TouchableOpacity>
         ))}
       </ScrollView>
@@ -124,7 +124,7 @@ function SponsorPiyasa({ navigation, route }) {
               onPress={() => navigation.navigate('SporcuDetay', { id: p.id })}>
               {p.fotoUrl
                 ? <Image source={{ uri: p.fotoUrl }} style={s.gFoto} />
-                : <View style={[s.gFoto, s.gFotoBos]}><Text style={s.avatarText}>{p.ad[0]}</Text></View>}
+                : <View style={[s.gFoto, s.gFotoBos]}><Text style={s.gHarf}>{p.ad[0]}</Text></View>}
               <TouchableOpacity style={s.gKalp} hitSlop={10} onPress={() => kalp(p.id)}>
                 <Ikon ad={kayitli.includes(p.id) ? 'kaydedildi' : 'kaydet'} boyut={18}
                   renkli={kayitli.includes(p.id) ? renk.hata : renk.metin} />
@@ -155,7 +155,7 @@ function GenelPiyasa({ navigation, role, ilkSekme }) {
   const [refreshing, setRefreshing] = useState(false);
   const [err,       setErr]       = useState('');
 
-  const SPORT_COLORS = ['#1a4fff', '#8b2fff', '#00b97a', '#c9a227', '#e84545'];
+  const SPORT_COLORS = [renk.vurgu, renk.mor, renk.basari, renk.uyari, renk.hata];
 
   const fetchData = useCallback(async (silent = false) => {
     if (!silent) setLoading(true);
@@ -208,12 +208,12 @@ function GenelPiyasa({ navigation, role, ilkSekme }) {
   if (loading) {
     return (
       <SafeAreaView style={s.safe}>
-        <StatusBar barStyle="light-content" backgroundColor="#090b11" />
+        <StatusBar barStyle="light-content" backgroundColor={renk.zemin} />
         <View style={s.topbar}>
           <Text style={s.title}>Piyasa</Text>
         </View>
         <View style={s.center}>
-          <ActivityIndicator color="#1a4fff" size="large" />
+          <ActivityIndicator color={renk.vurgu} size="large" />
           <Text style={s.loadingText}>Piyasa verileri yükleniyor...</Text>
         </View>
       </SafeAreaView>
@@ -222,7 +222,7 @@ function GenelPiyasa({ navigation, role, ilkSekme }) {
 
   return (
     <SafeAreaView style={s.safe}>
-      <StatusBar barStyle="light-content" backgroundColor="#090b11" />
+      <StatusBar barStyle="light-content" backgroundColor={renk.zemin} />
       <View style={s.topbar}>
         <Text style={s.title}>Piyasa</Text>
         <View style={s.liveIndicator}>
@@ -243,11 +243,11 @@ function GenelPiyasa({ navigation, role, ilkSekme }) {
       <ScrollView
         contentContainerStyle={s.scroll}
         showsVerticalScrollIndicator={false}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#1a4fff" />}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={renk.vurgu} />}
       >
         {tab === 'piyasa' ? (
           <>
-            <Text style={s.sectionTitle}>GÜNCEL SGD PUANLARI</Text>
+            <Text style={s.sectionTitle}>Güncel SGD puanları</Text>
             {err ? (
               <View style={s.emptyBox}>
                 <Text style={s.errText}>{err}</Text>
@@ -257,17 +257,17 @@ function GenelPiyasa({ navigation, role, ilkSekme }) {
                 <Text style={s.emptyText}>Henüz doğrulanmış sporcu yok.</Text>
                 <Text style={s.emptyHint}>
                   Piyasa değeri, il temsilcisi sporcunun ölçümlerini doğrulayınca oluşur.
-                  18 yaşından küçük sporcular, veli onayı olsa bile burada görünmez.
+                  18 yaşından küçük sporcular veli onayı olmadan görünmez.
                 </Text>
               </View>
             ) : (
               athletes.map((a, i) => (
                 <View key={a.id || i} style={s.athleteCard}>
-                  <View style={[s.rank, { backgroundColor: i < 3 ? '#c9a22722' : '#ffffff11' }]}>
-                    <Text style={[s.rankText, { color: i < 3 ? '#c9a227' : '#4a6fa5' }]}>#{i + 1}</Text>
+                  <View style={[s.rank, { backgroundColor: i < 3 ? renk.uyariSis : renk.yuzey2 }]}>
+                    <Text style={[s.rankText, { color: i < 3 ? renk.uyari : renk.metinSolgun }]}>#{i + 1}</Text>
                   </View>
-                  <View style={[s.avatar, { backgroundColor: (a.color || '#1a4fff') + '22', borderColor: (a.color || '#1a4fff') + '55' }]}>
-                    <Text style={[s.avatarText, { color: a.color || '#1a4fff' }]}>{(a.name || '?')[0]}</Text>
+                  <View style={[s.avatar, { backgroundColor: (a.color || renk.vurgu) + '22', borderColor: (a.color || renk.vurgu) + '55' }]}>
+                    <Text style={[s.avatarText, { color: a.color || renk.vurgu }]}>{(a.name || '?')[0]}</Text>
                   </View>
                   <View style={{ flex: 1, marginLeft: 12 }}>
                     <Text style={s.athleteName}>{a.name}</Text>
@@ -276,15 +276,15 @@ function GenelPiyasa({ navigation, role, ilkSekme }) {
                   </View>
                   <View style={{ alignItems: 'flex-end' }}>
                     {/* Ölçüm yoksa uydurma skor gösterilmez */}
-                    <Text style={[s.sgdScore, { color: a.sgd_score == null ? '#2a3a5a' : (a.color || '#1a4fff') }]}>
+                    <Text style={[s.sgdScore, { color: a.sgd_score == null ? renk.metinSolgun : (a.color || renk.vurgu) }]}>
                       {a.sgd_score == null ? '—' : a.sgd_score}
                     </Text>
                     {a.trend ? (
-                      <Text style={[s.trend, { color: a.trend.startsWith('+') ? '#00b97a' : '#e84545' }]}>
+                      <Text style={[s.trend, { color: a.trend.startsWith('+') ? renk.basari : renk.hata }]}>
                         {a.trend}
                       </Text>
                     ) : (
-                      <Text style={[s.trend, { color: '#2a3a5a' }]}>ölçüm yok</Text>
+                      <Text style={[s.trend, { color: renk.metinSolgun }]}>ölçüm yok</Text>
                     )}
                   </View>
                 </View>
@@ -293,7 +293,7 @@ function GenelPiyasa({ navigation, role, ilkSekme }) {
           </>
         ) : (
           <>
-            <Text style={s.sectionTitle}>SPONSORLUK PAKETLERİ</Text>
+            <Text style={s.sectionTitle}>Sponsorluk paketleri</Text>
             {packages.length === 0 ? (
               <View style={s.emptyBox}>
                 <Text style={s.emptyText}>Paket bilgisi yükleniyor...</Text>
@@ -303,9 +303,9 @@ function GenelPiyasa({ navigation, role, ilkSekme }) {
                 let features = [];
                 try { features = Array.isArray(pkg.features) ? pkg.features : JSON.parse(pkg.features || '[]'); } catch { features = []; }
                 return (
-                  <View key={pkg.id} style={[s.pkgCard, { borderColor: (pkg.color || '#1a4fff') + '44' }]}>
+                  <View key={pkg.id} style={[s.pkgCard, { borderColor: (pkg.color || renk.vurgu) + '44' }]}>
                     <View style={s.pkgHeader}>
-                      <Text style={[s.pkgName, { color: pkg.color || '#1a4fff' }]}>{pkg.name}</Text>
+                      <Text style={[s.pkgName, { color: renk.metin }]}>{pkg.name}</Text>
                       <Text style={s.pkgPrice}>{pkg.price}</Text>
                     </View>
                     {features.map((f, i) => (
@@ -315,7 +315,7 @@ function GenelPiyasa({ navigation, role, ilkSekme }) {
                       </View>
                     ))}
                     <TouchableOpacity
-                      style={[s.pkgBtn, { backgroundColor: pkg.color || '#1a4fff' }]}
+                      style={[s.pkgBtn, { backgroundColor: pkg.color || renk.vurgu }]}
                       onPress={() => Alert.alert(
                         `${pkg.name} Paketi`,
                         // 4 Eyl 2026: burada elle yazılmış bir "info@" adresi
@@ -330,7 +330,7 @@ function GenelPiyasa({ navigation, role, ilkSekme }) {
                         [{ text: 'Tamam' }]
                       )}
                     >
-                      <Text style={s.pkgBtnText}>Başvur →</Text>
+                      <Text style={s.pkgBtnText}>Nasıl başvurulur?</Text>
                     </TouchableOpacity>
                   </View>
                 );
@@ -345,7 +345,7 @@ function GenelPiyasa({ navigation, role, ilkSekme }) {
           onPress={() => navigation.navigate('Scout')}
           activeOpacity={0.85}
         >
-          <Ikon ad="yetenekAvi" boyut={26} renkli={renk.metin} />
+          <Ikon ad="yetenekAvi" boyut={26} renkli={renk.mor} />
           <View style={{ flex: 1, marginLeft: 12 }}>
             <Text style={s.scoutBannerTitle}>Yetenek Avı</Text>
             <Text style={s.scoutBannerSub}>Sporcuları kaydır, beğen, eşleş</Text>
@@ -358,55 +358,56 @@ function GenelPiyasa({ navigation, role, ilkSekme }) {
 }
 
 const s = StyleSheet.create({
-  emptyHint: { color: '#4a6fa5', fontSize: 11.5, lineHeight: 17, textAlign: 'center', marginTop: 8 },
-  errText:   { color: '#e84545', fontSize: 13, textAlign: 'center', lineHeight: 19 },
-  safe:          { flex: 1, backgroundColor: '#090b11' },
+  emptyHint: { color: renk.metinSolgun, fontSize: 11.5, lineHeight: 17, textAlign: 'center', marginTop: 8 },
+  errText:   { color: renk.hata, fontSize: 13, textAlign: 'center', lineHeight: 19 },
+  safe:          { flex: 1, backgroundColor: renk.zemin },
   center:        { flex: 1, justifyContent: 'center', alignItems: 'center', gap: 12 },
-  loadingText:   { color: '#4a6fa5', fontSize: 13, marginTop: 8 },
-  topbar:        { paddingHorizontal: 20, paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: '#1e2d4a', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  title:         { color: '#fff', fontSize: 16, fontWeight: '800' },
-  liveIndicator: { flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: '#00b97a22', paddingHorizontal: 10, paddingVertical: 4, borderRadius: 8 },
-  liveDot:       { width: 7, height: 7, borderRadius: 4, backgroundColor: '#00b97a' },
-  liveText:      { color: '#00b97a', fontSize: 11, fontWeight: '700' },
-  demoBadge:     { backgroundColor: '#c9a22733', paddingHorizontal: 10, paddingVertical: 4, borderRadius: 8 },
-  demoText:      { color: '#c9a227', fontSize: 11, fontWeight: '700' },
-  tabRow:        { flexDirection: 'row', margin: 16, backgroundColor: '#161d2e', borderRadius: 12, padding: 4 },
-  tab:           { flex: 1, paddingVertical: 8, alignItems: 'center', borderRadius: 9 },
-  tabActive:     { backgroundColor: '#1a4fff' },
-  tabText:       { color: '#4a6fa5', fontSize: 12, fontWeight: '700' },
-  tabTextActive: { color: '#fff' },
+  loadingText:   { color: renk.metinSolgun, fontSize: 13, marginTop: 8 },
+  topbar:        { paddingHorizontal: 20, paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: renk.cizgi, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  title:         { color: renk.metin, fontSize: 22, fontWeight: '800' },
+  liveIndicator: { flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: renk.basariSis, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 8 },
+  liveDot:       { width: 7, height: 7, borderRadius: 4, backgroundColor: renk.basari },
+  liveText:      { color: renk.basari, fontSize: 11, fontWeight: '700' },
+  demoBadge:     { backgroundColor: renk.uyariSis, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 8 },
+  demoText:      { color: renk.uyari, fontSize: 11, fontWeight: '700' },
+  tabRow:        { flexDirection: 'row', marginBottom: 16, borderBottomWidth: 1, borderBottomColor: renk.cizgi },
+  tab:           { flex: 1, paddingVertical: 12, alignItems: 'center', borderBottomWidth: 2, borderBottomColor: 'transparent' },
+  tabActive:     { borderBottomColor: renk.metin },
+  tabText:       { color: renk.metinSolgun, fontSize: 14, fontWeight: '700' },
+  tabTextActive: { color: renk.metin },
   scroll:        { paddingHorizontal: 16, paddingBottom: 40 },
-  sectionTitle:  { color: '#4a6fa5', fontSize: 10, fontWeight: '700', letterSpacing: 2, marginBottom: 12 },
-  emptyBox:      { backgroundColor: '#161d2e', borderRadius: 14, padding: 24, alignItems: 'center' },
-  emptyText:     { color: '#4a6fa5', fontSize: 13 },
-  athleteCard:   { backgroundColor: '#161d2e', borderRadius: 14, padding: 14, flexDirection: 'row', alignItems: 'center', marginBottom: 10, borderWidth: 1, borderColor: '#1e2d4a' },
+  sectionTitle:  { color: renk.metin, fontSize: 16, fontWeight: '800', marginBottom: 12 },
+  emptyBox:      { backgroundColor: renk.yuzey, borderRadius: 14, padding: 24, alignItems: 'center' },
+  emptyText:     { color: renk.metinSolgun, fontSize: 13 },
+  athleteCard:   { backgroundColor: renk.yuzey, borderRadius: 14, padding: 14, flexDirection: 'row', alignItems: 'center', marginBottom: 10, borderWidth: 1, borderColor: renk.cizgi },
   rank:          { width: 32, height: 32, borderRadius: 8, justifyContent: 'center', alignItems: 'center', marginRight: 8 },
   rankText:      { fontSize: 11, fontWeight: '900' },
   avatar:        { width: 44, height: 44, borderRadius: 22, borderWidth: 1, justifyContent: 'center', alignItems: 'center' },
   avatarText:    { fontSize: 18, fontWeight: '900' },
-  athleteName:   { color: '#fff', fontSize: 14, fontWeight: '700' },
-  athleteSport:  { color: '#4a6fa5', fontSize: 11, marginTop: 2 },
+  athleteName:   { color: renk.metin, fontSize: 14, fontWeight: '700' },
+  athleteSport:  { color: renk.metinSolgun, fontSize: 11, marginTop: 2 },
   sgdScore:      { fontSize: 20, fontWeight: '900' },
   trend:         { fontSize: 11, fontWeight: '700' },
-  pkgCard:       { backgroundColor: '#161d2e', borderRadius: 16, padding: 18, marginBottom: 14, borderWidth: 1 },
+  pkgCard:       { backgroundColor: renk.yuzey, borderRadius: 16, padding: 18, marginBottom: 14, borderWidth: 1 },
   pkgHeader:     { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', columnGap: 12, marginBottom: 14 },
   pkgName:       { fontSize: 18, fontWeight: '900' },
-  pkgPrice:      { color: '#fff', fontSize: 14, fontWeight: '700' },
+  pkgPrice:      { color: renk.metin, fontSize: 14, fontWeight: '700' },
   featureRow:    { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 8 },
   featureDot:    { fontSize: 14, fontWeight: '900' },
-  featureText:   { color: '#8ba8d4', fontSize: 13, flex: 1 },
+  featureText:   { color: renk.metinIkinci, fontSize: 13, flex: 1 },
   pkgBtn:        { marginTop: 14, borderRadius: 12, paddingVertical: 14, alignItems: 'center' },
-  pkgBtnText:    { color: '#fff', fontSize: 14, fontWeight: '900' },
-  scoutBanner:      { backgroundColor: '#130820', borderRadius: 16, padding: 16, flexDirection: 'row', alignItems: 'center', marginTop: 8, borderWidth: 1.5, borderColor: '#8b2fff88', shadowColor: '#8b2fff', shadowRadius: 10, shadowOpacity: 0.25, elevation: 6 },
-  scoutBannerTitle: { color: '#fff', fontSize: 15, fontWeight: '800' },
-  scoutBannerSub:   { color: '#8b2fff99', fontSize: 11, marginTop: 2 },
-  scoutBannerArrow: { color: '#8b2fff', fontSize: 28, fontWeight: '700' },
+  pkgBtnText:    { color: renk.metin, fontSize: 14, fontWeight: '900' },
+  scoutBanner:      { backgroundColor: renk.yuzey, borderRadius: 16, padding: 16, flexDirection: 'row', alignItems: 'center', marginTop: 8, borderWidth: 1.5, borderColor: renk.morSis, shadowColor: renk.mor, shadowRadius: 10, shadowOpacity: 0.25, elevation: 6 },
+  scoutBannerTitle: { color: renk.metin, fontSize: 15, fontWeight: '800' },
+  scoutBannerSub:   { color: renk.mor, fontSize: 11, marginTop: 2 },
+  scoutBannerArrow: { color: renk.mor, fontSize: 28, fontWeight: '700' },
   cipSatir:   { paddingHorizontal: 16, paddingVertical: 12, gap: 8 },
   cip:        { paddingHorizontal: 14, paddingVertical: 7, borderRadius: 16, backgroundColor: renk.yuzey, borderWidth: 1, borderColor: renk.cizgi },
-  cipAktif:   { backgroundColor: renk.vurgu, borderColor: renk.vurgu },
+  cipAktif:   { backgroundColor: renk.metin, borderColor: renk.metin },
   cipYazi:    { color: renk.metinIkinci, fontSize: 12, fontWeight: '700' },
   gKart:      { flex: 1, maxWidth: '50%', backgroundColor: renk.yuzey, borderRadius: 14, overflow: 'hidden', borderWidth: 1, borderColor: renk.cizgi },
   gFoto:      { width: '100%', aspectRatio: 4 / 5, backgroundColor: renk.cizgi },
+  gHarf:      { color: renk.metinIkinci, fontSize: 44, fontWeight: '800' },
   gFotoBos:   { alignItems: 'center', justifyContent: 'center' },
   gKalp:      { position: 'absolute', top: 8, right: 8, backgroundColor: renk.perde, borderRadius: 14, width: 28, height: 28, alignItems: 'center', justifyContent: 'center' },
   gRozet:     { flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 6 },

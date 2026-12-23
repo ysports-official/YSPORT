@@ -1,69 +1,32 @@
-// node src/services/aiSeans.test.mjs
-//
-// WebView'dan gelen veri GÜVENİLMEZ girdidir: app_bundle.html Metro tarafından
-// derlenmiyor, içeriği çalışma anında değişebilir. Native taraf yalnızca
-// beklediği alanları almalı — gelen nesneyi olduğu gibi Firestore'a yazmak,
-// WebView'a veritabanı şemasını dikte etme yetkisi vermek olur.
+// node src/services/aiSeans.test.mjs — sayfadan gelen veri güvenilmezdir; yalnız beklenen alanlar kaydedilir.
 import assert from 'node:assert';
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { seansiDogrula, oncekiler, farkYaz, kiyasla, aiSerileri } from './aiSeansKurallari.js';
 
-const BURASI = path.dirname(fileURLToPath(import.meta.url));
+const ham = { gecerli: true, hareket: 'squat', sporAdi: 'Halter', kaynak: 'video', metrikler: [{ k: 'tekrar', deger: 12 }, { k: 'alt', deger: 84 }], kalite: { sure: 30, kareHizi: 28, gorunurluk: 97 } };
+const iyi = seansiDogrula(ham);
+assert.deepEqual(iyi.metrikler, { tekrar: 12, alt: 84 });
+assert.equal(iyi.cekim, 'video');
 
-// seansiDogrula saf bir fonksiyon ama dosya firebase import ediyor; testte
-// yalnızca o fonksiyonu izole edip çalıştırıyoruz.
-const kaynak = fs.readFileSync(path.join(BURASI, 'AiSeansService.js'), 'utf8');
-const govde = kaynak.slice(
-  kaynak.indexOf('export function seansiDogrula'),
-  kaynak.indexOf('/**\n * Seansı'),
-).replace('export function', 'function');
-// eslint-disable-next-line no-new-func
-const seansiDogrula = new Function(`${govde}; return seansiDogrula;`)();
+const sizinti = seansiDogrula({ ...ham, uid: 'baskasi', role: 'admin', sgdScore: 100, olcumler: { boy: 1 }, dogrulama: 'onayli' });
+for (const k of ['uid', 'role', 'sgdScore', 'olcumler', 'dogrulama']) assert.equal(k in sizinti, false, k + ' sızmamalı');
 
-// ── Geçerli ölçüm ──────────────────────────────────────────────────────
-const iyi = seansiDogrula({
-  sport: 'boks', dur: 45, punchCount: 12,
-  maxSpeedIndex: 3.4, avgSpeedIndex: 1.2,
-  birim: 'govde_boyu_sn', yontem: 'mediapipe_pose_bilek_yer_degistirme',
-  efektifFps: 30, weakSide: 'Sol el',
-});
-assert.ok(iyi, 'geçerli ölçüm kabul edilmeli');
-assert.equal(iyi.punchCount, 12);
-assert.equal(iyi.efektifFps, 30);
+for (const kotu of [null, undefined, 'x', {}, { ...ham, gecerli: false }, { ...ham, hareket: 'uydurma' }, { ...ham, hareket: 'constructor' }, { ...ham, metrikler: [] }, { ...ham, metrikler: 'x' }, { ...ham, metrikler: [{ k: 'a', deger: NaN }, { k: 'b', deger: Infinity }, { k: 'c', deger: '5' }, { k: 'a.b', deger: 1 }, { k: 'd', deger: 1e9 }] }]) assert.equal(seansiDogrula(kotu), null);
+assert.equal(seansiDogrula({ ...ham, sporAdi: 'x'.repeat(500) }).sporAdi, null);
+assert.ok(Object.keys(seansiDogrula({ ...ham, metrikler: Array.from({ length: 99 }, (_, i) => ({ k: 'a'.repeat(1 + (i % 19)) + '_', deger: i })) }).metrikler).length <= 20);
 
-// ── Beklenmeyen alanlar SIZMAMALI ──────────────────────────────────────
-const sizinti = seansiDogrula({
-  punchCount: 5, dur: 10,
-  sgsPuani: 100,          // kaldırılan sahte puan geri gelmesin
-  maxForce: 47,           // ölçülemeyen kuvvet
-  uid: 'baskasi',         // kimlik WebView'dan GELMEZ
-  role: 'admin',          // yetki yükseltme denemesi
-});
-assert.equal('sgsPuani' in sizinti, false, 'sgsPuani sızmamalı');
-assert.equal('maxForce' in sizinti, false, 'kuvvet alanı sızmamalı');
-assert.equal('uid' in sizinti, false, 'uid WebView\'dan alınmamalı');
-assert.equal('role' in sizinti, false, 'rol WebView\'dan alınmamalı');
+assert.deepEqual(oncekiler([{ createdAt: 1, metrikler: { a: 1 } }, { olcumler: {} }, { createdAt: 5, metrikler: { a: 2 } }]).map((x) => x.t), [5, 1]);
+assert.equal(farkYaz(12, 10), 'geçen sefer 10 (+2)');
+assert.equal(farkYaz(1.5, 2), 'geçen sefer 2 (−0,5)');
+assert.equal(farkYaz(3, undefined), null);
+const kay = (t, tekrar, hiz, fps, hareket = 'yumruk') => ({ ...seansiDogrula({ ...ham, hareket, metrikler: [{ k: 'hiz_ort', deger: hiz, ad: 'Hız', birim: 'x' }, { k: 'tekrar', deger: tekrar, ad: 'Yumruk', birim: 'adet' }], kalite: { sure: 9, kareHizi: fps, gorunurluk: 99 } }), createdAt: t });
+const sr = aiSerileri([kay(3, 12, 8, 30), kay(1, 10, 7, 30), kay(2, 11, 4, 10), kay(9, 5, 1, 30, 'squat'), { olcumler: { boy: 1 }, createdAt: 4 }, { metrikler: { a: 1 }, hareket: 'constructor', createdAt: 4 }]);
+assert.deepEqual(sr.map((x) => [x.hareket, x.adet]), [['squat', 1], ['yumruk', 3]]);
+assert.deepEqual(sr[1].seriler[0], { id: 'tekrar', label: 'Yumruk', birim: 'adet', yon: null, noktalar: [{ t: 1, deger: 10 }, { t: 2, deger: 11 }, { t: 3, deger: 12 }] });
+assert.deepEqual(sr[1].seriler[1].noktalar.map((n) => n.t), [1, 3], 'farklı kare hızındaki hız değeri çizgiye girmez');
+assert.deepEqual(aiSerileri([]), []);
 
-// ── Bozuk girdi ────────────────────────────────────────────────────────
-assert.equal(seansiDogrula(null), null);
-assert.equal(seansiDogrula(undefined), null);
-assert.equal(seansiDogrula('metin'), null);
-assert.equal(seansiDogrula({}), null, 'ölçüm yoksa kayıt açılmamalı');
-assert.equal(seansiDogrula({ sport: 'boks' }), null, 'yalnızca dal yetmez');
-
-// Sayı olmayan sayısal alanlar null'a düşmeli, çöp yazılmamalı
-const cop = seansiDogrula({ punchCount: 3, dur: 'çok', maxSpeedIndex: NaN, efektifFps: Infinity });
-assert.equal(cop.dur, null, 'metin süre null olmalı');
-assert.equal(cop.maxSpeedIndex, null, 'NaN null olmalı');
-assert.equal(cop.efektifFps, null, 'Infinity null olmalı');
-
-// Aşırı uzun metin kesilmeli/reddedilmeli — Firestore'a sınırsız metin yazılmasın
-const uzun = seansiDogrula({ punchCount: 1, sport: 'x'.repeat(500) });
-assert.notEqual(uzun.sport.length, 500, 'aşırı uzun dal adı kabul edilmemeli');
-
-// ── Birim adı bağıl olduğunu söylemeli ─────────────────────────────────
-assert.match(iyi.birim, /govde_boyu|bagil/,
-  'birim mutlak (m/s) olduğunu ima etmemeli — tek kameradan ölçülemez');
-
-console.log('OK — ai seans dogrulama: 18 kontrol gecti');
+const on = { metrikler: { tekrar: 5, hiz_ort: 15.7, hava: 0.4 }, kareHizi: 30 };
+assert.deepEqual(kiyasla(on, 10), { tekrar: 5 });
+assert.deepEqual(kiyasla(on, 29), on.metrikler);
+assert.deepEqual(kiyasla(undefined, 30), {});
+console.log('OK — ai ölçüm kaydı');

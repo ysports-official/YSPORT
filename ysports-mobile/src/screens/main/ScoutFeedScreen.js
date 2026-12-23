@@ -1,9 +1,10 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { renk } from '../../theme';
+import React, { useState, useEffect, useRef, useCallback, useLayoutEffect } from 'react';
 import { auth } from '../../services/FirebaseConfig';
 import {
   View, Text, StyleSheet, Dimensions, Animated,
   PanResponder, TouchableOpacity, ActivityIndicator,
-  Modal, Alert, StatusBar, ScrollView,
+  Modal, Alert, StatusBar, ScrollView, Image,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons as I } from '@expo/vector-icons';
@@ -21,19 +22,19 @@ const SWIPE_THRESHOLD = W * 0.28;
 
 // ─── Design tokens ────────────────────────────────────────────────────────────
 const C = {
-  bg:      '#090b11',
-  card:    '#0d1117',
-  border:  '#8b2fff',
-  primary: '#1a4fff',
-  purple:  '#8b2fff',
-  gold:    '#c9a227',
-  green:   '#00b97a',
-  red:     '#e84545',
-  cyan:    '#06b6d4',
-  sec:     '#4a6fa5',
-  white:   '#fff',
-  dim:     '#2a3a5a',
-  text2:   '#8899bb',
+  bg:      renk.zemin,
+  card:    renk.yuzey,
+  border:  renk.mor,
+  primary: renk.vurgu,
+  purple:  renk.mor,
+  gold:    renk.uyari,
+  green:   renk.basari,
+  red:     renk.hata,
+  cyan:    renk.camgobegi,
+  sec:     renk.metinSolgun,
+  white:   renk.metin,
+  dim:     renk.yuzey2,
+  text2:   renk.metinIkinci,
 };
 
 // ponytail: accent per sporcu initial — deterministic, no storage needed
@@ -50,115 +51,29 @@ const CAT = { Karate:'Dövüş', Boks:'Dövüş', Güreş:'Dövüş',
               Futbol:'Takım',  Basketbol:'Takım', Voleybol:'Takım' };
 const catOf = (s) => CAT[s] || 'Bireysel';
 
-const sgdColor = (n) => n >= 71 ? C.green : n >= 41 ? C.gold : C.red;
+// Ölçümü olmayan sporcu 0 puanlı DEĞİLDİR; kırmızı da gösterilmez.
+const sgdColor = (n) => n === null ? C.sec : n >= 71 ? C.green : n >= 41 ? C.gold : C.red;
 
-// ─── Corner decoration ────────────────────────────────────────────────────────
-function CornerDecor({ color }) {
-  const s = 18;
-  return (
-    <>
-      <View style={[cd.corner, cd.tl, { borderColor: color }]} />
-      <View style={[cd.corner, cd.tr, { borderColor: color }]} />
-      <View style={[cd.corner, cd.bl, { borderColor: color }]} />
-      <View style={[cd.corner, cd.br, { borderColor: color }]} />
-    </>
-  );
-}
-const cd = StyleSheet.create({
-  corner: { position:'absolute', width:18, height:18, borderWidth:2 },
-  tl:     { top:10, left:10,   borderRightWidth:0, borderBottomWidth:0 },
-  tr:     { top:10, right:10,  borderLeftWidth:0,  borderBottomWidth:0 },
-  bl:     { bottom:10, left:10,  borderRightWidth:0, borderTopWidth:0 },
-  br:     { bottom:10, right:10, borderLeftWidth:0,  borderTopWidth:0 },
-});
-
-// ─── Stat Box ─────────────────────────────────────────────────────────────────
-function StatBox({ icon, value, label }) {
-  return (
-    <View style={s.statBox}>
-      <I name={icon} size={18} color={C.text2} style={s.statIcon} />
-      <Text style={s.statValue} numberOfLines={1}>{value || '—'}</Text>
-      <Text style={s.statLabel}>{label}</Text>
-    </View>
-  );
-}
+const kaydir = (deger, toValue, duration) => Animated.timing(deger, { toValue, duration, useNativeDriver: true });
+const adOf = (a) => a.fullName || a.displayName || [a.ad, a.soyad].filter(Boolean).join(' ') || 'İsimsiz';
 
 // ─── Athlete Card (pure display) ──────────────────────────────────────────────
-function AthleteCard({ athlete, style, isTop }) {
-  const name    = athlete.displayName || `${athlete.ad||''} ${athlete.soyad||''}`.trim() || '?';
-  const sport   = athlete.sporDali  || 'Spor';
-  const city    = athlete.sehir     || '—';
-  const age     = athlete.yas       || '—';
-  const club    = athlete.kulup     || '—';
-  const sgd     = typeof athlete.sgdScore === 'number' ? athlete.sgdScore : 0;
-  const initial = name[0]?.toUpperCase() || '?';
-  const ac      = accent(name);
-  const sCol    = sgdColor(sgd);
-
+function AthleteCard({ athlete, style }) {
+  const name  = adOf(athlete);
+  const sport = athlete.sporDali || 'Spor';
+  const sgd   = typeof athlete.sgdScore === 'number' ? athlete.sgdScore : null;
   return (
     <Animated.View style={[s.card, style]}>
-      {/* Card inner bg gradient layers */}
-      <View style={[s.cardGradTop, { backgroundColor: ac + '18' }]} />
-      <View style={s.cardGradBot} />
-
-      <CornerDecor color={isTop ? ac : C.dim} />
-
-      {/* TOP CHIPS */}
-      <View style={s.topChips}>
-        <View style={[s.chip, { backgroundColor: ac + '22', borderColor: ac }]}>
-          <Text style={[s.chipText, { color: ac }]}><I name={sporIkonu(sport)} size={14} color={ac} /> {sport.toUpperCase()}</Text>
-        </View>
-        <View style={[s.chip, { backgroundColor: '#c9a22722', borderColor: C.gold }]}>
-          <Text style={[s.chipText, { color: C.gold }]}>SGD {sgd}</Text>
-        </View>
-      </View>
-
-      {/* Category badge */}
-      <View style={s.catRow}>
-        <View style={[s.catBadge, { backgroundColor: C.sec + '33' }]}>
-          <Text style={s.catText}>{catOf(sport).toUpperCase()}</Text>
-        </View>
-      </View>
-
-      {/* AVATAR */}
-      <View style={s.avatarWrap}>
-        <View style={[s.avatarOuter, { borderColor: ac, shadowColor: ac }]}>
-          <View style={[s.avatarInner, { backgroundColor: ac + '33' }]}>
-            <Text style={[s.avatarLetter, { color: ac }]}>{initial}</Text>
-          </View>
-        </View>
-      </View>
-
-      {/* ATHLETE INFO */}
-      <Text style={s.athleteName} numberOfLines={1}>{name}</Text>
-      <View style={s.infoRow}>
-        <Text style={s.infoText}><I name="map-marker" size={13} color={C.text2} /> {city}</Text>
-        <Text style={s.infoDot}>·</Text>
-        <Text style={s.infoText}><I name="cake-variant" size={13} color={C.text2} /> {age}</Text>
-        <Text style={s.infoDot}>·</Text>
-        <Text style={s.infoText}><I name="office-building" size={13} color={C.text2} /> {club}</Text>
-      </View>
-
-      {/* STATS ROW */}
-      <View style={s.statsRow}>
-        <StatBox icon="cake-variant" value={String(age)} label="Yaş" />
-        <View style={s.statDivider} />
-        <StatBox icon="office-building" value={club} label="Kulüp" />
-        <View style={s.statDivider} />
-        <StatBox icon="map-marker" value={city} label="Şehir" />
-      </View>
-
-      {/* BOTTOM BAND */}
-      <View style={[s.bottomBand, { borderTopColor: ac + '44' }]}>
-        <View style={s.bandLeft}>
-          <Text style={[s.premText, { color: ac }]}><I name="star" size={12} color={ac} /> Y SPORTS GÖZLEMCİ</Text>
-        </View>
-        <View style={s.bandRight}>
-          <Text style={s.cardNum}>#{(athlete.id || '000000').slice(-6).toUpperCase()}</Text>
-          <Text style={[s.cardDate, { color: C.text2 }]}>
-            {new Date().toLocaleDateString('tr-TR', { month:'short', year:'numeric' })}
-          </Text>
-        </View>
+      {athlete.fotoUrl
+        ? <Image source={{ uri: athlete.fotoUrl }} style={s.foto} />
+        : <View style={[s.foto, s.fotoBos]}><Text style={s.harf}>{name[0].toUpperCase()}</Text></View>}
+      <View style={s.bilgi}>
+        <Text style={s.athleteName} numberOfLines={1}>{name}{athlete.yas ? `, ${athlete.yas}` : ''}</Text>
+        <Text style={s.infoText} numberOfLines={1}>
+          <I name={sporIkonu(sport)} size={14} color={C.text2} /> {[sport, athlete.sehir].filter(Boolean).join(' · ')}
+        </Text>
+        {!!athlete.kulup && <Text style={s.infoText} numberOfLines={1}>{athlete.kulup}</Text>}
+        <Text style={s.sgdYazi}>{sgd === null ? 'Doğrulanmış ölçüm yok' : `SGD ${String(sgd).replace('.', ',')}`}</Text>
       </View>
     </Animated.View>
   );
@@ -167,12 +82,12 @@ function AthleteCard({ athlete, style, isTop }) {
 // ─── Athlete Detail Modal ─────────────────────────────────────────────────────
 function AthleteModal({ athlete, visible, onClose, onScout, onBildir, uid }) {
   if (!athlete) return null;
-  const name  = athlete.displayName || `${athlete.ad||''} ${athlete.soyad||''}`.trim() || '?';
+  const name  = adOf(athlete);
   const sport = athlete.sporDali || '—';
   const city  = athlete.sehir    || '—';
   const age   = athlete.yas      || '—';
   const club  = athlete.kulup    || '—';
-  const sgd   = typeof athlete.sgdScore === 'number' ? athlete.sgdScore : 0;
+  const sgd   = typeof athlete.sgdScore === 'number' ? athlete.sgdScore : null;
   const ac    = accent(name);
   const sCol  = sgdColor(sgd);
   const initial = name[0]?.toUpperCase() || '?';
@@ -197,8 +112,8 @@ function AthleteModal({ athlete, visible, onClose, onScout, onBildir, uid }) {
 
           {/* SGD Score */}
           <View style={[m.sgdBox, { borderColor: sCol + '55' }]}>
-            <Text style={[m.sgdNum, { color: sCol }]}>{sgd}</Text>
-            <Text style={m.sgdLabel}>SGD Skoru</Text>
+            <Text style={[m.sgdNum, { color: sCol }]}>{sgd === null ? '—' : sgd}</Text>
+            <Text style={m.sgdLabel}>{sgd === null ? 'Henüz ölçüm yok' : 'SGD Skoru'}</Text>
           </View>
 
           {/* Detail rows */}
@@ -246,18 +161,18 @@ function FilterModal({ visible, selected, onSelect, onClose }) {
             {SPORTS.map(sp => (
               <TouchableOpacity
                 key={sp}
-                style={[m.filterRow, local === sp && { backgroundColor: C.purple + '22' }]}
+                style={[m.filterRow, local === sp && { backgroundColor: C.dim }]}
                 onPress={() => setLocal(sp)}
               >
-                <Text style={[m.filterText, local === sp && { color: C.purple }]}>
+                <Text style={[m.filterText, local === sp && { color: C.white }]}>
                   <I name={sp === 'Tümü' ? 'earth' : sporIkonu(sp)} size={16} color={C.text2} /> {sp}
                 </Text>
-                {local === sp && <I name="check" size={18} color={C.purple} />}
+                {local === sp && <I name="check" size={18} color={C.white} />}
               </TouchableOpacity>
             ))}
           </ScrollView>
           <TouchableOpacity
-            style={[m.btn, { backgroundColor: C.purple, marginTop: 16 }]}
+            style={[m.btn, { backgroundColor: C.primary, marginTop: 16 }]}
             onPress={() => { onSelect(local); onClose(); }}
           >
             <Text style={m.btnText}>Uygula</Text>
@@ -279,17 +194,17 @@ function DoneScreen({ matchCount, passCount, onReset, onViewList }) {
       <Animated.View style={{ transform: [{ scale: scaleAnim }] }}>
         <I name="trophy" size={72} color={C.gold} style={s.doneTrophy} />
       </Animated.View>
-      <Text style={s.doneTitle}>Tarama Tamamlandı!</Text>
-      <Text style={s.doneSub}>Tüm sporcuları değerlendirdiniz</Text>
+      <Text style={s.doneTitle}>Hepsine baktın</Text>
+      <Text style={s.doneSub}>Yeni sporcular eklendikçe burada görünür.</Text>
       <View style={s.doneStats}>
         <View style={s.doneStatBox}>
           <Text style={[s.doneStatNum, { color: C.green }]}>{matchCount}</Text>
-          <Text style={s.doneStatLabel}>Match</Text>
+          <Text style={s.doneStatLabel}>Eklenen</Text>
         </View>
         <View style={s.doneStatDivider} />
         <View style={s.doneStatBox}>
           <Text style={[s.doneStatNum, { color: C.red }]}>{passCount}</Text>
-          <Text style={s.doneStatLabel}>Pass</Text>
+          <Text style={s.doneStatLabel}>Geçilen</Text>
         </View>
       </View>
       <TouchableOpacity style={[s.doneBtn, { backgroundColor: C.green }]} onPress={onViewList}>
@@ -416,9 +331,9 @@ export default function ScoutFeedScreen({ navigation }) {
       onPanResponderRelease: (_, g) => {
         setSwiping(false);
         if (g.dx > SWIPE_THRESHOLD) {
-          flyOut('right');
+          flyOutRef.current('right');
         } else if (g.dx < -SWIPE_THRESHOLD) {
-          flyOut('left');
+          flyOutRef.current('left');
         } else {
           // snap back
           Animated.parallel([
@@ -434,28 +349,6 @@ export default function ScoutFeedScreen({ navigation }) {
     })
   ).current;
 
-  const flyOut = useCallback((dir) => {
-    const dest = dir === 'right' ? W * 1.5 : -W * 1.5;
-    Animated.parallel([
-      Animated.spring(pan,  { toValue: dest, useNativeDriver: true, velocity: 8, tension: 40, friction: 6 }),
-      Animated.timing(cardOpacity, { toValue: 0, duration: 200, useNativeDriver: true }),
-    ]).start(() => {
-      // commit action
-      setIdx(prev => {
-        const cur = filtered[prev];
-        if (dir === 'right') {
-          setMatchCount(c => c + 1);
-          saveMatch(cur, false);
-        } else {
-          setPassCount(c => c + 1);
-        }
-        return prev + 1;
-      });
-      // reset for next card
-      resetAnimValues();
-    });
-  }, [filtered, uid]);
-
   const saveMatch = useCallback(async (athlete, superMatch) => {
     if (!uid || !athlete) return;
     try {
@@ -463,18 +356,43 @@ export default function ScoutFeedScreen({ navigation }) {
       await addDoc(collection(db, 'matches'), {
         scoutId:     uid,
         athleteId:   athlete.id,
-        athleteName: athlete.displayName || `${athlete.ad||''} ${athlete.soyad||''}`.trim(),
-        sport:       athlete.sporDali,
-        city:        athlete.sehir,
-        sgdScore:    athlete.sgdScore,
+        // Firestore `undefined` kabul etmez: ölçümü olmayan sporcu bu yüzden hiç kaydedilmiyordu.
+        athleteName: adOf(athlete),
+        sport:       athlete.sporDali || '',
+        city:        athlete.sehir || '',
+        sgdScore:    athlete.sgdScore ?? null,
         superMatch:  !!superMatch,
         status:      'pending',
         matchedAt:   serverTimestamp(),
       });
     } catch (e) {
       console.warn('saveMatch:', e.message);
+      setMatchCount(c => Math.max(0, c - 1));
+      Alert.alert('Kaydedilemedi', `${adOf(athlete)} listene eklenemedi. İnternetini kontrol edip tekrar dene.`);
     }
   }, [uid]);
+
+  const ucuyor = useRef(false);
+  const flyOut = useCallback((dir) => {
+    const cur = filtered[idx];
+    if (!cur || ucuyor.current) return;
+    ucuyor.current = true;
+    Animated.parallel([
+      kaydir(pan, dir === 'right' ? W * 1.5 : -W * 1.5, 220),
+      kaydir(cardOpacity, 0, 200),
+    ]).start(() => {
+      ucuyor.current = false;
+      if (dir === 'right') { setMatchCount(c => c + 1); saveMatch(cur, false); }
+      else setPassCount(c => c + 1);
+      setIdx(idx + 1);
+    });
+  }, [filtered, idx, saveMatch]);
+  // panResponder bir kez kurulur ve İLK render'ın flyOut'unu tutuyordu: liste boş, uid yok →
+  // sağa kaydırılan sporcu hiç kaydedilmiyordu. Güncel işlev ref üzerinden okunur.
+  const flyOutRef = useRef(flyOut);
+  flyOutRef.current = flyOut;
+  // Yeni kart çizildikten SONRA sıfırla; önce sıfırlanırsa eski kart bir an geri görünür.
+  useLayoutEffect(() => { resetAnimValues(); }, [idx, resetAnimValues]);
 
   const handleMatch      = useCallback(() => flyOut('right'), [flyOut]);
   const handlePass       = useCallback(() => flyOut('left'),  [flyOut]);
@@ -520,13 +438,14 @@ export default function ScoutFeedScreen({ navigation }) {
       ));
       const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       Alert.alert(
-        `Scout Listem (${list.length})`,
+        `Listem (${list.length})`,
         list.slice(0, 8).map(m =>
-          `${m.superMatch ? 'Süper · ' : ''}${m.athleteName || '?'} — ${m.sport || ''}`
-        ).join('\n') || 'Henüz match yok',
+          `${m.superMatch ? 'Öncelikli · ' : ''}${m.athleteName || '?'} — ${m.sport || ''}`
+        ).join('\n') || 'Henüz sporcu eklemedin',
       );
     } catch (e) {
       console.warn('viewList:', e.message);
+      Alert.alert('Yüklenemedi', 'Listen açılamadı. Tekrar dene.');
     }
   }, [uid]);
 
@@ -562,7 +481,7 @@ export default function ScoutFeedScreen({ navigation }) {
       {/* ── HEADER ── */}
       <View style={s.header}>
         <View>
-          <Text style={s.headerTitle}>YETENEK AVI</Text>
+          <Text style={s.headerTitle}>Yetenek Avı</Text>
           <Text style={s.headerSub}>{filterSp === 'Tümü' ? 'Tüm Spor Dalları' : filterSp}</Text>
         </View>
         <View style={s.headerRight}>
@@ -579,7 +498,7 @@ export default function ScoutFeedScreen({ navigation }) {
       <View style={s.progressOuter}>
         <View style={[s.progressInner, { width: `${progress * 100}%` }]} />
       </View>
-      <Text style={s.progressLabel}>{idx} / {total} sporcu</Text>
+      <Text style={s.progressLabel}>{Math.min(idx + 1, total)} / {total} sporcu</Text>
 
       {/* ── CARD STACK or DONE ── */}
       {done ? (
@@ -600,7 +519,7 @@ export default function ScoutFeedScreen({ navigation }) {
                 opacity: thirdOp,
               }]}
             >
-              <AthleteCard athlete={third} isTop={false} />
+              <AthleteCard athlete={third} />
             </Animated.View>
           )}
 
@@ -612,7 +531,7 @@ export default function ScoutFeedScreen({ navigation }) {
                 opacity: nextOp,
               }]}
             >
-              <AthleteCard athlete={next} isTop={false} />
+              <AthleteCard athlete={next} />
             </Animated.View>
           )}
 
@@ -626,16 +545,16 @@ export default function ScoutFeedScreen({ navigation }) {
               }]}
               {...panResponder.panHandlers}
             >
-              <AthleteCard athlete={cur} isTop />
+              <AthleteCard athlete={cur} />
 
               {/* MATCH label */}
               <Animated.View style={[s.matchLabel, { opacity: matchLabelOp }]}>
-                <Text style={s.matchLabelText}>MATCH</Text>
+                <Text style={s.matchLabelText}>EKLE</Text>
               </Animated.View>
 
               {/* PASS label */}
               <Animated.View style={[s.passLabel, { opacity: passLabelOp }]}>
-                <Text style={s.passLabelText}>PASS</Text>
+                <Text style={s.passLabelText}>GEÇ</Text>
               </Animated.View>
             </Animated.View>
           )}
@@ -666,7 +585,7 @@ export default function ScoutFeedScreen({ navigation }) {
             style={[s.actionBtn, s.actionSmall, { borderColor: C.primary, shadowColor: C.primary }]}
             onPress={() => setModalAth(cur)}
           >
-            <I name="information-variant" size={24} color={C.white} />
+            <I name="information-variant" size={26} color={C.white} />
           </TouchableOpacity>
 
           {/* MATCH */}
@@ -684,7 +603,7 @@ export default function ScoutFeedScreen({ navigation }) {
         athlete={modalAth}
         visible={!!modalAth}
         onClose={() => setModalAth(null)}
-        onScout={() => { saveMatch(modalAth, false); setModalAth(null); Alert.alert('Eklendi', 'Listene eklendi!'); }}
+        onScout={() => { setModalAth(null); handleMatch(); }}
         onBildir={() => {
           const a = modalAth;
           // Önce profil penceresini kapat: iki modal üst üste açılırsa
@@ -694,7 +613,7 @@ export default function ScoutFeedScreen({ navigation }) {
             tur: 'sporcu',
             id: a.id,
             sahipUid: a.id,
-            baslik: a.displayName || `${a.ad || ''} ${a.soyad || ''}`.trim(),
+            baslik: adOf(a),
           });
         }}
         uid={uid}
@@ -727,7 +646,7 @@ const s = StyleSheet.create({
 
   // Header
   header:      { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 20, paddingTop: 12, paddingBottom: 8 },
-  headerTitle: { color: C.white, fontSize: 20, fontWeight: '900', letterSpacing: 1 },
+  headerTitle: { color: C.white, fontSize: 20, fontWeight: '900', letterSpacing: 0 },
   headerSub:   { color: C.text2, fontSize: 12, marginTop: 2 },
   headerRight: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   matchBadge:  { backgroundColor: C.green + '22', borderRadius: 12, paddingHorizontal: 10, paddingVertical: 4, borderWidth: 1, borderColor: C.green + '55' },
@@ -737,7 +656,7 @@ const s = StyleSheet.create({
 
   // Progress
   progressOuter: { height: 3, backgroundColor: C.dim, marginHorizontal: 20, borderRadius: 2 },
-  progressInner: { height: 3, backgroundColor: C.purple, borderRadius: 2 },
+  progressInner: { height: 3, backgroundColor: C.white, borderRadius: 2 },
   progressLabel: { color: C.text2, fontSize: 11, textAlign: 'center', marginTop: 4, marginBottom: 8 },
 
   // Stack area
@@ -753,60 +672,18 @@ const s = StyleSheet.create({
     borderWidth: 1,
     borderColor: C.dim,
     overflow: 'hidden',
-    shadowColor: C.purple,
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.3,
-    shadowRadius: 16,
-    elevation: 12,
   },
   cardBehind1: { zIndex: 5 },
   cardBehind2: { zIndex: 1 },
 
-  // Card gradient layers
-  cardGradTop: { position: 'absolute', top: 0, left: 0, right: 0, height: CARD_H * 0.45 },
-  cardGradBot: { position: 'absolute', bottom: 0, left: 0, right: 0, height: CARD_H * 0.5, backgroundColor: '#00000055' },
-
-  // Top chips
-  topChips: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 16, paddingTop: 16, zIndex: 2 },
-  chip:     { borderRadius: 10, paddingHorizontal: 10, paddingVertical: 4, borderWidth: 1 },
-  chipText: { fontSize: 11, fontWeight: '800', letterSpacing: 0.5 },
-
-  // Category
-  catRow:   { alignItems: 'center', marginTop: 6, zIndex: 2 },
-  catBadge: { borderRadius: 6, paddingHorizontal: 10, paddingVertical: 2 },
-  catText:  { color: C.text2, fontSize: 10, fontWeight: '700', letterSpacing: 1 },
-
-  // Avatar
-  avatarWrap: { alignItems: 'center', marginTop: 10, zIndex: 2 },
-  avatarOuter: {
-    width: 84, height: 84, borderRadius: 42, borderWidth: 2,
-    alignItems: 'center', justifyContent: 'center',
-    shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.8, shadowRadius: 12, elevation: 8,
-  },
-  avatarInner: { width: 76, height: 76, borderRadius: 38, alignItems: 'center', justifyContent: 'center' },
-  avatarLetter: { fontSize: 34, fontWeight: '900' },
-
-  // Athlete info
-  athleteName: { color: C.white, fontSize: 22, fontWeight: '900', textAlign: 'center', marginTop: 10, paddingHorizontal: 16, zIndex: 2 },
-  infoRow:     { flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap', gap: 4, marginTop: 4, paddingHorizontal: 12, zIndex: 2 },
-  infoText:    { color: C.text2, fontSize: 12 },
-  infoDot:     { color: C.dim, fontSize: 12 },
-
-  // Stats row
-  statsRow:    { flexDirection: 'row', marginHorizontal: 16, marginTop: 14, backgroundColor: C.bg + 'aa', borderRadius: 12, paddingVertical: 10, zIndex: 2 },
-  statBox:     { flex: 1, alignItems: 'center' },
-  statIcon:    { fontSize: 14, marginBottom: 2 },
-  statValue:   { color: C.white, fontSize: 13, fontWeight: '800' },
-  statLabel:   { color: C.text2, fontSize: 10, marginTop: 1 },
-  statDivider: { width: 1, backgroundColor: C.dim, marginVertical: 4 },
-
-  // Bottom band
-  bottomBand:  { position: 'absolute', bottom: 0, left: 0, right: 0, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 10, borderTopWidth: 1, backgroundColor: '#000000aa' },
-  bandLeft:    {},
-  bandRight:   { alignItems: 'flex-end' },
-  premText:    { fontSize: 11, fontWeight: '900', letterSpacing: 1 },
-  cardNum:     { color: C.text2, fontSize: 10, fontWeight: '700' },
-  cardDate:    { fontSize: 9, marginTop: 2 },
+  // Kart içeriği
+  foto:      { flex: 1, width: '100%', backgroundColor: C.dim },
+  fotoBos:   { alignItems: 'center', justifyContent: 'center' },
+  harf:      { color: C.text2, fontSize: 96, fontWeight: '800' },
+  bilgi:     { padding: 16, gap: 4 },
+  athleteName: { color: C.white, fontSize: 22, fontWeight: '800' },
+  infoText:  { color: C.text2, fontSize: 14 },
+  sgdYazi:   { color: C.white, fontSize: 14, fontWeight: '700', marginTop: 4 },
 
   // Swipe labels
   matchLabel: {
@@ -851,8 +728,8 @@ const s = StyleSheet.create({
 
 // ─── Modal Styles ─────────────────────────────────────────────────────────────
 const m = StyleSheet.create({
-  overlay:    { flex: 1, backgroundColor: '#000000cc', justifyContent: 'flex-end' },
-  sheet:      { backgroundColor: '#111827', borderTopLeftRadius: 24, borderTopRightRadius: 24, paddingHorizontal: 24, paddingTop: 12, paddingBottom: 40, maxHeight: H * 0.82 },
+  overlay:    { flex: 1, backgroundColor: renk.perde, justifyContent: 'flex-end' },
+  sheet:      { backgroundColor: renk.yuzey, borderTopLeftRadius: 24, borderTopRightRadius: 24, paddingHorizontal: 24, paddingTop: 12, paddingBottom: 40, maxHeight: H * 0.82 },
   handle:     { width: 40, height: 4, backgroundColor: C.dim, borderRadius: 2, alignSelf: 'center', marginBottom: 20 },
 
   // Athlete modal

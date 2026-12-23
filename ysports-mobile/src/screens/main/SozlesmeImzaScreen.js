@@ -111,7 +111,7 @@ export default function SozlesmeImzaScreen({ route, navigation }) {
             </View>
             <View style={st.pad} onTouchStart={() => setCizim(true)} onTouchEnd={() => setCizim(false)} onTouchCancel={() => setCizim(false)}>
               <WebView ref={pad} source={{ html: PAD }} originWhitelist={['*']} scrollEnabled={false}
-                onMessage={(e) => setImza(e.nativeEvent.data)} style={{ backgroundColor: '#fff' }} />
+                onMessage={(e) => setImza(e.nativeEvent.data)} style={{ backgroundColor: renk.metin }} />
             </View>
             <TouchableOpacity style={st.onaySatir} onPress={() => setOnay(!onay)}>
               <View style={[st.kare, onay && st.kareDolu]} />

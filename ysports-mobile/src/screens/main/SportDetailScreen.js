@@ -1,3 +1,4 @@
+import { renk } from '../../theme';
 import React, { useState, useEffect } from 'react';
 import {
   View, Text, ScrollView, TouchableOpacity,
@@ -9,21 +10,24 @@ import { sporIkonu } from '../../theme/sporIkonu';
 import { collection, query, where, limit, getDocs } from 'firebase/firestore';
 import { db } from '../../services/FirebaseConfig';
 import { sporBul } from '../../data/sportsCatalog';
+import { KANAL, proListe } from '../../data/macAnalizi';
 
 const CAT_COLORS = {
-  Takım: '#1a4fff', Bireysel: '#00b97a', Dövüş: '#e84545',
-  Kış: '#06b6d4', Su: '#3b82f6', Geleneksel: '#c9a227',
-  Dijital: '#8b2fff', Zihinsel: '#ec4899', Diğer: '#6b82a8',
+  Takım: renk.vurgu, Bireysel: renk.basari, Dövüş: renk.hata,
+  Kış: renk.camgobegi, Su: renk.vurgu, Geleneksel: renk.uyari,
+  Dijital: renk.mor, Zihinsel: renk.pembe, Diğer: renk.metinSolgun,
 };
 
 
 export default function SportDetailScreen({ route, navigation }) {
   const { sport } = route.params;
+  // Yetenek Avı kurum ekranıdır; sporcu ve izleyiciye gösterilmez.
+  const kurum = ['kulup', 'federasyon', 'temsilci', 'admin'].includes(route.params.role);
   // Federasyon bilgisi ÜRETİLMİŞ katalogdan gelir; adres yalnızca siteye
   // bağlanıp başlığı doğrulandıysa doludur. Eskiden 49 dal uydurma bir
   // "Türkiye Spor Federasyonu / gsb.gov.tr / 5000 lisanslı" kaydına düşüyordu.
   const fed = sporBul(sport.id)?.federasyon || { ad: null, web: null, not: null };
-  const color = CAT_COLORS[sport.cat] || '#4a6fa5';
+  const color = CAT_COLORS[sport.cat] || renk.metinSolgun;
 
   const [sporcular, setSporcular] = useState([]);
   const [loading,   setLoading]   = useState(true);
@@ -54,12 +58,12 @@ export default function SportDetailScreen({ route, navigation }) {
 
   return (
     <SafeAreaView style={s.safe}>
-      <StatusBar barStyle="light-content" backgroundColor="#090b11" />
+      <StatusBar barStyle="light-content" backgroundColor={renk.zemin} />
 
       {/* Header */}
       <View style={s.header}>
         <TouchableOpacity onPress={() => navigation.goBack()} style={s.backBtn}>
-          <Text style={s.backText}>← Geri</Text>
+          <Text style={s.backText}>‹ Geri</Text>
         </TouchableOpacity>
       </View>
 
@@ -103,7 +107,7 @@ export default function SportDetailScreen({ route, navigation }) {
         <View style={s.section}>
           <Text style={s.sectionTitle}>Bu Branştaki Sporcular · SGD sırasıyla</Text>
           {loading ? (
-            <ActivityIndicator color="#1a4fff" style={{ marginTop: 20 }} />
+            <ActivityIndicator color={renk.vurgu} style={{ marginTop: 20 }} />
           ) : sporcular.length === 0 ? (
             <View style={s.empty}>
               <Text style={s.emptyText}>Henüz bu branşta sporcu kaydı yok</Text>
@@ -129,8 +133,8 @@ export default function SportDetailScreen({ route, navigation }) {
                   </View>
                 ) : (
                   // Puanı olmayanı "0" göstermek yanlış olur — ölçüm yok demek
-                  <View style={[s.sgdBadge, { backgroundColor: '#1e2d4a' }]}>
-                    <Text style={[s.sgdText, { color: '#4a6fa5' }]}>ölçüm yok</Text>
+                  <View style={[s.sgdBadge, { backgroundColor: renk.yuzey2 }]}>
+                    <Text style={[s.sgdText, { color: renk.metinSolgun }]}>ölçüm yok</Text>
                   </View>
                 )}
               </View>
@@ -138,23 +142,36 @@ export default function SportDetailScreen({ route, navigation }) {
           )}
         </View>
 
+        {/* Profesyonellerin ölçtükleri ve bizdeki karşılığı (data/macAnalizi.js) */}
+        <View style={s.section}>
+          <Text style={s.sectionTitle}>Profesyoneller neyi ölçer?</Text>
+          <View style={[s.card, { padding: 16, gap: 12 }]}>
+            {Object.keys(KANAL).map((k) => [k, proListe(sport.name).filter((p) => p.kanal === k)]).filter(([, l]) => l.length > 0).map(([k, l]) => (
+              <View key={k}>
+                <Text style={[s.proBaslik, 'saf'.includes(k) && { color: renk.basari }]}>{'saf'.includes(k) ? `Burada ölç: ${KANAL[k]}` : KANAL[k]}</Text>
+                <Text style={s.proYazi}>{l.map((p) => p.ad).join(', ')}</Text>
+              </View>
+            ))}
+          </View>
+        </View>
+
         {/* Performans girişi — alanlar bu dala göre değişir (sportsCatalog.js) */}
         <TouchableOpacity
-          style={[s.scoutBtn, { borderColor: color, backgroundColor: color + '18' }]}
+          style={[s.scoutBtn, s.olcumBtn]}
           onPress={() => navigation.navigate('PerformansGiris', { sporId: sport.id })}
           activeOpacity={0.8}
         >
-          <Text style={[s.scoutBtnText, { color }]}>Ölçüm Gir</Text>
+          <Text style={[s.scoutBtnText, { color: renk.metin }]}>Ölçüm gir</Text>
         </TouchableOpacity>
 
-        {/* Scout CTA */}
-        <TouchableOpacity
+        {/* Yetenek Avı — yalnız kurumlar */}
+        {kurum && <TouchableOpacity
           style={[s.scoutBtn, { borderColor: color }]}
           onPress={() => navigation.navigate('Scout')}
           activeOpacity={0.8}
         >
-          <Text style={[s.scoutBtnText, { color }]}>Bu Branşı Scout Et</Text>
-        </TouchableOpacity>
+          <Text style={[s.scoutBtnText, { color }]}>Yetenek Avı'nda ara</Text>
+        </TouchableOpacity>}
       </ScrollView>
     </SafeAreaView>
   );
@@ -163,10 +180,10 @@ export default function SportDetailScreen({ route, navigation }) {
 function InfoRow({ icon, label, value, onPress, pressable, last }) {
   const content = (
     <View style={[s.infoRow, last && { borderBottomWidth: 0 }]}>
-      <MaterialCommunityIcons name={icon} size={20} color="#4a6fa5" style={s.infoIcon} />
+      <MaterialCommunityIcons name={icon} size={20} color={renk.metinSolgun} style={s.infoIcon} />
       <View style={{ flex: 1 }}>
         <Text style={s.infoLabel}>{label}</Text>
-        <Text style={[s.infoValue, pressable && { color: '#4a6fa5', textDecorationLine: 'underline' }]}>
+        <Text style={[s.infoValue, pressable && { color: renk.metinSolgun, textDecorationLine: 'underline' }]}>
           {value}
         </Text>
       </View>
@@ -178,32 +195,35 @@ function InfoRow({ icon, label, value, onPress, pressable, last }) {
 }
 
 const s = StyleSheet.create({
-  safe:          { flex: 1, backgroundColor: '#090b11' },
-  header:        { paddingHorizontal: 16, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: '#1e2d4a' },
+  safe:          { flex: 1, backgroundColor: renk.zemin },
+  header:        { paddingHorizontal: 16, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: renk.cizgi },
   backBtn:       { alignSelf: 'flex-start' },
-  backText:      { color: '#4a6fa5', fontSize: 14, fontWeight: '700' },
+  backText:      { color: renk.metin, fontSize: 16, fontWeight: '700' },
   content:       { paddingBottom: 40 },
-  hero:          { alignItems: 'center', paddingVertical: 28, borderBottomWidth: 1, borderBottomColor: '#1e2d4a' },
+  hero:          { alignItems: 'center', paddingVertical: 28, borderBottomWidth: 1, borderBottomColor: renk.cizgi },
   heroIcon:      { width: 96, height: 96, borderRadius: 48, alignItems: 'center', justifyContent: 'center', marginBottom: 12 },
-  heroName:      { color: '#fff', fontSize: 24, fontWeight: '800', marginBottom: 10 },
+  heroName:      { color: renk.metin, fontSize: 24, fontWeight: '800', marginBottom: 10 },
   catBadge:      { paddingHorizontal: 14, paddingVertical: 5, borderRadius: 20 },
   catBadgeText:  { fontSize: 13, fontWeight: '700' },
   section:       { marginTop: 20, paddingHorizontal: 16 },
-  sectionTitle:  { color: '#4a6fa5', fontSize: 12, fontWeight: '800', marginBottom: 10, textTransform: 'uppercase', letterSpacing: 1 },
-  card:          { backgroundColor: '#161d2e', borderRadius: 14, borderWidth: 1, borderColor: '#1e2d4a', overflow: 'hidden' },
-  infoRow:       { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: '#1e2d4a' },
+  sectionTitle:  { color: renk.metin, fontSize: 16, fontWeight: '800', marginBottom: 10 },
+  card:          { backgroundColor: renk.yuzey, borderRadius: 14, borderWidth: 1, borderColor: renk.cizgi, overflow: 'hidden' },
+  infoRow:       { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: renk.cizgi },
   infoIcon:      { fontSize: 18, marginRight: 12 },
-  infoLabel:     { color: '#4a6fa5', fontSize: 10, fontWeight: '700', marginBottom: 2 },
-  infoValue:     { color: '#fff', fontSize: 13, fontWeight: '600' },
-  empty:         { backgroundColor: '#161d2e', borderRadius: 14, padding: 24, alignItems: 'center', borderWidth: 1, borderColor: '#1e2d4a' },
-  emptyText:     { color: '#4a6fa5', fontSize: 13 },
-  sira:          { color: '#4a6fa5', fontSize: 12, fontWeight: '800', width: 22 },
-  sporcuRow:     { flexDirection: 'row', alignItems: 'center', backgroundColor: '#161d2e', borderRadius: 12, padding: 12, marginBottom: 8, borderWidth: 1, borderColor: '#1e2d4a' },
-  sporcuAvatar:  { width: 38, height: 38, borderRadius: 19, backgroundColor: '#1e2d4a', alignItems: 'center', justifyContent: 'center', marginRight: 12 },
-  sporcuName:    { color: '#fff', fontSize: 13, fontWeight: '700' },
-  sporcuSub:     { color: '#4a6fa5', fontSize: 11, marginTop: 2 },
-  sgdBadge:      { backgroundColor: '#c9a22722', paddingHorizontal: 8, paddingVertical: 4, borderRadius: 8 },
-  sgdText:       { color: '#c9a227', fontSize: 11, fontWeight: '700' },
-  scoutBtn:      { margin: 16, marginTop: 24, borderRadius: 14, borderWidth: 2, padding: 16, alignItems: 'center' },
+  infoLabel:     { color: renk.metinSolgun, fontSize: 10, fontWeight: '700', marginBottom: 2 },
+  infoValue:     { color: renk.metin, fontSize: 13, fontWeight: '600' },
+  empty:         { backgroundColor: renk.yuzey, borderRadius: 14, padding: 24, alignItems: 'center', borderWidth: 1, borderColor: renk.cizgi },
+  emptyText:     { color: renk.metinSolgun, fontSize: 13 },
+  sira:          { color: renk.metinSolgun, fontSize: 12, fontWeight: '800', width: 22 },
+  sporcuRow:     { flexDirection: 'row', alignItems: 'center', backgroundColor: renk.yuzey, borderRadius: 12, padding: 12, marginBottom: 8, borderWidth: 1, borderColor: renk.cizgi },
+  sporcuAvatar:  { width: 38, height: 38, borderRadius: 19, backgroundColor: renk.yuzey2, alignItems: 'center', justifyContent: 'center', marginRight: 12 },
+  sporcuName:    { color: renk.metin, fontSize: 13, fontWeight: '700' },
+  sporcuSub:     { color: renk.metinSolgun, fontSize: 11, marginTop: 2 },
+  sgdBadge:      { backgroundColor: renk.uyariSis, paddingHorizontal: 8, paddingVertical: 4, borderRadius: 8 },
+  sgdText:       { color: renk.uyari, fontSize: 11, fontWeight: '700' },
+  proBaslik:     { color: renk.metinSolgun, fontSize: 13, fontWeight: '700', marginBottom: 2 },
+  proYazi:       { color: renk.metin, fontSize: 15, lineHeight: 21 },
+  scoutBtn:      { margin: 16, marginBottom: 0, borderRadius: 12, borderWidth: 1, padding: 16, alignItems: 'center' },
+  olcumBtn:      { backgroundColor: renk.vurgu, borderColor: renk.vurgu },
   scoutBtnText:  { fontSize: 15, fontWeight: '800' },
 });

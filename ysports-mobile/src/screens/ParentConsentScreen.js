@@ -114,7 +114,7 @@ export default function ParentConsentScreen({ navigation }) {
 
   return (
     <SafeAreaView style={s.safe}>
-      <StatusBar barStyle="light-content" backgroundColor="#090b11" />
+      <StatusBar barStyle="light-content" backgroundColor={renk.zemin} />
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <ScrollView contentContainerStyle={s.scroll} keyboardShouldPersistTaps="handled">
 
@@ -131,12 +131,12 @@ export default function ParentConsentScreen({ navigation }) {
           {/* ── Kimlik ── */}
           <Text style={s.section}>ÇOCUĞUNUZUN HESABI</Text>
           <Field label="Sporcunun e-posta adresi *">
-            <TextInput style={s.inp} placeholder="cocuk@eposta.com" placeholderTextColor="#4a6fa5"
+            <TextInput style={s.inp} placeholder="cocuk@eposta.com" placeholderTextColor={renk.metinSolgun}
               keyboardType="email-address" autoCapitalize="none" autoCorrect={false}
               value={athleteEmail} onChangeText={(t) => { setAthleteEmail(t); setErr(''); }} editable={!busy} />
           </Field>
           <Field label="8 karakterli onay anahtarı *">
-            <TextInput style={[s.inp, s.codeInp]} placeholder="ABCD2345" placeholderTextColor="#1e2d4a"
+            <TextInput style={[s.inp, s.codeInp]} placeholder="ABCD2345" placeholderTextColor={renk.cizgi}
               autoCapitalize="characters" autoCorrect={false} maxLength={8}
               value={token}
               onChangeText={(t) => { setToken(t.toUpperCase().replace(/[^A-Z0-9]/g, '')); setErr(''); }}
@@ -146,11 +146,11 @@ export default function ParentConsentScreen({ navigation }) {
 
           <Text style={s.section}>SİZİN BİLGİLERİNİZ</Text>
           <Field label="Ad Soyad *">
-            <TextInput style={s.inp} placeholder="Adınız Soyadınız" placeholderTextColor="#4a6fa5"
+            <TextInput style={s.inp} placeholder="Adınız Soyadınız" placeholderTextColor={renk.metinSolgun}
               value={parentName} onChangeText={setParentName} editable={!busy} />
           </Field>
           <Field label="T.C. Kimlik No (isteğe bağlı)">
-            <TextInput style={s.inp} placeholder="12345678901" placeholderTextColor="#4a6fa5"
+            <TextInput style={s.inp} placeholder="12345678901" placeholderTextColor={renk.metinSolgun}
               keyboardType="number-pad" maxLength={11}
               value={parentTc} onChangeText={setParentTc} editable={!busy} />
           </Field>
@@ -199,7 +199,7 @@ export default function ParentConsentScreen({ navigation }) {
             onPress={handleSubmit}
             disabled={!canSubmit}
           >
-            {busy ? <ActivityIndicator color="#fff" /> : <Text style={s.btnText}>Onayı Tamamla</Text>}
+            {busy ? <ActivityIndicator color={renk.metin} /> : <Text style={s.btnText}>Onayı Tamamla</Text>}
           </TouchableOpacity>
 
           {!zorunluTamam && (
@@ -233,44 +233,44 @@ function Check({ on, set, t, required }) {
     <TouchableOpacity style={s.checkRow} onPress={() => set(v => !v)} activeOpacity={0.7}>
       <View style={[s.box, on && s.boxOn]}>{on ? <I name="check" size={14} color={renk.metin} /> : null}</View>
       <Text style={s.checkText}>
-        {t}{required ? <Text style={{ color: '#e84545' }}> *</Text> : null}
+        {t}{required ? <Text style={{ color: renk.hata }}> *</Text> : null}
       </Text>
     </TouchableOpacity>
   );
 }
 
 const s = StyleSheet.create({
-  safe:   { flex: 1, backgroundColor: '#090b11' },
+  safe:   { flex: 1, backgroundColor: renk.zemin },
   scroll: { padding: 20, paddingBottom: 48 },
 
   backBtn:   { width: 40, height: 40, justifyContent: 'center', marginBottom: 10 },
-  backArrow: { color: '#fff', fontSize: 32, fontWeight: '300' },
+  backArrow: { color: renk.metin, fontSize: 32, fontWeight: '300' },
 
-  title: { color: '#fff', fontSize: 26, fontWeight: '900', marginBottom: 8 },
-  sub:   { color: '#8ba8d4', fontSize: 13, lineHeight: 20, marginBottom: 22 },
+  title: { color: renk.metin, fontSize: 26, fontWeight: '900', marginBottom: 8 },
+  sub:   { color: renk.metinIkinci, fontSize: 13, lineHeight: 20, marginBottom: 22 },
 
-  section: { color: '#4a6fa5', fontSize: 11, fontWeight: '800', letterSpacing: 1, marginTop: 20, marginBottom: 10 },
-  label:   { color: '#8ba8d4', fontSize: 12, fontWeight: '600' },
-  inp:     { backgroundColor: '#161d2e', borderRadius: 12, paddingHorizontal: 16, paddingVertical: 14, color: '#fff', fontSize: 15, borderWidth: 1, borderColor: '#1e2d4a' },
-  codeInp: { fontSize: 24, fontWeight: '900', letterSpacing: 4, textAlign: 'center', color: '#1a4fff' },
-  hint:    { color: '#4a6fa5', fontSize: 11.5, lineHeight: 17, marginBottom: 8 },
+  section: { color: renk.metinSolgun, fontSize: 11, fontWeight: '800', letterSpacing: 1, marginTop: 20, marginBottom: 10 },
+  label:   { color: renk.metinIkinci, fontSize: 12, fontWeight: '600' },
+  inp:     { backgroundColor: renk.yuzey, borderRadius: 12, paddingHorizontal: 16, paddingVertical: 14, color: renk.metin, fontSize: 15, borderWidth: 1, borderColor: renk.cizgi },
+  codeInp: { fontSize: 24, fontWeight: '900', letterSpacing: 4, textAlign: 'center', color: renk.vurgu },
+  hint:    { color: renk.metinSolgun, fontSize: 11.5, lineHeight: 17, marginBottom: 8 },
 
   checkRow:  { flexDirection: 'row', alignItems: 'flex-start', gap: 12, paddingVertical: 10 },
-  box:       { width: 22, height: 22, borderRadius: 6, borderWidth: 1.5, borderColor: '#1e2d4a', backgroundColor: '#161d2e', alignItems: 'center', justifyContent: 'center', marginTop: 1 },
-  boxOn:     { backgroundColor: '#1a4fff', borderColor: '#1a4fff' },
-  tick:      { color: '#fff', fontSize: 14, fontWeight: '900' },
-  checkText: { color: '#cbd8ee', fontSize: 13, flex: 1, lineHeight: 19 },
+  box:       { width: 22, height: 22, borderRadius: 6, borderWidth: 1.5, borderColor: renk.cizgi, backgroundColor: renk.yuzey, alignItems: 'center', justifyContent: 'center', marginTop: 1 },
+  boxOn:     { backgroundColor: renk.vurgu, borderColor: renk.vurgu },
+  tick:      { color: renk.metin, fontSize: 14, fontWeight: '900' },
+  checkText: { color: renk.metinIkinci, fontSize: 13, flex: 1, lineHeight: 19 },
 
-  warnBox:  { backgroundColor: '#c9a2270f', borderRadius: 12, padding: 12, borderWidth: 1, borderColor: '#c9a22733', marginTop: 8 },
-  warnText: { color: '#c9a227', fontSize: 11.5, lineHeight: 17, marginTop: 4 },
+  warnBox:  { backgroundColor: renk.uyariSis, borderRadius: 12, padding: 12, borderWidth: 1, borderColor: renk.uyariSis, marginTop: 8 },
+  warnText: { color: renk.uyari, fontSize: 11.5, lineHeight: 17, marginTop: 4 },
 
-  promise:      { backgroundColor: '#00b97a0f', borderRadius: 12, padding: 14, borderWidth: 1, borderColor: '#00b97a33', gap: 5, marginTop: 20 },
-  promiseTitle: { color: '#00b97a', fontSize: 13, fontWeight: '800', marginBottom: 4 },
-  promiseItem:  { color: '#8ba8d4', fontSize: 12, lineHeight: 18 },
+  promise:      { backgroundColor: renk.basariSis, borderRadius: 12, padding: 14, borderWidth: 1, borderColor: renk.basariSis, gap: 5, marginTop: 20 },
+  promiseTitle: { color: renk.basari, fontSize: 13, fontWeight: '800', marginBottom: 4 },
+  promiseItem:  { color: renk.metinIkinci, fontSize: 12, lineHeight: 18 },
 
-  err: { color: '#e84545', fontSize: 13, marginTop: 16 },
-  geriAlText: { color: '#e84545', fontSize: 12.5, fontWeight: '700', textDecorationLine: 'underline' },
+  err: { color: renk.hata, fontSize: 13, marginTop: 16 },
+  geriAlText: { color: renk.hata, fontSize: 12.5, fontWeight: '700', textDecorationLine: 'underline' },
 
-  btn:     { backgroundColor: '#1a4fff', borderRadius: 14, paddingVertical: 17, alignItems: 'center', marginTop: 22 },
-  btnText: { color: '#fff', fontSize: 16, fontWeight: '800' },
+  btn:     { backgroundColor: renk.vurgu, borderRadius: 14, paddingVertical: 17, alignItems: 'center', marginTop: 22 },
+  btnText: { color: renk.metin, fontSize: 16, fontWeight: '800' },
 });
