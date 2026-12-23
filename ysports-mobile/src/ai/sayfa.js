@@ -47,19 +47,32 @@ const goster = (calisiyor) => { for (const i of ['kam', 'vid', 'cev']) $(i).clas
 window.addEventListener('error', (e) => bildir({ tur: 'hata', mesaj: e.message || 'betik hatası' }));
 yaz(H.ad, H.cekim);
 
-let poz = null, yon = 'environment', akis = null, sira = 0, kareler = [], damga = 0, bitisAdres = null;
+let poz = null, kisiler = null, sonKisi = -1e9, onceki = null, yon = 'environment', akis = null, sira = 0, kareler = [], damga = 0, bitisAdres = null;
 async function hazirla() {
   if (poz) return poz;
   yaz('Hazırlanıyor…', 'İlk seferde ölçüm modeli indirilir. Bağlantına göre bir dakikayı bulabilir.');
   const { PoseLandmarker, FilesetResolver } = await import('${MP}/vision_bundle.mjs');
   const fs = await FilesetResolver.forVisionTasks('${MP}/wasm');
-  const kur = (delegate) => PoseLandmarker.createFromOptions(fs, { baseOptions: { modelAssetPath: '${MODEL}', delegate }, runningMode: 'VIDEO', numPoses: 1 });
-  try { poz = await kur('GPU'); } catch (e) { poz = await kur('CPU'); }
+  const kur = async (runningMode, numPoses) => { const y = (delegate) => PoseLandmarker.createFromOptions(fs, { baseOptions: { modelAssetPath: '${MODEL}', delegate }, runningMode, numPoses }); try { return await y('GPU'); } catch (e) { return y('CPU'); } };
+  // Ayrı model: ölçümü yapan tek kişilik takip değişmesin, eski ölçümlerle kıyas bozulmasın.
+  kisiler = await kur('IMAGE', 3);
+  poz = await kur('VIDEO', 1);
   return poz;
 }
 const CIZGI = [[11,12],[11,23],[12,24],[23,24],[11,13],[13,15],[12,14],[14,16],[23,25],[25,27],[24,26],[26,28]];
 // Model kadraj dışındaki eklemi TAHMİN eder ve güvenli gösterir; görülmeyen eklemden ölçüm üretilmez.
 const kadrajda = (p) => p.x > -.02 && p.x < 1.02 && p.y > -.02 && p.y < 1.02;
+// Sahne kesmesi için karenin küçük gri kopyası; öncekiyle ortalama fark (0-255).
+const kc = document.createElement('canvas'); kc.width = 32; kc.height = 18; const kg = kc.getContext('2d', { willReadFrequently: true });
+function sahneFarki() {
+  // Yavaş telefonda kare yetişmediyse kıyaslama yapma: gecikme, sahne kesmesi gibi görünür.
+  if (v.seeking) { onceki = null; return 0; }
+  kg.drawImage(v, 0, 0, 32, 18);
+  const p = kg.getImageData(0, 0, 32, 18).data, y = new Float32Array(576);
+  for (let i = 0; i < 576; i++) y[i] = (p[4 * i] + p[4 * i + 1] + p[4 * i + 2]) / 3;
+  const f = onceki ? y.reduce((a, x, i) => a + Math.abs(x - onceki[i]), 0) / 576 : 0;
+  onceki = y; return f;
+}
 function isle(t) {
   const W = v.videoWidth, Y = v.videoHeight;
   if (!W) return;
@@ -67,6 +80,9 @@ function isle(t) {
   damga = Math.max(damga + 1, Math.round(t));
   const r = poz.detectForVideo(v, damga), n = r.landmarks[0], w = r.worldLandmarks[0], o = W / Y;
   kareler.push({ t, n: n ? n.map((p) => [p.x * o, p.y, kadrajda(p) ? p.visibility ?? 1 : 0]) : null, w: w ? w.map((p) => [p.x, p.y, p.z]) : null });
+  const kare = kareler[kareler.length - 1];
+  if (!akis) kare.f = sahneFarki();
+  if (t - sonKisi >= (akis ? 2000 : 1000)) { sonKisi = t; kare.k = kisiler.detect(v).landmarks.map((q) => q.map((p) => [p.x * o, p.y, p.visibility ?? 1])); }
   g.clearRect(0, 0, W, Y);
   if (!n) return;
   g.lineWidth = Math.max(3, Y / 180); g.strokeStyle = '${renk.vurgu}'; g.fillStyle = 'white'; g.lineCap = 'round';
@@ -74,13 +90,13 @@ function isle(t) {
   for (let i = 11; i < 29; i++) if ((i < 17 || i > 22) && n[i].visibility > .35) { g.beginPath(); g.arc(n[i].x * W, n[i].y * Y, g.lineWidth * 1.1, 0, 7); g.fill(); }
 }
 // Ara sayım bütün çekimi yeniden hesaplar. Dönen değer: bir sonrakine kadar beklenecek ms (sürenin en çok ~%7'si).
-const sayac = () => { const bas = performance.now(), r = analizEt(kareler, H); $('n').textContent = r.sayac; $('nb').textContent = r.gecerli ? (r.sayacBirim === 'sn' ? 'saniye' : r.metrikler[0].ad) : 'Harekete başla'; return Math.max(700, 15 * (performance.now() - bas)); };
+const sayac = () => { const bas = performance.now(), r = analizEt(kareler, H); $('n').textContent = r.sayac; $('nb').textContent = r.gecerli ? (r.sayacBirim === 'sn' ? 'saniye' : r.metrikler[0].ad) : r.sorun ? 'Tek sporcu, kesintisiz çekim gerekli' : 'Harekete başla'; return Math.max(700, 15 * (performance.now() - bas)); };
 function bitir(kaynak) {
   sira++;
   if (akis) { akis.getTracks().forEach((x) => x.stop()); akis = null; v.srcObject = null; }
   if (bitisAdres) { v.removeAttribute('src'); v.load(); URL.revokeObjectURL(bitisAdres); bitisAdres = null; }
   g.clearRect(0, 0, c.width, c.height); $('sure').textContent = ''; $('cub').style.display = 'none'; goster(false); yaz(H.ad, H.cekim);
-  const r = analizEt(kareler, H); kareler = [];
+  const r = analizEt(kareler, H); kareler = []; sonKisi = -1e9; onceki = null;
   bildir({ tur: 'sonuc', veri: { ...r, kaynak } });
 }
 const hata = (e) => {
@@ -98,7 +114,7 @@ async function kamera() {
     await v.play(); await hazirla();
     for (let i = 5; i > 0; i--) { if (ben !== sira) return; yaz(String(i), 'Yerini al, tüm vücudun görünsün'); isle(performance.now()); await new Promise((r) => setTimeout(r, 1000)); }
     if (ben !== sira) return;
-    yaz(); goster(true); kareler = []; const t0 = performance.now(); let sonraki = 0, sn = -1, kare = -1;
+    yaz(); goster(true); kareler = []; sonKisi = -1e9; onceki = null; const t0 = performance.now(); let sonraki = 0, sn = -1, kare = -1;
     const dongu = () => {
       if (ben !== sira) return;
       const t = performance.now();
@@ -119,7 +135,7 @@ async function videodan(dosya) {
     await hazirla(); if (ben !== sira) return;
     bitisAdres = URL.createObjectURL(dosya); v.src = bitisAdres;
     await new Promise((r, x) => { v.onloadeddata = r; v.onerror = () => x(new Error('Video açılamadı')); });
-    yaz(); $('cub').style.display = 'block'; kareler = [];
+    yaz(); $('cub').style.display = 'block'; kareler = []; sonKisi = -1e9; onceki = null;
     // Video OYNATILMAZ, kare kare gezilir: yavaş telefonda da kare kaçmaz.
     const son = Math.min(v.duration || 0, ${VIDEO_SINIRI_SN}), 
       // Yavaş harekette 12 kare/sn yeter (motor.test.mjs bu hızda da denetler).

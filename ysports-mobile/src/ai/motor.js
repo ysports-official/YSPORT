@@ -8,6 +8,7 @@
  * GİRDİ  kareler: [{ t: ms, n: 33×[x, y, güven], w: 33×[x, y, z] }]
  *        n: görüntü; x en-boy oranıyla çarpılmış, birim = kare yüksekliği, y AŞAĞI artar
  *        w: MediaPipe dünya koordinatı (kalça merkezli) — açılar buradan, kamera açısına daha dayanıklı
+ *        f: (yalnız video) önceki kareyle görüntü farkı 0-255 · k: (saniyede bir) karedeki bütün kişilerin n dizileri
  * ÇIKTI  { gecerli, neden, sayac, metrikler: [{ k, ad, deger, birim }], oneriler, kalite }
  *
  * Tek kameradan km/s, metre, Newton ÇIKMAZ. Uzunluk birimi "gövde boyu"dur (omuz–kalça arası).
@@ -401,6 +402,40 @@ function oneriler(h, met, eksik) {
   return o.slice(0, 3);
 }
 
+/**
+ * Tek kişilik, kesintisiz çekim mi? Değilse sayı farklı kişilerin karışımıdır ve GÖSTERİLMEZ.
+ * Eşikler 75 dalın serbest lisanslı videosu ve doğrulanmış 8 çekimle seçildi (docs/ai_analiz/12_tek_sporcu_denetimi.md).
+ */
+function cekimSorunu(kareler, sure) {
+  const govde = (n) => { const o = orta(n[11], n[12]), h = orta(n[23], n[24]); return [(o[0] + h[0]) / 2, (o[1] + h[1]) / 2, uzak(o.slice(0, 2), h.slice(0, 2))]; };
+  const G = kareler.map((f) => (f.n ? govde(f.n) : null));
+  // Sahne kesmesi: tek karede büyük fark. Kayan kamera komşu kareleri de değiştirir, o yüzden komşularla kıyaslanır.
+  const F = kareler.map((f) => f.f || 0);
+  // İlk ve son yarım saniye sayılmaz: videolar siyah kareyle başlayıp bitebilir.
+  const icte = (f) => f.t - kareler[0].t > 500 && kareler[kareler.length - 1].t - f.t > 500;
+  if (F.some((x, i) => x >= 25 && icte(kareler[i]) && x >= 4 * medyan([...F.slice(Math.max(0, i - 8), i), ...F.slice(i + 1, i + 9)]))) return { sorun: 'kesme', neden: 'Videoda sahne değişiyor. Tek sporcuyu kesmeden çek ya da videonun kesintisiz bölümünü kırpıp seç.' };
+  // İkinci kişi: sporcuya yakın boyda ve ondan ayrı duran biri. Uzaktaki küçük seyirci sayılmaz.
+  let bakilan = 0, kalabalik = 0;
+  kareler.forEach((f, i) => {
+    const a = G[i];
+    if (!f.k || !a) return;
+    bakilan++;
+    if (f.k.map(govde).some((b) => b[2] >= 0.6 * a[2] && Math.hypot(b[0] - a[0], b[1] - a[1]) > 0.6 * Math.max(a[2], b[2]))) kalabalik++;
+  });
+  const cokKisi = { sorun: 'cok_kisi', neden: 'Görüntüde birden çok kişi var; kimin ölçüleceği belli değil. Kadrajda yalnız bir sporcu olacak şekilde yeniden çek.' };
+  if (kalabalik >= 2 && kalabalik / bakilan >= 0.25) return cokKisi;
+  // Takip bir anda başka yere atlıyorsa (bir insanın gidemeyeceği hız) başkasına geçmiştir.
+  const boy = medyan(G.map((b) => (b ? b[2] : NaN)));
+  let atlama = 0, o = -1;
+  G.forEach((b, i) => {
+    if (!b) return;
+    if (o >= 0 && kareler[i].t - kareler[o].t < 250 && Math.hypot(b[0] - G[o][0], b[1] - G[o][1]) > 1.2 * Math.max(boy, b[2], G[o][2])) atlama++;
+    o = i;
+  });
+  if (atlama >= 2 && 60 * atlama / sure >= 2.5) return { sorun: 'atlama', neden: 'Takip bir kişide kalamadı. Kadrajda yalnız bir sporcu olsun, telefonu sabitle ve biraz yaklaş.' };
+  return null;
+}
+
 /** @param h hareket tanımı (aiHareketler.js): { tur, p, tekTaraf?, derinlik? } */
 function analizEt(kareler, h) {
   const sure = kareler.length > 1 ? (kareler[kareler.length - 1].t - kareler[0].t) / 1000 : 0;
@@ -410,6 +445,8 @@ function analizEt(kareler, h) {
   if (sure < 2) return bos('Çekim çok kısa. En az 5 saniye çek.');
   if (gorunen < 0.5) return bos('Sporcu karelerin yarısından azında görünüyor. Tüm vücut kadraja girsin, ışık yeterli olsun.');
   if (kalite.kareHizi < 8) return bos('Telefon bu çekimi yeterince hızlı işleyemedi. Hareketi videoya çekip "Videodan ölç" ile dene.');
+  const sorun = cekimSorunu(kareler, sure);
+  if (sorun) return { ...bos(sorun.neden), sorun: sorun.sorun };
   const K = esitle(kareler), S = olcekler(K);
   const r = TURLER[h.tur](K, S, h.p || {});
   const met = r.metrikler.filter((x) => Number.isFinite(x.deger));

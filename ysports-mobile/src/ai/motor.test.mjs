@@ -109,6 +109,20 @@ assert.equal(analizEt(kukla(S.squat.poz).map((f) => ({ ...f, n: f.n.map(([x, y])
 assert.equal(analizEt(kukla(S.squat.poz, { fps: 5 }), sq).gecerli, false);
 assert.equal(analizEt(kukla(S.squat.poz, { kayip: 0.1 }), sq).gecerli, true, 'ara sıra kaybolan nokta ölçümü bozmaz');
 
+// Birden çok kişi, kesmeli video ve kişiden kişiye atlayan takip: sayı verilmez
+const kay = (n, dx, olcek = 1) => n.map(([x, y, g]) => [x * olcek + dx, y * olcek, g]);
+const temiz = kukla(S.squat.poz), ks = (yan) => temiz.map((f, i) => (i % 30 ? f : { ...f, k: [f.n, ...yan(f.n, i)] }));
+const sorunu = (k) => { const r = analizEt(k, sq); return r.gecerli ? null : r.sorun; };
+assert.equal(sorunu(ks(() => [])), null, 'tek kişi');
+assert.equal(sorunu(ks((n) => [kay(n, 0.02)])), null, 'aynı kişinin ikinci kopyası kişi sayılmaz');
+assert.equal(sorunu(ks((n) => [kay(n, 0.9, 0.3)])), null, 'uzaktaki seyirci engel değil');
+assert.equal(sorunu(ks((n, i) => (i === 60 ? [kay(n, 0.6)] : []))), null, 'bir an geçen kişi engel değil');
+assert.equal(sorunu(ks((n) => [kay(n, 0.6)])), 'cok_kisi');
+assert.equal(sorunu(temiz.map((f, i) => ({ ...f, f: i === 150 ? 60 : 3 }))), 'kesme');
+assert.equal(sorunu(temiz.map((f, i) => ({ ...f, f: i === 1 ? 90 : 3 }))), null, 'baştaki siyah kare kesme değil');
+assert.equal(sorunu(temiz.map((f, i) => ({ ...f, f: i > 140 && i < 170 ? 30 : 3 }))), null, 'kamerayı çevirmek kesme değil');
+assert.equal(sorunu(temiz.map((f, i) => (i % 120 < 60 ? f : { ...f, n: kay(f.n, 0.6) }))), 'atlama');
+
 // Tek taraflı çalışma fark edilir
 const tekKol = kukla((t) => ({ kol: [{}, { omuz: 20 + 70 * ani(t, 1), dirsek: 130 - 125 * ani(t, 1) }] }), { kamera: CP });
 const tek = analizEt(tekKol, { ...HAREKETLER.yumruk, sinir: undefined });
