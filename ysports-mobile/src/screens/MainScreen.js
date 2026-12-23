@@ -113,7 +113,7 @@ function BanaOzelStack({ role, uid }) {
 }
 
 // ─── Sekme ikonu ───
-// Eskiden EMOJİ basılıyordu (🏠 💰 🔥 🔍 🏆 🔴). Emoji her Android sürümünde
+// Eskiden EMOJİ basılıyordu. Emoji her Android sürümünde
 // ve her üreticide farklı çiziliyor; boyutu, ağırlığı ve rengi kontrol
 // edilemiyor, tema rengine uymuyor. Artık gerçek ikon seti kullanılıyor —
 // renk doğrudan sekmenin aktif/pasif rengini alıyor, opaklık hilesi gerekmiyor.
@@ -134,7 +134,7 @@ function TabIcon({ ad, focused, color }) {
 // çıkış, hesap silme tek yerde — Serkanla Takas kıyası). İzleyici ve sponsorun
 // Ana Sayfa'sı yalnız ayarlara giden yoldu; onların Home'u menüden kalktı.
 export const ROL_SEKMELERI = {
-  // 21 Ara 2026: sporcu Instagram/TikTok düzeni — Akış · Spor Dalları · ➕ · Piyasa · Profil.
+  // 21 Ara 2026: sporcu Instagram/TikTok düzeni — Akış · Spor Dalları · Ekle · Piyasa · Profil.
   sporcu:     ['Kesfet', 'Sports', 'Ekle', 'Market', 'BanaOzel'],
   izleyici:   ['Kesfet', 'Sports', 'BanaOzel'],
   sponsor:    ['Market', 'BanaOzel'],

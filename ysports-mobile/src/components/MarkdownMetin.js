@@ -16,7 +16,7 @@ import { View, Text, StyleSheet } from 'react-native';
  *   #  ##  ###   başlık
  *   **kalın**    satır içi kalın
  *   >            alıntı / uyarı bloğu
- *   -  *  ☐      liste ve onay kutusu satırı
+ *   -  *  boş kutu (U+2610)  liste ve onay kutusu satırı
  *   | a | b |    tablo satırı (hizalı değil, satır satır)
  *   ---          ayraç
  * Desteklenmeyen bir işaret gelirse metin KAYBOLMAZ, düz yazı olarak görünür.
@@ -84,9 +84,9 @@ export default function MarkdownMetin({ metin, style }) {
         }
 
         // Onay kutusu satırı
-        if (/^\s*☐/.test(satir)) {
+        if (/^\s*\u2610/.test(satir)) {
           return (
-            <Text key={i} style={s.kutuSatir}>{satirIci(satir.replace(/^\s*☐\s?/, '• '), s.kutuSatir)}</Text>
+            <Text key={i} style={s.kutuSatir}>{satirIci(satir.replace(/^\s*\u2610\s?/, '• '), s.kutuSatir)}</Text>
           );
         }
 

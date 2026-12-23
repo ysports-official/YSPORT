@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { View, StyleSheet, ActivityIndicator, Text, TouchableOpacity, Alert } from 'react-native';
 import { WebView } from 'react-native-webview';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { MaterialCommunityIcons as I } from '@expo/vector-icons';
+import { renk } from '../../theme';
 import * as FileSystem from 'expo-file-system/legacy';
 import { useAssets } from 'expo-asset';
 import { aiSeansiKaydet } from '../../services/AiSeansService';
@@ -33,7 +35,7 @@ export default function AIScreen({ route, navigation }) {
   }, [assets]);
 
   /**
-   * ⚠️ BURADA SESSİZ BİR KİLİTLENME VARDI.
+   * BURADA SESSİZ BİR KİLİTLENME VARDI.
    * Eski kod şöyleydi:
    *     if (typeof pg === 'function') pg('pg50');
    *     else window.addEventListener('ysportsReady', () => pg('pg50'));
@@ -134,7 +136,7 @@ export default function AIScreen({ route, navigation }) {
   return (
     <View style={s.container}>
       <TouchableOpacity style={s.close} onPress={() => navigation.goBack()}>
-        <Text style={s.closeText}>✕ Kapat</Text>
+        <Text style={s.closeText}><I name="close" size={14} color={renk.metin} /> Kapat</Text>
       </TouchableOpacity>
       <WebView
         source={{ uri: fileUri }}

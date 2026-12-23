@@ -5,6 +5,8 @@ import {
   Modal, FlatList, Alert, StyleSheet,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import Ikon from '../../theme/Ikon';
+import { renk } from '../../theme';
 import {
   getFirestore, doc, getDoc, setDoc, collection,
   addDoc, getDocs, query, where, serverTimestamp,
@@ -282,7 +284,7 @@ export default function FederasyonPanelScreen({ navigation, route }) {
 
         {/* Header */}
         <View style={s.header}>
-          <Text style={s.headerEmoji}>🏛️</Text>
+          <Ikon ad="federasyon" boyut={48} renkli={renk.vurgu} />
           <Text style={s.headerTitle}>{fedAdi || 'Federasyon Adı'}</Text>
           <Text style={s.headerSub}>Federasyon Yönetim Paneli</Text>
         </View>
@@ -392,8 +394,7 @@ const s = StyleSheet.create({
   root:         { flex: 1, backgroundColor: '#090b11' },
   scroll:       { padding: 16 },
   header:       { alignItems: 'center', marginBottom: 24 },
-  headerEmoji:  { fontSize: 48, marginBottom: 8 },
-  headerTitle:  { fontSize: 22, fontWeight: '800', color: '#fff', textAlign: 'center' },
+  headerTitle:  { marginTop: 8, fontSize: 22, fontWeight: '800', color: '#fff', textAlign: 'center' },
   headerSub:    { fontSize: 13, color: '#4a6fa5', marginTop: 4 },
 
   statsRow:     { flexDirection: 'row', gap: 8, marginBottom: 24 },

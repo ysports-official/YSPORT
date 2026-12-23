@@ -4,6 +4,9 @@ import {
   StyleSheet, StatusBar, Alert, ActivityIndicator,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { MaterialCommunityIcons as I } from '@expo/vector-icons';
+import { renk } from '../../theme';
+import { sporIkonu } from '../../theme/sporIkonu';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { db } from '../../services/FirebaseConfig';
 import { sporBul, formAlanlari, AILE_ACIKLAMA } from '../../data/sportsCatalog';
@@ -103,7 +106,7 @@ export default function PerformansGirisScreen({ navigation, route }) {
         <TouchableOpacity onPress={() => navigation.goBack()} style={s.backBtn}>
           <Text style={s.backText}>‹</Text>
         </TouchableOpacity>
-        <Text style={s.title}>{spor.icon} {spor.name}</Text>
+        <Text style={s.title}><I name={sporIkonu(spor.name)} size={18} color={renk.metin} /> {spor.name}</Text>
         <View style={{ width: 36 }} />
       </View>
 
@@ -116,7 +119,7 @@ export default function PerformansGirisScreen({ navigation, route }) {
 
         {spor.uyari && (
           <View style={s.uyariBox}>
-            <Text style={s.uyariText}>⚠️ {spor.uyari}</Text>
+            <Text style={s.uyariText}><I name="alert-circle" size={13} color={renk.hata} /> {spor.uyari}</Text>
           </View>
         )}
 

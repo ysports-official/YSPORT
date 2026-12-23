@@ -658,7 +658,7 @@ export default function ScoutFeedScreen({ navigation }) {
             style={[s.actionBtn, s.actionSmall, { borderColor: C.gold, shadowColor: C.gold }]}
             onPress={handleSuperMatch}
           >
-            <Text style={[s.actionIcon, { fontSize: 22 }]}>⭐</Text>
+            <I name="star" size={24} color={C.gold} />
           </TouchableOpacity>
 
           {/* INFO */}
@@ -666,7 +666,7 @@ export default function ScoutFeedScreen({ navigation }) {
             style={[s.actionBtn, s.actionSmall, { borderColor: C.primary, shadowColor: C.primary }]}
             onPress={() => setModalAth(cur)}
           >
-            <Text style={[s.actionIcon, { fontSize: 20 }]}>ℹ️</Text>
+            <I name="information-variant" size={24} color={C.white} />
           </TouchableOpacity>
 
           {/* MATCH */}
@@ -834,7 +834,6 @@ const s = StyleSheet.create({
   },
   actionLarge: { width: 68, height: 68 },
   actionSmall: { width: 52, height: 52 },
-  actionIcon:  { fontSize: 26, color: C.white },
 
   // Done screen
   doneWrap:      { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 32 },

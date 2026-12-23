@@ -9,6 +9,7 @@ import { getFirestore, doc, getDoc, collection, getDocs, query, orderBy, limit }
 import { getApp } from 'firebase/app';
 
 import Ikon from '../../theme/Ikon';
+import BugunKarti from '../../components/BugunKarti';
 import { MaterialCommunityIcons as I } from '@expo/vector-icons';
 import { renk } from '../../theme';
 
@@ -134,6 +135,8 @@ export default function HomeScreen({ navigation, route }) {
             </View>
           )}
         </View>
+
+        {KURUM_PANELLERI[role] && <BugunKarti role={role} uid={auth.currentUser?.uid || uid} navigation={navigation} />}
 
         {/* SPORCU: ekranın tek büyük işi — sıradaki adım (Oura "one big thing").
             Boş ekran "0" göstermez, ne yapılacağını söyler. */}

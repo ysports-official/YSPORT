@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, FlatList, TouchableOpacity, StyleSheet, StatusBar, TextInput, ActivityIndicator, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { MaterialCommunityIcons as I } from '@expo/vector-icons';
+import { renk } from '../../theme';
 import { getFirestore, collection, where, getDocs, query, orderBy, limit } from 'firebase/firestore';
 import { getApp } from 'firebase/app';
 
@@ -45,7 +47,7 @@ export default function AthletesScreen() {
     <SafeAreaView style={s.safe}>
       <StatusBar barStyle="light-content" backgroundColor="#090b11" />
       <View style={s.topbar}>
-        <Text style={s.title}>🏅 Sporcular</Text>
+        <Text style={s.title}><I name="medal" size={18} color={renk.metin} /> Sporcular</Text>
         <Text style={s.count}>{filtered.length} sporcu</Text>
       </View>
 
@@ -59,7 +61,7 @@ export default function AthletesScreen() {
 
       {filtered.length === 0 ? (
         <View style={s.empty}>
-          <Text style={s.emptyIcon}>🏅</Text>
+          <I name="medal" size={48} color={renk.metinIkinci} style={s.emptyIcon} />
           <Text style={s.emptyText}>Henüz sporcu kaydı yok.</Text>
           <Text style={s.emptySub}>İlk sporcu kayıt olduğunda burada görünecek.</Text>
         </View>
@@ -117,7 +119,7 @@ const s = StyleSheet.create({
   sport:      { color: '#4a6fa5', fontSize: 11, marginTop: 2 },
   arrow:      { fontSize: 24, fontWeight: '700' },
   empty:      { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 40 },
-  emptyIcon:  { fontSize: 48, marginBottom: 16 },
+  emptyIcon:  { marginBottom: 16 },
   emptyText:  { color: '#fff', fontSize: 16, fontWeight: '700', marginBottom: 8 },
   emptySub:   { color: '#4a6fa5', fontSize: 12, textAlign: 'center' },
 });

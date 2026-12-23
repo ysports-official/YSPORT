@@ -4,6 +4,8 @@ import {
   StatusBar, ActivityIndicator, Modal, Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { MaterialCommunityIcons as I } from '@expo/vector-icons';
+import { renk } from '../theme';
 import { eksikOnaylar, onaylariKaydet } from '../services/ConsentService';
 import { gerekenBelgeler, RIZALAR, BELGELER } from '../data/legalTexts';
 import MarkdownMetin from '../components/MarkdownMetin';
@@ -116,7 +118,7 @@ export default function OnayKapisiScreen({ uid, rol, onTamamlandi }) {
                 activeOpacity={0.7}
               >
                 <View style={[s.kutu, secili && s.kutuDolu]}>
-                  {secili && <Text style={s.tik}>✓</Text>}
+                  {secili && <I name="check" size={16} color={renk.metin} />}
                 </View>
                 <Text style={s.kutuYazi}>Okudum, kabul ediyorum</Text>
               </TouchableOpacity>
@@ -156,7 +158,7 @@ export default function OnayKapisiScreen({ uid, rol, onTamamlandi }) {
             >
               <View style={s.kutuSatir}>
                 <View style={[s.kutu, secili && s.kutuDolu]}>
-                  {secili && <Text style={s.tik}>✓</Text>}
+                  {secili && <I name="check" size={16} color={renk.metin} />}
                 </View>
                 <View style={{ flex: 1 }}>
                   <Text style={s.kartBaslik}>{r.baslik}</Text>
@@ -230,7 +232,6 @@ const s = StyleSheet.create({
   kutuSatir:  { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, paddingBottom: 14 },
   kutu:       { width: 22, height: 22, borderRadius: 6, borderWidth: 2, borderColor: C.dim, justifyContent: 'center', alignItems: 'center' },
   kutuDolu:   { backgroundColor: C.ok, borderColor: C.ok },
-  tik:        { color: '#fff', fontSize: 13, fontWeight: '900' },
   kutuYazi:   { color: C.text2, fontSize: 12, fontWeight: '600' },
 
   devamBtn:   { backgroundColor: C.accent, borderRadius: 14, paddingVertical: 16, alignItems: 'center', marginTop: 10 },

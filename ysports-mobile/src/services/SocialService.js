@@ -4,7 +4,7 @@
  * Sporcu, @ysports etiketiyle paylaştığı Instagram/TikTok gönderisinin
  * bağlantısını buraya bırakır; YÖNETİCİ bakıp onaylar.
  *
- * ⚠️ Neden otomatik doğrulama yok: Instagram/TikTok gönderi içeriğini
+ * Neden otomatik doğrulama yok: Instagram/TikTok gönderi içeriğini
  * üçüncü taraf uygulamalara programatik olarak vermiyor. Ayrıntı ve
  * kabul kuralları için: `sosyalRules.js`.
  *

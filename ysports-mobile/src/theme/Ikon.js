@@ -5,7 +5,7 @@ import { renk } from './index';
 /**
  * TEK İKON KAYNAĞI — emoji yerine gerçek ikon seti.
  *
- * NEDEN: Arayüzde ikonlar EMOJİ idi (🏃 🏛️ 🛡️ 🔥 💰). Emoji her Android
+ * NEDEN: Arayüzde ikonlar EMOJİ idi. Emoji her Android
  * sürümünde ve her üreticide FARKLI çiziliyor — Samsung'da başka, Pixel'de
  * başka. Boyutu, ağırlığı ve rengi kontrol edilemiyor; tema rengine uymuyor.
  * Kıyaslama araştırmasının bulgusu netti: genç kitle emojiyi kendi

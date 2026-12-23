@@ -4,7 +4,7 @@
  * NEDEN BURADA: Bu dosya React'e, Firebase'e, hiçbir şeye bağlı değil —
  * bu yüzden `node sosyalRules.test.mjs` ile test edilebiliyor.
  *
- * ⚠️ ÖNEMLİ KARAR — "AI doğrulama" YOK:
+ * ÖNEMLİ KARAR — "AI doğrulama" YOK:
  * Instagram ve TikTok'un gönderi içeriğine programatik erişimi kapalı
  * (Kaldırım Mühendisi tarafında fiilen denendi, Graph API açık gönderiyi
  * üçüncü tarafa vermiyor). Yani "@ysports etiketi var mı" sorusunu

@@ -10,6 +10,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { getFirestore, doc, getDoc, setDoc, collection, addDoc, getDocs,
   query, where, orderBy, limit, serverTimestamp } from 'firebase/firestore';
 import { getApp } from 'firebase/app';
+import { adayBekliyor } from '../../services/bugunKurallari';
 import { sgdDogrula, kocPuaniKaydet } from '../../services/SgdSync';
 import { piyasaDegeri, bantMetni } from '../../services/piyasaDegeri';
 
@@ -128,7 +129,7 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
         orderBy('createdAt', 'desc'),
         limit(20),
       ));
-      setPending(snap.docs.map(d => ({ id: d.id, ...d.data() })));
+      setPending(snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(adayBekliyor));
     } catch (e) { console.warn('fetchPending:', e); }
   };
 
@@ -147,8 +148,10 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
 
   const handleApprove = async (athlete) => {
     try {
-      await setDoc(doc(db(), 'sporcular', athlete.id), {
-        approved: true, approvedBy: uid, approvedAt: serverTimestamp(),
+      // Karar ADAY kaydına yazılır: athlete.id aday belgesinin kimliği, sporcunun uid'i değil.
+      // Eskiden sporcular/{adayId} yazılıyordu; kural reddettiği için onay hiç çalışmıyordu.
+      await setDoc(doc(db(), 'pendingAthletes', athlete.id), {
+        durum: 'onaylandi', kararVeren: uid, kararTarihi: serverTimestamp(),
       }, { merge: true });
       setPending(p => p.filter(a => a.id !== athlete.id));
     } catch (e) { console.warn('approve:', e); Alert.alert('Hata', 'Onaylama başarısız.'); }
@@ -156,8 +159,8 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
 
   const handleReject = async (athlete) => {
     try {
-      await setDoc(doc(db(), 'sporcular', athlete.id), {
-        approved: false, rejectedReason: 'İl temsilcisi reddetti',
+      await setDoc(doc(db(), 'pendingAthletes', athlete.id), {
+        durum: 'reddedildi', kararVeren: uid, kararTarihi: serverTimestamp(),
       }, { merge: true });
       setPending(p => p.filter(a => a.id !== athlete.id));
     } catch (e) { console.warn('reject:', e); Alert.alert('Hata', 'Reddetme başarısız.'); }

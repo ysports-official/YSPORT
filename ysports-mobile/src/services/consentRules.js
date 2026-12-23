@@ -56,7 +56,7 @@ export function epostaSadelestir(deger) {
  * ikinci adresini yazarsa veli onayını KENDİ KENDİNE verebilir — koruma
  * tamamen delinir.
  *
- * ⚠️ TAM ÇÖZÜM DEĞİL: çocuk bambaşka bir adres de açabilir. Gerçek çözüm,
+ * TAM ÇÖZÜM DEĞİL: çocuk bambaşka bir adres de açabilir. Gerçek çözüm,
  * anahtarı çocuğun ekranında hiç göstermeyip doğrudan veli e-postasına
  * göndermektir — o da e-posta altyapısı gerektiriyor (şu an yok, Spark planı).
  * Bu fonksiyon, altyapı olmadan kapatılabilen EN BARİZ yolu kapatır.

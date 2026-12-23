@@ -7,8 +7,7 @@
 // Kıyaslama araştırmasının bulgusu: genç kitle emojiyi KENDİ İÇERİĞİNDE sever,
 // ama NAVİGASYON İKONU olarak emoji "ucuzluk sinyali".
 //
-// Emoji tek seferde temizlenemiyor (metinlerin içinde de var, onlar sorun değil).
-// Bu test SAYIYI TAVANDA tutuyor: azalabilir, ARTAMAZ.
+// `data/` dışında hiç emoji kalmadı; bu test geri gelmesini engeller.
 import assert from 'node:assert';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -28,23 +27,10 @@ const sozlukMetni = ikonKaynak.slice(
 const IKONLAR = new Function(`return ${sozlukMetni}`)();
 
 /**
- * Bu sayı YALNIZCA AZALABİLİR. Ekran temizlendikçe güncelle.
- *
- * 308 -> 320 (4 Eyl 2026): katalog 64'ten 75 dala çıktı ve 11 yeni dalın
- * SİMGESİ eklendi (bazıları iki kod noktası olduğu için sayı 12 arttı).
- * Bunlar navigasyon ikonu DEĞİL, her sporun kendi simgesi — yani aşağıdaki
- * HARIC listesinin `data/` için saydığı gerekçenin aynısı. Spor listesi
- * SportsScreen.js içinde durduğu için o dışlamanın kapsamına girmiyor.
- *
- * DİKKAT: bu tavan yükseltmesi arayüze emoji ikon eklemek için mazeret
- * değildir. Ikon.js'te karşılığı olan bir şey için emoji kullanılırsa
- * (kurum panelleri düğmesinde olduğu gibi) düzeltilecek yer koddur,
- * burası değil.
- *
- * 320 -> 322 (21 Ara 2026): Buz Pateni ikiye ayrıldı, 76. dalın simgesi
- * (⛸️ = 2 kod noktası) SportsScreen.js'e eklendi.
+ * 23 Ara 2026: son emojiler de kalktı (308 → 322 → 126 → 0). Artırma:
+ * ikon gerekiyorsa Ikon.js, spor simgesi gerekiyorsa sporIkonu.js kullan.
  */
-const TAVAN = 126;
+const TAVAN = 0;
 
 /**
  * `data/` KAPSAM DIŞI. Oradaki emoji İÇERİKTİR, ikon değil:
@@ -53,9 +39,8 @@ const TAVAN = 126;
  */
 const HARIC = ['data'];
 
-// Emoji aralıkları — metin içindeki emojiyi de sayar, o yüzden tavan yüksek.
-// Amaç sıfırlamak değil, GERİ ARTMASINI engellemek.
-const EMOJI = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu;
+// Emoji aralıkları — yorum ve metin içindekiler de sayılır.
+const EMOJI = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}]/gu;
 
 const jsDosyalari = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => {
   const p = path.join(dir, e.name);

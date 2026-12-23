@@ -6,7 +6,7 @@
  * verebileceği yaş ülkeye göre değişiyor (GDPR'da üye devletler bir aralık
  * içinde kendi eşiğini seçiyor; ABD'de COPPA ayrı bir eşik kullanıyor).
  *
- * ⚠️ TABLO HENÜZ DOLDURULMADI. Ülke eşikleri UYDURULAMAZ — yanlış eşik,
+ * TABLO HENÜZ DOLDURULMADI. Ülke eşikleri UYDURULAMAZ — yanlış eşik,
  * çocuğu korumasız bırakır ya da yetişkini gereksiz engeller. Değerler
  * `docs/hukuk/02_global_cocuk_verisi.md` araştırmasından, kaynak göstererek
  * girilecek. O zamana kadar HERKES için en katı kural uygulanır.
@@ -28,7 +28,7 @@ export const VARSAYILAN_RIZA_YASI = 18;
  * Ülke kodu (ISO 3166-1 alpha-2) → çocuğun KENDİ BAŞINA rıza verebileceği yaş.
  * Bu yaşın ALTINDAKİ kullanıcı için veli onayı zorunludur.
  *
- * ⚠️ Buraya değer eklerken KAYNAK yaz. Kaynaksız satır kabul edilmez.
+ * Buraya değer eklerken KAYNAK yaz. Kaynaksız satır kabul edilmez.
  * Örnek biçim:
  *   TR: { yas: 18, kaynak: 'KVKK — ... (doğrulanmalı)' },
  */

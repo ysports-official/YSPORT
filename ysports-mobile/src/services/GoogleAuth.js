@@ -10,7 +10,7 @@
  * Açık değilse google-services.json'da `oauth_client` boş gelir ve bu dosya
  * hazirMi() === false döner — düğme gösterilmez, sessizce patlamaz.
  *
- * ⚠️ NATIVE MODÜL: OTA ile gitmez, yeni APK derlemesi gerekir.
+ * NATIVE MODÜL: OTA ile gitmez, yeni APK derlemesi gerekir.
  */
 import { GoogleAuthProvider, signInWithCredential } from 'firebase/auth';
 import { doc, setDoc, serverTimestamp } from 'firebase/firestore';
