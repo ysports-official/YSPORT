@@ -38,6 +38,7 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
   const [sporcularim, setSporcularim] = useState([]);
   const [islem, setIslem] = useState('');
   const [duyurular, setDuyurular] = useState([]);
+  const duyuruMesgul = useRef(false);
   const [duyuruText, setDuyuruText] = useState('');
   const [ilceInput, setIlceInput]   = useState('');
   const [loading, setLoading]       = useState(true);
@@ -168,7 +169,8 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
   };
 
   const handleDuyuru = async () => {
-    if (!duyuruText.trim()) return;
+    if (!duyuruText.trim() || duyuruMesgul.current) return;
+    duyuruMesgul.current = true;   // çift dokunuş aynı duyuruyu iki kez yayınlardı
     try {
       await addDoc(collection(db(), 'duyurular'), {
         text: duyuruText.trim(), scope: 'il', il: temsilci.il,
@@ -177,6 +179,7 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
       setDuyuruText('');
       await fetchDuyurular(temsilci.il);
     } catch (e) { console.warn('duyuru:', e); Alert.alert('Hata', 'Duyuru gönderilemedi.'); }
+    finally { duyuruMesgul.current = false; }
   };
 
   const handleIlceEkle = async () => {

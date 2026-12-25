@@ -216,7 +216,7 @@ export default function KesfetScreen({ navigation, route }) {
       ) : error ? (
         <View style={s.center}>
           <Text style={s.errText}>Videolar yüklenemedi</Text>
-          <Text style={s.errDetail}>{error}</Text>
+          <Text style={s.errDetail}>İnternetini kontrol edip tekrar dene.</Text>
           <TouchableOpacity style={s.retry} onPress={load}>
             <Text style={s.retryText}>Tekrar dene</Text>
           </TouchableOpacity>

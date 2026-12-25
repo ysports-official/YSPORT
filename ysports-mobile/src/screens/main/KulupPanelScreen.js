@@ -1,16 +1,16 @@
 import { renk } from '../../theme';
 import { auth } from '../../services/FirebaseConfig';
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import {
   View, Text, ScrollView, TextInput, TouchableOpacity,
-  FlatList, Modal, Alert, ActivityIndicator,
+  Modal, Alert, ActivityIndicator, KeyboardAvoidingView,
   StyleSheet, StatusBar,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   getFirestore, doc, getDoc, setDoc, collection,
   addDoc, getDocs, query, where,
-  serverTimestamp,
+  serverTimestamp, writeBatch,
 } from 'firebase/firestore';
 import { getApp } from 'firebase/app';
 import { MaterialCommunityIcons as I } from '@expo/vector-icons';
@@ -18,6 +18,7 @@ import PanelBaslik, { OnayBekliyor, onayDusecekSor } from '../../components/Pane
 import { KAPSAM, onayDuser } from '../../services/kurumKapsami';
 import { ILLER } from '../../services/kartKurallari';
 import { listedenBul } from '../../services/aramaGecmisi';
+import { adayBekliyor } from '../../services/bugunKurallari';
 
 // ponytail: lazy getter — avoids module-level getApp() before Firebase init
 const db = () => getFirestore(getApp());
@@ -37,9 +38,9 @@ function Card({ children, style }) {
 function SectionTitle({ title }) {
   return <Text style={s.sectionTitle}>{title}</Text>;
 }
-function Btn({ label, onPress, color = C.primary, style }) {
+function Btn({ label, onPress, color = C.primary, style, disabled }) {
   return (
-    <TouchableOpacity style={[s.btn, { backgroundColor: color }, style]} onPress={onPress}>
+    <TouchableOpacity style={[s.btn, { backgroundColor: color }, disabled && { opacity: 0.5 }, style]} onPress={onPress} disabled={disabled}>
       <Text style={s.btnText}>{label}</Text>
     </TouchableOpacity>
   );
@@ -71,6 +72,8 @@ export default function KulupPanelScreen({ navigation, route }) {
 
   // Veriler
   const [sporcular,      setSporcular]      = useState([]);
+  const [adaylar,        setAdaylar]        = useState([]);
+  const [eksikVeri,      setEksikVeri]      = useState(false);
   const [sponsorlar,     setSponsorlar]     = useState([]);
   const [haberler,       setHaberler]       = useState([]);
   const [takvim,         setTakvim]         = useState({});
@@ -88,7 +91,8 @@ export default function KulupPanelScreen({ navigation, route }) {
   // Her bölüm AYRI denenir: onaysız kulüpte kurallar sporcu listesini reddeder;
   // eskiden tek ret bütün yüklemeyi düşürüyor, panel sonsuza kadar dönüyordu.
   const loadAll = useCallback(async () => {
-    const dene = async (ad, is) => { try { await is(); } catch (e) { console.warn('KulupPanel', ad, e.message); } };
+    let hatali = false;
+    const dene = async (ad, is) => { try { await is(); } catch (e) { hatali = true; console.warn('KulupPanel', ad, e.message); } };
     await auth.authStateReady();
     const resolvedUid = auth.currentUser?.uid || uid;
     if (resolvedUid && resolvedUid !== uid) setUid(resolvedUid);
@@ -123,6 +127,12 @@ export default function KulupPanelScreen({ navigation, route }) {
       setSporcular(ss.docs.map(d => ({ id: d.id, ...d.data() })));
     });
 
+    // Temsilcinin kararını bekleyen adaylar: eklenen sporcu listede görünmeyince yeniden ekleniyordu.
+    await dene('adaylar', async () => {
+      const as = await getDocs(query(collection(db(), 'pendingAthletes'), where('ekleyenKulup', '==', resolvedUid)));
+      setAdaylar(as.docs.map(d => ({ id: d.id, ...d.data() })).filter(adayBekliyor));
+    });
+
     // Sponsorlar
     await dene('sponsorlar', async () => {
       const sponsorSnap = await getDocs(collection(db(), 'kulupler', resolvedUid, 'sponsorlar'));
@@ -145,6 +155,7 @@ export default function KulupPanelScreen({ navigation, route }) {
       setTakvim(tak);
     });
 
+    setEksikVeri(hatali);
     setLoading(false);
   }, [uid]);
 
@@ -210,7 +221,9 @@ export default function KulupPanelScreen({ navigation, route }) {
     const { sponsorAdi, miktar, sporDali, athleteId } = yeniSponsor;
     if (!sponsorAdi.trim()) { Alert.alert('Hata', 'Sponsor adı zorunlu'); return; }
     try {
-    await addDoc(collection(db(), 'sponsorTeklifleri'), {
+    // İki kayıt birlikte yazılır: yarım kalırsa yeniden deneme sporcuya ikinci teklifi yollardı.
+    const b = writeBatch(db());
+    b.set(doc(collection(db(), 'sponsorTeklifleri')), {
       sponsorAdi: sponsorAdi.trim(), miktar, sporDali,
       ...(athleteId ? { athleteId } : {}),   // sporcunun bildirimlerine düşer
       kulup: kulup.kulupAdi,
@@ -218,9 +231,10 @@ export default function KulupPanelScreen({ navigation, route }) {
       createdAt: serverTimestamp(),
     });
     // ponytail: ayrıca kulüp sponsorlar subcollection'ına da yaz (liste görünümü için)
-    await addDoc(collection(db(), 'kulupler', uid, 'sponsorlar'), {
-      sponsorAdi, miktar, sporDali, createdAt: serverTimestamp(),
+    b.set(doc(collection(db(), 'kulupler', uid, 'sponsorlar')), {
+      sponsorAdi: sponsorAdi.trim(), miktar, sporDali, createdAt: serverTimestamp(),
     });
+    await b.commit();
     } catch (e) { reddedildi(e); return; }
     setYeniSponsor({ sponsorAdi: '', miktar: '', sporDali: '' });
     setSponsorModal(false);
@@ -247,7 +261,8 @@ export default function KulupPanelScreen({ navigation, route }) {
     setSaving(true);
     try {
       await Promise.all(
-        DAYS.map(gun =>
+        // Yüklenmemiş günü yazma: takvim okunamadıysa kayıtlı saatler boşalırdı.
+        DAYS.filter(gun => takvim[gun] !== undefined).map(gun =>
           setDoc(doc(db(), 'kulupler', uid, 'takvim', gun), { saat: takvim[gun] || '' }, { merge: true })
         )
       );
@@ -271,6 +286,11 @@ export default function KulupPanelScreen({ navigation, route }) {
       <PanelBaslik baslik="Kulüp Paneli" navigation={navigation} />
       <ScrollView contentContainerStyle={s.scroll}>
         {!onayli && <OnayBekliyor />}
+        {eksikVeri && (
+          <TouchableOpacity onPress={loadAll} style={s.eksik} accessibilityRole="button">
+            <Text style={s.eksikYazi}>Bazı bilgiler yüklenemedi. Yeniden denemek için dokun.</Text>
+          </TouchableOpacity>
+        )}
 
         {/* ── 1. Header ── */}
         <Card style={s.headerCard}>
@@ -284,7 +304,7 @@ export default function KulupPanelScreen({ navigation, route }) {
                 style={s.headerInput}
               />
               <View style={s.row}>
-                <Btn label={saving ? '...' : 'Kaydet'} onPress={saveKulup} style={{ flex: 1, marginRight: 6 }} />
+                <Btn label={saving ? '...' : 'Kaydet'} onPress={saveKulup} disabled={saving} style={{ flex: 1, marginRight: 6 }} />
                 <Btn label="İptal" onPress={() => { setEditMode(false); setEditKulup(kulup); }} color={C.ikincil} style={{ flex: 1 }} />
               </View>
             </>
@@ -310,7 +330,7 @@ export default function KulupPanelScreen({ navigation, route }) {
         <SectionTitle title="Sporcu Kadrosu" />
         <Card>
           {sporcular.length === 0
-            ? <Empty msg="Henüz sporcu yok" />
+            ? (adaylar.length === 0 && <Empty msg="Henüz sporcu yok" />)
             : sporcular.map(sp => (
               <TouchableOpacity key={sp.id} style={s.listRow} accessibilityLabel={`${sp.fullName || sp.ad || 'Sporcu'}, maç analizi`}
                 onPress={() => navigation.navigate('MacAnalizi', { uid: sp.id, sporcuAdi: sp.fullName || [sp.ad, sp.soyad].filter(Boolean).join(' ') || 'İsimsiz', onayTur: 'kulup' })}>
@@ -319,6 +339,12 @@ export default function KulupPanelScreen({ navigation, route }) {
               </TouchableOpacity>
             ))
           }
+          {adaylar.map(a => (
+            <View key={a.id} style={s.listRow}>
+              <Text style={s.listName}>{[a.ad, a.soyad].filter(Boolean).join(' ') || 'İsimsiz'}</Text>
+              <Text style={[s.listSub, { color: C.gold }]}>Temsilci onayı bekliyor</Text>
+            </View>
+          ))}
           {sporcular.length > 0 && <Btn label="Takım sonuçlarını gir" style={{ marginTop: 10 }}
             onPress={() => navigation.navigate('HizliKayit', { onayTur: 'kulup', sporcular: sporcular.map((sp) => ({ id: sp.id, ad: sp.fullName || [sp.ad, sp.soyad].filter(Boolean).join(' ') || 'İsimsiz' })) })} />}
           <Btn label="+ Sporcu Ekle" onPress={() => setSporcuModal(true)} color={C.ikincil} style={{ marginTop: 10 }} />
@@ -338,7 +364,7 @@ export default function KulupPanelScreen({ navigation, route }) {
               />
             </View>
           ))}
-          <Btn label={saving ? 'Kaydediliyor...' : 'Takvimi Kaydet'} onPress={saveTakvim} color={C.ikincil} style={{ marginTop: 10 }} />
+          <Btn label={saving ? 'Kaydediliyor...' : 'Takvimi Kaydet'} onPress={saveTakvim} disabled={saving} color={C.ikincil} style={{ marginTop: 10 }} />
         </Card>
 
         {/* ── 5. Sponsorluk ── */}
@@ -394,6 +420,7 @@ export default function KulupPanelScreen({ navigation, route }) {
           <Btn
             label={saving ? 'Kaydediliyor...' : 'Değişiklikleri Kaydet'}
             onPress={saveKulup}
+            disabled={saving}
             style={{ marginTop: 4 }}
           />
           {saved && <Text style={s.savedMsg}><I name="check" size={14} color={C.green} /> Kaydedildi</Text>}
@@ -461,18 +488,26 @@ export default function KulupPanelScreen({ navigation, route }) {
 
 // ── Reusable modal wrapper ──────────────────────────────────────
 function FormModal({ visible, title, onClose, onSave, children }) {
+  // ref: iki hızlı dokunuş arasında state henüz yenilenmez, kayıt iki kez giderdi.
+  const mesgul = useRef(false);
+  const [bekle, setBekle] = useState(false);
+  const kaydet = async () => {
+    if (mesgul.current) return;
+    mesgul.current = true; setBekle(true);
+    try { await onSave(); } finally { mesgul.current = false; setBekle(false); }
+  };
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
-      <View style={s.modalOverlay}>
+      <KeyboardAvoidingView style={s.modalOverlay} behavior="padding">
         <View style={s.modalBox}>
           <Text style={s.modalTitle}>{title}</Text>
-          {children}
+          <ScrollView style={{ flexGrow: 0, flexShrink: 1 }} keyboardShouldPersistTaps="handled">{children}</ScrollView>
           <View style={s.row}>
             <Btn label="İptal"  onPress={onClose} color={C.ikincil}   style={{ flex: 1, marginRight: 6 }} />
-            <Btn label="Kaydet" onPress={onSave}  color={C.primary} style={{ flex: 1 }} />
+            <Btn label={bekle ? 'Kaydediliyor...' : 'Kaydet'} onPress={kaydet} disabled={bekle} style={{ flex: 1 }} />
           </View>
         </View>
-      </View>
+      </KeyboardAvoidingView>
     </Modal>
   );
 }
@@ -503,8 +538,10 @@ const s = StyleSheet.create({
   statBox:     { flex: 1, backgroundColor: C.card, borderRadius: 12, borderWidth: 1, borderColor: C.border, padding: 12, alignItems: 'center' },
   statVal:     { color: C.white, fontSize: 24, fontWeight: '800' },
   statLabel:   { color: C.sec, fontSize: 12, marginTop: 2 },
+  eksik:       { backgroundColor: C.card, borderRadius: 12, borderWidth: 1, borderColor: C.gold, padding: 14, marginBottom: 12 },
+  eksikYazi:   { color: C.white, fontSize: 14 },
   listRow:     { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: C.border },
-  listName:    { color: C.white, fontWeight: '600', fontSize: 14 },
+  listName:    { color: C.white, fontWeight: '600', fontSize: 14, flex: 1, marginRight: 10 },
   listSub:     { color: C.sec, fontSize: 12 },
   takvimRow:   { flexDirection: 'row', alignItems: 'center', marginBottom: 8 },
   takvimGun:   { color: C.white, width: 90, fontSize: 13 },
@@ -519,7 +556,7 @@ const s = StyleSheet.create({
   empty:       { color: C.sec, textAlign: 'center', paddingVertical: 12, fontSize: 13 },
   row:         { flexDirection: 'row' },
   modalOverlay:{ flex: 1, backgroundColor: 'rgba(0,0,0,0.7)', justifyContent: 'flex-end' },
-  modalBox:    { backgroundColor: C.card, borderTopLeftRadius: 20, borderTopRightRadius: 20, padding: 20, borderTopWidth: 1, borderColor: C.border },
+  modalBox:    { maxHeight: '100%', backgroundColor: C.card, borderTopLeftRadius: 20, borderTopRightRadius: 20, padding: 20, borderTopWidth: 1, borderColor: C.border },
   modalTitle:  { color: C.white, fontSize: 17, fontWeight: '800', marginBottom: 14 },
   mInput:      { marginBottom: 10 },
 });

@@ -294,6 +294,14 @@ await dene('sıradan üye aday kuyruğuna yazamaz', false, () => setDoc(D('z', '
 await dene('başka kulüp adına aday yazılamaz', false, () => setDoc(D('kB', 'pendingAthletes/k2'), aday()));
 await dene('onaysız kulüp aday yazamaz', false, () => setDoc(D('kX', 'pendingAthletes/k3'), aday({ ekleyenKulup: 'kX' })));
 await dene('aday onaylı doğamaz', false, () => setDoc(D('kA', 'pendingAthletes/k4'), aday({ durum: 'onaylandi' })));
+const topluTeklif = (uid, id, spr) => () => {
+  const b = writeBatch(kim(uid));
+  b.set(T(uid, id), { ...tek(spr), kulupUid: uid });
+  b.set(doc(kim(uid), `kulupler/${uid}/sponsorlar/${id}`), { sponsorAdi: 'ABC', miktar: '5000' });
+  return b.commit();
+};
+await dene('kulüp teklifi ve listesini birlikte yazar', true, topluTeklif('kA', 'tb1', 'ck1'));
+await dene('toplu yazımla başka kulübün sporcusuna teklif yazılamaz', false, topluTeklif('kA', 'tb2', 'ck2'));
 await dene('kulüp kendi adaylarını listeler (hesap silme)', true, () => getDocs(query(collection(kim('kA'), 'pendingAthletes'), where('ekleyenKulup', '==', 'kA'))));
 await dene('üye kendini yönetici yapamaz', false, () => setDoc(D('z', 'admins/z'), { x: 1 }));
 await dene('üye hesap listesi çekemez', false, () => getDocs(query(collection(kim('z'), 'users'), limit(1))));
