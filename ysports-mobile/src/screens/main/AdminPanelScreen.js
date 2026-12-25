@@ -158,8 +158,10 @@ export default function AdminPanelScreen({ navigation }) {
           <Text style={s.bos}>Onay bekleyen kurum hesabı yok.</Text>
         ) : kurumlar.map(k => (
           <View key={k.ref.path} style={s.kart}>
-            <Text style={s.kartBaslik}>{k.fullName || k.ad || k.id}</Text>
-            <Text style={s.kartMeta}>{k.tur}{k.il ? ` · ${k.il}` : ''}</Text>
+            <Text style={s.kartBaslik}>{k.kulupAdi || k.fedAdi || k.fullName || k.ad || k.id}</Text>
+            <Text style={s.kartMeta}>{[k.tur, k.fullName, k.il || k.sehir].filter(Boolean).join(', ')}</Text>
+            <Text style={s.kartMeta}>{(([ad, deger]) => (deger ? `Göreceği sporcular: ${deger}` : `Eksik: ${ad} girmeden sporcu göremez`))(
+              k.tur === 'Kulüp' ? ['kulüp adını', k.kulupAdi] : k.tur === 'Federasyon' ? ['spor dalını', k.sporDali] : ['görev ilini', k.il])}</Text>
             <View style={s.butonlar}>
               <TouchableOpacity
                 style={[s.btn, { borderColor: renk.basari }]}

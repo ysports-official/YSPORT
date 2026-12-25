@@ -46,6 +46,26 @@ service cloud.firestore {
       );
     }
 
+    // KAPSAM (25 Ara 2026): onaylı kurum yalnız KENDİ sporcusunu görür ve doğrular.
+    // Kulüp → kulüp adı, federasyon → spor dalı, il temsilcisi → il eşleşmesi.
+    // Eskiden onaylı her kurum, çocuklar dahil bütün sporcuları okuyabiliyordu.
+    // Liste sorgusu aynı şartı where ile taşımak zorundadır (src/services/kurumKapsami.js).
+    function kurumAlani(kol, alan) {
+      return get(/databases/$(database)/documents/$(kol)/$(request.auth.uid)).data.get(alan, '');
+    }
+    function kapsamda(d) {
+      return isAuth() && (
+        (onayliKurum('kulupler') && kurumAlani('kulupler', 'kulupAdi') != ''
+          && d.kulup == kurumAlani('kulupler', 'kulupAdi'))
+        || (onayliKurum('federasyonlar') && kurumAlani('federasyonlar', 'sporDali') != ''
+          && d.sporDali == kurumAlani('federasyonlar', 'sporDali'))
+        || (onayliKurum('ilTemsilcileri') && kurumAlani('ilTemsilcileri', 'il') != ''
+          && (d.sehir == kurumAlani('ilTemsilcileri', 'il') || d.il == kurumAlani('ilTemsilcileri', 'il'))));
+    }
+    function sporcusu(uid) {
+      return isAuth() && kapsamda(get(/databases/$(database)/documents/sporcular/$(uid)).data);
+    }
+
     // Kurum kendi profilini düzenleyebilir ama KENDİNİ ONAYLAYAMAZ.
     // 20 Ara 2026: eski hâli (resource == null ? ... : diff) canlı testte
     // DELİNDİ — onaysız kulüp kendine onayli:true yazabildi. Artık oluşturma
@@ -55,9 +75,12 @@ service cloud.firestore {
         && request.resource.data.get('onayli', false) == false
         && !request.resource.data.keys().hasAny(['onaylayan', 'onayTarihi']));
     }
-    function kurumGunceller(uid) {
+    // `alan` kapsamı belirler (kulüp adı / dal / il). Değişirse onay düşmek zorunda:
+    // yoksa onaylı kulüp adını değiştirip başka kulübün sporcularına ulaşırdı.
+    function kurumGunceller(uid, alan) {
       return isAdmin() || (isSelf(uid)
-        && request.resource.data.get('onayli', false) == resource.data.get('onayli', false)
+        && request.resource.data.get('onayli', false)
+           == (request.resource.data.get(alan, '') == resource.data.get(alan, '') ? resource.data.get('onayli', false) : false)
         && request.resource.data.get('onaylayan', null) == resource.data.get('onaylayan', null)
         && request.resource.data.get('onayTarihi', null) == resource.data.get('onayTarihi', null));
     }
@@ -154,7 +177,7 @@ service cloud.firestore {
     // visibility=='public' olanları görür. 18 yaş altı hesaplar
     // 'restricted' açıldığı için buraya DÜŞMEZ.
     match /sporcular/{uid} {
-      allow get:    if isSelf(uid) || isStaff() || resource.data.visibility == 'public';
+      allow get:    if isSelf(uid) || resource.data.visibility == 'public' || kapsamda(resource.data);
 
       // ⚠️ BURASI BİR ÇOCUK GÜVENLİĞİ KURALIDIR — gevşetilmemeli.
       //
@@ -171,9 +194,9 @@ service cloud.firestore {
       // `visibility` şartını sorguda görmezse `list`i tümden reddeder. Yani
       // süzgeci unutan bir ekran sessizce fazla veri çekemez, hata verir.
       // Tüm halka açık ekranlar (Keşfet, Yetenek Avı, Piyasa, Spor Detay,
-      // Sporcular) bu süzgeci zaten kullanıyor; kurum panelleri isStaff()
-      // üzerinden geçtiği için etkilenmez.
-      allow list:   if isStaff() ||
+      // Sporcular) bu süzgeci zaten kullanıyor; kurum panelleri
+      // kapsamda() üzerinden geçer.
+      allow list:   if kapsamda(resource.data) ||
                        (isAuth()
                         && request.query.limit <= 100
                         && resource.data.visibility == 'public');
@@ -182,10 +205,11 @@ service cloud.firestore {
       allow create: if isSelf(uid) && rolu(uid) == 'sporcu'
                     && !request.resource.data.keys().hasAny(dogrulanmisAlanlar())
                     && sporcuKorunur(uid, {});
-      // Kurum, 18 altı profili herkese açamaz / onay durumunu değiştiremez.
+      // Kurum yalnız kendi sporcusunun DOĞRULAMA alanlarını yazar; adını, kulübünü,
+      // ilini, yaşını, görünürlüğünü değiştiremez.
       allow update: if isAdmin() ||
-                    (isStaff() && !request.resource.data.diff(resource.data).affectedKeys()
-                        .hasAny(['visibility', 'consentStatus', 'isMinor', 'birthDate'])) ||
+                    (kapsamda(resource.data) && request.resource.data.diff(resource.data).affectedKeys()
+                        .hasOnly(dogrulanmisAlanlar().concat(['kocTarih', 'onayDurumu', 'lisansNo', 'updatedAt']))) ||
                     (isSelf(uid) && !request.resource.data.diff(resource.data).affectedKeys().hasAny(dogrulanmisAlanlar())
                      && sporcuKorunur(uid, resource.data));
       allow delete: if isSelf(uid);
@@ -195,7 +219,7 @@ service cloud.firestore {
       // onaylı temsilcisi maç sayımını onaylar veya onun adına sayar. Sporcu onay
       // alanlarını yazamaz ve onaylanan kaydı değiştiremez (silebilir: hesap silme hakkı).
       match /performans/{docId} {
-        allow read:   if isSelf(uid) || isStaff();
+        allow read:   if isSelf(uid) || sporcusu(uid);
         allow create: if (isSelf(uid) && !request.resource.data.keys().hasAny(onayAlanlari()))
                       || (request.resource.data.get('kaynak', '') == 'mac_analizi'
                           && request.resource.data.keys().hasOnly(['sporAdi', 'sure', 'cekim', 'olaylar', 'kaynak', 'createdAt', 'onaylayan', 'onayTur', 'onayTarihi'])
@@ -224,7 +248,7 @@ service cloud.firestore {
       // Videolar — sahibi ve kurumlar her şeyi görür.
       // Halka açık Keşfet akışı AŞAĞIDAKİ koleksiyon grubu kuralından geçer.
       match /videolar/{vid} {
-        allow read:  if isSelf(uid) || isStaff() || isAdmin() || resource.data.visibility == 'public';
+        allow read:  if isSelf(uid) || resource.data.visibility == 'public' || isAdmin() || sporcusu(uid);
         // KEŞFET KURALI: yalnızca SPORCU rolü video paylaşır. İzleyici,
         // kulüp, sponsor vb. hesaplar izler ama yükleyemez.
         // Gizli profilin videosu herkese açık olamaz; kimse kendi videosunu onaylayamaz.
@@ -243,7 +267,7 @@ service cloud.firestore {
       // Sosyal medya gönderileri — sporcunun bildirdiği Instagram/TikTok
       // bağlantıları. Yönetici inceler; videolardaki desenin aynısı.
       match /sosyalGonderiler/{gid} {
-        allow read:   if isSelf(uid) || isStaff() || isAdmin();
+        allow read:   if isSelf(uid) || isAdmin() || sporcusu(uid);
         allow create: if isSelf(uid)
                       && request.resource.data.reviewStatus == 'pending';
         allow delete: if isSelf(uid);
@@ -259,7 +283,7 @@ service cloud.firestore {
       // buradan delinirdi.
       match /{alt}/{rest=**} {   // en az 1 alt parça: belgenin kendisine UYMAZ
         // `ozel` sosyal hesap anahtarlarını tutar: yalnız sunucu ve sahibi görür.
-        allow read:  if isSelf(uid) || (isStaff() && alt != 'ozel');
+        allow read:  if isSelf(uid) || (alt != 'ozel' && sporcusu(uid));
         allow write: if isSelf(uid) && !(alt in ['videolar', 'sosyalGonderiler', 'performans']);
       }
     }
@@ -391,7 +415,7 @@ service cloud.firestore {
       allow get:    if isAuth();           // kulüp adı herkese görünür
       allow list:   if isAuth();
       allow create: if kurumOlusturur(uid);
-      allow update: if kurumGunceller(uid);
+      allow update: if kurumGunceller(uid, 'kulupAdi');
       allow delete: if isSelf(uid) || isAdmin();
       // 20 Ara 2026: '{sub=**}' rules v2'de SIFIR parçayla da eşleşir → kurum
       // belgesinin kendisine "isSelf yazar" izni veriyor, onayli delinmişti.
@@ -405,7 +429,7 @@ service cloud.firestore {
       allow get:    if isAuth();
       allow list:   if isAuth();
       allow create: if kurumOlusturur(uid);
-      allow update: if kurumGunceller(uid);
+      allow update: if kurumGunceller(uid, 'sporDali');
       allow delete: if isSelf(uid) || isAdmin();
       // 20 Ara 2026: '{sub=**}' rules v2'de SIFIR parçayla da eşleşir → kurum
       // belgesinin kendisine "isSelf yazar" izni veriyor, onayli delinmişti.
@@ -419,7 +443,7 @@ service cloud.firestore {
       allow get:    if isSelf(uid) || isStaff() || isAdmin();
       allow list:   if isStaff() || isAdmin();
       allow create: if kurumOlusturur(uid);
-      allow update: if kurumGunceller(uid);
+      allow update: if kurumGunceller(uid, 'il');
       allow delete: if isSelf(uid) || isAdmin();
       // 20 Ara 2026: '{sub=**}' rules v2'de SIFIR parçayla da eşleşir → kurum
       // belgesinin kendisine "isSelf yazar" izni veriyor, onayli delinmişti.
@@ -438,7 +462,7 @@ service cloud.firestore {
       allow list:   if isAuth() && (resource.data.scoutId == request.auth.uid
                                  || resource.data.athleteId == request.auth.uid);
       allow create: if isAuth() && request.resource.data.scoutId == request.auth.uid
-                    && (acikSporcu(request.resource.data.athleteId) || isStaff());
+                    && acikSporcu(request.resource.data.athleteId);
       // Taraflar değiştirilemez: kayıt başka birine taşınamaz.
       allow update: if isAuth() && (resource.data.scoutId == request.auth.uid
                                  || resource.data.athleteId == request.auth.uid)
@@ -481,20 +505,28 @@ service cloud.firestore {
     // ─── sozlesmeler ────────────────────────────────────────────────────
     match /sozlesmeler/{id} {
       allow get:    if isAuth() && (resource.data.athleteId == request.auth.uid
-                                 || resource.data.clubId == request.auth.uid
-                                 || isStaff());
+                                 || resource.data.clubId == request.auth.uid);
       // 20 Ara 2026: eskiden list herkese açıktı (tüm sözleşmeler okunabiliyordu)
-      allow list:   if isStaff() || (isAuth() && (resource.data.athleteId == request.auth.uid
-                                               || resource.data.clubId == request.auth.uid));
-      allow create: if isStaff();
-      allow update: if isStaff();
+      allow list:   if isAuth() && (resource.data.athleteId == request.auth.uid
+                                 || resource.data.clubId == request.auth.uid);
+      allow create: if onayliKurum('kulupler') && request.resource.data.clubId == request.auth.uid
+                    && sporcusu(request.resource.data.athleteId);
+      allow update: if onayliKurum('kulupler') && resource.data.clubId == request.auth.uid
+                    && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['clubId', 'athleteId']);
       allow delete: if false;
     }
 
     // ─── duyurular / haberler ───────────────────────────────────────────
     match /duyurular/{id} {
-      allow read:  if isAuth();
-      allow write: if isStaff();
+      // Kurum yalnız kendi adına yazar, başkasının duyurusunu değiştiremez.
+      function yazari(d) {
+        return isAuth() && (d.get('fedUid', '') == request.auth.uid || d.get('kulupUid', '') == request.auth.uid
+                            || d.get('createdBy', '') == request.auth.uid);
+      }
+      allow read:   if isAuth();
+      allow create: if isStaff() && yazari(request.resource.data);
+      allow update: if isStaff() && yazari(resource.data) && yazari(request.resource.data);
+      allow delete: if yazari(resource.data) || isAdmin();
     }
     match /haberler/{id} {
       allow read:  if isAuth();
@@ -503,23 +535,41 @@ service cloud.firestore {
 
     // ─── lisanslar / pendingAthletes / sponsorTeklifleri ────────────────
     match /lisanslar/{id} {
-      allow read:  if isAuth();
-      allow write: if isStaff();
+      // Ad ve lisans numarası kişisel veridir: yalnız veren federasyon ve yönetici.
+      allow read:   if isAuth() && (resource.data.fedUid == request.auth.uid || isAdmin());
+      allow create: if onayliKurum('federasyonlar') && request.resource.data.fedUid == request.auth.uid;
+      allow update: if onayliKurum('federasyonlar') && resource.data.fedUid == request.auth.uid
+                    && request.resource.data.fedUid == request.auth.uid;
+      allow delete: if onayliKurum('federasyonlar') && resource.data.fedUid == request.auth.uid;
     }
     match /pendingAthletes/{id} {
-      allow read:  if isStaff();
+      // Aday çocuk olabilir: yalnız ilin temsilcisi ve ekleyen kulüp görür.
+      function ilgili(d) {
+        return isAuth() && (d.ekleyenKulup == request.auth.uid
+          || (onayliKurum('ilTemsilcileri') && kurumAlani('ilTemsilcileri', 'il') != '' && d.il == kurumAlani('ilTemsilcileri', 'il')));
+      }
+      allow read:  if ilgili(resource.data);
       allow create: if isAuth() && request.resource.data.get('uid', request.auth.uid) == request.auth.uid;
-      allow update, delete: if isStaff();
+      // Kararı yalnız temsilci verir ve yalnız karar alanlarını yazar.
+      allow update: if onayliKurum('ilTemsilcileri') && kurumAlani('ilTemsilcileri', 'il') != ''
+                    && resource.data.il == kurumAlani('ilTemsilcileri', 'il')
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['durum', 'kararVeren', 'kararTarihi'])
+                    && request.resource.data.get('kararVeren', '') == request.auth.uid;
+      allow delete: if ilgili(resource.data);
     }
     match /sponsorTeklifleri/{id} {
-      allow get:    if isAuth() && (resource.data.athleteId == request.auth.uid || isStaff() || isAdmin());
-      allow list:   if isStaff() || isAdmin() || (isAuth() && resource.data.athleteId == request.auth.uid);
+      // Tutarı yalnız teklifi yazan kulüp, sporcu ve yönetici görür.
+      function teklifSahibi(d) { return isAuth() && d.kulupUid == request.auth.uid; }
+      allow get:    if isAuth() && (resource.data.athleteId == request.auth.uid || teklifSahibi(resource.data) || isAdmin());
+      allow list:   if isAdmin() || (isAuth() && (resource.data.athleteId == request.auth.uid || teklifSahibi(resource.data)));
       // Kurum, sporcunun yerine kabul edemez ve parayı gelmiş gösteremez.
-      allow create: if isStaff() && !request.resource.data.keys().hasAny(yanitAlanlari());
+      allow create: if onayliKurum('kulupler') && teklifSahibi(request.resource.data)
+                    && !request.resource.data.keys().hasAny(yanitAlanlari())
+                    && (!('athleteId' in request.resource.data) || sporcusu(request.resource.data.athleteId));
       // Sporcu yalnızca yanıt verir; tutarı/sponsoru değiştiremez.
       // Yanıtlanmış teklifin içeriğini de kurum değiştiremez.
-      allow update: if (isStaff() && resource.data.get('durum', '') == ''
-                        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(yanitAlanlari()))
+      allow update: if (onayliKurum('kulupler') && teklifSahibi(resource.data) && resource.data.get('durum', '') == ''
+                        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(yanitAlanlari().concat(['athleteId', 'kulupUid'])))
         || (isAdmin() && resource.data.get('durum', '') == 'kabul'
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['yatirimGeldi', 'yatirimTarihi']))
         || (isAuth() && resource.data.athleteId == request.auth.uid
@@ -528,7 +578,7 @@ service cloud.firestore {
             && (resource.data.get('durum', '') == '' || request.resource.data.durum == resource.data.durum)
             && (request.resource.data.durum == 'red'
                 || (request.resource.data.durum == 'kabul' && yetiskin(request.auth.uid))));
-      allow delete: if isStaff() && resource.data.get('durum', '') != 'kabul';
+      allow delete: if teklifSahibi(resource.data) && resource.data.get('durum', '') != 'kabul';
     }
 
     // ─── VARSAYILAN: her şey kapalı ─────────────────────────────────────

@@ -12,7 +12,9 @@ import {
 } from 'firebase/firestore';
 import { getApp } from 'firebase/app';
 import { auth } from '../../services/FirebaseConfig';
-import PanelBaslik, { OnayBekliyor } from '../../components/PanelBaslik';
+import PanelBaslik, { OnayBekliyor, onayDusecekSor } from '../../components/PanelBaslik';
+import DalListesi from '../../components/DalListesi';
+import { KAPSAM, kapsamSuzgeci, onayDuser } from '../../services/kurumKapsami';
 
 // ponytail: lazy getter — avoids module-level getApp() before Firebase init
 const db = () => getFirestore(getApp());
@@ -26,6 +28,9 @@ export default function FederasyonPanelScreen({ navigation, route }) {
   const [fedAdi, setFedAdi]         = useState('');
   const [email, setEmail]           = useState('');
   const [telefon, setTelefon]       = useState('');
+  const [sporDali, setSporDali]     = useState('');
+  const [kayitliDal, setKayitliDal] = useState('');   // onayın geçerli olduğu dal
+  const [dalModal, setDalModal]     = useState(false);
 
   // İstatistikler
   const [stats, setStats]           = useState({ sporcu: null, lisans: 0 });
@@ -59,10 +64,12 @@ export default function FederasyonPanelScreen({ navigation, route }) {
         const d = fedSnap.exists() ? fedSnap.data() : {};
         if (!active) return;
         setFedAdi(d.fedAdi || ''); setEmail(d.email || ''); setTelefon(d.telefon || '');
+        setSporDali(d.sporDali || ''); setKayitliDal(d.sporDali || '');
         setOnayli(d.onayli === true);
         setStats(x => ({ ...x, lisans: d.lisansSayisi || 0 }));
-        if (d.onayli === true) {
-          const n = await getCountFromServer(collection(db(), 'sporcular'));
+        const [suzgec] = kapsamSuzgeci('federasyon', d);
+        if (suzgec) {
+          const n = await getCountFromServer(query(collection(db(), 'sporcular'), where(suzgec[0], '==', suzgec[1])));
           if (active) setStats(x => ({ ...x, sporcu: n.data().count }));
         }
       } catch (e) { console.warn('FederasyonPanel bilgi:', e.message); if (active) setYuklenemedi(true); }
@@ -82,11 +89,15 @@ export default function FederasyonPanelScreen({ navigation, route }) {
     if (!uid) return;
     // Bilgiler hiç gelmediyse form boştur; kaydetmek gerçek kaydı silerdi.
     if (yuklenemedi) { Alert.alert('Kaydedilemedi', 'Bilgilerin yüklenemedi. Paneli yeniden açıp tekrar dene.'); return; }
+    const dusecek = onayDuser('federasyon', { onayli, sporDali: kayitliDal }, { sporDali });
+    if (dusecek && !(await onayDusecekSor(KAPSAM.federasyon.ad))) return;
     setSaving(true);
     try {
       await setDoc(doc(db(), 'federasyonlar', uid), {
-        fedAdi, email, telefon, updatedAt: serverTimestamp(),
+        fedAdi, email, telefon, sporDali, ...(dusecek && { onayli: false }), updatedAt: serverTimestamp(),
       }, { merge: true });
+      setKayitliDal(sporDali);
+      if (dusecek) { setOnayli(false); setStats(x => ({ ...x, sporcu: null })); }
       Alert.alert('Kaydedildi', 'Federasyon bilgileri güncellendi.');
     } catch (e) {
       console.warn('kaydet error:', e);
@@ -94,7 +105,7 @@ export default function FederasyonPanelScreen({ navigation, route }) {
     } finally {
       setSaving(false);
     }
-  }, [uid, fedAdi, email, telefon, yuklenemedi]);
+  }, [uid, fedAdi, email, telefon, sporDali, kayitliDal, onayli, yuklenemedi]);
 
   // ─── Lisans ver ─────────────────────────────────────────────────
   const lisansVer = useCallback(async () => {
@@ -186,6 +197,16 @@ export default function FederasyonPanelScreen({ navigation, route }) {
         </View>
       </Modal>
 
+      <Modal visible={dalModal} animationType="slide" onRequestClose={() => setDalModal(false)}>
+        <SafeAreaView style={s.root}>
+          <PanelBaslik baslik="Spor dalını seç" />
+          <DalListesi secili={sporDali} onSec={(d) => { setSporDali(d); setDalModal(false); }} />
+          <TouchableOpacity activeOpacity={0.85} style={s.btnClose} onPress={() => setDalModal(false)}>
+            <Text style={s.btnText}>Kapat</Text>
+          </TouchableOpacity>
+        </SafeAreaView>
+      </Modal>
+
       <PanelBaslik baslik="Federasyon Paneli" navigation={navigation} />
       <ScrollView contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
         {!onayli && <OnayBekliyor />}
@@ -242,6 +263,10 @@ export default function FederasyonPanelScreen({ navigation, route }) {
           <Text style={s.label}>Federasyon Adı</Text>
           <TextInput style={s.input} value={fedAdi} onChangeText={setFedAdi}
             placeholder="Federasyon adı" placeholderTextColor={renk.metinSolgun} />
+          <Text style={[s.label, s.mt8]}>Spor dalı (yalnız bu dalın sporcularını görürsün)</Text>
+          <TouchableOpacity style={s.input} onPress={() => setDalModal(true)} accessibilityRole="button">
+            <Text style={{ color: sporDali ? renk.metin : renk.metinSolgun }}>{sporDali || 'Spor dalı seç'}</Text>
+          </TouchableOpacity>
           <Text style={[s.label, s.mt8]}>E-posta</Text>
           <TextInput style={s.input} value={email} onChangeText={setEmail}
             placeholder="iletisim@federasyon.org" placeholderTextColor={renk.metinSolgun}

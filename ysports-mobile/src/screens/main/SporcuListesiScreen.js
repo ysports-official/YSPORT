@@ -6,17 +6,18 @@
  * alanında olduğu için liste çoğunlukla belge kimlikleriyle doluydu, arama ve
  * süzme yoktu, yetki hatası sessizce yutuluyordu.
  *
- * Yetki: tam liste yalnız YÖNETİCİNİN ONAYLADIĞI kurum hesaplarına açıktır
- * (firestore.rules → isStaff). Onaysız hesapta kural reddeder; o zaman
- * yalnız herkese açık profiller gösterilir ve durum açıkça yazılır.
+ * Yetki: onaylı kurum yalnız KENDİ sporcularını görür (kulüp adı, spor dalı, il;
+ * bkz. kurumKapsami.js ve firestore.rules → kapsamda). Diğer herkes yalnız herkese
+ * açık profilleri görür ve nedeni ekranda yazılır.
  */
 import React, { useCallback, useEffect, useState } from 'react';
 import SonAramalar, { useSonAramalar } from '../../components/SonAramalar';
 import { sadelestir } from '../../services/aramaGecmisi';
 import { View, Text, TextInput, FlatList, TouchableOpacity, StyleSheet, ActivityIndicator, RefreshControl } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { collection, query, where, limit, getDocs } from 'firebase/firestore';
-import { db } from '../../services/FirebaseConfig';
+import { collection, doc, getDoc, query, where, limit, getDocs } from 'firebase/firestore';
+import { auth, db } from '../../services/FirebaseConfig';
+import { KAPSAM, kapsamSuzgeci } from '../../services/kurumKapsami';
 import { renk } from '../../theme';
 
 const adOf = (v) => v.fullName || [v.ad, v.soyad].filter(Boolean).join(' ') || v.displayName || '';
@@ -24,8 +25,9 @@ const kucuk = (t) => sadelestir(t);
 
 export default function SporcuListesiScreen({ navigation, route }) {
   const sadeceBekleyen = route?.params?.filtre === 'bekliyor';
+  const role = route?.params?.role;
   const [liste, setListe] = useState(null);
-  const [kisitli, setKisitli] = useState(false);
+  const [kisitli, setKisitli] = useState('');
   const [hata, setHata] = useState('');
   const [ara, setAra] = useState('');
   const sonAra = useSonAramalar('sporcu');
@@ -33,34 +35,35 @@ export default function SporcuListesiScreen({ navigation, route }) {
 
   const yukle = useCallback(async () => {
     setHata('');
-    const tabloyaCevir = (snap) => snap.docs.map((d) => ({ id: d.id, ...d.data() }))
+    const tabloyaCevir = (docs) => [...new Map(docs.map((d) => [d.id, d])).values()].map((d) => ({ id: d.id, ...d.data() }))
       .map((v) => ({
         id: v.id, ad: adOf(v), sporDali: v.sporDali || '', sehir: v.sehir || '', kulup: v.kulup || '',
         cocuk: v.isMinor !== false, onay: v.consentStatus, onayDurumu: v.onayDurumu, lisansNo: v.lisansNo || '',
         acik: v.visibility === 'public',
       }))
       .sort((a, b) => a.ad.localeCompare(b.ad, 'tr'));
+    const sporcular = collection(db, 'sporcular');
     try {
-      const q = sadeceBekleyen
-        ? query(collection(db, 'sporcular'), where('onayDurumu', '==', 'bekliyor'), limit(300))
-        : query(collection(db, 'sporcular'), limit(300));
-      setListe(tabloyaCevir(await getDocs(q)));
-      setKisitli(false);
-    } catch (e) {
-      if (e?.code !== 'permission-denied') {
-        setHata('Liste yüklenemedi. İnternet bağlantını kontrol et.');
-        setListe([]);
+      const k = KAPSAM[role];
+      const kurum = k ? (await getDoc(doc(db, k.kol, auth.currentUser.uid))).data() || {} : {};
+      const suzgec = kapsamSuzgeci(role, kurum);
+      if (suzgec.length) {
+        const s = await Promise.all(suzgec.map(([alan, deger]) => getDocs(query(sporcular, where(alan, '==', deger),
+          ...(sadeceBekleyen ? [where('onayDurumu', '==', 'bekliyor')] : []), limit(300)))));
+        setListe(tabloyaCevir(s.flatMap((x) => x.docs)));
+        setKisitli('');
       } else {
-        // Onaysız kurum: yalnız herkese açık profiller (kural bu şartı sorguda ister)
-        setKisitli(true);
-        try {
-          setListe(sadeceBekleyen ? [] : tabloyaCevir(await getDocs(
-            query(collection(db, 'sporcular'), where('visibility', '==', 'public'), limit(100)))));
-        } catch { setListe([]); }
+        setKisitli(!k ? 'Burada yalnız herkese açık profiller görünür.'
+          : kurum.onayli === true ? `Kendi sporcularını görmek için panelinden ${k.ad} gir. Şimdilik yalnız herkese açık profiller görünür.`
+            : 'Hesabın henüz yönetici onayı almadı. Onaylanana kadar yalnız herkese açık profilleri görürsün; 18 yaş altı sporcular bu listede yer almaz.');
+        setListe(sadeceBekleyen ? [] : tabloyaCevir((await getDocs(query(sporcular, where('visibility', '==', 'public'), limit(100)))).docs));
       }
+    } catch {
+      setHata('Liste yüklenemedi. İnternet bağlantını kontrol et.');
+      setListe([]);
     }
     setYenile(false);
-  }, [sadeceBekleyen]);
+  }, [sadeceBekleyen, role]);
 
   useEffect(() => { yukle(); }, [yukle]);
 
@@ -79,12 +82,7 @@ export default function SporcuListesiScreen({ navigation, route }) {
         placeholderTextColor={renk.metinSolgun} autoCorrect={false}
         returnKeyType="search" onSubmitEditing={() => sonAra.ekle(ara)} />
       {!ara && <SonAramalar arama={sonAra} onSec={setAra} />}
-      {kisitli && (
-        <Text style={st.uyari}>
-          Hesabın henüz yönetici onayı almadı. Onaylanana kadar yalnız herkese açık profilleri görürsün;
-          18 yaş altı sporcular bu listede yer almaz.
-        </Text>
-      )}
+      {!!kisitli && <Text style={st.uyari}>{kisitli}</Text>}
       {liste === null ? <ActivityIndicator color={renk.vurgu} style={{ marginTop: 40 }} /> : (
         <FlatList
           data={gorunen}

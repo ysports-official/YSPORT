@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, TouchableOpacity } from 'react-native';
+import { Alert, View, Text, TouchableOpacity } from 'react-native';
 import Ikon from '../theme/Ikon';
 import { renk } from '../theme';
 
@@ -16,6 +16,12 @@ export default function PanelBaslik({ baslik, navigation }) {
     </View>
   );
 }
+
+/** Ad, il veya dal değişince onay düşer; kullanıcı kaydetmeden önce bilsin. */
+export const onayDusecekSor = (neyi) => new Promise((r) => Alert.alert('Yeniden onay gerekecek',
+  `${neyi[0].toLocaleUpperCase('tr-TR')}${neyi.slice(1)} değiştiriyorsun. Kaydedersen yönetici yeniden onaylayana kadar sporcu listesi kapanır.`,
+  [{ text: 'Vazgeç', style: 'cancel', onPress: () => r(false) }, { text: 'Kaydet', onPress: () => r(true) }],
+  { cancelable: true, onDismiss: () => r(false) }));
 
 export function OnayBekliyor() {
   return (

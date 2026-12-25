@@ -14,7 +14,8 @@ import {
 } from 'firebase/firestore';
 import { getApp } from 'firebase/app';
 import { MaterialCommunityIcons as I } from '@expo/vector-icons';
-import PanelBaslik, { OnayBekliyor } from '../../components/PanelBaslik';
+import PanelBaslik, { OnayBekliyor, onayDusecekSor } from '../../components/PanelBaslik';
+import { KAPSAM, onayDuser } from '../../services/kurumKapsami';
 
 // ponytail: lazy getter — avoids module-level getApp() before Firebase init
 const db = () => getFirestore(getApp());
@@ -150,15 +151,19 @@ export default function KulupPanelScreen({ navigation, route }) {
   // ── Kulüp bilgisi kaydet ──
   const saveKulup = async () => {
     if (!editKulup.kulupAdi.trim()) { Alert.alert('Hata', 'Kulüp adı zorunlu'); return; }
+    const yeni = { ...editKulup, kulupAdi: editKulup.kulupAdi.trim() };
+    const dusecek = onayDuser('kulup', { ...kulup, onayli }, yeni);
+    if (dusecek && !(await onayDusecekSor(KAPSAM.kulup.ad))) return;
     setSaving(true);
     try {
-      await setDoc(doc(db(), 'kulupler', uid), editKulup, { merge: true });
+      await setDoc(doc(db(), 'kulupler', uid), { ...yeni, ...(dusecek && { onayli: false }) }, { merge: true });
     } catch (e) {
       setSaving(false);
       Alert.alert('Kaydedilemedi', 'Bilgiler kaydedilemedi. İnternetini kontrol edip tekrar dene.');
       return;
     }
-    setKulup(editKulup);
+    setKulup(yeni);
+    if (dusecek) { setOnayli(false); setSporcular([]); }
     setEditMode(false);
     setSaving(false);
     setSaved(true);

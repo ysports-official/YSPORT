@@ -72,7 +72,7 @@ function HomeStack({ route }) {
       <Stack.Screen name="AdminPanel"        component={AdminPanelScreen}        />
       <Stack.Screen name="PanelGezgini"      component={PanelGezginiScreen}      />
       <Stack.Screen name="SporcuKart"        component={SporcuKartScreen}        />
-      <Stack.Screen name="SporcuListesi"     component={SporcuListesiScreen}     />
+      <Stack.Screen name="SporcuListesi"     component={SporcuListesiScreen}     initialParams={{ uid, role }} />
       {/* Hesap silme Ayarlar'dan açılır; Ayarlar bu stack'te olduğu için
           burada kayıtlı olmak zorunda (kardeş stack'e navigate edilemez). */}
       <Stack.Screen

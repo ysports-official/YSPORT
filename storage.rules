@@ -30,22 +30,11 @@ service firebase.storage {
           && firestore.get(/databases/(default)/documents/sporcular/$(uid)).data.visibility == 'public';
     }
 
-    // Kurum hesabı — firestore.rules'taki isStaff/isAdmin ile AYNI desen:
-    // ilgili koleksiyonda kayıt VARSA kurumdur. Yetki uygulamadan verilemez.
-    // En sona konuldu: 4 adede kadar okuma yapıyor, ucuz koşullar önce dener.
-    // 20 Ara 2026: yalnızca VARLIK değil, yönetici onayı (onayli==true) da
-    // şart — Firestore'daki 7 Kas düzeltmesinin Storage karşılığı.
-    function onayliKurum(kol) {
-      let p = /databases/(default)/documents/$(kol)/$(request.auth.uid);
-      return firestore.exists(p) && firestore.get(p).data.get('onayli', false) == true;
-    }
-    function kurum() {
-      return auth() && (
-        onayliKurum('kulupler') ||
-        onayliKurum('federasyonlar') ||
-        onayliKurum('ilTemsilcileri') ||
-        firestore.exists(/databases/(default)/documents/admins/$(request.auth.uid))
-      );
+    // 25 Ara 2026: onaylı her kurum bütün çocukların dosyasını açabiliyordu.
+    // Kaldırıldı: uygulama görselleri kayıttaki (Firestore kuralıyla korunan)
+    // adresten gösterir, kurumun depoya doğrudan erişmesi gerekmez.
+    function yonetici() {
+      return auth() && firestore.exists(/databases/(default)/documents/admins/$(request.auth.uid));
     }
 
     // ─── Videolar ────────────────────────────────────────────────────────
@@ -56,7 +45,7 @@ service firebase.storage {
       // visibility=='public' ile korunuyordu ama dosyanın kendisi korunmuyordu
       // — belge gizli, dosya açık. Kodun kendi yorumu da bu boşluğu
       // işaretlemişti ("katı bir kural gerekirse firestore.get ile...").
-      allow read: if kendisi(uid) || acikProfil(uid) || kurum();
+      allow read: if kendisi(uid) || acikProfil(uid) || yonetici();
 
       allow write: if kendisi(uid)
                    && request.resource.size < 200 * 1024 * 1024
@@ -70,7 +59,7 @@ service firebase.storage {
     // varsayılan kural her şeyi kapatıyordu, kodda yükleme yoktu, veri
     // modelinde alan yoktu, ekranlarda avatar adın ilk harfiydi.
     match /profil/{uid}/{file} {
-      allow read: if kendisi(uid) || acikProfil(uid) || kurum();
+      allow read: if kendisi(uid) || acikProfil(uid) || yonetici();
 
       // 5 MB: profil fotoğrafı için fazlasıyla yeterli. Üst sınır olmazsa
       // depolama kotası tek kullanıcıyla tüketilebilir.

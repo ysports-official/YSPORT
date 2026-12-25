@@ -19,7 +19,7 @@ export function bugunIsleri({ role, kurum = {}, user = {}, belgeler = [], bekley
     ekle('onay', 'bekle', 'Kurum hesabın onay bekliyor', 'Yönetici onaylayınca sporcu listesi açılır', 'uyari', null);
   }
   const eksik = role === 'kulup' ? (!kurum.kulupAdi && 'Kulüp adını') || (!kurum.sehir && 'Kulübün ilini')
-    : role === 'federasyon' ? !kurum.fedAdi && 'Federasyon adını'
+    : role === 'federasyon' ? (!kurum.fedAdi && 'Federasyon adını') || (!kurum.sporDali && 'Federasyonun spor dalını')
       : !kurum.il && 'Görev ilini';
   if (eksik) ekle('bilgi', 'panel', `${eksik} gir`, 'Sporcuların buna göre listelenir', 'uyari', { ekran: panel });
 

@@ -6,6 +6,7 @@ import { collection, doc, getDoc, getDocs, limit, query, where } from 'firebase/
 import { db } from '../services/FirebaseConfig';
 import { rolBelgeleri } from '../services/imzaBelgeleri';
 import { bugunIsleri, adayBekliyor, GUNLER } from '../services/bugunKurallari';
+import { kapsamSuzgeci } from '../services/kurumKapsami';
 import Ikon from '../theme/Ikon';
 import { renk } from '../theme';
 
@@ -21,8 +22,8 @@ async function oku(role, uid) {
   if (role === 'kulup') {
     v.antrenman = await getDoc(doc(db, 'kulupler', uid, 'takvim', GUNLER[new Date().getDay()]))
       .then((s) => (s.data()?.saat || '').trim()).catch(() => '');
-  } else if (kurum.onayli === true && role === 'federasyon') {
-    v.bekleyen = await say(query(sporcular, where('onayDurumu', '==', 'bekliyor'), limit(300)));
+  } else if (role === 'federasyon' && kapsamSuzgeci(role, kurum).length) {
+    v.bekleyen = await say(query(sporcular, where('sporDali', '==', kurum.sporDali), where('onayDurumu', '==', 'bekliyor'), limit(300)));
   } else if (kurum.onayli === true && kurum.il) {
     [v.bekleyen, v.puansiz] = await Promise.all([
       say(query(collection(db, 'pendingAthletes'), where('il', '==', kurum.il), limit(300)), adayBekliyor),

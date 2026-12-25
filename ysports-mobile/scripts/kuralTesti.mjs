@@ -1,7 +1,7 @@
 // Firestore kural testi — YEREL emülatör, canlı veriye dokunmaz. Java 17+ gerekir.
 //   npx firebase-tools@13 emulators:exec --only firestore --project demo-ysports "node ysports-mobile/scripts/kuralTesti.mjs"
 import { initializeApp } from 'firebase/app';
-import { getFirestore, connectFirestoreEmulator, doc, setDoc, getDoc, updateDoc, deleteDoc, writeBatch, serverTimestamp, setLogLevel } from 'firebase/firestore';
+import { getFirestore, connectFirestoreEmulator, doc, setDoc, getDoc, getDocs, collection, query, where, limit, updateDoc, deleteDoc, writeBatch, serverTimestamp, setLogLevel } from 'firebase/firestore';
 
 if (!process.env.FIRESTORE_EMULATOR_HOST) { console.error('Emülatör yok, durduruldu.'); process.exit(2); }
 setLogLevel('silent');
@@ -92,7 +92,9 @@ await kur('admins/ad', { x: 1 });
 await kur('users/y1', { role: 'sporcu', isMinor: false });
 await kur('users/c1', { role: 'sporcu', isMinor: true });
 const T = (uid, id) => doc(kim(uid), `sponsorTeklifleri/${id}`);
-const tek = (a) => ({ athleteId: a, sponsorAdi: 'ABC', miktar: '5000' });
+await kur('sporcular/y1', { kulup: 'A Kulübü', visibility: 'restricted' });
+await kur('sporcular/c1', { kulup: 'A Kulübü', visibility: 'restricted' });
+const tek = (a) => ({ kulupUid: 'kA', athleteId: a, sponsorAdi: 'ABC', miktar: '5000' });
 const duyur = (uid, id, s, ek = {}, onayla = true) => () => {
   const b = writeBatch(kim(uid));
   if (onayla) b.update(T(uid, id), { yatirimGeldi: true, yatirimTarihi: serverTimestamp() });
@@ -164,6 +166,8 @@ await dene('sporcu videosunu onaylı yükleyemez', false, () => setDoc(V('n1', '
 await dene('sporcu videosunu kendisi onaylayamaz', false, () => updateDoc(V('n1', 'v1'), { reviewStatus: 'approved' }));
 await dene('yönetici videoyu onaylar', true, () => updateDoc(doc(kim('ad'), 'sporcular/n1/videolar/v1'), { reviewStatus: 'approved' }));
 await kur('sporcular/n1/ozel/sosyalBaglanti', { x: 1 });
+await kur('sporcular/s1/ozel/sosyalBaglanti', { x: 1 });
+await dene('kendi kulübü de sosyal hesap anahtarını okuyamaz', false, () => getDoc(D('kA', 'sporcular/s1/ozel/sosyalBaglanti')));
 await dene('kulüp sosyal hesap anahtarını okuyamaz', false, () => getDoc(D('kA', 'sporcular/n1/ozel/sosyalBaglanti')));
 await dene('kulüp diğer alt kayıtları okur', true, () => getDoc(D('kA', 'sporcular/s1/izinler/a')));
 const vb = (uid, ek = {}) => ({ tur: 'yeni_video', sporcuUid: uid, sporcuAdi: 'Ali', videoId: 'v1', videoBaslik: 'x', createdAt: serverTimestamp(), ...ek });
@@ -178,5 +182,71 @@ await dene('eşleşme başkasına taşınamaz', false, () => updateDoc(D('z', 'm
 await dene('sporcu eşleşmeyi kabul eder', true, () => updateDoc(D('n1', 'matches/e1'), { status: 'accepted' }));
 await kur('sporcular/y1', { visibility: 'restricted' });
 await dene('yönetici kapalı profili okuyamaz', false, () => getDoc(doc(kim('ad'), 'sporcular/y1')));
+// ── KAPSAM: onaylı kurum yalnız kendi sporcusunu görür ──
+const C1 = 'sporcular/ck1', C2 = 'sporcular/ck2';
+await kur(C1, { kulup: 'A Kulübü', sehir: 'Samsun', sporDali: 'Güreş', onayDurumu: 'bekliyor', visibility: 'restricted' });
+await kur(C2, { kulup: 'B Kulübü', sehir: 'İzmir', sporDali: 'Yüzme', visibility: 'restricted' });
+await kur(C2 + '/performans/p', { x: 1 });
+await kur(C2 + '/videolar/v', { visibility: 'restricted' });
+await kur('federasyonlar/fG', { sporDali: 'Güreş', onayli: true });
+await kur('federasyonlar/fBos', { fedAdi: 'X', onayli: true });
+await kur('federasyonlar/fX', { sporDali: 'Güreş', onayli: false });
+const L = (uid, ...s) => () => getDocs(query(collection(kim(uid), 'sporcular'), ...s, limit(300)));
+await dene('kulüp kendi sporcusunu okur', true, () => getDoc(D('kA', C1)));
+await dene('kulüp başka kulübün çocuğunu okuyamaz', false, () => getDoc(D('kA', C2)));
+await dene('kulüp başkasının ölçümünü okuyamaz', false, () => getDoc(D('kA', C2 + '/performans/p')));
+await dene('kulüp başkasının gizli videosunu okuyamaz', false, () => getDoc(D('kA', C2 + '/videolar/v')));
+await dene('kulüp kendi listesini alır', true, L('kA', where('kulup', '==', 'A Kulübü')));
+await dene('kulüp başka kulübün listesini alamaz', false, L('kA', where('kulup', '==', 'B Kulübü')));
+await dene('kulüp süzgeçsiz liste alamaz', false, L('kA'));
+await dene('onaysız kulüp liste alamaz', false, L('kX', where('kulup', '==', 'A Kulübü')));
+await dene('adı boş kulüp boş kulüplü listeyi alamaz', false, L('kBos', where('kulup', '==', '')));
+await dene('federasyon kendi dalını listeler', true, L('fG', where('sporDali', '==', 'Güreş')));
+await dene('federasyon bekleyenleri listeler', true, L('fG', where('sporDali', '==', 'Güreş'), where('onayDurumu', '==', 'bekliyor')));
+await dene('federasyon başka dalı listeleyemez', false, L('fG', where('sporDali', '==', 'Yüzme')));
+await dene('federasyon süzgeçsiz liste alamaz', false, L('fG'));
+await dene('federasyon başka dalın çocuğunu okuyamaz', false, () => getDoc(D('fG', C2)));
+await dene('dalsız federasyon liste alamaz', false, L('fBos', where('sporDali', '==', 'Güreş')));
+await dene('onaysız federasyon liste alamaz', false, L('fX', where('sporDali', '==', 'Güreş')));
+await dene('temsilci ilini (sehir) listeler', true, L('tS', where('sehir', '==', 'Samsun')));
+await dene('temsilci ilini (il) listeler', true, L('tS', where('il', '==', 'Samsun')));
+await dene('temsilci başka ili listeleyemez', false, L('tS', where('sehir', '==', 'İzmir')));
+await dene('herkes açık profilleri listeler', true, () => getDocs(query(collection(kim('z'), 'sporcular'), where('visibility', '==', 'public'), limit(100))));
+await dene('kurum açık profilleri listeler', true, () => getDocs(query(collection(kim('kA'), 'sporcular'), where('visibility', '==', 'public'), limit(100))));
+await dene('temsilci kendi ilinde puan doğrular', true, () => setDoc(D('tS', C1), { sgdScore: 5, sgdDogrulayan: 'tS', kocPuani: 4, kocTarih: serverTimestamp() }, m));
+await dene('temsilci başka ilde puan doğrulayamaz', false, () => setDoc(D('tS', C2), { sgdScore: 5 }, m));
+await dene('kulüp sporcunun kulübünü değiştiremez', false, () => setDoc(D('kA', C1), { kulup: 'B Kulübü' }, m));
+await dene('kulüp sporcunun adını değiştiremez', false, () => setDoc(D('kA', C1), { fullName: 'X' }, m));
+// Kapsam alanı değişirse onay düşer
+await dene('kulüp onayını koruyarak ad değiştiremez', false, () => setDoc(D('kA', 'kulupler/kA'), { kulupAdi: 'B Kulübü' }, m));
+await dene('kulüp telefonunu değiştirir', true, () => setDoc(D('kA', 'kulupler/kA'), { kulupAdi: 'A Kulübü', telefon: '1' }, m));
+await dene('dalsız federasyon onayını koruyarak dal seçemez', false, () => setDoc(D('fBos', 'federasyonlar/fBos'), { sporDali: 'Yüzme' }, m));
+await dene('federasyon onayı düşerek dal seçer', true, () => setDoc(D('fBos', 'federasyonlar/fBos'), { sporDali: 'Yüzme', onayli: false }, m));
+await dene('onayı düşen kendini onaylayamaz', false, () => setDoc(D('fBos', 'federasyonlar/fBos'), { onayli: true }, m));
+await dene('temsilci onayını koruyarak il değiştiremez', false, () => setDoc(D('tS', 'ilTemsilcileri/tS'), { il: 'İzmir' }, m));
+await dene('temsilci onayı düşerek il değiştirir', true, () => setDoc(D('tI', 'ilTemsilcileri/tI'), { il: 'Samsun', onayli: false }, m));
+await dene('onayı düşen temsilci yeni ili göremez', false, L('tI', where('sehir', '==', 'Samsun')));
+// Diğer kayıtlar
+await dene('başka kulübün sporcusuna teklif yazılamaz', false, () => setDoc(T('kA', 't20'), tek('ck2')));
+await dene('başka kulüp adına teklif yazılamaz', false, () => setDoc(T('kB', 't21'), tek('ck1')));
+await dene('başka kulüp teklif tutarını okuyamaz', false, () => getDoc(T('kB', 't1')));
+await dene('kulüp kendi teklifini okur', true, () => getDoc(T('kA', 't1')));
+await dene('sporcu kendi tekliflerini listeler', true, () => getDocs(query(collection(kim('y1'), 'sponsorTeklifleri'), where('athleteId', '==', 'y1'), limit(100))));
+await dene('yönetici kabul edilenleri listeler', true, () => getDocs(query(collection(kim('ad'), 'sponsorTeklifleri'), where('durum', '==', 'kabul'), limit(100))));
+const aday = (ek) => ({ ad: 'A', kulup: 'A Kulübü', il: 'Samsun', ekleyenKulup: 'kA', durum: 'bekliyor', createdAt: serverTimestamp(), ...ek });
+await dene('kulüp aday ekler', true, () => setDoc(D('kA', 'pendingAthletes/a1'), aday()));
+await dene('temsilci kendi ilinin adaylarını listeler', true, () => getDocs(query(collection(kim('tS'), 'pendingAthletes'), where('il', '==', 'Samsun'), limit(20))));
+await dene('başka kulüp adayı okuyamaz', false, () => getDoc(D('kB', 'pendingAthletes/a1')));
+await dene('temsilci adayı onaylar', true, () => setDoc(D('tS', 'pendingAthletes/a1'), { durum: 'onaylandi', kararVeren: 'tS', kararTarihi: serverTimestamp() }, m));
+await dene('kulüp kendi adayını onaylayamaz', false, () => setDoc(D('kA', 'pendingAthletes/a1'), { durum: 'onaylandi', kararVeren: 'kA' }, m));
+await dene('federasyon lisans yazar', true, () => setDoc(D('fG', 'lisanslar/l1'), { fedUid: 'fG', sporcuAdi: 'A', lisansNo: '1' }));
+await dene('yabancı lisansı okuyamaz', false, () => getDoc(D('z', 'lisanslar/l1')));
+await dene('kulüp lisans yazamaz', false, () => setDoc(D('kA', 'lisanslar/l2'), { fedUid: 'kA' }));
+await dene('kulüp duyuru yazar', true, () => setDoc(D('kA', 'duyurular/d1'), { kulupUid: 'kA', metin: 'x' }));
+await dene('başka kurum duyuruyu değiştiremez', false, () => updateDoc(D('kB', 'duyurular/d1'), { metin: 'y' }));
+await dene('başkası adına duyuru yazılamaz', false, () => setDoc(D('kB', 'duyurular/d2'), { kulupUid: 'kA', metin: 'x' }));
+await kur('sozlesmeler/z1', { clubId: 'kA', athleteId: 'y1' });
+await dene('başka kulüp sözleşmeyi okuyamaz', false, () => getDoc(D('kB', 'sozlesmeler/z1')));
+await dene('sporcu sözleşmesini listeler', true, () => getDocs(query(collection(kim('y1'), 'sozlesmeler'), where('athleteId', '==', 'y1'), limit(20))));
 console.log(`${n - kaldi}/${n} geçti`);
 process.exit(kaldi ? 1 : 0);

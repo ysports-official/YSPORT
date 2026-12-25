@@ -6,7 +6,10 @@ import {
   ScrollView, View, Text, TextInput, TouchableOpacity,
   ActivityIndicator, FlatList, StatusBar, StyleSheet, Alert,
 } from 'react-native';
-import PanelBaslik from '../../components/PanelBaslik';
+import PanelBaslik, { onayDusecekSor } from '../../components/PanelBaslik';
+import { KAPSAM, onayDuser } from '../../services/kurumKapsami';
+import { ILLER } from '../../services/kartKurallari';
+import { sadelestir } from '../../services/aramaGecmisi';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { getFirestore, doc, getDoc, setDoc, collection, addDoc, getDocs,
   query, where, orderBy, limit, serverTimestamp } from 'firebase/firestore';
@@ -28,6 +31,7 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
   const [uid, setUid]           = useState(route?.params?.uid || '');
   const [profile, setProfile]   = useState({ ad: '', soyad: '', email: '', telefon: '', il: '' });
   const [temsilci, setTemsilci] = useState({ il: '', ilce: [] });
+  const [kayitliIl, setKayitliIl] = useState('');   // onayın geçerli olduğu il
   const [stats, setStats]       = useState({ sporcu: 0, kulup: 0, federasyon: 0, yeniKayit: 0 });
   const [pending, setPending]   = useState([]);
   // KOÇ GÖREVİ: ilimdeki sporcular — ölçüm doğrulama + 1–5 değerlendirme
@@ -59,6 +63,7 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
         if (temsilciSnap.exists()) setTemsilci(t => ({ ...t, ...temsilciSnap.data() }));
 
         const il = temsilciSnap.data()?.il || '';
+        setKayitliIl(il);
         await Promise.all([
           fetchStats(il),
           fetchPending(il),
@@ -74,19 +79,15 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
     if (!il) return;
     try {
       // ponytail: count queries via getDocs length — good enough for now, upgrade to count() aggregation if >10k docs
-      const [sSnap, kSnap, fSnap] = await Promise.all([
-        getDocs(query(collection(db(), 'sporcular'), where('il', '==', il), limit(500))),
+      const [ilSnap, sehirSnap, kSnap, fSnap] = await Promise.all([
+        ...['il', 'sehir'].map((a) => getDocs(query(collection(db(), 'sporcular'), where(a, '==', il), limit(500)))),
         getDocs(query(collection(db(), 'kulupler'),  where('il', '==', il), limit(500))),
         getDocs(query(collection(db(), 'federasyonlar'), where('il', '==', il), limit(500))),
       ]);
       const thisMonth = new Date(); thisMonth.setDate(1); thisMonth.setHours(0,0,0,0);
-      const yeniSnap = await getDocs(query(
-        collection(db(), 'sporcular'),
-        where('il', '==', il),
-        where('createdAt', '>=', thisMonth),
-        limit(500),
-      ));
-      setStats({ sporcu: sSnap.size, kulup: kSnap.size, federasyon: fSnap.size, yeniKayit: yeniSnap.size });
+      const kayit = new Map([...ilSnap.docs, ...sehirSnap.docs].map((d) => [d.id, d.data().createdAt?.toDate?.()]));
+      const yeniKayit = [...kayit.values()].filter((t) => t >= thisMonth).length;
+      setStats({ sporcu: kayit.size, kulup: kSnap.size, federasyon: fSnap.size, yeniKayit });
     } catch (e) { console.warn('fetchStats:', e); }
   };
 
@@ -191,9 +192,17 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
   };
 
   const handleSaveProfile = async () => {
+    // Sporcu ilini listeden seçer; "samsun" yazılırsa hiçbir sporcu eşleşmezdi.
+    const il = ILLER.find((x) => sadelestir(x) === sadelestir(temsilci.il || '').trim()) || '';
+    if (temsilci.il?.trim() && !il) { Alert.alert('İl bulunamadı', 'İl adını kontrol et. Örnek: Samsun'); return; }
+    const dusecek = onayDuser('temsilci', { onayli: temsilci.onayli, il: kayitliIl }, { il });
+    if (dusecek && !(await onayDusecekSor(KAPSAM.temsilci.ad))) return;
     setSaving(true); setSaved(false);
     try {
-      await setDoc(doc(db(), 'ilTemsilcileri', uid), { ...profile, il: temsilci.il }, { merge: true });
+      await setDoc(doc(db(), 'ilTemsilcileri', uid), { ...profile, il, ...(dusecek && { onayli: false }) }, { merge: true });
+      setKayitliIl(il);
+      setTemsilci(t => ({ ...t, il, ...(dusecek && { onayli: false }) }));
+      if (dusecek) { setSporcularim([]); setPending([]); }
       await setDoc(doc(db(), 'users', uid), profile, { merge: true });
       setSaved(true);
       setTimeout(() => setSaved(false), 2500);

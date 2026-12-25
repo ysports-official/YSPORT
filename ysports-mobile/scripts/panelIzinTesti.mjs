@@ -78,6 +78,7 @@ for (const h of HESAPLAR) {
       uid: cred.user.uid, fullName: h.ad, isMinor: false, visibility: 'public', il: h.il, test: true,
       ...(h.role === 'sporcu' ? { ad: h.ad.split(' ')[0], soyad: 'Test', sehir: h.il, sporDali: 'Güreş', kulup: 'YS Test Kulübü' } : {}),
       ...(h.role === 'kulup' ? { kulupAdi: h.ad } : {}),
+      ...(h.role === 'federasyon' ? { sporDali: 'Güreş', onayli: false } : {}),
       updatedAt: serverTimestamp(),
     }, { merge: true });
   }
@@ -119,7 +120,7 @@ await dene('kulup', 'kulübünün sporcularını listeler', 'izin', () => say(qu
 await dene('kulup', 'sponsorlar alt listesini okur', 'izin', () => say(collection(db, 'kulupler', uid.kulup, 'sponsorlar')));
 await dene('kulup', 'takvim alt listesini okur', 'izin', () => say(collection(db, 'kulupler', uid.kulup, 'takvim')));
 await dene('kulup', 'haberleri okur', 'izin', () => say(query(collection(db, 'haberler'), where('kulup', '==', 'YS Test Kulübü'))));
-await dene('kulup', 'sponsor teklifi oluşturur', 'izin', () => addDoc(collection(db, 'sponsorTeklifleri'), { athleteId: S, sponsorAdi: 'TEST', miktar: 1, test: true }));
+await dene('kulup', 'sponsor teklifi oluşturur', 'izin', () => addDoc(collection(db, 'sponsorTeklifleri'), { athleteId: S, kulupUid: uid.kulup, sponsorAdi: 'TEST', miktar: 1, test: true }));
 await dene('kulup', 'panelden sporcu adayı ekler (pendingAthletes)', 'izin', () => addDoc(collection(db, 'pendingAthletes'), { ad: 'Elle', soyad: 'Eklenen', sporDali: 'Güreş', test: true }));
 await dene('kulup', 'sporcuyu herkese açık yapamaz', 'red', () => setDoc(doc(db, 'sporcular', S), { visibility: 'restricted' }, { merge: true }));
 await dene('kulup', 'onaylayan alanını değiştiremez', 'red', () => setDoc(doc(db, 'kulupler', uid.kulup), { onaylayan: 'ben' + Date.now() }, { merge: true }));
@@ -133,10 +134,10 @@ await dene('kulupOnaysiz', 'sosyal hesap doğrulayamaz', 'red', () => setDoc(doc
 
 // Federasyon
 await dene('federasyon', 'kendi kaydını okur', 'izin', () => getDoc(doc(db, 'federasyonlar', uid.federasyon)).then(() => 1));
-await dene('federasyon', 'tüm sporcuları listeler (panel)', 'izin', () => say(collection(db, 'sporcular')));
+await dene('federasyon', 'süzgeçsiz sporcu listesi alamaz', 'red', () => say(collection(db, 'sporcular')));
 await dene('federasyon', 'duyurularını listeler', 'izin', () => say(query(collection(db, 'duyurular'), where('fedUid', '==', uid.federasyon))));
-await dene('federasyon', 'onay bekleyenleri listeler', 'izin', () => say(query(collection(db, 'sporcular'), where('onayDurumu', '==', 'bekliyor'))));
-await dene('federasyon', 'lisans kaydı ekler', 'izin', () => addDoc(collection(db, 'lisanslar'), { sporcuId: S, test: true }));
+await dene('federasyon', 'onay bekleyenleri listeler', 'izin', () => say(query(collection(db, 'sporcular'), where('sporDali', '==', 'Güreş'), where('onayDurumu', '==', 'bekliyor'))));
+await dene('federasyon', 'lisans kaydı ekler', 'izin', () => addDoc(collection(db, 'lisanslar'), { fedUid: uid.federasyon, sporcuId: S, test: true }));
 await dene('federasyon', 'duyuru yayınlar', 'izin', () => addDoc(collection(db, 'duyurular'), { fedUid: uid.federasyon, baslik: 'TEST', test: true }));
 
 // İl temsilcisi

@@ -16,7 +16,7 @@ assert.deepEqual(id({ role: 'kulup', kurum: tamKulup, belgeler: B, user: { imzal
 assert.deepEqual(id({ role: 'kulup', kurum: tamKulup, belgeler: B, user: { imzalar: { kvkk: { surum: '2' } } } }), []);
 assert.deepEqual(id({ role: 'temsilci', kurum: { onayli: true, il: 'Ordu' }, bekleyen: 2, puansiz: 3 }), ['bekleyen', 'puansiz']);
 assert.deepEqual(id({ role: 'temsilci', kurum: { onayli: true, il: 'Ordu' }, bekleyen: null, puansiz: 0 }), []);
-assert.equal(bugunIsleri({ role: 'federasyon', kurum: { onayli: true, fedAdi: 'F' }, bekleyen: 1 })[0].hedef.params.filtre, 'bekliyor');
+assert.equal(bugunIsleri({ role: 'federasyon', kurum: { onayli: true, fedAdi: 'F', sporDali: 'Güreş' }, bekleyen: 1 })[0].hedef.params.filtre, 'bekliyor');
 assert.ok(adayBekliyor({}) && adayBekliyor({ durum: 'bekliyor' }) && !adayBekliyor({ durum: 'onaylandi' }));
 
 // Takvim belgeleri gun adiyla kayitli; panelle ayni yazilmali. Hedef ekranlar kayitli olmali.
