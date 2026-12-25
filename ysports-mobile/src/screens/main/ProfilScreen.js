@@ -33,7 +33,7 @@ const SPORCU_KISAYOL = [
   { ikon: 'sporDallari', baslik: 'Ölçüm gir', sekme: 'Sports' },
   { ikon: 'sporcu', baslik: 'Kartım', ekran: 'SporcuKart' },
   { ikon: 'performans', baslik: 'Panelim', ekran: 'SporcuDashboard' },
-  { ikon: 'sozlesme', baslik: 'Sözleşmeler', ekran: 'BanaOzelMenu' },
+  { ikon: 'sozlesme', baslik: 'Sözleşmeler', ekran: 'BanaOzelMenu', params: { tekBolum: 'Sözleşmeler' } },
 ];
 
 const SUTUN = 3;

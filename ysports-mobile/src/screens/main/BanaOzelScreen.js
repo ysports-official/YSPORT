@@ -103,6 +103,8 @@ const Baslik = ({ children }) => <Text style={st.grup}>{children}</Text>;
 
 export default function BanaOzelScreen({ navigation, route }) {
   const role = route?.params?.role || 'sporcu';
+  // Profildeki kısayol yalnız bir bölümü açar (ör. Sözleşmeler); menü düğmesi hepsini.
+  const tekBolum = route?.params?.tekBolum;
   const uid = route?.params?.uid || auth.currentUser?.uid || '';
   const [profil, setProfil] = useState({});
   const [kurumOnayli, setKurumOnayli] = useState(null);
@@ -212,10 +214,10 @@ export default function BanaOzelScreen({ navigation, route }) {
             <Ikon ad="geriDon" boyut={28} renkli={renk.metin} />
           </TouchableOpacity>
         )}
-        <Text style={st.ustBaslik}>{navigation.canGoBack() ? 'Menü' : 'Bana Özel'}</Text>
+        <Text style={st.ustBaslik}>{tekBolum || (navigation.canGoBack() ? 'Menü' : 'Bana Özel')}</Text>
       </View>
       <ScrollView contentContainerStyle={{ paddingBottom: 40 }}>
-        <View style={st.kimlik}>
+        {!tekBolum && <View style={st.kimlik}>
           <View style={st.avatar}><Text style={st.avatarHarf}>{(ad || ROL_ADI[role] || '?')[0].toLocaleUpperCase('tr-TR')}</Text></View>
           <View style={{ flex: 1, marginLeft: 16 }}>
             <Text style={st.ad} numberOfLines={1}>{ad || 'Hesabım'}</Text>
@@ -225,22 +227,22 @@ export default function BanaOzelScreen({ navigation, route }) {
             </View>
             {sayac && <Text style={st.alt}>{sayac}</Text>}
           </View>
-        </View>
+        </View>}
 
         {kurumOnayli === false && (
           <Text style={st.not}>Kurum hesabın yönetici onayı bekliyor. Onaylanana kadar 18 yaş altı sporcuları ve tam listeyi göremezsin.</Text>
         )}
 
-        <TextInput style={st.ara} value={ara} onChangeText={setAra} placeholder="Menüde ara"
-          placeholderTextColor={renk.metinSolgun} accessibilityLabel="Menüde ara" />
+        {!tekBolum && <TextInput style={st.ara} value={ara} onChangeText={setAra} placeholder="Menüde ara"
+          placeholderTextColor={renk.metinSolgun} accessibilityLabel="Menüde ara" />}
 
-        {gruplar.map((g) => {
+        {gruplar.filter((g) => !tekBolum || g.baslik === tekBolum).map((g) => {
           const q = ara.trim().toLocaleLowerCase('tr-TR');
           const satirlar = q ? g.satirlar.filter((r) => `${r.baslik} ${r.alt || ''}`.toLocaleLowerCase('tr-TR').includes(q)) : g.satirlar;
           if (!satirlar.length) return null;
           return (
             <View key={g.baslik}>
-              <Baslik>{g.baslik}</Baslik>
+              {!tekBolum && <Baslik>{g.baslik}</Baslik>}
               {satirlar.map((r) => <Satir key={r.baslik} {...r} />)}
             </View>
           );
