@@ -6,7 +6,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons as I } from '@expo/vector-icons';
 import { renk as tema } from '../../theme';
-import { pickVideo, uploadVideo, watchVideos } from '../../services/VideoService';
+import { pickVideo, uploadVideo, videoSil, watchVideos } from '../../services/VideoService';
 import { gonderiBildir, gonderileriIzle } from '../../services/SocialService';
 import { PLATFORM_ADI } from '../../services/sosyalRules';
 import { MIN_DURATION } from '../../services/videoRules';
@@ -53,6 +53,11 @@ export default function MediaCenterScreen({ navigation, route }) {
       Alert.alert('Video yüklenemedi', e.message);
     }
   };
+
+  const videoyuSil = (v) => Alert.alert('Videoyu sil', `"${v.title}" kalıcı olarak silinsin mi? Geri alınamaz.`, [
+    { text: 'Vazgeç', style: 'cancel' },
+    { text: 'Sil', style: 'destructive', onPress: () => videoSil(uid, v).catch((e) => Alert.alert('Silinemedi', e.message)) },
+  ]);
 
   // ── Sosyal medya gönderisi bildirme ──────────────────────────────────
   // Burada eskiden "AI taraması" vardı ama sonucu Math.random() ile
@@ -160,6 +165,9 @@ export default function MediaCenterScreen({ navigation, route }) {
               <Text style={s.videoTitle}>{v.title}</Text>
               <View style={s.videoMeta}>
                 <Text style={s.videoDate}>{fmtDate(v.createdAt)}</Text>
+                <TouchableOpacity onPress={() => videoyuSil(v)} hitSlop={12} accessibilityLabel={`${v.title} videosunu sil`}>
+                  <Text style={s.silYazi}>Sil</Text>
+                </TouchableOpacity>
               </View>
             </View>
           </TouchableOpacity>
@@ -241,7 +249,8 @@ const s = StyleSheet.create({
   approvedText:  { color: tema.metin, fontSize: 12, fontWeight: '700' },
   videoInfo:     { padding: 14 },
   videoTitle:    { color: tema.metin, fontSize: 15, fontWeight: '700' },
-  videoMeta:     { marginTop: 4 },
+  videoMeta:     { marginTop: 4, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  silYazi:       { color: tema.hata, fontSize: 14, fontWeight: '700' },
   videoDate:     { color: tema.metinSolgun, fontSize: 13 },
 
   socialInputRow: { flexDirection: 'row', gap: 8, marginTop: 14 },

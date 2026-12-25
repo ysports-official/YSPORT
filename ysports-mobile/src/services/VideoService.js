@@ -11,9 +11,10 @@
  */
 import * as ImagePicker from 'expo-image-picker';
 import {
-  collection, addDoc, getDoc, doc, query, orderBy, onSnapshot, serverTimestamp,
+  collection, addDoc, getDoc, getDocs, deleteDoc, doc, query, where, orderBy, onSnapshot, serverTimestamp,
 } from 'firebase/firestore';
-import { db } from './FirebaseConfig';
+import { ref, deleteObject } from 'firebase/storage';
+import { db, storage } from './FirebaseConfig';
 import { validateAsset, dosyaUzantisi, icerikTuru } from './videoRules';
 import { dosyaYukle } from './yerelDosya';
 
@@ -94,6 +95,19 @@ export async function uploadVideo(uid, asset, title, onProgress, yayinlayanAdi) 
   }
 
   return { id: created.id, ...data };
+}
+
+/** Videoyu siler: önce dosya (kayıt giderse adresi kaybolur), sonra kayıt ve "yeni video" bildirimi. */
+export async function videoSil(uid, v) {
+  if (v.path) {
+    try { await deleteObject(ref(storage, v.path)); }
+    catch (e) { if (e.code !== 'storage/object-not-found') throw new Error('Dosya silinemedi. İnternetini kontrol edip yeniden dene.'); }
+  }
+  await deleteDoc(doc(db, 'sporcular', uid, 'videolar', v.id));
+  try {
+    const s = await getDocs(query(collection(db, 'bildirimler'), where('sporcuUid', '==', uid)));
+    for (const d of s.docs) if (d.data().videoId === v.id) await deleteDoc(d.ref);
+  } catch (e) { console.warn('[bildirim sil]', e.message); }
 }
 
 /** Sporcunun videolarını canlı dinler. Aboneliği iptal eden fonksiyon döner. */

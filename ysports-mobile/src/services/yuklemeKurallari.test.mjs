@@ -7,6 +7,7 @@ assert.equal(yuklemeAdresi('k.app', 'videos/u1/5.mp4'),
   'https://firebasestorage.googleapis.com/v0/b/k.app/o?uploadType=media&name=videos%2Fu1%2F5.mp4');
 assert.equal(yuklemeHatasi(200), null);
 for (const d of [undefined, 0, 401, 402, 403, 429, 500]) assert.ok(yuklemeHatasi(d), String(d));
+assert.ok(!/kota|sonra/i.test(yuklemeHatasi(402)), '402 beklemekle düzelmez');
 
 // Expo 56'da fetch().blob() her yüklemeyi düşürür; servislere geri dönmesin.
 const kok = new URL('./', import.meta.url);
