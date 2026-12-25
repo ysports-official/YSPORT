@@ -1,0 +1,157 @@
+/**
+ * Kamera/video analiz sayfası (WebView). Yalnız poz çıkarır ve ölçer; KAYDI native taraf yazar.
+ * Görüntü telefondan çıkmaz: model indirilir, çıkarım cihazda yapılır.
+ *
+ * Sürümler SABİT: "latest" kullanılırsa bir gün model değişir ve eski ölçümlerle karşılaştırma bozulur.
+ */
+import { MOTOR } from './motorKaynak.uretilmis.js';
+
+const MP = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.5.0';
+const MODEL = 'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task';
+export const VIDEO_SINIRI_SN = 60;
+const guvenli = (x) => JSON.stringify(x).replace(/</g, '\\u003c');
+
+export function sayfaHtml(hareket, renk) {
+  return `<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:${renk.zemin};color:${renk.metin};font-family:system-ui,sans-serif;overflow:hidden}
+body{display:flex;flex-direction:column}
+#s{position:relative;flex:1;min-height:0;overflow:hidden}
+video,canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.ayna{transform:scaleX(-1)}
+#b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;gap:10px}
+#b b{font-size:19px}#b span{color:${renk.metinIkinci};font-size:15px;line-height:22px}
+#say{position:absolute;left:16px;bottom:14px;font-size:64px;font-weight:800;line-height:1;text-shadow:0 2px 10px black;display:none}
+#say small{display:block;font-size:14px;font-weight:600;margin-top:4px}
+#sure{position:absolute;right:16px;bottom:18px;font-size:18px;font-weight:700;text-shadow:0 2px 8px black}
+#cub{height:4px;background:${renk.yuzey2};display:none}#cub i{display:block;height:100%;width:0;background:${renk.vurgu}}
+#d{display:flex;gap:10px;padding:14px 16px 18px}
+button,label{flex:1;border:0;border-radius:12px;padding:15px 8px;font:700 15px system-ui;color:${renk.metin};background:${renk.yuzey2};text-align:center}
+.ana{background:${renk.vurgu}}.dar{flex:0 0 52px}.yok{display:none}input{display:none}
+</style></head><body>
+<div id="s"><video id="v" muted playsinline></video><canvas id="c"></canvas>
+<div id="b"><b id="bb"></b><span id="bs"></span></div>
+<div id="say"><span id="n">0</span><small id="nb"></small></div><div id="sure"></div></div>
+<div id="cub"><i id="ci"></i></div>
+<div id="d"><button id="kam" class="ana">Kamerayla ölç</button><label id="vid">Videodan ölç<input id="f" type="file" accept="video/*"></label>
+<button id="cev" class="dar" aria-label="Kamerayı çevir">⇄</button><button id="bit" class="ana yok">Bitir</button></div>
+<script type="module">
+${MOTOR}
+const H = ${guvenli(hareket)};
+const $ = (i) => document.getElementById(i), v = $('v'), c = $('c'), g = c.getContext('2d');
+const bildir = (o) => { window.sonMesaj = o; window.ReactNativeWebView && window.ReactNativeWebView.postMessage(JSON.stringify(o)); };
+const yaz = (b, s) => { $('b').style.display = b || s ? 'flex' : 'none'; $('bb').textContent = b || ''; $('bs').textContent = s || ''; };
+const goster = (calisiyor) => { for (const i of ['kam', 'vid', 'cev']) $(i).classList.toggle('yok', calisiyor); $('bit').classList.toggle('yok', !calisiyor); $('say').style.display = calisiyor ? 'block' : 'none'; };
+window.addEventListener('error', (e) => bildir({ tur: 'hata', mesaj: e.message || 'betik hatası' }));
+yaz(H.ad, H.cekim);
+
+let poz = null, kisiler = null, sonKisi = -1e9, onceki = null, yon = 'environment', akis = null, sira = 0, kareler = [], damga = 0, bitisAdres = null;
+async function hazirla() {
+  if (poz) return poz;
+  yaz('Hazırlanıyor…', 'İlk seferde ölçüm modeli indirilir. Bağlantına göre bir dakikayı bulabilir.');
+  const { PoseLandmarker, FilesetResolver } = await import('${MP}/vision_bundle.mjs');
+  const fs = await FilesetResolver.forVisionTasks('${MP}/wasm');
+  const kur = async (runningMode, numPoses) => { const y = (delegate) => PoseLandmarker.createFromOptions(fs, { baseOptions: { modelAssetPath: '${MODEL}', delegate }, runningMode, numPoses }); try { return await y('GPU'); } catch (e) { return y('CPU'); } };
+  // Ayrı model: ölçümü yapan tek kişilik takip değişmesin, eski ölçümlerle kıyas bozulmasın.
+  kisiler = await kur('IMAGE', 3);
+  poz = await kur('VIDEO', 1);
+  return poz;
+}
+const CIZGI = [[11,12],[11,23],[12,24],[23,24],[11,13],[13,15],[12,14],[14,16],[23,25],[25,27],[24,26],[26,28]];
+// Model kadraj dışındaki eklemi TAHMİN eder ve güvenli gösterir; görülmeyen eklemden ölçüm üretilmez.
+const kadrajda = (p) => p.x > -.02 && p.x < 1.02 && p.y > -.02 && p.y < 1.02;
+// Sahne kesmesi için karenin küçük gri kopyası; öncekiyle ortalama fark (0-255).
+const kc = document.createElement('canvas'); kc.width = 32; kc.height = 18; const kg = kc.getContext('2d', { willReadFrequently: true });
+function sahneFarki() {
+  // Yavaş telefonda kare yetişmediyse kıyaslama yapma: gecikme, sahne kesmesi gibi görünür.
+  if (v.seeking) { onceki = null; return 0; }
+  kg.drawImage(v, 0, 0, 32, 18);
+  const p = kg.getImageData(0, 0, 32, 18).data, y = new Float32Array(576);
+  for (let i = 0; i < 576; i++) y[i] = (p[4 * i] + p[4 * i + 1] + p[4 * i + 2]) / 3;
+  const f = onceki ? y.reduce((a, x, i) => a + Math.abs(x - onceki[i]), 0) / 576 : 0;
+  onceki = y; return f;
+}
+function isle(t) {
+  const W = v.videoWidth, Y = v.videoHeight;
+  if (!W) return;
+  if (c.width !== W) { c.width = W; c.height = Y; }
+  damga = Math.max(damga + 1, Math.round(t));
+  const r = poz.detectForVideo(v, damga), n = r.landmarks[0], w = r.worldLandmarks[0], o = W / Y;
+  kareler.push({ t, n: n ? n.map((p) => [p.x * o, p.y, kadrajda(p) ? p.visibility ?? 1 : 0]) : null, w: w ? w.map((p) => [p.x, p.y, p.z]) : null });
+  const kare = kareler[kareler.length - 1];
+  if (!akis) kare.f = sahneFarki();
+  if (t - sonKisi >= (akis ? 2000 : 1000)) { sonKisi = t; kare.k = kisiler.detect(v).landmarks.map((q) => q.map((p) => [p.x * o, p.y, p.visibility ?? 1])); }
+  g.clearRect(0, 0, W, Y);
+  if (!n) return;
+  g.lineWidth = Math.max(3, Y / 180); g.strokeStyle = '${renk.vurgu}'; g.fillStyle = 'white'; g.lineCap = 'round';
+  for (const [a, b] of CIZGI) if (n[a].visibility > .35 && n[b].visibility > .35) { g.beginPath(); g.moveTo(n[a].x * W, n[a].y * Y); g.lineTo(n[b].x * W, n[b].y * Y); g.stroke(); }
+  for (let i = 11; i < 29; i++) if ((i < 17 || i > 22) && n[i].visibility > .35) { g.beginPath(); g.arc(n[i].x * W, n[i].y * Y, g.lineWidth * 1.1, 0, 7); g.fill(); }
+}
+// Ara sayım bütün çekimi yeniden hesaplar. Dönen değer: bir sonrakine kadar beklenecek ms (sürenin en çok ~%7'si).
+const sayac = () => { const bas = performance.now(), r = analizEt(kareler, H); $('n').textContent = r.sayac; $('nb').textContent = r.gecerli ? (r.sayacBirim === 'sn' ? 'saniye' : r.metrikler[0].ad) : r.sorun ? 'Tek sporcu, kesintisiz çekim gerekli' : 'Harekete başla'; return Math.max(700, 15 * (performance.now() - bas)); };
+function bitir(kaynak) {
+  sira++;
+  if (akis) { akis.getTracks().forEach((x) => x.stop()); akis = null; v.srcObject = null; }
+  if (bitisAdres) { v.removeAttribute('src'); v.load(); URL.revokeObjectURL(bitisAdres); bitisAdres = null; }
+  g.clearRect(0, 0, c.width, c.height); $('sure').textContent = ''; $('cub').style.display = 'none'; goster(false); yaz(H.ad, H.cekim);
+  const r = analizEt(kareler, H); kareler = []; sonKisi = -1e9; onceki = null;
+  bildir({ tur: 'sonuc', veri: { ...r, kaynak } });
+}
+const hata = (e) => {
+  const izin = e && (e.name === 'NotAllowedError' || e.name === 'NotFoundError');
+  sira++; if (akis) { akis.getTracks().forEach((x) => x.stop()); akis = null; } goster(false);
+  yaz(izin ? 'Kameraya erişilemedi' : 'Başlatılamadı', izin ? 'Telefonun ayarlarından Y SPORTS için kamera iznini aç ya da "Videodan ölç"ü kullan.' : navigator.onLine === false ? 'İnternet yok. İlk kullanımda ölçüm modelinin inmesi gerekir.' : 'Tekrar dene. Sürerse "Videodan ölç"ü kullan.');
+  bildir({ tur: 'uyari', mesaj: String(e && e.message || e) });
+};
+async function kamera() {
+  const ben = ++sira;
+  try {
+    goster(true); $('say').style.display = 'none';
+    akis = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: yon }, width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 30 } } });
+    v.srcObject = akis; for (const x of [v, c]) x.classList.toggle('ayna', yon === 'user');
+    await v.play(); await hazirla();
+    for (let i = 5; i > 0; i--) { if (ben !== sira) return; yaz(String(i), 'Yerini al, tüm vücudun görünsün'); isle(performance.now()); await new Promise((r) => setTimeout(r, 1000)); }
+    if (ben !== sira) return;
+    yaz(); goster(true); kareler = []; sonKisi = -1e9; onceki = null; const t0 = performance.now(); let sonraki = 0, sn = -1, kare = -1;
+    const dongu = () => {
+      if (ben !== sira) return;
+      const t = performance.now();
+      if (v.currentTime !== kare) { kare = v.currentTime; isle(t); }
+      if (t > sonraki) sonraki = t + sayac();
+      const s = Math.floor((t - t0) / 1000);
+      if (s !== sn) { sn = s; $('sure').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+      if (t - t0 > 180000) return bitir('canli');
+      requestAnimationFrame(dongu);
+    };
+    dongu();
+  } catch (e) { if (ben === sira) hata(e); }
+}
+async function videodan(dosya) {
+  const ben = ++sira;
+  try {
+    goster(true); for (const x of [v, c]) x.classList.remove('ayna');
+    await hazirla(); if (ben !== sira) return;
+    bitisAdres = URL.createObjectURL(dosya); v.src = bitisAdres;
+    await new Promise((r, x) => { v.onloadeddata = r; v.onerror = () => x(new Error('Video açılamadı')); });
+    yaz(); $('cub').style.display = 'block'; kareler = []; sonKisi = -1e9; onceki = null;
+    // Video OYNATILMAZ, kare kare gezilir: yavaş telefonda da kare kaçmaz.
+    const son = Math.min(v.duration || 0, ${VIDEO_SINIRI_SN}), 
+      // Yavaş harekette 12 kare/sn yeter (motor.test.mjs bu hızda da denetler).
+      hizli = ['vurus', 'sicrama', 'salinim'].includes(H.tur), adim = hizli ? (son <= 25 ? 1 / 30 : 1 / 20) : 1 / 12, taban = damga + 100; let ekran = 0;
+    for (let t = 0; t < son; t += adim) {
+      if (ben !== sira) return;
+      await new Promise((r) => { const z = setTimeout(r, 1500); v.onseeked = () => { clearTimeout(z); r(); }; v.currentTime = t; });
+      isle(taban + t * 1000);
+      if (performance.now() > ekran) { ekran = performance.now() + sayac(); $('ci').style.width = 100 * t / son + '%'; $('sure').textContent = '%' + Math.round(100 * t / son); }
+    }
+    bitir('video');
+  } catch (e) { if (ben === sira) { hata(e); if (/açılamadı/.test(e.message)) yaz('Video açılamadı', 'Başka bir video seç. MP4 en güvenlisidir.'); } }
+}
+$('kam').onclick = kamera; $('cev').onclick = () => { yon = yon === 'user' ? 'environment' : 'user'; yaz(yon === 'user' ? 'Ön kamera' : 'Arka kamera', H.cekim); };
+$('f').onchange = (e) => { const d = e.target.files[0]; e.target.value = ''; if (d) videodan(d); };
+$('bit').onclick = () => { if (kareler.length) bitir(akis ? 'canli' : 'video'); else { sira++; hata({ message: 'iptal' }); yaz(H.ad, H.cekim); } };
+bildir({ tur: 'hazir' });
+</script></body></html>`;
+}

@@ -41,17 +41,33 @@
     "plugins": [
       "expo-asset",
       [
+        "expo-image-picker",
+        {
+          "photosPermission": "Taahhüt videolarınızı yükleyebilmek için galeriye erişim gerekiyor."
+        }
+      ],
+      [
         "expo-build-properties",
         {
           "android": {
             "newArchEnabled": false,
-            "usesCleartextTraffic": true
+            "usesCleartextTraffic": false
           },
           "ios": {
             "newArchEnabled": false
           }
         }
-      ]
-    ]
+      ],
+      "@react-native-google-signin/google-signin",
+      "expo-web-browser"
+    ],
+    "runtimeVersion": "1.2.0",
+    "updates": {
+      "url": "https://u.expo.dev/c30918a8-1a34-46eb-942a-588978277040",
+      "enabled": true,
+      "checkAutomatically": "ON_LOAD",
+      "fallbackToCacheTimeout": 0
+    },
+    "description": "Y SPORTS, sporcuları sponsorlarla buluşturan Türk spor platformudur. Ücretsiz sporcu kartı: fotoğraf, tanıtım videosu, doğrulanmış sosyal medya hesapları."
   }
 }

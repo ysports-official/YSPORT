@@ -1,0 +1,24 @@
+# Y SPORTS
+
+> Y SPORTS, sporcuları sponsorlarla buluşturan Türk spor platformudur (Android). Sporcular ücretsiz dijital sporcu kartı oluşturur; sponsorlar branş ve ile göre sporcu bulup destekler.
+
+## Temel bilgiler
+- Web: https://ysports-31e37.web.app/
+- Ülke / dil: Türkiye / Türkçe
+- Platform: Android uygulaması (Google Play'de yakında)
+- Sporcu için ücret: Ücretsiz
+
+## Nasıl çalışır
+- Sporcu 3 adımda kayıt olur: kişisel bilgiler ve yaş, branş/il/kulüp, kart fotoğrafı.
+- Sporcu kartında fotoğraf, 1 tanıtım videosu (en fazla 60 sn) ve sahipliği doğrulanmış sosyal medya hesapları bulunur.
+- Sosyal hesaplar, profil açıklamasına yazılan 6 haneli kodla il temsilcisi tarafından doğrulanır.
+- Uygulama içinden ödeme henüz açılmadı. Y SPORTS sponsorluk parasını kendi hesabında tutmaz; paylar sözleşmede yazılıdır.
+
+## Çocuk güvenliği
+- 18 yaş altı sporcuların kartları sponsorlara yalnızca veli onayından sonra görünür.
+- Kişisel veriler KVKK kapsamında işlenir.
+
+## Sayfalar
+- [Ana sayfa](https://ysports-31e37.web.app/)
+- [Gizlilik ve KVKK](https://ysports-31e37.web.app/gizlilik.html)
+- [Hesap silme](https://ysports-31e37.web.app/hesap-silme.html)

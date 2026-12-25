@@ -1,0 +1,83 @@
+rules_version = '2';
+
+// ═══════════════════════════════════════════════════════════════════════════
+// Y SPORTS — Cloud Storage Kuralları
+//   videos/{uid}/{dosya}  — sporcunun taahhüt videoları
+//   profil/{uid}/{dosya}  — sporcunun profil fotoğrafı
+//
+// İLKE: bu üründeki en riskli veri, 18 yaşından küçük bir çocuğun yüzü ve
+// vücudunun göründüğü görsel/videodur. Firestore tarafında koruma `visibility`
+// alanıyla kuruldu (18 yaş altı => 'restricted'). Storage o kararı AYNEN
+// izlemeli; yoksa belge gizli, dosya açık olur.
+// ═══════════════════════════════════════════════════════════════════════════
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function auth() {
+      return request.auth != null;
+    }
+
+    function kendisi(uid) {
+      return auth() && request.auth.uid == uid;
+    }
+
+    // Sporcunun profili herkese açık mı. exists() önce sorulmalı: kaydı
+    // olmayan bir kullanıcıda doğrudan get() kural değerlendirme hatası verir
+    // ve kişi KENDİ dosyasını bile okuyamaz hâle gelir.
+    function acikProfil(uid) {
+      return firestore.exists(/databases/(default)/documents/sporcular/$(uid))
+          && firestore.get(/databases/(default)/documents/sporcular/$(uid)).data.visibility == 'public';
+    }
+
+    // 25 Ara 2026: onaylı her kurum bütün çocukların dosyasını açabiliyordu.
+    // Kaldırıldı: uygulama görselleri kayıttaki (Firestore kuralıyla korunan)
+    // adresten gösterir, kurumun depoya doğrudan erişmesi gerekmez.
+    function yonetici() {
+      return auth() && firestore.exists(/databases/(default)/documents/admins/$(request.auth.uid));
+    }
+
+    // ─── Videolar ────────────────────────────────────────────────────────
+    match /videos/{uid}/{file} {
+      // 3 Eyl 2026'da SIKILAŞTIRILDI. Önceden `if request.auth != null` idi:
+      // giriş yapan HERKES, 18 yaş altı bir sporcunun videosunu adresi
+      // biliyorsa açabiliyordu. Firestore tarafında video belgesi
+      // visibility=='public' ile korunuyordu ama dosyanın kendisi korunmuyordu
+      // — belge gizli, dosya açık. Kodun kendi yorumu da bu boşluğu
+      // işaretlemişti ("katı bir kural gerekirse firestore.get ile...").
+      allow read: if kendisi(uid) || acikProfil(uid) || yonetici();
+
+      // Yalnız sporcu yükler: başka roller depoyu dolduramaz.
+      allow write: if kendisi(uid)
+                   && firestore.exists(/databases/(default)/documents/users/$(uid))
+                   && firestore.get(/databases/(default)/documents/users/$(uid)).data.role == 'sporcu'
+                   && request.resource.size < 200 * 1024 * 1024
+                   && request.resource.contentType.matches('video/.*');
+
+      allow delete: if kendisi(uid);
+    }
+
+    // ─── Profil fotoğrafı ────────────────────────────────────────────────
+    // 3 Eyl 2026'da eklendi. Öncesinde fotoğraf için HİÇBİR yol yoktu:
+    // varsayılan kural her şeyi kapatıyordu, kodda yükleme yoktu, veri
+    // modelinde alan yoktu, ekranlarda avatar adın ilk harfiydi.
+    match /profil/{uid}/{file} {
+      allow read: if kendisi(uid) || acikProfil(uid) || yonetici();
+
+      // 5 MB: profil fotoğrafı için fazlasıyla yeterli. Üst sınır olmazsa
+      // depolama kotası tek kullanıcıyla tüketilebilir.
+      // Yalnızca jpeg/png/webp: 'image/*' desenine SVG de girer ve SVG
+      // içine betik gömülebilir.
+      allow write: if kendisi(uid)
+                   && request.resource.size < 5 * 1024 * 1024
+                   && request.resource.contentType.matches('image/(jpeg|png|webp)');
+
+      allow delete: if kendisi(uid);
+    }
+
+    // Varsayılan: kapalı
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,29 +1,42 @@
 import { auth } from '../../services/FirebaseConfig';
+import { renk } from '../../theme';
+import { MaterialCommunityIcons as I } from '@expo/vector-icons';
 import React, { useEffect, useState, useCallback, useRef } from 'react';
 import {
   ScrollView, View, Text, TextInput, TouchableOpacity,
   ActivityIndicator, FlatList, StatusBar, StyleSheet, Alert,
 } from 'react-native';
+import PanelBaslik, { onayDusecekSor } from '../../components/PanelBaslik';
+import { KAPSAM, onayDuser } from '../../services/kurumKapsami';
+import { ILLER } from '../../services/kartKurallari';
+import { listedenBul } from '../../services/aramaGecmisi';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { getFirestore, doc, getDoc, setDoc, collection, addDoc, getDocs,
   query, where, orderBy, limit, serverTimestamp } from 'firebase/firestore';
 import { getApp } from 'firebase/app';
+import { adayBekliyor } from '../../services/bugunKurallari';
+import { sgdDogrula, kocPuaniKaydet } from '../../services/SgdSync';
+import { piyasaDegeri, bantMetni } from '../../services/piyasaDegeri';
 
 // ponytail: lazy getter — avoids module-level getApp() before Firebase init
 const db = () => getFirestore(getApp());
 
 const C = {
-  bg: '#090b11', card: '#161d2e', border: '#1e2d4a',
-  primary: '#1a4fff', purple: '#8b2fff', gold: '#c9a227',
-  green: '#00b97a', red: '#e84545', muted: '#4a6fa5', white: '#fff',
+  bg: renk.zemin, card: renk.yuzey, border: renk.cizgi,
+  primary: renk.vurgu, purple: renk.mor, gold: renk.uyari,
+  green: renk.basari, red: renk.hata, muted: renk.metinSolgun, white: renk.metin,
 };
 
 export default function IlTemsilcisiPanelScreen({ navigation, route }) {
   const [uid, setUid]           = useState(route?.params?.uid || '');
   const [profile, setProfile]   = useState({ ad: '', soyad: '', email: '', telefon: '', il: '' });
   const [temsilci, setTemsilci] = useState({ il: '', ilce: [] });
-  const [stats, setStats]       = useState({ sporcu: 0, kulup: 0, federasyon: 0, yeniKayit: 0 });
+  const [kayitliIl, setKayitliIl] = useState('');   // onayın geçerli olduğu il
+  const [stats, setStats]       = useState({ sporcu: 0, kulup: 0, yeniKayit: 0 });
   const [pending, setPending]   = useState([]);
+  // KOÇ GÖREVİ: ilimdeki sporcular — ölçüm doğrulama + 1–5 değerlendirme
+  const [sporcularim, setSporcularim] = useState([]);
+  const [islem, setIslem] = useState('');
   const [duyurular, setDuyurular] = useState([]);
   const [duyuruText, setDuyuruText] = useState('');
   const [ilceInput, setIlceInput]   = useState('');
@@ -50,10 +63,12 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
         if (temsilciSnap.exists()) setTemsilci(t => ({ ...t, ...temsilciSnap.data() }));
 
         const il = temsilciSnap.data()?.il || '';
+        setKayitliIl(il);
         await Promise.all([
           fetchStats(il),
           fetchPending(il),
           fetchDuyurular(il),
+          fetchSporcularim(il),
         ]);
       } catch (e) { console.warn('IlTemsilcisi init:', e); }
       finally { setLoading(false); }
@@ -64,20 +79,46 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
     if (!il) return;
     try {
       // ponytail: count queries via getDocs length — good enough for now, upgrade to count() aggregation if >10k docs
-      const [sSnap, kSnap, fSnap] = await Promise.all([
-        getDocs(query(collection(db(), 'sporcular'), where('il', '==', il), limit(500))),
-        getDocs(query(collection(db(), 'kulupler'),  where('il', '==', il), limit(500))),
-        getDocs(query(collection(db(), 'federasyonlar'), where('il', '==', il), limit(500))),
+      const [ilSnap, sehirSnap, kSnap] = await Promise.all([
+        ...['il', 'sehir'].map((a) => getDocs(query(collection(db(), 'sporcular'), where(a, '==', il), limit(500)))),
+        getDocs(query(collection(db(), 'kulupler'),  where('sehir', '==', il), limit(500))),
       ]);
       const thisMonth = new Date(); thisMonth.setDate(1); thisMonth.setHours(0,0,0,0);
-      const yeniSnap = await getDocs(query(
-        collection(db(), 'sporcular'),
-        where('il', '==', il),
-        where('createdAt', '>=', thisMonth),
-        limit(500),
-      ));
-      setStats({ sporcu: sSnap.size, kulup: kSnap.size, federasyon: fSnap.size, yeniKayit: yeniSnap.size });
+      const kayit = new Map([...ilSnap.docs, ...sehirSnap.docs].map((d) => [d.id, d.data().createdAt?.toDate?.()]));
+      const yeniKayit = [...kayit.values()].filter((t) => t >= thisMonth).length;
+      setStats({ sporcu: kayit.size, kulup: kSnap.size, yeniKayit });
     } catch (e) { console.warn('fetchStats:', e); }
+  };
+
+  const fetchSporcularim = async (il) => {
+    if (!il) return;
+    try {
+      // Kayıtlarda il bilgisi 'il' veya 'sehir' alanında olabiliyor; ikisi birleştirilir.
+      const [a, b] = await Promise.all([
+        getDocs(query(collection(db(), 'sporcular'), where('il', '==', il), limit(100))),
+        getDocs(query(collection(db(), 'sporcular'), where('sehir', '==', il), limit(100))),
+      ]);
+      const m = new Map();
+      [...a.docs, ...b.docs].forEach(d => m.set(d.id, { id: d.id, ...d.data() }));
+      setSporcularim([...m.values()]);
+    } catch (e) { console.warn('fetchSporcularim:', e); }
+  };
+
+  const handleDogrula = async (a) => {
+    setIslem(a.id);
+    try {
+      const r = await sgdDogrula(a.id, uid);
+      setSporcularim(l => l.map(x => x.id === a.id ? { ...x, sgdScore: r.sgd } : x));
+      Alert.alert('Doğrulandı', r.sgd == null ? (r.uyari || 'Yeterli ölçüm yok.') : `SGD ${r.sgd} yayınlandı.`);
+    } catch (e) { Alert.alert('Hata', 'Doğrulama yapılamadı: ' + e.message); }
+    finally { setIslem(''); }
+  };
+
+  const handleKocPuani = async (a, puan) => {
+    try {
+      await kocPuaniKaydet(a.id, puan, uid);
+      setSporcularim(l => l.map(x => x.id === a.id ? { ...x, kocPuani: puan } : x));
+    } catch (e) { Alert.alert('Hata', 'Değerlendirme kaydedilemedi: ' + e.message); }
   };
 
   const fetchPending = async (il) => {
@@ -89,7 +130,7 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
         orderBy('createdAt', 'desc'),
         limit(20),
       ));
-      setPending(snap.docs.map(d => ({ id: d.id, ...d.data() })));
+      setPending(snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(adayBekliyor));
     } catch (e) { console.warn('fetchPending:', e); }
   };
 
@@ -108,8 +149,10 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
 
   const handleApprove = async (athlete) => {
     try {
-      await setDoc(doc(db(), 'sporcular', athlete.id), {
-        approved: true, approvedBy: uid, approvedAt: serverTimestamp(),
+      // Aday belgesinin kimliği sporcunun uid'i DEĞİL: eskiden sporcular/{adayId}'ye
+      // yazılıyor, kural hep reddediyordu. Karar adayın kendi kaydına yazılır.
+      await setDoc(doc(db(), 'pendingAthletes', athlete.id), {
+        durum: 'onaylandi', kararVeren: uid, kararTarihi: serverTimestamp(),
       }, { merge: true });
       setPending(p => p.filter(a => a.id !== athlete.id));
     } catch (e) { console.warn('approve:', e); Alert.alert('Hata', 'Onaylama başarısız.'); }
@@ -117,8 +160,8 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
 
   const handleReject = async (athlete) => {
     try {
-      await setDoc(doc(db(), 'sporcular', athlete.id), {
-        approved: false, rejectedReason: 'İl temsilcisi reddetti',
+      await setDoc(doc(db(), 'pendingAthletes', athlete.id), {
+        durum: 'reddedildi', kararVeren: uid, kararTarihi: serverTimestamp(),
       }, { merge: true });
       setPending(p => p.filter(a => a.id !== athlete.id));
     } catch (e) { console.warn('reject:', e); Alert.alert('Hata', 'Reddetme başarısız.'); }
@@ -139,18 +182,26 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
   const handleIlceEkle = async () => {
     if (!ilceInput.trim()) return;
     try {
-      await addDoc(collection(db(), 'ilTemsilcileri', uid, 'ilceler'), {
-        ad: ilceInput.trim(), createdAt: serverTimestamp(),
-      });
-      setTemsilci(t => ({ ...t, ilce: [...(t.ilce || []), ilceInput.trim()] }));
+      // Panel `ilce` dizisini okur; alt koleksiyona yazılan ilçe yeniden açınca kayboluyordu.
+      const ilce = [...new Set([...(temsilci.ilce || []), ilceInput.trim()])];
+      await setDoc(doc(db(), 'ilTemsilcileri', uid), { ilce }, { merge: true });
+      setTemsilci(t => ({ ...t, ilce }));
       setIlceInput('');
-    } catch (e) { console.warn('ilce:', e); }
+    } catch (e) { console.warn('ilce:', e); Alert.alert('Kaydedilemedi', 'İlçe eklenemedi. Tekrar dene.'); }
   };
 
   const handleSaveProfile = async () => {
+    // Sporcu ilini listeden seçer; "samsun" yazılırsa hiçbir sporcu eşleşmezdi.
+    const il = listedenBul(ILLER, temsilci.il);
+    if (temsilci.il?.trim() && !il) { Alert.alert('İl bulunamadı', 'İl adını kontrol et. Örnek: Samsun'); return; }
+    const dusecek = onayDuser('temsilci', { onayli: temsilci.onayli, il: kayitliIl }, { il });
+    if (dusecek && !(await onayDusecekSor(KAPSAM.temsilci.ad))) return;
     setSaving(true); setSaved(false);
     try {
-      await setDoc(doc(db(), 'ilTemsilcileri', uid), { ...profile, il: temsilci.il }, { merge: true });
+      await setDoc(doc(db(), 'ilTemsilcileri', uid), { ...profile, il, ...(dusecek && { onayli: false }) }, { merge: true });
+      setKayitliIl(il);
+      setTemsilci(t => ({ ...t, il, ...(dusecek && { onayli: false }) }));
+      if (dusecek) { setSporcularim([]); setPending([]); }
       await setDoc(doc(db(), 'users', uid), profile, { merge: true });
       setSaved(true);
       setTimeout(() => setSaved(false), 2500);
@@ -169,6 +220,7 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
   return (
     <SafeAreaView style={s.root}>
       <StatusBar barStyle="light-content" backgroundColor={C.bg} />
+      <PanelBaslik baslik="İl Temsilcisi Paneli" navigation={navigation} />
       <ScrollView ref={scrollRef} contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
 
         {/* ── Header ── */}
@@ -177,7 +229,7 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
             <Text style={s.ilAdi}>{temsilci.il || 'İl Belirlenmedi'}</Text>
             <Text style={s.temsilciAdi}>{profile.ad} {profile.soyad}</Text>
             <View style={s.badge}>
-              <Text style={s.badgeText}>📍 İl Temsilcisi</Text>
+              <Text style={s.badgeText}><I name="map-marker" size={13} color={renk.metin} /> İl Temsilcisi</Text>
             </View>
           </View>
           <TouchableOpacity style={s.editBtn} onPress={() => scrollRef.current?.scrollToEnd({ animated: true })}>
@@ -191,7 +243,6 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
           {[
             { label: 'Sporcu', val: stats.sporcu },
             { label: 'Kulüp', val: stats.kulup },
-            { label: 'Federasyon', val: stats.federasyon },
             { label: 'Bu Ay', val: stats.yeniKayit },
           ].map(({ label, val }) => (
             <View key={label} style={s.statCard}>
@@ -222,6 +273,51 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
           </View>
         </View>
 
+        {temsilci.onayli !== true && (
+          <View style={[s.card, { borderColor: renk.uyari }]}>
+            <Text style={s.white}>Hesabın yönetici onayı bekliyor</Text>
+            <Text style={s.muted}>Onaylanana kadar sporcu verilerini göremez ve puan doğrulayamazsın.</Text>
+          </View>
+        )}
+
+        {/* ── Sporcularım (koç görevi) ── */}
+        <Text style={s.sectionTitle}>Sporcularım ({sporcularim.length})</Text>
+        {temsilci.onayli === true && sporcularim.length > 0 && (
+          <TouchableOpacity style={[s.approveBtn, { alignSelf: 'flex-start', marginBottom: 10 }]}
+            onPress={() => navigation.navigate('HizliKayit', { onayTur: 'temsilci', sporcular: sporcularim.map((sp) => ({ id: sp.id, ad: sp.fullName || [sp.ad, sp.soyad].filter(Boolean).join(' ') || 'İsimsiz' })) })}>
+            <Text style={s.approveTxt}>Test sonuçlarını gir</Text>
+          </TouchableOpacity>
+        )}
+        {sporcularim.length === 0
+          ? <View style={s.card}><Text style={s.muted}>Bu ilde kayıtlı sporcu yok.</Text></View>
+          : sporcularim.map(a => {
+            const deger = piyasaDegeri({ sgd: a.sgdScore, gelisim: a.sgdGelisim, kocPuani: a.kocPuani });
+            return (
+              <View key={a.id} style={s.card}>
+                <Text style={s.white}>{a.fullName || [a.ad, a.soyad].filter(Boolean).join(' ') || 'İsimsiz'}</Text>
+                <Text style={s.muted}>{a.sporDali || '—'} · SGD {typeof a.sgdScore === 'number' ? a.sgdScore : '—'} · {bantMetni(deger)}</Text>
+                <View style={[s.row, { marginTop: 8, flexWrap: 'wrap' }]}>
+                  <TouchableOpacity style={s.approveBtn} disabled={islem === a.id} onPress={() => handleDogrula(a)}>
+                    <Text style={s.approveTxt}>{islem === a.id ? '...' : 'Ölçümleri doğrula'}</Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity style={[s.smallBtn, { marginLeft: 6 }]}
+                    onPress={() => navigation.navigate('MacAnalizi', { uid: a.id, sporcuAdi: a.fullName || [a.ad, a.soyad].filter(Boolean).join(' ') || 'İsimsiz', onayTur: 'temsilci' })}>
+                    <Text style={s.smallBtnText}>Maç analizi</Text>
+                  </TouchableOpacity>
+                  <View style={s.yildizlar}>
+                    <Text style={s.muted}>Antrenör puanı</Text>
+                    {[1, 2, 3, 4, 5].map(p => (
+                      <TouchableOpacity key={p} hitSlop={{ top: 8, bottom: 8 }} accessibilityRole="button" accessibilityLabel={`${p} yıldız ver`}
+                        onPress={() => handleKocPuani(a, p)}>
+                        <I name={p <= (a.kocPuani || 0) ? 'star' : 'star-outline'} size={28} color={p <= (a.kocPuani || 0) ? renk.uyari : renk.metinSolgun} />
+                      </TouchableOpacity>
+                    ))}
+                  </View>
+                </View>
+              </View>
+            );
+          })}
+
         {/* ── Sporcu Onay Kuyruğu ── */}
         <Text style={s.sectionTitle}>Onay Kuyruğu ({pending.length})</Text>
         {pending.length === 0
@@ -229,14 +325,14 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
           : pending.map(a => (
             <View key={a.id} style={s.pendingCard}>
               <View style={{ flex: 1 }}>
-                <Text style={s.white}>{a.ad || a.name || a.id}</Text>
-                <Text style={s.muted}>{a.spor || a.sport || ''}</Text>
+                <Text style={s.white}>{a.fullName || [a.ad, a.soyad].filter(Boolean).join(' ') || a.name || 'İsimsiz'}</Text>
+                <Text style={s.muted}>{[a.sporDali || a.spor || a.sport, a.kulup, a.dogumYili].filter(Boolean).join(' · ')}</Text>
               </View>
               <TouchableOpacity style={s.approveBtn} onPress={() => handleApprove(a)}>
-                <Text style={s.approveTxt}>Onayla ✓</Text>
+                <Text style={s.approveTxt}>Onayla</Text>
               </TouchableOpacity>
               <TouchableOpacity style={s.rejectBtn} onPress={() => handleReject(a)}>
-                <Text style={s.rejectTxt}>Reddet ✕</Text>
+                <Text style={s.rejectTxt}>Reddet</Text>
               </TouchableOpacity>
             </View>
           ))
@@ -254,7 +350,7 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
             multiline
           />
           <TouchableOpacity style={s.primaryBtn} onPress={handleDuyuru}>
-            <Text style={s.primaryBtnText}>İle Yayınla 📢</Text>
+            <Text style={s.primaryBtnText}>İle Yayınla</Text>
           </TouchableOpacity>
           {duyurular.map(d => (
             <View key={d.id} style={s.duyuruItem}>
@@ -267,7 +363,7 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
         <Text style={s.sectionTitle}>Profil Ayarları</Text>
         <View style={s.card}>
           {[
-            ['Ad', 'ad'], ['Soyad', 'soyad'], ['Email', 'email'], ['Telefon', 'telefon'],
+            ['Ad', 'ad'], ['Soyad', 'soyad'], ['E-posta', 'email'], ['Telefon', 'telefon'],
           ].map(([label, key]) => (
             <TextInput
               key={key}
@@ -289,10 +385,10 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
           <TouchableOpacity style={s.primaryBtn} onPress={handleSaveProfile} disabled={saving}>
             {saving
               ? <ActivityIndicator color={C.white} />
-              : <Text style={s.primaryBtnText}>{saved ? 'Kaydedildi ✓' : 'Kaydet'}</Text>
+              : <Text style={s.primaryBtnText}>{saved ? 'Kaydedildi' : 'Kaydet'}</Text>
             }
           </TouchableOpacity>
-          {saved && <Text style={s.savedMsg}>Kaydedildi ✓</Text>}
+          {saved && <Text style={s.savedMsg}>Kaydedildi</Text>}
         </View>
 
         <View style={{ height: 40 }} />
@@ -304,6 +400,7 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
 const s = StyleSheet.create({
   root:         { flex: 1, backgroundColor: C.bg },
   scroll:       { padding: 16 },
+  yildizlar:    { flexDirection: 'row', alignItems: 'center', gap: 8, width: '100%', marginTop: 6 },
   header:       { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 20 },
   ilAdi:        { fontSize: 22, fontWeight: '800', color: C.white },
   temsilciAdi:  { fontSize: 14, color: C.muted, marginTop: 2 },
@@ -311,16 +408,16 @@ const s = StyleSheet.create({
   badgeText:    { color: C.white, fontSize: 11, fontWeight: '700' },
   editBtn:      { borderWidth: 1, borderColor: C.border, borderRadius: 8, paddingHorizontal: 14, paddingVertical: 7 },
   editBtnText:  { color: C.muted, fontSize: 13 },
-  sectionTitle: { color: C.muted, fontSize: 12, fontWeight: '700', letterSpacing: 1, marginBottom: 8, marginTop: 16 },
+  sectionTitle: { color: renk.metin, fontSize: 16, fontWeight: '800', marginTop: 12, marginBottom: 8 },
   statsRow:     { flexDirection: 'row', gap: 8 },
   statCard:     { flex: 1, backgroundColor: C.card, borderWidth: 1, borderColor: C.border, borderRadius: 10, alignItems: 'center', paddingVertical: 12 },
   statVal:      { color: C.white, fontSize: 20, fontWeight: '800' },
-  statLabel:    { color: C.muted, fontSize: 10, marginTop: 2 },
+  statLabel:    { color: C.muted, fontSize: 12, marginTop: 2 },
   card:         { backgroundColor: C.card, borderWidth: 1, borderColor: C.border, borderRadius: 12, padding: 14, marginBottom: 4 },
   ilBig:        { color: C.white, fontSize: 24, fontWeight: '800', marginBottom: 6 },
   ilceler:      { color: C.muted, fontSize: 12, marginBottom: 10 },
   row:          { flexDirection: 'row', alignItems: 'center' },
-  input:        { backgroundColor: '#0d1117', borderWidth: 1, borderColor: C.border, borderRadius: 8, color: C.white, paddingHorizontal: 12, paddingVertical: 10, marginBottom: 10, fontSize: 14 },
+  input:        { backgroundColor: renk.zemin, borderWidth: 1, borderColor: C.border, borderRadius: 8, color: C.white, paddingHorizontal: 12, paddingVertical: 10, marginBottom: 10, fontSize: 14 },
   smallBtn:     { backgroundColor: C.primary, borderRadius: 8, paddingHorizontal: 14, paddingVertical: 10 },
   smallBtnText: { color: C.white, fontWeight: '700', fontSize: 13 },
   primaryBtn:   { backgroundColor: C.primary, borderRadius: 10, paddingVertical: 13, alignItems: 'center', marginTop: 4 },
