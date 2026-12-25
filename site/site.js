@@ -133,7 +133,7 @@ function kare(ms) {
 if (!sakin) {
   requestAnimationFrame(kare);
   const akt = () => {
-    const r = yol.getBoundingClientRect(), k = sik((innerHeight * .85 - r.top) / (innerHeight * .75));
+    const r = yol.getBoundingClientRect(), k = sik((innerHeight * .85 - r.top) / (innerHeight * .5));
     yol.style.setProperty('--k0', sik(k / .35)); yol.style.setProperty('--k', yum(sik((k - .35) / .65)));
   };
   addEventListener('scroll', akt, { passive: true }); akt();

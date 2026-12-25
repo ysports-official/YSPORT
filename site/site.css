@@ -102,7 +102,7 @@ footer nav a{padding:10px 0}
  .soz{bottom:max(32px,env(safe-area-inset-bottom))}
  .ust nav a{padding:12px 8px}
  .yazi text{font-size:31px}.yazi .buyuk{font-size:36px}
- .yazi g text:nth-child(2),.yazi g text:nth-child(4){transform:translateY(-104px)}
+ .yazi g text:nth-child(3){transform:translateY(-104px)}
  .kapi{max-width:340px}
 }
 @media (max-width:380px){.ust nav a{font-size:.875rem;padding:12px 6px}}

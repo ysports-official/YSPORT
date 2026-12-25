@@ -51,7 +51,7 @@
         {
           "android": {
             "newArchEnabled": false,
-            "usesCleartextTraffic": true
+            "usesCleartextTraffic": false
           },
           "ios": {
             "newArchEnabled": false

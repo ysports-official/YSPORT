@@ -78,6 +78,36 @@ service cloud.firestore {
     function yetiskin(uid) {
       return get(/databases/$(database)/documents/users/$(uid)).data.get('isMinor', true) == false;
     }
+    // 25 Ara 2026: yaş, onay ve görünürlük alanlarını hesap sahibi İSTEDİĞİ GİBİ
+    // yazabiliyordu; değiştirilmiş bir istemciyle çocuk kendini herkese açabilirdi.
+    // `once` = eski kayıt (oluştururken boş). Yaş bir kez yazılır, sonra kilitlenir.
+    function hesapKorunur(uid, once) {
+      let d = request.resource.data;
+      return (!('isMinor' in once) || d.get('isMinor', null) == once.isMinor)
+        && (!('birthDate' in once) || once.birthDate == null || d.get('birthDate', null) == once.birthDate)
+        && (d.get('visibility', '') == once.get('visibility', '') || d.get('visibility', '') != 'public' || d.get('isMinor', true) == false)
+        && (d.get('consentStatus', '') == once.get('consentStatus', '')
+            || d.get('consentStatus', '') in ['', 'pending', 'revoked']
+            || (d.consentStatus == 'not_required' && d.get('isMinor', true) == false)
+            || (d.consentStatus == 'approved' && veliOnayladi(uid, once.get('consentToken', ''))));
+    }
+    function veliOnayladi(uid, token) {
+      let yol = /databases/$(database)/documents/parentalConsents/$(token);
+      return token is string && token.size() == 8 && exists(yol)
+        && get(yol).data.uid == uid && get(yol).data.status == 'approved';
+    }
+    // Sporcu kaydındaki kopyalar users kaydıyla aynı olmak zorunda.
+    function sporcuKorunur(uid, once) {
+      let d = request.resource.data;
+      return (d.get('visibility', '') == once.get('visibility', '') || d.get('visibility', '') != 'public' || yetiskin(uid))
+        && (d.get('isMinor', null) == once.get('isMinor', null) || (d.get('isMinor', null) == false) == yetiskin(uid))
+        && (d.get('consentStatus', '') == once.get('consentStatus', '')
+            || d.get('consentStatus', '') == get(/databases/$(database)/documents/users/$(uid)).data.get('consentStatus', ''));
+    }
+    function acikSporcu(uid) {
+      let yol = /databases/$(database)/documents/sporcular/$(uid);
+      return exists(yol) && get(yol).data.get('visibility', '') == 'public';
+    }
     function sponsorlukDuyurusu(id) {
       let d = request.resource.data;
       let t = getAfter(/databases/$(database)/documents/sponsorTeklifleri/$(d.teklifId)).data;
@@ -112,8 +142,9 @@ service cloud.firestore {
       // Rol kayıtta seçilir ve SONRA DEĞİŞTİRİLEMEZ (izleyici kendini sporcu
       // yapıp video yükleyemesin). Yönetici yetkisi rolden DEĞİL admins/'ten gelir.
       allow create: if isSelf(uid)
-                    && request.resource.data.get('role', '') in ['sporcu', 'izleyici', 'sponsor', 'kulup', 'federasyon', 'temsilci', 'admin'];
-      allow update: if isSelf(uid)
+                    && request.resource.data.get('role', '') in ['sporcu', 'izleyici', 'sponsor', 'kulup', 'federasyon', 'temsilci', 'admin']
+                    && hesapKorunur(uid, {});
+      allow update: if isSelf(uid) && hesapKorunur(uid, resource.data)
                     && request.resource.data.get('role', '') == resource.data.get('role', '');
       allow delete: if isSelf(uid);
     }
@@ -149,12 +180,14 @@ service cloud.firestore {
       // Yalnızca sporcu rolü sporcu kaydı açabilir ve doğrulanmış alanları
       // kendisi dolduramaz.
       allow create: if isSelf(uid) && rolu(uid) == 'sporcu'
-                    && !request.resource.data.keys().hasAny(dogrulanmisAlanlar());
+                    && !request.resource.data.keys().hasAny(dogrulanmisAlanlar())
+                    && sporcuKorunur(uid, {});
       // Kurum, 18 altı profili herkese açamaz / onay durumunu değiştiremez.
       allow update: if isAdmin() ||
                     (isStaff() && !request.resource.data.diff(resource.data).affectedKeys()
                         .hasAny(['visibility', 'consentStatus', 'isMinor', 'birthDate'])) ||
-                    (isSelf(uid) && !request.resource.data.diff(resource.data).affectedKeys().hasAny(dogrulanmisAlanlar()));
+                    (isSelf(uid) && !request.resource.data.diff(resource.data).affectedKeys().hasAny(dogrulanmisAlanlar())
+                     && sporcuKorunur(uid, resource.data));
       allow delete: if isSelf(uid);
 
       // Performans ölçümleri — sporcunun kendisi ve kurum hesapları
@@ -194,11 +227,16 @@ service cloud.firestore {
         allow read:  if isSelf(uid) || isStaff() || isAdmin() || resource.data.visibility == 'public';
         // KEŞFET KURALI: yalnızca SPORCU rolü video paylaşır. İzleyici,
         // kulüp, sponsor vb. hesaplar izler ama yükleyemez.
-        allow create: if isSelf(uid) && rolu(uid) == 'sporcu';
+        // Gizli profilin videosu herkese açık olamaz; kimse kendi videosunu onaylayamaz.
+        allow create: if isSelf(uid) && rolu(uid) == 'sporcu'
+                      && request.resource.data.get('reviewStatus', 'pending') == 'pending'
+                      && (request.resource.data.get('visibility', '') != 'public' || acikSporcu(uid));
         allow delete: if isSelf(uid);
         // Yönetici YALNIZCA inceleme alanlarını değiştirebilir — videonun
         // kendisine, adresine veya görünürlüğüne dokunamaz.
-        allow update: if isSelf(uid) ||
+        allow update: if (isSelf(uid)
+            && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['reviewStatus', 'reviewedBy', 'reviewedAt', 'url', 'path'])
+            && (request.resource.data.get('visibility', '') != 'public' || acikSporcu(uid))) ||
           (isAdmin() && request.resource.data.diff(resource.data).affectedKeys()
              .hasOnly(['reviewStatus', 'reviewedBy', 'reviewedAt']));
       }
@@ -220,7 +258,8 @@ service cloud.firestore {
       // sporcu yükler" ve "sporcu kendi gönderisini onaylayamaz" kuralları
       // buradan delinirdi.
       match /{alt}/{rest=**} {   // en az 1 alt parça: belgenin kendisine UYMAZ
-        allow read:  if isSelf(uid) || isStaff();
+        // `ozel` sosyal hesap anahtarlarını tutar: yalnız sunucu ve sahibi görür.
+        allow read:  if isSelf(uid) || (isStaff() && alt != 'ozel');
         allow write: if isSelf(uid) && !(alt in ['videolar', 'sosyalGonderiler', 'performans']);
       }
     }
@@ -262,7 +301,12 @@ service cloud.firestore {
       // Sporcu yalnız "yeni video" yazar; sponsorluk duyurusunu YÖNETİCİ yazar ve
       // ancak yetişkin sporcu izin verdiyse, yatırım da onaylandıysa (aynı işlemde).
       allow create: if isAuth() && (
-        (request.resource.data.sporcuUid == request.auth.uid && request.resource.data.tur == 'yeni_video')
+        (request.resource.data.sporcuUid == request.auth.uid && request.resource.data.tur == 'yeni_video'
+          && request.resource.data.keys().hasOnly(['tur', 'sporcuUid', 'sporcuAdi', 'videoId', 'videoBaslik', 'createdAt'])
+          && request.resource.data.get('sporcuAdi', '').size() <= 120 && request.resource.data.get('videoBaslik', '').size() <= 200
+          && request.resource.data.get('createdAt', null) == request.time
+          && acikSporcu(request.auth.uid)
+          && exists(/databases/$(database)/documents/sporcular/$(request.auth.uid)/videolar/$(request.resource.data.videoId)))
         || (isAdmin() && sponsorlukDuyurusu(id)));
       allow update: if false;
       // Sporcu duyurusunu kaldırabilir (iznini geri alma, hesap silme).
@@ -310,6 +354,7 @@ service cloud.firestore {
         return resource.data.status == 'pending'
             && request.resource.data.status == 'approved'
             && request.resource.data.uid == resource.data.uid
+            && request.auth.uid != resource.data.uid          // çocuk kendi oturumuyla onaylayamaz
             && jetonGecerli()
             && kanitYazildi();
       }
@@ -331,6 +376,7 @@ service cloud.firestore {
       // Kayıt sırasında sporcu oluşturur. Son kullanma tarihi ZORUNLU,
       // kanıt alanı oluşturma anında YASAK (kanıt yalnızca onayla doğar).
       allow create: if isAuth()
+                    && request.resource.data.uid == request.auth.uid   // başkası adına onay açılamaz
                     && request.resource.data.status == 'pending'
                     && 'expiresAt' in request.resource.data
                     && !('consentProof' in request.resource.data);
@@ -391,9 +437,12 @@ service cloud.firestore {
                                  || resource.data.athleteId == request.auth.uid);
       allow list:   if isAuth() && (resource.data.scoutId == request.auth.uid
                                  || resource.data.athleteId == request.auth.uid);
-      allow create: if isAuth() && request.resource.data.scoutId == request.auth.uid;
+      allow create: if isAuth() && request.resource.data.scoutId == request.auth.uid
+                    && (acikSporcu(request.resource.data.athleteId) || isStaff());
+      // Taraflar değiştirilemez: kayıt başka birine taşınamaz.
       allow update: if isAuth() && (resource.data.scoutId == request.auth.uid
-                                 || resource.data.athleteId == request.auth.uid);
+                                 || resource.data.athleteId == request.auth.uid)
+                    && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['scoutId', 'athleteId']);
       // HESAP SİLME: sporcu da kendi eşleşmesini silebilmeli. Eşleşme kaydı
       // sporcunun ADINI ve ŞEHRİNİ taşıyor; yalnızca gözlemci silebilseydi
       // hesap kapandıktan sonra bu kişisel veri ortada kalırdı (KVKK m.7).
