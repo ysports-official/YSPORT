@@ -129,8 +129,8 @@ export default function ProfilTamamlaScreen({ uid, profile, email, displayName }
               <Text style={s.uyariBaslik}>{rizaYasi(ulkeKodu)} yaşından küçüksün</Text>
               <Text style={s.uyariMetin}>
                 Hesabın hemen açılır ama velin onaylayana kadar içeriğin
-                yayınlanmaz ve sponsor eşleşmesi yapılmaz. Onay anahtarını
-                bir sonraki ekranda göreceksin.
+                yayınlanmaz ve sponsor eşleşmesi yapılmaz. Onayı velin
+                kendi e-postasıyla girerek verir.
               </Text>
               <Text style={s.etiket}>Veli / yasal temsilci e-postası *</Text>
               <TextInput style={s.inp} placeholder="veli@eposta.com" placeholderTextColor={C.dim}

@@ -10,14 +10,14 @@
 import React, { useState, useEffect } from 'react';
 import {
   View, Text, StyleSheet, TouchableOpacity, ScrollView,
-  ActivityIndicator, Alert, StatusBar,
+  ActivityIndicator, Alert, StatusBar, TextInput,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons as I } from '@expo/vector-icons';
 import { renk } from '../theme';
 import { doc, onSnapshot, getDoc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { db } from '../services/FirebaseConfig';
-import { signOut, onayJetonunuYenile } from '../services/AuthService';
+import { signOut, onayJetonunuYenile, authErrorMessage } from '../services/AuthService';
 import {
   jetonDurumu, kalanSureMetni, JETON_GECERLILIK_SAAT, CAYMA_SURESI_SAAT,
 } from '../services/consentRules';
@@ -32,6 +32,7 @@ export default function ConsentPendingScreen({ route, navigation }) {
   const [loading, setLoading] = useState(!tokenParam);
   const [durum, setDurum]     = useState(null);   // jetonDurumu sonucu
   const [yenileniyor, setYenileniyor] = useState(false);
+  const [yeniAdres, setYeniAdres] = useState(null);   // null = düzenleme kapalı
 
   // Onay kodu kayıt anında üretiliyor; ekrana parametreyle gelmediyse Firestore'dan oku
   useEffect(() => {
@@ -89,12 +90,12 @@ export default function ConsentPendingScreen({ route, navigation }) {
   const jetonYenile = async () => {
     setYenileniyor(true);
     try {
-      const yeni = await onayJetonunuYenile(uid);
-      setCode(yeni);
-      setDurum(null);
-      Alert.alert('Yeni anahtar hazır', 'Yeni onay anahtarını velinle paylaş.');
+      const adres = (yeniAdres ?? parentEmail).trim().toLowerCase();
+      setCode(await onayJetonunuYenile(uid, adres));
+      setPE(adres); setYeniAdres(null); setDurum(null);
+      Alert.alert('İstek yenilendi', `Velin ${adres} adresiyle giriş yapıp onaylayabilir.`);
     } catch (e) {
-      Alert.alert('Yenilenemedi', e.message);
+      Alert.alert('Yenilenemedi', authErrorMessage(e));
     } finally {
       setYenileniyor(false);
     }
@@ -119,31 +120,27 @@ export default function ConsentPendingScreen({ route, navigation }) {
           <ActivityIndicator color={renk.vurgu} size="large" style={{ marginVertical: 30 }} />
         ) : (
           <View style={[s.codeBox, suresiDoldu && s.codeBoxDead]}>
-            <Text style={s.codeLabel}>ONAY ANAHTARI</Text>
-            <Text style={[s.code, suresiDoldu && s.codeDead]}>{code || '————————'}</Text>
-            {suresiDoldu ? (
-              <>
-                <Text style={s.expired}>Bu anahtarın süresi doldu.</Text>
-                <TouchableOpacity
-                  style={s.renewBtn}
-                  onPress={jetonYenile}
-                  disabled={yenileniyor}
-                >
-                  {yenileniyor
-                    ? <ActivityIndicator color={renk.metin} />
-                    : <Text style={s.renewText}>Yeni anahtar oluştur</Text>}
-                </TouchableOpacity>
-              </>
-            ) : (
-              <>
-                <Text style={s.codeHint}>Bu kodu velinle paylaş</Text>
-                <Text style={s.codeHint}>
-                  {durum?.gecerli
-                    ? `Kalan süre: ${kalanSureMetni(durum.kalanMs)}`
-                    : `${JETON_GECERLILIK_SAAT} saat geçerlidir`}
-                </Text>
-              </>
+            <Text style={s.codeHint}>Onayı verecek e-posta</Text>
+            {yeniAdres === null
+              ? <Text style={s.adres}>{parentEmail || 'Kayıtlı adres yok'}</Text>
+              : <TextInput style={s.adresInp} value={yeniAdres} onChangeText={setYeniAdres} autoFocus
+                  placeholder="veli@eposta.com" placeholderTextColor={renk.metinSolgun}
+                  keyboardType="email-address" autoCapitalize="none" autoCorrect={false} />}
+            {suresiDoldu
+              ? <Text style={s.expired}>Bu isteğin süresi doldu.</Text>
+              : <Text style={s.codeHint}>{durum?.gecerli
+                  ? `Kalan süre: ${kalanSureMetni(durum.kalanMs)}`
+                  : `İstek ${JETON_GECERLILIK_SAAT} saat geçerlidir`}</Text>}
+            {(suresiDoldu || yeniAdres !== null) && (
+              <TouchableOpacity style={s.renewBtn} onPress={jetonYenile} disabled={yenileniyor}>
+                {yenileniyor
+                  ? <ActivityIndicator color={renk.metin} />
+                  : <Text style={s.renewText}>{yeniAdres !== null ? 'Adresi kaydet' : 'İsteği yenile'}</Text>}
+              </TouchableOpacity>
             )}
+            <TouchableOpacity onPress={() => setYeniAdres(yeniAdres === null ? parentEmail : null)} disabled={yenileniyor} hitSlop={10}>
+              <Text style={s.duzelt}>{yeniAdres === null ? 'Adres yanlış, düzelt' : 'Vazgeç'}</Text>
+            </TouchableOpacity>
           </View>
         )}
 
@@ -151,11 +148,11 @@ export default function ConsentPendingScreen({ route, navigation }) {
           <Text style={s.stepsTitle}>Velin ne yapacak?</Text>
           <Step n="1" t="Y SPORTS uygulamasını kendi telefonuna indirsin" />
           <Step n="2" t={'Giriş ekranında "Veliyim, çocuğumun hesabını onaylayacağım" seçsin'} />
-          <Step n="3" t={"Senin e-postanı ve yukarıdaki 8 karakterli anahtarı girsin"} />
+          <Step n="3" t={"Yukarıdaki e-posta adresiyle giriş yapsın"} />
           <Step n="4" t="İzinleri okuyup onaylasın — bitti" />
           <Text style={s.stepText}>
-            Anahtar {JETON_GECERLILIK_SAAT} saat geçerlidir. Süresi dolarsa bu ekrandan
-            yenisini oluşturabilirsin. Velin onayını verdikten sonraki {CAYMA_SURESI_SAAT} saat
+            İstek {JETON_GECERLILIK_SAAT} saat geçerlidir. Süresi dolarsa bu ekrandan
+            yenileyebilirsin. Velin onayını verdikten sonraki {CAYMA_SURESI_SAAT} saat
             içinde hiçbir gerekçe göstermeden geri alabilir.
           </Text>
         </View>
@@ -167,10 +164,6 @@ export default function ConsentPendingScreen({ route, navigation }) {
             verilen onay geçerli sayılmaz.
           </Text>
         </View>
-
-        {parentEmail ? (
-          <Text style={s.pe}>Kayıtlı veli e-postası: {parentEmail}</Text>
-        ) : null}
 
         <View style={s.limits}>
           <Text style={s.limitsTitle}>Onay gelene kadar</Text>
@@ -215,14 +208,14 @@ const s = StyleSheet.create({
   sub:   { color: renk.metinIkinci, fontSize: 14, textAlign: 'center', lineHeight: 21, marginBottom: 24 },
 
   codeBox:   { backgroundColor: renk.yuzey, borderRadius: 16, padding: 22, alignItems: 'center', borderWidth: 1, borderColor: renk.vurguSis, marginBottom: 24 },
-  codeLabel: { color: renk.metinSolgun, fontSize: 11, fontWeight: '800', letterSpacing: 1.5 },
-  code:      { color: renk.vurgu, fontSize: 32, fontWeight: '900', letterSpacing: 4, marginVertical: 8 },
+  adres:     { color: renk.metin, fontSize: 18, fontWeight: '800', textAlign: 'center', marginVertical: 8 },
+  adresInp:  { alignSelf: 'stretch', backgroundColor: renk.zemin, color: renk.metin, borderRadius: 12, borderWidth: 1, borderColor: renk.cizgi, padding: 14, fontSize: 16, marginVertical: 10 },
+  duzelt:    { color: renk.vurgu, fontSize: 14, fontWeight: '700', marginTop: 14 },
   codeHint:  { color: renk.metinSolgun, fontSize: 12 },
 
   codeBoxDead: { borderColor: renk.hataSis },
-  codeDead:    { color: renk.metinSolgun, textDecorationLine: 'line-through' },
   expired:     { color: renk.hata, fontSize: 12.5, fontWeight: '700', marginBottom: 12 },
-  renewBtn:    { backgroundColor: renk.vurgu, borderRadius: 12, paddingVertical: 12, paddingHorizontal: 22 },
+  renewBtn:    { marginTop: 12, backgroundColor: renk.vurgu, borderRadius: 12, paddingVertical: 12, paddingHorizontal: 22 },
   renewText:   { color: renk.metin, fontSize: 13, fontWeight: '800' },
 
   steps:      { gap: 12, marginBottom: 24 },
@@ -235,8 +228,6 @@ const s = StyleSheet.create({
   note:      { backgroundColor: renk.uyariSis, borderRadius: 12, padding: 14, borderWidth: 1, borderColor: renk.uyariSis, marginBottom: 20 },
   noteTitle: { color: renk.uyari, fontSize: 13, fontWeight: '800', marginBottom: 4 },
   noteText:  { color: renk.metinIkinci, fontSize: 12, lineHeight: 18 },
-
-  pe: { color: renk.metinSolgun, fontSize: 12, textAlign: 'center', marginBottom: 20 },
 
   limits:      { backgroundColor: renk.yuzey, borderRadius: 12, padding: 16, gap: 6, marginBottom: 24 },
   limitsTitle: { color: renk.metin, fontSize: 13, fontWeight: '800', marginBottom: 4 },

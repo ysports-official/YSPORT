@@ -52,14 +52,9 @@ export function epostaSadelestir(deger) {
 /**
  * Veli e-postası, sporcunun kendi adresinden GERÇEKTEN farklı mı?
  *
- * NEDEN: Onay anahtarı çocuğun ekranında görünüyor. Çocuk veli alanına kendi
- * ikinci adresini yazarsa veli onayını KENDİ KENDİNE verebilir — koruma
- * tamamen delinir.
- *
- * TAM ÇÖZÜM DEĞİL: çocuk bambaşka bir adres de açabilir. Gerçek çözüm,
- * anahtarı çocuğun ekranında hiç göstermeyip doğrudan veli e-postasına
- * göndermektir — o da e-posta altyapısı gerektiriyor (şu an yok, Spark planı).
- * Bu fonksiyon, altyapı olmadan kapatılabilen EN BARİZ yolu kapatır.
+ * Onayı yalnız bu adresin doğrulanmış sahibi verebilir; çocuk kendi adresini
+ * yazarsa onayı kendine verirdi.
+ * SINIR: çocuk bambaşka bir kutu da açabilir; bunu e-posta ile anlamak mümkün değil.
  *
  * @returns {{ok: true} | {ok: false, hata: string}}
  */
@@ -129,6 +124,14 @@ export function jetonDurumu(kayit, simdiMs = Date.now()) {
   if (simdiMs >= bitis) return { gecerli: false, sebep: 'suresi_doldu', kalanMs: 0 };
 
   return { gecerli: true, sebep: 'gecerli', kalanMs: bitis - simdiMs };
+}
+
+/** Çocuk başına en son istek kalır (yenilenen isteklerin eskisi elenir), yeni olan üstte. */
+export function sonOnaylar(kayitlar) {
+  const an = (k) => zamanaCevir(k.createdAt) ?? 0;
+  const son = new Map();
+  for (const k of [...kayitlar].sort((a, b) => an(a) - an(b))) son.set(k.uid, k);
+  return [...son.values()].sort((a, b) => an(b) - an(a));
 }
 
 /**

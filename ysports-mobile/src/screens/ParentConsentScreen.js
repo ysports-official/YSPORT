@@ -6,9 +6,9 @@
  * - İzinler AYRI AYRI verilir; zorunlu olmayanların verilmemesi hizmeti engellemez.
  * - Veli onayını her zaman geri alabilir.
  *
- * Bu ekran giriş gerektirmez — veli hesabı olmadan da onay verebilir.
+ * Veli, çocuğun kayıtta yazdığı e-postayla girer (VeliOnayService); anahtar yoktur.
  */
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View, Text, TextInput, TouchableOpacity, StyleSheet, ScrollView,
   KeyboardAvoidingView, Platform, ActivityIndicator, Alert, StatusBar,
@@ -16,13 +16,20 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons as I } from '@expo/vector-icons';
 import { renk } from '../theme';
-import { submitParentalConsent, withdrawParentalConsent } from '../services/AuthService';
-import { CAYMA_SURESI_SAAT, kalanSureMetni } from '../services/consentRules';
+import { authErrorMessage } from '../services/AuthService';
+import { hazirMi as googleHazirMi } from '../services/GoogleAuth';
+import {
+  cocuklarim, dogrulamaGonder, dogrulamayaBak, onayGeriAl, onayVer, veliCikis, veliGiris, veliGoogle, veliSifreSifirla,
+} from '../services/VeliOnayService';
+import { CAYMA_SURESI_SAAT, caymaDurumu, jetonDurumu, kalanSureMetni } from '../services/consentRules';
 import { DESTEK_EPOSTA } from '../data/iletisim';
 
 export default function ParentConsentScreen({ navigation }) {
-  const [athleteEmail, setAthleteEmail] = useState('');
-  const [token, setToken]               = useState('');
+  const [email, setEmail]   = useState('');
+  const [sifre, setSifre]   = useState('');
+  const [oturum, setOturum] = useState(null);   // { email, dogrulandi }
+  const [liste, setListe]   = useState([]);
+  const [secili, setSecili] = useState(null);
   const [parentName, setParentName]     = useState('');
   const [parentTc, setParentTc]         = useState('');
   const [busy, setBusy]                 = useState(false);
@@ -39,78 +46,70 @@ export default function ParentConsentScreen({ navigation }) {
 
   const zorunluTamam = pKatilim && pSozlesme;
   const canSubmit =
-    athleteEmail.includes('@') && token.trim().length === 8 &&
     parentName.trim().length > 2 && zorunluTamam && !busy;
 
-  const handleSubmit = async () => {
-    if (!canSubmit) return;
+  useEffect(() => () => { veliCikis(); }, []);
+
+  /** Her düğme aynı kalıptan geçer: kilitle, çalıştır, hatayı ekrana yaz. */
+  const yap = async (is) => {
+    if (busy) return;
     setBusy(true); setErr('');
-    try {
-      const { already, cayma } = await submitParentalConsent({
-        consentToken: token, athleteEmail, parentName, parentTc,
-        permissions: {
-          katilim: pKatilim,
-          sozlesmeOkundu: pSozlesme,
-          videoYukleme: pVideo,
-          aiAnaliz: pAI,
-          acikGorunurluk: pAcik,   // varsayılan KAPALI — kısıtlı görünürlük korunur
-          sponsorluk: pSponsor,
-        },
-      });
-      const caymaAcik = !!cayma?.acik;
-      const dugmeler = [
-        { text: 'Tamam', onPress: () => navigation.goBack() },
-      ];
-      if (caymaAcik) {
-        dugmeler.unshift({ text: 'Onayımı geri al', style: 'destructive', onPress: geriAl });
-      }
-
-      Alert.alert(
-        already ? 'Zaten onaylanmış' : 'Onay tamamlandı',
-        already
-          ? (caymaAcik
-              ? `Bu hesap daha önce onaylanmış. Geri alma süreniz sürüyor `
-                + `(kalan: ${kalanSureMetni(cayma.kalanMs)}).`
-              : 'Bu hesap daha önce onaylanmış.')
-          : `Çocuğunuzun hesabı aktifleşti.\n\nBu onayı önümüzdeki ${CAYMA_SURESI_SAAT} saat `
-            + 'içinde bu ekrandan hiçbir gerekçe göstermeden geri alabilirsiniz. Sonrasında '
-            + `geri alma talebiniz ${DESTEK_EPOSTA} üzerinden karşılanır.`,
-        dugmeler,
-      );
-      setBusy(false);
-    } catch (e) {
-      setErr(e.message || 'Onay tamamlanamadı.');
-      setBusy(false);
-    }
+    try { await is(); }
+    catch (e) {
+      const iptal = /cancel|12501/i.test(e?.code || e?.message || '');
+      if (!iptal) setErr(e?.code === 'permission-denied' ? 'Bu işlem için yetki yok. İsteğin süresi dolmuş olabilir.' : authErrorMessage(e));
+    } finally { setBusy(false); }
+  };
+  const oturumAc = async (o) => {
+    setOturum(o); setSifre('');
+    if (o.dogrulandi) setListe(await cocuklarim());
+  };
+  const kontrolEt = () => yap(async () => {
+    const o = await dogrulamayaBak();
+    if (!o.dogrulandi) throw new Error('E-posta henüz doğrulanmamış. Gelen kutunuzdaki ve istenmeyen klasöründeki bağlantıya dokunun.');
+    await oturumAc(o);
+  });
+  const sifirla = () => {
+    if (!email.includes('@')) { setErr('Önce e-posta adresinizi yazın.'); return; }
+    yap(async () => {
+      await veliSifreSifirla(email);
+      Alert.alert('Bağlantı gönderildi', 'Bu adresle bir hesap varsa şifre sıfırlama bağlantısı birazdan gelir.');
+    });
+  };
+  const sec = (k) => {
+    setErr('');
+    // İzinler çocuktan çocuğa taşınmasın.
+    [setPKatilim, setPSozlesme, setPVideo, setPAI, setPAcik, setPSponsor].forEach((f) => f(false));
+    setSecili(k);
   };
 
-  /** 24 saatlik cayma — veli aynı anahtar + e-posta ile onayını geri alır. */
-  const geriAl = () => {
-    Alert.alert(
-      'Onayı geri al',
-      'Onayınızı geri alırsanız çocuğunuzun hesabı yeniden kısıtlanır ve içerik '
-      + 'paylaşamaz. Emin misiniz?',
-      [
-        { text: 'Vazgeç', style: 'cancel' },
-        {
-          text: 'Evet, geri al',
-          style: 'destructive',
-          onPress: async () => {
-            setBusy(true); setErr('');
-            try {
-              await withdrawParentalConsent({ consentToken: token, athleteEmail });
-              Alert.alert('Onay geri alındı', 'Çocuğunuzun hesabı yeniden kısıtlandı.',
-                [{ text: 'Tamam', onPress: () => navigation.goBack() }]);
-            } catch (e) {
-              setErr(e.message || 'Geri alınamadı.');
-            } finally {
-              setBusy(false);
-            }
-          },
-        },
-      ],
-    );
-  };
+  const handleSubmit = () => canSubmit && yap(async () => {
+    await onayVer(secili, {
+      parentName: parentName.trim(), parentTc,
+      permissions: {
+        katilim: pKatilim,
+        sozlesmeOkundu: pSozlesme,
+        videoYukleme: pVideo,
+        aiAnaliz: pAI,
+        acikGorunurluk: pAcik,   // varsayılan KAPALI — kısıtlı görünürlük korunur
+        sponsorluk: pSponsor,
+      },
+    });
+    setSecili(null);
+    Alert.alert('Onay tamamlandı', `Çocuğunuzun hesabı aktifleşti.\n\nBu onayı önümüzdeki ${CAYMA_SURESI_SAAT} saat `
+      + `içinde bu ekrandan gerekçe göstermeden geri alabilirsiniz. Sonrasında talebiniz ${DESTEK_EPOSTA} üzerinden karşılanır.`);
+    setListe(await cocuklarim());
+  });
+
+  const geriAl = (k) => Alert.alert('Onayı geri al',
+    'Onayınızı geri alırsanız çocuğunuzun hesabı yeniden kısıtlanır ve içerik paylaşamaz. Emin misiniz?',
+    [{ text: 'Vazgeç', style: 'cancel' },
+      { text: 'Evet, geri al', style: 'destructive', onPress: () => yap(async () => {
+        await onayGeriAl(k);
+        setListe(await cocuklarim());
+      }) }]);
+
+  const geri = () => (secili ? setSecili(null) : navigation.goBack());
 
   return (
     <SafeAreaView style={s.safe}>
@@ -118,7 +117,7 @@ export default function ParentConsentScreen({ navigation }) {
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <ScrollView contentContainerStyle={s.scroll} keyboardShouldPersistTaps="handled">
 
-          <TouchableOpacity style={s.backBtn} onPress={() => navigation.goBack()}>
+          <TouchableOpacity style={s.backBtn} onPress={geri} accessibilityLabel="Geri">
             <Text style={s.backArrow}>‹</Text>
           </TouchableOpacity>
 
@@ -128,21 +127,70 @@ export default function ParentConsentScreen({ navigation }) {
             onayı gerekir. Bu onayı istediğiniz zaman geri alabilirsiniz.
           </Text>
 
-          {/* ── Kimlik ── */}
-          <Text style={s.section}>ÇOCUĞUNUZUN HESABI</Text>
-          <Field label="Sporcunun e-posta adresi *">
-            <TextInput style={s.inp} placeholder="cocuk@eposta.com" placeholderTextColor={renk.metinSolgun}
-              keyboardType="email-address" autoCapitalize="none" autoCorrect={false}
-              value={athleteEmail} onChangeText={(t) => { setAthleteEmail(t); setErr(''); }} editable={!busy} />
-          </Field>
-          <Field label="8 karakterli onay anahtarı *">
-            <TextInput style={[s.inp, s.codeInp]} placeholder="ABCD2345" placeholderTextColor={renk.cizgi}
-              autoCapitalize="characters" autoCorrect={false} maxLength={8}
-              value={token}
-              onChangeText={(t) => { setToken(t.toUpperCase().replace(/[^A-Z0-9]/g, '')); setErr(''); }}
-              editable={!busy} />
-          </Field>
-          <Text style={s.hint}>Anahtar, çocuğunuzun uygulamasındaki bekleme ekranında yazıyor.</Text>
+          {!oturum && (
+            <>
+              <Text style={s.hint}>Çocuğunuzun kayıtta yazdığı e-posta adresinizle girin. Hesabınız yoksa bu adresle açılır.</Text>
+              {googleHazirMi() && (
+                <TouchableOpacity style={s.ikinci} disabled={busy} onPress={() => yap(async () => oturumAc(await veliGoogle()))}>
+                  <I name="google" size={18} color={renk.metin} />
+                  <Text style={s.ikinciText}>Google ile devam et</Text>
+                </TouchableOpacity>
+              )}
+              <Field label="E-posta adresiniz">
+                <TextInput style={s.inp} placeholder="veli@eposta.com" placeholderTextColor={renk.metinSolgun}
+                  keyboardType="email-address" autoCapitalize="none" autoCorrect={false}
+                  value={email} onChangeText={(t) => { setEmail(t); setErr(''); }} editable={!busy} />
+              </Field>
+              <Field label="Şifre (en az 6 karakter)">
+                <TextInput style={s.inp} secureTextEntry autoCapitalize="none"
+                  value={sifre} onChangeText={(t) => { setSifre(t); setErr(''); }} editable={!busy} />
+              </Field>
+              <Dugme t="Devam et" busy={busy} kapali={!email.includes('@') || sifre.length < 6}
+                onPress={() => yap(async () => oturumAc(await veliGiris(email, sifre)))} />
+              <Baglanti t="Şifremi unuttum" onPress={sifirla} />
+            </>
+          )}
+
+          {oturum && !oturum.dogrulandi && (
+            <>
+              <Text style={s.section}>E-postanızı doğrulayın</Text>
+              <Text style={s.sub}>{oturum.email} adresine bir bağlantı gönderdik. Bağlantıya dokunun, sonra buraya dönün.</Text>
+              <Dugme t="Doğruladım, devam et" busy={busy} onPress={kontrolEt} />
+              <Baglanti t="Bağlantıyı yeniden gönder" onPress={() => yap(async () => {
+                await dogrulamaGonder();
+                Alert.alert('Gönderildi', 'İstenmeyen klasörüne de bakın.');
+              })} />
+            </>
+          )}
+
+          {oturum?.dogrulandi && !secili && (
+            <>
+              <Text style={s.section}>Çocuğunuzun hesabı</Text>
+              {liste.length === 0 && !busy && (
+                <Text style={s.sub}>{oturum.email} adresine gelen istek yok. Çocuğunuz bekleme ekranında bu adresin yazdığını kontrol etsin.</Text>
+              )}
+              {liste.map((k) => {
+                const d = jetonDurumu(k), c = caymaDurumu(k);
+                return (
+                  <View key={k.id} style={s.cocuk}>
+                    <Text style={s.cocukAd}>{k.athleteName || 'Adı yazılmamış'}</Text>
+                    <Text style={s.checkText}>{k.athleteEmail}</Text>
+                    <Text style={s.checkText}>{DURUM[d.sebep] || DURUM.suresi_doldu}</Text>
+                    {d.gecerli && <Dugme t="İncele ve onayla" busy={busy} onPress={() => sec(k)} />}
+                    {c.acik && <Baglanti t={`Onayı geri al (kalan: ${kalanSureMetni(c.kalanMs)})`} onPress={() => geriAl(k)} />}
+                  </View>
+                );
+              })}
+              <Baglanti t="Listeyi yenile" onPress={() => yap(async () => setListe(await cocuklarim()))} />
+              <Baglanti t="Başka e-postayla gir" onPress={() => { veliCikis(); setOturum(null); setListe([]); }} />
+            </>
+          )}
+
+          {secili && (
+            <>
+          <Text style={s.section}>Onaylayacağınız hesap</Text>
+          <Text style={s.cocukAd}>{secili.athleteName}</Text>
+          <Text style={s.sub}>{secili.athleteEmail}, doğum tarihi {String(secili.birthDate || '').split('-').reverse().join('.')}</Text>
 
           <Text style={s.section}>SİZİN BİLGİLERİNİZ</Text>
           <Field label="Ad Soyad *">
@@ -192,36 +240,37 @@ export default function ParentConsentScreen({ navigation }) {
             <Text style={s.promiseItem}>• Çocuğunuza cezai şart uygulanmaz.</Text>
           </View>
 
-          {err ? <Text style={s.err}>{err}</Text> : null}
-
-          <TouchableOpacity
-            style={[s.btn, { opacity: canSubmit ? 1 : 0.4 }]}
-            onPress={handleSubmit}
-            disabled={!canSubmit}
-          >
-            {busy ? <ActivityIndicator color={renk.metin} /> : <Text style={s.btnText}>Onayı Tamamla</Text>}
-          </TouchableOpacity>
-
-          {!zorunluTamam && (
-            <Text style={s.hint}>Devam etmek için ilk iki izin zorunludur.</Text>
+          <Dugme t="Onayı Tamamla" busy={busy} kapali={!canSubmit} onPress={handleSubmit} />
+          {!zorunluTamam && <Text style={s.hint}>Devam etmek için ilk iki izin zorunludur.</Text>}
+          <Text style={s.hint}>
+            Onayınızı verdikten sonraki {CAYMA_SURESI_SAAT} saat içinde bu ekrandan
+            gerekçe göstermeden geri alabilirsiniz.
+          </Text>
+            </>
           )}
 
-          <Text style={s.hint}>
-            Onayınızı verdikten sonraki {CAYMA_SURESI_SAAT} saat içinde, hiçbir gerekçe
-            göstermeden aşağıdaki bağlantıdan geri alabilirsiniz.
-          </Text>
-          <TouchableOpacity
-            onPress={geriAl}
-            disabled={busy || token.trim().length !== 8 || !athleteEmail.includes('@')}
-            style={{ paddingVertical: 14, alignItems: 'center' }}
-          >
-            <Text style={s.geriAlText}>Daha önce verdiğim onayı geri almak istiyorum</Text>
-          </TouchableOpacity>
+          {err ? <Text style={s.err}>{err}</Text> : null}
 
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>
   );
+}
+
+const DURUM = {
+  gecerli: 'Onayınızı bekliyor', zaten_onayli: 'Onaylandı', geri_alindi: 'Onay geri alındı',
+  suresi_doldu: 'İsteğin süresi doldu. Çocuğunuz bekleme ekranından yenileyebilir.',
+};
+
+function Dugme({ t, onPress, busy, kapali }) {
+  return (
+    <TouchableOpacity style={[s.btn, { opacity: kapali ? 0.4 : 1 }]} onPress={onPress} disabled={busy || kapali}>
+      {busy ? <ActivityIndicator color={renk.metin} /> : <Text style={s.btnText}>{t}</Text>}
+    </TouchableOpacity>
+  );
+}
+function Baglanti({ t, onPress }) {
+  return <TouchableOpacity onPress={onPress} style={{ paddingVertical: 14, alignItems: 'center' }}><Text style={s.baglanti}>{t}</Text></TouchableOpacity>;
 }
 
 function Field({ label, children }) {
@@ -252,7 +301,6 @@ const s = StyleSheet.create({
   section: { color: renk.metinSolgun, fontSize: 11, fontWeight: '800', letterSpacing: 1, marginTop: 20, marginBottom: 10 },
   label:   { color: renk.metinIkinci, fontSize: 12, fontWeight: '600' },
   inp:     { backgroundColor: renk.yuzey, borderRadius: 12, paddingHorizontal: 16, paddingVertical: 14, color: renk.metin, fontSize: 15, borderWidth: 1, borderColor: renk.cizgi },
-  codeInp: { fontSize: 24, fontWeight: '900', letterSpacing: 4, textAlign: 'center', color: renk.vurgu },
   hint:    { color: renk.metinSolgun, fontSize: 11.5, lineHeight: 17, marginBottom: 8 },
 
   checkRow:  { flexDirection: 'row', alignItems: 'flex-start', gap: 12, paddingVertical: 10 },
@@ -269,7 +317,11 @@ const s = StyleSheet.create({
   promiseItem:  { color: renk.metinIkinci, fontSize: 12, lineHeight: 18 },
 
   err: { color: renk.hata, fontSize: 13, marginTop: 16 },
-  geriAlText: { color: renk.hata, fontSize: 12.5, fontWeight: '700', textDecorationLine: 'underline' },
+  baglanti: { color: renk.vurgu, fontSize: 14, fontWeight: '700' },
+  ikinci: { flexDirection: 'row', gap: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: renk.yuzey, borderRadius: 14, paddingVertical: 15, marginBottom: 20 },
+  ikinciText: { color: renk.metin, fontSize: 15, fontWeight: '700' },
+  cocuk: { backgroundColor: renk.yuzey, borderRadius: 14, padding: 16, marginBottom: 12, gap: 4 },
+  cocukAd: { color: renk.metin, fontSize: 18, fontWeight: '800' },
 
   btn:     { backgroundColor: renk.vurgu, borderRadius: 14, paddingVertical: 17, alignItems: 'center', marginTop: 22 },
   btnText: { color: renk.metin, fontSize: 16, fontWeight: '800' },

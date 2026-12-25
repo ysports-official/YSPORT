@@ -338,18 +338,20 @@ service cloud.firestore {
     }
 
     // ─── parentalConsents ───────────────────────────────────────────────
-    // DOKÜMAN KİMLİĞİ = 8 karakterlik onay anahtarı (31^8 ≈ 8.5x10^11).
+    // Çocuk istek açar, veli KENDİ e-postasıyla giriş yapıp onaylar.
+    // GÜVENLİĞİN DAYANDIĞI NOKTA: onayı yalnız kayıttaki veli adresinin
+    // DOĞRULANMIŞ sahibi verir. Belge kimliği gizli değildir, yetki vermez.
     //
-    // GÜVENLİĞİN DAYANDIĞI NOKTA: `list` KAPALI. Yani koleksiyon
-    // taranamaz; yalnızca anahtarı BİLEN kişi tek bir dokümana erişebilir.
-    // Anahtar tahmin edilemez, e-posta ikinci doğrulama katmanıdır.
-    //
-    // Veli anonim oturumla gelir; bu yüzden get/update auth yeterlidir.
     // SÜRE KURALLARI — tek kaynak consentRules.js:
     //   JETON_GECERLILIK_SAAT = 72   → expiresAt alanı, SUNUCU saatiyle denetlenir
     //   CAYMA_SURESI_SAAT     = 24   → onaydan sonra gerekçesiz geri alma penceresi
     // Bu iki sayı orada değişirse BURASI DA değişmeli.
     match /parentalConsents/{token} {
+      function veliOturumu(d) {
+        return isAuth() && request.auth.token.get('email_verified', false) == true
+            && d.parentEmail == request.auth.token.email.lower();
+      }
+
       // Onay anahtarı hâlâ geçerli mi? expiresAt YOKSA geçersiz sayılır —
       // süresiz jeton bırakmaktansa yeniden anahtar ürettirmek doğrudur.
       // (İstemci expiresAt'ı ileri atabilir ama bu yalnızca KENDİ hesabını
@@ -367,18 +369,15 @@ service cloud.firestore {
             && 'onayZamani'     in request.resource.data.consentProof
             && request.resource.data.consentProof.jetonKimligi == token;
       }
-      function kanitDegismedi() {
-        return !('consentProof' in resource.data)
-            || request.resource.data.consentProof == resource.data.consentProof;
-      }
-
       // 1) ONAY: yalnızca pending → approved, SÜRESİ DOLMAMIŞ jetonla ve
       //    kanıt kaydı YAZILARAK. Kanıtsız onay kabul edilmez.
       function onayVerme() {
         return resource.data.status == 'pending'
             && request.resource.data.status == 'approved'
-            && request.resource.data.uid == resource.data.uid
             && request.auth.uid != resource.data.uid          // çocuk kendi oturumuyla onaylayamaz
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(
+                 ['status', 'parentName', 'parentTc', 'permissions', 'approvedAt', 'consentProof'])
+            && request.resource.data.approvedAt == request.time
             && jetonGecerli()
             && kanitYazildi();
       }
@@ -389,24 +388,29 @@ service cloud.firestore {
       function cayma() {
         return resource.data.status == 'approved'
             && request.resource.data.status == 'revoked'
-            && request.resource.data.uid == resource.data.uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'revokedAt'])
             && 'approvedAt' in resource.data
-            && request.time < resource.data.approvedAt + duration.value(24, 'h')
-            && kanitDegismedi();
+            && request.time < resource.data.approvedAt + duration.value(24, 'h');
       }
 
-      allow get:    if isAuth();
-      allow list:   if false;              // ← koleksiyon taraması YASAK
+      allow get:    if isAuth() && (resource.data.uid == request.auth.uid || veliOturumu(resource.data));
+      allow list:   if veliOturumu(resource.data);   // veli yalnız kendi adresine yazılanları
       // Kayıt sırasında sporcu oluşturur. Son kullanma tarihi ZORUNLU,
       // kanıt alanı oluşturma anında YASAK (kanıt yalnızca onayla doğar).
       allow create: if isAuth()
                     && request.resource.data.uid == request.auth.uid   // başkası adına onay açılamaz
                     && request.resource.data.status == 'pending'
                     && 'expiresAt' in request.resource.data
-                    && !('consentProof' in request.resource.data);
+                    && request.resource.data.keys().hasOnly(['uid', 'role', 'athleteName', 'athleteEmail', 'birthDate',
+                         'parentEmail', 'status', 'createdAt', 'expiresAt', 'oncekiJeton'])
+                    && request.resource.data.parentEmail is string
+                    && request.resource.data.parentEmail == request.resource.data.parentEmail.lower()
+                    // Veli kimin için onay verdiğini doğru görsün; çocuk kendini veli yazamasın.
+                    && request.resource.data.athleteEmail == request.auth.token.email
+                    && request.resource.data.parentEmail != request.auth.token.email.lower();
       // Başka hiçbir güncelleme yolu yok: onaylanmış kayıt 24 saat sonra
       // dondurulur, silinemez.
-      allow update: if isAuth() && (onayVerme() || cayma());
+      allow update: if veliOturumu(resource.data) && (onayVerme() || cayma());
       allow delete: if false;
     }
 

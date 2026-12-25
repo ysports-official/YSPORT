@@ -28,7 +28,6 @@ import {
   sendEmailVerification,
   sendPasswordResetEmail,
   updateProfile,
-  signInAnonymously,
 } from 'firebase/auth';
 import {
   doc, getDoc, setDoc, updateDoc, collection, query, where, getDocs,
@@ -38,11 +37,7 @@ import { auth, db } from './FirebaseConfig';
 import {
   veliOnayiGerekli, yasCokKucuk, rizaYasi, ulkeKoduNormalize, MUTLAK_ALT_YAS,
 } from './yasKurallari';
-import {
-  JETON_GECERLILIK_MS, JETON_GECERLILIK_SAAT, CAYMA_SURESI_SAAT,
-  jetonDurumu, caymaDurumu, onayKaniti, veliEpostasiAyriMi,
-} from './consentRules';
-import { DESTEK_EPOSTA } from '../data/iletisim';
+import { JETON_GECERLILIK_MS, veliEpostasiAyriMi } from './consentRules';
 
 /* ── Yaş hesabı ──────────────────────────────────────────────── */
 
@@ -72,23 +67,11 @@ export function isMinor(birthDate) {
  */
 export const MIN_AGE = MUTLAK_ALT_YAS;
 
-/* ── Veli onay kodu ──────────────────────────────────────────── */
+/* ── Veli onay isteği ────────────────────────────────────────── */
 
 /**
- * Veli onay anahtarı — 8 karakterlik rastgele dizge, `parentalConsents`
- * koleksiyonunda DOKÜMAN KİMLİĞİ olarak kullanılır.
- *
- * NEDEN 6 HANELİ KOD DEĞİL (3 Ağu 2026 tasarım düzeltmesi):
- * İlk tasarımda veli, çocuğu e-postasıyla `users` koleksiyonunda ARIYORDU.
- * Sıkı Firestore kurallarında bir kullanıcı başkasının kaydını okuyamaz;
- * yani o tasarım güvenli kurallarla ÇALIŞAMAZDI. Ayrıca 6 haneli kod
- * (10^6 olasılık) kaba kuvvetle denenebilir ve Firestore kuralları hız
- * sınırı koyamaz.
- *
- * Yeni tasarımda anahtar doğrudan doküman yoludur: veli yalnızca anahtarı
- * bilerek `parentalConsents/{anahtar}` dokümanına ERİŞİR — arama yapmaz.
- * Karışması kolay karakterler (0/O, 1/I/L) çıkarıldı; ekrandan okunup
- * yazılması kolay kalsın diye 8 karakter.
+ * `parentalConsents` belgesinin kimliği. GİZLİ DEĞİL, yetki vermez: onayı yalnız
+ * doğrulanmış veli e-postası verebilir (firestore.rules → veliOturumu).
  */
 const TOKEN_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // 31 karakter
 function generateConsentToken() {
@@ -217,7 +200,7 @@ export async function hesapProfiliniAc({ uid, email, fullName, birthDate, role, 
     // Rıza yaşının altında, onay gelene kadar hesap kısıtlı
     consentStatus: minor ? 'pending' : 'not_required',
     parentEmail: minor ? parentEmail.trim().toLowerCase() : null,
-    // Onay anahtarı users kaydında da tutulur ki bekleme ekranı gösterebilsin
+    // Güncel onay isteğinin kimliği; kural onayı buradan bulur
     consentToken: consentToken,
     // Sözleşme gereği: küçüklerde profil varsayılan olarak kısıtlı görünür
     visibility: minor ? 'restricted' : 'public',
@@ -247,10 +230,7 @@ export async function hesapProfiliniAc({ uid, email, fullName, birthDate, role, 
     }, { merge: true });
   }
 
-  // Veli onay kaydı — DOKÜMAN KİMLİĞİ = onay anahtarı.
-  // Veli, anahtarı bilerek doğrudan bu yola erişir; ARAMA yapmaz.
-  // Böylece Firestore kuralları "başkasının kaydını okuma" iznine gerek
-  // kalmadan sıkı tutulabilir.
+  // Veli onay isteği — veli kendi e-postasıyla girince bunu listesinde görür.
   if (minor) {
     await setDoc(doc(db, 'parentalConsents', consentToken), {
       uid,
@@ -273,16 +253,19 @@ export async function hesapProfiliniAc({ uid, email, fullName, birthDate, role, 
 }
 
 /**
- * Süresi dolmuş onay anahtarının yerine yenisini üretir.
+ * Yeni onay isteği açar: süre dolunca ya da veli adresi yanlış yazıldıysa.
  * Eski doküman DEĞİŞTİRİLMEZ (kanıt zinciri bozulmasın); yeni bir doküman açılır
  * ve users kaydı yeni anahtarı gösterir.
  */
-export async function onayJetonunuYenile(uid) {
+export async function onayJetonunuYenile(uid, veliEposta) {
   const snap = await getDoc(doc(db, 'users', uid));
   if (!snap.exists()) throw new Error('Hesap kaydı bulunamadı.');
   const p = snap.data();
   if (!p.isMinor) throw new Error('Bu hesap için veli onayı gerekmiyor.');
   if (p.consentStatus === 'approved') throw new Error('Hesap zaten onaylanmış.');
+  const parentEmail = String(veliEposta || p.parentEmail || '').trim().toLowerCase();
+  const ayri = veliEpostasiAyriMi(parentEmail, p.email);
+  if (!ayri.ok) throw new Error(ayri.hata);
 
   const yeni = generateConsentToken();
   await setDoc(doc(db, 'parentalConsents', yeni), {
@@ -291,7 +274,7 @@ export async function onayJetonunuYenile(uid) {
     athleteName: p.fullName,
     athleteEmail: p.email,
     birthDate: p.birthDate,
-    parentEmail: p.parentEmail,
+    parentEmail,
     status: 'pending',
     createdAt: serverTimestamp(),
     expiresAt: new Date(Date.now() + JETON_GECERLILIK_MS),
@@ -300,6 +283,7 @@ export async function onayJetonunuYenile(uid) {
 
   await setDoc(doc(db, 'users', uid), {
     consentToken: yeni,
+    parentEmail,
     updatedAt: serverTimestamp(),
   }, { merge: true });
 
@@ -349,131 +333,4 @@ export function yasBilgisiVar(profile) {
   return !!profile && ageFromBirthDate(profile.birthDate) !== null;
 }
 
-/* ── Veli onayı (veli kendi cihazından çağırır) ──────────────── */
-
-/**
- * Veli, 8 karakterlik onay anahtarı + çocuğun e-postası ile onay verir.
- * Anahtar doküman kimliğidir: bilinmeyen anahtara ERİŞİLEMEZ, dolayısıyla
- * arama/sayaç gerekmez. E-posta ikinci doğrulama katmanıdır.
- */
-export async function submitParentalConsent({ consentToken, athleteEmail, parentName, parentTc, permissions }) {
-  // Veli hesabı olmadan onay verir; Firestore kuralları kimliksiz yazmaya izin
-  // vermediği için önce anonim oturum açılır.
-  if (!auth.currentUser) {
-    await signInAnonymously(auth);
-  }
-
-  const token = String(consentToken || '').trim().toUpperCase();
-  if (token.length !== 8) throw new Error('Onay anahtarı 8 karakter olmalı.');
-
-  // DOĞRUDAN ERİŞİM — sorgu yok. Anahtarı bilmeyen bu dokümana ulaşamaz.
-  const cRef  = doc(db, 'parentalConsents', token);
-  const cSnap = await getDoc(cRef);
-  if (!cSnap.exists()) throw new Error('Onay anahtarı bulunamadı. Kodu kontrol edin.');
-
-  const c = cSnap.data();
-
-  // İkinci doğrulama: veli çocuğun e-postasını da bilmeli.
-  // Anahtar tek başına yeterli değil — omuz üstünden okunma riskine karşı.
-  // SIRA ÖNEMLİ: e-posta kontrolü durum kontrollerinden ÖNCE yapılır, yoksa
-  // anahtarı ele geçiren biri e-postayı bilmeden durum bilgisi sızdırabilir.
-  const mail = String(athleteEmail || '').trim().toLowerCase();
-  if (mail !== String(c.athleteEmail || '').toLowerCase()) {
-    throw new Error('E-posta, bu onay anahtarına ait sporcuyla eşleşmiyor.');
-  }
-
-  // Zaten onaylıysa: cayma penceresi açıksa veliye geri alma imkânı bildirilir.
-  if (c.status === 'approved') {
-    const cayma = caymaDurumu(c);
-    return { uid: c.uid, already: true, cayma };
-  }
-
-  const durum = jetonDurumu(c);
-  if (!durum.gecerli) throw new Error(jetonHataMesaji(durum.sebep));
-
-  // KANIT KAYDI — sonradan değiştirilemez (firestore.rules koruyor).
-  // Rol dokümandan gelir; tanınmıyorsa onayKaniti HATA verir, sporcu
-  // sözleşmesine geri DÜŞMEZ.
-  const kanit = {
-    ...onayKaniti({ token, rol: c.role }),
-    onayZamani: serverTimestamp(),          // SUNUCU saati — istemci saatine güvenilmez
-  };
-
-  await setDoc(cRef, {
-    status: 'approved',
-    parentName,
-    parentTc: parentTc || null,
-    permissions: permissions || {},
-    approvedAt: serverTimestamp(),
-    consentProof: kanit,
-  }, { merge: true });
-
-  // NOT: users/{uid} kaydını VELİ GÜNCELLEMEZ.
-  // Sıkı kurallarda bir kullanıcı başkasının kaydını yazamaz. Bunun yerine
-  // ÇOCUĞUN uygulaması bu dokümanı dinler ve onay görünce KENDİ kaydını
-  // günceller (bkz. ConsentPendingScreen). Böylece kurallar dar kalır.
-  return { uid: c.uid, already: false, cayma: { acik: true, kalanMs: null, bitisMs: null } };
-}
-
-function jetonHataMesaji(sebep) {
-  switch (sebep) {
-    case 'suresi_doldu':
-      return `Bu onay anahtarının süresi doldu (${JETON_GECERLILIK_SAAT} saat geçerlidir). `
-           + 'Çocuğunuz bekleme ekranından yeni anahtar oluşturabilir.';
-    case 'geri_alindi':  return 'Bu onay daha önce geri alınmış.';
-    case 'tarih_yok':    return 'Onay anahtarı doğrulanamadı. Çocuğunuz yeni anahtar oluşturmalı.';
-    default:             return 'Onay anahtarı geçerli değil.';
-  }
-}
-
-/**
- * Veli onayını geri alır — 24 saatlik cayma penceresinde veli kendi cihazından,
- * sonrasında sporcu/yönetici tarafından yapılır.
- *
- * DÜZELTME: eskiden `parentalConsents/{uid}` yazıyordu; doküman kimliği UID DEĞİL
- * ONAY ANAHTARIDIR (3 Ağu 2026 tasarımı). Yani geri alma hiçbir zaman çalışmıyordu.
- */
-export async function revokeParentalConsent({ uid, consentToken }) {
-  const token = String(consentToken || '').trim().toUpperCase();
-  if (token.length !== 8) throw new Error('Geri alma için onay anahtarı gerekli.');
-
-  await setDoc(doc(db, 'parentalConsents', token), {
-    status: 'revoked', revokedAt: serverTimestamp(),
-  }, { merge: true });
-
-  // Kendi kaydı değilse kurallar reddeder; veli caydığında çocuğun uygulaması
-  // dinlediği için kendi kaydını kendisi günceller (bkz. ConsentPendingScreen).
-  if (uid && auth.currentUser?.uid === uid) {
-    await setDoc(doc(db, 'users', uid), {
-      consentStatus: 'revoked', visibility: 'restricted', updatedAt: serverTimestamp(),
-    }, { merge: true });
-  }
-}
-
-/** Veli, cayma penceresi içinde onayını geri alır (anahtar + e-posta ile). */
-export async function withdrawParentalConsent({ consentToken, athleteEmail }) {
-  if (!auth.currentUser) await signInAnonymously(auth);
-
-  const token = String(consentToken || '').trim().toUpperCase();
-  if (token.length !== 8) throw new Error('Onay anahtarı 8 karakter olmalı.');
-
-  const cRef = doc(db, 'parentalConsents', token);
-  const snap = await getDoc(cRef);
-  if (!snap.exists()) throw new Error('Onay anahtarı bulunamadı.');
-  const c = snap.data();
-
-  const mail = String(athleteEmail || '').trim().toLowerCase();
-  if (mail !== String(c.athleteEmail || '').toLowerCase()) {
-    throw new Error('E-posta, bu onay anahtarına ait sporcuyla eşleşmiyor.');
-  }
-
-  const cayma = caymaDurumu(c);
-  if (!cayma.acik) {
-    throw new Error(
-      `${CAYMA_SURESI_SAAT} saatlik geri alma süresi doldu. Onayı kaldırmak için `
-      + `${DESTEK_EPOSTA} adresine yazın.`);
-  }
-
-  await setDoc(cRef, { status: 'revoked', revokedAt: serverTimestamp() }, { merge: true });
-  return { uid: c.uid };
-}
+// Velinin kendi tarafı: VeliOnayService.js

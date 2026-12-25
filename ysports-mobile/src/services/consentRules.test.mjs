@@ -4,7 +4,7 @@ import {
   eksikHesapla, zamanaCevir, jetonBitisZamani, jetonDurumu, caymaDurumu,
   kalanSureMetni, onayKaniti,
   JETON_GECERLILIK_MS, JETON_GECERLILIK_SAAT, CAYMA_SURESI_MS, CAYMA_SURESI_SAAT,
-  ONAY_KANALI, veliEpostasiAyriMi, epostaSadelestir,
+  ONAY_KANALI, veliEpostasiAyriMi, sonOnaylar, epostaSadelestir,
 } from './consentRules.js';
 import { gerekenBelgeler, BELGELER, SOZLESMELER, RIZALAR, ACIK_RIZA_SURUMU } from '../data/legalTexts.js';
 
@@ -271,7 +271,7 @@ for (const rol of SOZLESMELI) {
 console.log('OK — 15 + 9 (veli onayi sure/kanit) kontrol gecti');
 
 // ── 16) VELİ E-POSTASI SPORCUNUNKİYLE AYNI OLAMAZ ──────────────────────
-// Onay anahtarı çocuğun ekranında görünüyor; çocuk veli alanına kendi ikinci
+// Onayı bu adresin sahibi verir; çocuk veli alanına kendi ikinci
 // adresini yazarsa onayı KENDİ KENDİNE verir ve koruma tamamen delinir.
 assert.equal(veliEpostasiAyriMi('veli@x.com', 'cocuk@x.com').ok, true);
 assert.equal(veliEpostasiAyriMi('cocuk@x.com', 'cocuk@x.com').ok, false, 'aynı adres reddedilmeli');
@@ -299,3 +299,7 @@ assert.equal(veliEpostasiAyriMi('veli@x.com', null).ok, true);
 assert.equal(veliEpostasiAyriMi('veli@x.com', '').ok, true);
 
 console.log('OK — veli e-postasi ayriligi: 13 kontrol gecti');
+
+// Çocuk başına yalnız en son istek
+assert.deepEqual(sonOnaylar([{ id: 'a', uid: 'x', createdAt: 1 }, { id: 'c', uid: 'x', createdAt: 9 }, { id: 'b', uid: 'y', createdAt: 5 }]).map((k) => k.id), ['c', 'b']);
+assert.deepEqual(sonOnaylar([]), []);

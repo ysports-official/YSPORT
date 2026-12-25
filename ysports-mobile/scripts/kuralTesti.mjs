@@ -10,7 +10,7 @@ const dbler = {};
 const kim = (uid) => {
   if (!dbler[uid]) {
     dbler[uid] = getFirestore(initializeApp({ projectId: 'demo-ysports', apiKey: 'x' }, uid));
-    connectFirestoreEmulator(dbler[uid], ev, +kapi, { mockUserToken: uid === 'sahip' ? 'owner' : { sub: uid, user_id: uid } });
+    connectFirestoreEmulator(dbler[uid], ev, +kapi, { mockUserToken: uid === 'sahip' ? 'owner' : { sub: uid, user_id: uid, email: uid.split('!')[0] + '@x.com', email_verified: !uid.endsWith('!') } });   // 'veli!' = doğrulanmamış
   }
   return dbler[uid];
 };
@@ -129,7 +129,7 @@ await dene('sporcu duyurusunu kaldırır', true, () => deleteDoc(doc(kim('y1'), 
 const D = (uid, yol) => doc(kim(uid), yol), m = { merge: true };
 const hesap = (uid, kucuk, ek = {}) => ({ uid, role: 'sporcu', birthDate: kucuk ? '2012-01-01' : '2000-01-01', isMinor: kucuk, consentStatus: kucuk ? 'pending' : 'not_required', visibility: kucuk ? 'restricted' : 'public', consentToken: kucuk ? 'ABCD2345' : null, ...ek });
 const kart = (uid, kucuk, ek = {}) => ({ uid, isMinor: kucuk, visibility: kucuk ? 'restricted' : 'public', ...ek });
-const jeton = (uid) => ({ uid, status: 'pending', expiresAt: new Date(Date.now() + 36e5) });
+const jeton = (uid) => ({ uid, status: 'pending', athleteEmail: uid + '@x.com', parentEmail: 'veli@x.com', expiresAt: new Date(Date.now() + 36e5) });
 const kabul = (id) => ({ status: 'approved', approvedAt: serverTimestamp(), consentProof: { jetonKimligi: id, metinSurumleri: {}, onayZamani: serverTimestamp() } });
 await dene('yetişkin kaydolur', true, () => setDoc(D('n1', 'users/n1'), hesap('n1', false), m));
 await dene('yetişkin açık kart açar', true, () => setDoc(D('n1', 'sporcular/n1'), kart('n1', false), m));
@@ -148,9 +148,26 @@ await dene('çocuk profilini düzenler', true, () => setDoc(D('n2', 'users/n2'),
 await dene('başkası adına onay anahtarı açılamaz', false, () => setDoc(D('z', 'parentalConsents/ZZZZ2345'), jeton('n2')));
 await dene('çocuk onay anahtarı açar', true, () => setDoc(D('n2', 'parentalConsents/ABCD2345'), jeton('n2')));
 await dene('çocuk kendi anahtarını onaylayamaz', false, () => setDoc(D('n2', 'parentalConsents/ABCD2345'), kabul('ABCD2345'), m));
+const PC = 'parentalConsents/ABCD2345';
+await dene('çocuk kendini veli yazamaz', false, () => setDoc(D('n2', 'parentalConsents/KEND2345'), { ...jeton('n2'), parentEmail: 'n2@x.com' }));
+await dene('çocuk onay alanını önceden dolduramaz', false, () => setDoc(D('n2', 'parentalConsents/ONCE2345'), { ...jeton('n2'), approvedAt: serverTimestamp() }));
+await dene('çocuk başka sporcunun adresini yazamaz', false, () => setDoc(D('n2', 'parentalConsents/BASK2345'), { ...jeton('n2'), athleteEmail: 'n1@x.com' }));
+await dene('çocuk veli adresini sonradan değiştiremez', false, () => updateDoc(D('n2', PC), { parentEmail: 'z@x.com' }));
+await dene('anahtarı bilen yabancı onaylayamaz', false, () => updateDoc(D('z', PC), kabul('ABCD2345')));
+await dene('anahtarı bilen yabancı okuyamaz', false, () => getDoc(D('z', PC)));
+await dene('doğrulanmamış veli e-postası onaylayamaz', false, () => updateDoc(D('veli!', PC), kabul('ABCD2345')));
+await dene('doğrulanmamış veli e-postası okuyamaz', false, () => getDoc(D('veli!', PC)));
+await dene('çocuk kendi isteğini izler', true, () => getDoc(D('n2', PC)));
+const PL = (uid, e) => () => getDocs(query(collection(kim(uid), 'parentalConsents'), where('parentEmail', '==', e)));
+await dene('veli çocuklarını listeler', true, PL('veli', 'veli@x.com'));
+await dene('başkasının listesi alınamaz', false, PL('z', 'veli@x.com'));
+await dene('süzgeçsiz istek listesi alınamaz', false, () => getDocs(collection(kim('veli'), 'parentalConsents')));
+await dene('veli çocuk kimliğini değiştiremez', false, () => updateDoc(D('veli', PC), { ...kabul('ABCD2345'), uid: 'z' }));
+await dene('veli onay saatini ileri yazamaz', false, () => updateDoc(D('veli', PC), { ...kabul('ABCD2345'), approvedAt: new Date(Date.now() + 9e8) }));
 await dene('veli onaylar', true, () => setDoc(D('veli', 'parentalConsents/ABCD2345'), kabul('ABCD2345'), m));
 await dene('veli onayı hesaba işlenir', true, () => setDoc(D('n2', 'users/n2'), { consentStatus: 'approved' }, m));
 await dene('onaylı çocuk yine herkese açılamaz', false, () => setDoc(D('n2', 'sporcular/n2'), { visibility: 'public' }, m));
+await dene('yabancı onayı geri alamaz', false, () => updateDoc(D('z', PC), { status: 'revoked' }));
 await dene('veli cayar', true, () => setDoc(D('veli', 'parentalConsents/ABCD2345'), { status: 'revoked' }, m));
 await dene('cayma hesaba işlenir', true, () => setDoc(D('n2', 'users/n2'), { consentStatus: 'revoked', visibility: 'restricted' }, m));
 await dene('caymadan sonra tekrar onaylı yazamaz', false, () => setDoc(D('n2', 'users/n2'), { consentStatus: 'approved' }, m));

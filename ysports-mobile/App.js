@@ -7,7 +7,7 @@ import { createStackNavigator } from '@react-navigation/stack';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { onAuthStateChanged } from 'firebase/auth';
-import { doc, onSnapshot } from 'firebase/firestore';
+import { doc, onSnapshot, setDoc, serverTimestamp } from 'firebase/firestore';
 
 import { auth, db } from './src/services/FirebaseConfig';
 import { isAccountActive, yasBilgisiVar } from './src/services/AuthService';
@@ -75,6 +75,17 @@ export default function App() {
     );
     return unsub;
   }, [user]);
+
+  // Veli onayını geri alırsa çocuk uygulamanın içindeyken de kapı kapansın.
+  const onayliIstek = profile?.isMinor && profile.consentStatus === 'approved' ? profile.consentToken : null;
+  useEffect(() => {
+    if (!user || !onayliIstek) return;
+    return onSnapshot(doc(db, 'parentalConsents', onayliIstek), (snap) => {
+      if (snap.data()?.status !== 'revoked') return;
+      setDoc(doc(db, 'users', user.uid), { consentStatus: 'revoked', visibility: 'restricted', updatedAt: serverTimestamp() }, { merge: true })
+        .catch((e) => console.warn('consent revoke:', e.message));
+    }, (e) => console.warn('consent watch:', e.message));
+  }, [user, onayliIstek]);
 
   if (showSplash) return <SplashScreen onFinish={() => setShowSplash(false)} />;
   if (user === undefined) return <Loading />;

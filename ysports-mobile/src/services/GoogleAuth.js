@@ -56,12 +56,8 @@ export function neden() {
   return null;
 }
 
-/**
- * Google ile giriş yapar ve Firebase oturumu açar.
- * @param rol RoleSelectScreen'den gelen rol anahtarı (users/{uid}.role)
- * @returns { uid, yeniKullanici }
- */
-export async function googleIleGiris(rol = 'sporcu') {
+/** Google hesabı seçtirir, Firebase kimliğini döner. Veli onayı da bunu kullanır. */
+export async function googleKimligi() {
   if (!hazirMi()) throw new Error(neden() || 'Google girişi kullanılamıyor.');
 
   await GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true });
@@ -71,9 +67,16 @@ export async function googleIleGiris(rol = 'sporcu') {
   const idToken = sonuc?.data?.idToken ?? sonuc?.idToken;
   if (!idToken) throw new Error('Google kimlik jetonu alınamadı.');
 
-  const credential = GoogleAuthProvider.credential(idToken);
-  const { user } = await signInWithCredential(auth, credential);
+  return GoogleAuthProvider.credential(idToken);
+}
 
+/**
+ * Google ile giriş yapar ve Firebase oturumu açar.
+ * @param rol RoleSelectScreen'den gelen rol anahtarı (users/{uid}.role)
+ * @returns { uid, yeniKullanici }
+ */
+export async function googleIleGiris(rol = 'sporcu') {
+  const { user } = await signInWithCredential(auth, await googleKimligi());
   // Profil kaydı: merge:true — var olan alanlar (consents, cinsiyet, boy) EZİLMEZ.
   // role yalnızca ilk girişte yazılır; sonraki girişlerde rolü değiştirmeyiz.
   const yeni = !!user.metadata?.creationTime &&
