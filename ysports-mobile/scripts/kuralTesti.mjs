@@ -281,6 +281,12 @@ await dene('yönetici reddedip videoyu kapatır', true, () => updateDoc(doc(kim(
 await dene('reddedilen video izleyiciye kapanır', false, () => getDoc(D('z', 'sporcular/n1/videolar/k3')));
 await dene('sporcu reddedilen videoyu yeniden açamaz', false, () => updateDoc(V('n1', 'k3'), { visibility: 'public' }));
 await dene('yönetici gizli videoyu açamaz', false, () => updateDoc(doc(kim('ad'), 'sporcular/n2/videolar/v1'), { reviewStatus: 'approved', visibility: 'public' }));
+await dene('yabancı videoyu silemez', false, () => deleteDoc(D('z', 'sporcular/n1/videolar/k3')));
+await dene('yabancı video bildirimini silemez', false, () => deleteDoc(D('z', 'bildirimler/v1')));
+await dene('sporcu kendi bildirimlerini listeler (video silme)', true, () => getDocs(query(collection(kim('n1'), 'bildirimler'), where('sporcuUid', '==', 'n1'))));
+await dene('sporcu video bildirimini siler', true, () => deleteDoc(D('n1', 'bildirimler/v1')));
+await dene('sporcu reddedilen videosunu siler', true, () => deleteDoc(V('n1', 'k3')));
+await dene('çocuk kendi gizli videosunu siler', true, async () => { await setDoc(V('n2', 'sil'), vid('restricted')); await deleteDoc(V('n2', 'sil')); });
 await dene('gözlemci eşleşmeyi sporcu yerine kabul edemez', false, () => updateDoc(D('z', 'matches/e1'), { status: 'rejected' }));
 await dene('gözlemci kabul edilmiş eşleşme uyduramaz', false, () => setDoc(D('z', 'matches/e5'), { ...es('z', 'n1'), status: 'accepted' }));
 await dene('sporcu eşleşmedeki adı değiştiremez', false, () => updateDoc(D('n1', 'matches/e1'), { athleteName: 'X' }));
