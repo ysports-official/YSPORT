@@ -12,7 +12,7 @@
 - Sporcu 3 adımda kayıt olur: kişisel bilgiler ve yaş, branş/il/kulüp, kart fotoğrafı.
 - Sporcu kartında fotoğraf, 1 tanıtım videosu (en fazla 60 sn) ve sahipliği doğrulanmış sosyal medya hesapları bulunur.
 - Sosyal hesaplar, profil açıklamasına yazılan 6 haneli kodla il temsilcisi tarafından doğrulanır.
-- Ödeme sistemi henüz açılmadı. Açıldığında para lisanslı ödeme kuruluşu üzerinden aktarılacak; paylar sözleşmede yazılıdır.
+- Uygulama içinden ödeme henüz açılmadı. Y SPORTS sponsorluk parasını kendi hesabında tutmaz; paylar sözleşmede yazılıdır.
 
 ## Çocuk güvenliği
 - 18 yaş altı sporcuların kartları sponsorlara yalnızca veli onayından sonra görünür.

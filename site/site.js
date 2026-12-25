@@ -158,6 +158,6 @@ $('#onay').addEventListener('click', (e) => {
   const ac = e.currentTarget.getAttribute('aria-checked') !== 'true';
   e.currentTarget.setAttribute('aria-checked', ac);
   $('#kapi').classList.toggle('acik', ac);
-  $('#onaydurum').textContent = ac ? 'Onay verildi. Sponsor bu kartı görebilir.' : 'Onay yok. Sponsor bu kartı göremez.';
+  $('#onaydurum').textContent = ac ? 'Onay verildi. Kart sponsora açılabilir.' : 'Onay yok. Sponsor bu kartı göremez.';
 });
 })();
