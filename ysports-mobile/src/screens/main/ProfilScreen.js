@@ -15,7 +15,7 @@ import { db, auth } from '../../services/FirebaseConfig';
 import { watchVideos } from '../../services/VideoService';
 import { kaydedilenler } from '../../services/sponsorKaydet';
 import { kartTamamlanma } from '../../services/kartKurallari';
-import { kartLinki } from '../../services/odemeKurallari';
+import { kartMesaji } from '../../services/odemeKurallari';
 import { ROL_BOLUMLERI } from './BanaOzelScreen';
 import Ikon from '../../theme/Ikon';
 import { Halka } from '../../components/Grafik';
@@ -85,7 +85,7 @@ export default function ProfilScreen({ navigation, route }) {
     : [...(ROL_BOLUMLERI[role]?.satirlar || []).filter((r) => !r.eylem).slice(0, 4),
        { ikon: 'ayarlar', baslik: 'Ayarlar', ekran: 'ProfileSettings' }];
 
-  const paylas = () => Share.share({ message: `${ad || 'Sporcu'} — Y SPORTS kartı: ${kartLinki(ad || 'sporcu', uid)}` });
+  const paylas = () => Share.share({ message: kartMesaji(ad) });
   const duzenle = () => navigation.navigate(sporcu ? 'SporcuKart' : 'ProfileSettings', { role, uid });
 
   return (

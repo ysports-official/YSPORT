@@ -11,7 +11,7 @@ import { akisHtml } from './akisHtml';
 import { Share } from 'react-native';
 import { aktiviteBildirimleri } from '../../services/bildirimKurallari';
 import { kaydedilenler, kaydetDegistir } from '../../services/sponsorKaydet';
-import { kartLinki } from '../../services/odemeKurallari';
+import { kartMesaji } from '../../services/odemeKurallari';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { auth, db } from '../../services/FirebaseConfig';
 import Ikon from '../../theme/Ikon';
@@ -257,7 +257,7 @@ export default function KesfetScreen({ navigation, route }) {
             // Kaydet: durum WebView içinde anında değişir; burada yalnız kalıcı listeye yazılır
             // (state değişmez, yoksa sayfa yeniden yüklenip baştaki videoya döner).
             if (m.tur === 'kaydet') kaydetDegistir(v.uid);
-            if (m.tur === 'paylas') Share.share({ message: `${v.sporcuAd || 'Sporcu'} · Y SPORTS\n${kartLinki(v.sporcuAd || 'sporcu', v.uid)}` });
+            if (m.tur === 'paylas') Share.share({ message: kartMesaji(v.sporcuAd) });
             if (m.tur === 'profil' && profilEtiketi) navigation.navigate('Market', { screen: 'SporcuDetay', params: { id: v.uid }, initial: false });
           }}
         />

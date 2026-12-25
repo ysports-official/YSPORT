@@ -18,7 +18,7 @@ import { db, auth } from '../../services/FirebaseConfig';
 import { watchVideos } from '../../services/VideoService';
 import { fotografSec, fotografYukle } from '../../services/FotografService';
 import { SOSYAL_AGLAR, kullaniciAdiTemizle, dogrulamaKodu, kartTamamlanma } from '../../services/kartKurallari';
-import { kartLinki } from '../../services/odemeKurallari';
+import { kartMesaji } from '../../services/odemeKurallari';
 import { renk } from '../../theme';
 import Ikon from '../../theme/Ikon';
 
@@ -81,7 +81,7 @@ export default function SporcuKartScreen({ route, navigation }) {
     } catch (e) { Alert.alert('Kaydedilemedi', e.message); }
   };
 
-  const paylas = () => Share.share({ message: `${ad} — Y SPORTS kartı: ${kartLinki(ad, uid)}` });
+  const paylas = () => Share.share({ message: kartMesaji(ad) });
 
   return (
     <SafeAreaView style={st.kap} edges={['top']}>

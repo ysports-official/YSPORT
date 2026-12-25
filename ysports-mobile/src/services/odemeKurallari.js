@@ -102,10 +102,10 @@ export function gosterilecekHesaplar(hesaplar = []) {
   return hesaplar.filter((h) => h && h.dogrulandi === true && typeof h.kullanici === 'string' && h.kullanici.trim());
 }
 
-/** Paylaşılabilir kart linki: ysports.app/sporcu/<ad>-<kısa id> (Türkçe harf sadeleşir). */
-export function kartLinki(ad, id) {
-  const tr = { ç: 'c', ğ: 'g', ı: 'i', İ: 'i', ö: 'o', ş: 's', ü: 'u' };
-  const slug = String(ad).replace(/[çğıİöşü]/gi, (c) => tr[c] ?? tr[c.toLowerCase()] ?? c).toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  return `https://ysports.app/sporcu/${slug}-${String(id).slice(0, 6)}`;
+/**
+ * Kart paylaşım metni. Bağlantı YOK: ysports.app başkasına kayıtlı görünüyor.
+ * Kendi alan adımız ve sporcu sayfası yayına girince bağlantı buraya eklenir.
+ */
+export function kartMesaji(ad) {
+  return `${String(ad || '').trim() || 'Sporcu'} — Y SPORTS sporcu kartı`;
 }

@@ -19,7 +19,7 @@ import { db, auth } from '../../services/FirebaseConfig';
 import { kaydedilenler } from '../../services/sponsorKaydet';
 import { rolBelgeleri } from '../../services/imzaBelgeleri';
 import { DESTEK_EPOSTA } from '../../data/iletisim';
-import { kartLinki } from '../../services/odemeKurallari';
+import { kartMesaji } from '../../services/odemeKurallari';
 import Ikon from '../../theme/Ikon';
 import { renk } from '../../theme';
 
@@ -128,7 +128,7 @@ export default function BanaOzelScreen({ navigation, route }) {
   const cocuk = role === 'sporcu' && profil.isMinor === true;
 
   const eylemler = {
-    kartPaylas: () => Share.share({ message: `${ad || 'Sporcu'} — Y SPORTS kartı: ${kartLinki(ad || 'sporcu', uid)}` }),
+    kartPaylas: () => Share.share({ message: kartMesaji(ad) }),
   };
 
   const git = (r) => {

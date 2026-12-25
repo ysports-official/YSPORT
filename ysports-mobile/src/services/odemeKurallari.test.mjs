@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { odemeDagit, dagitilabilirMi, dagitimTarihi, sponsorGorebilirMi, itirazYukseltilsinMi, uyariGonderilsinMi, gosterilecekHesaplar, kartLinki, VARSAYILAN_ORANLAR } from './odemeKurallari.js';
+import { odemeDagit, dagitilabilirMi, dagitimTarihi, sponsorGorebilirMi, itirazYukseltilsinMi, uyariGonderilsinMi, gosterilecekHesaplar, kartMesaji, VARSAYILAN_ORANLAR } from './odemeKurallari.js';
 
 const tam = {
   sporcu: { id: 's', ibanOnayli: true },
@@ -90,7 +90,8 @@ test('doğrulanmamış sosyal hesap gösterilmez', () => {
   assert.deepEqual(r.map((h) => h.ag), ['instagram']);
 });
 
-test('kart linki Türkçe harfleri sadeleştirir', () => {
-  assert.equal(kartLinki('Buğra Şükrü', 'abc123xyz'), 'https://ysports.app/sporcu/bugra-sukru-abc123');
-  assert.equal(kartLinki('İlkin Öz', 'q1'), 'https://ysports.app/sporcu/ilkin-oz-q1');
+test('kart paylaşım metninde bağlantı yok', () => {
+  assert.equal(kartMesaji('Buğra Şükrü'), 'Buğra Şükrü — Y SPORTS sporcu kartı');
+  assert.equal(kartMesaji(''), 'Sporcu — Y SPORTS sporcu kartı');
+  assert.ok(!/https?:|\.app/.test(kartMesaji('İlkin Öz')), 'bize ait olmayan adres paylasilmaz');
 });
