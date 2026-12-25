@@ -12,6 +12,7 @@ import Ikon from '../theme/Ikon';
 import { signUp, ageFromBirthDate, authErrorMessage, MIN_AGE } from '../services/AuthService';
 import { fotografSec, fotografYukle } from '../services/FotografService';
 import { ILLER } from '../services/kartKurallari';
+import { kulupAdiniEsle } from '../services/kulupAdi';
 import { SPORTS_CATALOG } from '../data/sportsCatalog';
 import { BELGELER, SOZLESMELER } from '../data/legalTexts';
 import MarkdownMetin from '../components/MarkdownMetin';
@@ -82,8 +83,9 @@ export default function RegisterScreen({ navigation }) {
 
       const db = getFirestore(getApp());
       await setDoc(doc(db, 'sporcular', uid), {
-        uid, ad, soyad, dogumYili, birthDate, cinsiyet, sehir,
-        sporDali, kulup: kulupYok ? null : kulup.trim(),
+        // Yetişkinin kartı herkese açıktır: tam doğum tarihi yazılmaz, yıl yeter.
+        uid, ad, soyad, dogumYili, ...(minor ? { birthDate } : {}), cinsiyet, sehir,
+        sporDali, kulup: kulupYok ? null : await kulupAdiniEsle(kulup),
         updatedAt: serverTimestamp(), createdAt: serverTimestamp(),
       }, { merge: true });
 

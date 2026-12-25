@@ -142,3 +142,10 @@ console.log('OK — form/norm ayrismasi denetlendi');
   const yeni = sgdHesapla({ dikey_sicrama: 40, sinav_60sn: 25, karin_mekik_30sn: 22, otur_uzan: 20 }, profil);
   assert.deepEqual(eski.detay.map((d) => d.yuzdelik), yeni.detay.map((d) => d.yuzdelik));
 }
+
+// ── Yaşı bilinmeyen sporcu: eskiden çocuk normuyla ölçülüp puanı şişiyordu ──
+{
+  const o = Object.fromEntries(Object.keys(NORMS).slice(0, MIN_TEST).map((t) => [t, NORMS[t].e.post[0]]));
+  assert.strictEqual(sgdHesapla(o, { yas: 0, cinsiyet: 'e' }).sgd, null);
+  assert.ok(Math.abs(sgdHesapla(o, { yas: 25, cinsiyet: 'e' }).sgd - 50) < 1, 'yetişkin ortalaması %50');
+}

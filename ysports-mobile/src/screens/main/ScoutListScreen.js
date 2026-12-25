@@ -2,13 +2,13 @@ import { auth } from '../../services/FirebaseConfig';
 import React, { useState, useEffect, useCallback } from 'react';
 import {
   View, Text, ScrollView, TouchableOpacity, StyleSheet,
-  StatusBar, ActivityIndicator, Alert, RefreshControl,
+  StatusBar, ActivityIndicator, RefreshControl,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { getFirestore, collection, getDocs, query, where, orderBy, limit } from 'firebase/firestore';
 import { getApp } from 'firebase/app';
-import { MaterialCommunityIcons as I } from '@expo/vector-icons';
 import { renk } from '../../theme';
+import Ikon from '../../theme/Ikon';
 
 const TABS = [
   { key: 'all',      label: 'Tümü'    },
@@ -87,7 +87,10 @@ export default function ScoutListScreen({ navigation }) {
 
       {/* Header */}
       <View style={s.topbar}>
-        <Text style={s.title}><I name="heart" size={18} color={renk.basari} /> Scout Listem</Text>
+        <TouchableOpacity onPress={() => navigation.goBack()} hitSlop={12} accessibilityLabel="Geri">
+          <Ikon ad="geriDon" boyut={28} renkli={renk.metin} />
+        </TouchableOpacity>
+        <Text style={s.title}>Takip listem</Text>
         <View style={s.countBadge}>
           <Text style={s.countText}>{matches.length}</Text>
         </View>
@@ -147,15 +150,9 @@ export default function ScoutListScreen({ navigation }) {
                 <View style={s.btnRow}>
                   <TouchableOpacity
                     style={[s.btn, { borderColor: renk.vurguSis }]}
-                    onPress={() => Alert.alert('Sporcu Profili', 'Sporcu profili yakında aktif olacak.')}
+                    onPress={() => navigation.navigate('SporcuDetay', { id: m.athleteId })}
                   >
                     <Text style={[s.btnText, { color: renk.vurgu }]}>Profili Gör</Text>
-                  </TouchableOpacity>
-                  <TouchableOpacity
-                    style={[s.btn, { borderColor: renk.basariSis, marginLeft: 8 }]}
-                    onPress={() => Alert.alert('Mesajlaşma', 'Mesajlaşma yakında aktif olacak.')}
-                  >
-                    <Text style={[s.btnText, { color: renk.basari }]}>Mesaj Gönder</Text>
                   </TouchableOpacity>
                 </View>
               </View>

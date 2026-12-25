@@ -47,7 +47,10 @@ service firebase.storage {
       // işaretlemişti ("katı bir kural gerekirse firestore.get ile...").
       allow read: if kendisi(uid) || acikProfil(uid) || yonetici();
 
+      // Yalnız sporcu yükler: başka roller depoyu dolduramaz.
       allow write: if kendisi(uid)
+                   && firestore.exists(/databases/(default)/documents/users/$(uid))
+                   && firestore.get(/databases/(default)/documents/users/$(uid)).data.role == 'sporcu'
                    && request.resource.size < 200 * 1024 * 1024
                    && request.resource.contentType.matches('video/.*');
 

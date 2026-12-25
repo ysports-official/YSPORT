@@ -16,6 +16,8 @@ import { getApp } from 'firebase/app';
 import { MaterialCommunityIcons as I } from '@expo/vector-icons';
 import PanelBaslik, { OnayBekliyor, onayDusecekSor } from '../../components/PanelBaslik';
 import { KAPSAM, onayDuser } from '../../services/kurumKapsami';
+import { ILLER } from '../../services/kartKurallari';
+import { listedenBul } from '../../services/aramaGecmisi';
 
 // ponytail: lazy getter — avoids module-level getApp() before Firebase init
 const db = () => getFirestore(getApp());
@@ -151,7 +153,10 @@ export default function KulupPanelScreen({ navigation, route }) {
   // ── Kulüp bilgisi kaydet ──
   const saveKulup = async () => {
     if (!editKulup.kulupAdi.trim()) { Alert.alert('Hata', 'Kulüp adı zorunlu'); return; }
-    const yeni = { ...editKulup, kulupAdi: editKulup.kulupAdi.trim() };
+    // Aday sporcu bu ile göre temsilciye düşer; "samsun" yazılırsa kimseye ulaşmazdı.
+    const sehir = listedenBul(ILLER, editKulup.sehir);
+    if (editKulup.sehir.trim() && !sehir) { Alert.alert('İl bulunamadı', 'Şehir alanına ilinin adını yaz. Örnek: Samsun'); return; }
+    const yeni = { ...editKulup, kulupAdi: editKulup.kulupAdi.trim(), sehir };
     const dusecek = onayDuser('kulup', { ...kulup, onayli }, yeni);
     if (dusecek && !(await onayDusecekSor(KAPSAM.kulup.ad))) return;
     setSaving(true);
@@ -177,18 +182,19 @@ export default function KulupPanelScreen({ navigation, route }) {
     if (!ad.trim() || !soyad.trim() || !sporDali.trim()) {
       Alert.alert('Hata', 'Ad, Soyad ve Spor Dalı zorunlu'); return;
     }
+    if (!listedenBul(ILLER, kulup.sehir)) { Alert.alert('Önce ilini kaydet', 'Sporcu, ilinin temsilcisine gider. Kulüp Ayarları\'ndan şehri seçip kaydet.'); return; }
     // Kulüp başkası adına sporcu HESABI açamaz (kural: sporcular/{uid} yalnız
     // sahibi). Bunun yerine il temsilcisinin onay kuyruğuna aday düşer;
     // sporcu kendi hesabını açınca eşleşir. Eskiden bu çağrı sessizce reddediliyordu.
     try {
       await addDoc(collection(db(), 'pendingAthletes'), {
         ad, soyad, sporDali, dogumYili,
-        kulup: kulup.kulupAdi, il: kulup.sehir || '', ekleyenKulup: uid,
+        kulup: kulup.kulupAdi, il: listedenBul(ILLER, kulup.sehir), ekleyenKulup: uid,
         durum: 'bekliyor', createdAt: serverTimestamp(),
       });
       Alert.alert('Gönderildi', 'Sporcu il temsilcisinin onayına gönderildi. Sporcu kendi hesabını açınca kartı oluşur.');
     } catch (e) {
-      Alert.alert('Eklenemedi', e.message); return;
+      reddedildi(e); return;
     }
     setYeniSporcu({ ad: '', soyad: '', sporDali: '', dogumYili: '' });
     setSporcuModal(false);

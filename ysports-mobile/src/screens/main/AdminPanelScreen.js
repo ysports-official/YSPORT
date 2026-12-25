@@ -102,6 +102,8 @@ export default function AdminPanelScreen({ navigation }) {
         reviewStatus: durum,
         reviewedBy: uid,
         reviewedAt: new Date().toISOString(),
+        // Reddedilen video akıştan ve sporcu sayfasından kalkar.
+        ...(durum === 'rejected' && v.visibility === 'public' ? { visibility: 'restricted' } : {}),
       });
       listeyiGuncelle(prev => prev.filter(x => x.id !== v.id));
     } catch (e) {

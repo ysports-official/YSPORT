@@ -10,3 +10,12 @@ assert.ok(sadelestir('Yüzme').includes(sadelestir('yuzme')));
 assert.ok(sadelestir('Güreş').includes(sadelestir('GURES')));
 assert.strictEqual(sadelestir('İzmir'), sadelestir('izmir'));
 console.log('OK — sadelestir');
+
+{
+  const { listedenBul } = await import('./aramaGecmisi.js');
+  const { default: a } = await import('node:assert');
+  a.strictEqual(listedenBul(['İzmir', 'Samsun'], ' samsun '), 'Samsun');
+  a.strictEqual(listedenBul(['İzmir'], 'IZMIR'), 'İzmir');
+  a.strictEqual(listedenBul(['İzmir'], ''), '');
+  a.strictEqual(listedenBul(['İzmir'], 'Paris'), '');
+}

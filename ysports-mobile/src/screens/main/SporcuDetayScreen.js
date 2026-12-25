@@ -38,7 +38,7 @@ export default function SporcuDetayScreen({ route, navigation }) {
         setP(sponsorProfili(id, snap.data()));
         // Kural: başkası yalnız visibility=='public' videoları okuyabilir; şart sorguda olmalı.
         const v = await getDocs(query(collection(db, 'sporcular', id, 'videolar'), where('visibility', '==', 'public'), limit(10)));
-        setVideolar(v.docs.map((d) => d.data()).filter((x) => x.url)
+        setVideolar(v.docs.map((d) => d.data()).filter((x) => x.url && x.reviewStatus !== 'rejected')
           .sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0)));
       } catch (e) {
         console.warn('SporcuDetay:', e.message);

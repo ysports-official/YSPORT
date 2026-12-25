@@ -9,7 +9,7 @@ import {
 import PanelBaslik, { onayDusecekSor } from '../../components/PanelBaslik';
 import { KAPSAM, onayDuser } from '../../services/kurumKapsami';
 import { ILLER } from '../../services/kartKurallari';
-import { sadelestir } from '../../services/aramaGecmisi';
+import { listedenBul } from '../../services/aramaGecmisi';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { getFirestore, doc, getDoc, setDoc, collection, addDoc, getDocs,
   query, where, orderBy, limit, serverTimestamp } from 'firebase/firestore';
@@ -32,7 +32,7 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
   const [profile, setProfile]   = useState({ ad: '', soyad: '', email: '', telefon: '', il: '' });
   const [temsilci, setTemsilci] = useState({ il: '', ilce: [] });
   const [kayitliIl, setKayitliIl] = useState('');   // onayın geçerli olduğu il
-  const [stats, setStats]       = useState({ sporcu: 0, kulup: 0, federasyon: 0, yeniKayit: 0 });
+  const [stats, setStats]       = useState({ sporcu: 0, kulup: 0, yeniKayit: 0 });
   const [pending, setPending]   = useState([]);
   // KOÇ GÖREVİ: ilimdeki sporcular — ölçüm doğrulama + 1–5 değerlendirme
   const [sporcularim, setSporcularim] = useState([]);
@@ -79,15 +79,14 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
     if (!il) return;
     try {
       // ponytail: count queries via getDocs length — good enough for now, upgrade to count() aggregation if >10k docs
-      const [ilSnap, sehirSnap, kSnap, fSnap] = await Promise.all([
+      const [ilSnap, sehirSnap, kSnap] = await Promise.all([
         ...['il', 'sehir'].map((a) => getDocs(query(collection(db(), 'sporcular'), where(a, '==', il), limit(500)))),
-        getDocs(query(collection(db(), 'kulupler'),  where('il', '==', il), limit(500))),
-        getDocs(query(collection(db(), 'federasyonlar'), where('il', '==', il), limit(500))),
+        getDocs(query(collection(db(), 'kulupler'),  where('sehir', '==', il), limit(500))),
       ]);
       const thisMonth = new Date(); thisMonth.setDate(1); thisMonth.setHours(0,0,0,0);
       const kayit = new Map([...ilSnap.docs, ...sehirSnap.docs].map((d) => [d.id, d.data().createdAt?.toDate?.()]));
       const yeniKayit = [...kayit.values()].filter((t) => t >= thisMonth).length;
-      setStats({ sporcu: kayit.size, kulup: kSnap.size, federasyon: fSnap.size, yeniKayit });
+      setStats({ sporcu: kayit.size, kulup: kSnap.size, yeniKayit });
     } catch (e) { console.warn('fetchStats:', e); }
   };
 
@@ -193,7 +192,7 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
 
   const handleSaveProfile = async () => {
     // Sporcu ilini listeden seçer; "samsun" yazılırsa hiçbir sporcu eşleşmezdi.
-    const il = ILLER.find((x) => sadelestir(x) === sadelestir(temsilci.il || '').trim()) || '';
+    const il = listedenBul(ILLER, temsilci.il);
     if (temsilci.il?.trim() && !il) { Alert.alert('İl bulunamadı', 'İl adını kontrol et. Örnek: Samsun'); return; }
     const dusecek = onayDuser('temsilci', { onayli: temsilci.onayli, il: kayitliIl }, { il });
     if (dusecek && !(await onayDusecekSor(KAPSAM.temsilci.ad))) return;
@@ -244,7 +243,6 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
           {[
             { label: 'Sporcu', val: stats.sporcu },
             { label: 'Kulüp', val: stats.kulup },
-            { label: 'Federasyon', val: stats.federasyon },
             { label: 'Bu Ay', val: stats.yeniKayit },
           ].map(({ label, val }) => (
             <View key={label} style={s.statCard}>

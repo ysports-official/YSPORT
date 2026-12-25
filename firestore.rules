@@ -95,7 +95,8 @@ service cloud.firestore {
     // Aksi halde sporcu kendi piyasa değerini elle yükseltebilirdi.
     function dogrulanmisAlanlar() {
       return ['sgdScore', 'sgdTestSayisi', 'sgdBant', 'sgdGuncelleme', 'sgdDogrulayan',
-              'kocPuani', 'kocNotu', 'kocDegerlendiren', 'piyasaBandi', 'sosyalDogrulama', 'sosyalTakipci', 'sosyalSupheli', 'sosyalKontrolMs'];
+              'kocPuani', 'kocNotu', 'kocDegerlendiren', 'piyasaBandi', 'sosyalDogrulama', 'sosyalTakipci', 'sosyalSupheli', 'sosyalKontrolMs',
+              'onayDurumu', 'lisansNo'];
     }
 
     function yetiskin(uid) {
@@ -104,9 +105,23 @@ service cloud.firestore {
     // 25 Ara 2026: yaş, onay ve görünürlük alanlarını hesap sahibi İSTEDİĞİ GİBİ
     // yazabiliyordu; değiştirilmiş bir istemciyle çocuk kendini herkese açabilirdi.
     // `once` = eski kayıt (oluştururken boş). Yaş bir kez yazılır, sonra kilitlenir.
+    // Yetişkin olduğunu söyleyen, 18 yaşını doldurmuş bir doğum tarihi yazmak zorunda.
+    // Yıl-ay-gün tek sayıya çevrilir (29 Şubat sorun olmasın); +14 saat: doğum günü sabahı reddedilmesin.
+    function yetiskinDogum(t) {
+      let bugun = request.time + duration.value(14, 'h');
+      return t is string && t.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
+        && bugun.year() * 10000 + bugun.month() * 100 + bugun.day()
+           - int(t[0:4]) * 10000 - int(t[5:7]) * 100 - int(t[8:10]) >= 180000;
+    }
+    // Dosya adresi yalnız kişinin KENDİ depo klasörü olabilir: dış site ya da uygulama açan bağlantı yazılamaz.
+    function kendiDosyasi(adres, klasor, uid) {
+      return adres is string && adres.matches('https://firebasestorage[.]googleapis[.]com/v0/b/ysports-31e37[.](firebasestorage[.]app|appspot[.]com)/o/'
+        + klasor + '%2F' + uid + '%2F[^/]*');
+    }
     function hesapKorunur(uid, once) {
       let d = request.resource.data;
       return (!('isMinor' in once) || d.get('isMinor', null) == once.isMinor)
+        && (d.get('isMinor', true) != false || once.get('isMinor', true) == false || yetiskinDogum(d.get('birthDate', '')))
         && (!('birthDate' in once) || once.birthDate == null || d.get('birthDate', null) == once.birthDate)
         && (d.get('visibility', '') == once.get('visibility', '') || d.get('visibility', '') != 'public' || d.get('isMinor', true) == false)
         && (d.get('consentStatus', '') == once.get('consentStatus', '')
@@ -123,6 +138,7 @@ service cloud.firestore {
     function sporcuKorunur(uid, once) {
       let d = request.resource.data;
       return (d.get('visibility', '') == once.get('visibility', '') || d.get('visibility', '') != 'public' || yetiskin(uid))
+        && (d.get('fotoUrl', null) == once.get('fotoUrl', null) || d.get('fotoUrl', null) == null || kendiDosyasi(d.fotoUrl, 'profil', uid))
         && (d.get('isMinor', null) == once.get('isMinor', null) || (d.get('isMinor', null) == false) == yetiskin(uid))
         && (d.get('consentStatus', '') == once.get('consentStatus', '')
             || d.get('consentStatus', '') == get(/databases/$(database)/documents/users/$(uid)).data.get('consentStatus', ''));
@@ -209,7 +225,7 @@ service cloud.firestore {
       // ilini, yaşını, görünürlüğünü değiştiremez.
       allow update: if isAdmin() ||
                     (kapsamda(resource.data) && request.resource.data.diff(resource.data).affectedKeys()
-                        .hasOnly(dogrulanmisAlanlar().concat(['kocTarih', 'onayDurumu', 'lisansNo', 'updatedAt']))) ||
+                        .hasOnly(dogrulanmisAlanlar().concat(['kocTarih', 'updatedAt']))) ||
                     (isSelf(uid) && !request.resource.data.diff(resource.data).affectedKeys().hasAny(dogrulanmisAlanlar())
                      && sporcuKorunur(uid, resource.data));
       allow delete: if isSelf(uid);
@@ -254,22 +270,29 @@ service cloud.firestore {
         // Gizli profilin videosu herkese açık olamaz; kimse kendi videosunu onaylayamaz.
         allow create: if isSelf(uid) && rolu(uid) == 'sporcu'
                       && request.resource.data.get('reviewStatus', 'pending') == 'pending'
+                      && kendiDosyasi(request.resource.data.get('url', ''), 'videos', uid)
                       && (request.resource.data.get('visibility', '') != 'public' || acikSporcu(uid));
         allow delete: if isSelf(uid);
         // Yönetici YALNIZCA inceleme alanlarını değiştirebilir — videonun
-        // kendisine, adresine veya görünürlüğüne dokunamaz.
+        // kendisine veya adresine dokunamaz.
         allow update: if (isSelf(uid)
             && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['reviewStatus', 'reviewedBy', 'reviewedAt', 'url', 'path'])
-            && (request.resource.data.get('visibility', '') != 'public' || acikSporcu(uid))) ||
+            && (request.resource.data.get('visibility', '') != 'public'
+                || (acikSporcu(uid) && resource.data.get('reviewStatus', '') != 'rejected'))) ||
+          // Reddedilen videoyu akıştan kapatabilir; gizli videoyu AÇAMAZ.
           (isAdmin() && request.resource.data.diff(resource.data).affectedKeys()
-             .hasOnly(['reviewStatus', 'reviewedBy', 'reviewedAt']));
+             .hasOnly(['reviewStatus', 'reviewedBy', 'reviewedAt', 'visibility'])
+           && (request.resource.data.get('visibility', '') == resource.data.get('visibility', '')
+               || request.resource.data.visibility == 'restricted'));
       }
       // Sosyal medya gönderileri — sporcunun bildirdiği Instagram/TikTok
       // bağlantıları. Yönetici inceler; videolardaki desenin aynısı.
       match /sosyalGonderiler/{gid} {
         allow read:   if isSelf(uid) || isAdmin() || sporcusu(uid);
         allow create: if isSelf(uid)
-                      && request.resource.data.reviewStatus == 'pending';
+                      && request.resource.data.reviewStatus == 'pending'
+                      && request.resource.data.url is string
+                      && request.resource.data.url.matches('https://([a-z]+[.])*(instagram|tiktok)[.]com/.*');
         allow delete: if isSelf(uid);
         // Sporcu KENDİ gönderisini onaylayamaz — yalnızca yönetici
         // inceleme alanlarına dokunabilir, bağlantıyı DEĞİŞTİREMEZ.
@@ -466,11 +489,12 @@ service cloud.firestore {
       allow list:   if isAuth() && (resource.data.scoutId == request.auth.uid
                                  || resource.data.athleteId == request.auth.uid);
       allow create: if isAuth() && request.resource.data.scoutId == request.auth.uid
+                    && request.resource.data.get('status', '') == 'pending'
                     && acikSporcu(request.resource.data.athleteId);
-      // Taraflar değiştirilemez: kayıt başka birine taşınamaz.
-      allow update: if isAuth() && (resource.data.scoutId == request.auth.uid
-                                 || resource.data.athleteId == request.auth.uid)
-                    && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['scoutId', 'athleteId']);
+      // Yanıtı yalnız sporcu verir; başka hiçbir alan değişmez.
+      allow update: if isAuth() && resource.data.athleteId == request.auth.uid
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'acceptedAt'])
+                    && request.resource.data.status in ['accepted', 'rejected'];
       // HESAP SİLME: sporcu da kendi eşleşmesini silebilmeli. Eşleşme kaydı
       // sporcunun ADINI ve ŞEHRİNİ taşıyor; yalnızca gözlemci silebilseydi
       // hesap kapandıktan sonra bu kişisel veri ortada kalırdı (KVKK m.7).
@@ -553,7 +577,10 @@ service cloud.firestore {
           || (onayliKurum('ilTemsilcileri') && kurumAlani('ilTemsilcileri', 'il') != '' && d.il == kurumAlani('ilTemsilcileri', 'il')));
       }
       allow read:  if ilgili(resource.data);
-      allow create: if isAuth() && request.resource.data.get('uid', request.auth.uid) == request.auth.uid;
+      // Yalnız onaylı kulüp, kendi adına ve karar verilmemiş aday ekler.
+      allow create: if onayliKurum('kulupler') && request.resource.data.ekleyenKulup == request.auth.uid
+                    && request.resource.data.durum == 'bekliyor'
+                    && !request.resource.data.keys().hasAny(['kararVeren', 'kararTarihi']);
       // Kararı yalnız temsilci verir ve yalnız karar alanlarını yazar.
       allow update: if onayliKurum('ilTemsilcileri') && kurumAlani('ilTemsilcileri', 'il') != ''
                     && resource.data.il == kurumAlani('ilTemsilcileri', 'il')

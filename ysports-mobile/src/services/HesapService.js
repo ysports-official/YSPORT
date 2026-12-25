@@ -19,7 +19,7 @@
  *     kurallar geri kalan yazmaları reddeder ve yetim veri kalır.
  */
 import {
-  doc, getDocs, deleteDoc, collection, query, where,
+  doc, getDoc, getDocs, deleteDoc, collection, query, where,
 } from 'firebase/firestore';
 import { ref, deleteObject } from 'firebase/storage';
 import { deleteUser, signOut } from 'firebase/auth';
@@ -41,6 +41,9 @@ export const SAKLANANLAR = [
          + 'incelemeden kaçılmasını engeller.' },
 ];
 
+/** Firebase kimlik silmek için yaklaşık 5 dakikalık giriş ister; pay bırakıldı. */
+const TAZE_GIRIS_MS = 4 * 60 * 1000;
+
 /** Bir alt koleksiyonun tamamını siler. Boşsa sessizce geçer. */
 async function altKoleksiyonuSil(yol) {
   const snap = await getDocs(collection(db, ...yol));
@@ -59,6 +62,14 @@ export async function hesabiSil(rol = 'sporcu', ilerleme = () => {}) {
   const u = auth.currentUser;
   if (!u) throw new Error('Oturum bulunamadı. Tekrar giriş yapıp deneyin.');
   const uid = u.uid;
+
+  // Taze giriş şartı EN BAŞTA: veri silinip kimlik kalırsa kişi bu ekrana bir daha ulaşamıyordu.
+  if (!(Date.now() - Date.parse(u.metadata?.lastSignInTime) < TAZE_GIRIS_MS)) {
+    const hata = new Error('Güvenlik gereği önce çıkış yapıp yeniden giriş yapman gerekiyor. '
+      + 'Girişten sonra birkaç dakika içinde bu ekrana dönüp silebilirsin. Henüz hiçbir şey silinmedi.');
+    hata.code = 'yeniden-giris';
+    throw hata;
+  }
 
   // ─ 1. Videolar: önce dosya, sonra kayıt ─
   // Ters sırada yapılırsa dosyanın adresi kaybolur ve Storage'da yetim
@@ -94,6 +105,17 @@ export async function hesabiSil(rol = 'sporcu', ilerleme = () => {}) {
   for (const alan of ['scoutId', 'athleteId']) {
     const snap = await getDocs(query(collection(db, 'matches'), where(alan, '==', uid)));
     for (const d of snap.docs) await deleteDoc(d.ref);
+  }
+
+  // Profil fotoğrafı ve (kulüpse) temsilciye gönderdiği aday sporcuların adları
+  try {
+    const yol = (await getDoc(doc(db, 'sporcular', uid))).data()?.fotoYol;
+    if (yol) await deleteObject(ref(storage, yol));
+  } catch (e) { console.warn('fotoğraf dosyası:', e.message); }
+  if (rol === 'kulup') {
+    for (const alt of ['sponsorlar', 'takvim']) await altKoleksiyonuSil(['kulupler', uid, alt]);
+    const adaylar = await getDocs(query(collection(db, 'pendingAthletes'), where('ekleyenKulup', '==', uid)));
+    for (const d of adaylar.docs) await deleteDoc(d.ref);
   }
 
   // ─ 3. Profil kayıtları ─

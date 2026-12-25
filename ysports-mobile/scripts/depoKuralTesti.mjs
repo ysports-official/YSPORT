@@ -2,7 +2,7 @@
 //   npx firebase-tools@13 emulators:exec --only firestore,storage --project demo-ysports "node ysports-mobile/scripts/depoKuralTesti.mjs"
 import { initializeApp } from 'firebase/app';
 import { getFirestore, connectFirestoreEmulator, doc, setDoc, setLogLevel } from 'firebase/firestore';
-import { getStorage, connectStorageEmulator, ref, uploadBytes, getMetadata } from 'firebase/storage';
+import { getStorage, connectStorageEmulator, ref, uploadBytes, getMetadata, deleteObject } from 'firebase/storage';
 
 if (!process.env.FIRESTORE_EMULATOR_HOST || !process.env.FIREBASE_STORAGE_EMULATOR_HOST) { console.error('Emülatör yok, durduruldu.'); process.exit(2); }
 setLogLevel('silent');
@@ -18,6 +18,8 @@ const D = (uid, yol) => {
 await kur('sporcular/c', { visibility: 'restricted', kulup: 'A' });
 await kur('sporcular/y', { visibility: 'public', kulup: 'A' });
 await kur('kulupler/k', { kulupAdi: 'A', onayli: true });
+for (const u of ['c', 'y']) await kur(`users/${u}`, { role: 'sporcu' });
+await kur('users/iz', { role: 'izleyici' });
 await kur('admins/ad', { x: 1 });
 let n = 0, kaldi = 0;
 async function dene(ad, izin, is) {
@@ -41,5 +43,9 @@ await dene('yönetici gizli videoyu inceler', true, oku('ad', 'videos/c/v.mp4'))
 await dene('başkasının klasörüne yüklenemez', false, yaz('z', 'videos/c/x.mp4', 'video/mp4'));
 await dene('SVG fotoğraf yüklenemez', false, yaz('y', 'profil/y/a.svg', 'image/svg+xml'));
 await dene('video klasörüne başka dosya yüklenemez', false, yaz('y', 'videos/y/a.html', 'text/html'));
+await dene('izleyici video depolayamaz', false, yaz('iz', 'videos/iz/v.mp4', 'video/mp4'));
+await dene('hesap kaydı olmayan video depolayamaz', false, yaz('yeni', 'videos/yeni/v.mp4', 'video/mp4'));
+await dene('sporcu kendi videosunu siler', true, () => deleteObject(D('y', 'videos/y/v.mp4')));
+await dene('sporcu kendi fotoğrafını siler', true, () => deleteObject(D('y', 'profil/y/f.jpg')));
 console.log(`${n - kaldi}/${n} geçti`);
 process.exit(kaldi ? 1 : 0);

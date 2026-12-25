@@ -7,6 +7,10 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { getFirestore, doc, getDoc, setDoc } from 'firebase/firestore';
 import { getApp } from 'firebase/app';
 import { auth } from '../../services/FirebaseConfig';
+import { ILLER } from '../../services/kartKurallari';
+import { listedenBul } from '../../services/aramaGecmisi';
+import { SPORTS_CATALOG } from '../../data/sportsCatalog';
+import { kulupAdiniEsle } from '../../services/kulupAdi';
 import { rizalariOku, rizaDegistir } from '../../services/ConsentService';
 import { RIZALAR, SOZLESMELER } from '../../data/legalTexts';
 import { engellenenleriOku, engelKaldir } from '../../services/ModerasyonService';
@@ -39,7 +43,6 @@ export default function ProfileSettingsScreen({ navigation, route }) {
 
   const [ad,      setAd]      = useState('');
   const [soyad,   setSoyad]   = useState('');
-  const [yas,     setYas]     = useState('');
   const [sehir,   setSehir]   = useState('');
   const [branch,  setBranch]  = useState('');
   const [kulup,   setKulup]   = useState(null);   // null: sporcu kaydı okunamadı → kaydederken dokunma
@@ -56,7 +59,6 @@ export default function ProfileSettingsScreen({ navigation, route }) {
           const parts = (d.displayName || '').split(' ');
           setAd(d.ad || parts[0] || '');
           setSoyad(d.soyad || parts.slice(1).join(' ') || '');
-          setYas(String(d.yas || ''));
           setSehir(d.sehir || '');
           setBranch(d.sporDali || '');
         }
@@ -143,6 +145,11 @@ export default function ProfileSettingsScreen({ navigation, route }) {
   };
 
   const save = async () => {
+    // Temsilci ve federasyon sporcuyu bu yazımla arar; "samsun" yazılırsa listelerine düşmezdi.
+    const il = listedenBul(ILLER, sehir) || (role === 'sporcu' ? '' : sehir.trim());
+    const dal = listedenBul(SPORTS_CATALOG.map((x) => x.name), branch) || (role === 'sporcu' ? '' : branch.trim());
+    if (sehir.trim() && !il) { Alert.alert('İl bulunamadı', 'Şehir alanına ilinin adını yaz. Örnek: Samsun'); return; }
+    if (branch.trim() && !dal) { Alert.alert('Branş bulunamadı', 'Branşının adını kontrol et. Örnek: Güreş'); return; }
     setSaving(true);
     try {
       const u = auth.currentUser;
@@ -150,17 +157,16 @@ export default function ProfileSettingsScreen({ navigation, route }) {
       await setDoc(doc(getFirestore(getApp()), 'users', u.uid), {
         ad, soyad,
         displayName: `${ad} ${soyad}`.trim(),
-        yas: Number(yas) || 0,
-        sehir, sporDali: branch,
+        sehir: il, sporDali: dal,
         updatedAt: new Date(),
       }, { merge: true });
       // Kulüp, sponsor ve il temsilcisi sporcuyu `sporcular` kaydından görür; eşitlenmezse
       // burada değişen şehir/branş onlara eski hâliyle görünür.
       if (role === 'sporcu') await setDoc(doc(getFirestore(getApp()), 'sporcular', u.uid), {
         ...(ad.trim() && { ad: ad.trim(), soyad: soyad.trim(), fullName: `${ad} ${soyad}`.trim() }),
-        ...(sehir.trim() && { sehir: sehir.trim() }),
-        ...(branch.trim() && { sporDali: branch.trim() }),
-        ...(kulup !== null && { kulup: kulup.trim() || null }),
+        ...(il && { sehir: il }),
+        ...(dal && { sporDali: dal }),
+        ...(kulup !== null && { kulup: (await kulupAdiniEsle(kulup)) || null }),
         updatedAt: new Date(),
       }, { merge: true });
       Alert.alert('Kaydedildi', 'Profilin güncellendi.');
@@ -228,7 +234,6 @@ export default function ProfileSettingsScreen({ navigation, route }) {
         <View style={s.group}>
           <Field label="Ad"    value={ad}     onChangeText={setAd} />
           <Field label="Soyad" value={soyad}  onChangeText={setSoyad} />
-          <Field label="Yaş"   value={yas}    onChangeText={setYas}    keyboardType="numeric" />
           <Field label="Şehir" placeholder="Örn. İstanbul" value={sehir}  onChangeText={setSehir} />
           <Field label="Branş" placeholder="Örn. Futbol" value={branch} onChangeText={setBranch} last={role !== 'sporcu'} />
           {role === 'sporcu' && <Field label="Kulüp" placeholder="Kulübün yoksa boş bırak" value={kulup || ''} onChangeText={setKulup} last />}

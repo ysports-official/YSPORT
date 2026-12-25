@@ -11,6 +11,7 @@
  */
 import { doc, setDoc, getDoc, getDocs, collection, serverTimestamp } from 'firebase/firestore';
 import { sgdHesapla } from './SgdService';
+import { sporcuYasi } from './yasKurallari';
 import { db } from './FirebaseConfig';
 
 /**
@@ -60,7 +61,7 @@ export async function sgdDogrula(sporcuUid, dogrulayanUid) {
   ]);
   const p = spSnap.exists() ? spSnap.data() : {};
   const sonuc = sgdHesapla(guncelOlcumler(perfSnap.docs.map((d) => d.data())), {
-    yas: Number(p.yas) || 0,
+    yas: sporcuYasi(p) || 0,
     cinsiyet: p.cinsiyet,
     boyCm: Number(p.boyCm) || 0,
     tahminiEriskinBoyCm: Number(p.tahminiEriskinBoyCm) || 0,

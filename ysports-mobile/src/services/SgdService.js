@@ -133,6 +133,8 @@ export const ESKI_ANAHTAR = Object.freeze({
 export function sgdHesapla(olcumler, profil) {
   const { bant, pah, tahmini } = olgunlukBandi(profil);
   const cinsiyet = cinsiyetKodu(profil.cinsiyet);
+  // Yaşı da boyu da bilinmeyen sporcu eskiden en küçük yaş normuyla ölçülüyor, puanı şişiyordu.
+  const yasBilinmiyor = tahmini && !(Number(profil.yas) > 0);
 
   const detay = [];
   // Puana giremeyen ölçümler SESSİZCE DÜŞÜRÜLMEZ, sebebiyle birlikte döner.
@@ -157,7 +159,7 @@ export function sgdHesapla(olcumler, profil) {
     });
   }
 
-  const yeterli = detay.length >= MIN_TEST;
+  const yeterli = detay.length >= MIN_TEST && !yasBilinmiyor;
   const sgd = yeterli
     ? +(detay.reduce((s, d) => s + d.yuzdelik, 0) / detay.length).toFixed(1)
     : null;
@@ -184,7 +186,7 @@ export function sgdHesapla(olcumler, profil) {
     // ponytail: Türk norm tablosu yok; kaynağı gizlemek yerine ekranda yazıyoruz
     kaynak: 'Alman elit gençlik + EUROFIT Avrupa referans değerleri',
     uyari: [
-      !yeterli
+      yasBilinmiyor ? 'Doğum yılı kayıtlı olmadığı için puan hesaplanamadı.' : !yeterli
         ? `Puan için en az ${MIN_TEST} ölçüm gerekli (puanlanabilen: ${detay.length}).`
           + ' Eksik veri tahminle doldurulmaz.'
         : (tahmini ? 'Olgunluk bandı boy verisi olmadığı için yaştan tahmin edildi.' : null),

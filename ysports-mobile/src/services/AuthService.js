@@ -225,7 +225,7 @@ export async function hesapProfiliniAc({ uid, email, fullName, birthDate, role, 
       visibility: minor ? 'restricted' : 'public',
       // Kurum hesapları YÖNETİCİ ONAYI bekler (firestore.rules → onayliKurum).
       // Sporcu kaydına bu alan yazılmaz.
-      ...(role !== 'sporcu' ? { onayli: false } : {}),
+      ...(role !== 'sporcu' ? { onayli: false } : { dogumYili: birthDate.slice(0, 4) }),
       updatedAt: serverTimestamp(),
     }, { merge: true });
   }

@@ -56,3 +56,13 @@ for (const [kod, kayit] of Object.entries(RIZA_YASI)) {
 
 console.log(`OK — yas kurallari: ${Object.keys(RIZA_YASI).length} ulke tabloda, `
   + `bilinmeyende varsayilan ${VARSAYILAN_RIZA_YASI}`);
+
+{
+  const { sporcuYasi } = await import('./yasKurallari.js');
+  const { default: a } = await import('node:assert');
+  const g = new Date(2026, 11, 25);
+  a.strictEqual(sporcuYasi({ birthDate: '2010-12-25' }, g), 16);
+  a.strictEqual(sporcuYasi({ birthDate: '2010-12-26' }, g), 15);
+  a.strictEqual(sporcuYasi({ dogumYili: '2000' }, g), 26);
+  for (const p of [null, {}, { yas: 0 }, { dogumYili: 'x' }]) a.strictEqual(sporcuYasi(p, g), null);
+}

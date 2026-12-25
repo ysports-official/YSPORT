@@ -114,7 +114,7 @@ export default function KesfetScreen({ navigation, route }) {
         limit(60),
       ));
       const list = engellileriEle(
-        snap.docs.map(d => ({ id: d.id, uid: d.ref.parent.parent?.id, ...d.data() })),
+        snap.docs.map(d => ({ id: d.id, uid: d.ref.parent.parent?.id, ...d.data() })).filter(v => v.reviewStatus !== 'rejected'),
         engel,
         'uid',
       ).sort((a, b) => (b.createdAt?.toDate?.() ?? 0) - (a.createdAt?.toDate?.() ?? 0));

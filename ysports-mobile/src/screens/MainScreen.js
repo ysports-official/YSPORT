@@ -15,7 +15,6 @@ import BanaOzelScreen        from './main/BanaOzelScreen';
 import ProfilScreen          from './main/ProfilScreen';
 import SporcuListesiScreen   from './main/SporcuListesiScreen';
 import SozlesmeImzaScreen    from './main/SozlesmeImzaScreen';
-import AthletesScreen        from './main/AthletesScreen';
 import ScoutFeedScreen       from './main/ScoutFeedScreen';
 import KesfetScreen          from './main/KesfetScreen';
 import SportsScreen          from './main/SportsScreen';
@@ -68,6 +67,7 @@ function HomeStack({ route }) {
       <Stack.Screen name="IlTemsilcisiPanel" component={IlTemsilcisiPanelScreen} />
       <Stack.Screen name="KulupPanel"        component={KulupPanelScreen}        />
       <Stack.Screen name="ScoutList"         component={ScoutListScreen}         />
+      <Stack.Screen name="SporcuDetay"       component={SporcuDetayScreen}       />
       <Stack.Screen name="PerformansGiris"   component={PerformansGirisScreen}   />
       <Stack.Screen name="AdminPanel"        component={AdminPanelScreen}        />
       <Stack.Screen name="PanelGezgini"      component={PanelGezginiScreen}      />
@@ -110,6 +110,7 @@ function BanaOzelStack({ role, uid }) {
       <Stack.Screen name="FederasyonPanel"   component={FederasyonPanelScreen}   initialParams={p} />
       <Stack.Screen name="IlTemsilcisiPanel" component={IlTemsilcisiPanelScreen} initialParams={p} />
       <Stack.Screen name="ScoutList"         component={ScoutListScreen}         initialParams={p} />
+      <Stack.Screen name="SporcuDetay"       component={SporcuDetayScreen}       />
       <Stack.Screen name="AdminPanel"        component={AdminPanelScreen}        initialParams={p} />
       <Stack.Screen name="PanelGezgini"      component={PanelGezginiScreen}      initialParams={p} />
       <Stack.Screen name="SporcuListesi"     component={SporcuListesiScreen}     initialParams={p} />

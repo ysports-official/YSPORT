@@ -125,6 +125,7 @@ await dene('yabancı teklifi (tutarı) okuyamaz', false, () => getDoc(T('z', 't1
 await dene('yabancı duyuruyu silemez', false, () => deleteDoc(doc(kim('z'), 'bildirimler/sponsorluk_t1')));
 await dene('sporcu duyuru iznini geri alır', true, () => updateDoc(T('y1', 't1'), { duyuruIzni: false }));
 await dene('sporcu duyurusunu kaldırır', true, () => deleteDoc(doc(kim('y1'), 'bildirimler/sponsorluk_t1')));
+const VURL = 'https://firebasestorage.googleapis.com/v0/b/ysports-31e37.firebasestorage.app/o/videos%2Fn1%2F1.mp4?alt=media&token=t';
 // ── Çocuk güvenliği: yaş, onay ve görünürlük alanları ──
 const D = (uid, yol) => doc(kim(uid), yol), m = { merge: true };
 const hesap = (uid, kucuk, ek = {}) => ({ uid, role: 'sporcu', birthDate: kucuk ? '2012-01-01' : '2000-01-01', isMinor: kucuk, consentStatus: kucuk ? 'pending' : 'not_required', visibility: kucuk ? 'restricted' : 'public', consentToken: kucuk ? 'ABCD2345' : null, ...ek });
@@ -174,7 +175,7 @@ await dene('caymadan sonra tekrar onaylı yazamaz', false, () => setDoc(D('n2', 
 await dene('Google ile giriş yaşsız kayıt açar', true, () => setDoc(D('g1', 'users/g1'), { uid: 'g1', role: 'sporcu' }, m));
 await dene('yaşı bilinmeyen kart açık olamaz', false, () => setDoc(D('g1', 'sporcular/g1'), { visibility: 'public' }, m));
 await dene('Google profili sonra tamamlanır', true, () => setDoc(D('g1', 'users/g1'), hesap('g1', false), m));
-const V = (uid, id) => D(uid, `sporcular/${uid}/videolar/${id}`), vid = (g, ek = {}) => ({ title: 'x', url: 'u', visibility: g, reviewStatus: 'pending', ...ek });
+const V = (uid, id) => D(uid, `sporcular/${uid}/videolar/${id}`), vid = (g, ek = {}) => ({ title: 'x', url: g === 'restricted' ? VURL.replace('n1', 'n2') : VURL, visibility: g, reviewStatus: 'pending', ...ek });
 await dene('yetişkin açık video yükler', true, () => setDoc(V('n1', 'v1'), vid('public')));
 await dene('çocuk gizli video yükler', true, () => setDoc(V('n2', 'v1'), vid('restricted')));
 await dene('çocuk açık video yükleyemez', false, () => setDoc(V('n2', 'v2'), vid('public')));
@@ -265,5 +266,41 @@ await dene('başkası adına duyuru yazılamaz', false, () => setDoc(D('kB', 'du
 await kur('sozlesmeler/z1', { clubId: 'kA', athleteId: 'y1' });
 await dene('başka kulüp sözleşmeyi okuyamaz', false, () => getDoc(D('kB', 'sozlesmeler/z1')));
 await dene('sporcu sözleşmesini listeler', true, () => getDocs(query(collection(kim('y1'), 'sozlesmeler'), where('athleteId', '==', 'y1'), limit(20))));
+// ── Saldırı turu: değiştirilmiş istemciyle denenebilecekler ──
+await dene('çocuk doğum tarihiyle yetişkin kaydolamaz', false, () => setDoc(D('n5', 'users/n5'), hesap('n5', false, { birthDate: '2012-01-01' })));
+await dene('doğum tarihsiz yetişkin kaydolamaz', false, () => setDoc(D('n5', 'users/n5'), { uid: 'n5', role: 'sporcu', isMinor: false }));
+await dene('bozuk doğum tarihiyle yetişkin kaydolamaz', false, () => setDoc(D('n5', 'users/n5'), hesap('n5', false, { birthDate: 'x' })));
+await dene('29 Şubat doğumlu yetişkin kaydolur', true, () => setDoc(D('n6', 'users/n6'), hesap('n6', false, { birthDate: '2000-02-29' })));
+await dene('yaşı kayıtlı eski hesap profilini düzenler', true, () => setDoc(D('n1', 'users/n1'), { sehir: 'Samsun' }, m));
+await dene('sporcu kendine lisans yazamaz', false, () => setDoc(D('n1', 'sporcular/n1'), { lisansNo: '123' }, m));
+await dene('sporcu kendini onaylı gösteremez', false, () => setDoc(D('n1', 'sporcular/n1'), { onayDurumu: 'onaylandi' }, m));
+await dene('video adresi dış siteye gidemez', false, () => setDoc(V('n1', 'k1'), vid('public', { url: 'https://kotu.example/x' })));
+await dene('video adresi uygulama açamaz', false, () => setDoc(V('n1', 'k2'), vid('public', { url: 'intent://x' })));
+await dene('kendi deposundaki video yüklenir', true, () => setDoc(V('n1', 'k3'), vid('public')));
+await dene('yönetici reddedip videoyu kapatır', true, () => updateDoc(doc(kim('ad'), 'sporcular/n1/videolar/k3'), { reviewStatus: 'rejected', visibility: 'restricted' }));
+await dene('reddedilen video izleyiciye kapanır', false, () => getDoc(D('z', 'sporcular/n1/videolar/k3')));
+await dene('sporcu reddedilen videoyu yeniden açamaz', false, () => updateDoc(V('n1', 'k3'), { visibility: 'public' }));
+await dene('yönetici gizli videoyu açamaz', false, () => updateDoc(doc(kim('ad'), 'sporcular/n2/videolar/v1'), { reviewStatus: 'approved', visibility: 'public' }));
+await dene('gözlemci eşleşmeyi sporcu yerine kabul edemez', false, () => updateDoc(D('z', 'matches/e1'), { status: 'rejected' }));
+await dene('gözlemci kabul edilmiş eşleşme uyduramaz', false, () => setDoc(D('z', 'matches/e5'), { ...es('z', 'n1'), status: 'accepted' }));
+await dene('sporcu eşleşmedeki adı değiştiremez', false, () => updateDoc(D('n1', 'matches/e1'), { athleteName: 'X' }));
+await dene('sıradan üye aday kuyruğuna yazamaz', false, () => setDoc(D('z', 'pendingAthletes/k1'), aday({ ekleyenKulup: 'z' })));
+await dene('başka kulüp adına aday yazılamaz', false, () => setDoc(D('kB', 'pendingAthletes/k2'), aday()));
+await dene('onaysız kulüp aday yazamaz', false, () => setDoc(D('kX', 'pendingAthletes/k3'), aday({ ekleyenKulup: 'kX' })));
+await dene('aday onaylı doğamaz', false, () => setDoc(D('kA', 'pendingAthletes/k4'), aday({ durum: 'onaylandi' })));
+await dene('kulüp kendi adaylarını listeler (hesap silme)', true, () => getDocs(query(collection(kim('kA'), 'pendingAthletes'), where('ekleyenKulup', '==', 'kA'))));
+await dene('üye kendini yönetici yapamaz', false, () => setDoc(D('z', 'admins/z'), { x: 1 }));
+await dene('üye hesap listesi çekemez', false, () => getDocs(query(collection(kim('z'), 'users'), limit(1))));
+await dene('üye gizli profilleri listeleyemez', false, () => getDocs(query(collection(kim('z'), 'sporcular'), limit(5))));
+await dene('üye şikâyetleri okuyamaz', false, () => getDocs(query(collection(kim('z'), 'sikayetler'), limit(5))));
+await dene('üye rolünü değiştiremez', false, () => setDoc(D('n1', 'users/n1'), { role: 'kulup' }, m));
+await dene('kart fotoğrafı dış siteden olamaz', false, () => setDoc(D('n1', 'sporcular/n1'), { fotoUrl: 'https://kotu.example/a.jpg' }, m));
+await dene('kart fotoğrafı başkasının klasöründen olamaz', false, () => setDoc(D('n1', 'sporcular/n1'), { fotoUrl: VURL.replace('videos%2Fn1', 'profil%2Fn2') }, m));
+await dene('kendi fotoğrafı yazılır', true, () => setDoc(D('n1', 'sporcular/n1'), { fotoUrl: VURL.replace('videos%2Fn1', 'profil%2Fn1') }, m));
+await dene('fotoğraf kaldırılır', true, () => setDoc(D('n1', 'sporcular/n1'), { fotoUrl: null }, m));
+const G = (url) => () => setDoc(D('n1', 'sporcular/n1/sosyalGonderiler/' + url.length), { url, platform: 'x', reviewStatus: 'pending' });
+await dene('Instagram gönderisi bildirilir', true, G('https://www.instagram.com/p/abc'));
+await dene('yöneticiye sahte bağlantı gönderilemez', false, G('https://instagram.com.kotu.example/p'));
+await dene('tanımsız koleksiyon kapalı', false, () => setDoc(D('z', 'baska/x'), { x: 1 }));
 console.log(`${n - kaldi}/${n} geçti`);
 process.exit(kaldi ? 1 : 0);

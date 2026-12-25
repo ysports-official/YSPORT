@@ -147,7 +147,7 @@ export default function MediaCenterScreen({ navigation, route }) {
               {v.durationSec != null && <Text style={s.videoDuration}>{fmtDuration(v.durationSec)}</Text>}
               <View style={[s.approvedBadge, v.reviewStatus !== 'approved' && s.pendingBadge]}>
                 <Text style={s.approvedText}>
-                  {v.reviewStatus === 'approved' ? 'Onaylandı' : 'İnceleniyor'}
+                  {v.reviewStatus === 'approved' ? 'Onaylandı' : v.reviewStatus === 'rejected' ? 'Yayınlanmadı' : 'İnceleniyor'}
                 </Text>
               </View>
               {v.visibility === 'restricted' && (

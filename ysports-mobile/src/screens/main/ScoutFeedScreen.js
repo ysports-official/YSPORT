@@ -1,4 +1,5 @@
 import { renk } from '../../theme';
+import { sporcuYasi } from '../../services/yasKurallari';
 import React, { useState, useEffect, useRef, useCallback, useLayoutEffect } from 'react';
 import { auth } from '../../services/FirebaseConfig';
 import {
@@ -68,7 +69,7 @@ function AthleteCard({ athlete, style }) {
         ? <Image source={{ uri: athlete.fotoUrl }} style={s.foto} />
         : <View style={[s.foto, s.fotoBos]}><Text style={s.harf}>{name[0].toUpperCase()}</Text></View>}
       <View style={s.bilgi}>
-        <Text style={s.athleteName} numberOfLines={1}>{name}{athlete.yas ? `, ${athlete.yas}` : ''}</Text>
+        <Text style={s.athleteName} numberOfLines={1}>{name}{sporcuYasi(athlete) ? `, ${sporcuYasi(athlete)}` : ''}</Text>
         <Text style={s.infoText} numberOfLines={1}>
           <I name={sporIkonu(sport)} size={14} color={C.text2} /> {[sport, athlete.sehir].filter(Boolean).join(' · ')}
         </Text>
@@ -85,7 +86,7 @@ function AthleteModal({ athlete, visible, onClose, onScout, onBildir, uid }) {
   const name  = adOf(athlete);
   const sport = athlete.sporDali || '—';
   const city  = athlete.sehir    || '—';
-  const age   = athlete.yas      || '—';
+  const age   = sporcuYasi(athlete) || '—';
   const club  = athlete.kulup    || '—';
   const sgd   = typeof athlete.sgdScore === 'number' ? athlete.sgdScore : null;
   const ac    = accent(name);
@@ -233,6 +234,7 @@ export default function ScoutFeedScreen({ navigation }) {
   // Engellenen sporcular akışa GİRMEZ (Play UGC politikası). Süzme cihazda:
   // Firestore sorgusu "şu uid'ler HARİÇ" diyemez.
   const [sikayetHedef, setSikayetHedef] = useState(null);
+  const ekli = useRef(new Set());
 
   // Swipe animation values — refs to avoid re-renders
   const pan        = useRef(new Animated.Value(0)).current;
@@ -266,6 +268,11 @@ export default function ScoutFeedScreen({ navigation }) {
           limit(100),
         ));
         if (cancelled) return;
+        if (u) {
+          // Listede olan sporcu ikinci kez eklenmesin.
+          const eski = await getDocs(query(collection(db, 'matches'), where('scoutId', '==', u.uid), limit(300))).catch(() => null);
+          eski?.docs.forEach((d) => ekli.current.add(d.data().athleteId));
+        }
         const engel = await engellenenleriOku();
         if (cancelled) return;
         const list = engellileriEle(
@@ -350,11 +357,13 @@ export default function ScoutFeedScreen({ navigation }) {
   ).current;
 
   const saveMatch = useCallback(async (athlete, superMatch) => {
-    if (!uid || !athlete) return;
+    if (!uid || !athlete || ekli.current.has(athlete.id)) return;
+    ekli.current.add(athlete.id);
     try {
       const db = getFirestore(getApp());
       await addDoc(collection(db, 'matches'), {
         scoutId:     uid,
+        scoutAd:     auth.currentUser?.displayName || '',
         athleteId:   athlete.id,
         // Firestore `undefined` kabul etmez: ölçümü olmayan sporcu bu yüzden hiç kaydedilmiyordu.
         athleteName: adOf(athlete),
@@ -366,6 +375,7 @@ export default function ScoutFeedScreen({ navigation }) {
         matchedAt:   serverTimestamp(),
       });
     } catch (e) {
+      ekli.current.delete(athlete.id);
       console.warn('saveMatch:', e.message);
       setMatchCount(c => Math.max(0, c - 1));
       Alert.alert('Kaydedilemedi', `${adOf(athlete)} listene eklenemedi. İnternetini kontrol edip tekrar dene.`);

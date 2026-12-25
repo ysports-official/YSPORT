@@ -1,5 +1,6 @@
 import { auth } from '../../services/FirebaseConfig';
 import { renk } from '../../theme';
+import { sporcuYasi } from '../../services/yasKurallari';
 import Ikon from '../../theme/Ikon';
 import { Halka, CizgiGrafik } from '../../components/Grafik';
 import { gelisimSerileri } from '../../services/grafikVerisi';
@@ -12,7 +13,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   getFirestore, doc, getDoc, collection, getDocs,
-  query, where, orderBy, limit, updateDoc, serverTimestamp,
+  query, where, limit, updateDoc, serverTimestamp,
 } from 'firebase/firestore';
 import { getApp } from 'firebase/app';
 import { sgdHesapla, sgdBandi, MIN_TEST } from '../../services/SgdService';
@@ -72,6 +73,8 @@ export default function SporcuDashboardScreen({ navigation }) {
         setUid(u.uid);
         const db = DB();
 
+        // Biri yüklenemezse ölçümler yine görünsün.
+        const bos = (e) => { console.warn('SporcuDashboard:', e.message); return { docs: [] }; };
         const [profileSnap, perfSnap, contractSnap, matchSnap] = await Promise.all([
           getDoc(doc(db, 'users', u.uid)),
           getDocs(collection(db, 'sporcular', u.uid, 'performans')),
@@ -79,14 +82,13 @@ export default function SporcuDashboardScreen({ navigation }) {
             collection(db, 'sozlesmeler'),
             where('athleteId', '==', u.uid),
             limit(3),
-          )),
+          )).catch(bos),
           getDocs(query(
             collection(db, 'matches'),
             where('athleteId', '==', u.uid),
             where('status', '==', 'pending'),
-            orderBy('createdAt', 'desc'),
-            limit(5),
-          )),
+            limit(50),
+          )).catch(bos),
         ]);
 
         if (cancelled) return;
@@ -97,7 +99,8 @@ export default function SporcuDashboardScreen({ navigation }) {
         setPerfDocs(perf);
 
         setContracts(contractSnap.docs.map(d => ({ id: d.id, ...d.data() })));
-        setMatches(matchSnap.docs.map(d => ({ id: d.id, ...d.data() })));
+        setMatches(matchSnap.docs.map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (b.matchedAt?.seconds || 0) - (a.matchedAt?.seconds || 0)).slice(0, 5));
       } catch (e) {
         console.warn('SporcuDashboard load error:', e.message);
       } finally {
@@ -137,7 +140,7 @@ export default function SporcuDashboardScreen({ navigation }) {
   // SGD artık profildeki (hiç yazılmayan) sgdScore alanından değil, gerçek
   // ölçümlerden hesaplanıyor. Yeterli ölçüm yoksa puan ÜRETİLMİYOR.
   const sonuc  = sgdHesapla(guncelOlcumler(perfDocs), {
-    yas: Number(profile?.yas) || 0,
+    yas: sporcuYasi(profile) || 0,
     cinsiyet: profile?.cinsiyet,          // SgdService normalize ediyor
     boyCm: Number(profile?.boyCm) || 0,
     tahminiEriskinBoyCm: Number(profile?.tahminiEriskinBoyCm) || 0,
@@ -288,8 +291,8 @@ export default function SporcuDashboardScreen({ navigation }) {
             {matches.map(m => (
               <View key={m.id} style={s.listCard}>
                 <View style={{ flex: 1 }}>
-                  <Text style={s.cardTitle}>{m.scoutAd || m.scoutId || 'Gözlemci'}</Text>
-                  <Text style={s.cardSub}>{m.createdAt?.toDate?.()?.toLocaleDateString('tr-TR') || ''}</Text>
+                  <Text style={s.cardTitle}>{m.scoutAd || 'Gözlemci'}</Text>
+                  <Text style={s.cardSub}>{m.matchedAt?.toDate?.()?.toLocaleDateString('tr-TR') || ''}</Text>
                 </View>
                 <View style={{ flexDirection: 'row', gap: 6 }}>
                   <TouchableOpacity

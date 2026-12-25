@@ -66,6 +66,16 @@ export function veliOnayiGerekli(yas, ulkeKodu) {
   return yas < rizaYasi(ulkeKodu);
 }
 
+/** Sporcu kaydından yaş: tam doğum tarihi yoksa doğum yılından. Bilinmiyorsa null (0 DEĞİL). */
+export function sporcuYasi(p, simdi = new Date()) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(p?.birthDate || '');
+  const y = m ? Number(m[1]) : Number(p?.dogumYili) || 0;
+  if (y < 1900) return null;
+  const once = m && (simdi.getMonth() + 1) * 100 + simdi.getDate() < Number(m[2]) * 100 + Number(m[3]);
+  const yas = simdi.getFullYear() - y - (once ? 1 : 0);
+  return yas >= 0 && yas < 120 ? yas : null;
+}
+
 /** Platform bu yaşa hiç izin vermiyor mu? */
 export function yasCokKucuk(yas) {
   if (typeof yas !== 'number' || !Number.isFinite(yas)) return false;
