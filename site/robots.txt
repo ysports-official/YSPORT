@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ysports.app/sitemap.xml
+Sitemap: https://ysports-31e37.web.app/sitemap.xml
