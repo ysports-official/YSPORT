@@ -52,5 +52,5 @@ const styles = StyleSheet.create({
   logoWrap: { width: width * 0.45, height: width * 0.45, justifyContent: 'center', alignItems: 'center', marginBottom: 24 },
   logo: { width: '100%', height: '100%' },
   brand: { color: renk.metin, fontSize: 32, fontWeight: '900', letterSpacing: 4, marginBottom: 8 },
-  tagline: { color: renk.metinSolgun, fontSize: 11, letterSpacing: 1 },
+  tagline: { color: renk.metinSolgun, fontSize: 12, letterSpacing: 1 },
 });

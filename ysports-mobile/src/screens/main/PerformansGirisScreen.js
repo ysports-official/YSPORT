@@ -6,6 +6,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons as I } from '@expo/vector-icons';
 import { renk } from '../../theme';
+import Ikon from '../../theme/Ikon';
 import { sporIkonu } from '../../theme/sporIkonu';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { db } from '../../services/FirebaseConfig';
@@ -103,8 +104,8 @@ export default function PerformansGirisScreen({ navigation, route }) {
       <StatusBar barStyle="light-content" backgroundColor={renk.zemin} />
 
       <View style={s.topbar}>
-        <TouchableOpacity onPress={() => navigation.goBack()} style={s.backBtn}>
-          <Text style={s.backText}>‹</Text>
+        <TouchableOpacity onPress={() => navigation.goBack()} style={s.backBtn} accessibilityLabel="Geri">
+          <Ikon ad="geriDon" boyut={28} renkli={renk.metin} />
         </TouchableOpacity>
         <Text style={s.title}><I name={sporIkonu(spor.name)} size={18} color={renk.metin} /> {spor.name}</Text>
         <View style={{ width: 36 }} />
@@ -174,13 +175,12 @@ const s = StyleSheet.create({
   safe:        { flex: 1, backgroundColor: renk.zemin },
   topbar:      { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: renk.cizgi },
   backBtn:     { width: 36, height: 36, justifyContent: 'center' },
-  backText:    { color: renk.metin, fontSize: 28, lineHeight: 32 },
   title:       { color: renk.metin, fontSize: 16, fontWeight: '800' },
   scroll:      { padding: 16, paddingBottom: 60 },
   empty:       { color: renk.metinIkinci, fontSize: 13, textAlign: 'center', marginTop: 40 },
 
   badge:       { alignSelf: 'flex-start', borderWidth: 1, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 4, marginBottom: 6 },
-  badgeText:   { fontSize: 10, fontWeight: '800' },
+  badgeText:   { fontSize: 11, fontWeight: '800' },
   aileText:    { color: renk.metinIkinci, fontSize: 13, lineHeight: 19, marginBottom: 14 },
 
   uyariBox:    { backgroundColor: 'rgba(232,69,69,0.08)', borderWidth: 1, borderColor: 'rgba(232,69,69,0.3)', borderRadius: 10, padding: 10, marginBottom: 12 },

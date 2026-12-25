@@ -8,6 +8,7 @@ import { getFirestore, doc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { getApp } from 'firebase/app';
 import { MaterialCommunityIcons as I } from '@expo/vector-icons';
 import { renk } from '../theme';
+import Ikon from '../theme/Ikon';
 import { signUp, ageFromBirthDate, authErrorMessage, MIN_AGE } from '../services/AuthService';
 import { fotografSec, fotografYukle } from '../services/FotografService';
 import { ILLER } from '../services/kartKurallari';
@@ -124,8 +125,8 @@ export default function RegisterScreen({ navigation }) {
         <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
 
           <View style={styles.topRow}>
-            <TouchableOpacity style={styles.backBtn} onPress={() => step > 1 ? setStep(step - 1) : navigation.goBack()}>
-              <Text style={styles.backArrow}>‹</Text>
+            <TouchableOpacity style={styles.backBtn} onPress={() => step > 1 ? setStep(step - 1) : navigation.goBack()} accessibilityLabel="Geri">
+              <Ikon ad="geriDon" boyut={28} renkli={renk.metin} />
             </TouchableOpacity>
             <Text style={styles.title}>Sporcu Kaydı</Text>
             <View style={styles.stepBadge}><Text style={styles.stepBadgeText}>{step}/3</Text></View>
@@ -314,7 +315,7 @@ const styles = StyleSheet.create({
   backArrow: { color: renk.metin, fontSize: 32, fontWeight: '300' },
   title:     { flex: 1, color: renk.metin, fontSize: 17, fontWeight: '800', textAlign: 'center', marginRight: 40 },
   stepBadge: { backgroundColor: renk.vurguSis, borderWidth: 1, borderColor: renk.vurguSis, borderRadius: 20, paddingHorizontal: 10, paddingVertical: 3 },
-  stepBadgeText: { color: renk.mor, fontSize: 10, fontWeight: '700' },
+  stepBadgeText: { color: renk.mor, fontSize: 12, fontWeight: '700' },
   tabs: { flexDirection: 'row', gap: 6, marginBottom: 20 },
   tab:  { flex: 1, paddingVertical: 8, borderRadius: 10, backgroundColor: renk.yuzey, alignItems: 'center' },
   tabOn: { backgroundColor: renk.vurgu },
@@ -337,7 +338,7 @@ const styles = StyleSheet.create({
   stepIcon: { fontSize: 36, textAlign: 'center', marginBottom: 8 },
   stepTitle: { color: renk.metin, fontSize: 15, fontWeight: '700', textAlign: 'center', marginBottom: 16 },
   kvkkBox: { backgroundColor: renk.yuzey, borderWidth: 1, borderColor: renk.vurguSis, borderRadius: 12, padding: 12, marginBottom: 12 },
-  kvkkText: { color: renk.mor, fontSize: 11, lineHeight: 18 },
+  kvkkText: { color: renk.mor, fontSize: 13, lineHeight: 19 },
   checkRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 12, minHeight: 44 },
   belgeLink: { color: renk.uyari, textDecorationLine: 'underline' },
   checkbox: { width: 20, height: 20, borderRadius: 5, borderWidth: 1, borderColor: renk.metinSolgun, justifyContent: 'center', alignItems: 'center', marginTop: 2 },

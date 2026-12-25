@@ -10,7 +10,7 @@ export function validateAsset({ fileSize, durationMs }) {
   if (durationMs != null) {
     const sec = Math.round(durationMs / 1000);
     if (sec < MIN_DURATION) {
-      return `Taahhüt videosu en az ${MIN_DURATION} saniye olmalı (seçilen: ${sec} sn).`;
+      return `Video en az ${MIN_DURATION} saniye olmalı (seçilen: ${sec} sn).`;
     }
   }
   return null;

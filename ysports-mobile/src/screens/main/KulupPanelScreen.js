@@ -506,7 +506,7 @@ const s = StyleSheet.create({
   haberRow:    { paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: C.border },
   haberBaslik: { color: C.white, fontWeight: '700', marginBottom: 2 },
   haberIcerik: { color: C.sec, fontSize: 12 },
-  fieldLabel:  { color: C.sec, fontSize: 11, marginBottom: 4, fontWeight: '600' },
+  fieldLabel:  { color: C.sec, fontSize: 12, marginBottom: 4, fontWeight: '600' },
   input:       { backgroundColor: renk.yuzey2, borderWidth: 1, borderColor: C.border, borderRadius: 8, color: C.white, paddingHorizontal: 12, paddingVertical: 8, fontSize: 14 },
   btn:         { borderRadius: 10, paddingVertical: 12, paddingHorizontal: 16, alignItems: 'center' },
   btnText:     { color: C.white, fontWeight: '700', fontSize: 14 },

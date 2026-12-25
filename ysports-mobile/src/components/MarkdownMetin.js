@@ -110,7 +110,7 @@ const s = StyleSheet.create({
   p:         { color: C.text2, fontSize: 12.5, lineHeight: 19 },
   liste:     { color: C.text2, fontSize: 12.5, lineHeight: 19, paddingLeft: 8 },
   kutuSatir: { color: C.text2, fontSize: 12.5, lineHeight: 19, paddingLeft: 8 },
-  tablo:     { color: C.text2, fontSize: 11.5, lineHeight: 18, paddingLeft: 6 },
+  tablo:     { color: C.text2, fontSize: 13, lineHeight: 19, paddingLeft: 6 },
   alintiKutu:{ borderLeftWidth: 3, borderLeftColor: C.vurgu, paddingLeft: 10, marginVertical: 6 },
   alinti:    { color: C.dim, fontSize: 12, lineHeight: 18, fontStyle: 'italic' },
   ayrac:     { height: 1, backgroundColor: C.bdr, marginVertical: 12 },

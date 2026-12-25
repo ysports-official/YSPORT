@@ -126,8 +126,8 @@ export default function LoginScreen({ navigation, route }) {
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <ScrollView contentContainerStyle={s.scroll} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
 
-          <TouchableOpacity style={s.backBtn} onPress={() => navigation.goBack()}>
-            <Text style={s.backArrow}>‹</Text>
+          <TouchableOpacity style={s.backBtn} onPress={() => navigation.goBack()} accessibilityLabel="Geri">
+            <Ikon ad="geriDon" boyut={28} renkli={renk.metin} />
           </TouchableOpacity>
 
           <View style={[s.badge, { borderColor: roleColor + '60', backgroundColor: roleColor + '18' }]}>
@@ -145,7 +145,7 @@ export default function LoginScreen({ navigation, route }) {
             <TextInput
               style={s.input}
               placeholder="ornek@eposta.com"
-              placeholderTextColor={renk.cizgi}
+              placeholderTextColor={renk.metinSolgun}
               keyboardType="email-address"
               autoCapitalize="none"
               autoCorrect={false}
@@ -159,7 +159,7 @@ export default function LoginScreen({ navigation, route }) {
               <TextInput
                 style={[s.input, { flex: 1, marginBottom: 0 }]}
                 placeholder="••••••"
-                placeholderTextColor={renk.cizgi}
+                placeholderTextColor={renk.metinSolgun}
                 secureTextEntry={!showPass}
                 autoCapitalize="none"
                 value={password}
@@ -236,11 +236,10 @@ export default function LoginScreen({ navigation, route }) {
 }
 
 const s = StyleSheet.create({
-  stamp: { color: renk.metinSolgun, fontSize: 10, textAlign: 'center', marginTop: 18 },
+  stamp: { color: renk.metinSolgun, fontSize: 12, textAlign: 'center', marginTop: 18 },
   container: { flex: 1, backgroundColor: renk.zemin },
   scroll:    { flexGrow: 1, padding: 20 },
   backBtn:   { marginBottom: 20, width: 40, height: 40, justifyContent: 'center' },
-  backArrow: { color: renk.metin, fontSize: 32, fontWeight: '300' },
 
   badge: { flexDirection: 'row', alignItems: 'center', gap: 8, alignSelf: 'flex-start', borderWidth: 1, borderRadius: 12, paddingHorizontal: 14, paddingVertical: 8, marginBottom: 20 },
   badgeLabel: { fontSize: 13, fontWeight: '700' },
@@ -249,7 +248,7 @@ const s = StyleSheet.create({
   sub:   { color: renk.metinSolgun, fontSize: 12, marginBottom: 28 },
 
   section: { gap: 10 },
-  label:   { color: renk.metinIkinci, fontSize: 11, fontWeight: '700', letterSpacing: 0.8, marginTop: 6 },
+  label:   { color: renk.metinIkinci, fontSize: 12, fontWeight: '700', letterSpacing: 0.8, marginTop: 6 },
   input:   { backgroundColor: renk.yuzey, borderRadius: 12, paddingHorizontal: 16, paddingVertical: 15, color: renk.metin, fontSize: 15, borderWidth: 1, borderColor: renk.cizgi },
 
   passRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },

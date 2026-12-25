@@ -68,8 +68,8 @@ export const yazi = {
   baslik: { fontSize: 22, fontWeight: '800' },
   altBaslik:{ fontSize: 16, fontWeight: '700' },
   govde:  { fontSize: 13, fontWeight: '400', lineHeight: 19 },
-  kucuk:  { fontSize: 11, fontWeight: '600' },
-  minik:  { fontSize: 9,  fontWeight: '700', letterSpacing: 1 },
+  kucuk:  { fontSize: 12, fontWeight: '600' },
+  minik:  { fontSize: 11, fontWeight: '700', letterSpacing: 1 },
 
   /** Rakamlar için: sabit genişlik. Sayaçta zıplamayı önler. */
   sayi:   { fontVariant: ['tabular-nums'] },

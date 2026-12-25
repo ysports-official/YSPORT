@@ -164,7 +164,7 @@ export default function KesfetScreen({ navigation, route }) {
             tur: 'video',
             id: item.id,
             sahipUid: item.uid,
-            baslik: item.title || 'Taahhüt Videosu',
+            baslik: item.title || 'Performans videosu',
           })}
         >
           <Ikon ad="dahaFazla" boyut={18} renkli={C.text2} />
@@ -176,7 +176,7 @@ export default function KesfetScreen({ navigation, route }) {
           <View style={s.badge}><Text style={s.badgeText}>ONAYLANDI</Text></View>
         )}
       </View>
-      <Text style={s.title} numberOfLines={2}>{item.title || 'Taahhüt Videosu'}</Text>
+      <Text style={s.title} numberOfLines={2}>{item.title || 'Performans videosu'}</Text>
       <Text style={s.meta}>{fmtDate(item.createdAt)}</Text>
     </TouchableOpacity>
   );
@@ -223,18 +223,25 @@ export default function KesfetScreen({ navigation, route }) {
         </View>
       ) : mod === 'takip' && gosterilen.length === 0 ? (
         <View style={s.center}>
-          <View style={s.emptyIcon}><Ikon ad="kaydet" boyut={56} renkli={C.text2} /></View>
+          <View style={s.emptyIcon}><Ikon ad="kaydet" boyut={44} renkli={C.text} /></View>
           <Text style={s.emptyTitle}>Takip ettiğin sporcu yok</Text>
           <Text style={s.emptyText}>Bir videoda Kaydet'e dokun; o sporcunun videoları burada toplanır.</Text>
         </View>
       ) : videos.length === 0 ? (
         <View style={s.center}>
-          <View style={s.emptyIcon}><Ikon ad="video" boyut={56} renkli={C.text2} /></View>
-          <Text style={s.emptyTitle}>Henüz paylaşılan video yok</Text>
+          <View style={s.emptyIcon}><Ikon ad="video" boyut={44} renkli={C.text} /></View>
+          <Text style={s.emptyTitle}>{role === 'sporcu' ? 'İlk videoyu sen paylaş' : 'Henüz video yok'}</Text>
           <Text style={s.emptyText}>
-            Medya Merkezi'nden video yükleyen sporcuların videoları burada görünür.
-            {'\n\n'}18 yaş altı sporcuların videoları gizlilik gereği bu akışta yer almaz.
+            {role === 'sporcu'
+              ? 'Akış henüz boş. Branşından kısa bir video yükle, incelendikten sonra burada görünsün.'
+              : 'Sporcular video yükledikçe burada akacak. Bu arada spor dallarına göz atabilirsin.'}
           </Text>
+          <TouchableOpacity style={s.anaDugme} accessibilityRole="button" onPress={() => (role === 'sporcu'
+            ? navigation.navigate('BanaOzel', { screen: 'MediaCenter', initial: false })
+            : navigation.navigate('Sports'))}>
+            <Text style={s.anaDugmeYazi}>{role === 'sporcu' ? 'Video yükle' : 'Spor dallarına bak'}</Text>
+          </TouchableOpacity>
+          <Text style={s.emptyNot}>18 yaş altı sporcuların videoları gizlilik gereği burada yer almaz.</Text>
         </View>
       ) : (
         // TikTok tarzı dikey akış. Oynatıcı paketi APK'da yok; WebView <video> ile oynatıyor
@@ -243,7 +250,7 @@ export default function KesfetScreen({ navigation, route }) {
           style={{ flex: 1, backgroundColor: C.bg }}
           originWhitelist={['*']}
           source={{ html: akisHtml(gosterilen.map(v => ({
-            id: v.id, uid: v.uid, url: v.url, baslik: v.title || 'Taahhüt Videosu',
+            id: v.id, uid: v.uid, url: v.url, baslik: v.title || 'Performans videosu',
             ad: v.sporcuAd, dal: v.dal, onayli: v.reviewStatus === 'approved',
           })), { kayitli, profilEtiketi }) }}
           allowsInlineMediaPlayback
@@ -251,7 +258,7 @@ export default function KesfetScreen({ navigation, route }) {
           onMessage={(e) => {
             let m; try { m = JSON.parse(e.nativeEvent.data); } catch (_) { return; }
             const v = videos.find(x => x.id === m.id);
-            if (m.tur === 'sikayet' && v) setSikayetHedef({ tur: 'video', id: v.id, sahipUid: v.uid, baslik: v.title || 'Taahhüt Videosu' });
+            if (m.tur === 'sikayet' && v) setSikayetHedef({ tur: 'video', id: v.id, sahipUid: v.uid, baslik: v.title || 'Performans videosu' });
             if (m.tur === 'yenile') load();
             if (!v) return;
             // Kaydet: durum WebView içinde anında değişir; burada yalnız kalıcı listeye yazılır
@@ -276,7 +283,7 @@ const s = StyleSheet.create({
   safe:      { flex: 1, backgroundColor: C.bg },
   topbar:    { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: C.bdr },
   header:    { color: C.text, fontSize: 18, fontWeight: '800' },
-  sub:       { color: C.dim, fontSize: 11 },
+  sub:       { color: C.dim, fontSize: 12 },
   modlar:    { flexDirection: 'row', gap: 20, alignItems: 'center' },
   mod:       { color: C.dim, fontSize: 18, fontWeight: '800' },
   modSecili: { color: C.text, textDecorationLine: 'underline' },
@@ -284,25 +291,28 @@ const s = StyleSheet.create({
   zilRozetYazi: { color: C.text, fontSize: 10, fontWeight: '800' },
   yeniSerit:    { backgroundColor: renk.vurgu, paddingHorizontal: 16, paddingVertical: 10 },
   yeniSeritText:{ color: renk.metin, fontSize: 12, fontWeight: '800' },
-  yeniSeritAlt: { color: renk.metin, fontSize: 10, marginTop: 2 },
+  yeniSeritAlt: { color: renk.metin, fontSize: 12, marginTop: 2 },
   center:    { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 32 },
   list:      { padding: 16, gap: 10 },
 
   card:      { flex: 1, backgroundColor: C.card, borderRadius: 12, borderWidth: 1, borderColor: C.bdr, overflow: 'hidden' },
   thumb:     { height: 150, backgroundColor: renk.zemin, justifyContent: 'center', alignItems: 'center' },
   thumbIcon: { fontSize: 32, color: C.text2 },
-  duration:  { position: 'absolute', bottom: 6, right: 6, backgroundColor: 'rgba(0,0,0,0.75)', color: renk.metin, fontSize: 9, paddingHorizontal: 6, paddingVertical: 2, borderRadius: 5, fontWeight: '700' },
+  duration:  { position: 'absolute', bottom: 6, right: 6, backgroundColor: 'rgba(0,0,0,0.75)', color: renk.metin, fontSize: 11, paddingHorizontal: 6, paddingVertical: 2, borderRadius: 5, fontWeight: '700' },
   bildirBtn: { position: 'absolute', top: 4, right: 4, width: 28, height: 28, borderRadius: 14, backgroundColor: 'rgba(0,0,0,0.55)', alignItems: 'center', justifyContent: 'center' },
   badge:     { position: 'absolute', top: 6, left: 6, backgroundColor: 'rgba(0,185,122,0.9)', borderRadius: 5, paddingHorizontal: 6, paddingVertical: 2 },
-  badgeText: { color: renk.metin, fontSize: 8, fontWeight: '700' },
-  title:     { color: C.text, fontSize: 11, fontWeight: '600', paddingHorizontal: 8, paddingTop: 8 },
-  meta:      { color: C.dim, fontSize: 9, paddingHorizontal: 8, paddingBottom: 8, paddingTop: 3 },
+  badgeText: { color: renk.metin, fontSize: 11, fontWeight: '700' },
+  title:     { color: C.text, fontSize: 12, fontWeight: '600', paddingHorizontal: 8, paddingTop: 8 },
+  meta:      { color: C.dim, fontSize: 12, paddingHorizontal: 8, paddingBottom: 8, paddingTop: 3 },
 
-  emptyIcon: { marginBottom: 12 },
-  emptyTitle:{ color: C.text, fontSize: 14, fontWeight: '700', marginBottom: 8 },
-  emptyText: { color: C.dim, fontSize: 11, lineHeight: 17, textAlign: 'center' },
+  emptyIcon: { width: 96, height: 96, borderRadius: 48, backgroundColor: renk.yuzey2, alignItems: 'center', justifyContent: 'center', marginBottom: 20 },
+  emptyTitle:{ color: C.text, fontSize: 22, fontWeight: '800', marginBottom: 8, textAlign: 'center' },
+  emptyText: { color: C.text2, fontSize: 15, lineHeight: 22, textAlign: 'center' },
+  emptyNot:  { color: C.dim, fontSize: 13, lineHeight: 19, textAlign: 'center', marginTop: 20 },
+  anaDugme:  { backgroundColor: C.accent, borderRadius: 14, paddingVertical: 15, paddingHorizontal: 32, marginTop: 22 },
+  anaDugmeYazi: { color: C.text, fontSize: 16, fontWeight: '800' },
   errText:   { color: renk.hata, fontSize: 13, fontWeight: '700', marginBottom: 6 },
-  errDetail: { color: C.dim, fontSize: 10, textAlign: 'center', marginBottom: 14 },
+  errDetail: { color: C.dim, fontSize: 12, textAlign: 'center', marginBottom: 14 },
   retry:     { borderWidth: 1, borderColor: C.accent, borderRadius: 10, paddingHorizontal: 18, paddingVertical: 8 },
   retryText: { color: C.accent, fontSize: 12, fontWeight: '700' },
 });

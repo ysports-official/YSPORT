@@ -62,7 +62,7 @@ export async function uploadVideo(uid, asset, title, onProgress, yayinlayanAdi) 
 
   const url = await dosyaYukle(asset.uri, path, icerikTuru(ext), onProgress);
   const data = {
-    title: title?.trim() || 'Taahhüt Videosu',
+    title: title?.trim() || 'Performans videosu',
     url, path, visibility,
     durationSec: asset.seconds,
     sizeBytes: asset.sizeBytes,

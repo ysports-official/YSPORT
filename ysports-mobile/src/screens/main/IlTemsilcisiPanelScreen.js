@@ -306,12 +306,15 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
                     onPress={() => navigation.navigate('MacAnalizi', { uid: a.id, sporcuAdi: a.fullName || [a.ad, a.soyad].filter(Boolean).join(' ') || 'İsimsiz', onayTur: 'temsilci' })}>
                     <Text style={s.smallBtnText}>Maç analizi</Text>
                   </TouchableOpacity>
-                  {[1, 2, 3, 4, 5].map(p => (
-                    <TouchableOpacity key={p} onPress={() => handleKocPuani(a, p)}
-                      style={[s.smallBtn, { marginLeft: 6, opacity: a.kocPuani === p ? 1 : 0.45 }]}>
-                      <Text style={s.smallBtnText}>{p} <I name="star" size={12} color={renk.metin} /></Text>
-                    </TouchableOpacity>
-                  ))}
+                  <View style={s.yildizlar}>
+                    <Text style={s.muted}>Antrenör puanı</Text>
+                    {[1, 2, 3, 4, 5].map(p => (
+                      <TouchableOpacity key={p} hitSlop={{ top: 8, bottom: 8 }} accessibilityRole="button" accessibilityLabel={`${p} yıldız ver`}
+                        onPress={() => handleKocPuani(a, p)}>
+                        <I name={p <= (a.kocPuani || 0) ? 'star' : 'star-outline'} size={28} color={p <= (a.kocPuani || 0) ? renk.uyari : renk.metinSolgun} />
+                      </TouchableOpacity>
+                    ))}
+                  </View>
                 </View>
               </View>
             );
@@ -399,6 +402,7 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
 const s = StyleSheet.create({
   root:         { flex: 1, backgroundColor: C.bg },
   scroll:       { padding: 16 },
+  yildizlar:    { flexDirection: 'row', alignItems: 'center', gap: 8, width: '100%', marginTop: 6 },
   header:       { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 20 },
   ilAdi:        { fontSize: 22, fontWeight: '800', color: C.white },
   temsilciAdi:  { fontSize: 14, color: C.muted, marginTop: 2 },
@@ -410,7 +414,7 @@ const s = StyleSheet.create({
   statsRow:     { flexDirection: 'row', gap: 8 },
   statCard:     { flex: 1, backgroundColor: C.card, borderWidth: 1, borderColor: C.border, borderRadius: 10, alignItems: 'center', paddingVertical: 12 },
   statVal:      { color: C.white, fontSize: 20, fontWeight: '800' },
-  statLabel:    { color: C.muted, fontSize: 10, marginTop: 2 },
+  statLabel:    { color: C.muted, fontSize: 12, marginTop: 2 },
   card:         { backgroundColor: C.card, borderWidth: 1, borderColor: C.border, borderRadius: 12, padding: 14, marginBottom: 4 },
   ilBig:        { color: C.white, fontSize: 24, fontWeight: '800', marginBottom: 6 },
   ilceler:      { color: C.muted, fontSize: 12, marginBottom: 10 },

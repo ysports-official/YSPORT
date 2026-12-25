@@ -18,6 +18,7 @@ import { db, auth } from '../../services/FirebaseConfig';
 import { imzaYoluTemizle, yazdirmaAdresi, tarihMetni } from '../../services/imzaKurallari';
 import { imzaBelgesi } from '../../services/imzaBelgeleri';
 import { renk } from '../../theme';
+import Ikon from '../../theme/Ikon';
 
 // Parmakla çizim alanı. Koordinatlar 300x120 kutusuna ölçeklenir; her
 // parmak kaldırışta tüm yol RN'ye gönderilir.
@@ -86,7 +87,7 @@ export default function SozlesmeImzaScreen({ route, navigation }) {
   return (
     <SafeAreaView style={st.kap} edges={['top']}>
       <View style={st.ust}>
-        <TouchableOpacity onPress={() => navigation.goBack()} hitSlop={12}><Text style={st.geri}>‹</Text></TouchableOpacity>
+        <TouchableOpacity onPress={() => navigation.goBack()} hitSlop={12} style={{ width: 36 }} accessibilityLabel="Geri"><Ikon ad="geriDon" boyut={28} renkli={renk.metin} /></TouchableOpacity>
         <Text style={st.baslik} numberOfLines={1}>{belge.baslik}</Text>
       </View>
       <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }} scrollEnabled={!cizim}>
@@ -138,7 +139,6 @@ export default function SozlesmeImzaScreen({ route, navigation }) {
 const st = StyleSheet.create({
   kap: { flex: 1, backgroundColor: renk.zemin },
   ust: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 8, gap: 8 },
-  geri: { color: renk.metin, fontSize: 30, width: 30 },
   baslik: { flex: 1, color: renk.metin, fontSize: 18, fontWeight: '800' },
   solgun: { color: renk.metinSolgun, fontSize: 13 },
   alt: { color: renk.metinIkinci, fontSize: 14 },

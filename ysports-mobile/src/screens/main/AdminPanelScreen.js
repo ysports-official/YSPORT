@@ -222,7 +222,7 @@ export default function AdminPanelScreen({ navigation }) {
           <Text style={s.bos}>İnceleme bekleyen video yok.</Text>
         ) : videolar.map(v => (
           <View key={v.id} style={s.kart}>
-            <Text style={s.kartBaslik}>{v.title || 'Taahhüt Videosu'}</Text>
+            <Text style={s.kartBaslik}>{v.title || 'Performans videosu'}</Text>
             <Text style={s.kartMeta}>
               {fmtDate(v.createdAt)}
               {v.durationSec != null ? ` · ${v.durationSec} sn` : ''}
@@ -308,17 +308,17 @@ const s = StyleSheet.create({
   center:      { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 32 },
   topbar:      { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: C.bdr },
   header:      { color: C.text, fontSize: 18, fontWeight: '800' },
-  sub:         { color: C.dim, fontSize: 11 },
+  sub:         { color: C.dim, fontSize: 12 },
   scroll:      { padding: 16, paddingBottom: 40 },
   gezginBtn:   { backgroundColor: renk.yuzey2, borderRadius: 10, paddingVertical: 12, alignItems: 'center', marginBottom: 16 },
   gezginText:  { color: renk.metinIkinci, fontSize: 12, fontWeight: '700' },
-  sectionTitle:{ color: C.dim, fontSize: 10, fontWeight: '700', letterSpacing: 2, marginBottom: 6 },
-  sectionSub:  { color: C.text2, fontSize: 11, lineHeight: 16, marginBottom: 14 },
+  sectionTitle:{ color: C.dim, fontSize: 12, fontWeight: '700', letterSpacing: 2, marginBottom: 6 },
+  sectionSub:  { color: C.text2, fontSize: 13, lineHeight: 19, marginBottom: 14 },
   bos:         { color: C.dim, fontSize: 12, textAlign: 'center', marginVertical: 24 },
 
   kart:        { backgroundColor: C.card, borderRadius: 12, borderWidth: 1, borderColor: C.bdr, padding: 14, marginBottom: 12 },
   kartBaslik:  { color: C.text, fontSize: 13, fontWeight: '700' },
-  kartMeta:    { color: C.dim, fontSize: 10, marginTop: 4 },
+  kartMeta:    { color: C.dim, fontSize: 12, marginTop: 4 },
   izle:        { color: C.accent, fontSize: 12, fontWeight: '700', marginTop: 10 },
   butonlar:    { flexDirection: 'row', gap: 10, marginTop: 12 },
   btn:         { flex: 1, borderWidth: 1, borderRadius: 10, paddingVertical: 10, alignItems: 'center' },
@@ -326,7 +326,7 @@ const s = StyleSheet.create({
 
   redIcon:     { marginBottom: 12 },
   errTitle:    { color: C.text, fontSize: 15, fontWeight: '800', marginBottom: 8 },
-  errText:     { color: C.dim, fontSize: 11, lineHeight: 17, textAlign: 'center', marginBottom: 16 },
+  errText:     { color: C.dim, fontSize: 13, lineHeight: 19, textAlign: 'center', marginBottom: 16 },
   retry:       { borderWidth: 1, borderColor: C.accent, borderRadius: 10, paddingHorizontal: 20, paddingVertical: 9 },
   retryText:   { color: C.accent, fontSize: 12, fontWeight: '700' },
   yenile:      { alignSelf: 'center', marginTop: 8, paddingVertical: 10, paddingHorizontal: 18 },

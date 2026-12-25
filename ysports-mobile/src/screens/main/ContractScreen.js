@@ -3,6 +3,7 @@ import { View, Text, ScrollView, TouchableOpacity, StyleSheet, StatusBar } from 
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons as I } from '@expo/vector-icons';
 import { renk } from '../../theme';
+import Ikon from '../../theme/Ikon';
 import { SOZLESMELER, BELGELER } from '../../data/legalTexts';
 import MarkdownMetin from '../../components/MarkdownMetin';
 import { DESTEK_EPOSTA } from '../../data/iletisim';
@@ -31,8 +32,8 @@ export default function ContractScreen({ navigation, route }) {
       <StatusBar barStyle="light-content" backgroundColor={renk.zemin} />
 
       <View style={s.topbar}>
-        <TouchableOpacity onPress={() => navigation.goBack()} style={s.backBtn}>
-          <Text style={s.backText}>‹</Text>
+        <TouchableOpacity onPress={() => navigation.goBack()} style={s.backBtn} accessibilityLabel="Geri">
+          <Ikon ad="geriDon" boyut={28} renkli={renk.metin} />
         </TouchableOpacity>
         <Text style={s.topTitle}><I name="file-document-outline" size={18} color={renk.metin} /> Sözleşme</Text>
         <View style={{ width: 36 }} />
@@ -82,7 +83,6 @@ const s = StyleSheet.create({
   safe:          { flex: 1, backgroundColor: renk.zemin },
   topbar:        { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: renk.cizgi },
   backBtn:       { width: 36, height: 36, justifyContent: 'center' },
-  backText:      { color: renk.metin, fontSize: 28, lineHeight: 32 },
   topTitle:      { color: renk.metin, fontSize: 16, fontWeight: '800' },
   scroll:        { padding: 16, paddingBottom: 40 },
 
@@ -91,16 +91,16 @@ const s = StyleSheet.create({
   sealHeader:    { alignItems: 'center', borderBottomWidth: 2, borderBottomColor: 'rgba(255,255,255,0.06)', paddingBottom: 14, marginBottom: 16 },
   sealEmoji:     { marginBottom: 6 },
   sealTitle:     { color: renk.uyari, fontSize: 14, fontWeight: '800', letterSpacing: 0.5, textAlign: 'center' },
-  sealDocId:     { color: renk.metinSolgun, fontSize: 9, textTransform: 'uppercase', marginTop: 4 },
+  sealDocId:     { color: renk.metinSolgun, fontSize: 12, textTransform: 'uppercase', marginTop: 4 },
 
-  contractText:  { color: renk.metin, fontSize: 11, fontFamily: 'monospace', lineHeight: 18, textAlign: 'justify' },
+  contractText:  { color: renk.metin, fontSize: 12, fontFamily: 'monospace', lineHeight: 18, textAlign: 'justify' },
 
   footer:        { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 16, paddingTop: 12, borderTopWidth: 1, borderTopColor: 'rgba(255,255,255,0.06)' },
-  footerLabel:   { color: renk.metinSolgun, fontSize: 9 },
+  footerLabel:   { color: renk.metinSolgun, fontSize: 12 },
   activeBadge:   { backgroundColor: 'rgba(0,185,122,0.15)', paddingHorizontal: 8, paddingVertical: 3, borderRadius: 6, borderWidth: 1, borderColor: renk.basariSis },
-  activeBadgeText:{ color: renk.basari, fontSize: 9, fontWeight: '700' },
+  activeBadgeText:{ color: renk.basari, fontSize: 12, fontWeight: '700' },
 
   typeBox:       { backgroundColor: renk.yuzey, borderRadius: 12, padding: 14, borderWidth: 1, borderColor: renk.cizgi },
   typeText:      { color: renk.metinIkinci, fontSize: 12, fontWeight: '700', marginBottom: 4 },
-  typeNote:      { color: renk.metinSolgun, fontSize: 10, lineHeight: 14 },
+  typeNote:      { color: renk.metinSolgun, fontSize: 13, lineHeight: 19 },
 });

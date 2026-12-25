@@ -116,7 +116,7 @@ const s = StyleSheet.create({
   avatar:     { width: 44, height: 44, borderRadius: 22, borderWidth: 1, justifyContent: 'center', alignItems: 'center' },
   avatarText: { fontSize: 18, fontWeight: '900' },
   name:       { color: renk.metin, fontSize: 15, fontWeight: '700' },
-  sport:      { color: renk.metinSolgun, fontSize: 11, marginTop: 2 },
+  sport:      { color: renk.metinSolgun, fontSize: 12, marginTop: 2 },
   arrow:      { fontSize: 24, fontWeight: '700' },
   empty:      { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 40 },
   emptyIcon:  { marginBottom: 16 },

@@ -206,7 +206,7 @@ const st = StyleSheet.create({
   izgara: { flexDirection: 'row', flexWrap: 'wrap', gap: 2, paddingTop: 2 },
   kare: { width: KARE, height: KARE, backgroundColor: renk.yuzey, alignItems: 'center', justifyContent: 'center' },
   kareEkle: { backgroundColor: renk.yuzey2 },
-  kareYazi: { color: renk.metinIkinci, fontSize: 11, marginTop: 6, paddingHorizontal: 6 },
-  kareDurum: { position: 'absolute', top: 6, right: 6, color: renk.uyari, fontSize: 10, fontWeight: '700' },
+  kareYazi: { color: renk.metinIkinci, fontSize: 12, marginTop: 6, paddingHorizontal: 6 },
+  kareDurum: { position: 'absolute', top: 6, right: 6, color: renk.uyari, fontSize: 12, fontWeight: '700' },
   bos: { color: renk.metinSolgun, fontSize: 13, textAlign: 'center', padding: 24, lineHeight: 19 },
 });

@@ -1,4 +1,5 @@
 import { renk } from '../../theme';
+import Ikon from '../../theme/Ikon';
 import React, { useState, useEffect } from 'react';
 import {
   View, Text, ScrollView, TouchableOpacity,
@@ -62,8 +63,8 @@ export default function SportDetailScreen({ route, navigation }) {
 
       {/* Header */}
       <View style={s.header}>
-        <TouchableOpacity onPress={() => navigation.goBack()} style={s.backBtn}>
-          <Text style={s.backText}>‹ Geri</Text>
+        <TouchableOpacity onPress={() => navigation.goBack()} style={s.backBtn} accessibilityLabel="Geri">
+          <Ikon ad="geriDon" boyut={28} renkli={renk.metin} />
         </TouchableOpacity>
       </View>
 
@@ -198,7 +199,6 @@ const s = StyleSheet.create({
   safe:          { flex: 1, backgroundColor: renk.zemin },
   header:        { paddingHorizontal: 16, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: renk.cizgi },
   backBtn:       { alignSelf: 'flex-start' },
-  backText:      { color: renk.metin, fontSize: 16, fontWeight: '700' },
   content:       { paddingBottom: 40 },
   hero:          { alignItems: 'center', paddingVertical: 28, borderBottomWidth: 1, borderBottomColor: renk.cizgi },
   heroIcon:      { width: 96, height: 96, borderRadius: 48, alignItems: 'center', justifyContent: 'center', marginBottom: 12 },
@@ -210,7 +210,7 @@ const s = StyleSheet.create({
   card:          { backgroundColor: renk.yuzey, borderRadius: 14, borderWidth: 1, borderColor: renk.cizgi, overflow: 'hidden' },
   infoRow:       { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: renk.cizgi },
   infoIcon:      { fontSize: 18, marginRight: 12 },
-  infoLabel:     { color: renk.metinSolgun, fontSize: 10, fontWeight: '700', marginBottom: 2 },
+  infoLabel:     { color: renk.metinSolgun, fontSize: 12, fontWeight: '700', marginBottom: 2 },
   infoValue:     { color: renk.metin, fontSize: 13, fontWeight: '600' },
   empty:         { backgroundColor: renk.yuzey, borderRadius: 14, padding: 24, alignItems: 'center', borderWidth: 1, borderColor: renk.cizgi },
   emptyText:     { color: renk.metinSolgun, fontSize: 13 },
@@ -218,9 +218,9 @@ const s = StyleSheet.create({
   sporcuRow:     { flexDirection: 'row', alignItems: 'center', backgroundColor: renk.yuzey, borderRadius: 12, padding: 12, marginBottom: 8, borderWidth: 1, borderColor: renk.cizgi },
   sporcuAvatar:  { width: 38, height: 38, borderRadius: 19, backgroundColor: renk.yuzey2, alignItems: 'center', justifyContent: 'center', marginRight: 12 },
   sporcuName:    { color: renk.metin, fontSize: 13, fontWeight: '700' },
-  sporcuSub:     { color: renk.metinSolgun, fontSize: 11, marginTop: 2 },
+  sporcuSub:     { color: renk.metinSolgun, fontSize: 12, marginTop: 2 },
   sgdBadge:      { backgroundColor: renk.uyariSis, paddingHorizontal: 8, paddingVertical: 4, borderRadius: 8 },
-  sgdText:       { color: renk.uyari, fontSize: 11, fontWeight: '700' },
+  sgdText:       { color: renk.uyari, fontSize: 12, fontWeight: '700' },
   proBaslik:     { color: renk.metinSolgun, fontSize: 13, fontWeight: '700', marginBottom: 2 },
   proYazi:       { color: renk.metin, fontSize: 15, lineHeight: 21 },
   scoutBtn:      { margin: 16, marginBottom: 0, borderRadius: 12, borderWidth: 1, padding: 16, alignItems: 'center' },

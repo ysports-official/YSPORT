@@ -13,6 +13,7 @@ import { auth, db } from '../../services/FirebaseConfig';
 import { MaterialCommunityIcons as I } from '@expo/vector-icons';
 import { sporIkonu } from '../../theme/sporIkonu';
 import { renk } from '../../theme';
+import Ikon from '../../theme/Ikon';
 
 /**
  * PANEL GEZGİNİ — test hızlandırıcı.
@@ -117,8 +118,8 @@ export default function PanelGezginiScreen({ navigation }) {
     <SafeAreaView style={s.safe}>
       <StatusBar barStyle="light-content" backgroundColor={renk.zemin} />
       <View style={s.topbar}>
-        <TouchableOpacity onPress={() => navigation.goBack()} style={{ width: 40 }}>
-          <Text style={s.geri}>‹</Text>
+        <TouchableOpacity onPress={() => navigation.goBack()} style={{ width: 40 }} accessibilityLabel="Geri">
+          <Ikon ad="geriDon" boyut={28} renkli={renk.metin} />
         </TouchableOpacity>
         <Text style={s.baslik}><I name="compass-outline" size={18} color={renk.metin} /> Panel Gezgini</Text>
         <View style={{ width: 40 }} />
@@ -177,13 +178,12 @@ const s = StyleSheet.create({
   safe:      { flex: 1, backgroundColor: renk.zemin },
   center:    { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 32 },
   topbar:    { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 12, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: renk.cizgi },
-  geri:      { color: renk.metin, fontSize: 28, lineHeight: 32 },
   baslik:    { color: renk.metin, fontSize: 16, fontWeight: '800' },
   scroll:    { padding: 16, paddingBottom: 40 },
   uyariKutu: { backgroundColor: 'rgba(201,162,39,0.08)', borderWidth: 1, borderColor: 'rgba(201,162,39,0.3)', borderRadius: 10, padding: 12, marginBottom: 18 },
-  uyariText: { color: renk.uyari, fontSize: 11, lineHeight: 16 },
-  bolum:     { color: renk.metinSolgun, fontSize: 10, fontWeight: '700', letterSpacing: 2, marginTop: 10, marginBottom: 8 },
-  bolumAlt:  { color: renk.metinIkinci, fontSize: 11, lineHeight: 16, marginBottom: 10 },
+  uyariText: { color: renk.uyari, fontSize: 13, lineHeight: 19 },
+  bolum:     { color: renk.metinSolgun, fontSize: 12, fontWeight: '700', letterSpacing: 2, marginTop: 10, marginBottom: 8 },
+  bolumAlt:  { color: renk.metinIkinci, fontSize: 13, lineHeight: 19, marginBottom: 10 },
   satir:     { flexDirection: 'row', alignItems: 'center', backgroundColor: renk.yuzey, borderRadius: 10, borderWidth: 1, borderColor: renk.cizgi, paddingHorizontal: 14, paddingVertical: 13, marginBottom: 8 },
   ikon:      { marginRight: 12 },
   satirText: { color: renk.metin, fontSize: 13, fontWeight: '600', flex: 1 },
@@ -192,5 +192,5 @@ const s = StyleSheet.create({
   btnText:   { fontSize: 12, fontWeight: '800' },
   kapaliIkon:{ marginBottom: 12 },
   kapaliText:{ color: renk.metinIkinci, fontSize: 12, lineHeight: 18, textAlign: 'center' },
-  dipnot:    { color: renk.metinSolgun, fontSize: 10, textAlign: 'center', marginTop: 12 },
+  dipnot:    { color: renk.metinSolgun, fontSize: 12, textAlign: 'center', marginTop: 12 },
 });

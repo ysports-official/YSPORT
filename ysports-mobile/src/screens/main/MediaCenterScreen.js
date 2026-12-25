@@ -9,9 +9,13 @@ import { renk as tema } from '../../theme';
 import { pickVideo, uploadVideo, watchVideos } from '../../services/VideoService';
 import { gonderiBildir, gonderileriIzle } from '../../services/SocialService';
 import { PLATFORM_ADI } from '../../services/sosyalRules';
+import { MIN_DURATION } from '../../services/videoRules';
+import PanelBaslik from '../../components/PanelBaslik';
+
+const AYLIK_VIDEO = 2;   // sporcu sözleşmesindeki aylık sayı (SporcuDashboardScreen ile aynı)
 
 const fmtDuration = sec =>
-  sec == null ? '—' : `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+  `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
 
 const fmtDate = ts => {
   const d = ts?.toDate?.();
@@ -83,45 +87,37 @@ export default function MediaCenterScreen({ navigation, route }) {
     <SafeAreaView style={s.safe}>
       <StatusBar barStyle="light-content" backgroundColor={tema.zemin} />
 
-      {/* Header */}
-      <View style={s.topbar}>
-        <TouchableOpacity onPress={() => navigation.goBack()} style={s.backBtn}>
-          <Text style={s.backText}>‹</Text>
-        </TouchableOpacity>
-        <Text style={s.title}>Medya Merkezi</Text>
-        <View style={{ width: 36 }} />
-      </View>
+      <PanelBaslik baslik="Medya Merkezi" navigation={navigation} />
 
       <ScrollView contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
 
-        {/* Yükleme kuralları — AI analizi henüz yok, sahte sonuç gösterilmiyor */}
-        <View style={s.scanWidget}>
-          <Text style={s.scanLabel}><I name="clipboard-text-outline" size={14} color={tema.mor} /> Taahhüt Videosu Kuralları</Text>
-          <Text style={s.scanIdle}>
-            En az 15 saniye · en fazla 200 MB · yüklenen videolar incelemeden sonra onaylanır.
-          </Text>
+        <View style={s.kart}>
+          <Text style={s.kartBaslik}>Yeni video</Text>
+          <Text style={s.metin}>Her ay en az {AYLIK_VIDEO} video yükle. Videon incelendikten sonra yayına girer.</Text>
+          <View style={s.kurallar}>
+            {[['clock-outline', `En az ${MIN_DURATION} saniye`], ['file-outline', 'En fazla 200 MB']].map(([ikon, t]) => (
+              <View key={t} style={s.kural}>
+                <I name={ikon} size={16} color={tema.metinIkinci} />
+                <Text style={s.kuralYazi}>{t}</Text>
+              </View>
+            ))}
+          </View>
+          {progress !== null && (
+            <View style={s.cubuk}><View style={[s.cubukDolu, { width: `${progress}%` }]} /></View>
+          )}
+          <TouchableOpacity
+            style={[s.uploadBtn, progress !== null && { opacity: 0.6 }]}
+            disabled={progress !== null}
+            onPress={handleUpload}
+          >
+            <Text style={s.uploadBtnText}>{progress !== null ? `Yükleniyor, %${progress}` : 'Video seç ve yükle'}</Text>
+          </TouchableOpacity>
         </View>
 
-        {/* Upload Button */}
-        <TouchableOpacity
-          style={[s.uploadBtn, progress !== null && { opacity: 0.6 }]}
-          disabled={progress !== null}
-          onPress={handleUpload}
-        >
-          <Text style={s.uploadBtnText}>
-            {progress !== null ? `Yükleniyor… %${progress}` : '+ Yeni Taahhüt Videosu Yükle'}
-          </Text>
-        </TouchableOpacity>
-
-        <Text style={s.uploadHint}>
-          Aylık en az <Text style={{ color: tema.mor, fontWeight: '700' }}>2 video</Text> yükümlülüğünüz var
-        </Text>
-
-        {/* Video Archive */}
         <Text style={s.sectionTitle}>Videoların</Text>
         {loading && <ActivityIndicator color={tema.vurgu} style={{ marginVertical: 20 }} />}
         {!loading && videos.length === 0 && (
-          <Text style={s.emptyText}>Henüz video yüklemedin. İlk taahhüt videonu yükle.</Text>
+          <Text style={s.emptyText}>Henüz video yok. Yüklediğin videolar burada durur.</Text>
         )}
         {videos.map(v => (
           // 4 Eyl 2026: bu kart TIKLANABİLİR GÖRÜNÜP hiçbir şey yapmıyordu
@@ -147,16 +143,16 @@ export default function MediaCenterScreen({ navigation, route }) {
             }}
           >
             <View style={s.videoThumb}>
-              <I name="movie-open" size={40} color={tema.metinIkinci} />
-              <Text style={s.videoDuration}>{fmtDuration(v.durationSec)}</Text>
+              <I name="play-circle" size={52} color={tema.metinIkinci} />
+              {v.durationSec != null && <Text style={s.videoDuration}>{fmtDuration(v.durationSec)}</Text>}
               <View style={[s.approvedBadge, v.reviewStatus !== 'approved' && s.pendingBadge]}>
                 <Text style={s.approvedText}>
-                  {v.reviewStatus === 'approved' ? 'ONAYLANDI' : 'İNCELEMEDE'}
+                  {v.reviewStatus === 'approved' ? 'Onaylandı' : 'İnceleniyor'}
                 </Text>
               </View>
               {v.visibility === 'restricted' && (
                 <View style={s.restrictedBadge}>
-                  <Text style={s.approvedText}><I name="lock" size={10} color={tema.metin} /> GİZLİ</Text>
+                  <Text style={s.approvedText}><I name="lock" size={10} color={tema.metin} /> Gizli</Text>
                 </View>
               )}
             </View>
@@ -170,22 +166,11 @@ export default function MediaCenterScreen({ navigation, route }) {
         ))}
 
         {/* Sosyal medya gönderisi bildirme — otomatik tarama YOK, insan inceler */}
-        <View style={s.socialCard}>
-          <View style={s.socialHeader}>
-            <View style={s.socialTitleRow}>
-              <I name="cellphone" size={16} color={tema.metin} style={s.socialIcon} />
-              <Text style={s.socialTitle}>Sosyal Medya Gönderisi Bildir</Text>
-            </View>
-            <View style={s.privacyBadge}>
-              <Text style={s.privacyText}>Gizlilik Dostu</Text>
-            </View>
-          </View>
-
-          <Text style={s.socialDesc}>
-            Hesabınızı bağlamanıza gerek yok! Instagram veya TikTok gönderinizde{' '}
-            <Text style={{ color: tema.vurgu, fontWeight: '700' }}>@ysports</Text>{' '}
-            etiketini kullanın, gönderinin açık linkini aşağıya yapıştırın.
-            Gönderiniz bir yetkili tarafından incelenir.
+        <Text style={s.sectionTitle}>Sosyal medya gönderin</Text>
+        <View style={s.kart}>
+          <Text style={s.metin}>
+            Instagram veya TikTok gönderinde <Text style={{ color: tema.metin, fontWeight: '700' }}>@ysports</Text> etiketini
+            kullan, bağlantısını buraya yapıştır. Bir yetkili inceler. Hesabını bağlaman gerekmez.
           </Text>
 
           <View style={s.socialInputRow}>
@@ -217,8 +202,8 @@ export default function MediaCenterScreen({ navigation, route }) {
                 <Text style={[s.socialResultText, { color: renk }]}>
                   {bekliyor  ? 'İnceleniyor'
                    : onaylandi ? 'Onaylandı'
-                   : 'Onaylanmadı — @ysports etiketi bulunamadı'}
-                  {'  ·  '}{PLATFORM_ADI[g.platform] || g.platform}
+                   : 'Onaylanmadı, @ysports etiketi bulunamadı'}
+                  {` (${PLATFORM_ADI[g.platform] || g.platform})`}
                 </Text>
               </View>
             );
@@ -231,55 +216,38 @@ export default function MediaCenterScreen({ navigation, route }) {
 }
 
 const s = StyleSheet.create({
-  safe:            { flex: 1, backgroundColor: tema.zemin },
-  topbar:          { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: tema.cizgi },
-  backBtn:         { width: 36, height: 36, justifyContent: 'center' },
-  backText:        { color: tema.metin, fontSize: 28, lineHeight: 32 },
-  title:           { color: tema.metin, fontSize: 16, fontWeight: '800' },
-  scroll:          { padding: 16, paddingBottom: 40 },
+  safe:          { flex: 1, backgroundColor: tema.zemin },
+  scroll:        { padding: 16, paddingBottom: 40 },
 
-  scanWidget:      { backgroundColor: tema.yuzey, borderRadius: 14, padding: 14, marginBottom: 12, borderWidth: 1, borderColor: tema.cizgi },
-  scanLabel:       { color: tema.mor, fontSize: 12, fontWeight: '700', marginBottom: 8 },
-  scanIdle:        { color: tema.metinSolgun, fontSize: 11 },
-  scanChecks:      { gap: 4 },
-  scanCheckItem:   { color: tema.metinIkinci, fontSize: 11 },
-  scanResult:      { borderRadius: 8, padding: 10, borderWidth: 1, marginTop: 4 },
-  scanResultText:  { fontSize: 13, fontWeight: '800', textAlign: 'center' },
+  kart:          { backgroundColor: tema.yuzey, borderRadius: 20, padding: 18, marginBottom: 28 },
+  kartBaslik:    { color: tema.metin, fontSize: 20, fontWeight: '800', marginBottom: 6 },
+  metin:         { color: tema.metinIkinci, fontSize: 14, lineHeight: 21 },
+  kurallar:      { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 14 },
+  kural:         { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: tema.yuzey2, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 7 },
+  kuralYazi:     { color: tema.metinIkinci, fontSize: 13, fontWeight: '600' },
+  cubuk:         { height: 6, borderRadius: 3, backgroundColor: tema.yuzey2, marginTop: 16, overflow: 'hidden' },
+  cubukDolu:     { height: 6, borderRadius: 3, backgroundColor: tema.vurgu },
+  uploadBtn:     { backgroundColor: tema.vurgu, borderRadius: 14, paddingVertical: 16, alignItems: 'center', marginTop: 16 },
+  uploadBtnText: { color: tema.metin, fontSize: 16, fontWeight: '800' },
 
-  uploadBtn:       { backgroundColor: tema.vurgu, borderRadius: 14, paddingVertical: 16, alignItems: 'center', marginBottom: 8 },
-  uploadBtnText:   { color: tema.metin, fontSize: 14, fontWeight: '800' },
-  uploadHint:      { color: tema.metinSolgun, fontSize: 11, textAlign: 'center', marginBottom: 20 },
+  sectionTitle:  { color: tema.metin, fontSize: 18, fontWeight: '800', marginBottom: 12 },
+  emptyText:     { color: tema.metinSolgun, fontSize: 14, lineHeight: 21, marginBottom: 28 },
+  videoCard:     { backgroundColor: tema.yuzey, borderRadius: 16, marginBottom: 12, overflow: 'hidden' },
+  videoThumb:    { height: 140, backgroundColor: tema.yuzey2, justifyContent: 'center', alignItems: 'center' },
+  videoDuration: { position: 'absolute', bottom: 10, right: 10, backgroundColor: tema.perde, color: tema.metin, fontSize: 12, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8, fontWeight: '700', overflow: 'hidden' },
+  approvedBadge: { position: 'absolute', top: 10, left: 10, backgroundColor: tema.basari, borderRadius: 8, paddingHorizontal: 9, paddingVertical: 4 },
+  pendingBadge:  { backgroundColor: tema.perde },
+  restrictedBadge: { position: 'absolute', top: 10, right: 10, backgroundColor: tema.perde, borderRadius: 8, paddingHorizontal: 9, paddingVertical: 4 },
+  approvedText:  { color: tema.metin, fontSize: 12, fontWeight: '700' },
+  videoInfo:     { padding: 14 },
+  videoTitle:    { color: tema.metin, fontSize: 15, fontWeight: '700' },
+  videoMeta:     { marginTop: 4 },
+  videoDate:     { color: tema.metinSolgun, fontSize: 13 },
 
-  sectionTitle:    { color: tema.metin, fontSize: 16, fontWeight: '800', marginBottom: 10 },
-  videoCard:       { backgroundColor: tema.yuzey, borderRadius: 14, marginBottom: 10, borderWidth: 1, borderColor: tema.cizgi, overflow: 'hidden' },
-  videoThumb:      { height: 110, backgroundColor: tema.zemin, justifyContent: 'center', alignItems: 'center', position: 'relative' },
-  videoDuration:   { position: 'absolute', bottom: 8, right: 8, backgroundColor: 'rgba(0,0,0,0.75)', color: tema.metin, fontSize: 10, paddingHorizontal: 7, paddingVertical: 2, borderRadius: 6, fontWeight: '700' },
-  approvedBadge:   { position: 'absolute', top: 8, left: 8, backgroundColor: 'rgba(0,200,140,0.9)', borderRadius: 6, paddingHorizontal: 8, paddingVertical: 2 },
-  pendingBadge:    { backgroundColor: 'rgba(120,130,160,0.9)' },
-  restrictedBadge: { position: 'absolute', top: 8, right: 8, backgroundColor: 'rgba(232,69,69,0.9)', borderRadius: 6, paddingHorizontal: 8, paddingVertical: 2 },
-  approvedText:    { color: tema.metin, fontSize: 9, fontWeight: '700' },
-  emptyText:       { color: tema.metinSolgun, fontSize: 12, textAlign: 'center', marginVertical: 20 },
-  videoInfo:       { padding: 12 },
-  videoTitle:      { color: tema.metin, fontSize: 12, fontWeight: '700' },
-  videoMeta:       { flexDirection: 'row', gap: 12, marginTop: 4 },
-  videoDate:       { color: tema.metinSolgun, fontSize: 10 },
-  videoViews:      { color: tema.metinSolgun, fontSize: 10 },
-
-  socialCard:      { backgroundColor: tema.yuzey, borderRadius: 14, padding: 14, borderWidth: 1, borderColor: tema.cizgi, marginTop: 6 },
-  socialHeader:    { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 },
-  socialTitleRow:  { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  socialIcon:      { marginRight: 6 },
-  socialTitle:     { color: tema.metin, fontSize: 12, fontWeight: '700' },
-  privacyBadge:    { backgroundColor: tema.vurguSis, paddingHorizontal: 7, paddingVertical: 2, borderRadius: 6 },
-  privacyText:     { color: tema.vurgu, fontSize: 9, fontWeight: '700' },
-  socialDesc:      { color: tema.metinIkinci, fontSize: 10, lineHeight: 14, marginBottom: 10 },
-  socialInputRow:  { flexDirection: 'row', gap: 8, marginBottom: 8 },
-  socialInput:     { flex: 1, backgroundColor: tema.zemin, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 10, color: tema.metin, fontSize: 11, borderWidth: 1, borderColor: tema.cizgi },
-  socialBtn:       { backgroundColor: tema.vurgu, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 10, justifyContent: 'center' },
-  socialBtnText:   { color: tema.metin, fontSize: 11, fontWeight: '700' },
-  socialStatus:    { backgroundColor: 'rgba(0,0,0,0.2)', borderRadius: 10, padding: 10, borderWidth: 1, borderColor: 'rgba(255,255,255,0.03)' },
-  socialStatusText:{ color: tema.vurgu, fontSize: 10, fontWeight: '700', marginBottom: 4 },
-  socialCheck:     { color: tema.metinSolgun, fontSize: 9, lineHeight: 14 },
-  socialResult:    { borderRadius: 8, padding: 10, borderWidth: 1, marginTop: 4 },
-  socialResultText:{ fontSize: 12, fontWeight: '800', textAlign: 'center' },
+  socialInputRow: { flexDirection: 'row', gap: 8, marginTop: 14 },
+  socialInput:   { flex: 1, backgroundColor: tema.yuzey2, borderRadius: 12, paddingHorizontal: 14, paddingVertical: 12, color: tema.metin, fontSize: 14 },
+  socialBtn:     { backgroundColor: tema.vurgu, borderRadius: 12, paddingHorizontal: 18, justifyContent: 'center' },
+  socialBtnText: { color: tema.metin, fontSize: 14, fontWeight: '700' },
+  socialResult:  { borderRadius: 12, padding: 12, borderWidth: 1, marginTop: 10 },
+  socialResultText: { fontSize: 13, fontWeight: '700' },
 });

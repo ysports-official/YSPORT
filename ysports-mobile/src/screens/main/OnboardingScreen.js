@@ -170,9 +170,9 @@ const s = StyleSheet.create({
   hero:           { alignItems: 'center', paddingVertical: 24 },
   heroEmoji:      { marginBottom: 12 },
   heroTitle:      { color: renk.metin, fontSize: 22, fontWeight: '800', marginBottom: 6 },
-  heroSub:        { color: renk.metinIkinci, fontSize: 11, textAlign: 'center', lineHeight: 16, paddingHorizontal: 16 },
+  heroSub:        { color: renk.metinIkinci, fontSize: 13, textAlign: 'center', lineHeight: 19, paddingHorizontal: 16 },
 
-  fieldLabel:     { color: renk.metinIkinci, fontSize: 10, fontWeight: '700', textTransform: 'uppercase', marginBottom: 8 },
+  fieldLabel:     { color: renk.metinIkinci, fontSize: 12, fontWeight: '700', textTransform: 'uppercase', marginBottom: 8 },
 
   picker:         { backgroundColor: renk.yuzey, borderRadius: 14, padding: 14, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', borderWidth: 1, borderColor: renk.cizgi, marginBottom: 2 },
   pickerText:     { color: renk.metin, fontSize: 14 },
@@ -186,10 +186,10 @@ const s = StyleSheet.create({
   dynamicSection: { backgroundColor: 'rgba(255,255,255,0.02)', borderRadius: 16, padding: 16, borderWidth: 1, borderColor: renk.cizgi, marginTop: 12 },
   dynamicHeader:  { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 16 },
   dividerLine:    { flex: 1, height: 1, backgroundColor: renk.yuzey2 },
-  dynamicTitle:   { color: renk.vurgu, fontSize: 10, fontWeight: '800', letterSpacing: 1 },
+  dynamicTitle:   { color: renk.vurgu, fontSize: 12, fontWeight: '800', letterSpacing: 1 },
 
   fieldWrap:      {},
-  fieldLabel2:    { color: renk.metinIkinci, fontSize: 10, fontWeight: '700', textTransform: 'uppercase', marginBottom: 6 },
+  fieldLabel2:    { color: renk.metinIkinci, fontSize: 12, fontWeight: '700', textTransform: 'uppercase', marginBottom: 6 },
   input:          { backgroundColor: renk.zemin, borderRadius: 12, padding: 14, color: renk.metin, fontSize: 13, borderWidth: 1, borderColor: renk.cizgi },
 
   submitBtn:      { backgroundColor: renk.vurgu, borderRadius: 14, paddingVertical: 16, alignItems: 'center', marginTop: 24 },

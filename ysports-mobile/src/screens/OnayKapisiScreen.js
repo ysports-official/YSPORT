@@ -6,6 +6,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons as I } from '@expo/vector-icons';
 import { renk } from '../theme';
+import Ikon from '../theme/Ikon';
 import { eksikOnaylar, onaylariKaydet } from '../services/ConsentService';
 import { gerekenBelgeler, RIZALAR, BELGELER } from '../data/legalTexts';
 import MarkdownMetin from '../components/MarkdownMetin';
@@ -156,7 +157,7 @@ export default function OnayKapisiScreen({ uid, rol, onTamamlandi }) {
               activeOpacity={0.7}
               onPress={() => setRizalar(p => ({ ...p, [r.anahtar]: !p[r.anahtar] }))}
             >
-              <View style={s.kutuSatir}>
+              <View style={[s.kutuSatir, { paddingTop: 14, alignItems: 'flex-start' }]}>
                 <View style={[s.kutu, secili && s.kutuDolu]}>
                   {secili && <I name="check" size={16} color={renk.metin} />}
                 </View>
@@ -189,8 +190,8 @@ export default function OnayKapisiScreen({ uid, rol, onTamamlandi }) {
       <Modal visible={!!acik} animationType="slide" onRequestClose={() => setAcik(null)}>
         <SafeAreaView style={s.safe}>
           <View style={s.modalUst}>
-            <TouchableOpacity onPress={() => setAcik(null)} style={{ width: 40 }}>
-              <Text style={s.kapat}>‹</Text>
+            <TouchableOpacity onPress={() => setAcik(null)} style={{ width: 40 }} accessibilityLabel="Geri">
+              <Ikon ad="geriDon" boyut={28} renkli={renk.metin} />
             </TouchableOpacity>
             <Text style={s.modalBaslik} numberOfLines={1}>{acik?.baslik}</Text>
             <View style={{ width: 40 }} />
@@ -226,7 +227,7 @@ const s = StyleSheet.create({
   kart:       { backgroundColor: C.card, borderRadius: 14, borderWidth: 1, borderColor: C.bdr, marginBottom: 12, overflow: 'hidden' },
   kartUst:    { flexDirection: 'row', alignItems: 'center', padding: 14 },
   kartBaslik: { color: C.text, fontSize: 13, fontWeight: '700' },
-  kartSurum:  { color: C.dim, fontSize: 10, marginTop: 3 },
+  kartSurum:  { color: C.dim, fontSize: 12, marginTop: 3 },
   ok:         { color: C.dim, fontSize: 24 },
 
   kutuSatir:  { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, paddingBottom: 14 },
@@ -238,14 +239,13 @@ const s = StyleSheet.create({
   devamText:  { color: renk.metin, fontSize: 14, fontWeight: '800' },
   rizaBaslikKutu:{ marginTop: 26, marginBottom: 10 },
   rizaBaslik:  { color: C.text, fontSize: 15, fontWeight: '800' },
-  rizaAlt:     { color: C.text2, fontSize: 11, lineHeight: 16, marginTop: 4 },
-  rizaOku:     { color: C.accent, fontSize: 11, fontWeight: '700', marginTop: 8 },
-  rizaAciklama:{ color: C.text2, fontSize: 11, lineHeight: 16, marginTop: 3 },
-  rizaSonuc:   { color: C.dim, fontSize: 10, lineHeight: 14, marginTop: 5, fontStyle: 'italic' },
-  dipnot:     { color: C.dim, fontSize: 10, lineHeight: 15, textAlign: 'center', marginTop: 16 },
+  rizaAlt:     { color: C.text2, fontSize: 13, lineHeight: 19, marginTop: 4 },
+  rizaOku:     { color: C.accent, fontSize: 12, fontWeight: '700', marginTop: 8 },
+  rizaAciklama:{ color: C.text2, fontSize: 13, lineHeight: 19, marginTop: 3 },
+  rizaSonuc:   { color: C.dim, fontSize: 13, lineHeight: 19, marginTop: 5, fontStyle: 'italic' },
+  dipnot:     { color: C.dim, fontSize: 13, lineHeight: 19, textAlign: 'center', marginTop: 16 },
 
   modalUst:   { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 12, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: C.bdr },
-  kapat:      { color: C.text, fontSize: 30, lineHeight: 34 },
   modalBaslik:{ color: C.text, fontSize: 13, fontWeight: '700', flex: 1, textAlign: 'center' },
   modalGovde: { padding: 18, paddingBottom: 30 },
   metin:      { color: C.text2, fontSize: 12, lineHeight: 20 },

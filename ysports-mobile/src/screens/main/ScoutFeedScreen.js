@@ -657,7 +657,7 @@ const s = StyleSheet.create({
   // Progress
   progressOuter: { height: 3, backgroundColor: C.dim, marginHorizontal: 20, borderRadius: 2 },
   progressInner: { height: 3, backgroundColor: C.white, borderRadius: 2 },
-  progressLabel: { color: C.text2, fontSize: 11, textAlign: 'center', marginTop: 4, marginBottom: 8 },
+  progressLabel: { color: C.text2, fontSize: 12, textAlign: 'center', marginTop: 4, marginBottom: 8 },
 
   // Stack area
   stackArea: { flex: 1, alignItems: 'center', justifyContent: 'center' },

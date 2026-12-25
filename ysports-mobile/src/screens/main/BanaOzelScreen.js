@@ -280,5 +280,5 @@ const st = StyleSheet.create({
   alt: { color: renk.metinIkinci, fontSize: 13, marginTop: 2 },
   not: { color: renk.uyari, fontSize: 13, lineHeight: 19, paddingHorizontal: 20, paddingBottom: 8 },
   ara: { backgroundColor: renk.yuzey2, color: renk.metin, borderRadius: 12, marginHorizontal: 20, marginBottom: 8, paddingHorizontal: 14, paddingVertical: 10, fontSize: 15 },
-  surum: { color: renk.metinSolgun, fontSize: 11, textAlign: 'center', marginTop: 20 },
+  surum: { color: renk.metinSolgun, fontSize: 12, textAlign: 'center', marginTop: 20 },
 });

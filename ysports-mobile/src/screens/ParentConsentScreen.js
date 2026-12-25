@@ -16,6 +16,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons as I } from '@expo/vector-icons';
 import { renk } from '../theme';
+import Ikon from '../theme/Ikon';
 import { authErrorMessage } from '../services/AuthService';
 import { hazirMi as googleHazirMi } from '../services/GoogleAuth';
 import {
@@ -118,13 +119,13 @@ export default function ParentConsentScreen({ navigation }) {
         <ScrollView contentContainerStyle={s.scroll} keyboardShouldPersistTaps="handled">
 
           <TouchableOpacity style={s.backBtn} onPress={geri} accessibilityLabel="Geri">
-            <Text style={s.backArrow}>‹</Text>
+            <Ikon ad="geriDon" boyut={28} renkli={renk.metin} />
           </TouchableOpacity>
 
           <Text style={s.title}>Veli Onayı</Text>
           <Text style={s.sub}>
             18 yaşından küçük sporcuların Y SPORTS'u kullanabilmesi için yasal temsilcisinin
-            onayı gerekir. Bu onayı istediğiniz zaman geri alabilirsiniz.
+            onayı gerekir. Onayı ilk 24 saat bu ekrandan, sonrasında bize yazarak geri alabilirsiniz.
           </Text>
 
           {!oturum && (
@@ -192,7 +193,7 @@ export default function ParentConsentScreen({ navigation }) {
           <Text style={s.cocukAd}>{secili.athleteName}</Text>
           <Text style={s.sub}>{secili.athleteEmail}, doğum tarihi {String(secili.birthDate || '').split('-').reverse().join('.')}</Text>
 
-          <Text style={s.section}>SİZİN BİLGİLERİNİZ</Text>
+          <Text style={s.section}>Sizin bilgileriniz</Text>
           <Field label="Ad Soyad *">
             <TextInput style={s.inp} placeholder="Adınız Soyadınız" placeholderTextColor={renk.metinSolgun}
               value={parentName} onChangeText={setParentName} editable={!busy} />
@@ -204,7 +205,7 @@ export default function ParentConsentScreen({ navigation }) {
           </Field>
 
           {/* ── İzinler ── */}
-          <Text style={s.section}>VERDİĞİNİZ İZİNLER</Text>
+          <Text style={s.section}>Verdiğiniz izinler</Text>
           <Text style={s.hint}>
             İzinler ayrı ayrı verilir. İşaretlemediğiniz izin verilmemiş sayılır. Zorunlu
             olanlar dışındakileri vermemeniz çocuğunuzun uygulamayı kullanmasını engellemez.
@@ -293,15 +294,14 @@ const s = StyleSheet.create({
   scroll: { padding: 20, paddingBottom: 48 },
 
   backBtn:   { width: 40, height: 40, justifyContent: 'center', marginBottom: 10 },
-  backArrow: { color: renk.metin, fontSize: 32, fontWeight: '300' },
 
   title: { color: renk.metin, fontSize: 26, fontWeight: '900', marginBottom: 8 },
   sub:   { color: renk.metinIkinci, fontSize: 13, lineHeight: 20, marginBottom: 22 },
 
-  section: { color: renk.metinSolgun, fontSize: 11, fontWeight: '800', letterSpacing: 1, marginTop: 20, marginBottom: 10 },
+  section: { color: renk.metin, fontSize: 18, fontWeight: '800', marginTop: 20, marginBottom: 10 },
   label:   { color: renk.metinIkinci, fontSize: 12, fontWeight: '600' },
   inp:     { backgroundColor: renk.yuzey, borderRadius: 12, paddingHorizontal: 16, paddingVertical: 14, color: renk.metin, fontSize: 15, borderWidth: 1, borderColor: renk.cizgi },
-  hint:    { color: renk.metinSolgun, fontSize: 11.5, lineHeight: 17, marginBottom: 8 },
+  hint:    { color: renk.metinSolgun, fontSize: 13, lineHeight: 19, marginBottom: 8 },
 
   checkRow:  { flexDirection: 'row', alignItems: 'flex-start', gap: 12, paddingVertical: 10 },
   box:       { width: 22, height: 22, borderRadius: 6, borderWidth: 1.5, borderColor: renk.cizgi, backgroundColor: renk.yuzey, alignItems: 'center', justifyContent: 'center', marginTop: 1 },
@@ -310,7 +310,7 @@ const s = StyleSheet.create({
   checkText: { color: renk.metinIkinci, fontSize: 13, flex: 1, lineHeight: 19 },
 
   warnBox:  { backgroundColor: renk.uyariSis, borderRadius: 12, padding: 12, borderWidth: 1, borderColor: renk.uyariSis, marginTop: 8 },
-  warnText: { color: renk.uyari, fontSize: 11.5, lineHeight: 17, marginTop: 4 },
+  warnText: { color: renk.uyari, fontSize: 13, lineHeight: 19, marginTop: 4 },
 
   promise:      { backgroundColor: renk.basariSis, borderRadius: 12, padding: 14, borderWidth: 1, borderColor: renk.basariSis, gap: 5, marginTop: 20 },
   promiseTitle: { color: renk.basari, fontSize: 13, fontWeight: '800', marginBottom: 4 },

@@ -12,6 +12,7 @@ import { RIZALAR, SOZLESMELER } from '../../data/legalTexts';
 import { engellenenleriOku, engelKaldir } from '../../services/ModerasyonService';
 import { fotografSec, fotografYukle, fotografKaldir } from '../../services/FotografService';
 import { renk } from '../../theme';
+import Ikon from '../../theme/Ikon';
 import { MaterialCommunityIcons as I } from '@expo/vector-icons';
 
 export default function ProfileSettingsScreen({ navigation, route }) {
@@ -184,8 +185,8 @@ export default function ProfileSettingsScreen({ navigation, route }) {
 
       {/* Header */}
       <View style={s.topbar}>
-        <TouchableOpacity onPress={() => navigation.goBack()} style={s.backBtn}>
-          <Text style={s.backText}>‹</Text>
+        <TouchableOpacity onPress={() => navigation.goBack()} style={s.backBtn} accessibilityLabel="Geri">
+          <Ikon ad="geriDon" boyut={28} renkli={renk.metin} />
         </TouchableOpacity>
         <Text style={s.title}>Ayarlar</Text>
         <View style={{ width: 36 }} />
@@ -392,7 +393,6 @@ const s = StyleSheet.create({
   center:        { flex: 1, justifyContent: 'center', alignItems: 'center' },
   topbar:        { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: renk.cizgi },
   backBtn:       { width: 36, height: 36, justifyContent: 'center' },
-  backText:      { color: renk.metin, fontSize: 28, lineHeight: 32 },
   title:         { color: renk.metin, fontSize: 16, fontWeight: '800' },
   scroll:        { padding: 16, paddingBottom: 40 },
 

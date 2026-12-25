@@ -341,7 +341,7 @@ const s = StyleSheet.create({
   ringPct:       { color: renk.metin, fontSize: 13, fontWeight: '900' },
 
   badge:         { paddingHorizontal: 8, paddingVertical: 3, borderRadius: 6, borderWidth: 1 },
-  badgeText:     { fontSize: 10, fontWeight: '700' },
+  badgeText:     { fontSize: 11, fontWeight: '700' },
 
   solidBtn:      { backgroundColor: renk.vurgu, borderRadius: 10, paddingVertical: 10, alignItems: 'center' },
   solidBtnText:  { color: renk.metin, fontWeight: '700', fontSize: 15 },

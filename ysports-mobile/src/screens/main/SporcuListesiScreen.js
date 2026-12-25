@@ -19,6 +19,7 @@ import { collection, doc, getDoc, query, where, limit, getDocs } from 'firebase/
 import { auth, db } from '../../services/FirebaseConfig';
 import { KAPSAM, kapsamSuzgeci } from '../../services/kurumKapsami';
 import { renk } from '../../theme';
+import Ikon from '../../theme/Ikon';
 
 const adOf = (v) => v.fullName || [v.ad, v.soyad].filter(Boolean).join(' ') || v.displayName || '';
 const kucuk = (t) => sadelestir(t);
@@ -74,7 +75,7 @@ export default function SporcuListesiScreen({ navigation, route }) {
   return (
     <SafeAreaView style={st.kap} edges={['top']}>
       <View style={st.ust}>
-        <TouchableOpacity onPress={() => navigation.goBack()} hitSlop={12}><Text style={st.geri}>‹</Text></TouchableOpacity>
+        <TouchableOpacity onPress={() => navigation.goBack()} hitSlop={12} style={{ width: 36 }} accessibilityLabel="Geri"><Ikon ad="geriDon" boyut={28} renkli={renk.metin} /></TouchableOpacity>
         <Text style={st.baslik}>{sadeceBekleyen ? 'Onay bekleyen sporcular' : 'Sporcu listesi'}</Text>
         <Text style={st.sayi}>{liste ? gorunen.length : ''}</Text>
       </View>
@@ -115,7 +116,6 @@ export default function SporcuListesiScreen({ navigation, route }) {
 const st = StyleSheet.create({
   kap: { flex: 1, backgroundColor: renk.zemin },
   ust: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 8 },
-  geri: { color: renk.metin, fontSize: 30, width: 36 },
   baslik: { flex: 1, color: renk.metin, fontSize: 18, fontWeight: '800' },
   sayi: { color: renk.metinIkinci, fontWeight: '700' },
   ara: { marginHorizontal: 16, marginBottom: 8, backgroundColor: renk.yuzey, color: renk.metin, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 10 },
@@ -127,6 +127,6 @@ const st = StyleSheet.create({
   ad: { color: renk.metin, fontSize: 15, fontWeight: '700' },
   alt: { color: renk.metinIkinci, fontSize: 13, marginTop: 2 },
   etiketler: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 6 },
-  etiket: { color: renk.metinIkinci, fontSize: 11, backgroundColor: renk.yuzey, borderRadius: 6, paddingHorizontal: 6, paddingVertical: 2, overflow: 'hidden' },
+  etiket: { color: renk.metinIkinci, fontSize: 12, backgroundColor: renk.yuzey, borderRadius: 6, paddingHorizontal: 6, paddingVertical: 2, overflow: 'hidden' },
   etiketUyari: { color: renk.uyari, backgroundColor: renk.uyariSis },
 });

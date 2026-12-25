@@ -37,6 +37,14 @@ assert.ok(toplam <= TAVAN,
   + 'Ekran dosyalarında çıplak renk yazma — src/theme/index.js kullan.\n'
   + 'Yeni bir renk gerçekten gerekiyorsa önce tema dosyasına ekle.');
 
+// ── Okunurluk: 11'den küçük yazı yok (bildirim sayacı hariç) ───────────
+for (const f of jsDosyalari(SRC)) {
+  for (const l of fs.readFileSync(f, 'utf8').split('\n')) {
+    const m = l.match(/fontSize: ?(\d+)/);
+    if (m && +m[1] < 11 && !/zilRozetYazi|liveBadgeText/.test(l)) assert.fail(`${path.basename(f)}: ${m[1]} punto çok küçük → ${l.trim()}`);
+  }
+}
+
 // ── Token bütünlüğü ────────────────────────────────────────────────────
 for (const [ad, deger] of Object.entries(renk)) {
   assert.match(deger, /^#[0-9a-f]{6}([0-9a-f]{2})?$/i, `renk.${ad} geçerli hex değil`);

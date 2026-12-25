@@ -60,7 +60,7 @@ export default function SporcuDetayScreen({ route, navigation }) {
   return (
     <SafeAreaView style={st.kap} edges={['top']}>
       <View style={st.ust}>
-        <TouchableOpacity onPress={() => navigation.goBack()} hitSlop={12}><Text style={st.geri}>‹</Text></TouchableOpacity>
+        <TouchableOpacity onPress={() => navigation.goBack()} hitSlop={12} style={{ width: 36 }} accessibilityLabel="Geri"><Ikon ad="geriDon" boyut={28} renkli={renk.metin} /></TouchableOpacity>
         {p && (
           <TouchableOpacity hitSlop={12} onPress={async () => setKayitli((await kaydetDegistir(id)).includes(id))}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
@@ -145,7 +145,6 @@ export default function SporcuDetayScreen({ route, navigation }) {
 const st = StyleSheet.create({
   kap: { flex: 1, backgroundColor: renk.zemin },
   ust: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 6 },
-  geri: { color: renk.metin, fontSize: 30, width: 40 },
   kaydet: { color: renk.metinIkinci, fontWeight: '700', fontSize: 14 },
   foto: { width: '100%', aspectRatio: 4 / 5, borderRadius: 16, backgroundColor: renk.yuzey },
   bos: { alignItems: 'center', justifyContent: 'center' },
