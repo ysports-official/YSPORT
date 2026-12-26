@@ -4,7 +4,6 @@ import { View, Text, ScrollView, TouchableOpacity, StyleSheet, StatusBar, Alert,
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { collection, query, where, orderBy, limit, getDocs } from 'firebase/firestore';
 import { db } from '../../services/FirebaseConfig';
-import { DESTEK_EPOSTA } from '../../data/iletisim';
 import { piyasaDegeri, bantMetni } from '../../services/piyasaDegeri';
 import { sponsoraGorunurMu, sponsorProfili } from '../../services/sponsorGorunum';
 import { kaydedilenler, kaydetDegistir } from '../../services/sponsorKaydet';
@@ -158,6 +157,8 @@ function GenelPiyasa({ navigation, role, ilkSekme }) {
   const SPORT_COLORS = [renk.vurgu, renk.mor, renk.basari, renk.uyari, renk.hata];
 
   const fetchData = useCallback(async (silent = false) => {
+    // Yalnız paket ekranı: sporcu verisi (puan, değer) hiç çekilmez.
+    if (ilkSekme) { setPackages(PACKAGES); setLoading(false); setRefreshing(false); return; }
     if (!silent) setLoading(true);
     setErr('');
     try {
@@ -199,7 +200,7 @@ function GenelPiyasa({ navigation, role, ilkSekme }) {
       setLoading(false);
       setRefreshing(false);
     }
-  }, []);
+  }, [ilkSekme]);
 
   useEffect(() => { fetchData(); }, [fetchData]);
 
@@ -224,11 +225,22 @@ function GenelPiyasa({ navigation, role, ilkSekme }) {
     <SafeAreaView style={s.safe}>
       <StatusBar barStyle="light-content" backgroundColor={renk.zemin} />
       <View style={s.topbar}>
-        <Text style={s.title}>Piyasa</Text>
-        <View style={s.liveIndicator}>
-          <View style={s.liveDot} />
-          <Text style={s.liveText}>{athletes.length} sporcu</Text>
-        </View>
+        {ilkSekme ? (
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+            <TouchableOpacity onPress={() => navigation.goBack()} hitSlop={12} accessibilityLabel="Geri">
+              <Ikon ad="geriDon" boyut={28} renkli={renk.metin} />
+            </TouchableOpacity>
+            <Text style={s.title}>Sponsorluk paketleri</Text>
+          </View>
+        ) : (
+          <>
+            <Text style={s.title}>Piyasa</Text>
+            <View style={s.liveIndicator}>
+              <View style={s.liveDot} />
+              <Text style={s.liveText}>{athletes.length} sporcu</Text>
+            </View>
+          </>
+        )}
       </View>
 
       {/* Sub Tabs — paket ekranı (ilkSekme) tek sekmeli */}
@@ -283,9 +295,7 @@ function GenelPiyasa({ navigation, role, ilkSekme }) {
                       <Text style={[s.trend, { color: a.trend.startsWith('+') ? renk.basari : renk.hata }]}>
                         {a.trend}
                       </Text>
-                    ) : (
-                      <Text style={[s.trend, { color: renk.metinSolgun }]}>ölçüm yok</Text>
-                    )}
+                    ) : <Text style={[s.trend, { color: renk.metinSolgun }]}>SGD</Text>}
                   </View>
                 </View>
               ))
@@ -293,7 +303,7 @@ function GenelPiyasa({ navigation, role, ilkSekme }) {
           </>
         ) : (
           <>
-            <Text style={s.sectionTitle}>Sponsorluk paketleri</Text>
+            {ilkSekme ? <View style={{ height: 16 }} /> : <Text style={s.sectionTitle}>Sponsorluk paketleri</Text>}
             {packages.length === 0 ? (
               <View style={s.emptyBox}>
                 <Text style={s.emptyText}>Paket bilgisi yükleniyor...</Text>
@@ -405,7 +415,7 @@ const s = StyleSheet.create({
   cip:        { paddingHorizontal: 14, paddingVertical: 7, borderRadius: 16, backgroundColor: renk.yuzey, borderWidth: 1, borderColor: renk.cizgi },
   cipAktif:   { backgroundColor: renk.metin, borderColor: renk.metin },
   cipYazi:    { color: renk.metinIkinci, fontSize: 12, fontWeight: '700' },
-  gKart:      { flex: 1, maxWidth: '50%', backgroundColor: renk.yuzey, borderRadius: 14, overflow: 'hidden', borderWidth: 1, borderColor: renk.cizgi },
+  gKart:      { flex: 1, maxWidth: '48%', backgroundColor: renk.yuzey, borderRadius: 14, overflow: 'hidden', borderWidth: 1, borderColor: renk.cizgi },
   gFoto:      { width: '100%', aspectRatio: 4 / 5, backgroundColor: renk.cizgi },
   gHarf:      { color: renk.metinIkinci, fontSize: 44, fontWeight: '800' },
   gFotoBos:   { alignItems: 'center', justifyContent: 'center' },

@@ -72,6 +72,10 @@ for (const rol of roller) {
 }
 assert.ok(/Tab\.Screen\s+name="BanaOzel"/.test(navigator), 'BanaOzel sekmesi navigatorde kayitli degil');
 
+// Sponsora ölçüm/puan gösteren sekme açılmamalı (Sponsor Aracılık Sözleşmesi m.8.2).
+// Yetenek Avı ve Branşlar puan gösterir; sponsora eklenecekse önce süzgeç gerekir.
+assert.match(navigator, /sponsor:\s*\['Market', 'BanaOzel'\]/, 'sponsorun sekmeleri degisti: puan gosteren ekran acilmis olabilir');
+
 /* ── 2c. Bana Özel satırları kayıtlı ekrana gitmeli ───────────────── */
 // Satırın `ekran`ı BanaOzelStack'te, `sekme`si Tab'da kayıtlı değilse dokununca
 // uygulama hata verir. Kayıt listesi MainScreen'deki BanaOzelStack fonksiyonundan okunur.

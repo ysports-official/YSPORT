@@ -10,7 +10,7 @@
  * doğrulama…) burada gösterilmez — çalışmayan satır güven kaybettirir.
  */
 import React, { useEffect, useState } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, StyleSheet, Alert, Linking, Share, Platform, TextInput } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, StyleSheet, Alert, Share, Platform, TextInput } from 'react-native';
 import * as Updates from 'expo-updates';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect } from '@react-navigation/native';
@@ -19,6 +19,7 @@ import { db, auth } from '../../services/FirebaseConfig';
 import { kaydedilenler } from '../../services/sponsorKaydet';
 import { rolBelgeleri } from '../../services/imzaBelgeleri';
 import { DESTEK_EPOSTA } from '../../data/iletisim';
+import { destegeYaz } from '../../services/destegeYaz';
 import { kartMesaji } from '../../services/odemeKurallari';
 import Ikon from '../../theme/Ikon';
 import { renk } from '../../theme';
@@ -151,14 +152,6 @@ export default function BanaOzelScreen({ navigation, route }) {
       cocuk ? `Veli onayı: ${VELI_DURUMU[profil.consentStatus] || 'bilinmiyor'}` : null,
     ].filter(Boolean).join('\n'), undefined, { cancelable: true });
   };
-
-  // E-posta hesabı kurulu olmayan telefonda mailto, e-posta uygulamasının KURULUM ekranını
-  // açıyordu (Huawei'de görüldü). Kullanıcıya iki yol sunulur: e-posta ya da Paylaş menüsü.
-  const destegeYaz = (konu, govde = '') => Alert.alert(konu, `Adres: ${DESTEK_EPOSTA}`, [
-    { text: 'Vazgeç', style: 'cancel' },
-    { text: 'Başka uygulama', onPress: () => Share.share({ message: `${DESTEK_EPOSTA}\n${konu}\n\n${govde}` }) },
-    { text: 'E-posta', onPress: () => Linking.openURL(`mailto:${DESTEK_EPOSTA}?subject=${encodeURIComponent(konu)}&body=${encodeURIComponent(govde)}`) },
-  ], { cancelable: true });
 
   const hataBildir = () => {
     const govde = [

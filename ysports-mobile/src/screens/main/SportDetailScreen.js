@@ -12,6 +12,7 @@ import { collection, query, where, limit, getDocs } from 'firebase/firestore';
 import { db } from '../../services/FirebaseConfig';
 import { sporBul } from '../../data/sportsCatalog';
 import { KANAL, proListe } from '../../data/macAnalizi';
+import { sponsoraGorunurMu, sponsorProfili } from '../../services/sponsorGorunum';
 
 const CAT_COLORS = {
   Takım: renk.vurgu, Bireysel: renk.basari, Dövüş: renk.hata,
@@ -24,6 +25,8 @@ export default function SportDetailScreen({ route, navigation }) {
   const { sport } = route.params;
   // Yetenek Avı kurum ekranıdır; sporcu ve izleyiciye gösterilmez.
   const kurum = ['kulup', 'federasyon', 'temsilci', 'admin'].includes(route.params.role);
+  // Sponsora ölçüm, puan ve sıra gitmez (Sponsor Aracılık Sözleşmesi m.8.2).
+  const sponsor = route.params.role === 'sponsor';
   // Federasyon bilgisi ÜRETİLMİŞ katalogdan gelir; adres yalnızca siteye
   // bağlanıp başlığı doğrulandıysa doludur. Eskiden 49 dal uydurma bir
   // "Türkiye Spor Federasyonu / gsb.gov.tr / 5000 lisanslı" kaydına düşüyordu.
@@ -42,8 +45,9 @@ export default function SportDetailScreen({ route, navigation }) {
       where('visibility', '==', 'public'),
       limit(10)
     ))
-      .then(snap => setSporcular(
-        snap.docs.map(d => ({ id: d.id, ...d.data() }))
+      .then(snap => setSporcular(sponsor
+        ? snap.docs.filter(d => sponsoraGorunurMu(d.data())).map(d => sponsorProfili(d.id, d.data())).filter(a => a.ad)
+        : snap.docs.map(d => ({ id: d.id, ...d.data() }))
           .filter(a => a.isMinor !== true)
           // SGD SIRASI: yüksekten düşüğe. Puanı olmayanlar EN SONA —
           // "puan yok" ile "puan düşük" karıştırılmasın diye null'ı 0 saymıyoruz.
@@ -55,7 +59,7 @@ export default function SportDetailScreen({ route, navigation }) {
       ))
       .catch(() => {}) // hata sessiz — UI boş gösterir
       .finally(() => setLoading(false));
-  }, [sport.name]);
+  }, [sport.name, sponsor]);
 
   return (
     <SafeAreaView style={s.safe}>
@@ -106,7 +110,7 @@ export default function SportDetailScreen({ route, navigation }) {
 
         {/* Bu Branştaki Sporcular */}
         <View style={s.section}>
-          <Text style={s.sectionTitle}>Bu Branştaki Sporcular · SGD sırasıyla</Text>
+          <Text style={s.sectionTitle}>Bu Branştaki Sporcular{sponsor ? '' : ' · SGD sırasıyla'}</Text>
           {loading ? (
             <ActivityIndicator color={renk.vurgu} style={{ marginTop: 20 }} />
           ) : sporcular.length === 0 ? (
@@ -116,7 +120,7 @@ export default function SportDetailScreen({ route, navigation }) {
           ) : (
             sporcular.map((sp, i) => (
               <View key={sp.id} style={s.sporcuRow}>
-                <Text style={s.sira}>{i + 1}</Text>
+                {!sponsor && <Text style={s.sira}>{i + 1}</Text>}
                 <View style={s.sporcuAvatar}>
                   <MaterialCommunityIcons name={sporIkonu(sport.name, sport.cat)} size={18} color={color} />
                 </View>
@@ -128,7 +132,7 @@ export default function SportDetailScreen({ route, navigation }) {
                       ? ` · ${sp.sgdTestSayisi} ölçüm` : ''}
                   </Text>
                 </View>
-                {typeof sp.sgdScore === 'number' ? (
+                {sponsor ? null : typeof sp.sgdScore === 'number' ? (
                   <View style={s.sgdBadge}>
                     <Text style={s.sgdText}>{sp.sgdScore} SGD</Text>
                   </View>
@@ -157,13 +161,13 @@ export default function SportDetailScreen({ route, navigation }) {
         </View>
 
         {/* Performans girişi — alanlar bu dala göre değişir (sportsCatalog.js) */}
-        <TouchableOpacity
+        {!sponsor && <TouchableOpacity
           style={[s.scoutBtn, s.olcumBtn]}
           onPress={() => navigation.navigate('PerformansGiris', { sporId: sport.id })}
           activeOpacity={0.8}
         >
           <Text style={[s.scoutBtnText, { color: renk.metin }]}>Ölçüm gir</Text>
-        </TouchableOpacity>
+        </TouchableOpacity>}
 
         {/* Yetenek Avı — yalnız kurumlar */}
         {kurum && <TouchableOpacity

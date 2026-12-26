@@ -11,14 +11,14 @@
  * Video oynatıcı native modül istediği için video telefonun oynatıcısında açılır.
  */
 import React, { useEffect, useState } from 'react';
-import { View, Text, Image, ScrollView, TouchableOpacity, StyleSheet, Linking, ActivityIndicator } from 'react-native';
+import { View, Text, Image, ScrollView, TouchableOpacity, StyleSheet, ActivityIndicator } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { doc, getDoc, collection, query, where, limit, getDocs } from 'firebase/firestore';
 import { db } from '../../services/FirebaseConfig';
 import { sponsoraGorunurMu, sponsorProfili } from '../../services/sponsorGorunum';
 import { kaydedilenler, kaydetDegistir } from '../../services/sponsorKaydet';
 import { SOSYAL_AGLAR } from '../../services/kartKurallari';
-import { DESTEK_EPOSTA } from '../../data/iletisim';
+import { destegeYaz, baglantiAc } from '../../services/destegeYaz';
 import Ikon from '../../theme/Ikon';
 import { renk } from '../../theme';
 
@@ -29,9 +29,12 @@ export default function SporcuDetayScreen({ route, navigation }) {
   const [p, setP] = useState(undefined);        // undefined: yükleniyor, null: gösterilemez
   const [videolar, setVideolar] = useState([]);
   const [kayitli, setKayitli] = useState(false);
+  const [hata, setHata] = useState(false);      // okunamadı (internet) — 'gizli profil' ile karışmasın
+  const [deneme, setDeneme] = useState(0);
 
   useEffect(() => {
     (async () => {
+      setHata(false);
       try {
         const snap = await getDoc(doc(db, 'sporcular', id));
         if (!snap.exists() || !sponsoraGorunurMu(snap.data())) { setP(null); return; }
@@ -42,17 +45,18 @@ export default function SporcuDetayScreen({ route, navigation }) {
           .sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0)));
       } catch (e) {
         console.warn('SporcuDetay:', e.message);
+        // Kural reddi = profil artık açık değil; diğerleri bağlantı sorunu.
+        if (e?.code !== 'permission-denied') setHata(true);
         setP((x) => (x === undefined ? null : x));
       }
     })();
     kaydedilenler().then((l) => setKayitli(l.includes(id)));
-  }, [id]);
+  }, [id, deneme]);
 
   const iletisim = (paket) => {
-    const konu = encodeURIComponent(`Sponsorluk talebi — sporcu ${id}${paket ? ' — ' + paket.ad : ''}`);
-    const govde = encodeURIComponent(
+    destegeYaz(
+      `Sponsorluk talebi — sporcu ${id}${paket ? ' — ' + paket.ad : ''}`,
       `Merhaba,\n\n${p.ad} (${p.sporDali || 'branş'} · ${p.sehir || 'il'}) ile sponsorluk için görüşmek istiyorum.\n${paket ? `Paket: ${paket.ad}\n` : ''}\nFirma:\nYetkili:\nTelefon:\n`);
-    Linking.openURL(`mailto:${DESTEK_EPOSTA}?subject=${konu}&body=${govde}`);
   };
 
   if (p === undefined) return <SafeAreaView style={st.kap}><ActivityIndicator color={renk.vurgu} style={{ marginTop: 80 }} /></SafeAreaView>;
@@ -71,7 +75,11 @@ export default function SporcuDetayScreen({ route, navigation }) {
         )}
       </View>
 
-      {p === null ? (
+      {p === null && hata ? (
+        <TouchableOpacity onPress={() => { setP(undefined); setDeneme((n) => n + 1); }} accessibilityRole="button">
+          <Text style={[st.alt, { padding: 24, textAlign: 'center' }]}>Profil yüklenemedi. İnternetini kontrol et, yeniden denemek için dokun.</Text>
+        </TouchableOpacity>
+      ) : p === null ? (
         <Text style={[st.solgun, { padding: 24, textAlign: 'center' }]}>Bu sporcunun profili şu an görüntülenemiyor.</Text>
       ) : (
         <>
@@ -89,7 +97,7 @@ export default function SporcuDetayScreen({ route, navigation }) {
 
             <Text style={st.bolum}>Tanıtım videoları</Text>
             {videolar.length === 0 ? <Text style={st.solgun}>Henüz herkese açık video yok.</Text> : videolar.map((v, i) => (
-              <TouchableOpacity key={i} style={st.video} onPress={() => Linking.openURL(v.url)}>
+              <TouchableOpacity key={i} style={st.video} onPress={() => baglantiAc(v.url)}>
                 <Ikon ad="video" boyut={22} renkli={renk.metin} />
                 <Text style={[st.alt, { flex: 1 }]} numberOfLines={1}>{v.title || 'Tanıtım videosu'}</Text>
                 <Text style={st.link}>Oynat ›</Text>
@@ -119,7 +127,7 @@ export default function SporcuDetayScreen({ route, navigation }) {
               <>
                 <Text style={st.bolum}>Doğrulanmış sosyal hesaplar</Text>
                 {SOSYAL_AGLAR.filter(({ ag }) => p.sosyal[ag]).map(({ ag, ad, url }) => (
-                  <TouchableOpacity key={ag} style={st.hesap} onPress={() => Linking.openURL(url(p.sosyal[ag]))}>
+                  <TouchableOpacity key={ag} style={st.hesap} onPress={() => baglantiAc(url(p.sosyal[ag]))}>
                     <Text style={st.agAd}>{ad}</Text><Text style={st.alt}>@{p.sosyal[ag]}</Text>
                   </TouchableOpacity>
                 ))}
