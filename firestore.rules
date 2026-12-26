@@ -219,14 +219,16 @@ service cloud.firestore {
       // Yalnızca sporcu rolü sporcu kaydı açabilir ve doğrulanmış alanları
       // kendisi dolduramaz.
       allow create: if isSelf(uid) && rolu(uid) == 'sporcu'
-                    && !request.resource.data.keys().hasAny(dogrulanmisAlanlar())
+                    && !request.resource.data.keys().hasAny(dogrulanmisAlanlar().concat(['kesifOzet']))
                     && sporcuKorunur(uid, {});
       // Kurum yalnız kendi sporcusunun DOĞRULAMA alanlarını yazar; adını, kulübünü,
       // ilini, yaşını, görünürlüğünü değiştiremez.
+      // KEŞİF (26 Ara 2026): kesifOzet (en iyi sprint/CMJ) kulüp aramasında görünür. Onu yalnız sunucu
+      // (functions → kesifOzetGuncelle) yazar: ne sporcu ne kurum; yoksa sporcu kendini hızlı gösterirdi.
       allow update: if isAdmin() ||
                     (kapsamda(resource.data) && request.resource.data.diff(resource.data).affectedKeys()
                         .hasOnly(dogrulanmisAlanlar().concat(['kocTarih', 'updatedAt']))) ||
-                    (isSelf(uid) && !request.resource.data.diff(resource.data).affectedKeys().hasAny(dogrulanmisAlanlar())
+                    (isSelf(uid) && !request.resource.data.diff(resource.data).affectedKeys().hasAny(dogrulanmisAlanlar().concat(['kesifOzet']))
                      && sporcuKorunur(uid, resource.data));
       allow delete: if isSelf(uid);
 
@@ -610,6 +612,25 @@ service cloud.firestore {
             && (request.resource.data.durum == 'red'
                 || (request.resource.data.durum == 'kabul' && yetiskin(request.auth.uid))));
       allow delete: if teklifSahibi(resource.data) && resource.data.get('durum', '') != 'kabul';
+    }
+
+    // ─── OTOMASYON AJANLARI (26 Ara 2026) ──────────────────────────────
+    // Öneriyi yalnız sunucu yazar (functions → ajanlarGunluk). Yönetici yalnız KARAR verir:
+    // içerik değiştirilemez, karar bir kez verilir. Para/sözleşme işi hiçbir öneride kendiliğinden yürümez.
+    match /ajanOnerileri/{id} {
+      allow read:   if isAdmin();
+      allow update: if isAdmin() && resource.data.durum == 'bekliyor'
+                    && request.resource.data.durum in ['onaylandi', 'reddedildi']
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['durum', 'yoneticiNotu', 'kararTarihi']);
+      allow create, delete: if false;
+    }
+    // Destek sorusu: kişi yalnız kendi adına yazar ve kendi sorusunu okur; cevabı sunucu yazar.
+    match /destekSorulari/{id} {
+      allow create: if isAuth() && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.keys().hasOnly(['uid', 'soru', 'createdAt'])
+                    && request.resource.data.soru is string && request.resource.data.soru.size() <= 2000;
+      allow read:   if isAuth() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow update, delete: if false;
     }
 
     // ─── VARSAYILAN: her şey kapalı ─────────────────────────────────────

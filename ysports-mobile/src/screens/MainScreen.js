@@ -58,6 +58,8 @@ function HomeStack({ route }) {
       <Stack.Screen name="MacAnalizi" getComponent={() => require('./main/MacAnaliziScreen').default} />
       <Stack.Screen name="SahaTesti" getComponent={() => require('./main/SahaTestiScreen').default} />
       <Stack.Screen name="HizliKayit" getComponent={() => require('./main/HizliKayitScreen').default} />
+      <Stack.Screen name="SporcuAra" getComponent={() => require('./main/SporcuAraScreen').default} />
+      <Stack.Screen name="AjanOnay" getComponent={() => require('./main/AjanOnayScreen').default} />
       <Stack.Screen name="SporcuDashboard" component={SporcuDashboardScreen} />
       <Stack.Screen name="ProfileSettings" component={ProfileSettingsScreen} />
       <Stack.Screen name="ContractView"    component={ContractScreen}        />

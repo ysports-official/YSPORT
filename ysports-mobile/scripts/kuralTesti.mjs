@@ -315,6 +315,33 @@ await dene('fotoğraf kaldırılır', true, () => setDoc(D('n1', 'sporcular/n1')
 const G = (url) => () => setDoc(D('n1', 'sporcular/n1/sosyalGonderiler/' + url.length), { url, platform: 'x', reviewStatus: 'pending' });
 await dene('Instagram gönderisi bildirilir', true, G('https://www.instagram.com/p/abc'));
 await dene('yöneticiye sahte bağlantı gönderilemez', false, G('https://instagram.com.kotu.example/p'));
+// ─── KEŞİF (26 Ara 2026) ───
+await dene('sporcu kesif özetini yazamaz (kendini hızlı gösteremez)', false, () => setDoc(D('n1', 'sporcular/n1'), { kesifOzet: { sprint_10: { deger: 1.2, onayli: true } } }, m));
+await dene('kulüp sporcusunun kesif özetini yazamaz', false, () => updateDoc(D('kA', 'sporcular/s1'), { kesifOzet: { cmj: { deger: 80 } } }));
+await dene('kulüp arama kriterini kaydeder', true, () => setDoc(D('kA', 'kulupler/kA/kesif/kriter'), { brans: 'Futbol', esik: { sprint_10: 1.9 } }));
+await dene('kulüp kendi haftalık listesini okur', true, () => getDoc(D('kA', 'kulupler/kA/kesif/haftalik')));
+await dene('başka kulüp listeyi okuyamaz', false, () => getDoc(D('kB', 'kulupler/kA/kesif/kriter')));
+await dene('kulüp açık futbolcuları arar', true, () => getDocs(query(collection(kim('kA'), 'sporcular'), where('visibility', '==', 'public'), where('sporDali', '==', 'Futbol'), limit(100))));
+await dene('kulüp süzgeçsiz arayamaz (gizli/çocuk profil sızmaz)', false, () => getDocs(query(collection(kim('kA'), 'sporcular'), where('sporDali', '==', 'Futbol'), limit(100))));
+// ─── AJANLAR ───
+await kur('ajanOnerileri/o1', { ajan: 'destek', baslik: 'x', metin: 'y', veri: { taslak: 't' }, durum: 'bekliyor' });
+await kur('ajanOnerileri/o2', { ajan: 'muhasebe', baslik: 'x', metin: 'y', veri: {}, durum: 'bekliyor' });
+await dene('üye ajan önerilerini okuyamaz', false, () => getDoc(D('z', 'ajanOnerileri/o1')));
+await dene('kulüp ajan önerisini onaylayamaz', false, () => updateDoc(D('kA', 'ajanOnerileri/o1'), { durum: 'onaylandi' }));
+await dene('yönetici öneri yazamaz (yalnız sunucu)', false, () => setDoc(D('ad', 'ajanOnerileri/o3'), { durum: 'onaylandi' }));
+await dene('yönetici öneri içeriğini değiştiremez', false, () => updateDoc(D('ad', 'ajanOnerileri/o1'), { durum: 'onaylandi', veri: { taslak: 'başka' } }));
+await dene('yönetici geçersiz durum yazamaz', false, () => updateDoc(D('ad', 'ajanOnerileri/o1'), { durum: 'gonderildi' }));
+await dene('yönetici öneriyi okur', true, () => getDocs(query(collection(kim('ad'), 'ajanOnerileri'), where('durum', '==', 'bekliyor'), limit(100))));
+await dene('yönetici onaylar', true, () => updateDoc(D('ad', 'ajanOnerileri/o1'), { durum: 'onaylandi', yoneticiNotu: 'tamam', kararTarihi: serverTimestamp() }));
+await dene('karar ikinci kez değişmez', false, () => updateDoc(D('ad', 'ajanOnerileri/o1'), { durum: 'reddedildi' }));
+await dene('yönetici reddeder', true, () => updateDoc(D('ad', 'ajanOnerileri/o2'), { durum: 'reddedildi' }));
+await dene('yönetici öneri silemez', false, () => deleteDoc(D('ad', 'ajanOnerileri/o2')));
+await dene('üye destek sorusu yazar', true, () => setDoc(D('z', 'destekSorulari/q1'), { uid: 'z', soru: 'Veli onayı?', createdAt: serverTimestamp() }));
+await dene('başkası adına soru yazılamaz', false, () => setDoc(D('z', 'destekSorulari/q2'), { uid: 'n1', soru: 'x' }));
+await dene('soruya cevap uydurulamaz', false, () => setDoc(D('z', 'destekSorulari/q3'), { uid: 'z', soru: 'x', cevap: 'kendi cevabım' }));
+await dene('üye kendi sorusunu okur', true, () => getDoc(D('z', 'destekSorulari/q1')));
+await dene('başkasının sorusu okunamaz', false, () => getDoc(D('n1', 'destekSorulari/q1')));
+await dene('soru sonradan değiştirilemez', false, () => updateDoc(D('z', 'destekSorulari/q1'), { soru: 'y' }));
 await dene('tanımsız koleksiyon kapalı', false, () => setDoc(D('z', 'baska/x'), { x: 1 }));
 console.log(`${n - kaldi}/${n} geçti`);
 process.exit(kaldi ? 1 : 0);
