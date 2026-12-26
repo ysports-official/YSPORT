@@ -47,6 +47,8 @@ const goster = (calisiyor) => { for (const i of ['kam', 'vid', 'cev']) $(i).clas
 window.addEventListener('error', (e) => bildir({ tur: 'hata', mesaj: e.message || 'betik hatası' }));
 yaz(H.ad, H.cekim);
 
+// Futbol ölçümü (H.futbol): çekim kontrol listesi için ışık ve titreme örnekleri.
+const ortam = { p: [], f: [] }, ortamOzet = () => { const md = (d) => d.length ? [...d].sort((a, b) => a - b)[d.length >> 1] : NaN; return { parlaklik: md(ortam.p), titreme: md(ortam.f) }; };
 let poz = null, kisiler = null, sonKisi = -1e9, onceki = null, yon = 'environment', akis = null, sira = 0, kareler = [], damga = 0, bitisAdres = null;
 async function hazirla() {
   if (poz) return poz;
@@ -71,6 +73,7 @@ function sahneFarki() {
   const p = kg.getImageData(0, 0, 32, 18).data, y = new Float32Array(576);
   for (let i = 0; i < 576; i++) y[i] = (p[4 * i] + p[4 * i + 1] + p[4 * i + 2]) / 3;
   const f = onceki ? y.reduce((a, x, i) => a + Math.abs(x - onceki[i]), 0) / 576 : 0;
+  ortam.p.push(y.reduce((a, x) => a + x, 0) / 576); if (onceki) ortam.f.push(f);
   onceki = y; return f;
 }
 function isle(t) {
@@ -81,7 +84,7 @@ function isle(t) {
   const r = poz.detectForVideo(v, damga), n = r.landmarks[0], w = r.worldLandmarks[0], o = W / Y;
   kareler.push({ t, n: n ? n.map((p) => [p.x * o, p.y, kadrajda(p) ? p.visibility ?? 1 : 0]) : null, w: w ? w.map((p) => [p.x, p.y, p.z]) : null });
   const kare = kareler[kareler.length - 1];
-  if (!akis) kare.f = sahneFarki();
+  if (!akis || H.futbol) kare.f = sahneFarki();
   if (t - sonKisi >= (akis ? 2000 : 1000)) { sonKisi = t; kare.k = kisiler.detect(v).landmarks.map((q) => q.map((p) => [p.x * o, p.y, p.visibility ?? 1])); }
   g.clearRect(0, 0, W, Y);
   if (!n) return;
@@ -90,13 +93,15 @@ function isle(t) {
   for (let i = 11; i < 29; i++) if ((i < 17 || i > 22) && n[i].visibility > .35) { g.beginPath(); g.arc(n[i].x * W, n[i].y * Y, g.lineWidth * 1.1, 0, 7); g.fill(); }
 }
 // Ara sayım bütün çekimi yeniden hesaplar. Dönen değer: bir sonrakine kadar beklenecek ms (sürenin en çok ~%7'si).
-const sayac = () => { const bas = performance.now(), r = analizEt(kareler, H); $('n').textContent = r.sayac; $('nb').textContent = r.gecerli ? (r.sayacBirim === 'sn' ? 'saniye' : r.metrikler[0].ad) : r.sorun ? 'Tek sporcu, kesintisiz çekim gerekli' : 'Harekete başla'; return Math.max(700, 15 * (performance.now() - bas)); };
+const kontrolYaz = () => { const k = FUTBOL.cekimKontrol(kareler.slice(-90), ortamOzet(), H.futbol); $('nb').textContent = k.liste.map((x) => (x.durum === 'yesil' ? 'Tamam: ' : x.durum === 'kirmizi' ? 'Düzelt: ' : 'Bekle: ') + x.ad).join(' · '); return k; };
+const sonucAl = () => H.futbol ? FUTBOL.futbolSonuc(kareler, { ...H, huniler }, ortamOzet()) : analizEt(kareler, H);
+const sayac = () => { if (H.futbol) { kontrolYaz(); return 700; } const bas = performance.now(), r = analizEt(kareler, H); $('n').textContent = r.sayac; $('nb').textContent = r.gecerli ? (r.sayacBirim === 'sn' ? 'saniye' : r.metrikler[0].ad) : r.sorun ? 'Tek sporcu, kesintisiz çekim gerekli' : 'Harekete başla'; return Math.max(700, 15 * (performance.now() - bas)); };
 function bitir(kaynak) {
   sira++;
   if (akis) { akis.getTracks().forEach((x) => x.stop()); akis = null; v.srcObject = null; }
   if (bitisAdres) { v.removeAttribute('src'); v.load(); URL.revokeObjectURL(bitisAdres); bitisAdres = null; }
   g.clearRect(0, 0, c.width, c.height); $('sure').textContent = ''; $('cub').style.display = 'none'; goster(false); yaz(H.ad, H.cekim);
-  const r = analizEt(kareler, H); kareler = []; sonKisi = -1e9; onceki = null;
+  const r = sonucAl(); kareler = []; ortam.p = []; ortam.f = []; sonKisi = -1e9; onceki = null;
   bildir({ tur: 'sonuc', veri: { ...r, kaynak } });
 }
 const hata = (e) => {
@@ -109,12 +114,18 @@ async function kamera() {
   const ben = ++sira;
   try {
     goster(true); $('say').style.display = 'none';
-    akis = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: yon }, width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 30 } } });
+    akis = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: yon }, width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: H.futbol ? 60 : 30 } } });
     v.srcObject = akis; for (const x of [v, c]) x.classList.toggle('ayna', yon === 'user');
     await v.play(); await hazirla();
+    if (H.futbol) {
+      if (H.futbol === 'sprint') { yaz('Kamerayla sprint', 'Sprint videodan ölçülür: huniler videonun ilk karesinde işaretlenir. "Videodan ölç"ü kullan.'); sira++; goster(false); akis.getTracks().forEach((x) => x.stop()); akis = null; return; }
+      kareler = []; ortam.p = []; ortam.f = []; const bas = performance.now(); $('say').style.display = 'block';
+      for (;;) { if (ben !== sira) return; const t = performance.now(); isle(t); const k = kontrolYaz(); if (k.hazir && kareler.length > 60) break; yaz('Çekim kontrolü', k.liste.filter((x) => x.durum !== 'yesil').map((x) => x.ipucu).join(' ') || 'Bekle…'); if (t - bas > 60000) return bitir('canli'); await new Promise((r) => requestAnimationFrame(r)); }
+      yaz('Hazır', 'Şimdi sıçra.'); kareler = kareler.slice(-30);
+    } else
     for (let i = 5; i > 0; i--) { if (ben !== sira) return; yaz(String(i), 'Yerini al, tüm vücudun görünsün'); isle(performance.now()); await new Promise((r) => setTimeout(r, 1000)); }
     if (ben !== sira) return;
-    yaz(); goster(true); kareler = []; sonKisi = -1e9; onceki = null; const t0 = performance.now(); let sonraki = 0, sn = -1, kare = -1;
+    yaz(); goster(true); if (!H.futbol) kareler = []; sonKisi = -1e9; onceki = null; const t0 = performance.now(); let sonraki = 0, sn = -1, kare = -1;
     const dongu = () => {
       if (ben !== sira) return;
       const t = performance.now();
@@ -128,6 +139,18 @@ async function kamera() {
     dongu();
   } catch (e) { if (ben === sira) hata(e); }
 }
+// Sprint ölçeği: ilk karede her huniye bir kez dokunulur (huni yerini motor bilir, zamanı motor bulur).
+let huniler = [];
+async function huniSec(ben) {
+  huniler = []; v.currentTime = 0; await new Promise((r) => { v.onseeked = r; setTimeout(r, 1500); });
+  for (const m of H.huniMetre) {
+    yaz(m + ' m hunisine dokun', 'Huninin dibine, koşu çizgisi üstüne dokun.');
+    const x = await new Promise((r) => { c.onclick = (e) => { const b = c.getBoundingClientRect(), W = v.videoWidth, Y = v.videoHeight, o = Math.min(b.width / W, b.height / Y); r(((e.clientX - b.left - (b.width - W * o) / 2) / (W * o)) * (W / Y)); }; });
+    if (ben !== sira) return;
+    huniler.push({ m, x });
+  }
+  c.onclick = null;
+}
 async function videodan(dosya) {
   const ben = ++sira;
   try {
@@ -135,11 +158,12 @@ async function videodan(dosya) {
     await hazirla(); if (ben !== sira) return;
     bitisAdres = URL.createObjectURL(dosya); v.src = bitisAdres;
     await new Promise((r, x) => { v.onloadeddata = r; v.onerror = () => x(new Error('Video açılamadı')); });
-    yaz(); $('cub').style.display = 'block'; kareler = []; sonKisi = -1e9; onceki = null;
+    if (H.futbol === 'sprint') { await huniSec(ben); if (ben !== sira) return; }
+    yaz(); $('cub').style.display = 'block'; kareler = []; ortam.p = []; ortam.f = []; sonKisi = -1e9; onceki = null;
     // Video OYNATILMAZ, kare kare gezilir: yavaş telefonda da kare kaçmaz.
     const son = Math.min(v.duration || 0, ${VIDEO_SINIRI_SN}), 
       // Yavaş harekette 12 kare/sn yeter (motor.test.mjs bu hızda da denetler).
-      hizli = ['vurus', 'sicrama', 'salinim'].includes(H.tur), adim = hizli ? (son <= 25 ? 1 / 30 : 1 / 20) : 1 / 12, taban = damga + 100; let ekran = 0;
+      hizli = ['vurus', 'sicrama', 'salinim'].includes(H.tur), adim = H.futbol ? 1 / 60 : hizli ? (son <= 25 ? 1 / 30 : 1 / 20) : 1 / 12, taban = damga + 100; let ekran = 0;
     for (let t = 0; t < son; t += adim) {
       if (ben !== sira) return;
       await new Promise((r) => { const z = setTimeout(r, 1500); v.onseeked = () => { clearTimeout(z); r(); }; v.currentTime = t; });

@@ -67,6 +67,7 @@ for (const k of ['denge', 'plank', 'amut', 'poz', 'nisan_yay', 'nisan_ates', 'da
 const al = (r, k) => r.metrikler.find((m) => m.k === k)?.deger;
 const hata = [];
 for (const [key, h] of Object.entries(HAREKETLER)) {
+  if (h.futbol) continue;   // futbolOlcum.test.mjs denetler
   const s = S[key];
   if (!s) { hata.push(`${key}: test senaryosu yok`); continue; }
   for (const fps of (['vurus', 'sicrama', 'salinim'].includes(h.tur) ? [30, 18] : [30, 12])) {

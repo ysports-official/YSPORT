@@ -42,6 +42,11 @@ export const HAREKETLER = {
   sopa:        { ad: 'Sopa savuruşu', cekim: ON, tur: 'salinim', tekTaraf: true, p: {} },
 
   // Koşu, paten, pedal, su
+  // Futbol ölçümü (src/ai/futbolOlcum.js): elle işaret yok, kare otomatik bulunur.
+  sprint_10m:  { ad: '10 m sprint', tur: 'futbol', futbol: 'sprint', huniMetre: [0, 10], cekim: 'Telefonu sehpaya koy, koşu çizgisine dik 6–8 m uzakta. 0 ve 10 m’ye huni koy; ikisi de kadrajda. Durarak başla.' },
+  sprint_20m:  { ad: '20 m sprint (10 m ara)', tur: 'futbol', futbol: 'sprint', huniMetre: [0, 10, 20], cekim: 'Telefon 10 m hunisinin karşısında, 12–15 m uzakta; üç huni de kadrajda. Durarak başla.' },
+  sprint_30m:  { ad: '30 m sprint (10/20 m ara)', tur: 'futbol', futbol: 'sprint', huniMetre: [0, 10, 20, 30], cekim: 'Telefon 15 m karşısında, 18–20 m uzakta, yatay çek; dört huni kadrajda. Durarak başla.' },
+  cmj_futbol:  { ad: 'Aktif sıçrama (CMJ)', tur: 'futbol', futbol: 'cmj', cekim: 'Telefon yerde ya da sehpada, 3–4 m önde, 60 kare/sn. Eller belde, çök ve sıçra; düz bacakla in.' },
   kosu:        { ad: 'Koşu tekniği', cekim: 'Yandan çek; koşu bandı ya da önünden geçen düz koşu.', tur: 'adim', p: {} },
   yuruyus:     { ad: 'Yürüyüş tekniği', cekim: YAN, tur: 'adim', p: {} },
   paten_itis:  { ad: 'Paten itişi', cekim: ON, ...dongu('ayakAcik', 0.35, { enAz: 0.4, enCok: 4, sayac: 'İtiş', tempoAd: 'İtiş temposu', tempoBirim: 'itiş/dk', goster: 'ust', anlik: ['diz', 'govde'] }) },
@@ -97,7 +102,7 @@ const TAKIM = 'Maç ölçülmez; tek başına yaptığın çalışmayı çek.';
 
 /** Dal → [hareketler, not?]. Anahtarlar sportsCatalog.js adlarıyla birebir (test denetler). */
 export const DAL_HAREKET = {
-  Futbol: [['sut_ayak', 'sektirme', 'pas_ayak', 'kosu'], TAKIM],
+  Futbol: [['sprint_10m', 'sprint_20m', 'sprint_30m', 'cmj_futbol', 'sut_ayak', 'sektirme', 'pas_ayak', 'kosu'], TAKIM],
   Basketbol: [['basket_sut', 'dripling', 'sicrama'], TAKIM],
   Voleybol: [['smac', 'parmak_pas', 'sicrama', 'servis'], TAKIM],
   'Su Topu': [['ust_atis', 'kulac'], SU],
