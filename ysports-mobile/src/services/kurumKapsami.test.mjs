@@ -1,0 +1,12 @@
+import assert from 'node:assert';
+import { kapsamSuzgeci, onayDuser } from './kurumKapsami.js';
+assert.deepEqual(kapsamSuzgeci('kulup', { onayli: true, kulupAdi: 'A' }), [['kulup', 'A']]);
+assert.deepEqual(kapsamSuzgeci('federasyon', { onayli: true, sporDali: 'Güreş' }), [['sporDali', 'Güreş']]);
+assert.deepEqual(kapsamSuzgeci('temsilci', { onayli: true, il: 'Samsun' }), [['sehir', 'Samsun'], ['il', 'Samsun']]);
+assert.deepEqual(kapsamSuzgeci('kulup', { onayli: false, kulupAdi: 'A' }), []);
+assert.deepEqual(kapsamSuzgeci('federasyon', { onayli: true }), []);
+assert.deepEqual(kapsamSuzgeci('admin', { onayli: true }), []);
+assert.equal(onayDuser('kulup', { onayli: true, kulupAdi: 'A' }, { kulupAdi: 'B' }), true);
+assert.equal(onayDuser('kulup', { onayli: true, kulupAdi: 'A' }, { kulupAdi: 'A' }), false);
+assert.equal(onayDuser('kulup', { onayli: false, kulupAdi: 'A' }, { kulupAdi: 'B' }), false);
+console.log('kurumKapsami ok');

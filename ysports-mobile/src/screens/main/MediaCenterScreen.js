@@ -1,180 +1,221 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View, Text, ScrollView, TouchableOpacity, TextInput,
-  StyleSheet, StatusBar, Alert,
+  StyleSheet, StatusBar, Alert, ActivityIndicator, Linking,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { MaterialCommunityIcons as I } from '@expo/vector-icons';
+import { renk as tema } from '../../theme';
+import { pickVideo, uploadVideo, videoSil, watchVideos } from '../../services/VideoService';
+import { gonderiBildir, gonderileriIzle } from '../../services/SocialService';
+import { PLATFORM_ADI } from '../../services/sosyalRules';
+import { MIN_DURATION } from '../../services/videoRules';
+import PanelBaslik from '../../components/PanelBaslik';
 
-const SAMPLE_VIDEOS = [
-  { id: 1, title: 'Karate Kata Temel Çalışma Seansı', date: '12 Mayıs 2026', views: '1.2K', duration: '0:35', icon: '🥋', approved: true },
-];
+const AYLIK_VIDEO = 2;   // sporcu sözleşmesindeki aylık sayı (SporcuDashboardScreen ile aynı)
+
+const fmtDuration = sec =>
+  `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+
+const fmtDate = ts => {
+  const d = ts?.toDate?.();
+  return d ? d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }) : 'Yükleniyor…';
+};
 
 export default function MediaCenterScreen({ navigation, route }) {
   const uid  = route?.params?.uid  || '';
   const role = route?.params?.role || 'sporcu';
 
-  const [scanState,   setScanState]   = useState('idle'); // idle | scanning | done
-  const [scanResult,  setScanResult]  = useState(null);
-  const [socialLink,  setSocialLink]  = useState('');
-  const [socialScan,  setSocialScan]  = useState('idle');
-  const [socialResult,setSocialResult]= useState(null);
+  const [videos,   setVideos]   = useState([]);
+  const [loading,  setLoading]  = useState(true);
+  const [progress, setProgress] = useState(null); // null = yükleme yok
 
-  const triggerScan = () => {
-    setScanState('scanning');
-    setScanResult(null);
-    const steps = ['Süre Doğrulanıyor...', 'Sponsor Marka Varlığı Aranıyor...', 'Sonuç Hesaplanıyor...'];
-    steps.forEach((step, i) => {
-      setTimeout(() => {
-        if (i === steps.length - 1) {
-          setScanState('done');
-          setScanResult({ ok: true, label: '✓ AI ONAYLANDI', color: '#00b97a' });
-        }
-      }, (i + 1) * 1200);
-    });
+  useEffect(() => {
+    if (!uid) { setLoading(false); return; }
+    const unsub = watchVideos(uid, list => { setVideos(list); setLoading(false); },
+      err => { setLoading(false); Alert.alert('Videolar yüklenemedi', err.message); });
+    return unsub;
+  }, [uid]);
+
+  const handleUpload = async () => {
+    try {
+      const asset = await pickVideo();
+      if (!asset) return;
+      setProgress(0);
+      const saved = await uploadVideo(uid, asset, null, setProgress, route?.params?.adSoyad);
+      setProgress(null);
+      if (saved.visibility === 'restricted') {
+        Alert.alert('Yüklendi',
+          'Videon yüklendi. 18 yaş altı olduğun için herkese açık listelerde görünmez; yalnızca sen ve yetkili kurumlar görebilir.');
+      }
+    } catch (e) {
+      setProgress(null);
+      Alert.alert('Video yüklenemedi', e.message);
+    }
   };
 
-  const triggerSocialScan = () => {
-    if (!socialLink.trim()) {
-      Alert.alert('Link Gerekli', 'Lütfen bir Instagram veya TikTok linki girin.');
-      return;
+  const videoyuSil = (v) => Alert.alert('Videoyu sil', `"${v.title}" kalıcı olarak silinsin mi? Geri alınamaz.`, [
+    { text: 'Vazgeç', style: 'cancel' },
+    { text: 'Sil', style: 'destructive', onPress: () => videoSil(uid, v).catch((e) => Alert.alert('Silinemedi', e.message)) },
+  ]);
+
+  // ── Sosyal medya gönderisi bildirme ──────────────────────────────────
+  // Burada eskiden "AI taraması" vardı ama sonucu Math.random() ile
+  // atılan yazı-turaydı. Instagram/TikTok gönderi içeriğini programatik
+  // olarak vermediği için gerçek bir tarama MÜMKÜN DEĞİL; sahte sonuç
+  // göstermek yerine gönderi yöneticinin incelemesine düşüyor.
+  const [socialLink, setSocialLink] = useState('');
+  const [gonderiyor, setGonderiyor] = useState(false);
+  const [gonderiler, setGonderiler] = useState([]);
+
+  useEffect(() => {
+    if (!uid) return;
+    return gonderileriIzle(uid, setGonderiler, err =>
+      Alert.alert('Gönderiler yüklenemedi', err.message));
+  }, [uid]);
+
+  const gonderiyiBildir = async () => {
+    setGonderiyor(true);
+    try {
+      await gonderiBildir(uid, socialLink);
+      setSocialLink('');
+      Alert.alert('Alındı',
+        'Gönderin inceleme kuyruğuna eklendi. Sonucu aşağıdaki listeden takip edebilirsin.');
+    } catch (e) {
+      Alert.alert('Gönderilemedi', e.message);
+    } finally {
+      setGonderiyor(false);
     }
-    setSocialScan('scanning');
-    setSocialResult(null);
-    setTimeout(() => {
-      setSocialScan('done');
-      setSocialResult({
-        ok: Math.random() > 0.3,
-        label: Math.random() > 0.3 ? '✓ @ysports etiketi bulundu' : '✗ Etiket bulunamadı',
-      });
-    }, 3000);
   };
 
   return (
     <SafeAreaView style={s.safe}>
-      <StatusBar barStyle="light-content" backgroundColor="#090b11" />
+      <StatusBar barStyle="light-content" backgroundColor={tema.zemin} />
 
-      {/* Header */}
-      <View style={s.topbar}>
-        <TouchableOpacity onPress={() => navigation.goBack()} style={s.backBtn}>
-          <Text style={s.backText}>‹</Text>
-        </TouchableOpacity>
-        <Text style={s.title}>🎬 Medya Merkezi</Text>
-        <View style={{ width: 36 }} />
-      </View>
+      <PanelBaslik baslik="Medya Merkezi" navigation={navigation} />
 
       <ScrollView contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
 
-        {/* AI Scan Widget */}
-        <View style={s.scanWidget}>
-          <Text style={s.scanLabel}>🤖 AI Video Taahhüt Analizi</Text>
-          {scanState === 'idle' && (
-            <Text style={s.scanIdle}>Yeni video yüklemek için aşağıdaki butonu kullanın.</Text>
+        <View style={s.kart}>
+          <Text style={s.kartBaslik}>Yeni video</Text>
+          <Text style={s.metin}>Her ay en az {AYLIK_VIDEO} video yükle. Videon incelendikten sonra yayına girer.</Text>
+          <View style={s.kurallar}>
+            {[['clock-outline', `En az ${MIN_DURATION} saniye`], ['file-outline', 'En fazla 200 MB']].map(([ikon, t]) => (
+              <View key={t} style={s.kural}>
+                <I name={ikon} size={16} color={tema.metinIkinci} />
+                <Text style={s.kuralYazi}>{t}</Text>
+              </View>
+            ))}
+          </View>
+          {progress !== null && (
+            <View style={s.cubuk}><View style={[s.cubukDolu, { width: `${progress}%` }]} /></View>
           )}
-          {scanState === 'scanning' && (
-            <View style={s.scanChecks}>
-              <Text style={s.scanCheckItem}>⏳ Süre Doğrulanıyor (Min 15 sn)...</Text>
-              <Text style={s.scanCheckItem}>⏳ Sponsor Marka Varlığı Aranıyor...</Text>
-              <Text style={s.scanCheckItem}>⏳ Sonuç: Hesaplanıyor...</Text>
-            </View>
-          )}
-          {scanState === 'done' && scanResult && (
-            <View style={[s.scanResult, { borderColor: scanResult.ok ? '#00b97a44' : '#e8454544' }]}>
-              <Text style={[s.scanResultText, { color: scanResult.ok ? '#00b97a' : '#e84545' }]}>
-                {scanResult.label}
-              </Text>
-            </View>
-          )}
+          <TouchableOpacity
+            style={[s.uploadBtn, progress !== null && { opacity: 0.6 }]}
+            disabled={progress !== null}
+            onPress={handleUpload}
+          >
+            <Text style={s.uploadBtnText}>{progress !== null ? `Yükleniyor, %${progress}` : 'Video seç ve yükle'}</Text>
+          </TouchableOpacity>
         </View>
 
-        {/* Upload Button */}
-        <TouchableOpacity
-          style={s.uploadBtn}
-          onPress={() => {
-            Alert.alert(
-              'Video Yükle',
-              'Dosya seçici yakında aktif olacak. Şimdilik simüle ediyoruz.',
-              [{ text: 'Tamam', onPress: triggerScan }]
-            );
-          }}
-        >
-          <Text style={s.uploadBtnText}>+ Yeni Taahhüt Videosu Yükle</Text>
-        </TouchableOpacity>
-
-        <Text style={s.uploadHint}>
-          Aylık en az <Text style={{ color: '#a78bfa', fontWeight: '700' }}>2 video</Text> yükümlülüğünüz var
-        </Text>
-
-        {/* Video Archive */}
-        <Text style={s.sectionTitle}>VİDEO ARŞİVİ</Text>
-        {SAMPLE_VIDEOS.map(v => (
-          <TouchableOpacity key={v.id} style={s.videoCard} activeOpacity={0.8}>
+        <Text style={s.sectionTitle}>Videoların</Text>
+        {loading && <ActivityIndicator color={tema.vurgu} style={{ marginVertical: 20 }} />}
+        {!loading && videos.length === 0 && (
+          <Text style={s.emptyText}>Henüz video yok. Yüklediğin videolar burada durur.</Text>
+        )}
+        {videos.map(v => (
+          // 4 Eyl 2026: bu kart TIKLANABİLİR GÖRÜNÜP hiçbir şey yapmıyordu
+          // (activeOpacity vardı, onPress yoktu). Sporcu kendi videosuna
+          // basıyor, ekran hiç tepki vermiyordu — "uygulama dondu" sanılan
+          // türden bir kusur. Oynatıcı ekranı henüz yok; video sistemin kendi
+          // oynatıcısında açılıyor. Adres yoksa SESSİZ KALMIYOR, sebebini
+          // söylüyor.
+          <TouchableOpacity
+            key={v.id}
+            style={s.videoCard}
+            activeOpacity={0.8}
+            onPress={async () => {
+              if (!v.url) {
+                Alert.alert('Video açılamıyor', 'Bu kaydın video adresi yok. Yükleme yarım kalmış olabilir.');
+                return;
+              }
+              try {
+                await Linking.openURL(v.url);
+              } catch (e) {
+                Alert.alert('Video açılamadı', e.message);
+              }
+            }}
+          >
             <View style={s.videoThumb}>
-              <Text style={s.videoThumbIcon}>{v.icon}</Text>
-              <Text style={s.videoDuration}>{v.duration}</Text>
-              {v.approved && (
-                <View style={s.approvedBadge}>
-                  <Text style={s.approvedText}>AI ONAYLANDI ✓</Text>
+              <I name="play-circle" size={52} color={tema.metinIkinci} />
+              {v.durationSec != null && <Text style={s.videoDuration}>{fmtDuration(v.durationSec)}</Text>}
+              <View style={[s.approvedBadge, v.reviewStatus !== 'approved' && s.pendingBadge]}>
+                <Text style={s.approvedText}>
+                  {v.reviewStatus === 'approved' ? 'Onaylandı' : v.reviewStatus === 'rejected' ? 'Yayınlanmadı' : 'İnceleniyor'}
+                </Text>
+              </View>
+              {v.visibility === 'restricted' && (
+                <View style={s.restrictedBadge}>
+                  <Text style={s.approvedText}><I name="lock" size={10} color={tema.metin} /> Gizli</Text>
                 </View>
               )}
             </View>
             <View style={s.videoInfo}>
               <Text style={s.videoTitle}>{v.title}</Text>
               <View style={s.videoMeta}>
-                <Text style={s.videoDate}>{v.date}</Text>
-                <Text style={s.videoViews}>👁 {v.views}</Text>
+                <Text style={s.videoDate}>{fmtDate(v.createdAt)}</Text>
+                <TouchableOpacity onPress={() => videoyuSil(v)} hitSlop={12} accessibilityLabel={`${v.title} videosunu sil`}>
+                  <Text style={s.silYazi}>Sil</Text>
+                </TouchableOpacity>
               </View>
             </View>
           </TouchableOpacity>
         ))}
 
-        {/* Social Media Validator */}
-        <View style={s.socialCard}>
-          <View style={s.socialHeader}>
-            <View style={s.socialTitleRow}>
-              <Text style={s.socialIcon}>📱</Text>
-              <Text style={s.socialTitle}>AI Sosyal Medya Doğrulayıcı</Text>
-            </View>
-            <View style={s.privacyBadge}>
-              <Text style={s.privacyText}>Gizlilik Dostu</Text>
-            </View>
-          </View>
-
-          <Text style={s.socialDesc}>
-            Hesabınızı bağlamanıza gerek yok! Instagram veya TikTok gönderinizde{' '}
-            <Text style={{ color: '#818cf8', fontWeight: '700' }}>@ysports</Text>{' '}
-            etiketini kullanın, gönderinin açık linkini aşağıya yapıştırın.
+        {/* Sosyal medya gönderisi bildirme — otomatik tarama YOK, insan inceler */}
+        <Text style={s.sectionTitle}>Sosyal medya gönderin</Text>
+        <View style={s.kart}>
+          <Text style={s.metin}>
+            Instagram veya TikTok gönderinde <Text style={{ color: tema.metin, fontWeight: '700' }}>@ysports</Text> etiketini
+            kullan, bağlantısını buraya yapıştır. Bir yetkili inceler. Hesabını bağlaman gerekmez.
           </Text>
 
           <View style={s.socialInputRow}>
             <TextInput
               style={s.socialInput}
               placeholder="https://www.instagram.com/p/..."
-              placeholderTextColor="#2a3a5a"
+              placeholderTextColor={tema.metinSolgun}
               value={socialLink}
               onChangeText={setSocialLink}
               autoCapitalize="none"
+              autoCorrect={false}
+              keyboardType="url"
             />
-            <TouchableOpacity style={s.socialBtn} onPress={triggerSocialScan}>
-              <Text style={s.socialBtnText}>AI Doğrula</Text>
+            <TouchableOpacity
+              style={[s.socialBtn, (gonderiyor || !socialLink.trim()) && { opacity: 0.5 }]}
+              disabled={gonderiyor || !socialLink.trim()}
+              onPress={gonderiyiBildir}
+            >
+              <Text style={s.socialBtnText}>{gonderiyor ? '…' : 'Gönder'}</Text>
             </TouchableOpacity>
           </View>
 
-          {socialScan === 'scanning' && (
-            <View style={s.socialStatus}>
-              <Text style={s.socialStatusText}>⏳ Taranıyor...</Text>
-              <Text style={s.socialCheck}>⚪ Gönderi açık verileri çekiliyor...</Text>
-              <Text style={s.socialCheck}>⚪ @ysports etiket veya hashtag araması...</Text>
-              <Text style={s.socialCheck}>⚪ Vision AI: Logo & Yüz tanıma...</Text>
-            </View>
-          )}
-
-          {socialScan === 'done' && socialResult && (
-            <View style={[s.socialResult, { borderColor: socialResult.ok ? '#00b97a44' : '#e8454544' }]}>
-              <Text style={[s.socialResultText, { color: socialResult.ok ? '#00b97a' : '#e84545' }]}>
-                {socialResult.label}
-              </Text>
-            </View>
-          )}
+          {gonderiler.map(g => {
+            const bekliyor  = g.reviewStatus === 'pending';
+            const onaylandi = g.reviewStatus === 'approved';
+            const renk = bekliyor ? tema.metinIkinci : onaylandi ? tema.basari : tema.hata;
+            return (
+              <View key={g.id} style={[s.socialResult, { borderColor: renk + '44' }]}>
+                <Text style={[s.socialResultText, { color: renk }]}>
+                  {bekliyor  ? 'İnceleniyor'
+                   : onaylandi ? 'Onaylandı'
+                   : 'Onaylanmadı, @ysports etiketi bulunamadı'}
+                  {` (${PLATFORM_ADI[g.platform] || g.platform})`}
+                </Text>
+              </View>
+            );
+          })}
         </View>
 
       </ScrollView>
@@ -183,53 +224,39 @@ export default function MediaCenterScreen({ navigation, route }) {
 }
 
 const s = StyleSheet.create({
-  safe:            { flex: 1, backgroundColor: '#090b11' },
-  topbar:          { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: '#1e2d4a' },
-  backBtn:         { width: 36, height: 36, justifyContent: 'center' },
-  backText:        { color: '#fff', fontSize: 28, lineHeight: 32 },
-  title:           { color: '#fff', fontSize: 16, fontWeight: '800' },
-  scroll:          { padding: 16, paddingBottom: 40 },
+  safe:          { flex: 1, backgroundColor: tema.zemin },
+  scroll:        { padding: 16, paddingBottom: 40 },
 
-  scanWidget:      { backgroundColor: '#161d2e', borderRadius: 14, padding: 14, marginBottom: 12, borderWidth: 1, borderColor: '#8b2fff33' },
-  scanLabel:       { color: '#a78bfa', fontSize: 12, fontWeight: '700', marginBottom: 8 },
-  scanIdle:        { color: '#4a6fa5', fontSize: 11 },
-  scanChecks:      { gap: 4 },
-  scanCheckItem:   { color: '#8ba8d4', fontSize: 11 },
-  scanResult:      { borderRadius: 8, padding: 10, borderWidth: 1, marginTop: 4 },
-  scanResultText:  { fontSize: 13, fontWeight: '800', textAlign: 'center' },
+  kart:          { backgroundColor: tema.yuzey, borderRadius: 20, padding: 18, marginBottom: 28 },
+  kartBaslik:    { color: tema.metin, fontSize: 20, fontWeight: '800', marginBottom: 6 },
+  metin:         { color: tema.metinIkinci, fontSize: 14, lineHeight: 21 },
+  kurallar:      { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 14 },
+  kural:         { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: tema.yuzey2, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 7 },
+  kuralYazi:     { color: tema.metinIkinci, fontSize: 13, fontWeight: '600' },
+  cubuk:         { height: 6, borderRadius: 3, backgroundColor: tema.yuzey2, marginTop: 16, overflow: 'hidden' },
+  cubukDolu:     { height: 6, borderRadius: 3, backgroundColor: tema.vurgu },
+  uploadBtn:     { backgroundColor: tema.vurgu, borderRadius: 14, paddingVertical: 16, alignItems: 'center', marginTop: 16 },
+  uploadBtnText: { color: tema.metin, fontSize: 16, fontWeight: '800' },
 
-  uploadBtn:       { backgroundColor: '#1a4fff', borderRadius: 14, paddingVertical: 16, alignItems: 'center', marginBottom: 8 },
-  uploadBtnText:   { color: '#fff', fontSize: 14, fontWeight: '800' },
-  uploadHint:      { color: '#4a6fa5', fontSize: 11, textAlign: 'center', marginBottom: 20 },
+  sectionTitle:  { color: tema.metin, fontSize: 18, fontWeight: '800', marginBottom: 12 },
+  emptyText:     { color: tema.metinSolgun, fontSize: 14, lineHeight: 21, marginBottom: 28 },
+  videoCard:     { backgroundColor: tema.yuzey, borderRadius: 16, marginBottom: 12, overflow: 'hidden' },
+  videoThumb:    { height: 140, backgroundColor: tema.yuzey2, justifyContent: 'center', alignItems: 'center' },
+  videoDuration: { position: 'absolute', bottom: 10, right: 10, backgroundColor: tema.perde, color: tema.metin, fontSize: 12, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8, fontWeight: '700', overflow: 'hidden' },
+  approvedBadge: { position: 'absolute', top: 10, left: 10, backgroundColor: tema.basari, borderRadius: 8, paddingHorizontal: 9, paddingVertical: 4 },
+  pendingBadge:  { backgroundColor: tema.perde },
+  restrictedBadge: { position: 'absolute', top: 10, right: 10, backgroundColor: tema.perde, borderRadius: 8, paddingHorizontal: 9, paddingVertical: 4 },
+  approvedText:  { color: tema.metin, fontSize: 12, fontWeight: '700' },
+  videoInfo:     { padding: 14 },
+  videoTitle:    { color: tema.metin, fontSize: 15, fontWeight: '700' },
+  videoMeta:     { marginTop: 4, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  silYazi:       { color: tema.hata, fontSize: 14, fontWeight: '700' },
+  videoDate:     { color: tema.metinSolgun, fontSize: 13 },
 
-  sectionTitle:    { color: '#4a6fa5', fontSize: 10, fontWeight: '700', letterSpacing: 2, marginBottom: 10 },
-  videoCard:       { backgroundColor: '#161d2e', borderRadius: 14, marginBottom: 10, borderWidth: 1, borderColor: '#1e2d4a', overflow: 'hidden' },
-  videoThumb:      { height: 110, backgroundColor: '#0d1117', justifyContent: 'center', alignItems: 'center', position: 'relative' },
-  videoThumbIcon:  { fontSize: 40 },
-  videoDuration:   { position: 'absolute', bottom: 8, right: 8, backgroundColor: 'rgba(0,0,0,0.75)', color: '#fff', fontSize: 10, paddingHorizontal: 7, paddingVertical: 2, borderRadius: 6, fontWeight: '700' },
-  approvedBadge:   { position: 'absolute', top: 8, left: 8, backgroundColor: 'rgba(0,200,140,0.9)', borderRadius: 6, paddingHorizontal: 8, paddingVertical: 2 },
-  approvedText:    { color: '#fff', fontSize: 9, fontWeight: '700' },
-  videoInfo:       { padding: 12 },
-  videoTitle:      { color: '#fff', fontSize: 12, fontWeight: '700' },
-  videoMeta:       { flexDirection: 'row', gap: 12, marginTop: 4 },
-  videoDate:       { color: '#4a6fa5', fontSize: 10 },
-  videoViews:      { color: '#4a6fa5', fontSize: 10 },
-
-  socialCard:      { backgroundColor: 'rgba(99,102,241,0.05)', borderRadius: 14, padding: 14, borderWidth: 1, borderColor: 'rgba(99,102,241,0.25)', marginTop: 6 },
-  socialHeader:    { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 },
-  socialTitleRow:  { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  socialIcon:      { fontSize: 16 },
-  socialTitle:     { color: '#fff', fontSize: 12, fontWeight: '700' },
-  privacyBadge:    { backgroundColor: '#1a4fff22', paddingHorizontal: 7, paddingVertical: 2, borderRadius: 6 },
-  privacyText:     { color: '#1a4fff', fontSize: 9, fontWeight: '700' },
-  socialDesc:      { color: '#8ba8d4', fontSize: 10, lineHeight: 14, marginBottom: 10 },
-  socialInputRow:  { flexDirection: 'row', gap: 8, marginBottom: 8 },
-  socialInput:     { flex: 1, backgroundColor: '#0d1117', borderRadius: 10, paddingHorizontal: 12, paddingVertical: 10, color: '#fff', fontSize: 11, borderWidth: 1, borderColor: '#1e2d4a' },
-  socialBtn:       { backgroundColor: '#6366f1', borderRadius: 10, paddingHorizontal: 12, paddingVertical: 10, justifyContent: 'center' },
-  socialBtnText:   { color: '#fff', fontSize: 11, fontWeight: '700' },
-  socialStatus:    { backgroundColor: 'rgba(0,0,0,0.2)', borderRadius: 10, padding: 10, borderWidth: 1, borderColor: 'rgba(255,255,255,0.03)' },
-  socialStatusText:{ color: '#818cf8', fontSize: 10, fontWeight: '700', marginBottom: 4 },
-  socialCheck:     { color: '#4a6fa5', fontSize: 9, lineHeight: 14 },
-  socialResult:    { borderRadius: 8, padding: 10, borderWidth: 1, marginTop: 4 },
-  socialResultText:{ fontSize: 12, fontWeight: '800', textAlign: 'center' },
+  socialInputRow: { flexDirection: 'row', gap: 8, marginTop: 14 },
+  socialInput:   { flex: 1, backgroundColor: tema.yuzey2, borderRadius: 12, paddingHorizontal: 14, paddingVertical: 12, color: tema.metin, fontSize: 14 },
+  socialBtn:     { backgroundColor: tema.vurgu, borderRadius: 12, paddingHorizontal: 18, justifyContent: 'center' },
+  socialBtnText: { color: tema.metin, fontSize: 14, fontWeight: '700' },
+  socialResult:  { borderRadius: 12, padding: 12, borderWidth: 1, marginTop: 10 },
+  socialResultText: { fontSize: 13, fontWeight: '700' },
 });

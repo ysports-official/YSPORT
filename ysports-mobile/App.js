@@ -1,3 +1,4 @@
+import { renk } from './src/theme';
 import 'react-native-url-polyfill/auto';
 import React, { useState, useEffect } from 'react';
 import { View, Text, ActivityIndicator } from 'react-native';
@@ -6,14 +7,21 @@ import { createStackNavigator } from '@react-navigation/stack';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { onAuthStateChanged } from 'firebase/auth';
+import { doc, onSnapshot, setDoc, serverTimestamp } from 'firebase/firestore';
 
-import { auth } from './src/services/FirebaseConfig';
+import { auth, db } from './src/services/FirebaseConfig';
+import { isAccountActive, yasBilgisiVar } from './src/services/AuthService';
 
-import SplashScreen     from './src/screens/SplashScreen';
-import RoleSelectScreen from './src/screens/RoleSelectScreen';
-import LoginScreen      from './src/screens/LoginScreen';
-import RegisterScreen   from './src/screens/RegisterScreen';
-import MainScreen       from './src/screens/MainScreen';
+import SplashScreen         from './src/screens/SplashScreen';
+import RoleSelectScreen     from './src/screens/RoleSelectScreen';
+import LoginScreen          from './src/screens/LoginScreen';
+import RegisterScreen       from './src/screens/RegisterScreen';
+import MainScreen           from './src/screens/MainScreen';
+import ConsentPendingScreen from './src/screens/ConsentPendingScreen';
+import OnayKapisiScreen from './src/screens/OnayKapisiScreen';
+import { gerekenBelgeler } from './src/data/legalTexts';
+import ParentConsentScreen  from './src/screens/ParentConsentScreen';
+import ProfilTamamlaScreen  from './src/screens/ProfilTamamlaScreen';
 
 const Stack = createStackNavigator();
 
@@ -24,9 +32,9 @@ class ErrorBoundary extends React.Component {
   render() {
     if (this.state.error) {
       return (
-        <View style={{ flex: 1, backgroundColor: '#090b11', justifyContent: 'center', alignItems: 'center', padding: 24 }}>
-          <Text style={{ color: '#e84545', fontSize: 16, fontWeight: '700', textAlign: 'center', marginBottom: 12 }}>Uygulama Hatası</Text>
-          <Text style={{ color: '#4a6fa5', fontSize: 12, textAlign: 'center' }}>{this.state.error.message}</Text>
+        <View style={{ flex: 1, backgroundColor: renk.zemin, justifyContent: 'center', alignItems: 'center', padding: 24 }}>
+          <Text style={{ color: renk.hata, fontSize: 16, fontWeight: '700', textAlign: 'center', marginBottom: 12 }}>Uygulama Hatası</Text>
+          <Text style={{ color: renk.metinSolgun, fontSize: 12, textAlign: 'center' }}>{this.state.error.message}</Text>
         </View>
       );
     }
@@ -34,26 +42,76 @@ class ErrorBoundary extends React.Component {
   }
 }
 
+function Loading() {
+  return (
+    <View style={{ flex: 1, backgroundColor: renk.zemin, justifyContent: 'center', alignItems: 'center' }}>
+      <ActivityIndicator color={renk.vurgu} size="large" />
+    </View>
+  );
+}
+
 export default function App() {
   const [showSplash, setShowSplash] = useState(true);
-  const [user, setUser]             = useState(undefined);
+  const [user, setUser]             = useState(undefined);   // undefined = henüz bilinmiyor
+  const [profile, setProfile]       = useState(undefined);   // undefined = yükleniyor
 
   useEffect(() => {
-    const unsub = onAuthStateChanged(auth, u => setUser(u || null));
+    const unsub = onAuthStateChanged(auth, u => {
+      setUser(u || null);
+      if (!u) setProfile(null);
+    });
     return unsub;
   }, []);
 
-  if (showSplash) {
-    return <SplashScreen onFinish={() => setShowSplash(false)} />;
-  }
-
-  if (user === undefined) {
-    return (
-      <View style={{ flex: 1, backgroundColor: '#090b11', justifyContent: 'center', alignItems: 'center' }}>
-        <ActivityIndicator color="#1a4fff" size="large" />
-      </View>
+  // Profili canlı dinle. Veli onayı verildiği anda kapı kendiliğinden açılsın —
+  // kullanıcı uygulamayı kapatıp açmak zorunda kalmasın.
+  useEffect(() => {
+    if (!user) return;
+    setProfile(undefined);
+    const unsub = onSnapshot(
+      doc(db, 'users', user.uid),
+      (snap) => setProfile(snap.exists() ? snap.data() : null),
+      (e) => { console.warn('profile watch:', e.message); setProfile(null); },
     );
-  }
+    return unsub;
+  }, [user]);
+
+  // Veli onayını geri alırsa çocuk uygulamanın içindeyken de kapı kapansın.
+  const onayliIstek = profile?.isMinor && profile.consentStatus === 'approved' ? profile.consentToken : null;
+  useEffect(() => {
+    if (!user || !onayliIstek) return;
+    return onSnapshot(doc(db, 'parentalConsents', onayliIstek), (snap) => {
+      if (snap.data()?.status !== 'revoked') return;
+      setDoc(doc(db, 'users', user.uid), { consentStatus: 'revoked', visibility: 'restricted', updatedAt: serverTimestamp() }, { merge: true })
+        .catch((e) => console.warn('consent revoke:', e.message));
+    }, (e) => console.warn('consent watch:', e.message));
+  }, [user, onayliIstek]);
+
+  if (showSplash) return <SplashScreen onFinish={() => setShowSplash(false)} />;
+  if (user === undefined) return <Loading />;
+  if (user && profile === undefined) return <Loading />;
+
+  // 18 yaş altı ve veli onayı yoksa: uygulamaya girilemez.
+  // Bu kapı App seviyesindedir — ekran içi navigasyonla atlanamaz.
+  // (Önceki sürümde giriş yapan kullanıcı için navigatörde yalnızca "Main" vardı;
+  //  kayıt olan bir çocuk doğrudan uygulamaya düşüyordu.)
+  // YAŞ KAPISI — veli onayı kapısından ÖNCE gelir.
+  // Google ile giren yeni kullanıcının doğum tarihi yoktur (Google yaş vermez).
+  // Yaş bilinmeden küçük olup olmadığı da bilinemez, yani veli onayı kapısı hiç
+  // çalışmaz. Bu yüzden yaş bilgisi gelene kadar başka hiçbir ekran gösterilmez.
+  // profile === null (users kaydı hiç yok) da buraya düşer: bu durumda da hesap
+  // hakkında hiçbir şey bilmiyoruz, doğrudan Main'e bırakmak yanlış olur.
+  const yasBilgisiEksik = !!user && !yasBilgisiVar(profile);
+
+  const consentBlocked = !!user && !!profile && !yasBilgisiEksik && !isAccountActive(profile);
+
+  // Yasal onay kapısı (KVKK aydınlatma + açık rıza + kullanıcı sözleşmesi).
+  // Profildeki `consents` metnin İÇERİK ÖZETİNİ tutar; metin değişince
+  // sürüm değişir ve kapı kendiliğinden yeniden açılır.
+  // Dört rolde de çalışır; gösterilen sözleşme role göre değişir.
+  const rol = profile?.role || 'sporcu';
+  const yasalOnayEksik = !!user && !!profile && !yasBilgisiEksik && !consentBlocked &&
+    gerekenBelgeler(rol).some(b => profile?.consents?.[b.anahtar]?.surum !== b.surum);
 
   return (
     <ErrorBoundary>
@@ -62,13 +120,48 @@ export default function App() {
         <NavigationContainer>
           <Stack.Navigator screenOptions={{ headerShown: false, animationEnabled: true }}>
             {user ? (
-              <Stack.Screen name="Main" component={MainScreen} />
+              yasBilgisiEksik ? (
+                <Stack.Screen name="ProfilTamamla">
+                  {() => (
+                    <ProfilTamamlaScreen
+                      uid={user.uid}
+                      profile={profile}
+                      // profile null olabilir; e-posta ve ad için oturumdaki
+                      // kullanıcı her zaman elimizde.
+                      email={user.email}
+                      displayName={user.displayName}
+                    />
+                  )}
+                </Stack.Screen>
+              ) : consentBlocked ? (
+                <Stack.Screen
+                  name="ConsentPending"
+                  component={ConsentPendingScreen}
+                  initialParams={{ uid: user.uid, profile }}
+                />
+              ) : yasalOnayEksik ? (
+                <Stack.Screen name="OnayKapisi">
+                  {() => (
+                    <OnayKapisiScreen
+                      uid={user.uid}
+                      rol={rol}
+                      // Onay Firestore'a yazılınca profil dinleyicisi tetiklenir
+                      // ve kapı zaten kapanır; bu geri çağrı yalnızca yedek.
+                      onTamamlandi={() => {}}
+                    />
+                  )}
+                </Stack.Screen>
+              ) : (
+                <Stack.Screen name="Main" component={MainScreen} initialParams={{ uid: user.uid, role: profile?.role }} />
+              )
             ) : (
               <>
-                <Stack.Screen name="RoleSelect" component={RoleSelectScreen} />
-                <Stack.Screen name="Login"      component={LoginScreen} />
-                <Stack.Screen name="Register"   component={RegisterScreen} />
-                <Stack.Screen name="Main"       component={MainScreen} />
+                <Stack.Screen name="RoleSelect"    component={RoleSelectScreen} />
+                <Stack.Screen name="Login"         component={LoginScreen} />
+                <Stack.Screen name="Register"      component={RegisterScreen} />
+                <Stack.Screen name="ParentConsent" component={ParentConsentScreen} />
+                <Stack.Screen name="ConsentPending" component={ConsentPendingScreen} />
+                <Stack.Screen name="Main"          component={MainScreen} />
               </>
             )}
           </Stack.Navigator>

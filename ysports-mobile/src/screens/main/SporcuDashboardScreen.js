@@ -1,5 +1,11 @@
 import { auth } from '../../services/FirebaseConfig';
-import React, { useState, useEffect, useCallback } from 'react';
+import { renk } from '../../theme';
+import { sporcuYasi } from '../../services/yasKurallari';
+import Ikon from '../../theme/Ikon';
+import { Halka, CizgiGrafik } from '../../components/Grafik';
+import { gelisimSerileri } from '../../services/grafikVerisi';
+import { watchVideos } from '../../services/VideoService';
+import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import {
   View, Text, ScrollView, TouchableOpacity, StyleSheet,
   StatusBar, ActivityIndicator, Alert,
@@ -7,17 +13,37 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   getFirestore, doc, getDoc, collection, getDocs,
-  query, where, orderBy, limit, updateDoc, serverTimestamp,
+  query, where, limit, updateDoc, serverTimestamp,
 } from 'firebase/firestore';
 import { getApp } from 'firebase/app';
+import { sgdHesapla, sgdBandi, MIN_TEST } from '../../services/SgdService';
 
+// SgdService olgunluk bantlarının ekrandaki adı
+const BANT_ADI = { pre: 'ergenlik öncesi', mid: 'ergenlik dönemi', post: 'ergenlik sonrası' };
+const AYLIK_VIDEO = 2;   // sporcu sözleşmesindeki aylık taahhüt
 const DB  = () => getFirestore(getApp());
-const BG  = '#090b11';
-const CARD = '#161d2e';
-const BDR  = '#1e2d4a';
+const BG  = renk.zemin;
+const CARD = renk.yuzey;
+const BDR  = renk.cizgi;
 
-const SGD_COLOR = (s) =>
-  s >= 71 ? '#00b97a' : s >= 41 ? '#c9a227' : '#e84545';
+/**
+ * Performans kayıtlarından ölçüm haritası çıkarır: her test için EN GÜNCEL değer.
+ * Eski ölçüm yeniyi ezmesin diye tarihe göre sıralanır.
+ */
+function guncelOlcumler(perfDocs) {
+  const sirali = [...perfDocs].sort((a, b) => {
+    const ta = a.createdAt?.toDate?.() ?? 0;
+    const tb = b.createdAt?.toDate?.() ?? 0;
+    return ta - tb;                       // eskiden yeniye — sonraki üsttekini ezer
+  });
+  const out = {};
+  for (const d of sirali) {
+    for (const [k, v] of Object.entries(d.olcumler || {})) {
+      if (typeof v === 'number') out[k] = v;
+    }
+  }
+  return out;
+}
 
 // ponytail: simple month filter — works for current month only
 const thisMonth = (ts) => {
@@ -31,7 +57,8 @@ export default function SporcuDashboardScreen({ navigation }) {
   const [loading,   setLoading]   = useState(true);
   const [profile,   setProfile]   = useState(null);
   const [videoCount,setVideoCount] = useState(0);
-  const [lastVideos,setLastVideos] = useState([]);
+  const [seciliSeri,setSeciliSeri] = useState(null);
+  const [perfDocs,  setPerfDocs]  = useState([]);   // SGD hesabı için ham performans kayıtları
   const [contracts, setContracts] = useState([]);
   const [matches,   setMatches]   = useState([]);
   const [uid,       setUid]       = useState(null);
@@ -46,6 +73,8 @@ export default function SporcuDashboardScreen({ navigation }) {
         setUid(u.uid);
         const db = DB();
 
+        // Biri yüklenemezse ölçümler yine görünsün.
+        const bos = (e) => { console.warn('SporcuDashboard:', e.message); return { docs: [] }; };
         const [profileSnap, perfSnap, contractSnap, matchSnap] = await Promise.all([
           getDoc(doc(db, 'users', u.uid)),
           getDocs(collection(db, 'sporcular', u.uid, 'performans')),
@@ -53,31 +82,25 @@ export default function SporcuDashboardScreen({ navigation }) {
             collection(db, 'sozlesmeler'),
             where('athleteId', '==', u.uid),
             limit(3),
-          )),
+          )).catch(bos),
           getDocs(query(
             collection(db, 'matches'),
             where('athleteId', '==', u.uid),
             where('status', '==', 'pending'),
-            orderBy('createdAt', 'desc'),
-            limit(5),
-          )),
+            limit(50),
+          )).catch(bos),
         ]);
 
         if (cancelled) return;
 
         if (profileSnap.exists()) setProfile(profileSnap.data());
 
-        const perfDocs = perfSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-        setVideoCount(perfDocs.filter(d => thisMonth(d.createdAt)).length);
-        // ponytail: last 2 videos for media preview — already fetched, no extra query
-        setLastVideos(perfDocs.sort((a, b) => {
-          const ta = a.createdAt?.toDate?.() ?? 0;
-          const tb = b.createdAt?.toDate?.() ?? 0;
-          return tb - ta;
-        }).slice(0, 2));
+        const perf = perfSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+        setPerfDocs(perf);
 
         setContracts(contractSnap.docs.map(d => ({ id: d.id, ...d.data() })));
-        setMatches(matchSnap.docs.map(d => ({ id: d.id, ...d.data() })));
+        setMatches(matchSnap.docs.map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (b.matchedAt?.seconds || 0) - (a.matchedAt?.seconds || 0)).slice(0, 5));
       } catch (e) {
         console.warn('SporcuDashboard load error:', e.message);
       } finally {
@@ -86,6 +109,12 @@ export default function SporcuDashboardScreen({ navigation }) {
     })();
     return () => { cancelled = true; };
   }, []);
+
+  // Aylık sayaç GERÇEK video kayıtlarını sayar (eskiden ölçüm kayıtlarını sayıyordu).
+  useEffect(() => {
+    if (!uid) return undefined;
+    return watchVideos(uid, (l) => setVideoCount(l.filter((v) => thisMonth(v.createdAt)).length), () => {});
+  }, [uid]);
 
   const handleMatchAction = useCallback(async (matchId, status) => {
     try {
@@ -99,101 +128,131 @@ export default function SporcuDashboardScreen({ navigation }) {
     }
   }, []);
 
+  // DİKKAT: TÜM HOOK'LAR ERKEN return'DEN ÖNCE ÇAĞRILMALI.
+  // Bu blok eskiden `if (loading) return ...` satırının ALTINDAydı: ilk
+  // render'da (loading=true) erken çıkıldığı için 10 hook, yükleme bitince
+  // 11 hook çağrılıyordu. React bunu
+  //   "Rendered more hooks than during the previous render"
+  // hatasıyla reddediyor — yani Sporcu Paneli veri gelir gelmez ÇÖKÜYORDU.
+  const seriler = useMemo(() => gelisimSerileri(perfDocs), [perfDocs]);
+  const seri = seriler.find((x) => x.id === seciliSeri) || seriler[0] || null;
+
+  // SGD artık profildeki (hiç yazılmayan) sgdScore alanından değil, gerçek
+  // ölçümlerden hesaplanıyor. Yeterli ölçüm yoksa puan ÜRETİLMİYOR.
+  const sonuc  = sgdHesapla(guncelOlcumler(perfDocs), {
+    yas: sporcuYasi(profile) || 0,
+    cinsiyet: profile?.cinsiyet,          // SgdService normalize ediyor
+    boyCm: Number(profile?.boyCm) || 0,
+    tahminiEriskinBoyCm: Number(profile?.tahminiEriskinBoyCm) || 0,
+  });
+  const bant   = sgdBandi(sonuc.sgd);
+
+  // Puanı herkese açık kayda artık SPORCU yazmıyor — il temsilcisi doğrular
+  // (SgdSync.sgdDogrula). Burada gösterilen, cihazda hesaplanan ön izlemedir.
+
   if (loading) {
     return (
       <SafeAreaView style={s.safe}>
-        <View style={s.center}><ActivityIndicator color="#1a4fff" size="large" /></View>
+        <View style={s.center}><ActivityIndicator color={renk.vurgu} size="large" /></View>
       </SafeAreaView>
     );
   }
-
-  const name    = profile?.displayName || profile?.ad || 'Sporcu';
-  const sport   = profile?.sporDali || '';
-  const city    = profile?.sehir    || '';
-  const age     = profile?.yas      || '';
-  const sgd     = typeof profile?.sgdScore === 'number' ? profile.sgdScore : 0;
-  const marketV = profile?.marketValue || '—';
-  const initial = name.charAt(0).toUpperCase();
-  const pct     = Math.min(100, Math.round((videoCount / 2) * 100));
-  const sgdCol  = SGD_COLOR(sgd);
 
   return (
     <SafeAreaView style={s.safe}>
       <StatusBar barStyle="light-content" backgroundColor={BG} />
 
-      {/* Header */}
       <View style={s.topbar}>
-        <View>
-          <Text style={s.greeting}>Merhaba, {name}!</Text>
-          {sport ? <Text style={s.sub}>Profesyonel {sport}</Text> : null}
-        </View>
-        <TouchableOpacity
-          style={[s.avatar, { backgroundColor: '#1a4fff' }]}
-          onPress={() => navigation.navigate('ProfileSettings', { uid })}
-        >
-          <Text style={s.avatarText}>{initial}</Text>
-        </TouchableOpacity>
+        {navigation.canGoBack() && (
+          <TouchableOpacity onPress={() => navigation.goBack()} hitSlop={12} accessibilityLabel="Geri">
+            <Ikon ad="geriDon" boyut={28} renkli={renk.metin} />
+          </TouchableOpacity>
+        )}
+        <Text style={s.baslik}>Panelim</Text>
       </View>
 
       <ScrollView contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
 
-        {/* SGD Skor Kartı */}
-        <View style={[s.card, { borderColor: sgdCol + '44', alignItems: 'center', paddingVertical: 24 }]}>
-          <Text style={[s.sgdNumber, { color: sgdCol }]}>{sgd}</Text>
-          <Text style={s.sgdLabel}>SGD Skoru</Text>
-          <Text style={[s.sgdMarket, { color: '#4a6fa5' }]}>Piyasa Değeri: <Text style={{ color: '#00b97a' }}>{marketV}</Text></Text>
-          <TouchableOpacity
-            style={[s.outlineBtn, { borderColor: sgdCol, marginTop: 12 }]}
-            onPress={() => Alert.alert(
-              'SGD Skoru Nedir?',
-              'Sporcu Gelişim ve Değer (SGD) skoru; performans videoları, sözleşme geçmişi, antrenman tutarlılığı ve scout değerlendirmelerine göre hesaplanan 0-100 arası bir endekstir.\n\n0-40: Gelişim aşaması\n41-70: Yükselen sporcu\n71-100: Profesyonel seviye',
+        {/* SGD: puan varsa puan, yoksa puana kaç ölçüm kaldığı */}
+        <View style={[s.card, s.commitRow]}>
+          <Halka oran={sonuc.sgd === null ? sonuc.testSayisi / MIN_TEST : sonuc.sgd / 100} boyut={96} kalinlik={8}>
+            <Text style={s.halkaSayi}>{sonuc.sgd === null ? `${sonuc.testSayisi}/${MIN_TEST}` : String(sonuc.sgd).replace('.', ',')}</Text>
+            <Text style={s.cardSub}>{sonuc.sgd === null ? 'ölçüm' : 'SGD'}</Text>
+          </Halka>
+          <View style={{ flex: 1 }}>
+            <Text style={s.cardTitle}>{bant.etiket}</Text>
+            <Text style={s.cardSub}>
+              {sonuc.sgd === null ? sonuc.uyari : `${sonuc.testSayisi} ölçüm · ${BANT_ADI[sonuc.bant] || 'olgunluk bandı bilinmiyor'}`}
+            </Text>
+            {sonuc.sgd !== null && (
+              <Text style={[s.cardSub, { color: renk.uyari }]}>Ön izleme · il temsilcin doğrulayınca piyasada yayınlanır</Text>
             )}
-          >
-            <Text style={[s.outlineBtnText, { color: sgdCol }]}>SGD Skoru Nedir?</Text>
+            <TouchableOpacity hitSlop={10} style={{ marginTop: 8, alignSelf: 'flex-start' }}
+              onPress={() => Alert.alert(
+              'SGD Nedir?',
+              'SGD bir YETENEK TAHMİNİ DEĞİLDİR. Yaptığın ölçümlerin, aynı yaş ve '
+              + 'olgunluk seviyesindeki sporculara göre yüzdelik özetidir.\n\n'
+              + '"65" demek: yaşıtlarının yaklaşık %65\'i senin ölçümlerinin altında.\n\n'
+              + 'Karşılaştırma kronolojik yaşa değil biyolojik olgunluğa göre yapılır — '
+              + 'geç gelişen sporcular haksız yere geride görünmesin diye.\n\n'
+              + `Puan için en az ${MIN_TEST} ölçüm gerekir; eksik veri tahminle doldurulmaz.\n\n`
+              + `Referans: ${sonuc.kaynak}. Türk gençleri için yayınlanmış norm tablosu `
+              + 'henüz yok; kendi verimiz biriktikçe güncellenecek.',
+            )}
+            >
+              <Text style={s.link}>SGD nedir?</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+
+        {/* Gelişim çizgisi — sporcu yalnız kendi geçmişiyle karşılaştırılır */}
+        <Text style={s.sectionTitle}>Gelişimin</Text>
+        <View style={s.card}>
+          {seri ? (
+            <>
+              {seriler.length > 1 && (
+                <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 12 }} contentContainerStyle={{ gap: 8 }}>
+                  {seriler.map((x) => (
+                    <TouchableOpacity key={x.id} style={[s.cip, x.id === seri.id && s.cipSecili]} onPress={() => setSeciliSeri(x.id)}>
+                      <Text style={[s.cipYazi, x.id === seri.id && { color: renk.zemin }]}>{x.label}</Text>
+                    </TouchableOpacity>
+                  ))}
+                </ScrollView>
+              )}
+              {seriler.length === 1 && <Text style={[s.cardTitle, { marginBottom: 8 }]}>{seri.label}</Text>}
+              <CizgiGrafik key={seri.id} seri={seri} />
+            </>
+          ) : (
+            <Text style={s.emptyText}>Henüz ölçümün yok. İlk ölçümünü gir, gelişim çizgin burada başlasın.</Text>
+          )}
+          <TouchableOpacity style={[s.solidBtn, { marginTop: 16 }]} onPress={() => navigation.navigate('Sports')}>
+            <Text style={s.solidBtnText}>Ölçüm gir</Text>
           </TouchableOpacity>
         </View>
 
-        {/* Performans Video Tracker */}
-        <View style={s.card}>
-          <View style={s.commitRow}>
-            <View style={s.ring}>
-              <View style={[s.ringFill, { borderColor: pct >= 100 ? '#00b97a' : pct >= 50 ? '#c9a227' : '#1a4fff' }]} />
-              <View style={s.ringCenter}>
-                <Text style={s.ringPct}>{pct}%</Text>
-              </View>
-            </View>
-            <View style={{ flex: 1 }}>
-              <Text style={s.cardTitle}>Aylık Video: {videoCount} / 2</Text>
-              <Text style={s.cardSub}>
-                {pct >= 100 ? 'Taahhüt tamamlandı!' : 'Bu ay 2 video yüklemeniz gerekiyor.'}
-              </Text>
-            </View>
+        {/* Aylık video taahhüdü */}
+        <Text style={s.sectionTitle}>Bu ayki videoların</Text>
+        <TouchableOpacity style={[s.card, s.commitRow]} onPress={() => navigation.navigate('MediaCenter', { uid })} activeOpacity={0.8}>
+          <Halka oran={videoCount / AYLIK_VIDEO} boyut={64} renkli={videoCount >= AYLIK_VIDEO ? renk.basari : renk.vurgu}>
+            <Text style={s.ringPct}>{videoCount}/{AYLIK_VIDEO}</Text>
+          </Halka>
+          <View style={{ flex: 1 }}>
+            <Text style={s.cardTitle}>{videoCount >= AYLIK_VIDEO ? 'Bu ay tamamlandı' : `${AYLIK_VIDEO - videoCount} video daha yükle`}</Text>
+            <Text style={s.cardSub}>Aylık en az {AYLIK_VIDEO} video</Text>
           </View>
-          <TouchableOpacity
-            style={[s.solidBtn, { marginTop: 12 }]}
-            onPress={() => Alert.alert(
-              'Video Yükle',
-              'AI Kamera ile analiz yapmak ister misiniz?',
-              [
-                { text: 'İptal', style: 'cancel' },
-                { text: 'Evet', onPress: () => navigation.navigate('AICamera', { uid }) },
-              ],
-            )}
-          >
-            <Text style={s.solidBtnText}>Video Yükle</Text>
-          </TouchableOpacity>
-        </View>
+          <Ikon ad="ileri" boyut={22} renkli={renk.metinSolgun} />
+        </TouchableOpacity>
 
         {/* Aktif Sözleşmeler */}
-        <Text style={s.sectionTitle}>AKTİF SÖZLEŞMELER</Text>
+        <Text style={s.sectionTitle}>Sözleşmelerin</Text>
         {contracts.length === 0 ? (
           <View style={s.emptyCard}>
             <Text style={s.emptyText}>Henüz sözleşme yok</Text>
             <TouchableOpacity
-              onPress={() => navigation.navigate('ScoutFeed', { uid })}
-              style={[s.outlineBtn, { borderColor: '#1a4fff', marginTop: 8 }]}
+              onPress={() => navigation.navigate('SporcuKart', { uid })}
+              style={[s.outlineBtn, { borderColor: renk.cizgi, marginTop: 12 }]}
             >
-              <Text style={[s.outlineBtnText, { color: '#1a4fff' }]}>Scout Feed'e Git</Text>
+              <Text style={[s.outlineBtnText, { color: renk.metin }]}>Kartını sponsorlara hazırla</Text>
             </TouchableOpacity>
           </View>
         ) : (
@@ -205,10 +264,10 @@ export default function SporcuDashboardScreen({ navigation }) {
               </View>
               {c.durum ? (
                 <View style={[s.badge, {
-                  backgroundColor: c.durum === 'aktif' ? '#00b97a22' : '#1a4fff22',
-                  borderColor: c.durum === 'aktif' ? '#00b97a' : '#1a4fff',
+                  backgroundColor: c.durum === 'aktif' ? renk.basariSis : renk.vurguSis,
+                  borderColor: c.durum === 'aktif' ? renk.basari : renk.vurgu,
                 }]}>
-                  <Text style={[s.badgeText, { color: c.durum === 'aktif' ? '#00b97a' : '#1a4fff' }]}>
+                  <Text style={[s.badgeText, { color: c.durum === 'aktif' ? renk.basari : renk.vurgu }]}>
                     {c.durum}
                   </Text>
                 </View>
@@ -221,80 +280,38 @@ export default function SporcuDashboardScreen({ navigation }) {
             style={[s.outlineBtn, { borderColor: BDR, marginBottom: 16 }]}
             onPress={() => navigation.navigate('ContractView', { uid })}
           >
-            <Text style={[s.outlineBtnText, { color: '#4a6fa5' }]}>Tüm Sözleşmeler →</Text>
+            <Text style={[s.outlineBtnText, { color: renk.metinSolgun }]}>Tüm sözleşmeler</Text>
           </TouchableOpacity>
         )}
 
         {/* Scout Match Bildirimleri */}
         {matches.length > 0 && (
           <>
-            <Text style={s.sectionTitle}>SCOUT EŞLEŞMELERİ</Text>
+            <Text style={s.sectionTitle}>Seninle ilgilenenler</Text>
             {matches.map(m => (
               <View key={m.id} style={s.listCard}>
                 <View style={{ flex: 1 }}>
-                  <Text style={s.cardTitle}>{m.scoutAd || m.scoutId || 'Scout'}</Text>
-                  <Text style={s.cardSub}>{m.createdAt?.toDate?.()?.toLocaleDateString('tr-TR') || ''}</Text>
+                  <Text style={s.cardTitle}>{m.scoutAd || 'Gözlemci'}</Text>
+                  <Text style={s.cardSub}>{m.matchedAt?.toDate?.()?.toLocaleDateString('tr-TR') || ''}</Text>
                 </View>
                 <View style={{ flexDirection: 'row', gap: 6 }}>
                   <TouchableOpacity
-                    style={[s.badge, { backgroundColor: '#00b97a22', borderColor: '#00b97a' }]}
+                    style={[s.badge, { backgroundColor: renk.basariSis, borderColor: renk.basari }]}
                     onPress={() => handleMatchAction(m.id, 'accepted')}
                   >
-                    <Text style={[s.badgeText, { color: '#00b97a' }]}>Kabul</Text>
+                    <Text style={[s.badgeText, { color: renk.basari }]}>Kabul</Text>
                   </TouchableOpacity>
                   <TouchableOpacity
-                    style={[s.badge, { backgroundColor: '#e8454522', borderColor: '#e84545' }]}
+                    style={[s.badge, { backgroundColor: renk.hataSis, borderColor: renk.hata }]}
                     onPress={() => handleMatchAction(m.id, 'rejected')}
                   >
-                    <Text style={[s.badgeText, { color: '#e84545' }]}>Reddet</Text>
+                    <Text style={[s.badgeText, { color: renk.hata }]}>Reddet</Text>
                   </TouchableOpacity>
                 </View>
               </View>
             ))}
           </>
         )}
-
-        {/* Medya Merkezi Kısayolu */}
-        <Text style={s.sectionTitle}>MEDYA MERKEZİ</Text>
-        {lastVideos.length === 0 ? (
-          <View style={s.emptyCard}>
-            <Text style={s.emptyText}>Henüz video yüklenmedi</Text>
-          </View>
-        ) : (
-          lastVideos.map(v => (
-            <View key={v.id} style={s.listCard}>
-              <Text style={s.cardTitle}>{v.baslik || v.title || 'Video'}</Text>
-              <Text style={s.cardSub}>{v.createdAt?.toDate?.()?.toLocaleDateString('tr-TR') || ''}</Text>
-            </View>
-          ))
-        )}
-        <TouchableOpacity
-          style={[s.outlineBtn, { borderColor: BDR, marginBottom: 16 }]}
-          onPress={() => navigation.navigate('MediaCenter', { uid })}
-        >
-          <Text style={[s.outlineBtnText, { color: '#4a6fa5' }]}>Medya Merkezine Git →</Text>
-        </TouchableOpacity>
-
-        {/* Hızlı Erişim */}
-        <Text style={s.sectionTitle}>HIZLI ERİŞİM</Text>
-        <View style={s.quickGrid}>
-          {[
-            { icon: '🎬', label: 'Medya Merkezi',   screen: 'MediaCenter'     },
-            { icon: '📄', label: 'Sözleşmeler',     screen: 'ContractView'    },
-            { icon: '🤖', label: 'AI Analiz',        screen: 'AICamera'        },
-            { icon: '⚙️', label: 'Profil Ayarları', screen: 'ProfileSettings' },
-          ].map(({ icon, label, screen }) => (
-            <TouchableOpacity
-              key={screen}
-              style={s.quickCard}
-              onPress={() => navigation.navigate(screen, { uid })}
-              activeOpacity={0.8}
-            >
-              <Text style={s.quickIcon}>{icon}</Text>
-              <Text style={s.quickLabel}>{label}</Text>
-            </TouchableOpacity>
-          ))}
-        </View>
 
       </ScrollView>
     </SafeAreaView>
@@ -306,41 +323,33 @@ const s = StyleSheet.create({
   center:        { flex: 1, justifyContent: 'center', alignItems: 'center' },
   scroll:        { padding: 16, paddingBottom: 40 },
 
-  topbar:        { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 20, paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: BDR },
-  greeting:      { color: '#fff', fontSize: 16, fontWeight: '800' },
-  sub:           { color: '#8ba8d4', fontSize: 11, marginTop: 2 },
-  avatar:        { width: 38, height: 38, borderRadius: 19, justifyContent: 'center', alignItems: 'center' },
-  avatarText:    { color: '#fff', fontSize: 16, fontWeight: '800' },
+  topbar:        { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 16, paddingVertical: 12 },
+  baslik:        { color: renk.metin, fontSize: 22, fontWeight: '800' },
+  link:          { color: renk.vurgu, fontSize: 14, fontWeight: '700' },
+  halkaSayi:     { color: renk.metin, fontSize: 24, fontWeight: '800' },
+  cip:           { paddingHorizontal: 12, paddingVertical: 7, borderRadius: 16, backgroundColor: renk.yuzey2 },
+  cipSecili:     { backgroundColor: renk.metin },
+  cipYazi:       { color: renk.metin, fontSize: 13, fontWeight: '600' },
 
-  card:          { backgroundColor: CARD, borderRadius: 14, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: BDR },
+  card:          { backgroundColor: CARD, borderRadius: 14, padding: 16, marginBottom: 12 },
   listCard:      { backgroundColor: CARD, borderRadius: 12, padding: 12, marginBottom: 8, borderWidth: 1, borderColor: BDR, flexDirection: 'row', alignItems: 'center', gap: 8 },
-  emptyCard:     { backgroundColor: CARD, borderRadius: 12, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: BDR, alignItems: 'center' },
-  emptyText:     { color: '#4a6fa5', fontSize: 13 },
+  emptyCard:     { backgroundColor: CARD, borderRadius: 12, padding: 16, marginBottom: 12, alignItems: 'center' },
+  emptyText:     { color: renk.metinSolgun, fontSize: 13 },
 
-  sgdNumber:     { fontSize: 64, fontWeight: '900', lineHeight: 70 },
-  sgdLabel:      { color: '#8ba8d4', fontSize: 13, marginTop: 2 },
-  sgdMarket:     { fontSize: 12, marginTop: 6 },
 
-  cardTitle:     { color: '#fff', fontSize: 13, fontWeight: '700', flex: 1 },
-  cardSub:       { color: '#4a6fa5', fontSize: 11, marginTop: 2 },
+  cardTitle:     { color: renk.metin, fontSize: 16, fontWeight: '700' },
+  cardSub:       { color: renk.metinIkinci, fontSize: 13, lineHeight: 18, marginTop: 2 },
 
   commitRow:     { flexDirection: 'row', alignItems: 'center', gap: 14 },
-  ring:          { width: 60, height: 60, justifyContent: 'center', alignItems: 'center' },
-  ringFill:      { position: 'absolute', width: 60, height: 60, borderRadius: 30, borderWidth: 5, borderColor: '#1a4fff' },
-  ringCenter:    { justifyContent: 'center', alignItems: 'center' },
-  ringPct:       { color: '#fff', fontSize: 13, fontWeight: '900' },
+  ringPct:       { color: renk.metin, fontSize: 13, fontWeight: '900' },
 
   badge:         { paddingHorizontal: 8, paddingVertical: 3, borderRadius: 6, borderWidth: 1 },
-  badgeText:     { fontSize: 10, fontWeight: '700' },
+  badgeText:     { fontSize: 11, fontWeight: '700' },
 
-  solidBtn:      { backgroundColor: '#1a4fff', borderRadius: 10, paddingVertical: 10, alignItems: 'center' },
-  solidBtnText:  { color: '#fff', fontWeight: '700', fontSize: 13 },
-  outlineBtn:    { borderRadius: 10, paddingVertical: 9, alignItems: 'center', borderWidth: 1 },
-  outlineBtnText:{ fontWeight: '700', fontSize: 12 },
+  solidBtn:      { backgroundColor: renk.vurgu, borderRadius: 10, paddingVertical: 10, alignItems: 'center' },
+  solidBtnText:  { color: renk.metin, fontWeight: '700', fontSize: 15 },
+  outlineBtn:    { borderRadius: 10, paddingVertical: 10, paddingHorizontal: 16, alignItems: 'center', borderWidth: 1 },
+  outlineBtnText:{ fontWeight: '700', fontSize: 14 },
 
-  sectionTitle:  { color: '#4a6fa5', fontSize: 10, fontWeight: '700', letterSpacing: 2, marginBottom: 10, marginTop: 4 },
-  quickGrid:     { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-  quickCard:     { width: '47%', backgroundColor: CARD, borderRadius: 14, padding: 18, alignItems: 'center', borderWidth: 1, borderColor: BDR },
-  quickIcon:     { fontSize: 28, marginBottom: 8 },
-  quickLabel:    { color: '#fff', fontSize: 12, fontWeight: '700', textAlign: 'center' },
+  sectionTitle:  { color: renk.metin, fontSize: 16, fontWeight: '800', marginBottom: 10, marginTop: 12 },
 });

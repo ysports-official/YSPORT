@@ -2,11 +2,13 @@ import { auth } from '../../services/FirebaseConfig';
 import React, { useState, useEffect, useCallback } from 'react';
 import {
   View, Text, ScrollView, TouchableOpacity, StyleSheet,
-  StatusBar, ActivityIndicator, Alert, RefreshControl,
+  StatusBar, ActivityIndicator, RefreshControl,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { getFirestore, collection, getDocs, query, where, orderBy, limit } from 'firebase/firestore';
 import { getApp } from 'firebase/app';
+import { renk } from '../../theme';
+import Ikon from '../../theme/Ikon';
 
 const TABS = [
   { key: 'all',      label: 'Tümü'    },
@@ -20,17 +22,17 @@ function relativeTime(ts) {
   const ms   = ts?.toDate ? ts.toDate().getTime() : new Date(ts).getTime();
   const diff  = Date.now() - ms;
   const mins  = Math.floor(diff / 60000);
-  if (mins < 60)  return `${mins}d önce`;
+  if (mins < 60)  return `${mins} dk önce`;
   const hrs  = Math.floor(mins / 60);
-  if (hrs  < 24)  return `${hrs}s önce`;
+  if (hrs  < 24)  return `${hrs} sa önce`;
   return `${Math.floor(hrs / 24)} gün önce`;
 }
 
 function statusBadge(status, superMatch) {
-  if (superMatch) return { label: '⭐ SÜPER MATCH', color: '#c9a227', bg: '#c9a22722' };
-  if (status === 'accepted') return { label: 'Kabul ✓',      color: '#00b97a', bg: '#00b97a22' };
-  if (status === 'rejected') return { label: 'Reddedildi ✕', color: '#e84545', bg: '#e8454522' };
-  return { label: 'Bekliyor ⏳', color: '#4a6fa5', bg: '#4a6fa522' };
+  if (superMatch) return { label: 'Öncelikli', color: renk.uyari, bg: renk.uyariSis };
+  if (status === 'accepted') return { label: 'Kabul',      color: renk.basari, bg: renk.basariSis };
+  if (status === 'rejected') return { label: 'Reddedildi', color: renk.hata, bg: renk.hataSis };
+  return { label: 'Bekliyor', color: renk.metinSolgun, bg: renk.yuzey2 };
 }
 
 export default function ScoutListScreen({ navigation }) {
@@ -70,9 +72,9 @@ export default function ScoutListScreen({ navigation }) {
   if (loading) {
     return (
       <SafeAreaView style={s.safe}>
-        <StatusBar barStyle="light-content" backgroundColor="#090b11" />
+        <StatusBar barStyle="light-content" backgroundColor={renk.zemin} />
         <View style={s.center}>
-          <ActivityIndicator color="#1a4fff" size="large" />
+          <ActivityIndicator color={renk.vurgu} size="large" />
           <Text style={s.loadingText}>Eşleşmeler yükleniyor...</Text>
         </View>
       </SafeAreaView>
@@ -81,11 +83,14 @@ export default function ScoutListScreen({ navigation }) {
 
   return (
     <SafeAreaView style={s.safe}>
-      <StatusBar barStyle="light-content" backgroundColor="#090b11" />
+      <StatusBar barStyle="light-content" backgroundColor={renk.zemin} />
 
       {/* Header */}
       <View style={s.topbar}>
-        <Text style={s.title}>💚 Scout Listem</Text>
+        <TouchableOpacity onPress={() => navigation.goBack()} hitSlop={12} accessibilityLabel="Geri">
+          <Ikon ad="geriDon" boyut={28} renkli={renk.metin} />
+        </TouchableOpacity>
+        <Text style={s.title}>Takip listem</Text>
         <View style={s.countBadge}>
           <Text style={s.countText}>{matches.length}</Text>
         </View>
@@ -103,13 +108,13 @@ export default function ScoutListScreen({ navigation }) {
       <ScrollView
         contentContainerStyle={s.scroll}
         showsVerticalScrollIndicator={false}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); load(true); }} tintColor="#1a4fff" />}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); load(true); }} tintColor={renk.vurgu} />}
       >
         {filtered.length === 0 ? (
           <View style={s.emptyBox}>
-            <Text style={s.emptyText}>Henüz eşleşme yok — Scout Feed'e git</Text>
+            <Text style={s.emptyText}>Henüz eşleşme yok — Yetenek Avı'na git</Text>
             <TouchableOpacity style={s.emptyBtn} onPress={() => navigation.navigate('Scout')}>
-              <Text style={s.emptyBtnText}>Scout Feed'e Git →</Text>
+              <Text style={s.emptyBtnText}>Yetenek Avı'na Git →</Text>
             </TouchableOpacity>
           </View>
         ) : (
@@ -144,16 +149,10 @@ export default function ScoutListScreen({ navigation }) {
 
                 <View style={s.btnRow}>
                   <TouchableOpacity
-                    style={[s.btn, { borderColor: '#1a4fff55' }]}
-                    onPress={() => Alert.alert('Sporcu Profili', 'Sporcu profili yakında aktif olacak.')}
+                    style={[s.btn, { borderColor: renk.vurguSis }]}
+                    onPress={() => navigation.navigate('SporcuDetay', { id: m.athleteId })}
                   >
-                    <Text style={[s.btnText, { color: '#1a4fff' }]}>Profili Gör</Text>
-                  </TouchableOpacity>
-                  <TouchableOpacity
-                    style={[s.btn, { borderColor: '#00b97a55', marginLeft: 8 }]}
-                    onPress={() => Alert.alert('Mesajlaşma', 'Mesajlaşma yakında aktif olacak.')}
-                  >
-                    <Text style={[s.btnText, { color: '#00b97a' }]}>Mesaj Gönder</Text>
+                    <Text style={[s.btnText, { color: renk.vurgu }]}>Profili Gör</Text>
                   </TouchableOpacity>
                 </View>
               </View>
@@ -166,37 +165,37 @@ export default function ScoutListScreen({ navigation }) {
 }
 
 const s = StyleSheet.create({
-  safe:          { flex: 1, backgroundColor: '#090b11' },
+  safe:          { flex: 1, backgroundColor: renk.zemin },
   center:        { flex: 1, justifyContent: 'center', alignItems: 'center', gap: 12 },
-  loadingText:   { color: '#4a6fa5', fontSize: 13 },
-  topbar:        { paddingHorizontal: 20, paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: '#1e2d4a', flexDirection: 'row', alignItems: 'center', gap: 10 },
-  title:         { color: '#fff', fontSize: 16, fontWeight: '800', flex: 1 },
-  countBadge:    { backgroundColor: '#00b97a22', borderRadius: 10, paddingHorizontal: 10, paddingVertical: 4, borderWidth: 1, borderColor: '#00b97a44' },
-  countText:     { color: '#00b97a', fontSize: 13, fontWeight: '900' },
+  loadingText:   { color: renk.metinSolgun, fontSize: 13 },
+  topbar:        { paddingHorizontal: 20, paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: renk.cizgi, flexDirection: 'row', alignItems: 'center', gap: 10 },
+  title:         { color: renk.metin, fontSize: 16, fontWeight: '800', flex: 1 },
+  countBadge:    { backgroundColor: renk.basariSis, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 4, borderWidth: 1, borderColor: renk.basariSis },
+  countText:     { color: renk.basari, fontSize: 13, fontWeight: '900' },
   tabScroll:     { flexGrow: 0 },
   tabRow:        { flexDirection: 'row', paddingHorizontal: 16, paddingVertical: 10, gap: 8 },
-  tab:           { paddingHorizontal: 16, paddingVertical: 7, borderRadius: 20, backgroundColor: '#161d2e', borderWidth: 1, borderColor: '#1e2d4a' },
-  tabActive:     { backgroundColor: '#1a4fff', borderColor: '#1a4fff' },
-  tabText:       { color: '#4a6fa5', fontSize: 12, fontWeight: '700' },
-  tabTextActive: { color: '#fff' },
+  tab:           { paddingHorizontal: 16, paddingVertical: 7, borderRadius: 20, backgroundColor: renk.yuzey, borderWidth: 1, borderColor: renk.cizgi },
+  tabActive:     { backgroundColor: renk.vurgu, borderColor: renk.vurgu },
+  tabText:       { color: renk.metinSolgun, fontSize: 12, fontWeight: '700' },
+  tabTextActive: { color: renk.metin },
   scroll:        { padding: 16, paddingBottom: 40 },
-  card:          { backgroundColor: '#161d2e', borderRadius: 16, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: '#1e2d4a', overflow: 'hidden' },
-  superStripe:   { position: 'absolute', top: 0, left: 0, right: 0, height: 3, backgroundColor: '#c9a227' },
+  card:          { backgroundColor: renk.yuzey, borderRadius: 16, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: renk.cizgi, overflow: 'hidden' },
+  superStripe:   { position: 'absolute', top: 0, left: 0, right: 0, height: 3, backgroundColor: renk.uyari },
   cardTop:       { flexDirection: 'row', alignItems: 'flex-start', marginBottom: 10 },
-  athleteName:   { color: '#fff', fontSize: 15, fontWeight: '800' },
-  athleteSub:    { color: '#4a6fa5', fontSize: 11, marginTop: 3 },
+  athleteName:   { color: renk.metin, fontSize: 15, fontWeight: '800' },
+  athleteSub:    { color: renk.metinSolgun, fontSize: 12, marginTop: 3 },
   statusBadge:   { borderRadius: 8, paddingHorizontal: 8, paddingVertical: 4, borderWidth: 1, marginLeft: 8 },
-  statusText:    { fontSize: 11, fontWeight: '700' },
+  statusText:    { fontSize: 12, fontWeight: '700' },
   cardMeta:      { flexDirection: 'row', alignItems: 'center', marginBottom: 12, gap: 10 },
-  sgdBox:        { flexDirection: 'row', alignItems: 'baseline', gap: 4, backgroundColor: '#1a4fff22', borderRadius: 8, paddingHorizontal: 10, paddingVertical: 4 },
-  sgdNum:        { color: '#1a4fff', fontSize: 16, fontWeight: '900' },
-  sgdLbl:        { color: '#1a4fff', fontSize: 9, fontWeight: '700' },
-  time:          { color: '#4a6fa5', fontSize: 11 },
+  sgdBox:        { flexDirection: 'row', alignItems: 'baseline', gap: 4, backgroundColor: renk.vurguSis, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 4 },
+  sgdNum:        { color: renk.vurgu, fontSize: 16, fontWeight: '900' },
+  sgdLbl:        { color: renk.vurgu, fontSize: 12, fontWeight: '700' },
+  time:          { color: renk.metinSolgun, fontSize: 12 },
   btnRow:        { flexDirection: 'row' },
   btn:           { flex: 1, borderWidth: 1, borderRadius: 10, paddingVertical: 9, alignItems: 'center' },
   btnText:       { fontSize: 12, fontWeight: '700' },
-  emptyBox:      { backgroundColor: '#161d2e', borderRadius: 16, padding: 32, alignItems: 'center', gap: 16, marginTop: 40 },
-  emptyText:     { color: '#4a6fa5', fontSize: 14, textAlign: 'center' },
-  emptyBtn:      { backgroundColor: '#8b2fff', borderRadius: 12, paddingHorizontal: 20, paddingVertical: 12 },
-  emptyBtnText:  { color: '#fff', fontSize: 13, fontWeight: '800' },
+  emptyBox:      { backgroundColor: renk.yuzey, borderRadius: 16, padding: 32, alignItems: 'center', gap: 16, marginTop: 40 },
+  emptyText:     { color: renk.metinSolgun, fontSize: 14, textAlign: 'center' },
+  emptyBtn:      { backgroundColor: renk.mor, borderRadius: 12, paddingHorizontal: 20, paddingVertical: 12 },
+  emptyBtnText:  { color: renk.metin, fontSize: 13, fontWeight: '800' },
 });

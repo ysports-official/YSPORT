@@ -4,7 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Y SPORTS — Türkiye'nin Akıllı Şehir Spor Ekosistemi</title>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+<!-- Google Fonts baglantisi KALDIRILDI (8 Agustos 2026)
+     Iki sebep: (1) her acilista fonts.googleapis.com'a istek gidiyor ve
+     kullanicinin IP adresi ucuncu tarafa ulasiyor — cocuk uygulamasinda
+     gereksiz veri akisi; (2) internet yoksa yazi tipi hic gelmiyor.
+     Sistem yazi tipleri kullaniliyor; gorunum farki ihmal edilebilir. -->
 <style>
 /* CSS RESET & MOBILE FRAME DESIGN SYSTEM */
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
@@ -347,13 +351,11 @@ input:checked + .slider:before { transform: translateX(20px); background-color: 
 
 </style>
 
-<!-- Firebase SDK (compat) -->
-<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<!-- Firebase SDK KALDIRILDI (8 Agustos 2026)
+     Alti etiket vardi ve ucu AYNISININ TEKRARIYDI (app/auth/firestore iki kez).
+     WebView artik Firebase kullanmiyor: kimlik ve veritabani yazmalari native
+     tarafta. Bu ayni zamanda uc harici CDN istegini de kaldiriyor — sayfa daha
+     hizli aciliyor ve cevrimdisi davranisi iyilesiyor. -->
 </head>
 <body>
 
@@ -1919,7 +1921,21 @@ function buildOrderBookMobile(){
 
 // Recalculates SGD dynamic valuation based on sliders
 function recalcSgdSim(){
-  const sgs = parseInt(document.getElementById('slSgs').value);
+  // ⚠️ BU FONKSIYON ACILISTA PATLIYORDU.
+  // Okudugu dort oge (slSgs, slYas, slMedal, slMedia) HTML'de HIC YOK —
+  // kaldirilmis bir "SGD simulatoru" arayuzunden kalma. getElementById null
+  // donuyor ve `.value` okumasi TypeError firlatiyordu.
+  //
+  // initApp bu fonksiyonu cagirdigi icin acilis TAM ORADA kesiliyordu:
+  // sonraki adimlar (renderSportsMob, buildAthletesListMob, acilis ekranini
+  // gizleme) HIC calismiyordu. Kullanici "YUKLENIYOR..." ekraninda kaliyor,
+  // AI kameraya asla ulasamiyordu.
+  //
+  // Oge yoksa sessizce cik — bu ekran zaten kaldirilmis.
+  const _sl = document.getElementById('slSgs');
+  if (!_sl) return;
+
+  const sgs = parseInt(_sl.value);
   const yas = parseInt(document.getElementById('slYas').value);
   const medal = parseInt(document.getElementById('slMedal').value);
   const media = parseInt(document.getElementById('slMedia').value);
@@ -2147,21 +2163,58 @@ function executeTradeMob(){
 
 // 9. GOOGLE LOGIN MOBILE
 let _gTarget = 'pg4';
-// ─── FIREBASE INIT ────────────────────────────────────────────────────────────
-const firebaseConfig = {
-  apiKey: "AIzaSyD-6fZ_7ZS3cnS--VGcib_f6n_S2wG5QVw",
-  authDomain: "ysports-31e37.firebaseapp.com",
-  projectId: "ysports-31e37",
-  storageBucket: "ysports-31e37.firebasestorage.app",
-  messagingSenderId: "734566007827",
-  appId: "1:734566007827:web:da19d79901b6a4599d6be6"
+// ─── FIREBASE INIT KALDIRILDI ─────────────────────────────────────────────────
+// Burada IKINCI bir firebaseConfig duruyordu (native taraftakinin kopyasi) ve
+// `firebase.initializeApp(...)` EN UST SEVIYEDE cagriliyordu. Yani CDN'den gelen
+// betik yuklenemezse bu satir firlatir ve TUM script blogu olurdu — cift
+// `let _gTarget` hatasiyla ayni sinif bir kirilganlik.
+/* ═══════════════════════════════════════════════════════════════════════
+   FIREBASE KATMANI SOKULDU — 8 Agustos 2026
+
+   Bu dosya bir "AI kamera ekrani" degildi: 12 kendi sayfasi, KENDI Firebase
+   yapilandirmasi, KENDI kimlik dogrulamasi (anonim giris, SMS ile giris) ve
+   KENDI veritabani yazmalari olan PARALEL BIR UYGULAMAYDI.
+
+   Neden sokuldu:
+   1. GUVENLIK: "Google ile giris" dugmesi aslinda `signInAnonymously()`
+      cagirip kullaniciyi 'Ziyaretci' diye kaydediyordu. Bu, React Native
+      tarafinda kurulan YAS KAPISININ ETRAFINDAN DOLASAN bir yoldu —
+      dogum tarihi olmayan bir oturum acip users/ kaydi yaratiyordu.
+   2. HUKUK: signContract() `userId: 'anonim'`, `durum: 'imzalandi'` diye
+      sozlesme kaydi yaziyordu. Kimligi belirsiz tarafla "imzalanmis"
+      sozlesme kaydi olusturmak kabul edilemez.
+   3. Metro bu dosyayi DERLEMEZ; icindeki hicbir hata derlemede yakalanmaz.
+      Cift `let _gTarget` hatasi tam bu yuzden aylarca fark edilmedi.
+   4. Ikinci bir firebaseConfig = ikinci bir dogruluk kaynagi.
+
+   Yeni mimari: WebView YALNIZCA poz tespiti yapar. Kimlik, kurallar ve
+   veritabani yazmalari NATIVE tarafta — orada test edilmis, firestore.rules
+   ile korunuyor ve yas/veli kapisindan geciyor. Sonuc `postMessage` ile
+   native'e gonderilir (bkz. AIScreen.js onMessage).
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/** Native tarafa mesaj gonderir. WebView disinda calisirsa sessizce yutar. */
+function _native(tur, veri) {
+  try { window.ReactNativeWebView.postMessage(JSON.stringify({ tur: tur, veri: veri })); }
+  catch (e) { console.warn('native kopru yok:', tur); }
+}
+
+// Sokulen Firebase yuzeyi yerine acik hata veren vekiller. Boylece kalan bir
+// cagri SESSIZCE calismaz, gorunur olur.
+const _sokuldu = (ad) => { throw new Error(ad + ': WebView icinden Firebase erisimi kaldirildi'); };
+const _auth = {
+  get currentUser() { return null; },
+  onAuthStateChanged() { /* native tarafta */ },
+  signInAnonymously() { _sokuldu('signInAnonymously'); },
+  signInWithPhoneNumber() { _sokuldu('signInWithPhoneNumber'); },
 };
-const _fbApp = firebase.initializeApp(firebaseConfig);
-const _auth = firebase.auth();
-const _db = firebase.firestore();
+const _db = { collection() { _sokuldu('firestore'); } };
 
 let _confirmationResult = null;
-let _gTarget = 'pg4';
+// `let _gTarget` YUKARIDA (Google giris bolumunde) zaten tanimli. Ayni kapsamda
+// ikinci kez `let` ile tanimlamak PARSE ZAMANI SyntaxError'udur ve tarayici o
+// script blogunu HIC calistirmaz — yani bu dosyadaki TUM JavaScript oluydu:
+// AI kamera, Firebase baslatma, sayfa gecisi (pg), hicbiri calismiyordu.
 
 _auth.onAuthStateChanged(async (user) => {
   if (user) {
@@ -2173,22 +2226,27 @@ _auth.onAuthStateChanged(async (user) => {
 });
 
 async function _saveUser(user, role, displayName) {
-  const ref = _db.collection('users').doc(user.uid);
-  const snap = await ref.get();
-  const base = { uid: user.uid, role, phone: user.phoneNumber || null, email: user.email || null, updatedAt: firebase.firestore.FieldValue.serverTimestamp() };
-  if (!snap.exists) { base.displayName = displayName || ''; base.createdAt = firebase.firestore.FieldValue.serverTimestamp(); }
-  await ref.set(base, { merge: true });
-  const roleMap = { sporcu: 'sporcular', sponsor: 'sponsorlar', federasyon: 'federasyonlar', kulup: 'kuluplar', temsilci: 'temsilciler' };
-  const col = roleMap[role];
-  if (col) await _db.collection(col).doc(user.uid).set({ uid: user.uid, displayName: displayName || '', updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
+  // ⚠️ KULLANICI KAYDI YAZMA KALDIRILDI.
+  // Bu fonksiyon users/ ve rol koleksiyonuna (sporcular, kulupler…) kayit
+  // aciyordu — dogum tarihi, veli onayi ve yasal onay OLMADAN. Yani React
+  // Native tarafindaki butun kapilari atlayan ikinci bir kayit yoluydu.
+  //
+  // Ayrica rol koleksiyon adlari da YANLISTI: burada 'kuluplar' ve
+  // 'temsilciler' yaziyor; native taraf ve firestore.rules 'kulupler' ve
+  // 'ilTemsilcileri' kullaniyor. Yani yazdigi kayitlari hicbir panel okumazdi.
+  _native('kayitIstendi', { rol: role });
 }
 
 function openGoogleModal(userType, target){
   _gTarget = target;
-  _auth.signInAnonymously()
-    .then(r => _saveUser(r.user, userType, 'Ziyaretci').then(() => r))
-    .then(() => { t('Giris basarili!'); setTimeout(() => pg(_gTarget), 500); })
-    .catch(err => t('Giris hatasi: ' + err.message));
+  // ⚠️ ANONIM GIRIS KALDIRILDI.
+  // Bu dugme "Google ile giris" diyor ama aslinda signInAnonymously() cagirip
+  // kullaniciyi 'Ziyaretci' adiyla users/ ve rol koleksiyonuna kaydediyordu.
+  // Yani dogum tarihi olmayan bir oturum aciliyordu — React Native tarafinda
+  // kurulan YAS KAPISININ ETRAFINDAN DOLASAN bir yol. Ayrica yazdigi kayit
+  // veli onayi akisindan da gecmiyordu.
+  t('Giris uygulama uzerinden yapilir.');
+  _native('girisIstendi', { hedef: target });
 }
 function closeGoogleModal(){ document.getElementById('googleModal').classList.remove('show'); }
 function selectGoogleAccMob(email){ closeGoogleModal(); openGoogleModal(activeLoginRole, _gTarget); }
@@ -2197,16 +2255,17 @@ function selectGoogleAccMob(email){ closeGoogleModal(); openGoogleModal(activeLo
 let _sTarget = 'pg4';
 function openSmsModal(target){
   _sTarget = target;
+  // ⚠️ SMS ILE GIRIS KALDIRILDI.
+  // Telefonla giris, uygulamanin guvenlik modelinde HIC yok: firestore.rules
+  // bu yontemi hesaba katmiyor, yas/veli kapisi bu yoldan gecmiyor ve
+  // '+90' varsayimi zaten uluslararasi kullanimda yanlis.
+  t('Giris uygulama uzerinden yapilir.');
+  _native('girisIstendi', { hedef: target, yontem: 'sms' });
+  return;
+
+  /* eski akis — bilerek erisilmez birakildi
   const phone = (document.getElementById('loginPhone').value || '').trim();
   const fmt = phone.startsWith('+') ? phone : '+90' + phone.replace(/^0/, '');
-  document.getElementById('smsPhoneLabel').textContent = fmt + ' adresine kod gonderiliyor...';
-  const statusEl = document.getElementById('smsStatusMsg');
-  if (statusEl) statusEl.textContent = 'Bekleyin...';
-  ['s1','s2','s3','s4'].forEach(id => document.getElementById(id).value = '');
-
-  if (!window._recaptchaVerifier) {
-    window._recaptchaVerifier = new firebase.auth.RecaptchaVerifier('recaptcha-container', { size: 'invisible', callback: () => {} });
-  }
   _auth.signInWithPhoneNumber(fmt, window._recaptchaVerifier)
     .then(result => {
       _confirmationResult = result;
@@ -2219,6 +2278,7 @@ function openSmsModal(target){
       t('Kod gonderilemedi: ' + err.message);
       if (window._recaptchaVerifier) { window._recaptchaVerifier.clear(); window._recaptchaVerifier = null; }
     });
+  */
 }
 function closeSmsModal(){ document.getElementById('smsModal').classList.remove('show'); }
 function smsInpNext(el, nextId){ if(el.value.length === 1) document.getElementById(nextId).focus(); }
@@ -2267,21 +2327,24 @@ function simProfileImageMob(event){
   reader.readAsDataURL(file);
 }
 
-// 12. GEOLOCATION POSITIONER
+// 12. KONUM ALMA — KALDIRILDI (8 Agustos 2026)
+//
+// ⚠️ Bu fonksiyon TAM GPS KOORDINATINI aliyor ve dogrudan UCUNCU BIR TARAFA
+// gonderiyordu:
+//     navigator.geolocation.getCurrentPosition(...)
+//     fetch('https://nominatim.openstreetmap.org/reverse?lat=..&lon=..')
+//
+// Bu, KVKK aydinlatma metnimizle DOGRUDAN CELISIYORDU. Metin sunu diyor:
+//     "Konum | Yalnizca il/bolge duzeyinde, YAKLASIK"
+//     "Islenmeyen veriler: ... GPS koordinati"
+// Yani beyan ettigimizin tam tersini yapiyorduk — ustelik kullanicilarinin
+// onemli kismi 18 yas alti olan bir uygulamada, cocugun kesin konumu
+// yurt disindaki bir sunucuya gidiyordu.
+//
+// Sehir bilgisi zaten kullanicidan BEYAN olarak aliniyor (Ayarlar > Sehir);
+// GPS'e hic gerek yok.
 function openMaps(){
-  if(navigator.geolocation){
-    navigator.geolocation.getCurrentPosition(pos => {
-      const lat = pos.coords.latitude;
-      const lng = pos.coords.longitude;
-      fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json`)
-        .then(r => r.json())
-        .then(d => {
-          const city = d.address.city || d.address.town || d.address.state || 'Samsun';
-          document.getElementById('cityName').textContent = city;
-          t('📍 Konum güncellendi: ' + city);
-        }).catch(() => {});
-    });
-  }
+  _native('konumIstendi', {});
 }
 
 // 13. PDF SIM DOWNLOADER
@@ -3206,9 +3269,15 @@ function clearSignature() {
 function signContract() {
   const user = _auth.currentUser;
   const hash = Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2,6).toUpperCase();
-  _db.collection('sozlesmeler').add({ userId: user ? user.uid : 'anonim', tip: currentContractType || 'genel', hash, durum: 'imzalandi', imzaTarihi: firebase.firestore.FieldValue.serverTimestamp() })
-    .then(() => { alert('Sozlesme dijital imzayla kaydedildi!\nHash: ' + hash); closeContractModal(); })
-    .catch(() => { alert('Sozlesme kaydedildi. Hash: ' + hash); closeContractModal(); });
+  // ⚠️ SOZLESME IMZALAMA KALDIRILDI.
+  // Buradan `userId: 'anonim'`, `durum: 'imzalandi'` diye kayit yaziliyordu.
+  // Kimligi belirsiz bir tarafla "imzalanmis" sozlesme kaydi olusturmak
+  // hukuken kabul edilemez; ustelik hash rastgele uretiliyordu, metnin
+  // icerigiyle hicbir iliskisi yoktu.
+  // Gercek onay OnayKapisiScreen'den gecer: metin surumu, zaman damgasi ve
+  // degistirilemez kanit kaydiyla birlikte.
+  alert('Sozlesme onayi uygulama uzerinden yapilir.');
+  closeContractModal();
 }
 
 // Canvas Touch/Mouse Events
@@ -3270,7 +3339,12 @@ let _mpLoaded = false;
 let _punchCount = 0, _punchCountL = 0, _punchCountR = 0;
 let _maxWristSpeed = 0, _totalWristSpeed = 0, _speedSamples = 0;
 let _prevLW = null, _prevRW = null, _prevFrameTime = null;
-let _punchCooldown = 0;
+let _punchCooldown = 0;   // kullanılmıyor — bekleme artık ms cinsinden
+// Yumruk beklemesi KARE değil ZAMAN ile ölçülüyor: 30 fps ve 60 fps telefonda
+// aynı sonucu vermesi için. Efektif fps de kaydediliyor, çünkü ölçümün
+// güvenilirliği doğrudan ona bağlı (30 fps'te hızlı hareket kaçar).
+let _sonPunchZamani = 0;
+let _efektifFpsToplam = 0, _efektifFpsOrnek = 0;
 let _sessionStart = null;
 let _sessionData = null;
 
@@ -3339,39 +3413,72 @@ function _onPoseResults(results) {
   // Wrist velocity → punch detection
   const now = performance.now();
   const lw = lms[15], rw = lms[16];
-  if (_prevFrameTime && _prevFrameTime > 0) {
+  // ÖLÇEK: GÖVDE BOYU. Katalog (sports_catalog.json) `eklem_hizi` birimini
+  // "gövde boyu/sn" diye tanımlıyor; kod ise ekran yüksekliğine bölüyordu.
+  // Fark önemli: sporcu kameraya yaklaşınca ekran ölçüsü büyür ve endeks
+  // ŞİŞER — aynı hareket farklı değer üretir. Gövde boyu (omuz-kalça orta
+  // noktaları arası) kameraya uzaklıkla BİRLİKTE ölçeklendiği için oran sabit
+  // kalır. Hâlâ mutlak birim değil, ama artık uzaklıktan bağımsız.
+  const omuzOrtaY = (lms[11] && lms[12]) ? (lms[11].y + lms[12].y) / 2 : null;
+  const kalcaOrtaY = (lms[23] && lms[24]) ? (lms[23].y + lms[24].y) / 2 : null;
+  const govdeBoyu = (omuzOrtaY !== null && kalcaOrtaY !== null)
+    ? Math.abs(kalcaOrtaY - omuzOrtaY) * H
+    : null;
+
+  if (_prevFrameTime && _prevFrameTime > 0 && govdeBoyu && govdeBoyu > 1) {
     const dt = Math.max((now - _prevFrameTime) / 1000, 0.001);
+    _efektifFpsToplam += 1 / dt; _efektifFpsOrnek++;
+
     let speedL = 0, speedR = 0;
     if (_prevLW && lw && lw.visibility > 0.4) {
       const dx = (lw.x - _prevLW.x) * W, dy = (lw.y - _prevLW.y) * H;
-      speedL = Math.sqrt(dx * dx + dy * dy) / (H * 0.5) / dt;
+      speedL = Math.sqrt(dx * dx + dy * dy) / govdeBoyu / dt;
     }
     if (_prevRW && rw && rw.visibility > 0.4) {
       const dx = (rw.x - _prevRW.x) * W, dy = (rw.y - _prevRW.y) * H;
-      speedR = Math.sqrt(dx * dx + dy * dy) / (H * 0.5) / dt;
+      speedR = Math.sqrt(dx * dx + dy * dy) / govdeBoyu / dt;
     }
     const maxSpd = Math.max(speedL, speedR);
     if (maxSpd > 0.1) { _totalWristSpeed += maxSpd; _speedSamples++; }
     if (maxSpd > _maxWristSpeed) _maxWristSpeed = maxSpd;
 
-    // Punch: hız eşiği aşılınca sayım
-    if (_punchCooldown <= 0 && maxSpd > 2.5) {
+    // UZANMA KOŞULU: yumruk, kolun gövdeden UZAKLAŞMASIDIR. Eskiden yalnızca
+    // hız eşiğine bakılıyordu, bu yüzden kolu yana sallamak da "yumruk"
+    // sayılıyordu. Artık bilek, omuza göre en az bir gövde boyunun %55'i
+    // kadar uzaklaşmış olmalı.
+    const uzanma = (bilek, omuz) => {
+      if (!bilek || !omuz || bilek.visibility < 0.4) return 0;
+      const dx = (bilek.x - omuz.x) * W, dy = (bilek.y - omuz.y) * H;
+      return Math.sqrt(dx * dx + dy * dy) / govdeBoyu;
+    };
+    const uzandiL = uzanma(lw, lms[11]) > 0.55;
+    const uzandiR = uzanma(rw, lms[12]) > 0.55;
+
+    // BEKLEME SÜRESİ KARE DEĞİL MİLİSANİYE. Eskiden `_punchCooldown = 8` kare
+    // idi: 30 fps telefonda 266 ms, 60 fps telefonda 133 ms. Yani aynı sporcu
+    // farklı telefonda farklı yumruk sayısı alıyordu. Artık fps'ten bağımsız.
+    const PUNCH_BEKLEME_MS = 250;
+    const hizliMi = maxSpd > 2.5;
+    const uzandiMi = (speedL >= speedR) ? uzandiL : uzandiR;
+    if (now - _sonPunchZamani > PUNCH_BEKLEME_MS && hizliMi && uzandiMi) {
       _punchCount++;
       if (speedL > speedR) _punchCountL++; else _punchCountR++;
-      _punchCooldown = 8;
+      _sonPunchZamani = now;
       const flash = document.getElementById('aiPunchFlash');
       if (flash) { flash.style.display = 'block'; setTimeout(() => { flash.style.display = 'none'; }, 110); }
     }
-    if (_punchCooldown > 0) _punchCooldown--;
 
     // Canlı metrikler
     const elapsed = Math.max((Date.now() - _sessionStart) / 1000, 1);
     const pr = (_punchCount / elapsed).toFixed(1);
-    const forceEst = Math.round(maxSpd * 15);
     const el = id => document.getElementById(id);
     if (el('aiPunchRateDisp')) el('aiPunchRateDisp').textContent = pr;
+    // BAGIL endeks: bilegin bir saniyede kat ettigi yol, yarim ekran
+    // yuksekligine bolunmus hali. m/s DEGIL — kameranin uzakligi degisince
+    // ayni hareket farkli deger uretir.
     if (el('aiSpeedDisp')) el('aiSpeedDisp').textContent = maxSpd.toFixed(1);
-    if (el('aiForceDisp')) el('aiForceDisp').textContent = forceEst;
+    // Uydurma "kuvvet" yerine gercekten sayilabilen sey: sol/sag dagilimi.
+    if (el('aiForceDisp')) el('aiForceDisp').textContent = _punchCountL + '/' + _punchCountR;
   }
 
   _prevLW = lw ? { x: lw.x, y: lw.y } : _prevLW;
@@ -3389,6 +3496,7 @@ async function startAiSession() {
 
   _punchCount = _punchCountL = _punchCountR = 0;
   _maxWristSpeed = _totalWristSpeed = _speedSamples = _punchCooldown = 0;
+  _sonPunchZamani = _efektifFpsToplam = _efektifFpsOrnek = 0;
   _prevLW = _prevRW = _prevFrameTime = null;
 
   try {
@@ -3457,8 +3565,14 @@ function stopAiSession() {
 
   const dur = Math.floor((Date.now() - (_sessionStart || Date.now())) / 1000);
   const avgSpd = _speedSamples > 0 ? (_totalWristSpeed / _speedSamples).toFixed(1) : '0.0';
-  const maxForce = Math.round(_maxWristSpeed * 15);
-  const sgsGain = Math.min(50, Math.floor(_punchCount * 0.5 + _maxWristSpeed * 3));
+  // KUVVET KALDIRILDI. Eskiden Math.round(_maxWristSpeed * 15) degeri
+  // "Kuvvet (kg)" diye gosteriliyordu: hizin 15 ile carpimi. Ne kuvvet ne
+  // kilogram — uydurma. Tek kameradan MUTLAK birim (Newton, kg, m/s)
+  // OLCULEMEZ; kameranin uzakligi ve odak uzunlugu bilinmeden olcek kurulamaz.
+  //
+  // SGS PUANI KALDIRILDI. sgsGain, users/{uid}.sgsPuani alanina yaziliyordu
+  // ama uygulamada o alani OKUYAN hicbir yer yok — gercek puan
+  // sporcular/{uid}.sgdScore (SgdService). Yani "+X SGS" kutlamasi bosunaydi.
   const sport = el('aiSportSelect') ? el('aiSportSelect').value : 'boks';
   const weakSide = (_punchCountL + _punchCountR) > 0
     ? (_punchCountL < _punchCountR ? '⚠️ Zayıf Taraf: Sol el — Sol el vuruşlarını geliştir!' : '⚠️ Zayıf Taraf: Sağ el — Sağ el vuruşlarını geliştir!')
@@ -3466,31 +3580,47 @@ function stopAiSession() {
 
   if (el('resPunchCount')) el('resPunchCount').textContent = _punchCount;
   if (el('resMaxSpeed')) el('resMaxSpeed').textContent = _maxWristSpeed.toFixed(1);
-  if (el('resMaxForce')) el('resMaxForce').textContent = maxForce;
-  if (el('resSgsGain')) el('resSgsGain').textContent = '+' + sgsGain;
+  if (el('resMaxForce')) el('resMaxForce').textContent = '—';
+  if (el('resSgsGain')) el('resSgsGain').textContent = '—';
   if (el('resWeakSide')) el('resWeakSide').textContent = weakSide;
   if (el('aiResultsPanel')) el('aiResultsPanel').style.display = 'block';
 
-  _sessionData = { sport, dur, punchCount: _punchCount, maxSpeed: parseFloat(_maxWristSpeed.toFixed(1)), avgSpeed: parseFloat(avgSpd), maxForce, sgsGain, weakSide, timestamp: new Date().toISOString() };
+  // Kaydedilen alan adlari BIRIMI acikca soyluyor: bunlar BAGIL endekstir,
+  // m/s degildir. Ayni sporcunun kendi seanslarini karsilastirmak icin
+  // anlamlidir; iki farkli sporcuyu ya da iki farkli cekimi karsilastirmaz.
+  _sessionData = {
+    sport, dur,
+    punchCount: _punchCount,
+    maxSpeedIndex: parseFloat(_maxWristSpeed.toFixed(1)),
+    avgSpeedIndex: parseFloat(avgSpd),
+    birim: 'govde_boyu_sn',          // katalogdaki `eklem_hizi` birimi; mutlak DEGIL
+    yontem: 'mediapipe_pose_bilek_yer_degistirme',
+    // Efektif kare hizi olcumun guvenilirligini belirler: 30 fps'te hizli
+    // hareketler kacar. Kaydedilmezse iki seansin neden farkli ciktigi
+    // sonradan anlasilamaz.
+    efektifFps: _efektifFpsOrnek > 0
+      ? Math.round(_efektifFpsToplam / _efektifFpsOrnek) : null,
+    weakSide,
+    timestamp: new Date().toISOString(),
+  };
 }
 
 async function saveAiSession() {
   if (!_sessionData) return;
-  // UID: önce firebase.auth() kontrol et, yoksa native injection'dan al
-  const fbUser = firebase.auth().currentUser;
-  const uid = (fbUser && fbUser.uid) || (window.ysportsNativeUser && window.ysportsNativeUser.uid);
-  if (!uid) { t('Önce giriş yapın.'); return; }
-  if (!_db)  { t('Veritabanı bağlantısı yok.'); return; }
-  try {
-    await _db.collection('sporcular').doc(uid).collection('performans').add(_sessionData);
-    const userRef = _db.collection('users').doc(uid);
-    const snap = await userRef.get();
-    const cur = (snap.exists && snap.data().sgsPuani) || 50;
-    await userRef.set({ sgsPuani: Math.min(100, cur + _sessionData.sgsGain) }, { merge: true });
-    t('🏆 Kaydedildi! SGS Puanın +' + _sessionData.sgsGain + ' arttı!');
-    document.getElementById('aiResultsPanel').style.display = 'none';
-    _sessionData = null;
-  } catch(err) { t('Kayıt hatası: ' + err.message); }
+  // KAYIT ARTIK NATIVE TARAFTA.
+  // Eskiden buradan dogrudan Firestore'a yaziliyordu. Sorun: WebView kendi
+  // (anonim olabilen) oturumunu kullaniyordu, yani yas/veli kapisindan
+  // gecmemis bir kimlikle sporcu kaydina yazilabiliyordu.
+  // Artik olcum sonucu native'e gonderiliyor; yazmayi AIScreen yapiyor —
+  // orada oturum gercek kullanicinin ve firestore.rules devrede.
+  //
+  // users/{uid}.sgsPuani yazimi da kaldirilmisti: o alani okuyan ekran yok,
+  // gercek puan sporcular/{uid}.sgdScore (SgdService, en az 4 olcum,
+  // cinsiyet/olgunluk normu). Buradan puan sismesi o hesabi bozardi.
+  _native('olcum', _sessionData);
+  t('✅ Seans kaydediliyor…');
+  document.getElementById('aiResultsPanel').style.display = 'none';
+  _sessionData = null;
 }
 
 document.addEventListener('DOMContentLoaded', initApp);
@@ -3551,11 +3681,11 @@ function fillAiProgress() {
         </div>
         <div style="text-align:center;">
           <div id="aiSpeedDisp" style="font-size:22px;font-weight:900;color:#4ade80;line-height:1;">0.0</div>
-          <div style="font-size:8px;color:var(--muted);margin-top:2px;">Hız (m/s)</div>
+          <div style="font-size:8px;color:var(--muted);margin-top:2px;">Hız endeksi</div>
         </div>
         <div style="text-align:center;">
           <div id="aiForceDisp" style="font-size:22px;font-weight:900;color:var(--pur-light);line-height:1;">0</div>
-          <div style="font-size:8px;color:var(--muted);margin-top:2px;">Kuvvet (kg)</div>
+          <div style="font-size:8px;color:var(--muted);margin-top:2px;">Vuruş (sol/sağ)</div>
         </div>
       </div>
     </div>
@@ -3584,16 +3714,24 @@ function fillAiProgress() {
       </div>
       <div style="background:rgba(255,255,255,0.03);border-radius:10px;padding:10px;text-align:center;">
         <div id="resMaxSpeed" style="font-size:24px;font-weight:900;color:#4ade80;">0.0</div>
-        <div style="font-size:9px;color:var(--muted);">Maks Hız (m/s)</div>
+        <div style="font-size:9px;color:var(--muted);">Maks hız endeksi</div>
       </div>
       <div style="background:rgba(255,255,255,0.03);border-radius:10px;padding:10px;text-align:center;">
-        <div id="resMaxForce" style="font-size:24px;font-weight:900;color:var(--pur-light);">0</div>
-        <div style="font-size:9px;color:var(--muted);">Maks Kuvvet (kg)</div>
+        <div id="resMaxForce" style="font-size:24px;font-weight:900;color:var(--pur-light);">—</div>
+        <div style="font-size:9px;color:var(--muted);">Kuvvet ölçülemez</div>
       </div>
       <div style="background:rgba(255,255,255,0.03);border-radius:10px;padding:10px;text-align:center;">
-        <div id="resSgsGain" style="font-size:24px;font-weight:900;color:var(--blue);">+0</div>
-        <div style="font-size:9px;color:var(--muted);">SGS Puanı Kazanımı</div>
+        <div id="resSgsGain" style="font-size:24px;font-weight:900;color:var(--blue);">—</div>
+        <div style="font-size:9px;color:var(--muted);">SGD ayrı hesaplanır</div>
       </div>
+    </div>
+    <div style="background:rgba(255,255,255,0.03);border-radius:8px;padding:8px 10px;font-size:10px;color:var(--muted);line-height:1.5;margin-bottom:10px;">
+      <b>Bu sayılar ne anlama geliyor?</b> Hız endeksi, bileğinin ekranda kat ettiği
+      yolun saniyeye bölünmüş <b>bağıl</b> değeridir; metre/saniye <b>değildir</b>.
+      Tek kameradan mutlak hız ve kuvvet ölçülemez — kameranın uzaklığı bilinmeden
+      ölçek kurulamaz. Bu yüzden yalnızca <b>kendi seansların</b> birbiriyle
+      karşılaştırılır. Aynı mesafe ve aynı açıdan çekim yaparsan karşılaştırma
+      anlamlı olur.
     </div>
     <div id="resWeakSide" style="background:rgba(232,69,69,0.08);border:1px solid rgba(232,69,69,0.2);border-radius:8px;padding:8px 10px;font-size:10px;color:#f87171;margin-bottom:10px;"></div>
     <button onclick="saveAiSession()" style="width:100%;padding:11px;background:linear-gradient(135deg,var(--green),#059669);border:none;border-radius:12px;color:#fff;font-size:11px;font-weight:800;font-family:inherit;cursor:pointer;">
