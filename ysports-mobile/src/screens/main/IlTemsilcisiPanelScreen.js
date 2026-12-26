@@ -42,6 +42,7 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
   const [duyuruText, setDuyuruText] = useState('');
   const [ilceInput, setIlceInput]   = useState('');
   const [loading, setLoading]       = useState(true);
+  const [gorevler, setGorevler]     = useState([]);   // yöneticinin onayladığı ajan görevleri
   const [saving, setSaving]         = useState(false);
   const [saved, setSaved]           = useState(false);
   const scrollRef = useRef(null);
@@ -65,6 +66,9 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
 
         const il = temsilciSnap.data()?.il || '';
         setKayitliIl(il);
+        // Temsilci ajanı: yönetici onaylayınca görevler buraya yazılır (functions → ajanOnayIsle)
+        getDocs(query(collection(db(), 'ilTemsilcileri', resolvedUid, 'gorevler'), where('bitti', '==', false), limit(20)))
+          .then((g) => setGorevler(g.docs.map((d) => ({ id: d.id, ...d.data() })))).catch(() => {});
         await Promise.all([
           fetchStats(il),
           fetchPending(il),
@@ -282,6 +286,18 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
             <Text style={s.muted}>Onaylanana kadar sporcu verilerini göremez ve puan doğrulayamazsın.</Text>
           </View>
         )}
+
+        {gorevler.length > 0 && <Text style={s.sectionTitle}>Görevlerin ({gorevler.reduce((n, g) => n + (g.gorevler || []).length, 0)})</Text>}
+        {gorevler.map((g) => (
+          <View key={g.id} style={s.card}>
+            {(g.gorevler || []).map((x) => <Text key={x.sporcu + x.is} style={s.muted}>• {x.is}</Text>)}
+            {!!g.not && <Text style={s.muted}>Not: {g.not}</Text>}
+            <TouchableOpacity style={[s.approveBtn, { alignSelf: 'flex-start', marginTop: 8 }]}
+              onPress={() => setDoc(doc(db(), 'ilTemsilcileri', uid, 'gorevler', g.id), { bitti: true }, { merge: true }).then(() => setGorevler((l) => l.filter((y) => y.id !== g.id))).catch(() => {})}>
+              <Text style={s.approveTxt}>Tamamlandı</Text>
+            </TouchableOpacity>
+          </View>
+        ))}
 
         {/* ── Sporcularım (koç görevi) ── */}
         <Text style={s.sectionTitle}>Sporcularım ({sporcularim.length})</Text>
