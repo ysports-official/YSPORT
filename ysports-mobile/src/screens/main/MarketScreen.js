@@ -2,8 +2,9 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { renk } from '../../theme';
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet, StatusBar, Alert, ActivityIndicator, RefreshControl, Image, FlatList } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { collection, query, where, orderBy, limit, getDocs } from 'firebase/firestore';
-import { db } from '../../services/FirebaseConfig';
+import { collection, query, where, orderBy, limit, getDocs, doc, getDoc } from 'firebase/firestore';
+import { tercihineUygun, tercihVar } from '../../services/ajanKurallari';
+import { auth, db } from '../../services/FirebaseConfig';
 import { piyasaDegeri, bantMetni } from '../../services/piyasaDegeri';
 import { sponsoraGorunurMu, sponsorProfili } from '../../services/sponsorGorunum';
 import { kaydedilenler, kaydetDegistir } from '../../services/sponsorKaydet';
@@ -50,11 +51,15 @@ export function PaketlerScreen({ navigation }) {
  * sponsora ölçüm verisi gitmez (Sponsor Aracılık Sözleşmesi m.8.2) ve sıralama
  * bir yetenek tahmini gibi okunur. Veri sponsorGorunum.js süzgecinden geçer.
  */
+const UYGUN = 'Sana uygun';
 function SponsorPiyasa({ navigation, route }) {
   const [liste, setListe] = useState(null);
   const [err, setErr] = useState('');
   const [kayitli, setKayitli] = useState([]);
-  const [filtre, setFiltre] = useState(route?.params?.filtre || 'Tümü');
+  const [tercih, setTercih] = useState(null);   // null: henüz okunmadı
+  const [secilen, setFiltre] = useState(route?.params?.filtre || '');
+  const uygunVar = tercihVar(tercih);
+  const filtre = secilen || (uygunVar ? UYGUN : 'Tümü');
   // Bana Özel → "Takip ettiğim sporcular" bu sekmeyi Kaydedilenler filtresiyle açar
   useEffect(() => { if (route?.params?.filtre) setFiltre(route.params.filtre); }, [route?.params?.filtre]);
   const [yenile, setYenile] = useState(false);
@@ -77,13 +82,16 @@ function SponsorPiyasa({ navigation, route }) {
     setYenile(false);
   }, []);
 
-  useEffect(() => { yukle(); kaydedilenler().then(setKayitli); }, [yukle]);
+  const tercihOku = useCallback(() => {
+    getDoc(doc(db, 'users', auth.currentUser?.uid || '-')).then((d) => setTercih(d.data()?.sponsorTercih || {})).catch(() => {});
+  }, []);
+  useEffect(() => { yukle(); tercihOku(); kaydedilenler().then(setKayitli); }, [yukle, tercihOku]);
   // Detayda kaydedip geri dönünce kalp güncel olsun
-  useEffect(() => navigation.addListener('focus', () => { kaydedilenler().then(setKayitli); }), [navigation]);
+  useEffect(() => navigation.addListener('focus', () => { kaydedilenler().then(setKayitli); tercihOku(); }), [navigation, tercihOku]);
 
-  const branslar = ['Tümü', 'Kaydedilenler', ...[...new Set((liste || []).map((p) => p.sporDali).filter(Boolean))].sort()];
+  const branslar = [...(uygunVar ? [UYGUN] : []), 'Tümü', 'Kaydedilenler', ...[...new Set((liste || []).map((p) => p.sporDali).filter(Boolean))].sort()];
   const gorunen = (liste || []).filter((p) =>
-    filtre === 'Tümü' ? true : filtre === 'Kaydedilenler' ? kayitli.includes(p.id) : p.sporDali === filtre);
+    filtre === 'Tümü' ? true : filtre === UYGUN ? tercihineUygun(tercih, p) : filtre === 'Kaydedilenler' ? kayitli.includes(p.id) : p.sporDali === filtre);
 
   const kalp = async (id) => setKayitli(await kaydetDegistir(id));
 
@@ -101,6 +109,12 @@ function SponsorPiyasa({ navigation, route }) {
           </TouchableOpacity>
         ))}
       </ScrollView>
+      {tercih && !uygunVar && (
+        <TouchableOpacity style={s.tercihSatir} onPress={() => navigation.navigate('SponsorTercih')}>
+          <Text style={s.tercihYazi}>Branş ve ilini yaz, sana uygun sporcuları ayıralım.</Text>
+          <Ikon ad="ileri" boyut={20} renkli={renk.metinIkinci} />
+        </TouchableOpacity>
+      )}
       {liste === null ? (
         <ActivityIndicator color={renk.vurgu} size="large" style={{ marginTop: 60 }} />
       ) : (
@@ -114,7 +128,7 @@ function SponsorPiyasa({ navigation, route }) {
           ListEmptyComponent={(
             <View style={s.emptyBox}>
               <Text style={err ? s.errText : s.emptyText}>
-                {err || (filtre === 'Kaydedilenler' ? 'Henüz sporcu kaydetmedin.' : 'Şu an gösterilecek sporcu yok.')}
+                {err || (filtre === 'Kaydedilenler' ? 'Henüz sporcu kaydetmedin.' : filtre === UYGUN ? 'Tercihine uyan sporcu henüz yok. Kaydolunca burada çıkar; "Tümü"nden diğerlerine bakabilirsin.' : 'Şu an gösterilecek sporcu yok.')}
               </Text>
             </View>
           )}
@@ -421,5 +435,7 @@ const s = StyleSheet.create({
   gFotoBos:   { alignItems: 'center', justifyContent: 'center' },
   gKalp:      { position: 'absolute', top: 8, right: 8, backgroundColor: renk.perde, borderRadius: 14, width: 28, height: 28, alignItems: 'center', justifyContent: 'center' },
   gRozet:     { flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 6 },
+  tercihSatir: { flexDirection: 'row', alignItems: 'center', gap: 8, marginHorizontal: 16, marginTop: 8, padding: 14, borderRadius: 12, backgroundColor: renk.yuzey2 },
+  tercihYazi: { flex: 1, color: renk.metin, fontSize: 14 },
   gRozetYazi: { color: renk.basari, fontSize: 12, fontWeight: '700' },
 });

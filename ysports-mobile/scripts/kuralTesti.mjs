@@ -387,6 +387,28 @@ await dene('yönetici planları listeler', true, () => getDocs(collection(kim('a
 await dene('yönetici plan değiştiremez', false, () => setDoc(D('ad', 'kocOzet/tS'), koc()));
 await dene('temsilci planını siler', true, () => deleteDoc(D('tS', 'kocOzet/tS')));
 await dene('olmayan planı silmek hata vermez', true, () => deleteDoc(D('z', 'kocOzet/z')));
+// Sponsor tercihi ve büyüme sayıları
+await kur('users/spT', { role: 'sponsor' });
+const ter = (ek) => ({ firmaAdi: 'Firma', branslar: ['Futbol'], iller: ['Ordu'], istenmeyenBranslar: [], at: serverTimestamp(), ...ek });
+await dene('sponsor tercihini yazar', true, () => setDoc(D('spT', 'sponsorTercihleri/spT'), ter()));
+await dene('sponsor tercihini değiştirir ve okur', true, async () => { await setDoc(D('spT', 'sponsorTercihleri/spT'), ter({ iller: [] })); await getDoc(D('spT', 'sponsorTercihleri/spT')); });
+await dene('başkası adına tercih yazılamaz', false, () => setDoc(D('spT', 'sponsorTercihleri/z'), ter()));
+await dene('sponsor olmayan tercih yazamaz', false, () => setDoc(D('z', 'sponsorTercihleri/z'), ter()));
+await dene('firma adı boş olamaz', false, () => setDoc(D('spT', 'sponsorTercihleri/spT'), ter({ firmaAdi: '' })));
+await dene('tercihe fazla alan eklenemez', false, () => setDoc(D('spT', 'sponsorTercihleri/spT'), ter({ telefon: '1' })));
+await dene('tercih listesi 30u aşamaz', false, () => setDoc(D('spT', 'sponsorTercihleri/spT'), ter({ iller: Array(31).fill('Ordu') })));
+await dene('başka üye tercihi okuyamaz', false, () => getDoc(D('kA', 'sponsorTercihleri/spT')));
+await dene('yönetici tercihleri listeler', true, () => getDocs(collection(kim('ad'), 'sponsorTercihleri')));
+await dene('yönetici tercihi değiştiremez', false, () => setDoc(D('ad', 'sponsorTercihleri/spT'), ter()));
+await dene('sponsor tercihini siler', true, () => deleteDoc(D('spT', 'sponsorTercihleri/spT')));
+const bh = (u, ek) => ({ sporcu: 3, veli: 1, gorunur: 2, hazir: 1, sponsor: 1, tercihli: 1, giren: u, at: serverTimestamp(), ...ek });
+await dene('yönetici haftalık sayıyı yazar', true, () => setDoc(D('ad', 'buyumeHafta/2026-12-28'), bh('ad')));
+await dene('yönetici haftalık sayıyı günceller ve listeler', true, async () => { await setDoc(D('ad', 'buyumeHafta/2026-12-28'), bh('ad', { hazir: 2 })); await getDocs(collection(kim('ad'), 'buyumeHafta')); });
+await dene('hafta adı tarih olmalı', false, () => setDoc(D('ad', 'buyumeHafta/x'), bh('ad')));
+await dene('haftaya ad yazılamaz', false, () => setDoc(D('ad', 'buyumeHafta/2026-12-28'), bh('ad', { adlar: ['Ali'] })));
+await dene('haftaya eksi sayı yazılamaz', false, () => setDoc(D('ad', 'buyumeHafta/2026-12-28'), bh('ad', { veli: -1 })));
+await dene('kulüp haftalık sayıyı yazamaz', false, () => setDoc(D('kA', 'buyumeHafta/2026-12-28'), bh('kA')));
+await dene('kulüp haftalık sayıyı okuyamaz', false, () => getDoc(D('kA', 'buyumeHafta/2026-12-28')));
 // Muhasebe defteri
 const fisi = (uid, ek) => ({ anahtar: 'gider_a_1', tarih: '2026-12-28', belgeNo: '1', aciklama: 'Gider: a', giren: uid, at: serverTimestamp(),
   satirlar: [{ hesap: '770', borc: 1000, alacak: 0 }, { hesap: '191', borc: 200, alacak: 0 }, { hesap: '320', borc: 0, alacak: 1200 }], ...ek });

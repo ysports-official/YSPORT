@@ -79,7 +79,7 @@ export const BILGI = Object.freeze([
 
   // ─── Sponsor ───
   { id: 'sp_bul', r: ['sponsor'], soru: 'Bana uygun sporcuyu nasıl bulurum?', k: ['sporcu', 'bul|sec|uygun|ara|oner|filtre'],
-    c: 'Piyasa sekmesinde branşa göre süzebilir, beğendiğini kaydedebilirsin. "Tercihlerim"e branş ve il yazarsan uygun sporcuları yönetici inceleyip sana iletir.', git: { yazi: 'Tercihlerim', ekran: 'SponsorTercih' } },
+    c: '"Tercihlerim"e branş ve il yaz. Uyan sporcular Piyasa sekmesinde "Sana uygun" altında çıkar. Branşa göre süzebilir, beğendiğini kaydedebilirsin.', git: { yazi: 'Tercihlerim', ekran: 'SponsorTercih' } },
   { id: 'sp_paket', r: ['sponsor'], soru: 'Sponsorluk paketleri ne kadar?', k: ['paket|fiyat|kac para|ne kadar|butce'], acik: true,
     c: 'Paketler ve tahmini fiyat aralıkları Bana Özel sekmesindeki "Sponsorluk paketleri" sayfasında yazar. Son tutarı sporcuyla (18 yaş altındaysa velisiyle) birlikte belirlersin.', git: { yazi: 'Menüyü aç', sekme: 'BanaOzel', ekran: 'BanaOzelMenu' } },
   { id: 'sp_bilgi', r: ['sponsor'], soru: 'Sporcunun ölçümlerini görebilir miyim?', k: ['olcum|performans|kilo|saglik|telefon|yas', 'gor|ver|paylas|ogren|goster'],

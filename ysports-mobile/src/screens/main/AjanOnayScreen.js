@@ -64,7 +64,7 @@ export default function AjanOnayScreen({ navigation }) {
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={st.ic}>
         {!!hata && <Text style={st.uyari}>{hata}</Text>}
         {liste === null && <ActivityIndicator color={renk.vurgu} />}
-        {liste && liste.length === 0 && <Text style={st.satir}>Bekleyen öneri yok. Ajanlar her sabah 06:00'da çalışır.</Text>}
+        {liste && liste.length === 0 && <Text style={st.satir}>Bekleyen öneri yok. Bu liste sunucu açılınca dolar. Şu an çalışan denetçiler: Muhasebe, Hukuk, Ajanlar ve Büyüme.</Text>}
         {(liste || []).map((o) => (
           <View key={o.id} style={st.kart}>
             <Text style={st.etiket}>{AJAN[o.ajan] || o.ajan}</Text>

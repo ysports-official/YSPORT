@@ -5,7 +5,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import { collection, doc, getDoc, getDocs, limit, query, where } from 'firebase/firestore';
 import { db } from '../services/FirebaseConfig';
 import { rolBelgeleri } from '../services/imzaBelgeleri';
-import { bugunIsleri, adayBekliyor, GUNLER } from '../services/bugunKurallari';
+import { bugunIsleri, adayBekliyor, veliBekliyor, GUNLER } from '../services/bugunKurallari';
 import { haftaBasi } from '../services/kocAjani';
 import { bugun } from './MuhasebeParca';
 import { kapsamSuzgeci } from '../services/kurumKapsami';
@@ -24,6 +24,7 @@ async function oku(role, uid) {
   if (role === 'kulup') {
     v.antrenman = await getDoc(doc(db, 'kulupler', uid, 'takvim', GUNLER[new Date().getDay()]))
       .then((s) => (s.data()?.saat || '').trim()).catch(() => '');
+    if (kapsamSuzgeci(role, kurum).length) v.veli = await say(query(sporcular, where('kulup', '==', kurum.kulupAdi), limit(300)), veliBekliyor);
   } else if (role === 'federasyon' && kapsamSuzgeci(role, kurum).length) {
     v.bekleyen = await say(query(sporcular, where('sporDali', '==', kurum.sporDali), where('onayDurumu', '==', 'bekliyor'), limit(300)));
   } else if (kurum.onayli === true && kurum.il) {

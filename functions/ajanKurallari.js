@@ -81,15 +81,19 @@ export function destekAjani(id, soru) {
 }
 
 /* ─── SPONSOR EŞLEŞTİRME ─── Teklif yalnız TASLAK; gönderen yönetici. */
+const dilsiz = (x) => String(x || '').toLocaleLowerCase('tr').trim();
+const icinde = (l, x) => (l || []).some((y) => dilsiz(y) === dilsiz(x));
+export const tercihVar = (t) => !!(t?.branslar?.length || t?.iller?.length || t?.istenmeyenBranslar?.length);
+/** Yazılan her tercih tutmalı: branş yazıldıysa branş, il yazıldıysa il. Hiç tercih yoksa eşleşme yok. */
+export const tercihineUygun = (t, s) => tercihVar(t) && !!s?.sporDali && !icinde(t.istenmeyenBranslar, s.sporDali)
+  && (!t.branslar?.length || icinde(t.branslar, s.sporDali)) && (!t.iller?.length || icinde(t.iller, s.sehir));
 export function sponsorAjani(sponsorlar, sporcular, enCok = 5) {
   const l = [];
   for (const [sid, sp] of sponsorlar) {
     if (sp.onayli === false) continue;
-    const branslar = sp.branslar || [], iller = sp.iller || [], istenmeyen = sp.istenmeyenBranslar || [];
-    const aday = sporcular.filter(([, s]) => sponsoraGorunurMu(s))
-      .map(([id, s]) => ({ p: sponsorProfili(id, s), puan: (branslar.includes(s.sporDali) ? 2 : 0) + (iller.includes(s.sehir) ? 1 : 0) }))
-      .filter((x) => x.puan > 0 && !istenmeyen.includes(x.p.sporDali))
-      .sort((a, b) => b.puan - a.puan || a.p.ad.localeCompare(b.p.ad, 'tr')).slice(0, enCok);
+    const aday = sporcular.filter(([, s]) => sponsoraGorunurMu(s) && tercihineUygun(sp, s))
+      .map(([id, s]) => ({ p: sponsorProfili(id, s) }))
+      .sort((a, b) => a.p.ad.localeCompare(b.p.ad, 'tr')).slice(0, enCok);
     if (!aday.length) continue;
     l.push(oneri('sponsor', `${sid}_${aday.map((x) => x.p.id).join('_')}`, `${sp.firmaAdi || 'Sponsor'} için ${aday.length} sporcu`,
       'Teklif TASLAĞI. Tutar ve koşulları sen belirlersin; onaylamadan sponsora ya da sporcuya hiçbir şey gitmez.',
