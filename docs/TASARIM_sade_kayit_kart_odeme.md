@@ -27,6 +27,8 @@ Tarih: 2026-12-18 · Durum: ONAYLANDI — oranlar ve 10 gün kararı verildi; sa
 
 ## 4. Otomatik ödeme dağıtımı (en önemli kısım)
 
+> **KARAR (28.12.2026):** Oranlar geçerli: 75/10/5/5/5, kulüp yoksa payı sporcuya. Paranın yolu ise sözleşmedeki: sponsor bedeli doğrudan sporcuya öder. Aşağıdaki sağlayıcıyla bölüştürme ve 10 gün bekleme uygulanmaz.
+
 ### 4.1 Temel karar: parayı Y SPORTS tutmaz
 Para toplayıp dağıtmak Türkiye'de **ödeme kuruluşu lisansı** ister (6493 sayılı Kanun). Bu yüzden lisanslı bir **pazaryeri / bölünmüş ödeme** altyapısı kullanılır:
 - **iyzico Pazaryeri** veya **PayTR Pazaryeri** (ikisi de "alt üye işyeri" + otomatik bölme destekler).

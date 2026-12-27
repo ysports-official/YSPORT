@@ -640,6 +640,101 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // Y SPORTS'un kendi muhasebe defteri: yalnız yönetici okur ve EKLER. Değiştirme ve silme yok;
+    // hata ters kayıtla düzelir. Her fişte 2-3 satır vardır ve borç = alacak olmalıdır.
+    function defterSatiri(s) {
+      return s.keys().hasOnly(['hesap', 'borc', 'alacak']) && s.keys().hasAll(['hesap', 'borc', 'alacak'])
+        && s.hesap in ['102', '120', '191', '320', '331', '360', '391', '600', '770']
+        && s.borc is int && s.borc >= 0 && s.borc <= 200000000000
+        && s.alacak is int && s.alacak >= 0 && s.alacak <= 200000000000;
+    }
+    match /defter/{id} {
+      allow read:   if isAdmin();
+      allow create: if isAdmin()
+                    && request.resource.data.keys().hasOnly(['anahtar', 'tarih', 'belgeNo', 'aciklama', 'satirlar', 'giren', 'at'])
+                    && request.resource.data.anahtar is string && request.resource.data.anahtar.size() > 0
+                    && request.resource.data.tarih is string && request.resource.data.tarih.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+                    && request.resource.data.belgeNo is string && request.resource.data.belgeNo.size() > 0 && request.resource.data.belgeNo.size() <= 80
+                    && request.resource.data.aciklama is string && request.resource.data.aciklama.size() <= 200
+                    && request.resource.data.giren == request.auth.uid && request.resource.data.at == request.time
+                    && request.resource.data.satirlar is list && request.resource.data.satirlar.size() in [2, 3]
+                    && defterSatiri(request.resource.data.satirlar[0]) && defterSatiri(request.resource.data.satirlar[1])
+                    && (request.resource.data.satirlar.size() == 2
+                        ? (request.resource.data.satirlar[0].borc + request.resource.data.satirlar[1].borc > 0
+                           && request.resource.data.satirlar[0].borc + request.resource.data.satirlar[1].borc
+                              == request.resource.data.satirlar[0].alacak + request.resource.data.satirlar[1].alacak)
+                        : (defterSatiri(request.resource.data.satirlar[2])
+                           && request.resource.data.satirlar[0].borc + request.resource.data.satirlar[1].borc + request.resource.data.satirlar[2].borc > 0
+                           && request.resource.data.satirlar[0].borc + request.resource.data.satirlar[1].borc + request.resource.data.satirlar[2].borc
+                              == request.resource.data.satirlar[0].alacak + request.resource.data.satirlar[1].alacak + request.resource.data.satirlar[2].alacak));
+      allow update, delete: if false;
+    }
+
+    // Banka dökümü: bankadaki aslının kopyasıdır; değiştirilemez, yanlış dosya silinip yeniden yüklenir.
+    match /bankaDokumleri/{id} {
+      allow read, delete: if isAdmin();
+      allow create: if isAdmin() && takipDamgasi()
+                    && request.resource.data.keys().hasOnly(['bas', 'son', 'acilis', 'kapanis', 'satirlar', 'giren', 'at'])
+                    && gunMetni(request.resource.data.bas) && gunMetni(request.resource.data.son) && request.resource.data.bas <= request.resource.data.son
+                    && request.resource.data.acilis is int && request.resource.data.kapanis is int
+                    && request.resource.data.satirlar is list && request.resource.data.satirlar.size() > 0 && request.resource.data.satirlar.size() <= 500;
+      allow update: if false;
+    }
+    // Hangi banka satırı hangi defter kaydı: yalnız işaret, para bilgisi değil.
+    match /bankaEslesme/{id} {
+      allow read, delete: if isAdmin();
+      allow create, update: if isAdmin() && takipDamgasi()
+                    && request.resource.data.keys().hasOnly(['satir', 'anahtar', 'giren', 'at'])
+                    && request.resource.data.satir is string && request.resource.data.satir.size() > 0 && request.resource.data.satir.size() <= 200
+                    && request.resource.data.anahtar is string && request.resource.data.anahtar.size() > 0 && request.resource.data.anahtar.size() <= 200;
+    }
+
+    // Ödeme takibi: anlaşma ve olayları. Yalnız yönetici okur ve ekler; düzeltme "iptal" olayıyla olur.
+    function takipDamgasi() {
+      return request.resource.data.giren == request.auth.uid && request.resource.data.at == request.time;
+    }
+    function gunMetni(t) { return t is string && t.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$'); }
+    function kisaMetin(t) { return t is string && t.size() <= 80; }
+    function kurusMu(k) { return k is int && k >= 0 && k <= 200000000000; }
+    match /anlasmalar/{id} {
+      allow read:   if isAdmin();
+      allow create: if isAdmin() && takipDamgasi()
+                    && request.resource.data.keys().hasOnly(['sporcu', 'sponsor', 'federasyon', 'kulup', 'temsilci', 'brutKurus', 'imza', 'kucuk', 'veliOnay', 'giren', 'at'])
+                    && kisaMetin(request.resource.data.sporcu) && request.resource.data.sporcu.size() > 0
+                    && kisaMetin(request.resource.data.sponsor) && request.resource.data.sponsor.size() > 0
+                    && kisaMetin(request.resource.data.federasyon) && request.resource.data.federasyon.size() > 0
+                    && kisaMetin(request.resource.data.kulup) && kisaMetin(request.resource.data.temsilci)
+                    && kurusMu(request.resource.data.brutKurus) && request.resource.data.brutKurus > 0
+                    && gunMetni(request.resource.data.imza) && request.resource.data.kucuk is bool
+                    // 18 yaş altı: veli onayı imzadan önce alınmış olmalı
+                    && (request.resource.data.kucuk == false
+                        || (gunMetni(request.resource.data.veliOnay) && request.resource.data.veliOnay <= request.resource.data.imza));
+      allow update, delete: if false;
+    }
+    match /anlasmaOlaylari/{id} {
+      allow read:   if isAdmin();
+      allow create: if isAdmin() && takipDamgasi()
+                    && request.resource.data.anlasmaId is string
+                    && exists(/databases/$(database)/documents/anlasmalar/$(request.resource.data.anlasmaId))
+                    && gunMetni(request.resource.data.tarih)
+                    && ((request.resource.data.tur in ['bildirim', 'bitti', 'rapor', 'fesih']
+                         && request.resource.data.keys().hasOnly(['anlasmaId', 'tur', 'tarih', 'giren', 'at']))
+                        || (request.resource.data.tur == 'fatura'
+                            && request.resource.data.keys().hasOnly(['anlasmaId', 'tur', 'tarih', 'belgeNo', 'kurus', 'kdvKurus', 'giren', 'at'])
+                            && kisaMetin(request.resource.data.belgeNo) && request.resource.data.belgeNo.size() > 0
+                            && kurusMu(request.resource.data.kurus) && kurusMu(request.resource.data.kdvKurus))
+                        || (request.resource.data.tur == 'odeme'
+                            && request.resource.data.keys().hasOnly(['anlasmaId', 'tur', 'tarih', 'alici', 'belgeNo', 'kurus', 'kesintiKurus', 'kdvKurus', 'giren', 'at'])
+                            && request.resource.data.alici in ['sporcu', 'platform', 'kulup', 'federasyon', 'temsilci']
+                            && kisaMetin(request.resource.data.belgeNo) && request.resource.data.belgeNo.size() > 0
+                            && kurusMu(request.resource.data.kurus) && request.resource.data.kurus > 0
+                            && kurusMu(request.resource.data.kesintiKurus) && kurusMu(request.resource.data.kdvKurus))
+                        || (request.resource.data.tur == 'iptal'
+                            && request.resource.data.keys().hasOnly(['anlasmaId', 'tur', 'tarih', 'hedef', 'giren', 'at'])
+                            && get(/databases/$(database)/documents/anlasmaOlaylari/$(request.resource.data.hedef)).data.anlasmaId == request.resource.data.anlasmaId));
+      allow update, delete: if false;
+    }
+
     // ─── VARSAYILAN: her şey kapalı ─────────────────────────────────────
     // Yeni bir koleksiyon eklendiğinde kural yazılmadan çalışmaz.
     // Bu bilinçlidir: unutulan koleksiyon açıkta kalmasın.

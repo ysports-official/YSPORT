@@ -20,7 +20,7 @@ Her gün 06:00 `ajanlarGunluk` çalışır, `ajanOnerileri/{anahtar}` olarak "be
 | Temsilci | İldeki onay bekleyen ve 30 gündür ölçümsüz sporcular | Temsilciye görev listesi | Görev `ilTemsilcileri/{uid}/gorevler`e yazılır |
 | Destek | `destekSorulari` | SSS'den taslak cevap; para/hukuk/şikâyet ya da emin değilse "yöneticiye sor" | Cevap (senin notun, yoksa taslak) soruya yazılır |
 | Sponsor | Sponsorun branş/il tercihi, istemediği branşlar | 5 sporcuyla teklif TASLAĞI (sponsor görünüm kuralıyla) | Gönderilmez; tutar ve koşul senin kararın |
-| Muhasebe | Geçen ayın `odemeler` kayıtları (ayın 1'i) | İki seçenekle pay raporu: sözleşme 80/12/5/3 ve kod 75/10/5/5/5, farklar | Yalnız "okudum"; para hareketi yok |
+| Muhasebe | Geçen ayın `odemeler` kayıtları (ayın 1'i) | Belirlenen paylara göre rapor (75/10/5/5/5); vergi hariç | Yalnız "okudum"; para hareketi yok |
 
 Kurallar (`firestore.rules`): öneriyi yalnız sunucu yazar; yönetici yalnız `durum`, `yoneticiNotu`, `kararTarihi` değiştirir, bir kez. Destek sorusunu kişi yalnız kendi adına yazar, cevabı yalnız sunucu yazar. Kural testi 250/250.
 
