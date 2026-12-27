@@ -150,9 +150,9 @@ export const ajanlarGunluk = onSchedule(
     ];
     // Denetçi: hata ve uyarı varsa günde bir özet. Ayrıntısı Yönetici paneli → Muhasebe'de.
     const gunu = (d) => d.toLocaleDateString('sv-SE', { timeZone: 'Europe/Istanbul' });
-    const [defter, anlasmalar, olaylar, dokumler, eslesmeler] = await Promise.all(['defter', 'anlasmalar', 'anlasmaOlaylari', 'bankaDokumleri', 'bankaEslesme'].map(async (ad) =>
+    const [defter, anlasmalar, olaylar, dokumler, eslesmeler, kapanislar] = await Promise.all(['defter', 'anlasmalar', 'anlasmaOlaylari', 'bankaDokumleri', 'bankaEslesme', 'ayKapanis'].map(async (ad) =>
       (await db.collection(ad).get()).docs.map((d) => ({ ...d.data(), id: d.id, giris: gunu(d.data().at?.toDate?.() || new Date(simdi)) }))));
-    const bulgu = denetle({ defter, anlasmalar, olaylar, dokumler, eslesmeler, bugun: gunu(new Date(simdi)) }).filter((b) => b.seviye !== 'bilgi');
+    const bulgu = denetle({ defter, anlasmalar, olaylar, dokumler, eslesmeler, kapanislar, bugun: gunu(new Date(simdi)) }).filter((b) => b.seviye !== 'bilgi');
     if (bulgu.length) l.push(oneri('denetim', gunu(new Date(simdi)), `Denetçi: ${bulgu.length} bulgu`, bulgu.slice(0, 20).map((b) => `• ${b.baslik} (${b.nerede})`).join('\n')));
     const bugun = new Date(simdi);
     if (bugun.getDate() === 1) {

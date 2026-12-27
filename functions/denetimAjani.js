@@ -5,7 +5,7 @@
  * Eğitim = denetimVakalari.js'e yeni örnek vaka eklemek; test her kuralın en az bir vakası olmasını şart koşar.
  * Bulguyu düzeltmez, beyan vermez, para göndermez; ne yapılacağını söyler.
  */
-import { HESAP, iptalMi } from './muhasebe.js';
+import { HESAP, ayKarnesi, iptalMi } from './muhasebe.js';
 import { bankaDurumu } from './banka.js';
 import { anlasmaDurumu, gecerliOlaylar, gunEkle, ALICI_ADI } from './odemeTakip.js';
 
@@ -33,6 +33,8 @@ export const KURALLAR = Object.freeze({
   BANKA_DOKUM_YOK: ['uyari', 'Geçmiş ayın banka kaydı dökümle karşılaştırılmadı', 'O ayın banka dökümünü yükle.'],
   BELGESIZ_ODEME: ['uyari', 'Satıcılara ödenen para, girilen gider belgelerinden fazla', 'Eksik gider faturasını veya fişini gir.'],
   FATURASIZ_TAHSILAT: ['uyari', 'Tahsil edilen para, kesilen faturalardan fazla', 'Eksik faturayı gir. Fatura kesilmediyse mali müşavire sor.'],
+  KAPALI_AY_DEGISTI: ['hata', 'Kapatılan ayın sonucu sonradan değişmiş', 'Mali müşavire haber ver; ayı yeniden açıp kontrol et.'],
+  AY_KAPATILMADI: ['bilgi', 'Bitmiş ay henüz kapatılmadı', 'Belgeleri ve banka dökümünü tamamlayıp ayı kapat.'],
   FAZLA_ODEME: ['hata', 'Alıcıya payından fazla ödeme kaydedilmiş', 'Dekontları kontrol et; fazla ödeme varsa iadesini iste.'],
   GECIKEN_ODEME: ['hata', 'Ödemenin son günü geçti', 'Sponsora yazılı hatırlatma gönder.'],
   YAKLASAN_ODEME: ['bilgi', 'Ödemenin son günü yaklaşıyor', 'Sponsora hatırlat.'],
@@ -51,35 +53,36 @@ const tl = (k) => `${String(Math.floor(k / 100)).replace(/\B(?=(\d{3})+$)/g, '.'
 const goster = (t) => t.split('-').reverse().join('.');
 
 /** defter fişinde "giris": kaydın yazıldığı gün (YYYY-AA-GG). */
-export function denetle({ defter = [], anlasmalar = [], olaylar = [], dokumler = [], eslesmeler = [], bugun }) {
+export function denetle({ defter = [], anlasmalar = [], olaylar = [], dokumler = [], eslesmeler = [], kapanislar = [], bugun }) {
   const b = [];
-  const ekle = (kod, nerede) => { const [seviye, baslik, yap] = KURALLAR[kod]; b.push({ kod, seviye, baslik, yap, nerede }); };
+  /** tarih: bulgunun ait olduğu gün; ay kapatma yalnız kendi ayının bulgularına bakar */
+  const ekle = (kod, nerede, tarih = null) => { const [seviye, baslik, yap] = KURALLAR[kod]; b.push({ kod, seviye, baslik, yap, nerede, tarih }); };
   const yaklasti = (t) => t && t >= bugun && t <= gunEkle(bugun, 3);
 
   // ─── Defter ───
   const gorulen = new Set();
   for (const f of defter) {
-    if (gorulen.has(f.anahtar)) ekle('MUKERRER', f.aciklama); gorulen.add(f.anahtar);
+    if (gorulen.has(f.anahtar)) ekle('MUKERRER', f.aciklama, f.tarih); gorulen.add(f.anahtar);
     const [x, y] = f.satirlar.reduce(([p, q], s) => [p + s.borc, q + s.alacak], [0, 0]);
-    if (x !== y || !x) ekle('DENGE', `${f.aciklama} · No ${f.belgeNo}`);
+    if (x !== y || !x) ekle('DENGE', `${f.aciklama} · No ${f.belgeNo}`, f.tarih);
   }
   const canli = defter.filter((f) => !f.anahtar.startsWith('ters_') && !iptalMi(defter, f));
   const belgeler = canli.filter((f) => !f.anahtar.startsWith('banka_')).map((f) => ({ f, ad: `${f.aciklama} · No ${f.belgeNo}`, gider: net(f, HESAP.gider), gelir: 0 - net(f, HESAP.gelir), kdv: Math.abs(net(f, HESAP.indirilecekKdv) + net(f, HESAP.hesaplananKdv)) }))
     .filter((x) => x.gider || x.gelir);
   belgeler.forEach((x, i) => {
     const m = x.gider || x.gelir;
-    if (!KDV_ORANLARI.some((o) => Math.abs(x.kdv - (m * o) / 100) <= 5)) ekle('KDV_ORANI', x.ad);
-    if (x.gelir && !x.kdv) ekle('FATURA_KDVSIZ', x.ad);
+    if (!KDV_ORANLARI.some((o) => Math.abs(x.kdv - (m * o) / 100) <= 5)) ekle('KDV_ORANI', x.ad, x.f.tarih);
+    if (x.gelir && !x.kdv) ekle('FATURA_KDVSIZ', x.ad, x.f.tarih);
     if (belgeler.slice(0, i).some((y) => y.f.aciklama.toLocaleLowerCase('tr') === x.f.aciklama.toLocaleLowerCase('tr') && y.gider === x.gider && y.gelir === x.gelir && y.f.belgeNo !== x.f.belgeNo
-      && Math.abs(Date.parse(y.f.tarih) - Date.parse(x.f.tarih)) <= 3 * 864e5)) ekle('BENZER_BELGE', x.ad);
+      && Math.abs(Date.parse(y.f.tarih) - Date.parse(x.f.tarih)) <= 3 * 864e5)) ekle('BENZER_BELGE', x.ad, x.f.tarih);
     if (x.gider) {
       const o = belgeler.filter((y) => y !== x && y.gider && y.f.aciklama === x.f.aciklama).map((y) => y.gider).sort((p, q) => p - q);
-      if (o.length >= 3 && x.gider > 5 * o[Math.floor(o.length / 2)]) ekle('OLAGAN_DISI', `${x.ad} · ${tl(x.gider)}`);
+      if (o.length >= 3 && x.gider > 5 * o[Math.floor(o.length / 2)]) ekle('OLAGAN_DISI', `${x.ad} · ${tl(x.gider)}`, x.f.tarih);
     }
     if (x.f.giris) {
       const [yil, ay] = x.f.tarih.split('-').map(Number);
-      if (x.gider && x.kdv && x.f.giris.slice(0, 4) > x.f.tarih.slice(0, 4)) ekle('YIL_ASIMI', x.ad);
-      else if (x.f.giris > `${ay === 12 ? yil + 1 : yil}-${String((ay % 12) + 1).padStart(2, '0')}-26`) ekle('GEC_KAYIT', x.ad);
+      if (x.gider && x.kdv && x.f.giris.slice(0, 4) > x.f.tarih.slice(0, 4)) ekle('YIL_ASIMI', x.ad, x.f.tarih);
+      else if (x.f.giris > `${ay === 12 ? yil + 1 : yil}-${String((ay % 12) + 1).padStart(2, '0')}-26`) ekle('GEC_KAYIT', x.ad, x.f.tarih);
     }
   });
   // İptal edilen faturanın numarası da kullanılmış sayılır; boşluk değildir.
@@ -92,10 +95,15 @@ export function denetle({ defter = [], anlasmalar = [], olaylar = [], dokumler =
   const gecenAy = gunEkle(`${bugun.slice(0, 7)}-01`, -1).slice(0, 7);
   if (bugun.slice(8) <= '28' && belgeler.some((x) => x.f.tarih.startsWith(gecenAy))) ekle('KDV_BEYANI', goster(`${gecenAy}-01`).slice(3));
 
+  // ─── Ay kapanışı ───
+  const kapali = kapanislar.filter((k) => k.durum === 'kapali');
+  for (const k of kapali) { const y = ayKarnesi(defter, k.ay); if (Object.keys(y).some((x) => y[x] !== k.karne[x])) ekle('KAPALI_AY_DEGISTI', goster(`${k.ay}-01`).slice(3)); }
+  for (const ay of [...new Set(defter.map((f) => f.tarih.slice(0, 7)))].sort()) if (ay <= gecenAy && !kapali.some((k) => k.ay >= ay)) ekle('AY_KAPATILMADI', goster(`${ay}-01`).slice(3));
+
   // ─── Banka ───
   const bk = bankaDurumu({ defter, dokumler, eslesmeler });
-  for (const s of bk.eslesmeyen) ekle(s.farkli ? 'BANKA_TUTAR' : 'BANKA_DEFTERDE_YOK', `${goster(s.tarih)} · ${s.kurus < 0 ? '-' : ''}${tl(Math.abs(s.kurus))}${s.no ? ` · No ${s.no}` : ''}`);
-  for (const f of bk.bankadaYok) ekle('BANKADA_YOK', `${f.aciklama} · No ${f.belgeNo} · ${goster(f.tarih)}`);
+  for (const s of bk.eslesmeyen) ekle(s.farkli ? 'BANKA_TUTAR' : 'BANKA_DEFTERDE_YOK', `${goster(s.tarih)} · ${s.kurus < 0 ? '-' : ''}${tl(Math.abs(s.kurus))}${s.no ? ` · No ${s.no}` : ''}`, s.tarih);
+  for (const f of bk.bankadaYok) ekle('BANKADA_YOK', `${f.aciklama} · No ${f.belgeNo} · ${goster(f.tarih)}`, f.tarih);
   for (const [x, y] of bk.bosluk) ekle('BANKA_BOSLUK', `${goster(x)} ile ${goster(y)} arası`);
   for (const ay of new Set(bk.dokumBekleyen.map((f) => f.tarih.slice(0, 7)))) if (ay <= gecenAy) ekle('BANKA_DOKUM_YOK', goster(`${ay}-01`).slice(3));
   const kalan = (h) => canli.reduce((t, f) => t + net(f, h), 0);
@@ -120,8 +128,8 @@ export function denetle({ defter = [], anlasmalar = [], olaylar = [], dokumler =
     if (d.fesih && d.kalemler.some((k) => k.kalan > 0)) ekle('FESIH_ACIK', ad);
     const fat = l.find((o) => o.tur === 'fatura');
     if (!fat && l.some((o) => o.tur === 'odeme')) ekle('FATURA_KESILMEDI', ad);
-    if (fat && !canli.some((f) => f.anahtar.startsWith('fatura_') && f.belgeNo === fat.belgeNo && 0 - net(f, HESAP.gelir) === fat.kurus && 0 - net(f, HESAP.hesaplananKdv) === fat.kdvKurus)) ekle('FATURA_DEFTERDE_YOK', `${ad} · No ${fat.belgeNo}`);
-    for (const o of l) if (o.tur === 'odeme' && o.alici === 'platform' && !canli.some((f) => f.anahtar.startsWith('banka_') && f.belgeNo === o.belgeNo && net(f, HESAP.banka) === o.kurus)) ekle('TAHSILAT_DEFTERDE_YOK', `${ad} · No ${o.belgeNo}`);
+    if (fat && !canli.some((f) => f.anahtar.startsWith('fatura_') && f.belgeNo === fat.belgeNo && 0 - net(f, HESAP.gelir) === fat.kurus && 0 - net(f, HESAP.hesaplananKdv) === fat.kdvKurus)) ekle('FATURA_DEFTERDE_YOK', `${ad} · No ${fat.belgeNo}`, fat.tarih);
+    for (const o of l) if (o.tur === 'odeme' && o.alici === 'platform' && !canli.some((f) => f.anahtar.startsWith('banka_') && f.belgeNo === o.belgeNo && net(f, HESAP.banka) === o.kurus)) ekle('TAHSILAT_DEFTERDE_YOK', `${ad} · No ${o.belgeNo}`, o.tarih);
   }
   return b.sort((x, y) => sira[x.seviye] - sira[y.seviye]);
 }

@@ -7,10 +7,11 @@ import { ActivityIndicator, Alert, ScrollView, Text, TouchableOpacity, View } fr
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { doc, serverTimestamp, setDoc } from 'firebase/firestore';
 import { auth, db } from '../../services/FirebaseConfig';
-import { HESAP, ayOzeti, devredenKdv, giderBelgesi, hizmetFaturasi, iptalMi, kaydet, kurusOku, siradaki, tarihOku, tersKayit } from '../../services/muhasebe';
+import { HESAP, ayOzeti, devredenKdv, giderBelgesi, hizmetFaturasi, iptalMi, kaydet, kilitDenetle, kurusOku, siradaki, tarihOku, tersKayit } from '../../services/muhasebe';
 import { gecerliOlaylar } from '../../services/odemeTakip';
 import { bankaDurumu } from '../../services/banka';
 import { denetle } from '../../services/denetimAjani';
+import AyKapanis from '../../components/AyKapanis';
 import PanelBaslik from '../../components/PanelBaslik';
 import { Alan, Satir, bugun, goster, st, tl, useMuhasebe } from '../../components/MuhasebeParca';
 
@@ -92,13 +93,14 @@ export default function MuhasebeScreen({ navigation }) {
     try {
       f = siradaki(defter, olustur());
       if (defter.some((x) => x.anahtar === f.anahtar)) return 'Bu belge numarası zaten kayıtlı. Yanlışsa önce eski kaydı iptal et.';
+      kilitDenetle(veri.kapanislar, f.tarih);
       kaydet(defter, f);   // borç = alacak denetimi
     } catch (e) { return e.message; }
     try {
       await setDoc(doc(db, 'defter', encodeURIComponent(f.anahtar)), { ...f, giren: auth.currentUser?.uid, at: serverTimestamp() });
       return '';
     } catch (e) {
-      return e.code === 'permission-denied' ? 'Kaydedilemedi. Yönetici izni yok ya da bu belge başka cihazdan girilmiş.' : 'Kaydedilemedi. Bağlantını kontrol edip yeniden dene.';
+      return e.code === 'permission-denied' ? 'Kaydedilemedi. Yönetici izni yok, ay kapalı ya da bu belge başka cihazdan girilmiş.' : 'Kaydedilemedi. Bağlantını kontrol edip yeniden dene.';
     }
   };
   const iptal = (f) => Alert.alert('Kayıt iptal edilsin mi?', `${f.aciklama} · ${tl(toplami(f))}\n\nKayıt silinmez; bugünün tarihiyle ters kayıt yazılır. Geri alınamaz.`, [
@@ -140,6 +142,7 @@ export default function MuhasebeScreen({ navigation }) {
             <Text style={st.solgun}>Ön özettir, beyanname değildir. Mali müşavirin onaylamalı.</Text>
           </View>
         )}
+        {o && !form && <AyKapanis key={ay} ay={ay} ad={ayAdi(ay)} veri={veri} />}
         {o && !form && <Denetci bulgular={denetle({ ...veri, bugun: bugun() })} />}
         {o && !form && (
           <TouchableOpacity style={[st.kart, st.satir]} onPress={() => navigation.navigate('OdemeTakip')}><Text style={st.metin}>Ödeme takibi: anlaşmalar, paylar, süreler</Text><Text style={st.metin}>›</Text></TouchableOpacity>

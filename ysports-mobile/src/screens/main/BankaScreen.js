@@ -75,11 +75,11 @@ function Hareket({ s, durum, veri }) {
     if (h) setHata(h);
   };
   const kaydet = (tur) => calis(() => {
-    const f = defterFisi(veri.defter, satirFisi(s, tur, veri.defter));
+    const f = defterFisi(veri, satirFisi(s, tur, veri.defter));
     return [f, eslesmeYaz(s, f[1].anahtar)];
   });
   const anlasmaKaydet = ({ a, kdvKurus }) => calis(() => {
-    const f = defterFisi(veri.defter, satirFisi(s, 'anlasma', veri.defter));
+    const f = defterFisi(veri, satirFisi(s, 'anlasma', veri.defter));
     const o = olayOlustur(a, veri.olaylar, { tur: 'odeme', alici: 'platform', tarih: s.tarih, belgeNo: f[1].belgeNo, kurus: s.kurus, kesintiKurus: 0, kdvKurus }, bugun());
     return [f, [olayRef(), o], eslesmeYaz(s, f[1].anahtar)];
   });
@@ -110,6 +110,7 @@ export default function BankaScreen({ navigation }) {
   const { veri, hata } = useMuhasebe();
   const [yukle, setYukle] = useState(false);
   const d = veri && bankaDurumu(veri);
+  const kilitli = (x) => veri.kapanislar.some((k) => k.durum === 'kapali' && k.ay >= x.bas.slice(0, 7));
   const sil = (x) => Alert.alert('Döküm silinsin mi?', `${goster(x.bas)} – ${goster(x.son)}\n\nMuhasebe kayıtları silinmez. Dökümü bankadan yeniden yükleyebilirsin.`, [
     { text: 'Vazgeç', style: 'cancel' },
     { text: 'Sil', style: 'destructive', onPress: () => deleteDoc(doc(db, 'bankaDokumleri', x.id)).catch(() => Alert.alert('Silinemedi', 'Bağlantını kontrol edip yeniden dene.')) },
@@ -137,7 +138,7 @@ export default function BankaScreen({ navigation }) {
             {[...veri.dokumler].sort((a, b) => b.son.localeCompare(a.son)).map((x) => (
               <View key={x.id} style={st.satir}>
                 <Text style={[st.solgun, { flex: 1 }]}>{goster(x.bas)} – {goster(x.son)} · {x.satirlar.length} hareket</Text>
-                <TouchableOpacity hitSlop={10} onPress={() => sil(x)}><Text style={st.uyari}>Sil</Text></TouchableOpacity>
+                {kilitli(x) ? <Text style={st.solgun}>Ay kapalı</Text> : <TouchableOpacity hitSlop={10} onPress={() => sil(x)}><Text style={st.uyari}>Sil</Text></TouchableOpacity>}
               </View>
             ))}
           </>

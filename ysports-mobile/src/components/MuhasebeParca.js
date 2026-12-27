@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { collection, doc, onSnapshot, serverTimestamp, writeBatch } from 'firebase/firestore';
 import { auth, db } from '../services/FirebaseConfig';
-import { kaydet, siradaki } from '../services/muhasebe';
+import { kaydet, kilitDenetle, siradaki } from '../services/muhasebe';
 import { renk } from '../theme';
 
 const iki = (n) => String(n).padStart(2, '0');
@@ -17,7 +17,7 @@ export const tl = (k) => {
 
 // ponytail: koleksiyonların tamamı okunur (eksik okuma yanlış sonuç verir); binlerce kayıtta ay ay toplama geçilir.
 /** veri null: yükleniyor ya da okunamadı. Hepsi gelmeden hesap ve denetim yapılmaz. */
-const KOLEKSIYON = ['defter', 'anlasmalar', 'anlasmaOlaylari', 'bankaDokumleri', 'bankaEslesme'];
+const KOLEKSIYON = ['defter', 'anlasmalar', 'anlasmaOlaylari', 'bankaDokumleri', 'bankaEslesme', 'ayKapanis'];
 export function useMuhasebe() {
   const [v, setV] = useState({});
   const [hata, setHata] = useState(false);
@@ -28,7 +28,7 @@ export function useMuhasebe() {
     return () => dinle.forEach((f) => f());
   }, []);
   const hazir = !hata && KOLEKSIYON.every((k) => v[k]);
-  return { hata, veri: hazir ? { defter: v.defter, anlasmalar: v.anlasmalar, olaylar: v.anlasmaOlaylari, dokumler: v.bankaDokumleri, eslesmeler: v.bankaEslesme } : null };
+  return { hata, veri: hazir ? { defter: v.defter, anlasmalar: v.anlasmalar, olaylar: v.anlasmaOlaylari, dokumler: v.bankaDokumleri, eslesmeler: v.bankaEslesme, kapanislar: v.ayKapanis } : null };
 }
 
 /** yazilar: [[yol, veri]] — tek pakette, hepsi ya da hiçbiri. Hata metni döner. */
@@ -36,11 +36,12 @@ export async function paketYaz(yazilar) {
   const p = writeBatch(db);
   for (const [ref, v] of yazilar) p.set(ref, { ...v, giren: auth.currentUser?.uid, at: serverTimestamp() });
   try { await p.commit(); return ''; } catch (e) {
-    return e.code === 'permission-denied' ? 'Kaydedilemedi. Yönetici izni yok ya da bu belge zaten kayıtlı.' : 'Kaydedilemedi. Bağlantını kontrol edip yeniden dene.';
+    return e.code === 'permission-denied' ? 'Kaydedilemedi. Yönetici izni yok, belge zaten kayıtlı ya da ay kapalı.' : 'Kaydedilemedi. Bağlantını kontrol edip yeniden dene.';
   }
 }
 export const olayRef = () => doc(collection(db, 'anlasmaOlaylari'));
-export function defterFisi(defter, f) {
+export function defterFisi({ defter, kapanislar }, f) {
+  kilitDenetle(kapanislar, f.tarih);
   const y = siradaki(defter, f);
   if (defter.some((x) => x.anahtar === y.anahtar)) throw new Error('Bu belge numarası muhasebede zaten kayıtlı.');
   kaydet(defter, y);

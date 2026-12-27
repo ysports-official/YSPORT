@@ -144,6 +144,16 @@ export function devredenKdv(defter, ay) {
   return aylar.reduce((d, a) => ayOzeti(defter, a, { banka: [], devredenKdv: d }).sonrakiAyaDevredenKdv, 0);
 }
 
+/** Kapanışta saklanan sonuç. Kapalı ayın karnesi sonradan değişirse denetçi hata verir. */
+export function ayKarnesi(defter, ay) {
+  const o = ayOzeti(defter, ay, { banka: [], devredenKdv: devredenKdv(defter, ay) });
+  return { gelir: o.gelir, gider: o.gider, odenecekKdv: o.odenecekKdv, devredenKdv: o.sonrakiAyaDevredenKdv };
+}
+/** Kapalı ayın kendisi ve öncesi kilitlidir. kapanislar: [{ ay, durum }] */
+export function kilitDenetle(kapanislar, tarih) {
+  if (kapanislar.some((k) => k.durum === 'kapali' && k.ay >= tarih.slice(0, 7))) dur('Bu ay kapatıldı, kayıt eklenemez. Gerekirse Muhasebe ekranından ayı yeniden aç.');
+}
+
 /** "1.234,56" → 123456. Belirsiz yazım ("12.50") kabul edilmez: 12,50 mi 1250 mi bilinemez. */
 export function kurusOku(metin) {
   const m = String(metin ?? '').trim();

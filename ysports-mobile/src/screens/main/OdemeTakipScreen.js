@@ -68,8 +68,8 @@ function OlayFormu({ a, tur, alici, veri, kapat }) {
   const bas = () => f.gonder(() => {
     const o = olayOlustur(a, veri.olaylar, { tur, alici, tarih: tarihOku(f.v.tarih), belgeNo: f.v.belgeNo, kurus: kurusOku(f.v.kurus), kesintiKurus: kurusOku(f.v.kesinti), kdvKurus: kurusOku(f.v.kdv) }, bugun());
     const y = [[olayRef(), o]];
-    if (fatura) y.push(defterFisi(veri.defter, hizmetFaturasi({ alici: a.sponsor, belgeNo: o.belgeNo, tarih: o.tarih, matrah: o.kurus, kdvKurus: o.kdvKurus })));
-    if (odeme && alici === 'platform') y.push(defterFisi(veri.defter, tahsilat({ bankaNo: o.belgeNo, tarih: o.tarih, kurus: o.kurus })));
+    if (fatura) y.push(defterFisi(veri, hizmetFaturasi({ alici: a.sponsor, belgeNo: o.belgeNo, tarih: o.tarih, matrah: o.kurus, kdvKurus: o.kdvKurus })));
+    if (odeme && alici === 'platform') y.push(defterFisi(veri, tahsilat({ bankaNo: o.belgeNo, tarih: o.tarih, kurus: o.kurus })));
     return y;
   }, kapat);
   return (
@@ -103,7 +103,7 @@ function Anlasma({ a, veri }) {
         const y = [[olayRef(), { anlasmaId: a.id, tur: 'iptal', hedef: o.id, tarih: bugun() }]];
         const on = o.tur === 'fatura' ? 'fatura_' : o.alici === 'platform' ? 'banka_' : null;
         const f = on && veri.defter.find((x) => x.anahtar.startsWith(on) && x.belgeNo === o.belgeNo && !iptalMi(veri.defter, x));
-        if (f) y.push(defterFisi(veri.defter, tersKayit(f, { belgeNo: `IPTAL-${f.belgeNo}`, tarih: bugun() })));
+        if (f) y.push(defterFisi(veri, tersKayit(f, { belgeNo: `IPTAL-${f.belgeNo}`, tarih: bugun() })));
         h = await paketYaz(y);
       } catch (e) { h = e.message; }
       if (h) Alert.alert('İptal edilemedi', h);
