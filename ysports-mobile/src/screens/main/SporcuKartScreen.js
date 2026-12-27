@@ -19,6 +19,7 @@ import { watchVideos } from '../../services/VideoService';
 import { fotografSec, fotografYukle } from '../../services/FotografService';
 import { SOSYAL_AGLAR, kullaniciAdiTemizle, dogrulamaKodu, kartTamamlanma } from '../../services/kartKurallari';
 import { kartMesaji } from '../../services/odemeKurallari';
+import { MEVKILER } from '../../services/kesifKurallari';
 import { renk } from '../../theme';
 import Ikon from '../../theme/Ikon';
 
@@ -81,6 +82,12 @@ export default function SporcuKartScreen({ route, navigation }) {
     } catch (e) { Alert.alert('Kaydedilemedi', e.message); }
   };
 
+  const mevkiSec = async (m) => {
+    try {
+      await setDoc(doc(db, 'sporcular', uid), { mevki: k.mevki === m ? '' : m, updatedAt: serverTimestamp() }, { merge: true });
+    } catch (e) { Alert.alert('Kaydedilemedi', e.message); }
+  };
+
   const paylas = () => Share.share({ message: kartMesaji(ad) });
 
   return (
@@ -127,6 +134,16 @@ export default function SporcuKartScreen({ route, navigation }) {
             <Text style={st.link}>+ 1 tanıtım videosu yükle (en fazla 60 sn)</Text>
           </TouchableOpacity>
         )}
+
+        <Text style={st.bolum}>Mevki (futbol)</Text>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 12 }}>
+          {MEVKILER.map((m) => (
+            <TouchableOpacity key={m} onPress={() => mevkiSec(m)}
+              style={{ paddingVertical: 6, paddingHorizontal: 12, borderRadius: 16, borderWidth: 1, borderColor: renk.vurgu, backgroundColor: k.mevki === m ? renk.vurgu : 'transparent' }}>
+              <Text style={{ color: renk.metin }}>{m}</Text>
+            </TouchableOpacity>
+          ))}
+        </View>
 
         <View style={st.satir}>
           <Text style={st.bolum}>Sponsorlara notun</Text>

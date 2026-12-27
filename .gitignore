@@ -3,3 +3,4 @@ ysports-mobile/dist/
 # Python onbellegi — uretilmis, izlenmemeli
 __pycache__/
 *.pyc
+firestore-debug.log

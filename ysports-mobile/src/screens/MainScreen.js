@@ -59,6 +59,8 @@ function HomeStack({ route }) {
       <Stack.Screen name="SahaTesti" getComponent={() => require('./main/SahaTestiScreen').default} />
       <Stack.Screen name="HizliKayit" getComponent={() => require('./main/HizliKayitScreen').default} />
       <Stack.Screen name="SporcuAra" getComponent={() => require('./main/SporcuAraScreen').default} />
+      <Stack.Screen name="Destek" getComponent={() => require('./main/DestekScreen').default} options={{ title: 'Destek' }} />
+      <Stack.Screen name="SponsorTercih" getComponent={() => require('./main/SponsorTercihScreen').default} options={{ title: 'Sponsor tercihlerim' }} />
       <Stack.Screen name="AjanOnay" getComponent={() => require('./main/AjanOnayScreen').default} />
       <Stack.Screen name="SporcuDashboard" component={SporcuDashboardScreen} />
       <Stack.Screen name="ProfileSettings" component={ProfileSettingsScreen} />
@@ -117,6 +119,7 @@ function BanaOzelStack({ role, uid }) {
       <Stack.Screen name="PanelGezgini"      component={PanelGezginiScreen}      initialParams={p} />
       <Stack.Screen name="SporcuListesi"     component={SporcuListesiScreen}     initialParams={p} />
       <Stack.Screen name="Paketler"          component={PaketlerScreen} />
+      <Stack.Screen name="SponsorTercih" getComponent={() => require('./main/SponsorTercihScreen').default} options={{ title: 'Sponsor tercihlerim' }} />
       <Stack.Screen name="SozlesmeImza"      component={SozlesmeImzaScreen}      initialParams={p} />
     </Stack.Navigator>
   );
