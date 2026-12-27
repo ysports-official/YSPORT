@@ -109,7 +109,8 @@ export function dokumOku(metin, bugun) {
 /** Dökümler üst üste binebilir; aynı satır bir kez sayılır. */
 export function satirlariBirlestir(dokumler) {
   const m = new Map();
-  for (const d of dokumler) {
+  // Eskiden yeniye: aynı güne iki dökümde rastlanırsa gün içi sıra bozulmasın.
+  for (const d of [...dokumler].sort((a, b) => a.bas.localeCompare(b.bas) || a.son.localeCompare(b.son))) {
     const gorulen = {};
     for (const s of d.satirlar) {
       const k = `${s.tarih}|${s.kurus}|${s.bakiye}|${s.no}`, n = (gorulen[k] = (gorulen[k] || 0) + 1);

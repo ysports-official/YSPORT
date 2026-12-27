@@ -403,6 +403,33 @@ for (const u of ['z', 'kA', 'tS']) {
 }
 await dene('yönetici yanlış dökümü siler', true, () => deleteDoc(D('ad', 'bankaDokumleri/d1')));
 
+// Ay kapanışı
+const kg = (uid, tur, neden = '') => ({ tur, gun: '2026-10-03', giren: uid, neden });
+const kpn = (uid, ek) => ({ ay: '2026-09', durum: 'kapali', karne: { gelir: 0, gider: 5, odenecekKdv: 0, devredenKdv: 0 }, bankaKurus: -5, gecmis: [kg(uid, 'kapat')], giren: uid, at: serverTimestamp(), ...ek });
+await dene('döküm eylülde yüklenir', true, () => setDoc(D('ad', 'bankaDokumleri/e9'), dkm('ad', { bas: '2026-09-01', son: '2026-09-30' })));
+await dene('açık aya fiş yazılır', true, () => setDoc(D('ad', 'defter/e9'), fisi('ad', { tarih: '2026-09-05' })));
+await dene('ay açık olarak başlatılamaz', false, () => setDoc(D('ad', 'ayKapanis/2026-09'), kpn('ad', { durum: 'acik', gecmis: [kg('ad', 'ac', 'nedeni var')] })));
+await dene('belge adı ile ay aynı olmalı', false, () => setDoc(D('ad', 'ayKapanis/2026-08'), kpn('ad')));
+await dene('geçmişsiz kapanış olmaz', false, () => setDoc(D('ad', 'ayKapanis/2026-09'), kpn('ad', { gecmis: [] })));
+await dene('başkası adına kapanış olmaz', false, () => setDoc(D('ad', 'ayKapanis/2026-09'), kpn('ad', { gecmis: [kg('z', 'kapat')] })));
+await dene('eksik karneli kapanış olmaz', false, () => setDoc(D('ad', 'ayKapanis/2026-09'), kpn('ad', { karne: { gelir: 0 } })));
+await dene('yönetici ayı kapatır', true, () => setDoc(D('ad', 'ayKapanis/2026-09'), kpn('ad')));
+await dene('kapalı aya fiş yazılamaz', false, () => setDoc(D('ad', 'defter/e9b'), fisi('ad', { tarih: '2026-09-30' })));
+await dene('sonraki aya fiş yazılır', true, () => setDoc(D('ad', 'defter/e10'), fisi('ad', { tarih: '2026-10-01' })));
+await dene('kapalı ayın dökümü silinemez', false, () => deleteDoc(D('ad', 'bankaDokumleri/e9')));
+await dene('kapanış silinemez', false, () => deleteDoc(D('ad', 'ayKapanis/2026-09')));
+await dene('kapalı ayın sonucu değiştirilemez', false, () => updateDoc(D('ad', 'ayKapanis/2026-09'), { bankaKurus: 9 }));
+await dene('nedensiz açılamaz', false, () => setDoc(D('ad', 'ayKapanis/2026-09'), kpn('ad', { durum: 'acik', gecmis: [kg('ad', 'kapat'), kg('ad', 'ac')] })));
+await dene('geçmiş değiştirilerek açılamaz', false, () => setDoc(D('ad', 'ayKapanis/2026-09'), kpn('ad', { durum: 'acik', gecmis: [{ ...kg('ad', 'kapat'), gun: '2026-10-09' }, kg('ad', 'ac', 'eksik fatura')] })));
+await dene('geçmiş silinerek açılamaz', false, () => setDoc(D('ad', 'ayKapanis/2026-09'), kpn('ad', { durum: 'acik', gecmis: [kg('ad', 'ac', 'eksik fatura')] })));
+await dene('nedeniyle açılır', true, () => setDoc(D('ad', 'ayKapanis/2026-09'), kpn('ad', { durum: 'acik', gecmis: [kg('ad', 'kapat'), kg('ad', 'ac', 'eksik fatura')] })));
+await dene('açılan aya fiş yazılır', true, () => setDoc(D('ad', 'defter/e9b'), fisi('ad', { tarih: '2026-09-30' })));
+await dene('yeniden kapatılır', true, () => setDoc(D('ad', 'ayKapanis/2026-09'), kpn('ad', { gecmis: [kg('ad', 'kapat'), kg('ad', 'ac', 'eksik fatura'), kg('ad', 'kapat')] })));
+for (const u of ['z', 'kA', 'tS']) {
+  await dene(`${u} kapanış okuyamaz`, false, () => getDoc(D(u, 'ayKapanis/2026-09')));
+  await dene(`${u} ay kapatamaz`, false, () => setDoc(D(u, 'ayKapanis/2026-07'), kpn(u, { ay: '2026-07' })));
+}
+
 // Ödeme takibi
 const anl = (uid, ek) => ({ sporcu: 'Ali', sponsor: 'M', federasyon: 'TFF', kulup: '', temsilci: '', brutKurus: 1000, imza: '2026-12-01', kucuk: false, veliOnay: '', giren: uid, at: serverTimestamp(), ...ek });
 const oly = (uid, ek) => ({ anlasmaId: 'an1', tur: 'bildirim', tarih: '2026-12-02', giren: uid, at: serverTimestamp(), ...ek });
