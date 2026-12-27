@@ -355,6 +355,38 @@ await dene('çok uzun cevap yazılamaz', false, () => updateDoc(D('ad', 'destekS
 await dene('yönetici cevap yazar', true, () => updateDoc(D('ad', 'destekSorulari/q1'), cvp()));
 await dene('yönetici cevabı düzeltir', true, () => updateDoc(D('ad', 'destekSorulari/q1'), cvp({ cevap: 'Düzeltilmiş' })));
 await dene('üye cevabı okur', true, () => getDoc(D('z', 'destekSorulari/q1')));
+// Cevap ajanı ve il temsilcisi koçu
+await dene('soruda rol yazılır', true, () => setDoc(D('z', 'destekSorulari/q5'), { uid: 'z', soru: 'x', rol: 'kulup', createdAt: serverTimestamp() }));
+await dene('soruda uydurma rol yazılamaz', false, () => setDoc(D('z', 'destekSorulari/q6'), { uid: 'z', soru: 'x', rol: 'admin', createdAt: serverTimestamp() }));
+const blg = (uid, ek) => ({ soru: 'Logo formaya konur mu?', cevap: 'Pakette yazıyorsa konur.', roller: ['sponsor'], durum: 'acik', giren: uid, at: serverTimestamp(), ...ek });
+await dene('yönetici ajana öğretir', true, () => setDoc(D('ad', 'ajanBilgi/b1'), blg('ad')));
+await dene('üye ajana öğretemez', false, () => setDoc(D('kA', 'ajanBilgi/b2'), blg('kA')));
+await dene('üye öğretileni okur', true, () => getDocs(collection(kim('z'), 'ajanBilgi')));
+for (const ek of [{ roller: ['admin'] }, { roller: [] }, { durum: 'x' }, { cevap: 'kısa' }, { giren: 'z' }, { telefon: '1' }]) await dene(`öğretim bozuk olamaz ${JSON.stringify(ek)}`, false, () => setDoc(D('ad', 'ajanBilgi/b3'), blg('ad', ek)));
+await dene('yönetici cevabı durdurur', true, () => setDoc(D('ad', 'ajanBilgi/b1'), blg('ad', { durum: 'kapali' })));
+await dene('öğretilen silinemez', false, () => deleteDoc(D('ad', 'ajanBilgi/b1')));
+const oyu = (uid, ek) => ({ uid, bilgi: 'b1', iyi: false, at: serverTimestamp(), ...ek });
+await dene('üye oy verir', true, () => setDoc(D('z', 'ajanGeri/z_b1'), oyu('z')));
+await dene('üye oyunu değiştirir', true, () => setDoc(D('z', 'ajanGeri/z_b1'), oyu('z', { iyi: true })));
+await dene('ikinci oy verilemez', false, () => setDoc(D('z', 'ajanGeri/z_b1x'), oyu('z')));
+await dene('başkası adına oy verilemez', false, () => setDoc(D('z', 'ajanGeri/kA_b1'), oyu('kA')));
+await dene('oya soru metni eklenemez', false, () => setDoc(D('z', 'ajanGeri/z_b1'), oyu('z', { soru: 'x' })));
+await dene('başkasının oyu okunamaz', false, () => getDoc(D('kA', 'ajanGeri/z_b1')));
+await dene('yönetici oyları listeler', true, () => getDocs(collection(kim('ad'), 'ajanGeri')));
+await dene('kişi oylarını bulup siler', true, async () => { for (const d of (await getDocs(query(collection(kim('z'), 'ajanGeri'), where('uid', '==', 'z')))).docs) await deleteDoc(d.ref); });
+const koc = (ek) => ({ il: 'Samsun', hafta: '2026-12-28', hedefler: [{ tip: 'aday', hedef: 2, bas: 0, biten: 0 }], gecmis: [], ogrenme: {}, sayilar: { sporcu: 1 }, etkinlikler: [], at: serverTimestamp(), ...ek });
+await dene('temsilci planını yazar', true, () => setDoc(D('tS', 'kocOzet/tS'), koc()));
+await dene('temsilci planını okur', true, () => getDoc(D('tS', 'kocOzet/tS')));
+await dene('temsilci başka il adına yazamaz', false, () => setDoc(D('tS', 'kocOzet/tS'), koc({ il: 'Ordu' })));
+await dene('başkasının planı yazılamaz', false, () => setDoc(D('kA', 'kocOzet/tS'), koc()));
+await dene('onaysız kişi plan yazamaz', false, () => setDoc(D('z', 'kocOzet/z'), koc()));
+await dene('plana sporcu listesi eklenemez', false, () => setDoc(D('tS', 'kocOzet/tS'), koc({ sporcular: ['Ali'] })));
+await dene('sayılara ad eklenemez', false, () => setDoc(D('tS', 'kocOzet/tS'), koc({ sayilar: { ad: 'Ali' } })));
+await dene('kulüp temsilci planını okuyamaz', false, () => getDoc(D('kA', 'kocOzet/tS')));
+await dene('yönetici planları listeler', true, () => getDocs(collection(kim('ad'), 'kocOzet')));
+await dene('yönetici plan değiştiremez', false, () => setDoc(D('ad', 'kocOzet/tS'), koc()));
+await dene('temsilci planını siler', true, () => deleteDoc(D('tS', 'kocOzet/tS')));
+await dene('olmayan planı silmek hata vermez', true, () => deleteDoc(D('z', 'kocOzet/z')));
 // Muhasebe defteri
 const fisi = (uid, ek) => ({ anahtar: 'gider_a_1', tarih: '2026-12-28', belgeNo: '1', aciklama: 'Gider: a', giren: uid, at: serverTimestamp(),
   satirlar: [{ hesap: '770', borc: 1000, alacak: 0 }, { hesap: '191', borc: 200, alacak: 0 }, { hesap: '320', borc: 0, alacak: 1200 }], ...ek });

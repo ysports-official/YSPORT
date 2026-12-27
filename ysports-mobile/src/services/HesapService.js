@@ -126,6 +126,10 @@ export async function hesabiSil(rol = 'sporcu', ilerleme = () => {}) {
     catch (e) { console.warn(`${kol} silinemedi:`, e.message); }
   }
   try { await deleteDoc(doc(db, 'hukukOzet', uid)); } catch (e) { console.warn('onay özeti silinemedi:', e.message); }
+  try {
+    await deleteDoc(doc(db, 'kocOzet', uid));
+    for (const d of (await getDocs(query(collection(db, 'ajanGeri'), where('uid', '==', uid)))).docs) await deleteDoc(d.ref);
+  } catch (e) { console.warn('ajan kayıtları silinemedi:', e.message); }
   await deleteDoc(doc(db, 'users', uid));
 
   // ─ 4. Kimlik — EN SON ─

@@ -6,6 +6,8 @@ import { collection, doc, getDoc, getDocs, limit, query, where } from 'firebase/
 import { db } from '../services/FirebaseConfig';
 import { rolBelgeleri } from '../services/imzaBelgeleri';
 import { bugunIsleri, adayBekliyor, GUNLER } from '../services/bugunKurallari';
+import { haftaBasi } from '../services/kocAjani';
+import { bugun } from './MuhasebeParca';
 import { kapsamSuzgeci } from '../services/kurumKapsami';
 import Ikon from '../theme/Ikon';
 import { renk } from '../theme';
@@ -25,9 +27,10 @@ async function oku(role, uid) {
   } else if (role === 'federasyon' && kapsamSuzgeci(role, kurum).length) {
     v.bekleyen = await say(query(sporcular, where('sporDali', '==', kurum.sporDali), where('onayDurumu', '==', 'bekliyor'), limit(300)));
   } else if (kurum.onayli === true && kurum.il) {
-    [v.bekleyen, v.puansiz] = await Promise.all([
+    [v.bekleyen, v.puansiz, v.yeniHafta] = await Promise.all([
       say(query(collection(db, 'pendingAthletes'), where('il', '==', kurum.il), limit(300)), adayBekliyor),
       say(query(sporcular, where('sehir', '==', kurum.il), limit(100)), (s) => typeof s.sgdScore !== 'number'),
+      getDoc(doc(db, 'kocOzet', uid)).then((s) => s.data()?.hafta !== haftaBasi(bugun())).catch(() => false),
     ]);
   }
   return bugunIsleri(v);

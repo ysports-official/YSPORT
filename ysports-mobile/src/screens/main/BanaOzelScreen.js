@@ -187,7 +187,8 @@ export default function BanaOzelScreen({ navigation, route }) {
         onPress: () => git({ ekran: 'SozlesmeImza', params: { anahtar: b.anahtar } }) };
     }) },
     { baslik: 'Destek', satirlar: [
-      { ikon: 'yardim', baslik: 'Yardım ve destek', alt: DESTEK_EPOSTA, onPress: () => destegeYaz('Y SPORTS destek') },
+      { ikon: 'yardim', baslik: role === 'temsilci' ? 'Koçuna sor' : 'Yardımcına sor', alt: 'Hemen cevap verir, bilmezse yöneticiye iletir', onPress: () => git({ ekran: 'Destek' }) },
+      { ikon: 'yardim', baslik: 'E-posta ile yaz', alt: DESTEK_EPOSTA, onPress: () => destegeYaz('Y SPORTS destek') },
       { ikon: 'bayrak', baslik: 'Hata bildir', alt: 'Sürüm ve cihaz bilgisi otomatik eklenir', onPress: hataBildir },
       { ikon: 'uyari', baslik: 'Uygulama durumu', alt: 'Sürüm, sunucu bağlantısı, hesap onayı', onPress: durum },
     ] },

@@ -29,7 +29,7 @@ export function kayitAjani(sporcular, simdi = Date.now()) {
     const yas = simdi - ms(s.createdAt);
     if (s.isMinor !== false && s.consentStatus === 'pending' && yas > 3 * GUN) {
       l.push(oneri('kayit', `veli_${id}`, `${adi(s)}: veli onayı ${Math.floor(yas / GUN)} gündür bekliyor`,
-        'Taslak (veliye): Merhaba, çocuğunuzun Y SPORTS kaydı onayınızı bekliyor. Onay bağlantısı e-postanızda. Onay vermezseniz profil kimseye görünmez.', { sporcu: id, kanal: 'veli_eposta' }));
+        'Taslak (veliye): Merhaba, çocuğunuzun Y SPORTS kaydı onayınızı bekliyor. Uygulamayı indirip girişte "Veliyim" seçeneğiyle, kayıtta yazılan e-postayla girerek onaylayabilirsiniz. Onay vermezseniz profil kimseye görünmez.', { sporcu: id, kanal: 'veli_eposta' }));
     }
     const eksik = ['sporDali', 'sehir'].filter((a) => !s[a]);
     if (eksik.length && yas > 1 * GUN) {
@@ -61,8 +61,8 @@ export function temsilciAjani(temsilciler, sporcular, sonOlcum = {}, simdi = Dat
 
 /* ─── DESTEK ─── Bilmediğini uydurmaz: eşleşme zayıfsa yöneticiye sorar. */
 export const SSS = Object.freeze([
-  { anahtar: ['veli', 'onay', 'çocuk', 'cocuk'], cevap: '18 yaş altı sporcunun profili veli onayı gelene kadar kimseye görünmez. Onay bağlantısı veliye e-postayla gider; Ayarlar → Veli onayı ekranından yeniden gönderilebilir.' },
-  { anahtar: ['sil', 'hesap', 'kapat'], cevap: 'Hesabını Ayarlar → Hesabı sil ekranından silebilirsin. Silinen veriler geri gelmez.' },
+  { anahtar: ['veli', 'onay', 'çocuk', 'cocuk'], cevap: '18 yaş altı sporcunun profili veli onayı gelene kadar kimseye görünmez. Velin uygulamayı kendi telefonuna indirir, girişte "Veliyim, çocuğumun hesabını onaylayacağım"ı seçer ve kayıtta yazılan e-postayla girip onaylar.' },
+  { anahtar: ['sil', 'hesap', 'kapat'], cevap: 'Hesabını Bana Özel menüsündeki Hesabımı Sil sayfasından silebilirsin. Silinen veriler geri gelmez.' },
   { anahtar: ['video', 'yükle', 'yukle'], cevap: 'Video Medya ekranından yüklenir. Açık profilde video herkese görünür; 18 yaş altında veli onayı gerekir.' },
   { anahtar: ['ölçüm', 'olcum', 'sprint', 'sıçrama', 'sicrama'], cevap: 'AI ölç ekranında Futbol → sprint ya da sıçrama seç. Telefon sabit, tüm vücut görünür, ışık yeterli olmalı; kontrol listesi yeşile dönünce ölçüm başlar.' },
   { anahtar: ['şifre', 'sifre', 'giriş', 'giris'], cevap: 'Giriş ekranında "Şifremi unuttum" ile e-postana sıfırlama bağlantısı gelir. Şifreni kimseyle paylaşma; Y SPORTS şifre sormaz.' },
