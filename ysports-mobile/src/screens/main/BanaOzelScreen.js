@@ -62,6 +62,7 @@ export const ROL_BOLUMLERI = {
       { ikon: 'kaydedildi', baslik: 'Takip ettiğim sporcular', alt: 'Piyasa\'da kaydettiklerin', sekme: 'Market', ekran: 'MarketList', params: { filtre: 'Kaydedilenler' } },
       { ikon: 'piyasa', baslik: 'Tüm sporcular', alt: 'Kartlar, branş filtresi', sekme: 'Market', ekran: 'MarketList', params: { filtre: 'Tümü' } },
       { ikon: 'sozlesme', baslik: 'Sponsorluk paketleri', alt: 'Fiyatlar ve başvuru', ekran: 'Paketler' },
+      { ikon: 'ayarlar', baslik: 'Tercihlerim', alt: 'Branş ve il — eşleştirme önerileri için', ekran: 'SponsorTercih' },
     ],
   },
   kulup: KURUM('KulupPanel', false),
