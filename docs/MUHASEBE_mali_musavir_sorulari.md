@@ -24,3 +24,11 @@ Her alıcı türü için: belge, KDV oranı, stopaj oranı, stopajı kimin beyan
 8. %1 e-ticaret stopajı (GVK 94/19, 330 seri no.lu tebliğ) bize uygulanır mı? Tebliğe göre ödemeye aracılık edilmezse stopaj doğmayabilir, ama bildirim yükümlülüğü kalabilir (m.6).
 9. Yurt dışı giderler (Google, Apple, Expo): sorumlu sıfatıyla KDV ve stopaj. Çekirdek bunu henüz hesaplamıyor.
 10. Yuvarlama kuralı: yarım kuruş yukarı uygun mu?
+
+
+## Denetçi ajan için teyit (28.12.2026)
+Ajan `denetimAjani.js` sabit kurallarla çalışır. Şunlar resmî kaynaktan doğrulanamadı; cevap gelince kural ve vaka güncellenir:
+11. KDV beyannamesinin son günü ayın 26'sı mı 28'i mi? (Kaynaklar çelişiyor.)
+12. Geçen yılın faturasındaki KDV bu yıl indirilebilir mi, hangi şartla? (KDVK 29/3)
+13. Y SPORTS faturasını hangi gün keser? (VUK 231/5: hizmetten sonra en geç 7 gün; hizmetin tamamlandığı gün hangisi: imza mı, kampanya sonu mu?)
+14. Avukat (S2): Sponsorun sporcuya, kulübe, federasyona ve temsilciye ödeme süresi kaç gün? Sözleşmelerde sponsorun ödemesi için gün yazmıyor; ajan bu yüzden gecikme uyarısı veremiyor.

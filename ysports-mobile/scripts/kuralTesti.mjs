@@ -380,6 +380,35 @@ await dene('başkası adına fiş yazılamaz', false, () => setDoc(D('ad', 'deft
 await dene('geçmiş kayıt saati yazılamaz', false, () => setDoc(D('ad', 'defter/x'), fisi('ad', { at: new Date(0) })));
 await dene('bozuk tarih yazılamaz', false, () => setDoc(D('ad', 'defter/x'), fisi('ad', { tarih: '28.12.2026' })));
 
+// Ödeme takibi
+const anl = (uid, ek) => ({ sporcu: 'Ali', sponsor: 'M', federasyon: 'TFF', kulup: '', temsilci: '', brutKurus: 1000, imza: '2026-12-01', kucuk: false, veliOnay: '', giren: uid, at: serverTimestamp(), ...ek });
+const oly = (uid, ek) => ({ anlasmaId: 'an1', tur: 'bildirim', tarih: '2026-12-02', giren: uid, at: serverTimestamp(), ...ek });
+const odm = { tur: 'odeme', alici: 'sporcu', belgeNo: 'D1', kurus: 5, kesintiKurus: 0, kdvKurus: 0 };
+await dene('yönetici anlaşma ekler', true, () => setDoc(D('ad', 'anlasmalar/an1'), anl('ad')));
+await dene('veli onaylı küçük sporcu anlaşması', true, () => setDoc(D('ad', 'anlasmalar/an2'), anl('ad', { kucuk: true, veliOnay: '2026-11-30' })));
+await dene('veli onaysız küçük sporcu anlaşması olmaz', false, () => setDoc(D('ad', 'anlasmalar/an3'), anl('ad', { kucuk: true })));
+await dene('veli onayı imzadan sonra olamaz', false, () => setDoc(D('ad', 'anlasmalar/an3'), anl('ad', { kucuk: true, veliOnay: '2026-12-02' })));
+await dene('yaş durumu boş bırakılamaz', false, () => setDoc(D('ad', 'anlasmalar/an3'), anl('ad', { kucuk: null })));
+await dene('anlaşma değiştirilemez', false, () => updateDoc(D('ad', 'anlasmalar/an1'), { brutKurus: 1 }));
+await dene('anlaşma silinemez', false, () => deleteDoc(D('ad', 'anlasmalar/an1')));
+await dene('yönetici olay ekler', true, () => setDoc(D('ad', 'anlasmaOlaylari/o1'), oly('ad')));
+await dene('yönetici ödeme ekler', true, () => setDoc(D('ad', 'anlasmaOlaylari/o2'), oly('ad', odm)));
+await dene('yönetici fatura ekler', true, () => setDoc(D('ad', 'anlasmaOlaylari/o3'), oly('ad', { tur: 'fatura', belgeNo: 'F', kurus: 1, kdvKurus: 0 })));
+await dene('yönetici olayı iptal eder', true, () => setDoc(D('ad', 'anlasmaOlaylari/o4'), oly('ad', { tur: 'iptal', hedef: 'o2' })));
+await dene('başka anlaşmanın olayı iptal edilemez', false, () => setDoc(D('ad', 'anlasmaOlaylari/x'), oly('ad', { anlasmaId: 'an2', tur: 'iptal', hedef: 'o1' })));
+await dene('olmayan anlaşmaya olay eklenemez', false, () => setDoc(D('ad', 'anlasmaOlaylari/x'), oly('ad', { anlasmaId: 'yok' })));
+await dene('tanımsız alıcıya ödeme yazılamaz', false, () => setDoc(D('ad', 'anlasmaOlaylari/x'), oly('ad', { ...odm, alici: 'menajer' })));
+await dene('dekontsuz ödeme yazılamaz', false, () => setDoc(D('ad', 'anlasmaOlaylari/x'), oly('ad', { ...odm, belgeNo: '' })));
+await dene('sıfır ödeme yazılamaz', false, () => setDoc(D('ad', 'anlasmaOlaylari/x'), oly('ad', { ...odm, kurus: 0 })));
+await dene('olay değiştirilemez', false, () => updateDoc(D('ad', 'anlasmaOlaylari/o2'), { kurus: 1 }));
+await dene('olay silinemez', false, () => deleteDoc(D('ad', 'anlasmaOlaylari/o2')));
+for (const u of ['z', 'kA', 'tS']) {
+  await dene(`${u} anlaşma okuyamaz`, false, () => getDoc(D(u, 'anlasmalar/an1')));
+  await dene(`${u} anlaşma yazamaz`, false, () => setDoc(D(u, 'anlasmalar/x'), anl(u)));
+  await dene(`${u} olay okuyamaz`, false, () => getDoc(D(u, 'anlasmaOlaylari/o1')));
+  await dene(`${u} olay yazamaz`, false, () => setDoc(D(u, 'anlasmaOlaylari/x'), oly(u)));
+}
+
 await dene('yönetici soruyu silemez', false, () => deleteDoc(D('ad', 'destekSorulari/q1')));
 await dene('tanımsız koleksiyon kapalı', false, () => setDoc(D('z', 'baska/x'), { x: 1 }));
 console.log(`${n - kaldi}/${n} geçti`);

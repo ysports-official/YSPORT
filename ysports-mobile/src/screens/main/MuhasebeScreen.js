@@ -2,36 +2,42 @@
  * MUHASEBE (yönetici) — gider ve kesilen fatura girişi, ay özeti. Hesap: services/muhasebe.js.
  * Kayıt silinmez ve değişmez; yanlış kayıt "İptal et" ile ters kayda çevrilir. Para hareketi ve beyan YOK.
  */
-import React, { useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import React, { useState } from 'react';
+import { ActivityIndicator, Alert, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { collection, doc, onSnapshot, serverTimestamp, setDoc } from 'firebase/firestore';
+import { doc, serverTimestamp, setDoc } from 'firebase/firestore';
 import { auth, db } from '../../services/FirebaseConfig';
 import { HESAP, ayOzeti, devredenKdv, giderBelgesi, hizmetFaturasi, iptalMi, kaydet, kurusOku, siradaki, tarihOku, tersKayit } from '../../services/muhasebe';
-import { renk } from '../../theme';
+import { gecerliOlaylar } from '../../services/odemeTakip';
+import { denetle } from '../../services/denetimAjani';
 import PanelBaslik from '../../components/PanelBaslik';
+import { Alan, Satir, bugun, goster, st, tl, useMuhasebe } from '../../components/MuhasebeParca';
 
 const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
 const iki = (n) => String(n).padStart(2, '0');
-const bugun = () => { const d = new Date(); return `${d.getFullYear()}-${iki(d.getMonth() + 1)}-${iki(d.getDate())}`; };
-const goster = (t) => t.split('-').reverse().join('.');
 const ayAdi = (ay) => `${AYLAR[Number(ay.slice(5)) - 1]} ${ay.slice(0, 4)}`;
 const ayKaydir = (ay, n) => { const t = Number(ay.slice(0, 4)) * 12 + Number(ay.slice(5)) - 1 + n; return `${Math.floor(t / 12)}-${iki((t % 12) + 1)}`; };
-const tl = (k) => {
-  const m = Math.abs(k);
-  return `${k < 0 ? '-' : ''}${String(Math.floor(m / 100)).replace(/\B(?=(\d{3})+$)/g, '.')},${iki(m % 100)} TL`;
-};
 const toplami = (f) => f.satirlar.reduce((t, s) => t + s.borc, 0);
 
-const Alan = ({ ad, ...p }) => (
-  <View style={{ gap: 4 }}>
-    <Text style={st.solgun}>{ad}</Text>
-    <TextInput style={st.girdi} placeholderTextColor={renk.metinSolgun} accessibilityLabel={ad} {...p} />
-  </View>
-);
-const Satir = ({ ad, deger, kalin }) => (
-  <View style={st.satir}><Text style={kalin ? st.metin : st.solgun}>{ad}</Text><Text style={[st.metin, kalin && { fontWeight: '700' }]}>{deger}</Text></View>
-);
+const SEVIYE = { hata: 'Düzelt', uyari: 'Kontrol et', bilgi: 'Hatırlatma' };
+function Denetci({ bulgular }) {
+  const [hepsi, setHepsi] = useState(false);
+  const l = hepsi ? bulgular : bulgular.slice(0, 3);
+  return (
+    <View style={st.kart}>
+      <Text style={st.bolum}>{bulgular.length ? `Denetçi: ${bulgular.length} bulgu` : 'Denetçi: sorun bulunmadı'}</Text>
+      {l.map((b, i) => (
+        <View key={b.kod + i} style={{ gap: 2 }}>
+          <Text style={b.seviye === 'bilgi' ? st.metin : st.uyari}>{SEVIYE[b.seviye]}: {b.baslik}</Text>
+          <Text style={st.solgun}>{b.nerede}</Text>
+          <Text style={st.solgun}>{b.yap}</Text>
+        </View>
+      ))}
+      {bulgular.length > 3 && <TouchableOpacity hitSlop={10} onPress={() => setHepsi(!hepsi)}><Text style={st.metin}>{hepsi ? 'Daha az göster' : `Hepsini göster (${bulgular.length})`}</Text></TouchableOpacity>}
+      <Text style={st.solgun}>Yalnız girdiğin kayıtları denetler; girilmeyen belgeyi bilemez. Mali müşavir onayının yerine geçmez.</Text>
+    </View>
+  );
+}
 
 function Form({ tur, yaz, kapat }) {
   const gider = tur === 'gider';
@@ -74,15 +80,10 @@ function Form({ tur, yaz, kapat }) {
 }
 
 export default function MuhasebeScreen({ navigation }) {
-  const [defter, setDefter] = useState(null);
-  const [okunamadi, setOkunamadi] = useState(false);
+  const { veri, hata: okunamadi } = useMuhasebe();
+  const defter = veri?.defter || null;
   const [ay, setAy] = useState(bugun().slice(0, 7));
   const [form, setForm] = useState(null);
-
-  // ponytail: defterin tamamı okunur (eksik okuma yanlış toplam verir); binlerce fişte ay ay toplama geçilir.
-  useEffect(() => onSnapshot(collection(db, 'defter'),
-    (s) => { setDefter(s.docs.map((d) => d.data())); setOkunamadi(false); },
-    () => { setOkunamadi(true); setDefter([]); }), []);
 
   /** Hata metni döner; başarılıysa boş. Önce çekirdek denetler, sonra yazılır. */
   const yaz = async (olustur) => {
@@ -111,6 +112,8 @@ export default function MuhasebeScreen({ navigation }) {
   if (defter && !okunamadi) {
     try { o = ayOzeti(defter, ay, { banka: [], devredenKdv: devredenKdv(defter, ay) }); } catch (e) { hesapHatasi = e.message; }
   }
+  const canliOlay = (veri?.anlasmalar || []).flatMap((x) => gecerliOlaylar(veri.olaylar, x.id));
+  const bagli = (f) => canliOlay.some((x) => x.belgeNo === f.belgeNo && f.anahtar.startsWith(x.tur === 'fatura' ? 'fatura_' : x.alici === 'platform' ? 'banka_' : '\n'));
   const kayitlar = (defter || []).filter((f) => f.tarih.startsWith(ay)).sort((a, b) => b.tarih.localeCompare(a.tarih));
 
   return (
@@ -122,7 +125,7 @@ export default function MuhasebeScreen({ navigation }) {
           <Text style={st.bolum}>{ayAdi(ay)}</Text>
           <TouchableOpacity style={[st.ok, ay >= bugun().slice(0, 7) && { opacity: 0.3 }]} disabled={ay >= bugun().slice(0, 7)} accessibilityLabel="Sonraki ay" onPress={() => setAy(ayKaydir(ay, 1))}><Text style={st.okYazi}>›</Text></TouchableOpacity>
         </View>
-        {defter === null && <ActivityIndicator color={renk.vurgu} />}
+        {!defter && !okunamadi && <ActivityIndicator />}
         {okunamadi && <Text style={st.uyari}>Kayıtlar açılamadı. Bağlantını kontrol edip sayfayı yeniden aç.</Text>}
         {!!hesapHatasi && <Text style={st.uyari}>Özet hesaplanamadı: {hesapHatasi}</Text>}
         {o && (
@@ -134,6 +137,10 @@ export default function MuhasebeScreen({ navigation }) {
             <Satir ad="Sonraki aya devreden KDV" deger={tl(o.sonrakiAyaDevredenKdv)} />
             <Text style={st.solgun}>Ön özettir, beyanname değildir. Banka dökümüyle karşılaştırılmadı; mali müşavirin onaylamalı.</Text>
           </View>
+        )}
+        {o && !form && <Denetci bulgular={denetle({ ...veri, bugun: bugun() })} />}
+        {o && !form && (
+          <TouchableOpacity style={[st.kart, st.satir]} onPress={() => navigation.navigate('OdemeTakip')}><Text style={st.metin}>Ödeme takibi: anlaşmalar, paylar, süreler</Text><Text style={st.metin}>›</Text></TouchableOpacity>
         )}
         {o && (form ? <Form key={form} tur={form} yaz={yaz} kapat={(a) => { setForm(null); if (a) setAy(a); }} /> : (
           <View style={st.sira}>
@@ -152,7 +159,8 @@ export default function MuhasebeScreen({ navigation }) {
                 <Text style={[st.metin, iptalli && { textDecorationLine: 'line-through' }]}>{ters ? '-' : ''}{tl(toplami(f))}</Text>
               </View>
               <Text style={st.solgun}>{goster(f.tarih)}{ters ? '' : ` · No ${f.belgeNo}`} · KDV {tl(kdv)}{iptalli ? ' · İptal edildi' : ''}</Text>
-              {!ters && !iptalli && <TouchableOpacity hitSlop={10} onPress={() => iptal(f)}><Text style={st.uyari}>İptal et</Text></TouchableOpacity>}
+              {bagli(f) && !iptalli && <Text style={st.solgun}>Anlaşmaya bağlı; Ödeme takibinden iptal edilir.</Text>}
+              {!ters && !iptalli && !bagli(f) && <TouchableOpacity hitSlop={10} onPress={() => iptal(f)}><Text style={st.uyari}>İptal et</Text></TouchableOpacity>}
             </View>
           );
         })}
@@ -160,21 +168,3 @@ export default function MuhasebeScreen({ navigation }) {
     </SafeAreaView>
   );
 }
-
-const st = StyleSheet.create({
-  kap: { flex: 1, backgroundColor: renk.zemin },
-  ic: { padding: 16, gap: 12, paddingBottom: 60 },
-  bolum: { color: renk.metin, fontSize: 17, fontWeight: '700' },
-  kart: { backgroundColor: renk.yuzey, borderRadius: 12, padding: 12, gap: 10, borderWidth: 1, borderColor: renk.cizgi },
-  satir: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 10 },
-  metin: { color: renk.metin, fontSize: 15 },
-  solgun: { color: renk.metinIkinci, fontSize: 13, lineHeight: 18 },
-  uyari: { color: renk.uyari, fontSize: 14 },
-  girdi: { backgroundColor: renk.zemin, color: renk.metin, borderRadius: 10, borderWidth: 1, borderColor: renk.cizgi, padding: 10, fontSize: 15 },
-  sira: { flexDirection: 'row', gap: 10 },
-  dugme: { flex: 1, backgroundColor: renk.vurgu, borderRadius: 10, padding: 12, alignItems: 'center' },
-  ikincil: { backgroundColor: renk.yuzey2 },
-  dugmeYazi: { color: renk.metin, fontWeight: '700' },
-  ok: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-  okYazi: { color: renk.metin, fontSize: 28 },
-});
