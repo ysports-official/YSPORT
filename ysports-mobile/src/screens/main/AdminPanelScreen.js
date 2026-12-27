@@ -150,6 +150,9 @@ export default function AdminPanelScreen({ navigation }) {
             <Text style={s.gezginText}><I name="compass-outline" size={14} color={renk.metinIkinci} /> Panel Gezgini — tüm panellere tek ekrandan</Text>
           </TouchableOpacity>
         )}
+        <TouchableOpacity style={s.gezginBtn} onPress={() => navigation.navigate('DestekYanit')}>
+          <Text style={s.gezginText}><I name="help-circle-outline" size={14} color={renk.metinIkinci} /> Destek soruları — oku, cevapla</Text>
+        </TouchableOpacity>
         <TouchableOpacity style={s.gezginBtn} onPress={() => navigation.navigate('AjanOnay')}>
           <Text style={s.gezginText}><I name="robot-outline" size={14} color={renk.metinIkinci} /> Ajan önerileri — onayla / reddet</Text>
         </TouchableOpacity>

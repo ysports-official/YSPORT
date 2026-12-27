@@ -624,13 +624,20 @@ service cloud.firestore {
                     && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['durum', 'yoneticiNotu', 'kararTarihi']);
       allow create, delete: if false;
     }
-    // Destek sorusu: kişi yalnız kendi adına yazar ve kendi sorusunu okur; cevabı sunucu yazar.
+    // Destek sorusu: kişi yalnız kendi adına yazar ve kendi sorusunu okur; cevabı yönetici ya da sunucu yazar.
     match /destekSorulari/{id} {
       allow create: if isAuth() && request.resource.data.uid == request.auth.uid
                     && request.resource.data.keys().hasOnly(['uid', 'soru', 'createdAt'])
+                    && request.resource.data.createdAt == request.time
                     && request.resource.data.soru is string && request.resource.data.soru.size() <= 2000;
       allow read:   if isAuth() && (resource.data.uid == request.auth.uid || isAdmin());
-      allow update, delete: if false;
+      // Yönetici yalnız CEVAP yazar (düzeltebilir de); sorunun kendisine ve sahibine dokunamaz.
+      allow update: if isAdmin()
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['cevap', 'cevaplandi', 'cevapTarihi'])
+                    && request.resource.data.cevap is string && request.resource.data.cevap.size() > 0
+                    && request.resource.data.cevap.size() <= 2000 && request.resource.data.cevaplandi == true
+                    && request.resource.data.cevapTarihi == request.time;
+      allow delete: if false;
     }
 
     // ─── VARSAYILAN: her şey kapalı ─────────────────────────────────────
