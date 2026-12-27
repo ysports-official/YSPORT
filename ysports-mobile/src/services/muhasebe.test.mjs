@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { odemePlani, vergiTuru, hizmetFaturasi, giderBelgesi, tahsilat, giderOdemesi, tersKayit, kaydet, mutabakat, ayOzeti } from './muhasebe.js';
+import { odemePlani, vergiTuru, hizmetFaturasi, giderBelgesi, tahsilat, giderOdemesi, tersKayit, kaydet, mutabakat, ayOzeti, siradaki, devredenKdv, kurusOku, tarihOku } from './muhasebe.js';
 
 // Oranlar DENEME değeridir; gerçek oranları mali müşavir verir.
 const ayar = { onaylayan: 'deneme', baslangic: '2026-01-01', bitis: '2026-12-31', turler: {
@@ -45,7 +45,7 @@ test('eksik bilgiyle tahmin yapmaz, durur', () => {
   assert.throws(() => vergiTuru({ ...ayar, turler: { x: { belge: 'b', kdv: 0.2, stopaj: 0 } } }, 'x', '2026-05-01'), /oran/);
 });
 
-const fatura = hizmetFaturasi({ belgeNo: 'YS1', tarih: '2026-12-05', matrah: 120_000, kdv: 2000 });
+const fatura = hizmetFaturasi({ belgeNo: 'YS1', tarih: '2026-12-05', matrah: 120_000, kdvKurus: 24_000 });
 const gider = giderBelgesi({ satici: 'Sunucu', belgeNo: 'G1', tarih: '2026-12-06', matrah: 50_000, kdvKurus: 10_000 });
 const tah = tahsilat({ bankaNo: 'B1', tarih: '2026-12-10', kurus: 144_000 });
 const od = giderOdemesi({ bankaNo: 'B2', tarih: '2026-12-11', kurus: 60_000 });
@@ -87,4 +87,29 @@ test('banka farkında ay kapanmaz', () => {
 test('belgesiz ya da bozuk gider girmez', () => {
   const g = { satici: 'S', belgeNo: 'G', tarih: '2026-12-01', matrah: 100, kdvKurus: 20 };
   for (const x of [{ belgeNo: '' }, { satici: '' }, { kdvKurus: 101 }, { kdvKurus: 1.5 }, { matrah: 0 }]) assert.throws(() => giderBelgesi({ ...g, ...x }));
+});
+
+test('iptal edilen belge doğru tutarla yeniden girilir', () => {
+  const g = (matrah) => giderBelgesi({ satici: 'İnternet', belgeNo: '7', tarih: '2026-12-02', matrah, kdvKurus: 0 });
+  assert.equal(g(1).anahtar, giderBelgesi({ satici: 'internet', belgeNo: '7', tarih: '2026-12-02', matrah: 1, kdvKurus: 0 }).anahtar);
+  let d = kaydet([], siradaki([], g(900)));
+  assert.throws(() => kaydet(d, siradaki(d, g(90))), /farklı içerik/, 'iptal edilmeden ikinci kez girilemez');
+  d = kaydet(d, tersKayit(d[0], { belgeNo: 'IPTAL-7', tarih: '2026-12-03' }));
+  d = kaydet(d, siradaki(d, g(90)));
+  assert.equal(ayOzeti(d, '2026-12', { banka: [] }).gider, 90);
+  assert.throws(() => kaydet(d, siradaki(d, g(91))), /farklı içerik/);
+});
+
+test('devreden KDV aydan aya taşınır, boş ay bozmaz', () => {
+  const g = giderBelgesi({ satici: 'A', belgeNo: '1', tarih: '2026-01-05', matrah: 1000, kdvKurus: 200 });
+  const f = hizmetFaturasi({ belgeNo: 'F', tarih: '2026-03-05', matrah: 250, kdvKurus: 50 });
+  assert.equal(devredenKdv([f, g], '2026-01'), 0);
+  assert.equal(devredenKdv([f, g], '2026-03'), 200);
+  assert.equal(devredenKdv([f, g], '2026-04'), 150);
+});
+
+test('tutar ve tarih okuma', () => {
+  for (const [m, k] of [['1.234,56', 123456], ['1234,5', 123450], ['0,01', 1], ['12', 1200], ['1.000', 100000], [' 7 ', 700],
+    ['12.50', null], ['1,234.56', null], ['-5', null], ['', null], ['abc', null], ['1,234', null], ['1e3', null], ['99999999999', null]]) assert.equal(kurusOku(m), k, m);
+  for (const [m, g] of [['28.12.2026', '2026-12-28'], ['1.2.2026', '2026-02-01'], ['30.02.2026', null], ['2026-12-28', null], ['', null]]) assert.equal(tarihOku(m), g, m);
 });

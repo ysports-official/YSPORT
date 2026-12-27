@@ -355,6 +355,31 @@ await dene('çok uzun cevap yazılamaz', false, () => updateDoc(D('ad', 'destekS
 await dene('yönetici cevap yazar', true, () => updateDoc(D('ad', 'destekSorulari/q1'), cvp()));
 await dene('yönetici cevabı düzeltir', true, () => updateDoc(D('ad', 'destekSorulari/q1'), cvp({ cevap: 'Düzeltilmiş' })));
 await dene('üye cevabı okur', true, () => getDoc(D('z', 'destekSorulari/q1')));
+// Muhasebe defteri
+const fisi = (uid, ek) => ({ anahtar: 'gider_a_1', tarih: '2026-12-28', belgeNo: '1', aciklama: 'Gider: a', giren: uid, at: serverTimestamp(),
+  satirlar: [{ hesap: '770', borc: 1000, alacak: 0 }, { hesap: '191', borc: 200, alacak: 0 }, { hesap: '320', borc: 0, alacak: 1200 }], ...ek });
+const sat = (...l) => ({ satirlar: l.map(([hesap, borc, alacak]) => ({ hesap, borc, alacak })) });
+await dene('yönetici gider yazar', true, () => setDoc(D('ad', 'defter/g1'), fisi('ad')));
+await dene('yönetici iki satırlı fiş yazar', true, () => setDoc(D('ad', 'defter/g2'), fisi('ad', sat(['770', 5, 0], ['320', 0, 5]))));
+await dene('aynı fişin üstüne yazılamaz', false, () => setDoc(D('ad', 'defter/g1'), fisi('ad')));
+await dene('fiş değiştirilemez', false, () => updateDoc(D('ad', 'defter/g1'), { belgeNo: '9' }));
+await dene('fiş silinemez', false, () => deleteDoc(D('ad', 'defter/g1')));
+await dene('yönetici defteri listeler', true, () => getDocs(collection(kim('ad'), 'defter')));
+for (const u of ['z', 'kA', 'tS']) {
+  await dene(`${u} deftere yazamaz`, false, () => setDoc(D(u, 'defter/x'), fisi(u)));
+  await dene(`${u} defteri okuyamaz`, false, () => getDoc(D(u, 'defter/g1')));
+}
+await dene('dengesiz fiş yazılamaz', false, () => setDoc(D('ad', 'defter/x'), fisi('ad', sat(['770', 5, 0], ['320', 0, 4]))));
+await dene('dengesiz üç satır yazılamaz', false, () => setDoc(D('ad', 'defter/x'), fisi('ad', sat(['770', 5, 0], ['191', 1, 0], ['320', 0, 5]))));
+await dene('sıfır fiş yazılamaz', false, () => setDoc(D('ad', 'defter/x'), fisi('ad', sat(['770', 0, 0], ['320', 0, 0]))));
+await dene('eksi tutar yazılamaz', false, () => setDoc(D('ad', 'defter/x'), fisi('ad', sat(['770', -5, 0], ['320', 0, -5]))));
+await dene('ondalık kuruş yazılamaz', false, () => setDoc(D('ad', 'defter/x'), fisi('ad', sat(['770', 1.5, 0], ['320', 0, 1.5]))));
+await dene('tanımsız hesap yazılamaz', false, () => setDoc(D('ad', 'defter/x'), fisi('ad', sat(['999', 5, 0], ['320', 0, 5]))));
+await dene('dört satır yazılamaz', false, () => setDoc(D('ad', 'defter/x'), fisi('ad', sat(['770', 5, 0], ['320', 0, 5], ['770', 5, 0], ['320', 0, 4]))));
+await dene('başkası adına fiş yazılamaz', false, () => setDoc(D('ad', 'defter/x'), fisi('z')));
+await dene('geçmiş kayıt saati yazılamaz', false, () => setDoc(D('ad', 'defter/x'), fisi('ad', { at: new Date(0) })));
+await dene('bozuk tarih yazılamaz', false, () => setDoc(D('ad', 'defter/x'), fisi('ad', { tarih: '28.12.2026' })));
+
 await dene('yönetici soruyu silemez', false, () => deleteDoc(D('ad', 'destekSorulari/q1')));
 await dene('tanımsız koleksiyon kapalı', false, () => setDoc(D('z', 'baska/x'), { x: 1 }));
 console.log(`${n - kaldi}/${n} geçti`);

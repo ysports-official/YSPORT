@@ -65,14 +65,14 @@ function fisDenetle(f) {
   if (!b || b !== a) dur(`Borç ve alacak eşit değil: ${f.anahtar}`);
 }
 
-export const hizmetFaturasi = ({ belgeNo, tarih, matrah, kdv }) => fis(`fatura_${belgeNo}`, tarih, belgeNo, 'Hizmet bedeli faturası',
-  [B(HESAP.alicilar, tutar(matrah, 'Matrah') + yuzde(matrah, oran(kdv, 'KDV'))), A(HESAP.gelir, matrah), A(HESAP.hesaplananKdv, yuzde(matrah, kdv))]);
-/** Gider belgesindeki KDV tutarı aynen girilir (karma oranlı fişler için). */
+// KDV, belgede yazan TUTAR olarak girilir; oran varsayılmaz (karma oranlı fişler de doğru işlenir).
+const kdvTutari = (k, matrah) => (Number.isInteger(k) && k >= 0 && k <= matrah ? k : dur('KDV tutarı geçersiz'));
+export const hizmetFaturasi = ({ belgeNo, tarih, matrah, kdvKurus, alici = '' }) => fis(`fatura_${belgeNo}`, tarih, belgeNo, `Fatura: ${alici || 'sponsor'}`,
+  [B(HESAP.alicilar, tutar(matrah, 'Matrah') + kdvTutari(kdvKurus, matrah)), A(HESAP.gelir, matrah), A(HESAP.hesaplananKdv, kdvKurus)]);
 export const giderBelgesi = ({ satici, belgeNo, tarih, matrah, kdvKurus }) => {
   if (!satici) dur('Satıcı zorunlu');
-  if (!Number.isInteger(kdvKurus) || kdvKurus < 0 || kdvKurus > matrah) dur('Gider KDV tutarı geçersiz');
-  return fis(`gider_${satici}_${belgeNo}`, tarih, belgeNo, `Gider: ${satici}`,
-    [B(HESAP.gider, tutar(matrah, 'Matrah')), B(HESAP.indirilecekKdv, kdvKurus), A(HESAP.saticilar, matrah + kdvKurus)]);
+  return fis(`gider_${satici.toLocaleLowerCase('tr')}_${belgeNo}`, tarih, belgeNo, `Gider: ${satici}`,
+    [B(HESAP.gider, tutar(matrah, 'Matrah')), B(HESAP.indirilecekKdv, kdvTutari(kdvKurus, matrah)), A(HESAP.saticilar, matrah + kdvKurus)]);
 };
 export const tahsilat = ({ bankaNo, tarih, kurus }) => fis(`banka_${bankaNo}`, tarih, bankaNo, 'Sponsordan tahsilat', [B(HESAP.banka, tutar(kurus, 'Tahsilat')), A(HESAP.alicilar, kurus)]);
 export const giderOdemesi = ({ bankaNo, tarih, kurus }) => fis(`banka_${bankaNo}`, tarih, bankaNo, 'Gider ödemesi', [B(HESAP.saticilar, tutar(kurus, 'Ödeme')), A(HESAP.banka, kurus)]);
@@ -82,11 +82,21 @@ export const tersKayit = (f, { belgeNo, tarih }) => {
   return fis(`ters_${f.anahtar}`, tarih, belgeNo, `Ters kayıt: ${f.anahtar}`, f.satirlar.map((s) => ({ hesap: s.hesap, borc: s.alacak, alacak: s.borc })));
 };
 
+// Karşılaştırma alan sırasından etkilenmesin (Firestore alanları kendi sırasıyla döndürür).
+const oz = (f) => JSON.stringify([f.tarih, f.belgeNo, f.satirlar.map((s) => [s.hesap, s.borc, s.alacak])]);
+export const iptalMi = (defter, f) => defter.some((x) => x.anahtar === `ters_${f.anahtar}`);
+/** İptal edilmiş belge doğru tutarla yeniden girilebilsin: anahtar ~2, ~3... olur. */
+export function siradaki(defter, f) {
+  let y = f;
+  for (let n = 2; iptalMi(defter, y); n++) y = { ...f, anahtar: `${f.anahtar}~${n}` };
+  return y;
+}
+
 /** Aynı işlem iki kez gelirse bir kez yazılır; aynı anahtarla farklı içerik ya da kapalı ay hata verir. */
 export function kaydet(defter, f, kapaliAylar = []) {
   fisDenetle(f);
   const eski = defter.find((x) => x.anahtar === f.anahtar);
-  if (eski) return JSON.stringify(eski) === JSON.stringify(f) ? defter : dur(`Aynı işlem farklı içerikle geldi: ${f.anahtar}`);
+  if (eski) return oz(eski) === oz(f) ? defter : dur(`Aynı işlem farklı içerikle geldi: ${f.anahtar}`);
   if (kapaliAylar.includes(f.tarih.slice(0, 7))) dur(`Ay kapalı: ${f.tarih.slice(0, 7)}`);
   return [...defter, f];
 }
@@ -119,4 +129,25 @@ export function ayOzeti(defter, ay, { banka, devredenKdv = 0 } = {}) {
   const gelir = 0 - bakiye(bu, HESAP.gelir), gider = bakiye(bu, HESAP.gider);
   const fark = 0 - bakiye(bu, HESAP.hesaplananKdv) - bakiye(bu, HESAP.indirilecekKdv) - devredenKdv;
   return { ay, gelir, gider, vergiOncesiSonuc: gelir - gider, odenecekKdv: Math.max(fark, 0), sonrakiAyaDevredenKdv: Math.max(0 - fark, 0), kapanir: hatalar.length === 0, hatalar };
+}
+
+/** İlk kayıttan bu yana önceki aylardan devreden KDV. Uygulamadan önceki devir bilinmez. */
+export function devredenKdv(defter, ay) {
+  const aylar = [...new Set(defter.map((f) => f.tarih.slice(0, 7)))].filter((a) => a < ay).sort();
+  return aylar.reduce((d, a) => ayOzeti(defter, a, { banka: [], devredenKdv: d }).sonrakiAyaDevredenKdv, 0);
+}
+
+/** "1.234,56" → 123456. Belirsiz yazım ("12.50") kabul edilmez: 12,50 mi 1250 mi bilinemez. */
+export function kurusOku(metin) {
+  const m = String(metin ?? '').trim();
+  if (!/^(\d{1,3}(\.\d{3})+|\d+)(,\d{1,2})?$/.test(m)) return null;
+  const [tam, kes = ''] = m.replace(/\./g, '').split(',');
+  const k = Number(tam) * 100 + Number(kes.padEnd(2, '0'));
+  return k <= EN_COK ? k : null;
+}
+/** "28.12.2026" → "2026-12-28"; geçersizse null */
+export function tarihOku(metin) {
+  const m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(String(metin ?? '').trim());
+  if (!m) return null;
+  try { return gun(`${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`); } catch { return null; }
 }
