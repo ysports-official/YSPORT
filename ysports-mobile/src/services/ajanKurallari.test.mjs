@@ -32,12 +32,12 @@ assert.ok(!JSON.stringify(s).includes('kilo'));
 assert.match(s[0].metin, /TASLAĞI/);
 
 // Muhasebe: iki seçenek, toplam korunur, karar yok
-assert.deepEqual(payHesapla(10000, { kulup: true, temsilci: true }), { sporcu: 8000, platform: 1200, kulup: 500, temsilci: 300 });
-assert.deepEqual(payHesapla(10000, {}), { sporcu: 8800, platform: 1200, kulup: 0, temsilci: 0 });
-assert.deepEqual(payHesapla(10001, { kulup: true }), { sporcu: 8301, platform: 1200, kulup: 500, temsilci: 0 });
+assert.deepEqual(payHesapla(10000, { kulup: true, temsilci: true }), { sporcu: 7500, platform: 1000, kulup: 500, federasyon: 500, temsilci: 500 });
+assert.deepEqual(payHesapla(10000, {}), { sporcu: 8500, platform: 1000, kulup: 0, federasyon: 500, temsilci: 0 });
+assert.deepEqual(payHesapla(10001, { kulup: true }), { sporcu: 8001, platform: 1000, kulup: 500, federasyon: 500, temsilci: 0 });
 const m = muhasebeAjani([['o1', { tutarKurus: 10000, kulupUid: 'k' }], ['o2', { tutarKurus: -5 }]], '2026-12')[0];
 assert.equal(m.veri.toplamKurus, 10000);
-assert.deepEqual(m.veri.paylar, { sporcu: 8300, platform: 1200, kulup: 500, temsilci: 0 });
+assert.deepEqual(m.veri.paylar, { sporcu: 8000, platform: 1000, kulup: 500, federasyon: 500, temsilci: 0 });
 assert.match(m.metin, /Para hareketi yapılmadı/);
 assert.deepEqual(muhasebeAjani([], '2026-12'), []);
 

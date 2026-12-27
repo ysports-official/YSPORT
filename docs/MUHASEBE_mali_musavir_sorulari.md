@@ -3,8 +3,15 @@
 Kod: `ysports-mobile/src/services/muhasebe.js`. Vergi oranı kodda YOK; aşağıdaki cevaplar ayar olarak girilir.
 
 ## Paranın yolu
-KARAR (28.12.2026): sözleşmedeki düzen. Sponsor bedeli doğrudan sporcuya öder, Y SPORTS yalnız %12 hizmet bedelini sponsora fatura eder, kulüp %5, il temsilcisi %3, federasyon pay almaz.
-1. Avukat: bu düzen ve metinler uygun mu?
+KARAR (28.12.2026): sporcu %75, Y SPORTS %10, kulüp %5, federasyon %5, il temsilcisi %5. Kulüp yoksa payı sporcuya geçer. Sponsor bedeli doğrudan sporcuya öder.
+
+Metinler bu karara UYMUYOR, değişmeli:
+- Sporcu m.9.1, 9.2, 10.2 (80/12/5/3, %88, federasyon yok)
+- Kulüp m.7.1 tablosu ve notu
+- Federasyon protokolü girişi ve m.1.4 ("pay almaz", "hiçbir yönde ödeme yoktur"; gerekçe: menfaat çatışması)
+- İl temsilcisi m.2.1 (%3)
+- Sponsor m.2.1 (%12, %88) ve m.3.3 (federasyon payı yok)
+1. Avukat: Federasyona sponsorluktan %5 pay verilebilir mi? Verilemezse bu pay kime geçer? Yeni oranlarla metinler uygun mu? İl temsilcisi yoksa payı sporcuya mı geçer?
 2. Sporcu sözleşmesi m.10'un dayandığı Sponsorluk Yönetmeliği hükmü bugün yürürlükte mi, madde numarası doğru mu? (İnternette doğrulanamadı.)
 3. Kulüp ve temsilci payını kim öder: sponsor mu Y SPORTS mu? (Sporcu m.10.3 "Sponsor veya Platform"; kulüp m.8.2 sponsor.) Y SPORTS öderse bu tutar bizim giderimiz olur ve hizmet bedelinin üstüne ayrıca tahsil edilmesi gerekir.
 

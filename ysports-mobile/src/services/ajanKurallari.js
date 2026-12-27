@@ -9,7 +9,7 @@
  *  temsilci  — il temsilcisine görev (onay bekleyen sporcu, 30 gündür ölçümsüz sporcu)
  *  destek    — soruya SSS'den taslak cevap; emin değilse "yöneticiye sor"
  *  sponsor   — sponsora uygun sporcu listesiyle teklif TASLAĞI (görünürlük sponsorGorunum.js)
- *  muhasebe  — ödemelerin sözleşmedeki paylara göre raporu; para hareketi yapmaz
+ *  muhasebe  — ödemelerin belirlenen paylara göre raporu; para hareketi yapmaz
  *
  * functions/ajanKurallari.js bu dosyanın BİREBİR kopyasıdır (sunucuKopyalari.test.mjs).
  */
@@ -98,14 +98,14 @@ export function sponsorAjani(sponsorlar, sporcular, enCok = 5) {
   return l;
 }
 
-/* ─── MUHASEBE / PAY RAPORU ─── Karar 28.12.2026: sözleşmedeki düzen. Sponsor bedeli doğrudan sporcuya
- * öder, Y SPORTS yalnız kendi payını fatura eder, federasyon pay almaz. Rapordur; para hareketi yok. */
-export const PAY_ORANLARI = Object.freeze({ sporcu: 80, platform: 12, kulup: 5, temsilci: 3 });
-/** Kulüp ya da temsilci yoksa payı sporcuya geçer; yuvarlama artığı da sporcunundur. */
+/* ─── MUHASEBE / PAY RAPORU ─── Karar 28.12.2026 (son): 75/10/5/5/5. Rapordur; para hareketi yok.
+ * DİKKAT: sözleşme metinleri hâlâ 80/12/5/3 ve federasyonsuz; yayından önce metinler değişmeli. */
+export const PAY_ORANLARI = Object.freeze({ sporcu: 75, platform: 10, kulup: 5, federasyon: 5, temsilci: 5 });
+/** Kulüp ya da temsilci yoksa payı sporcuya geçer; yuvarlama artığı da sporcunundur. Federasyon payı her zaman ayrılır. */
 export function payHesapla(tutarKurus, var_) {
   const p = {}; let diger = 0;
-  for (const a of ['platform', 'kulup', 'temsilci']) {
-    p[a] = a === 'platform' || var_[a] ? Math.floor((tutarKurus * PAY_ORANLARI[a]) / 100) : 0;
+  for (const a of ['platform', 'kulup', 'federasyon', 'temsilci']) {
+    p[a] = a === 'platform' || a === 'federasyon' || var_[a] ? Math.floor((tutarKurus * PAY_ORANLARI[a]) / 100) : 0;
     diger += p[a];
   }
   return { sporcu: tutarKurus - diger, ...p };

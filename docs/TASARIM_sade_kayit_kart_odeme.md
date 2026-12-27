@@ -27,7 +27,7 @@ Tarih: 2026-12-18 · Durum: ONAYLANDI — oranlar ve 10 gün kararı verildi; sa
 
 ## 4. Otomatik ödeme dağıtımı (en önemli kısım)
 
-> **GEÇERSİZ (karar 28.12.2026):** Sözleşmedeki düzen seçildi: sponsor bedeli doğrudan sporcuya öder, Y SPORTS %12'yi sponsora fatura eder, kulüp %5, il temsilcisi %3, federasyon pay almaz. Aşağıdaki bölüştürme, oran ve 10 gün bekleme kuralları uygulanmaz.
+> **KARAR (28.12.2026):** Oranlar geçerli: 75/10/5/5/5, kulüp yoksa payı sporcuya. Paranın yolu ise sözleşmedeki: sponsor bedeli doğrudan sporcuya öder. Aşağıdaki sağlayıcıyla bölüştürme ve 10 gün bekleme uygulanmaz.
 
 ### 4.1 Temel karar: parayı Y SPORTS tutmaz
 Para toplayıp dağıtmak Türkiye'de **ödeme kuruluşu lisansı** ister (6493 sayılı Kanun). Bu yüzden lisanslı bir **pazaryeri / bölünmüş ödeme** altyapısı kullanılır:
