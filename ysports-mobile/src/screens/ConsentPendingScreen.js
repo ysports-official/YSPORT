@@ -107,7 +107,7 @@ export default function ConsentPendingScreen({ route, navigation }) {
   return (
     <SafeAreaView style={s.safe}>
       <StatusBar barStyle="light-content" backgroundColor={renk.zemin} />
-      <ScrollView contentContainerStyle={s.scroll}>
+      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={s.scroll}>
 
         <I name="account-child" size={52} color={renk.metinIkinci} style={s.emoji} />
         <Text style={s.title}>Veli onayı bekleniyor</Text>

@@ -85,7 +85,7 @@ export default function SporcuListesiScreen({ navigation, route }) {
       {!ara && <SonAramalar arama={sonAra} onSec={setAra} />}
       {!!kisitli && <Text style={st.uyari}>{kisitli}</Text>}
       {liste === null ? <ActivityIndicator color={renk.vurgu} style={{ marginTop: 40 }} /> : (
-        <FlatList
+        <FlatList keyboardShouldPersistTaps="handled"
           data={gorunen}
           keyExtractor={(s) => s.id}
           contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 40 }}

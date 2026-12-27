@@ -46,6 +46,8 @@ const yaz = (b, s) => { $('b').style.display = b || s ? 'flex' : 'none'; $('bb')
 const goster = (calisiyor) => { for (const i of ['kam', 'vid', 'cev']) $(i).classList.toggle('yok', calisiyor); $('bit').classList.toggle('yok', !calisiyor); $('say').style.display = calisiyor ? 'block' : 'none'; };
 window.addEventListener('error', (e) => bildir({ tur: 'hata', mesaj: e.message || 'betik hatası' }));
 yaz(H.ad, H.cekim);
+// Sprint yalnız videodan ölçülür: işe yaramayan kamera düğmeleri gösterilmez.
+if (H.futbol === 'sprint') { for (const i of ['kam', 'cev']) $(i).style.display = 'none'; $('vid').classList.add('ana'); }
 
 // Futbol ölçümü (H.futbol): çekim kontrol listesi için ışık ve titreme örnekleri.
 const ortam = { p: [], f: [] }, ortamOzet = () => { const md = (d) => d.length ? [...d].sort((a, b) => a - b)[d.length >> 1] : NaN; return { parlaklik: md(ortam.p), titreme: md(ortam.f) }; };

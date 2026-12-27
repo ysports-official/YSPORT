@@ -80,7 +80,7 @@ export default function SikayetSheet({ hedef, onKapat, onEngellendi }) {
             <Text style={s.hedef} numberOfLines={1}>{hedef.baslik}</Text>
           )}
 
-          <ScrollView style={{ maxHeight: 300 }} showsVerticalScrollIndicator={false}>
+          <ScrollView keyboardShouldPersistTaps="handled" style={{ maxHeight: 300 }} showsVerticalScrollIndicator={false}>
             {SIKAYET_SEBEPLERI.map(sb => {
               const secili = sebep === sb.anahtar;
               return (

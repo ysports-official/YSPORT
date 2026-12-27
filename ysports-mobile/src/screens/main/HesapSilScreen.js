@@ -71,7 +71,7 @@ export default function HesapSilScreen({ navigation, route }) {
         <View style={{ width: 36 }} />
       </View>
 
-      <ScrollView contentContainerStyle={s.govde} showsVerticalScrollIndicator={false}>
+      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={s.govde} showsVerticalScrollIndicator={false}>
 
         <View style={s.uyariKutu}>
           <Ikon ad="uyari" boyut={22} renkli={renk.hata} />

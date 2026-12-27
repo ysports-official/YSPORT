@@ -208,7 +208,7 @@ export default function FederasyonPanelScreen({ navigation, route }) {
       </Modal>
 
       <PanelBaslik baslik="Federasyon Paneli" navigation={navigation} />
-      <ScrollView contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
+      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
         {!onayli && <OnayBekliyor />}
 
         {/* Header */}

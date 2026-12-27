@@ -1,7 +1,7 @@
 // Firestore kural testi — YEREL emülatör, canlı veriye dokunmaz. Java 17+ gerekir.
 //   npx firebase-tools@13 emulators:exec --only firestore --project demo-ysports "node ysports-mobile/scripts/kuralTesti.mjs"
 import { initializeApp } from 'firebase/app';
-import { getFirestore, connectFirestoreEmulator, doc, setDoc, getDoc, getDocs, collection, query, where, limit, updateDoc, deleteDoc, writeBatch, serverTimestamp, setLogLevel } from 'firebase/firestore';
+import { getFirestore, connectFirestoreEmulator, doc, setDoc, getDoc, getDocs, collection, query, where, orderBy, limit, updateDoc, deleteDoc, writeBatch, serverTimestamp, setLogLevel } from 'firebase/firestore';
 
 if (!process.env.FIRESTORE_EMULATOR_HOST) { console.error('Emülatör yok, durduruldu.'); process.exit(2); }
 setLogLevel('silent');
@@ -342,6 +342,20 @@ await dene('soruya cevap uydurulamaz', false, () => setDoc(D('z', 'destekSorular
 await dene('üye kendi sorusunu okur', true, () => getDoc(D('z', 'destekSorulari/q1')));
 await dene('başkasının sorusu okunamaz', false, () => getDoc(D('n1', 'destekSorulari/q1')));
 await dene('soru sonradan değiştirilemez', false, () => updateDoc(D('z', 'destekSorulari/q1'), { soru: 'y' }));
+await dene('tarihsiz soru yazılamaz (yönetici listesinde görünmezdi)', false, () => setDoc(D('z', 'destekSorulari/q4'), { uid: 'z', soru: 'x' }));
+const cvp = (ek = {}) => ({ cevap: 'Cevap', cevaplandi: true, cevapTarihi: serverTimestamp(), ...ek });
+await dene('üye kendi sorusunu cevaplayamaz', false, () => updateDoc(D('z', 'destekSorulari/q1'), cvp()));
+await dene('kulüp soru cevaplayamaz', false, () => updateDoc(D('kA', 'destekSorulari/q1'), cvp()));
+await dene('kulüp soruları listeleyemez', false, () => getDocs(query(collection(kim('kA'), 'destekSorulari'), orderBy('createdAt', 'desc'), limit(200))));
+await dene('yönetici soruları listeler', true, () => getDocs(query(collection(kim('ad'), 'destekSorulari'), orderBy('createdAt', 'desc'), limit(200))));
+await dene('yönetici soruyu değiştiremez', false, () => updateDoc(D('ad', 'destekSorulari/q1'), cvp({ soru: 'başka' })));
+await dene('yönetici soru sahibini değiştiremez', false, () => updateDoc(D('ad', 'destekSorulari/q1'), cvp({ uid: 'n1' })));
+await dene('boş cevap yazılamaz', false, () => updateDoc(D('ad', 'destekSorulari/q1'), cvp({ cevap: '' })));
+await dene('çok uzun cevap yazılamaz', false, () => updateDoc(D('ad', 'destekSorulari/q1'), cvp({ cevap: 'a'.repeat(2001) })));
+await dene('yönetici cevap yazar', true, () => updateDoc(D('ad', 'destekSorulari/q1'), cvp()));
+await dene('yönetici cevabı düzeltir', true, () => updateDoc(D('ad', 'destekSorulari/q1'), cvp({ cevap: 'Düzeltilmiş' })));
+await dene('üye cevabı okur', true, () => getDoc(D('z', 'destekSorulari/q1')));
+await dene('yönetici soruyu silemez', false, () => deleteDoc(D('ad', 'destekSorulari/q1')));
 await dene('tanımsız koleksiyon kapalı', false, () => setDoc(D('z', 'baska/x'), { x: 1 }));
 console.log(`${n - kaldi}/${n} geçti`);
 process.exit(kaldi ? 1 : 0);

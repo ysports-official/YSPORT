@@ -90,7 +90,7 @@ export default function SozlesmeImzaScreen({ route, navigation }) {
         <TouchableOpacity onPress={() => navigation.goBack()} hitSlop={12} style={{ width: 36 }} accessibilityLabel="Geri"><Ikon ad="geriDon" boyut={28} renkli={renk.metin} /></TouchableOpacity>
         <Text style={st.baslik} numberOfLines={1}>{belge.baslik}</Text>
       </View>
-      <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }} scrollEnabled={!cizim}>
+      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 16, paddingBottom: 40 }} scrollEnabled={!cizim}>
         <Text style={st.solgun}>Sürüm {belge.surum}</Text>
         <TouchableOpacity style={st.ikincil} onPress={() => navigation.navigate('ContractView', { contractType: anahtar })}>
           <Text style={st.ikincilYazi}>Metni oku</Text>

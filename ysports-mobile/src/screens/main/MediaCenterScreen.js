@@ -94,7 +94,7 @@ export default function MediaCenterScreen({ navigation, route }) {
 
       <PanelBaslik baslik="Medya Merkezi" navigation={navigation} />
 
-      <ScrollView contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
+      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
 
         <View style={s.kart}>
           <Text style={s.kartBaslik}>Yeni video</Text>

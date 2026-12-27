@@ -61,7 +61,7 @@ export default function AjanOnayScreen({ navigation }) {
         <TouchableOpacity onPress={() => navigation.goBack()} hitSlop={12} accessibilityLabel="Geri"><Ikon ad="geriDon" boyut={28} renkli={renk.metin} /></TouchableOpacity>
         <Text style={st.baslik}>Ajan önerileri</Text>
       </View>
-      <ScrollView contentContainerStyle={st.ic}>
+      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={st.ic}>
         {!!hata && <Text style={st.uyari}>{hata}</Text>}
         {liste === null && <ActivityIndicator color={renk.vurgu} />}
         {liste && liste.length === 0 && <Text style={st.satir}>Bekleyen öneri yok. Ajanlar her sabah 06:00'da çalışır.</Text>}

@@ -92,7 +92,7 @@ export default function SporcuKartScreen({ route, navigation }) {
 
   return (
     <SafeAreaView style={st.kap} edges={['top']}>
-      <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
+      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
         <View style={st.ust}>
           <TouchableOpacity onPress={() => navigation.goBack()} hitSlop={12}><Ikon ad="geriDon" boyut={28} renkli={renk.metin} /></TouchableOpacity>
           <Text style={st.baslik}>Sporcu Kartım</Text>

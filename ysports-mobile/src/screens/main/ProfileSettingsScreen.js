@@ -198,7 +198,7 @@ export default function ProfileSettingsScreen({ navigation, route }) {
         <View style={{ width: 36 }} />
       </View>
 
-      <ScrollView ref={kaydir} contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
+      <ScrollView keyboardShouldPersistTaps="handled" ref={kaydir} contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
 
         {/* Profil fotoğrafı — 3 Eyl 2026'ya kadar "Resim Değiştir" butonu
             hiçbir şeye bağlı DEĞİLDİ; basınca hiçbir şey olmuyordu. */}
