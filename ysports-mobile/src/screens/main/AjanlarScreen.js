@@ -7,6 +7,7 @@ import OgretForm from '../../components/OgretForm';
 import { durumYaz, useAjanlar } from '../../components/AjanParca';
 import { Dugme, st } from '../../components/MuhasebeParca';
 import { ajanDenetle, soruMetni, yaramayanlar } from '../../services/ajanDenetimi';
+import { dalSinavlari } from '../../services/dalAjani';
 import { ROLLER, bilgiListesi } from '../../services/cevapAjani';
 import { ISLER, neIseYariyor } from '../../services/kocAjani';
 import { renk } from '../../theme';
@@ -54,6 +55,12 @@ export default function AjanlarScreen({ navigation }) {
               </View>
             ))}
             <Dugme yazi={`Destek soruları (${veri.destek.filter((d) => !d.cevap).length} bekliyor)`} ikincil onPress={() => navigation.navigate('DestekYanit')} />
+          </View>
+
+          <View style={st.kart}>
+            <Text style={st.bolum}>Spor dalı ajanları</Text>
+            <Text style={st.metin}>{`${dalSinavlari().length} dalın ${dalSinavlari().filter((d) => !d.yanlis.length).length} ajanı sınavı geçti.`}</Text>
+            <Text style={st.solgun}>{`${dalSinavlari().filter((d) => !d.belge).length} dalda yaş, seçme ve sıralama kuralları için resmî belge bulunamadı; bu ajanlar "bulamadım" der: ${dalSinavlari().filter((d) => !d.belge).map((d) => d.ad).join(', ')}.`}</Text>
           </View>
 
           <View style={st.kart}>

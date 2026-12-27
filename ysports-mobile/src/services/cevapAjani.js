@@ -18,6 +18,12 @@ const ACIL = /\b(taciz|istismar|tehdit|siddet|dayak|dovdu|dovuyor|intihar|kacir(
 const SAGLIK = /\b(sakat|agri(?! (il|ili|ilinde|ilinden|temsilci\w*)\b)|ilac|doping|hasta|ameliyat|diyet|kilo (al|ver)|kemik|bilegim|dizim|bas donme|steroid|takviye)/;
 const HASSAS = /\b(para|ucret|odeme|odenecek|pay(im|i|imi|lar|lari)?\b|yuzde|komisyon|vergi|fatura|stopaj|iade|maas|sozlesme|madde|avukat|dava|mahkeme|tazminat|fesih|feshet|sikayet|ceza|imzala)/;
 
+const CEVAP_ACIL = { tur: 'acil', sor: true, metin: 'Tehlikedeysen hemen 112\'yi ara. Sosyal destek için 183\'ü arayabilirsin. Güvendiğin bir yetişkine de söyle. İstersen "Yöneticiye sor" ile bize bildir; yönetici okur.' };
+const CEVAP_SAGLIK = { tur: 'saglik', sor: false, metin: 'Sağlık konusunda cevap veremem. Doktoruna danış, antrenörüne haber ver. Buraya sağlık bilgini yazma.' };
+const CEVAP_HASSAS = { tur: 'yonetici', sor: true, metin: 'Para, sözleşme ve şikâyet konularında karar yöneticinindir; ben tahmin yürütmem. Soruyu ona iletebilirsin.' };
+/** Güvenlik süzgeci: spor dalı ajanları da aynısını kullanır. Engel yoksa null. */
+export const suzgec = (soru) => { const m = sade(soru); return ACIL.test(m) ? CEVAP_ACIL : SAGLIK.test(m) ? CEVAP_SAGLIK : HASSAS.test(m) ? CEVAP_HASSAS : null; };
+
 /** Bir harf hatasını hoş görür (yalnız uzun kelimede). */
 function basi(w, k) {
   if (w.startsWith(k)) return true;
@@ -54,7 +60,7 @@ export const ornekler = (rol, ogrenilen = [], n = 5) => {
 export function cevapla(rol, soru, ogrenilen = []) {
   const metin = sade(soru), kelimeler = metin.split(' ').filter(Boolean);
   if (!kelimeler.length) return { tur: 'bilmiyor', metin: 'Sorunu birkaç kelimeyle yaz.', sor: false };
-  if (ACIL.test(metin)) return { tur: 'acil', sor: true, metin: 'Tehlikedeysen hemen 112\'yi ara. Sosyal destek için 183\'ü arayabilirsin. Güvendiğin bir yetişkine de söyle. İstersen "Yöneticiye sor" ile bize bildir; yönetici okur.' };
+  if (ACIL.test(metin)) return CEVAP_ACIL;
   const liste = bilgiListesi(rol, ogrenilen), anlam = anlamli(soru);
   const ayni = liste.find((b) => sade(b.soru) === metin);
   const puanli = liste.map((b) => {
@@ -71,8 +77,8 @@ export function cevapla(rol, soru, ogrenilen = []) {
   if (ayni) return ver(ayni);
   if (en?.b.acik) return ver(en.b);
   if (kvkkKonusu(soru)) return { tur: 'yonetici', sor: true, metin: 'Bu, kişisel verilerinle ilgili bir istek olabilir ve yasal süresi var. "Yöneticiye sor"a dokunursan başvuru olarak kaydedilir ve cevabı Soruların bölümünde görürsün.' };
-  if (SAGLIK.test(metin)) return { tur: 'saglik', sor: false, metin: 'Sağlık konusunda cevap veremem. Doktoruna danış, antrenörüne haber ver. Buraya sağlık bilgini yazma.' };
-  if (HASSAS.test(metin)) return { tur: 'yonetici', sor: true, metin: 'Para, sözleşme ve şikâyet konularında karar yöneticinindir; ben tahmin yürütmem. Soruyu ona iletebilirsin.' };
+  if (SAGLIK.test(metin)) return CEVAP_SAGLIK;
+  if (HASSAS.test(metin)) return CEVAP_HASSAS;
   if (en && !(tamlar[1] && tamlar[1].p === en.p)) return ver(en.b);
   const secenek = puanli.filter((x) => x.tam || (x.kapsam >= 0.5 && x.soruda > 0)).slice(0, 3).map(({ b }) => ({ id: b.id, soru: b.soru }));
   if (secenek.length) return { tur: 'secenek', secenek, sor: true, metin: 'Tam emin olamadım. Bunlardan birini mi soruyorsun?' };

@@ -160,6 +160,10 @@ export default function SportDetailScreen({ route, navigation }) {
           </View>
         </View>
 
+        <TouchableOpacity style={[s.scoutBtn, { borderColor: renk.vurgu }]} onPress={() => navigation.navigate('DalAjani', { sporId: sport.id, role: route.params.role })} activeOpacity={0.8}>
+          <Text style={[s.scoutBtnText, { color: renk.metin }]}>{`${sport.name} ajanına sor`}</Text>
+        </TouchableOpacity>
+
         {/* Performans girişi — alanlar bu dala göre değişir (sportsCatalog.js) */}
         {!sponsor && <TouchableOpacity
           style={[s.scoutBtn, s.olcumBtn]}

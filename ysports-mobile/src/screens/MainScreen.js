@@ -67,6 +67,7 @@ function HomeStack({ route }) {
       <Stack.Screen name="Banka" getComponent={() => require('./main/BankaScreen').default} />
       <Stack.Screen name="Hukuk" getComponent={() => require('./main/HukukScreen').default} />
       <Stack.Screen name="Ajanlar" getComponent={() => require('./main/AjanlarScreen').default} />
+      <Stack.Screen name="BasDenetim" getComponent={() => require('./main/BasDenetimScreen').default} />
       <Stack.Screen name="Buyume" getComponent={() => require('./main/BuyumeScreen').default} />
       <Stack.Screen name="OdemeTakip" getComponent={() => require('./main/OdemeTakipScreen').default} />
       <Stack.Screen name="SporcuDashboard" component={SporcuDashboardScreen} />
@@ -136,6 +137,7 @@ function BanaOzelStack({ role, uid }) {
       <Stack.Screen name="Banka"       getComponent={() => require('./main/BankaScreen').default} />
       <Stack.Screen name="Hukuk"       getComponent={() => require('./main/HukukScreen').default} />
       <Stack.Screen name="Ajanlar"       getComponent={() => require('./main/AjanlarScreen').default} />
+      <Stack.Screen name="BasDenetim" getComponent={() => require('./main/BasDenetimScreen').default} />
       <Stack.Screen name="Buyume"       getComponent={() => require('./main/BuyumeScreen').default} />
       <Stack.Screen name="OdemeTakip"       getComponent={() => require('./main/OdemeTakipScreen').default} />
       <Stack.Screen name="PerformansGiris"   component={PerformansGirisScreen} />
@@ -246,6 +248,8 @@ export default function MainScreen({ route }) {
             <Stack.Navigator screenOptions={{ headerShown: false }}>
               <Stack.Screen name="SportsList"  component={SportsScreen} />
               <Stack.Screen name="SportDetail" component={SportDetailScreen} initialParams={{ role }} />
+              <Stack.Screen name="DalAjani" getComponent={() => require('./main/DalAjaniScreen').default} />
+              <Stack.Screen name="Destek" getComponent={() => require('./main/DestekScreen').default} />
               {/* Bu stack HomeStack'in kardeşi; navigate kardeş stack'e geçemediği
                   için performans girişi burada da kayıtlı olmak zorunda */}
               <Stack.Screen

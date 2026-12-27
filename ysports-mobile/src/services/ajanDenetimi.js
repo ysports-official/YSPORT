@@ -1,8 +1,10 @@
 /** AJAN DENETÇİSİ — cevap ajanlarını ve il temsilcisi koçunu denetler. SAF. Yönetici paneli açılınca çalışır. */
 import { BILGI } from '../data/ajanBilgi.js';
+import { dalSinavlari } from './dalAjani.js';
 import { cevapla, metinSorunlari, sinav } from './cevapAjani.js';
 
 export const KURALLAR = Object.freeze({
+  DAL_SINAVI_BOZUK: ['hata', 'Bir spor dalı ajanı sınavda yanlış cevap verdi', 'Bu, uygulama güncellemesiyle düzelir. Yazılımcıya ilet.'],
   SINAV_BOZUK: ['hata', 'Cevap ajanı sınavda yanlış cevap verdi', 'Son öğretilen cevabı durdur ya da sorusunu daha açık yaz.'],
   OGRETIM_SORUNLU: ['hata', 'Öğretilen cevapta sakıncalı bilgi var', 'Cevabı durdur, düzeltip yeniden öğret.'],
   PLAN_TUTARSIZ: ['hata', 'Temsilcinin plan sayıları tutmuyor', 'Temsilcinin panelini yeniden açmasını iste; düzelmezse kayıtlarını kontrol et.'],
@@ -36,6 +38,7 @@ export function ajanDenetle({ bilgiler = [], geri = [], temsilciler = [], kocler
   const b = [], ekle = (kod, nerede) => { const [seviye, baslik, yap] = KURALLAR[kod]; b.push({ kod, seviye, baslik, yap, nerede }); };
   const acik = bilgiler.filter((x) => x.durum === 'acik');
   for (const x of sinav(bilgiler).filter((x) => !bilgiler.some((k) => k.id === x.beklenen))) ekle('SINAV_BOZUK', x.soru);
+  for (const x of dalSinavlari()) if (x.yanlis.length) ekle('DAL_SINAVI_BOZUK', `${x.ad} · ${x.yanlis.length} yanlış`);
   for (const x of acik) for (const s of metinSorunlari(x)) ekle('OGRETIM_SORUNLU', `${x.soru} · ${s}`);
   for (const x of yaramayanlar(bilgiler, geri)) ekle(bilgiler.find((k) => k.id === x.id)?.durum === 'kapali' ? 'CEVAP_DURDU' : 'COK_YARAMADI', `${soruMetni(x.id, bilgiler)} · ${x.kotu} olumsuz, ${x.iyi} olumlu`);
   for (const d of destek) if (!d.cevap && simdi - d.atMs > 2 * GUN) ekle('SORU_BEKLIYOR', `${Math.floor((simdi - d.atMs) / GUN)} gün: ${String(d.soru).slice(0, 80)}`);

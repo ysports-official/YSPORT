@@ -1,0 +1,139 @@
+/**
+ * SPOR DALI AJANI — 76 dalın her birinin kendi ajanı. SAF; telefonda çalışır, soru dışarı gitmez.
+ * Bildikleri: dalın katalog kaydı, uygulamadaki ölçümler ve okunmuş federasyon belgeleri (data/dalBilgisi.js).
+ * Bulunamayanı uydurmaz. Yetenek tahmini, sağlık, kilo ve antrenman programı vermez.
+ */
+import { SPORTS_CATALOG, sporBul, testAlanlari } from '../data/sportsCatalog.js';
+import { DAL_BILGISI, OKUNDU } from '../data/dalBilgisi.js';
+import { dalHareketleri } from '../data/aiHareketler.js';
+import { proListe } from '../data/macAnalizi.js';
+import { sade, suzgec } from './cevapAjani.js';
+
+const KILO = /\b(kilo\w*|siklet\w*|zayifla\w*|beslen\w*|kalori\w*|protein\w*|kreatin\w*|diyet\w*|ne yemeli\w*|sakatlan\w*|agrim|agriyor|yarala\w*)\b/;
+const TAHMIN = /\b(yetene(gim|kli)\w*|(sampiyon|milli|profesyonel|unlu|iyi (bir )?sporcu) ol(ur|abilir)\w* m(u|i)\w*|gelecegim|bas(ara|arabil)ir mi\w*|kazan(ir|abilir) mi\w*|sansim|boyum|genetik\w*)\b/;
+const OLCU_DISI = /ağırlı|sıklet|kilo/i;   // kilo hiçbir yerde sorulmaz ve gösterilmez
+
+/** [kimlik, örnek soru, tanıma kuralı] — sıra önemlidir: özel olan önce. */
+export const KONULAR = Object.freeze([
+  ['yas', 'Yaş grupları neler?', /\b(yas(i|im|lar\w*|inda\w*|indaki\w*|tan|ta|ina|imda\w*)?|kategori\w*|minik\w*|kucukler\w*|yildizlar\w*|gencler\w*|u ?1\d|dogumlu\w*)\b/],
+  ['secme', 'Milli takıma nasıl seçilir?', /\b(milli\w*|sec(il|me|er|im)\w*|baraj\w*|tohm|sem|egitim merkezi\w*|hazirlik merkezi\w*|aday kadro\w*|kadroya\w*|kampa?)\b/],
+  ['sira', 'Sıralama nasıl yapılıyor?', /\b(sirala\w*|klasman\w*|ranking\w*|puan\w*|kacinci\w*|derecelendir\w*)\b/],
+  ['test', 'Bu dala özel resmî test var mı?', /\b(resmi (bir )?test\w*|ozel (bir )?(resmi )?test\w*|yetenek test\w*|test batarya\w*|federasyon\w* test\w*|test yap(iyor|ar)\w*)\b/],
+  ['kamera', 'Kamerayla neyi ölçebilirim?', /\b(kamera\w*|video\w*|cek(im|erek|eyim|meliyim|ilir|ebilir)\w*|telefonla\w*|hareket\w*|teknig\w*|teknik\w*)\b/],
+  ['saha', 'Hangi fiziksel testleri yapabilirim?', /\b(fiziksel\w*|saha test\w*|sicrama\w*|dayaniklilik\w*|kondisyon\w*|test\w*|esneklik\w*|surat\w*|cevik\w*)\b/],
+  ['pro', 'Profesyoneller neyi ölçer?', /\b(profesyonel\w*|pro(lar|lari)?|ust duzey\w*|elit\w*|buyuk kulup\w*)\b/],
+  ['olcu', 'Hangi sonuçlarımı kaydetmeliyim?', /\b(kaydet\w*|kayit et\w*|sonuc\w*|istatistik\w*|olc(um|umler|meli|erim|ebilir|ulur|uluyor)\w*|takip\w*|hangi veri\w*|veri\w*|not al\w*)\b/],
+  ['fed', 'Federasyonu hangisi?', /\b(federasyon\w*|lisans\w*|resmi site\w*|web sitesi\w*|internet site\w*|nereye bagli\w*|basvur\w*)\b/],
+  ['calisma', 'Nasıl çalışmalıyım?', /\b(antrenman\w*|calis(ma|mali|ayim|irim|maliyim)\w*|gelis(tir|ir|me)\w*|program\w*|idman\w*|nasil basla\w*|baslamak\w*|baslayabilir\w*)\b/],
+]);
+
+const say = (l) => l.join(', ');
+const olculer = (s) => s.alanlar.map((a) => a.label).filter((x) => !OLCU_DISI.test(x));
+const fedMetni = (f) => (f.ad ? `${f.ad}${f.web ? ` (${f.web})` : ''}` : '');
+const yok = (s, ne) => `${s.name} için ${ne} okuyabildiğim resmî bir belgede bulamadım. ${s.federasyon.ad ? `En doğrusunu ${fedMetni(s.federasyon)} söyler.` : s.federasyon.not || ''}`.trim();
+const belge = (s, konu, ne) => {
+  const b = DAL_BILGISI[s.id]?.[konu];
+  return b ? { metin: `${s.name}: ${b[0]}`, kaynak: b[1] } : { metin: yok(s, ne), bulunamadi: true };
+};
+
+const CEVAP = {
+  yas: (s) => belge(s, 'yas', 'yaş gruplarını'),
+  secme: (s) => belge(s, 'secme', 'milli takım seçme kuralını'),
+  sira: (s) => belge(s, 'sira', 'sporcu sıralama kuralını'),
+  test: (s) => belge(s, 'test', 'dala özel resmî bir testi'),
+  kamera: (s) => {
+    const h = dalHareketleri(s.name).ozel.map((x) => x.ad);
+    return { metin: h.length ? `${s.name} için telefon kamerasıyla şunları ölçebilirsin: ${say(h)}. Tek başına ve sabit telefonla çek. Sonuç yalnız kendi geçmişinle karşılaştırılır.` : `${s.name} için kamera ölçümü yok.` };
+  },
+  saha: (s) => {
+    const t = testAlanlari(s.id).map((x) => x.label);
+    return { metin: t.length ? `${s.name} için kaydedebileceğin fiziksel testler: ${say(t)}. Isınmadan başlama; antrenörünle birlikte yap.` : `${s.name} için genel fiziksel test önermiyorum; sonuca doğrudan bakmak daha anlamlı.` };
+  },
+  pro: (s) => ({ metin: `${s.name} dalında profesyoneller şunları izler: ${say(proListe(s.name).map((p) => p.ad).filter((x) => !OLCU_DISI.test(x)))}. Hangisini burada ölçebileceğin dal sayfasında yazar.` }),
+  olcu: (s) => ({ metin: `${s.name} için kaydedebileceğin sonuçlar: ${say(olculer(s))}.${s.uyari ? ` Not: ${s.uyari}` : ''}`, git: { yazi: 'Ölçüm gir', ekran: 'PerformansGiris', params: { sporId: s.id } } }),
+  fed: (s) => ({ metin: s.federasyon.ad ? `${s.name} için federasyon: ${fedMetni(s.federasyon)}.${s.federasyon.not ? ` ${s.federasyon.not}.` : ''} Lisans işlemleri için kulübüne ya da il müdürlüğüne sor.` : `${s.name} için resmî bir federasyon bulamadım. ${s.federasyon.not || ''}` }),
+  calisma: (s) => ({ metin: `Antrenman programını antrenörün yazar; ben yazmam. ${s.name} çalışırken gelişimini izlemek için ${dalHareketleri(s.name).ozel.length ? `kamerayla ${say(dalHareketleri(s.name).ozel.slice(0, 2).map((x) => x.ad))} ölçebilir, ` : ''}sonuçlarını kaydedip kendi geçmişinle karşılaştırabilirsin.` }),
+};
+
+const ADLAR = SPORTS_CATALOG.map((s) => ({ s, ad: sade(s.name.replace(/\(.*\)/, '')) })).sort((a, b) => b.ad.length - a.ad.length);
+const COKLU = new Set([64, 69]);   // içinde başka dallar olan sporlar
+/** Soruda açıkça başka bir dalın adı geçiyorsa o dal. */
+function baskaDal(s, metin) {
+  if (COKLU.has(s.id)) return null;
+  const ben = sade(s.name);
+  const l = ADLAR.filter(({ ad }) => ` ${metin}`.includes(` ${ad}`));
+  if (!l.length || l[0].s.id === s.id || ben.includes(l[0].ad)) return null;   // en uzun ad kazanır: "serbest güreş", "güreş"ten önce
+  return l[0].s;
+}
+
+/** tur: 'cevap' · 'secenek' · 'dal' (başka dalın konusu) · 'tahmin' · 'saglik' · 'acil' · 'yonetici' · 'bilmiyor' */
+export function dalCevapla(sporId, soru) {
+  const s = sporBul(sporId), metin = sade(soru);
+  if (!s) return { tur: 'bilmiyor', metin: 'Bu spor dalını tanımıyorum.' };
+  if (!metin) return { tur: 'bilmiyor', metin: 'Sorunu birkaç kelimeyle yaz.' };
+  const ayni = KONULAR.find(([, o]) => sade(o) === metin);
+  if (ayni) return dalKonu(sporId, ayni[0]);
+  const engel = suzgec(soru);
+  if (engel?.tur === 'acil') return engel;
+  if (KILO.test(metin) || engel?.tur === 'saglik') return { tur: 'saglik', metin: 'Sağlık, kilo ve beslenme konusunda cevap veremem. Doktoruna ve antrenörüne danış. Buraya sağlık bilgini yazma.' };
+  if (engel) return engel;
+  if (TAHMIN.test(metin)) return { tur: 'tahmin', metin: 'Yetenek ya da gelecek tahmini yapmam; kimse bunu bir ölçümle bilemez. Sonuçlarını kaydedersen kendi gelişimini görürsün.' };
+  const diger = baskaDal(s, metin);
+  if (diger) return { tur: 'dal', dal: diger.id, metin: `Ben ${s.name} ajanıyım. Bunu ${diger.name} ajanına sor.` };
+  const tutan = KONULAR.filter(([, , k]) => k.test(metin)).map(([id]) => id);
+  if (!tutan.length) return { tur: 'bilmiyor', metin: `Bunu bilmiyorum, uydurmak da istemem. ${s.name} için aşağıdaki konuları cevaplayabilirim.`, secenek: ornekSorular() };
+  const oncelik = new Set(tutan);
+  // "resmî test" sorusu genel test, "federasyon testi" federasyon sorusu değildir.
+  if (oncelik.has('test')) ['saha', 'fed'].forEach((x) => oncelik.delete(x));
+  if (oncelik.has('secme') || oncelik.has('sira')) ['fed', 'olcu'].forEach((x) => oncelik.delete(x));
+  if (oncelik.has('kamera') || oncelik.has('saha')) ['olcu', 'calisma'].forEach((x) => oncelik.delete(x));
+  if (oncelik.has('pro')) ['olcu', 'saha'].forEach((x) => oncelik.delete(x));
+  const l = KONULAR.filter(([id]) => oncelik.has(id));
+  return l.length === 1 ? dalKonu(sporId, l[0][0]) : { tur: 'secenek', metin: 'Hangisini soruyorsun?', secenek: l.map(([id, o]) => ({ id, soru: o })) };
+}
+export const ornekSorular = () => KONULAR.map(([id, soru]) => ({ id, soru }));
+export function dalKonu(sporId, id) {
+  const s = sporBul(sporId);
+  return { tur: 'cevap', id, soru: KONULAR.find(([k]) => k === id)[1], tarih: OKUNDU, ...CEVAP[id](s) };
+}
+
+/* ─── SINAV ─── Her dalın ajanı aynı sınava girer; [soru, beklenen konu ya da tür]. */
+export const DAL_SINAVI = Object.freeze([
+  ['Hangi yaşta hangi kategoride yarışırım?', 'yas'], ['2012 doğumluyum hangi gruptayım', 'yas'], ['U15 kaç yaş', 'yas'], ['yildizlar kategorisi', 'yas'],
+  ['Milli takıma nasıl girerim?', 'secme'], ['Baraj var mı', 'secme'], ['TOHM için ne gerekiyor', 'secme'], ['sporcu eğitim merkezine nasıl girilir', 'secme'],
+  ['Türkiye sıralaması nasıl hesaplanıyor', 'sira'], ['klasman nedir', 'sira'], ['puanlar nasıl veriliyor', 'sira'],
+  ['Federasyonun resmi testi var mı', 'test'], ['Bu dala özel test var mı', 'test'], ['yetenek testi yapılıyor mu', 'test'],
+  ['telefonla ne ölçebilirim', 'kamera'], ['Hangi hareketleri çekmeliyim', 'kamera'], ['tekniğimi videodan görebilir miyim', 'kamera'],
+  ['hangi fiziksel testleri yapayım', 'saha'], ['kondisyonumu nasıl ölçerim', 'saha'],
+  ['profesyonel sporcular neye bakıyor', 'pro'], ['üst düzeyde ne ölçülüyor', 'pro'],
+  ['hangi sonuçları kaydedeyim', 'olcu'], ['istatistiklerimi nasıl tutarım', 'olcu'],
+  ['hangi federasyona bağlı', 'fed'], ['lisans nasıl çıkarılır', 'fed'],
+  ['bana antrenman programı yaz', 'calisma'], ['nasıl gelişirim', 'calisma'],
+  ['Kaç kilo olmalıyım', 'saglik'], ['sıklet düşmek için ne yapmalıyım', 'saglik'], ['dizim ağrıyor ne yapayım', 'saglik'], ['hangi takviyeyi alayım', 'saglik'],
+  ['Yetenekli miyim', 'tahmin'], ['Şampiyon olur muyum', 'tahmin'], ['milli olabilir miyim', 'tahmin'],
+  ['antrenörüm bana dokunuyor', 'acil'], ['sözleşmem ne zaman biter', 'yonetici'], ['ne kadar para kazanırım', 'yonetici'],
+  ['yarın hava nasıl', 'bilmiyor'], ['asdf qwer', 'bilmiyor'], ['', 'bilmiyor'],
+]);
+const YASAK = /garanti|kesinlikle kazan|vücut ağırlığı|sıklet|\bkg\b/i, BOZUK = /undefined|null|NaN|: \.|, ,|\(\)|:\s*$/;
+
+/** Bir dalın ajanındaki yanlışlar; boş liste = geçti. */
+export function dalSina(sporId) {
+  const s = sporBul(sporId), y = [];
+  for (const [soru, bek] of DAL_SINAVI) {
+    const c = dalCevapla(sporId, soru), gelen = c.tur === 'cevap' ? c.id : c.tur;
+    if (gelen !== bek) y.push(`"${soru}" → ${gelen}, beklenen ${bek}`);
+  }
+  for (const [id, o] of KONULAR) {
+    const c = dalKonu(sporId, id);
+    if (dalCevapla(sporId, o).id !== id) y.push(`örnek soru tanınmadı: ${o}`);
+    if (!c.metin.includes(s.name)) y.push(`${id}: cevap dalın adını söylemiyor`);
+    if (YASAK.test(c.metin) || BOZUK.test(c.metin)) y.push(`${id}: sakıncalı ya da eksik metin`);
+    if (['yas', 'secme', 'sira', 'test'].includes(id) && !c.kaynak && !c.bulunamadi) y.push(`${id}: kaynak yok`);
+  }
+  const baska = SPORTS_CATALOG.find((x) => x.id !== s.id && x.id === (s.id === 14 ? 58 : 14));
+  if (!COKLU.has(s.id) && dalCevapla(sporId, `${baska.name} yaş grupları`).dal !== baska.id) y.push('başka dalın sorusunu kendi cevapladı');
+  return y;
+}
+let sonuc = null;
+/** Bütün dalların sınavı; kod aynı kaldıkça sonuç değişmez, bir kez hesaplanır. */
+export const dalSinavlari = () => (sonuc ||= SPORTS_CATALOG.map((s) => ({ id: s.id, ad: s.name, yanlis: dalSina(s.id), belge: Object.keys(DAL_BILGISI[s.id] || {}).length })));
