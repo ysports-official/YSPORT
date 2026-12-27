@@ -9,6 +9,7 @@
  * YALNIZ ÇALIŞAN SATIR: henüz olmayan özellik (şifre değiştirme, 2 aşamalı
  * doğrulama…) burada gösterilmez — çalışmayan satır güven kaybettirir.
  */
+import { imzaliMi } from '../../services/imzaKurallari';
 import React, { useEffect, useState } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet, Alert, Share, Platform, TextInput } from 'react-native';
 import * as Updates from 'expo-updates';
@@ -181,9 +182,9 @@ export default function BanaOzelScreen({ navigation, route }) {
     ] },
     { baslik: 'Sözleşmeler', satirlar: rolBelgeleri(role).map((b) => {
       const k = profil.imzalar?.[b.anahtar];
-      const imzali = k && k.surum === b.surum;
+      const imzali = imzaliMi(k, b);
       return { ikon: imzali ? 'onay' : 'sozlesme', baslik: b.baslik,
-        alt: imzali ? 'İmzalandı · yazdır / PDF' : k ? 'Metin değişti · yeniden imzala' : 'Oku, imzala, yazdır',
+        alt: imzali ? 'İmzalandı · yazdır / PDF' : k ? 'Yeniden imzalaman gerekiyor' : 'Oku, imzala, yazdır',
         onPress: () => git({ ekran: 'SozlesmeImza', params: { anahtar: b.anahtar } }) };
     }) },
     { baslik: 'Destek', satirlar: [

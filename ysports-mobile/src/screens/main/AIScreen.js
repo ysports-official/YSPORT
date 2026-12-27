@@ -9,7 +9,8 @@ import { View, Text, TouchableOpacity, ScrollView, StyleSheet, ActivityIndicator
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { WebView } from 'react-native-webview';
 import { auth } from '../../services/FirebaseConfig';
-import { rizalariOku } from '../../services/ConsentService';
+import { kisiDurumu } from '../../services/HukukServisi';
+import { hukukKontrol } from '../../services/hukukKapisi';
 import { aiSeansiKaydet, aiKayitlari } from '../../services/AiSeansService';
 import { farkYaz, kiyasla, aiSerileri, oncekiler } from '../../services/aiSeansKurallari';
 import { sporcununDali } from '../../services/sporcuDali';
@@ -36,7 +37,8 @@ export default function AIScreen({ route, navigation }) {
 
   // Ayarlar'dan rıza verip dönünce ekran kendini yenilesin.
   useEffect(() => {
-    const oku = () => rizalariOku(uid).then((r) => setRiza(r.ai_olcum === true));
+    // Rızanın yanında velinin yapay zekâ izni de aranır. Okunamazsa ölçüm açılmaz.
+    const oku = () => kisiDurumu(uid).then((k) => setRiza(hukukKontrol('olcum', k)), () => setRiza({ sonuc: 'eksik', kodlar: [], mesaj: 'İzinlerin okunamadı. İnternetini kontrol edip yeniden dene.' }));
     oku();
     return navigation.addListener('focus', oku);
   }, [uid, navigation]);
@@ -89,15 +91,16 @@ export default function AIScreen({ route, navigation }) {
 
   if (riza === null) return <SafeAreaView style={st.kap}><ActivityIndicator color={renk.vurgu} style={{ marginTop: 80 }} /></SafeAreaView>;
 
-  if (!riza) {
+  if (riza.sonuc !== 'uygun') {
     return (
       <SafeAreaView style={st.kap} edges={['top']}>
         {Ust({ baslik: 'AI ile ölç' })}
         <View style={st.orta}>
           <Ikon ad="ai" boyut={44} renkli={renk.metin} />
-          <Text style={st.buyuk}>Önce iznin gerekiyor</Text>
-          <Text style={st.acik}>Kamera hareketini ölçmek için "Yapay zekâ ile performans ölçümü" iznini aç. Görüntün telefonundan çıkmaz; yalnız sayılar kaydedilir. İzni istediğin an kapatabilirsin.</Text>
-          <TouchableOpacity style={st.dugme} onPress={() => navigation.navigate('ProfileSettings', { uid, role: 'sporcu', bolum: 'izinler' })}><Text style={st.dugmeYazi}>İzinlere git</Text></TouchableOpacity>
+          <Text style={st.buyuk}>{riza.kodlar.includes('RIZA_OLCUM') && riza.kodlar.length === 1 ? 'Önce iznin gerekiyor' : 'Ölçüm şimdilik kapalı'}</Text>
+          {!(riza.kodlar.length === 1 && riza.kodlar[0] === 'RIZA_OLCUM') && <Text style={st.acik}>{riza.mesaj}</Text>}
+          {(riza.kodlar.includes('RIZA_OLCUM') || !riza.kodlar.length) && <><Text style={st.acik}>Kamera hareketini ölçmek için "Yapay zekâ ile performans ölçümü" iznini aç. Görüntün telefonundan çıkmaz; yalnız sayılar kaydedilir. İzni istediğin an kapatabilirsin.</Text>
+          <TouchableOpacity style={st.dugme} onPress={() => navigation.navigate('ProfileSettings', { uid, role: 'sporcu', bolum: 'izinler' })}><Text style={st.dugmeYazi}>İzinlere git</Text></TouchableOpacity></>}
         </View>
       </SafeAreaView>
     );

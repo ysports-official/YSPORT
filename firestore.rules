@@ -107,11 +107,12 @@ service cloud.firestore {
     // `once` = eski kayıt (oluştururken boş). Yaş bir kez yazılır, sonra kilitlenir.
     // Yetişkin olduğunu söyleyen, 18 yaşını doldurmuş bir doğum tarihi yazmak zorunda.
     // Yıl-ay-gün tek sayıya çevrilir (29 Şubat sorun olmasın); +14 saat: doğum günü sabahı reddedilmesin.
-    function yetiskinDogum(t) {
+    function yetiskinDogum(t) { return yasGecti(t, 18); }
+    function yasGecti(t, yil) {
       let bugun = request.time + duration.value(14, 'h');
       return t is string && t.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
         && bugun.year() * 10000 + bugun.month() * 100 + bugun.day()
-           - int(t[0:4]) * 10000 - int(t[5:7]) * 100 - int(t[8:10]) >= 180000;
+           - int(t[0:4]) * 10000 - int(t[5:7]) * 100 - int(t[8:10]) >= yil * 10000;
     }
     // Dosya adresi yalnız kişinin KENDİ depo klasörü olabilir: dış site ya da uygulama açan bağlantı yazılamaz.
     function kendiDosyasi(adres, klasor, uid) {
@@ -123,11 +124,20 @@ service cloud.firestore {
       return (!('isMinor' in once) || d.get('isMinor', null) == once.isMinor)
         && (d.get('isMinor', true) != false || once.get('isMinor', true) == false || yetiskinDogum(d.get('birthDate', '')))
         && (!('birthDate' in once) || once.birthDate == null || d.get('birthDate', null) == once.birthDate)
+        // HUKUK (28 Ara 2026): 5651 ek m.4/7 sorusu cevaplanana kadar 15 yaş altı YENİ hesap açılmaz (hukukKapisi.js → YAS_ON_BES).
+        // Doğum tarihi zaten yazılı eski hesaplar etkilenmez.
+        && (once.get('birthDate', null) != null || d.get('birthDate', null) == null || yasGecti(d.birthDate, 15))
         && (d.get('visibility', '') == once.get('visibility', '') || d.get('visibility', '') != 'public' || d.get('isMinor', true) == false)
         && (d.get('consentStatus', '') == once.get('consentStatus', '')
             || d.get('consentStatus', '') in ['', 'pending', 'revoked']
             || (d.consentStatus == 'not_required' && d.get('isMinor', true) == false)
             || (d.consentStatus == 'approved' && veliOnayladi(uid, once.get('consentToken', ''))));
+    }
+    // Görüntü yükleme: yetişkin, ya da velisi hem onay hem görüntü izni vermiş çocuk.
+    function goruntuIzni(uid) {
+      let u = get(/databases/$(database)/documents/users/$(uid)).data;
+      return u.get('isMinor', true) == false || (u.get('consentStatus', '') == 'approved' && veliOnayladi(uid, u.get('consentToken', ''))
+        && get(/databases/$(database)/documents/parentalConsents/$(u.consentToken)).data.get(['permissions', 'videoYukleme'], false) == true);
     }
     function veliOnayladi(uid, token) {
       let yol = /databases/$(database)/documents/parentalConsents/$(token);
@@ -270,7 +280,7 @@ service cloud.firestore {
         // KEŞFET KURALI: yalnızca SPORCU rolü video paylaşır. İzleyici,
         // kulüp, sponsor vb. hesaplar izler ama yükleyemez.
         // Gizli profilin videosu herkese açık olamaz; kimse kendi videosunu onaylayamaz.
-        allow create: if isSelf(uid) && rolu(uid) == 'sporcu'
+        allow create: if isSelf(uid) && rolu(uid) == 'sporcu' && goruntuIzni(uid)
                       && request.resource.data.get('reviewStatus', 'pending') == 'pending'
                       && kendiDosyasi(request.resource.data.get('url', ''), 'videos', uid)
                       && (request.resource.data.get('visibility', '') != 'public' || acikSporcu(uid));
@@ -598,7 +608,9 @@ service cloud.firestore {
       // Kurum, sporcunun yerine kabul edemez ve parayı gelmiş gösteremez.
       allow create: if onayliKurum('kulupler') && teklifSahibi(request.resource.data)
                     && !request.resource.data.keys().hasAny(yanitAlanlari())
-                    && (!('athleteId' in request.resource.data) || sporcusu(request.resource.data.athleteId));
+                    // 18 yaş altı sporcuya sponsorluk avukat cevabı gelene kadar kapalı (Medeni K. m.345, soru a11).
+                    && (!('athleteId' in request.resource.data) || (sporcusu(request.resource.data.athleteId)
+                        && get(/databases/$(database)/documents/sporcular/$(request.resource.data.athleteId)).data.get('isMinor', true) == false));
       // Sporcu yalnızca yanıt verir; tutarı/sponsoru değiştiremez.
       // Yanıtlanmış teklifin içeriğini de kurum değiştiremez.
       allow update: if (onayliKurum('kulupler') && teklifSahibi(resource.data) && resource.data.get('durum', '') == ''
@@ -782,6 +794,39 @@ service cloud.firestore {
                          && hukukMetni('belge', 20) && hukukMetni('surum', 20) && hukukMetni('kim', 80))
                      || (request.resource.data.tur == 'iptal' && request.resource.data.keys().hasOnly(['tur', 'tarih', 'hedef', 'giren', 'at'])
                          && hukukHedefi(['basvuru', 'sonuc', 'cevap', 'metinOnayi'])));
+      allow update, delete: if false;
+    }
+    // Hukuk kapısının kararları (HukukServisi.js → izYaz). Ad, metin, tutar yok. Hesap silinince silinir.
+    match /hukukIzleri/{id} {
+      allow read:   if isAdmin() || (isAuth() && resource.data.uid == request.auth.uid);
+      allow create: if isAuth() && request.resource.data.keys().hasOnly(['uid', 'islem', 'sonuc', 'kodlar', 'at'])
+                    && request.resource.data.uid == request.auth.uid && request.resource.data.at == request.time
+                    && request.resource.data.islem in ['kayit', 'imza', 'video', 'fotograf', 'gonderi', 'olcum', 'teklif', 'teklifSporcu', 'kabul', 'anlasma', 'aday', 'lisans', 'duyuru', 'eslesme', 'hesapSil']
+                    && request.resource.data.sonuc in ['uygun', 'eksik', 'avukat']
+                    && request.resource.data.kodlar is list && request.resource.data.kodlar.size() <= 10;
+      allow update: if false;
+      allow delete: if isAuth() && resource.data.uid == request.auth.uid;
+    }
+    // DİJİTAL İMZA (dijitalImza.js): bir kez yazılır, değişmez, silinmez. Özet burada YENİDEN hesaplanır; uymayan imza kabul edilmez.
+    // Yönetici çocukların imzasını (adını) görmez.
+    match /imzalar/{id} {
+      function imzaGecerli() {
+        let d = request.resource.data;
+        let u = get(/databases/$(database)/documents/users/$(d.uid)).data;
+        return d.keys().hasOnly(['uid', 'rol', 'belge', 'surum', 'metinOzeti', 'ad', 'imza', 'cihaz', 'cocuk', 'ozet', 'kod', 'at'])
+          && d.at == request.time && id == d.uid + '_' + d.belge + '_' + d.surum
+          && d.belge in ['sporcu', 'kulup', 'federasyon', 'temsilci', 'sponsor', 'aydinlatma', 'acik_riza']
+          && d.metinOzeti is string && d.metinOzeti.matches('^[0-9a-f]{64}$') && d.surum == d.metinOzeti[0:8]
+          && d.ad is string && d.ad.size() >= 3 && d.ad.size() <= 80 && !d.ad.matches('.*[|].*')
+          && d.imza is string && d.imza.size() <= 6000 && d.imza.matches('^[ML0-9 ]+$')
+          && d.cihaz is string && d.cihaz.size() <= 40
+          && d.rol == u.get('role', '') && d.cocuk == (u.get('isMinor', true) != false)
+          && (d.cocuk == false || u.get('consentStatus', '') == 'approved')
+          && d.ozet == hashing.sha256(d.uid + '|' + d.belge + '|' + d.surum + '|' + d.metinOzeti + '|' + d.ad + '|' + d.imza).toHexString().lower()
+          && d.kod == (d.ozet[0:4] + '-' + d.ozet[4:8] + '-' + d.ozet[8:12]).upper();
+      }
+      allow read:   if isAuth() && (resource.data.uid == request.auth.uid || (isAdmin() && resource.data.cocuk == false));
+      allow create: if isAuth() && request.resource.data.uid == request.auth.uid && imzaGecerli();
       allow update, delete: if false;
     }
     // Onay özeti: kişi KENDİ users kaydının aynısını yazar (consentRules.js → onayOzeti). Yönetici users'ı okuyamadığı için var; ad ve e-posta yok.

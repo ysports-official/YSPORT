@@ -128,6 +128,9 @@ export async function hesabiSil(rol = 'sporcu', ilerleme = () => {}) {
   if (rol === 'sponsor') {
     try { await deleteDoc(doc(db, 'sponsorTercihleri', uid)); } catch (e) { console.warn('sponsor tercihi silinemedi:', e.message); }
   }
+  try {
+    for (const d of (await getDocs(query(collection(db, 'hukukIzleri'), where('uid', '==', uid)))).docs) await deleteDoc(d.ref);
+  } catch (e) { console.warn('hukuk kayıtları silinemedi:', e.message); }
   try { await deleteDoc(doc(db, 'hukukOzet', uid)); } catch (e) { console.warn('onay özeti silinemedi:', e.message); }
   try {
     await deleteDoc(doc(db, 'kocOzet', uid));

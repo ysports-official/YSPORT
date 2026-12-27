@@ -7,6 +7,7 @@ import {
   ActivityIndicator, FlatList, StatusBar, StyleSheet, Alert,
 } from 'react-native';
 import KocKarti, { useKoc } from '../../components/KocKarti';
+import { hukukBak } from '../../services/HukukServisi';
 import PanelBaslik, { onayDusecekSor } from '../../components/PanelBaslik';
 import { KAPSAM, onayDuser } from '../../services/kurumKapsami';
 import { ILLER } from '../../services/kartKurallari';
@@ -180,13 +181,14 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
     if (!duyuruText.trim() || duyuruMesgul.current) return;
     duyuruMesgul.current = true;   // çift dokunuş aynı duyuruyu iki kez yayınlardı
     try {
+      hukukBak('duyuru', { kurumOnayli: temsilci.onayli, metin: duyuruText });
       await addDoc(collection(db(), 'duyurular'), {
         text: duyuruText.trim(), scope: 'il', il: temsilci.il,
         createdBy: uid, createdAt: serverTimestamp(),
       });
       setDuyuruText('');
       await fetchDuyurular(temsilci.il);
-    } catch (e) { console.warn('duyuru:', e); Alert.alert('Hata', 'Duyuru gönderilemedi.'); }
+    } catch (e) { console.warn('duyuru:', e); Alert.alert('Gönderilemedi', e.name === 'HukukEngeli' ? e.message : 'Duyuru gönderilemedi. Tekrar dene.'); }
     finally { duyuruMesgul.current = false; }
   };
 

@@ -140,6 +140,8 @@ export const KURALLAR = Object.freeze({
   SORU_BEKLIYOR: ['uyari', 'Anlaşma imzalamadan önce cevaplanması gereken soru var', 'Avukata veya mali müşavire sor, cevabı işle.'],
   ON_SEKIZ: ['uyari', 'Sporcu 18 yaşını doldurdu, hesabı hâlâ çocuk hesabı', 'Sporcunun kendi onayını al. Eski görüntü izinlerini sona erdirme hakkı var.'],
   VELI_GERI_ALDI: ['uyari', 'Veli onayını geri aldı', 'İçeriğin yayından kalktığını kontrol et.'],
+  ON_BES_ALTI: ['uyari', '15 yaşından küçük kullanıcı var', 'Avukatın 5651 sayılı Kanun cevabını al. O zamana kadar bu yaşta yeni hesap açılmıyor.'],
+  ISLEM_DURDU: ['bilgi', 'Avukat cevabı beklendiği için durdurulan işlem var', 'İlgili avukat sorusunun cevabını al.'],
   ESKI_SURUM: ['bilgi', 'Eski metni onaylamış kullanıcılar var', 'Uygulamayı açınca yeni metin sorulur. Uzun süre açmayanlara haber ver.'],
 });
 const sira = { hata: 0, uyari: 1, bilgi: 2 };
@@ -150,8 +152,14 @@ const onSekizDoldu = (dogum, bugun) => {
   return y > 1900 && (by - y) * 12 + ba - a > 216 - (a === 13 ? 1 : 0);
 };
 
-/** ozetler: [{ id, rol, sozlesme, aydinlatma }] · sporcular: [{ id, ad, isMinor, consentStatus, visibility, dogum }] */
-export function hukukDenetle({ kayitlar = [], metinler = [], sorular = [], ozetler = [], sporcular = [], destek = [], anlasmalar = [], bugun }) {
+/** Ay bilinirse yaş ay üzerinden; yalnız yıl varsa kesin küçükse true. */
+const onBesAlti = (dogum, bugun) => {
+  const [y, a = 1] = String(dogum || '').split('-').map(Number), [by, ba] = bugun.split('-').map(Number);
+  return y > 1900 && (by - y) * 12 + ba - a < 180;
+};
+
+/** izler: [{ ad, sonuc }] · ozetler: [{ id, rol, sozlesme, aydinlatma }] · sporcular: [{ id, ad, isMinor, consentStatus, visibility, dogum }] */
+export function hukukDenetle({ kayitlar = [], metinler = [], sorular = [], ozetler = [], sporcular = [], destek = [], anlasmalar = [], izler = [], bugun }) {
   const b = [], ekle = (kod, nerede) => { const [seviye, baslik, yap] = KURALLAR[kod]; b.push({ kod, seviye, baslik, yap, nerede }); };
 
   for (const x of basvurular(kayitlar, bugun, destek)) {
@@ -168,6 +176,12 @@ export function hukukDenetle({ kayitlar = [], metinler = [], sorular = [], ozetl
     if (s.consentStatus === 'revoked') ekle('VELI_GERI_ALDI', s.ad);
     if (onSekizDoldu(s.dogum, bugun)) ekle('ON_SEKIZ', s.ad);
   }
+
+  const kucukler = sporcular.filter((s) => s.isMinor !== false && onBesAlti(s.dogum, bugun)).length;
+  if (kucukler) ekle('ON_BES_ALTI', `${kucukler} hesap`);
+  const duran = new Map();
+  for (const i of izler) if (i.sonuc === 'avukat') duran.set(i.ad, (duran.get(i.ad) || 0) + 1);
+  for (const [ad, n] of duran) ekle('ISLEM_DURDU', `${ad} · ${n} kez`);
 
   for (const m of metinler) {
     if (m.celiskiler.length) ekle('METIN_CELISKI', `${m.baslik} · ${m.celiskiler.length} fark`);

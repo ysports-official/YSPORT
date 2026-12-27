@@ -9,7 +9,8 @@ import { getApp } from 'firebase/app';
 import { MaterialCommunityIcons as I } from '@expo/vector-icons';
 import { renk } from '../theme';
 import Ikon from '../theme/Ikon';
-import { signUp, ageFromBirthDate, authErrorMessage, MIN_AGE } from '../services/AuthService';
+import { SOSYAL_AG_YASI as EN_AZ_YAS } from '../services/hukukKapisi';
+import { signUp, ageFromBirthDate, authErrorMessage } from '../services/AuthService';
 import { fotografSec, fotografYukle } from '../services/FotografService';
 import { ILLER } from '../services/kartKurallari';
 import { kulupAdiniEsle } from '../services/kulupAdi';
@@ -58,7 +59,7 @@ export default function RegisterScreen({ navigation }) {
 
   const canNext1 =
     ad.trim() && soyad.trim() &&
-    birthDate && yas !== null && yas >= MIN_AGE &&
+    birthDate && yas !== null && yas >= EN_AZ_YAS &&
     email.includes('@') && sifre.length >= 6 &&
     (!kucuk || veliEposta.includes('@'));
   const canNext2 = BRANSLAR.includes(sporDali) && ILLER.includes(sehir) && (kulupYok || kulup.trim());
@@ -100,7 +101,7 @@ export default function RegisterScreen({ navigation }) {
       // Kart fotoğrafı isteğe bağlı: yüklenemezse kayıt bozulmaz, karttan eklenir.
       if (foto) {
         try { await fotografYukle(uid, foto); }
-        catch (_) { Alert.alert('Fotoğraf yüklenemedi', 'Hesabın açıldı. Fotoğrafını "Sporcu Kartım" ekranından ekleyebilirsin.'); }
+        catch (_) { Alert.alert('Fotoğraf sonra eklenecek', `Hesabın açıldı. ${minor ? 'Velin onay verince fotoğrafını' : 'Fotoğrafını'} "Sporcu Kartım" ekranından ekleyebilirsin.`); }
       }
 
       if (minor) {
@@ -155,10 +156,10 @@ export default function RegisterScreen({ navigation }) {
                   <TextInput style={[styles.inp, { flex: 1.5 }]} placeholder="Yıl" placeholderTextColor={renk.metinSolgun} keyboardType="number-pad" maxLength={4} value={dogumYili} onChangeText={setDogumYili} />
                 </View>
               </Field>
-              {yas !== null && yas < MIN_AGE && (
-                <Text style={styles.warnBox}><I name="alert" size={14} color={renk.hata} /> Y SPORTS {MIN_AGE} yaşından küçükler için uygun değildir.</Text>
+              {yas !== null && yas < EN_AZ_YAS && (
+                <Text style={styles.warnBox}><I name="alert" size={14} color={renk.hata} /> {EN_AZ_YAS} yaşından küçükler için şimdilik hesap açamıyoruz.</Text>
               )}
-              {kucuk && yas >= MIN_AGE && (
+              {kucuk && yas >= EN_AZ_YAS && (
                 <View style={styles.minorBox}>
                   <Text style={styles.minorTitle}><I name="account-child" size={14} color={renk.metinIkinci} />  {yas} yaşındasın — veli onayı gerekiyor</Text>
                   <Text style={styles.minorText}>

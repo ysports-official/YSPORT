@@ -20,6 +20,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ageFromBirthDate, hesapProfiliniAc, signOut } from '../services/AuthService';
+import { SOSYAL_AG_YASI } from '../services/hukukKapisi';
 import { veliOnayiGerekli, yasCokKucuk, rizaYasi, ulkeKoduNormalize, MUTLAK_ALT_YAS } from '../services/yasKurallari';
 
 const C = {
@@ -53,7 +54,7 @@ export default function ProfilTamamlaScreen({ uid, profile, email, displayName }
   // esastır, çünkü cihaz dili kullanıcının bulunduğu ülkeyi göstermez.
   const ulkeKodu = ulkeKoduNormalize(ulke);
   const kucuk = veliOnayiGerekli(yas, ulkeKodu);
-  const cokKucuk = yasCokKucuk(yas);
+  const cokKucuk = yasCokKucuk(yas) || (yas !== null && yas < SOSYAL_AG_YASI);
 
   const gecerli = yas !== null && !cokKucuk && !!ulkeKodu
     && (!kucuk || veliEposta.includes('@'));

@@ -12,6 +12,7 @@ import {
 } from 'firebase/firestore';
 import { getApp } from 'firebase/app';
 import { auth } from '../../services/FirebaseConfig';
+import { hukukBak } from '../../services/HukukServisi';
 import PanelBaslik, { OnayBekliyor, onayDusecekSor } from '../../components/PanelBaslik';
 import DalListesi from '../../components/DalListesi';
 import { KAPSAM, kapsamSuzgeci, onayDuser } from '../../services/kurumKapsami';
@@ -115,6 +116,7 @@ export default function FederasyonPanelScreen({ navigation, route }) {
     }
     setLisansSaving(true);
     try {
+      hukukBak('lisans', { kurumOnayli: onayli });
       await addDoc(collection(db(), 'lisanslar'), {
         fedUid: uid, sporcuAdi: lisansAdi, lisansNo,
         createdAt: serverTimestamp(),
@@ -128,17 +130,18 @@ export default function FederasyonPanelScreen({ navigation, route }) {
       Alert.alert('Lisans Verildi', `${lisansAdi} adına lisans kaydedildi.`);
     } catch (e) {
       console.warn('lisansVer error:', e);
-      Alert.alert('Kaydedilemedi', e?.code === 'permission-denied' ? 'Lisans vermek için hesabının yönetici tarafından onaylanması gerekiyor.' : 'Lisans kaydedilemedi. Tekrar dene.');
+      Alert.alert('Kaydedilemedi', e?.name === 'HukukEngeli' ? e.message : e?.code === 'permission-denied' ? 'Lisans vermek için hesabının yönetici tarafından onaylanması gerekiyor.' : 'Lisans kaydedilemedi. Tekrar dene.');
     } finally {
       setLisansSaving(false);
     }
-  }, [uid, lisansAdi, lisansNo, stats.lisans]);
+  }, [uid, lisansAdi, lisansNo, stats.lisans, onayli]);
 
   // ─── Duyuru yayınla ─────────────────────────────────────────────
   const duyuruYayinla = useCallback(async () => {
     if (!duyuruText.trim()) return;
     setDuyuruSaving(true);
     try {
+      hukukBak('duyuru', { kurumOnayli: onayli, metin: duyuruText });
       const ref = await addDoc(collection(db(), 'duyurular'), {
         fedUid: uid, metin: duyuruText, createdAt: serverTimestamp(),
       });
@@ -146,11 +149,11 @@ export default function FederasyonPanelScreen({ navigation, route }) {
       setDuyuruText('');
     } catch (e) {
       console.warn('duyuru error:', e);
-      Alert.alert('Yayınlanamadı', e?.code === 'permission-denied' ? 'Duyuru için hesabının yönetici tarafından onaylanması gerekiyor.' : 'Duyuru kaydedilemedi. Tekrar dene.');
+      Alert.alert('Yayınlanamadı', e?.name === 'HukukEngeli' ? e.message : e?.code === 'permission-denied' ? 'Duyuru için hesabının yönetici tarafından onaylanması gerekiyor.' : 'Duyuru kaydedilemedi. Tekrar dene.');
     } finally {
       setDuyuruSaving(false);
     }
-  }, [uid, duyuruText]);
+  }, [uid, duyuruText, onayli]);
 
   // ─── Render ─────────────────────────────────────────────────────
   if (loading) {

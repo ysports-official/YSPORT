@@ -15,7 +15,7 @@
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Platform } from 'react-native';
-import { doc, getDoc, setDoc, serverTimestamp } from 'firebase/firestore';
+import { collection, doc, getDoc, getDocs, query, setDoc, serverTimestamp, updateDoc, where } from 'firebase/firestore';
 import { db } from './FirebaseConfig';
 import { gerekenBelgeler, RIZALAR, ACIK_RIZA_SURUMU } from '../data/legalTexts';
 import { eksikHesapla, onayOzeti } from './consentRules';
@@ -160,6 +160,11 @@ export async function rizaDegistir(uid, anahtar, verildi) {
     },
     consentsUpdatedAt: serverTimestamp(),
   }, { merge: true });
+  // Keşif rızası geri alınınca yayındaki videolar da akıştan kalkar.
+  if (anahtar === 'kesfet_yayin' && !verildi) {
+    const s = await getDocs(query(collection(db, 'sporcular', uid, 'videolar'), where('visibility', '==', 'public')));
+    await Promise.all(s.docs.map((d) => updateDoc(d.ref, { visibility: 'restricted' })));
+  }
 }
 
 /** Onay özetini yazar; değişmediyse sunucuya gitmez. Başarısız olursa sonraki açılışta yeniden denenir. */

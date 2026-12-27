@@ -10,6 +10,7 @@ import { db } from '../../services/FirebaseConfig';
 import { hizmetFaturasi, iptalMi, kurusOku, tahsilat, tarihOku, tersKayit, tersTarihi } from '../../services/muhasebe';
 import { ALICI_ADI, anlasmaDurumu, anlasmaOlustur, gecerliOlaylar, olayOlustur } from '../../services/odemeTakip';
 import { SOZLESME_METNI_GUNCEL } from '../../services/denetimAjani';
+import { hukukBak, metinUygun } from '../../services/HukukServisi';
 import PanelBaslik from '../../components/PanelBaslik';
 import { Alan, Dugme, Satir, bugun, defterFisi, goster, olayRef, paketYaz, st, tl, useMuhasebe } from '../../components/MuhasebeParca';
 
@@ -42,6 +43,7 @@ function AnlasmaFormu({ kapat }) {
   const f = useForm({ sporcu: '', sponsor: '', federasyon: '', kulup: '', temsilci: '', bedel: '', imza: goster(bugun()), kucuk: null, veliOnay: '' });
   const bas = () => f.gonder(() => {
     const a = anlasmaOlustur({ ...f.v, brutKurus: kurusOku(f.v.bedel), imza: tarihOku(f.v.imza), veliOnay: tarihOku(f.v.veliOnay) }, bugun());
+    hukukBak('anlasma', { kucuk: a.kucuk, sponsor: a.sponsor, metinUygun: metinUygun() });
     return [[doc(collection(db, 'anlasmalar')), a]];
   }, kapat);
   return (

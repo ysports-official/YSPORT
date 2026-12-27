@@ -14,6 +14,7 @@ import {
 } from 'firebase/firestore';
 import { getApp } from 'firebase/app';
 import { MaterialCommunityIcons as I } from '@expo/vector-icons';
+import { hukukBak } from '../../services/HukukServisi';
 import PanelBaslik, { OnayBekliyor, onayDusecekSor } from '../../components/PanelBaslik';
 import { KAPSAM, onayDuser } from '../../services/kurumKapsami';
 import { ILLER } from '../../services/kartKurallari';
@@ -198,6 +199,9 @@ export default function KulupPanelScreen({ navigation, route }) {
     // sahibi). Bunun yerine il temsilcisinin onay kuyruğuna aday düşer;
     // sporcu kendi hesabını açınca eşleşir. Eskiden bu çağrı sessizce reddediliyordu.
     try {
+      const haberVar = await new Promise((r) => Alert.alert('İzin alındı mı?', 'Sporcunun, 18 yaşından küçükse velisinin haberi ve izni var mı? İzin yoksa adını ekleyemezsin.', [
+        { text: 'Hayır', style: 'cancel', onPress: () => r(false) }, { text: 'Evet, izin var', onPress: () => r(true) }], { cancelable: false }));
+      hukukBak('aday', { kurumOnayli: onayli, haberVar });
       await addDoc(collection(db(), 'pendingAthletes'), {
         ad, soyad, sporDali, dogumYili,
         kulup: kulup.kulupAdi, il: listedenBul(ILLER, kulup.sehir), ekleyenKulup: uid,
@@ -212,7 +216,7 @@ export default function KulupPanelScreen({ navigation, route }) {
     loadAll();
   };
 
-  const reddedildi = (e) => Alert.alert('Kaydedilemedi', e?.code === 'permission-denied'
+  const reddedildi = (e) => Alert.alert('Kaydedilemedi', e?.name === 'HukukEngeli' ? e.message : e?.code === 'permission-denied'
     ? 'Bu işlem için hesabının yönetici tarafından onaylanması gerekiyor.'
     : 'İnternetini kontrol edip tekrar dene.');
 
@@ -221,6 +225,8 @@ export default function KulupPanelScreen({ navigation, route }) {
     const { sponsorAdi, miktar, sporDali, athleteId } = yeniSponsor;
     if (!sponsorAdi.trim()) { Alert.alert('Hata', 'Sponsor adı zorunlu'); return; }
     try {
+    const hedef = athleteId && sporcular.find((x) => x.id === athleteId);
+    hukukBak(athleteId ? 'teklifSporcu' : 'teklif', { kurumOnayli: onayli, sponsor: sponsorAdi, tutar: miktar, kucuk: hedef ? hedef.isMinor : undefined });
     // İki kayıt birlikte yazılır: yarım kalırsa yeniden deneme sporcuya ikinci teklifi yollardı.
     const b = writeBatch(db());
     b.set(doc(collection(db(), 'sponsorTeklifleri')), {
@@ -246,6 +252,7 @@ export default function KulupPanelScreen({ navigation, route }) {
     const { baslik, icerik } = yeniHaber;
     if (!baslik.trim() || !icerik.trim()) { Alert.alert('Hata', 'Başlık ve içerik zorunlu'); return; }
     try {
+      hukukBak('duyuru', { kurumOnayli: onayli, metin: `${baslik} ${icerik}` });
       await addDoc(collection(db(), 'duyurular'), {
         baslik, metin: icerik, kulup: kulup.kulupAdi, kulupUid: uid,
         createdAt: serverTimestamp(),

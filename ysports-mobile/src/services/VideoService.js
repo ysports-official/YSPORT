@@ -15,6 +15,7 @@ import {
 } from 'firebase/firestore';
 import { ref, deleteObject } from 'firebase/storage';
 import { db, storage } from './FirebaseConfig';
+import { hukukBak, kisiDurumu } from './HukukServisi';
 import { validateAsset, dosyaUzantisi, icerikTuru } from './videoRules';
 import { dosyaYukle } from './yerelDosya';
 
@@ -48,10 +49,13 @@ export async function pickVideo() {
  */
 export async function uploadVideo(uid, asset, title, onProgress, yayinlayanAdi) {
   if (!uid) throw new Error('Oturum bulunamadı.');
+  const kisi = await kisiDurumu(uid);
+  hukukBak('video', kisi);
 
   // Görünürlük sporcu kaydından gelir — reşit olmayan otomatik 'restricted'
   const snap = await getDoc(doc(db, 'sporcular', uid));
-  const visibility = snap.exists() && snap.data().visibility === 'public'
+  // ve "genel keşif akışında yayın" rızası yoksa video akışa çıkmaz (Açık Rıza Beyanı).
+  const visibility = snap.exists() && snap.data().visibility === 'public' && kisi.rizaKesfet
     ? 'public'
     : 'restricted';
 
@@ -94,7 +98,7 @@ export async function uploadVideo(uid, asset, title, onProgress, yayinlayanAdi) 
     }
   }
 
-  return { id: created.id, ...data };
+  return { id: created.id, ...data, kucuk: kisi.kucuk };
 }
 
 /** Videoyu siler: önce dosya (kayıt giderse adresi kaybolur), sonra kayıt ve "yeni video" bildirimi. */
