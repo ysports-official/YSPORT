@@ -34,6 +34,7 @@ const SPORCU_KISAYOL = [
   { ikon: 'sporcu', baslik: 'Kartım', ekran: 'SporcuKart' },
   { ikon: 'performans', baslik: 'Panelim', ekran: 'SporcuDashboard' },
   { ikon: 'sozlesme', baslik: 'Sözleşmeler', ekran: 'BanaOzelMenu', params: { tekBolum: 'Sözleşmeler' } },
+  { ikon: 'yardim', baslik: 'Destek', ekran: 'Destek' },
 ];
 
 const SUTUN = 3;
@@ -83,6 +84,7 @@ export default function ProfilScreen({ navigation, route }) {
   const kisayollar = sporcu
     ? SPORCU_KISAYOL
     : [...(ROL_BOLUMLERI[role]?.satirlar || []).filter((r) => !r.eylem).slice(0, 4),
+       { ikon: 'yardim', baslik: 'Destek', ekran: 'Destek' },
        { ikon: 'ayarlar', baslik: 'Ayarlar', ekran: 'ProfileSettings' }];
 
   const paylas = () => Share.share({ message: kartMesaji(ad) });
