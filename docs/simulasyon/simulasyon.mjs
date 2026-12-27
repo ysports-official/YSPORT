@@ -1,3 +1,4 @@
+// ESKİ (28.12.2026): sağlayıcının parayı böldüğü eski ödeme düzenini dener; artık çalıştırılmaz.
 // Y SPORTS — 5 sporcu bot simülasyonu (sahte veri, gerçek para YOK)
 // Çalıştır: node docs/simulasyon/simulasyon.mjs  → docs/simulasyon/rapor.html
 import { odemeDagit, dagitilabilirMi, sponsorGorebilirMi, itirazYukseltilsinMi, uyariGonderilsinMi, gosterilecekHesaplar, kartLinki } from '../../ysports-mobile/src/services/odemeKurallari.js';

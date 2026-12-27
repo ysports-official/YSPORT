@@ -4,10 +4,10 @@
  * Sözleşmelerdeki akış esas: sponsor bedeli DOĞRUDAN sporcuya öder, Y SPORTS yalnız kendi hizmet
  * bedelini fatura eder. Başkasının parası Y SPORTS defterine girmez.
  *
- * Tahmin etmez: pay seçeneği ya da mali müşavirin onayladığı vergi ayarı yoksa hata verir, durur.
+ * Tahmin etmez: mali müşavirin onayladığı vergi ayarı yoksa hata verir, durur.
  * Tutarlar KURUŞ, oranlar ON BİNDE (2000 = %20); hepsi tam sayı.
  */
-import { PAY_SECENEKLERI, payHesapla } from './ajanKurallari.js';
+import { PAY_ORANLARI, payHesapla } from './ajanKurallari.js';
 
 const EN_COK = 1e11; // 1 milyar TL; üstünde tam sayı güvenliği için dur
 const dur = (m) => { throw new Error(m); };
@@ -30,15 +30,10 @@ export function vergiTuru(ayar, tur, tarih) {
  * Bir sponsorluk anlaşmasında kime hangi belgeyle ne kadar ödeneceği.
  * alicilar: { sporcu: {tur}, platform: {tur}, kulup?: {tur}, ... }
  */
-export function odemePlani({ brutKurus, secenek, alicilar, tarih, ayar }) {
+export function odemePlani({ brutKurus, alicilar, tarih, ayar }) {
   tutar(brutKurus, 'Sponsorluk bedeli');
-  if (!Object.hasOwn(PAY_SECENEKLERI, secenek ?? '')) dur('Pay oranı seçilmemiş');
-  const { oran: o } = PAY_SECENEKLERI[secenek];
-  for (const a of Object.keys(alicilar || {})) if (!(a in o)) dur(`Bu pay seçeneğinde alıcı yok: ${a}`);
-  const pay = payHesapla(brutKurus, { kulup: !!alicilar?.kulup, temsilci: !!alicilar?.temsilci, federasyon: !!alicilar?.federasyon }, secenek);
-  // Yuvarlama artığı sporcuya: platform sözleşmedeki orandan 1 kuruş fazla almaz.
-  const platform = Math.floor((brutKurus * o.platform) / 100);
-  pay.sporcu += pay.platform - platform; pay.platform = platform;
+  for (const a of Object.keys(alicilar || {})) if (!Object.hasOwn(PAY_ORANLARI, a)) dur(`Pay almayan alıcı: ${a}`);
+  const pay = payHesapla(brutKurus, { kulup: !!alicilar?.kulup, temsilci: !!alicilar?.temsilci });
 
   const kalemler = Object.entries(pay).filter(([, b]) => b > 0).map(([alici, brut]) => {
     const v = vergiTuru(ayar, alicilar?.[alici]?.tur ?? dur(`Alıcı ya da vergi türü eksik: ${alici}`), tarih);

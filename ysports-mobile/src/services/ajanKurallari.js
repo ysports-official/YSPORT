@@ -9,7 +9,7 @@
  *  temsilci  — il temsilcisine görev (onay bekleyen sporcu, 30 gündür ölçümsüz sporcu)
  *  destek    — soruya SSS'den taslak cevap; emin değilse "yöneticiye sor"
  *  sponsor   — sponsora uygun sporcu listesiyle teklif TASLAĞI (görünürlük sponsorGorunum.js)
- *  muhasebe  — ödemelerin iki pay seçeneğine göre raporu; karar vermez, para hareketi yapmaz
+ *  muhasebe  — ödemelerin sözleşmedeki paylara göre raporu; para hareketi yapmaz
  *
  * functions/ajanKurallari.js bu dosyanın BİREBİR kopyasıdır (sunucuKopyalari.test.mjs).
  */
@@ -98,31 +98,27 @@ export function sponsorAjani(sponsorlar, sporcular, enCok = 5) {
   return l;
 }
 
-/* ─── MUHASEBE / PAY RAPORU ─── Karar vermez; iki seçeneği yan yana koyar. */
-export const PAY_SECENEKLERI = Object.freeze({
-  sozlesme: { ad: 'Sözleşme metni (80/12/5/3)', oran: { sporcu: 80, platform: 12, kulup: 5, temsilci: 3 }, eksikSporcuya: ['kulup', 'temsilci'] },
-  kod: { ad: 'Uygulama kodu (75/10/5/5/5)', oran: { sporcu: 75, platform: 10, kulup: 5, federasyon: 5, temsilci: 5 }, eksikSporcuya: ['kulup'] },
-});
-export function payHesapla(tutarKurus, var_, secenek) {
-  const { oran, eksikSporcuya } = PAY_SECENEKLERI[secenek];
-  const o = { ...oran };
-  for (const a of eksikSporcuya) if (o[a] && !var_[a]) { o.sporcu += o[a]; o[a] = 0; }
-  const p = {}; let top = 0;
-  for (const [a, y] of Object.entries(o)) { p[a] = Math.floor((tutarKurus * y) / 100); top += p[a]; }
-  p.platform += tutarKurus - top;
-  return p;
+/* ─── MUHASEBE / PAY RAPORU ─── Karar 28.12.2026: sözleşmedeki düzen. Sponsor bedeli doğrudan sporcuya
+ * öder, Y SPORTS yalnız kendi payını fatura eder, federasyon pay almaz. Rapordur; para hareketi yok. */
+export const PAY_ORANLARI = Object.freeze({ sporcu: 80, platform: 12, kulup: 5, temsilci: 3 });
+/** Kulüp ya da temsilci yoksa payı sporcuya geçer; yuvarlama artığı da sporcunundur. */
+export function payHesapla(tutarKurus, var_) {
+  const p = {}; let diger = 0;
+  for (const a of ['platform', 'kulup', 'temsilci']) {
+    p[a] = a === 'platform' || var_[a] ? Math.floor((tutarKurus * PAY_ORANLARI[a]) / 100) : 0;
+    diger += p[a];
+  }
+  return { sporcu: tutarKurus - diger, ...p };
 }
 export function muhasebeAjani(odemeler, donem) {
-  const satir = odemeler.filter(([, o]) => Number.isInteger(o.tutarKurus) && o.tutarKurus > 0).map(([id, o]) => {
-    const v = { kulup: !!o.kulupUid, temsilci: !!o.temsilciUid, federasyon: !!o.federasyonUid };
-    return { odeme: id, tutarKurus: o.tutarKurus, sozlesme: payHesapla(o.tutarKurus, v, 'sozlesme'), kod: payHesapla(o.tutarKurus, v, 'kod') };
-  });
+  const satir = odemeler.filter(([, o]) => Number.isInteger(o.tutarKurus) && o.tutarKurus > 0)
+    .map(([id, o]) => ({ odeme: id, tutarKurus: o.tutarKurus, paylar: payHesapla(o.tutarKurus, { kulup: !!o.kulupUid, temsilci: !!o.temsilciUid }) }));
   if (!satir.length) return [];
-  const topla = (s) => satir.reduce((t, r) => { for (const [a, k] of Object.entries(r[s])) t[a] = (t[a] || 0) + k; return t; }, {});
-  const toplam = satir.reduce((t, r) => t + r.tutarKurus, 0);
+  const paylar = {};
+  for (const r of satir) for (const [a, k] of Object.entries(r.paylar)) paylar[a] = (paylar[a] || 0) + k;
   return [oneri('muhasebe', `rapor_${donem}`, `${donem} pay raporu: ${satir.length} ödeme`,
-    'Yalnız rapor. Para hareketi yapılmadı. Hangi pay oranının geçerli olacağı SENİN kararın; sözleşme ve kod şu an farklı. Onay yalnız "okudum" demektir.',
-    { donem, toplamKurus: toplam, sozlesme: topla('sozlesme'), kod: topla('kod'), satir: satir.slice(0, 200), farklar: ['Sözleşmede federasyon payı yok; kodda %5.', 'Sözleşmede temsilci yoksa payı sporcuya geçer; kodda geçmez.'] })];
+    'Yalnız rapor. Para hareketi yapılmadı. Tutarlar brüttür; vergi dahil değildir. Onay yalnız "okudum" demektir.',
+    { donem, toplamKurus: satir.reduce((t, r) => t + r.tutarKurus, 0), paylar, satir: satir.slice(0, 200) })];
 }
 
 /** Yönetici kararı: yalnız durum ve not değişir; öneri içeriği değiştirilemez. */

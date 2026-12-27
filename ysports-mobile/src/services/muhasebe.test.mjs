@@ -6,7 +6,7 @@ import { odemePlani, vergiTuru, hizmetFaturasi, giderBelgesi, tahsilat, giderOde
 const ayar = { onaylayan: 'deneme', baslangic: '2026-01-01', bitis: '2026-12-31', turler: {
   fatura: { belge: 'fatura', kdv: 2000, stopaj: 0 }, pusula: { belge: 'gider pusulası', kdv: 0, stopaj: 1500 } } };
 const tam = { sporcu: { tur: 'pusula' }, platform: { tur: 'fatura' }, kulup: { tur: 'fatura' }, temsilci: { tur: 'pusula' } };
-const plan = (x = {}) => odemePlani({ brutKurus: 1_000_000, secenek: 'sozlesme', alicilar: tam, tarih: '2026-12-28', ayar, ...x });
+const plan = (x = {}) => odemePlani({ brutKurus: 1_000_000, alicilar: tam, tarih: '2026-12-28', ayar, ...x });
 
 test('10.000 TL: elle hesaplanan sonuç', () => {
   const p = plan();
@@ -24,29 +24,22 @@ test('kulüp ve temsilci yoksa sporcu 88 alır', () => {
 
 test('1..20000 kuruş ve büyük tutarlar: kuruş kaybolmaz, platform oranını aşmaz', () => {
   const dene = (t) => {
-    for (const secenek of ['sozlesme', 'kod']) {
-      const alicilar = secenek === 'kod' ? { ...tam, federasyon: { tur: 'pusula' } } : tam;
-      const p = plan({ brutKurus: t, secenek, alicilar });
-      assert.equal(p.kalemler.reduce((s, k) => s + k.brut, 0), t);
-      assert.equal(p.net + p.stopaj, t + p.kdv);
-      const pl = p.kalemler.find((k) => k.alici === 'platform')?.brut || 0;
-      assert.ok(pl * 100 <= t * (secenek === 'kod' ? 10 : 12));
-      for (const k of p.kalemler) for (const n of [k.brut, k.kdv, k.stopaj, k.net]) assert.ok(Number.isSafeInteger(n) && n >= 0);
-    }
+    const p = plan({ brutKurus: t });
+    assert.equal(p.kalemler.reduce((s, k) => s + k.brut, 0), t);
+    assert.equal(p.net + p.stopaj, t + p.kdv);
+    for (const [a, o] of [['platform', 12], ['kulup', 5], ['temsilci', 3]]) assert.ok((p.kalemler.find((k) => k.alici === a)?.brut || 0) * 100 <= t * o);
+    for (const k of p.kalemler) for (const n of [k.brut, k.kdv, k.stopaj, k.net]) assert.ok(Number.isSafeInteger(n) && n >= 0);
   };
   for (let t = 1; t <= 20000; t++) dene(t);
   for (const t of [99_999_999_999, 1e11, 12_345_678_901]) dene(t);
 });
 
 test('eksik bilgiyle tahmin yapmaz, durur', () => {
-  assert.throws(() => plan({ secenek: undefined }), /Pay oranı/);
-  assert.throws(() => plan({ secenek: 'toString' }), /Pay oranı/);
   assert.throws(() => plan({ ayar: { ...ayar, onaylayan: '' } }), /mali müşavir/);
   assert.throws(() => plan({ tarih: '2027-01-01' }), /geçerli değil/);
   assert.throws(() => plan({ tarih: '2026-02-30' }), /YYYY/);
   assert.throws(() => plan({ alicilar: { ...tam, sporcu: { tur: 'yok' } } }), /tanımsız/);
-  assert.throws(() => plan({ alicilar: { ...tam, federasyon: { tur: 'pusula' } } }), /alıcı yok: federasyon/);
-  assert.throws(() => plan({ secenek: 'kod' }), /eksik: federasyon/);
+  assert.throws(() => plan({ alicilar: { ...tam, federasyon: { tur: 'pusula' } } }), /Pay almayan alıcı: federasyon/);
   for (const t of [0, -1, 1.5, NaN, '100', 1e11 + 1]) assert.throws(() => plan({ brutKurus: t }));
   assert.throws(() => vergiTuru({ ...ayar, turler: { x: { belge: 'b', kdv: 0.2, stopaj: 0 } } }, 'x', '2026-05-01'), /oran/);
 });

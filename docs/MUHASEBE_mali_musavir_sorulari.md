@@ -2,10 +2,9 @@
 
 Kod: `ysports-mobile/src/services/muhasebe.js`. Vergi oranı kodda YOK; aşağıdaki cevaplar ayar olarak girilir.
 
-## Paranın yolu (önce avukat)
-Sözleşmeler: sponsor bedeli doğrudan sporcuya öder, Y SPORTS yalnız %12 hizmet bedelini fatura eder, federasyon pay almaz.
-Eski tasarım (`TASARIM_sade_kayit_kart_odeme.md`, `odemeKurallari.js`): lisanslı sağlayıcı parayı 75/10/5/5/5 böler, federasyon %5 alır.
-1. Hangisi geçerli? Federasyona pay verilebilir mi?
+## Paranın yolu
+KARAR (28.12.2026): sözleşmedeki düzen. Sponsor bedeli doğrudan sporcuya öder, Y SPORTS yalnız %12 hizmet bedelini sponsora fatura eder, kulüp %5, il temsilcisi %3, federasyon pay almaz.
+1. Avukat: bu düzen ve metinler uygun mu?
 2. Sporcu sözleşmesi m.10'un dayandığı Sponsorluk Yönetmeliği hükmü bugün yürürlükte mi, madde numarası doğru mu? (İnternette doğrulanamadı.)
 3. Kulüp ve temsilci payını kim öder: sponsor mu Y SPORTS mu? (Sporcu m.10.3 "Sponsor veya Platform"; kulüp m.8.2 sponsor.) Y SPORTS öderse bu tutar bizim giderimiz olur ve hizmet bedelinin üstüne ayrıca tahsil edilmesi gerekir.
 
