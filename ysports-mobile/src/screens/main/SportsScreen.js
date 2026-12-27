@@ -142,7 +142,7 @@ export default function SportsScreen({ navigation }) {
         )}
       />
 
-      <FlatList
+      <FlatList keyboardShouldPersistTaps="handled"
         data={filtered}
         keyExtractor={i => String(i.id)}
         numColumns={3}

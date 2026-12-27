@@ -41,7 +41,7 @@ export default function DestekScreen({ navigation }) {
   return (
     <SafeAreaView style={st.kap} edges={['top']}>
       <PanelBaslik baslik="Destek" navigation={navigation} />
-      <ScrollView contentContainerStyle={{ padding: 16 }}>
+      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 16 }}>
         <Text style={st.baslik}>Sorunu yaz</Text>
         <Text style={st.solgun}>Şifre, kart numarası veya sağlık bilgisi yazma.</Text>
         <TextInput style={st.inp} multiline maxLength={2000} value={soru} onChangeText={setSoru}

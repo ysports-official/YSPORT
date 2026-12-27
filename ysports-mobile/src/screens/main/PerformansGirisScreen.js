@@ -111,7 +111,7 @@ export default function PerformansGirisScreen({ navigation, route }) {
         <View style={{ width: 36 }} />
       </View>
 
-      <ScrollView contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
+      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
 
         <View style={[s.badge, { borderColor: guven.color + '55' }]}>
           <Text style={[s.badgeText, { color: guven.color }]}>{guven.text}</Text>

@@ -210,7 +210,7 @@ export default function BanaOzelScreen({ navigation, route }) {
         )}
         <Text style={st.ustBaslik}>{tekBolum || (navigation.canGoBack() ? 'Menü' : 'Bana Özel')}</Text>
       </View>
-      <ScrollView contentContainerStyle={{ paddingBottom: 40 }}>
+      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingBottom: 40 }}>
         {!tekBolum && <View style={st.kimlik}>
           <View style={st.avatar}><Text style={st.avatarHarf}>{(ad || ROL_ADI[role] || '?')[0].toLocaleUpperCase('tr-TR')}</Text></View>
           <View style={{ flex: 1, marginLeft: 16 }}>
