@@ -6,6 +6,7 @@
  * Bulguyu düzeltmez, beyan vermez, para göndermez; ne yapılacağını söyler.
  */
 import { HESAP, iptalMi } from './muhasebe.js';
+import { bankaDurumu } from './banka.js';
 import { anlasmaDurumu, gecerliOlaylar, gunEkle, ALICI_ADI } from './odemeTakip.js';
 
 /** Uygulamadaki sözleşme metinleri 75/10/5/5/5'e güncellenince true yapılır (avukat onayından sonra). */
@@ -25,6 +26,13 @@ export const KURALLAR = Object.freeze({
   YIL_ASIMI: ['hata', 'Geçen yılın gideri bu yıl girilmiş; KDV indirimi hakkı kaybolmuş olabilir', 'KDV\'yi indirim konusu yapmadan önce mali müşavire sor.'],
   FATURA_DEFTERDE_YOK: ['hata', 'Anlaşmadaki fatura defterde yok ya da tutarı farklı', 'Faturayı iptal edip ödeme takibinden yeniden gir.'],
   TAHSILAT_DEFTERDE_YOK: ['hata', 'Anlaşmadaki tahsilat defterde yok ya da tutarı farklı', 'Tahsilatı iptal edip yeniden gir.'],
+  BANKA_DEFTERDE_YOK: ['hata', 'Bankadaki hareket defterde yok', 'Banka ekranından ne olduğunu seçip kaydet.'],
+  BANKADA_YOK: ['hata', 'Defterdeki ödeme banka dökümünde yok', 'Dekontu kontrol et; yanlışsa kaydı iptal et.'],
+  BANKA_TUTAR: ['hata', 'Dekont numarası aynı ama tutar bankadakinden farklı', 'Kaydı iptal edip bankadaki tutarla yeniden gir.'],
+  BANKA_BOSLUK: ['hata', 'İki banka dökümü arasında eksik hareket var', 'Bu tarihleri kapsayan dökümü yükle.'],
+  BANKA_DOKUM_YOK: ['uyari', 'Geçmiş ayın banka kaydı dökümle karşılaştırılmadı', 'O ayın banka dökümünü yükle.'],
+  BELGESIZ_ODEME: ['uyari', 'Satıcılara ödenen para, girilen gider belgelerinden fazla', 'Eksik gider faturasını veya fişini gir.'],
+  FATURASIZ_TAHSILAT: ['uyari', 'Tahsil edilen para, kesilen faturalardan fazla', 'Eksik faturayı gir. Fatura kesilmediyse mali müşavire sor.'],
   FAZLA_ODEME: ['hata', 'Alıcıya payından fazla ödeme kaydedilmiş', 'Dekontları kontrol et; fazla ödeme varsa iadesini iste.'],
   GECIKEN_ODEME: ['hata', 'Ödemenin son günü geçti', 'Sponsora yazılı hatırlatma gönder.'],
   YAKLASAN_ODEME: ['bilgi', 'Ödemenin son günü yaklaşıyor', 'Sponsora hatırlat.'],
@@ -43,7 +51,7 @@ const tl = (k) => `${String(Math.floor(k / 100)).replace(/\B(?=(\d{3})+$)/g, '.'
 const goster = (t) => t.split('-').reverse().join('.');
 
 /** defter fişinde "giris": kaydın yazıldığı gün (YYYY-AA-GG). */
-export function denetle({ defter = [], anlasmalar = [], olaylar = [], bugun }) {
+export function denetle({ defter = [], anlasmalar = [], olaylar = [], dokumler = [], eslesmeler = [], bugun }) {
   const b = [];
   const ekle = (kod, nerede) => { const [seviye, baslik, yap] = KURALLAR[kod]; b.push({ kod, seviye, baslik, yap, nerede }); };
   const yaklasti = (t) => t && t >= bugun && t <= gunEkle(bugun, 3);
@@ -56,7 +64,7 @@ export function denetle({ defter = [], anlasmalar = [], olaylar = [], bugun }) {
     if (x !== y || !x) ekle('DENGE', `${f.aciklama} · No ${f.belgeNo}`);
   }
   const canli = defter.filter((f) => !f.anahtar.startsWith('ters_') && !iptalMi(defter, f));
-  const belgeler = canli.map((f) => ({ f, ad: `${f.aciklama} · No ${f.belgeNo}`, gider: net(f, HESAP.gider), gelir: 0 - net(f, HESAP.gelir), kdv: Math.abs(net(f, HESAP.indirilecekKdv) + net(f, HESAP.hesaplananKdv)) }))
+  const belgeler = canli.filter((f) => !f.anahtar.startsWith('banka_')).map((f) => ({ f, ad: `${f.aciklama} · No ${f.belgeNo}`, gider: net(f, HESAP.gider), gelir: 0 - net(f, HESAP.gelir), kdv: Math.abs(net(f, HESAP.indirilecekKdv) + net(f, HESAP.hesaplananKdv)) }))
     .filter((x) => x.gider || x.gelir);
   belgeler.forEach((x, i) => {
     const m = x.gider || x.gelir;
@@ -83,6 +91,16 @@ export function denetle({ defter = [], anlasmalar = [], olaylar = [], bugun }) {
   }
   const gecenAy = gunEkle(`${bugun.slice(0, 7)}-01`, -1).slice(0, 7);
   if (bugun.slice(8) <= '28' && belgeler.some((x) => x.f.tarih.startsWith(gecenAy))) ekle('KDV_BEYANI', goster(`${gecenAy}-01`).slice(3));
+
+  // ─── Banka ───
+  const bk = bankaDurumu({ defter, dokumler, eslesmeler });
+  for (const s of bk.eslesmeyen) ekle(s.farkli ? 'BANKA_TUTAR' : 'BANKA_DEFTERDE_YOK', `${goster(s.tarih)} · ${s.kurus < 0 ? '-' : ''}${tl(Math.abs(s.kurus))}${s.no ? ` · No ${s.no}` : ''}`);
+  for (const f of bk.bankadaYok) ekle('BANKADA_YOK', `${f.aciklama} · No ${f.belgeNo} · ${goster(f.tarih)}`);
+  for (const [x, y] of bk.bosluk) ekle('BANKA_BOSLUK', `${goster(x)} ile ${goster(y)} arası`);
+  for (const ay of new Set(bk.dokumBekleyen.map((f) => f.tarih.slice(0, 7)))) if (ay <= gecenAy) ekle('BANKA_DOKUM_YOK', goster(`${ay}-01`).slice(3));
+  const kalan = (h) => canli.reduce((t, f) => t + net(f, h), 0);
+  if (kalan(HESAP.saticilar) > 0) ekle('BELGESIZ_ODEME', tl(kalan(HESAP.saticilar)));
+  if (kalan(HESAP.alicilar) < 0) ekle('FATURASIZ_TAHSILAT', tl(0 - kalan(HESAP.alicilar)));
 
   // ─── Anlaşmalar ───
   if (anlasmalar.length && !SOZLESME_METNI_GUNCEL) ekle('METIN_ESKI', 'Bütün anlaşmalar');

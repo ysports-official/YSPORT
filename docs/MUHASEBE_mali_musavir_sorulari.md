@@ -32,3 +32,5 @@ Ajan `denetimAjani.js` sabit kurallarla çalışır. Şunlar resmî kaynaktan do
 12. Geçen yılın faturasındaki KDV bu yıl indirilebilir mi, hangi şartla? (KDVK 29/3)
 13. Y SPORTS faturasını hangi gün keser? (VUK 231/5: hizmetten sonra en geç 7 gün; hizmetin tamamlandığı gün hangisi: imza mı, kampanya sonu mu?)
 14. Avukat (S2): Sponsorun sporcuya, kulübe, federasyona ve temsilciye ödeme süresi kaç gün? Sözleşmelerde sponsorun ödemesi için gün yazmıyor; ajan bu yüzden gecikme uyarısı veremiyor.
+15. Banka masrafı ve BSMV doğrudan gider (770), ödenen vergi/SGK 360, ortağın koyduğu/çektiği para 331 hesabına yazılıyor. Şirket türümüze uygun mu? (Şahıs işletmesinde 331 yerine başka hesap gerekebilir; SGK için 361 mi?)
+16. KDV'nin 360'a devri (ay sonu mahsup fişi) uygulamada YOK; ay kapatmayı kim, hangi fişle yapacak?

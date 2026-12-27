@@ -380,6 +380,29 @@ await dene('başkası adına fiş yazılamaz', false, () => setDoc(D('ad', 'deft
 await dene('geçmiş kayıt saati yazılamaz', false, () => setDoc(D('ad', 'defter/x'), fisi('ad', { at: new Date(0) })));
 await dene('bozuk tarih yazılamaz', false, () => setDoc(D('ad', 'defter/x'), fisi('ad', { tarih: '28.12.2026' })));
 
+// Banka dökümü
+const dkm = (uid, ek) => ({ bas: '2026-12-01', son: '2026-12-02', acilis: -5, kapanis: 0, satirlar: [{ tarih: '2026-12-01', no: '', kurus: 5, bakiye: 0, aciklama: '' }], giren: uid, at: serverTimestamp(), ...ek });
+const esl = (uid, ek) => ({ satir: 's|1', anahtar: 'banka_1', giren: uid, at: serverTimestamp(), ...ek });
+await dene('yönetici vergi ödemesi yazar', true, () => setDoc(D('ad', 'defter/v1'), fisi('ad', sat(['360', 5, 0], ['102', 0, 5]))));
+await dene('yönetici ortak hareketi yazar', true, () => setDoc(D('ad', 'defter/o1'), fisi('ad', sat(['102', 5, 0], ['331', 0, 5]))));
+await dene('yönetici döküm yükler', true, () => setDoc(D('ad', 'bankaDokumleri/d1'), dkm('ad')));
+await dene('döküm değiştirilemez', false, () => updateDoc(D('ad', 'bankaDokumleri/d1'), { kapanis: 1 }));
+await dene('satırsız döküm olmaz', false, () => setDoc(D('ad', 'bankaDokumleri/x'), dkm('ad', { satirlar: [] })));
+await dene('501 satırlık döküm olmaz', false, () => setDoc(D('ad', 'bankaDokumleri/x'), dkm('ad', { satirlar: Array(501).fill(1) })));
+await dene('ters tarihli döküm olmaz', false, () => setDoc(D('ad', 'bankaDokumleri/x'), dkm('ad', { son: '2026-11-01' })));
+await dene('ondalıklı bakiye olmaz', false, () => setDoc(D('ad', 'bankaDokumleri/x'), dkm('ad', { kapanis: 1.5 })));
+await dene('yönetici satır eşleştirir', true, () => setDoc(D('ad', 'bankaEslesme/e1'), esl('ad')));
+await dene('yönetici eşleşmeyi değiştirir', true, () => setDoc(D('ad', 'bankaEslesme/e1'), esl('ad', { anahtar: 'banka_1~2' })));
+await dene('eşleşmeye fazla alan yazılamaz', false, () => setDoc(D('ad', 'bankaEslesme/e2'), esl('ad', { kurus: 5 })));
+for (const u of ['z', 'kA', 'tS']) {
+  await dene(`${u} döküm okuyamaz`, false, () => getDoc(D(u, 'bankaDokumleri/d1')));
+  await dene(`${u} döküm yükleyemez`, false, () => setDoc(D(u, 'bankaDokumleri/x'), dkm(u)));
+  await dene(`${u} döküm silemez`, false, () => deleteDoc(D(u, 'bankaDokumleri/d1')));
+  await dene(`${u} eşleşme okuyamaz`, false, () => getDoc(D(u, 'bankaEslesme/e1')));
+  await dene(`${u} eşleşme yazamaz`, false, () => setDoc(D(u, 'bankaEslesme/x'), esl(u)));
+}
+await dene('yönetici yanlış dökümü siler', true, () => deleteDoc(D('ad', 'bankaDokumleri/d1')));
+
 // Ödeme takibi
 const anl = (uid, ek) => ({ sporcu: 'Ali', sponsor: 'M', federasyon: 'TFF', kulup: '', temsilci: '', brutKurus: 1000, imza: '2026-12-01', kucuk: false, veliOnay: '', giren: uid, at: serverTimestamp(), ...ek });
 const oly = (uid, ek) => ({ anlasmaId: 'an1', tur: 'bildirim', tarih: '2026-12-02', giren: uid, at: serverTimestamp(), ...ek });

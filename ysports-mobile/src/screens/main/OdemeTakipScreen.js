@@ -5,32 +5,15 @@
 import React, { useState } from 'react';
 import { ActivityIndicator, Alert, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { collection, doc, serverTimestamp, writeBatch } from 'firebase/firestore';
-import { auth, db } from '../../services/FirebaseConfig';
-import { hizmetFaturasi, iptalMi, kaydet, kurusOku, siradaki, tahsilat, tarihOku, tersKayit } from '../../services/muhasebe';
+import { collection, doc } from 'firebase/firestore';
+import { db } from '../../services/FirebaseConfig';
+import { hizmetFaturasi, iptalMi, kurusOku, tahsilat, tarihOku, tersKayit } from '../../services/muhasebe';
 import { ALICI_ADI, anlasmaDurumu, anlasmaOlustur, gecerliOlaylar, olayOlustur } from '../../services/odemeTakip';
 import { SOZLESME_METNI_GUNCEL } from '../../services/denetimAjani';
 import PanelBaslik from '../../components/PanelBaslik';
-import { Alan, Dugme, Satir, bugun, goster, st, tl, useMuhasebe } from '../../components/MuhasebeParca';
+import { Alan, Dugme, Satir, bugun, defterFisi, goster, olayRef, paketYaz, st, tl, useMuhasebe } from '../../components/MuhasebeParca';
 
 const ISLEM = { fatura: 'Y SPORTS faturası', bildirim: 'Bakanlık bildirimi', bitti: 'Kampanya bitişi', rapor: 'Yükümlülük raporu', fesih: 'Fesih' };
-
-/** yazilar: [[yol, veri]] — tek pakette, hepsi ya da hiçbiri. Hata metni döner. */
-async function paketYaz(yazilar) {
-  const p = writeBatch(db);
-  for (const [ref, v] of yazilar) p.set(ref, { ...v, giren: auth.currentUser?.uid, at: serverTimestamp() });
-  try { await p.commit(); return ''; } catch (e) {
-    return e.code === 'permission-denied' ? 'Kaydedilemedi. Yönetici izni yok ya da bu belge zaten kayıtlı.' : 'Kaydedilemedi. Bağlantını kontrol edip yeniden dene.';
-  }
-}
-const defterRef = (f) => doc(db, 'defter', encodeURIComponent(f.anahtar));
-const olayRef = () => doc(collection(db, 'anlasmaOlaylari'));
-function defterFisi(defter, f) {
-  const y = siradaki(defter, f);
-  if (defter.some((x) => x.anahtar === y.anahtar)) throw new Error('Bu belge numarası muhasebede zaten kayıtlı.');
-  kaydet(defter, y);
-  return [defterRef(y), y];
-}
 
 function useForm(ilk) {
   const [v, setV] = useState(ilk);

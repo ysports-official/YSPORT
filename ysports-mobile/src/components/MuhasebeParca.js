@@ -1,8 +1,9 @@
 /** Muhasebe ve Ödeme takibi ekranlarının ortak parçaları: veri okuma, tutar/tarih yazımı, satır ve alan. */
 import React, { useEffect, useState } from 'react';
 import { StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
-import { collection, onSnapshot } from 'firebase/firestore';
-import { db } from '../services/FirebaseConfig';
+import { collection, doc, onSnapshot, serverTimestamp, writeBatch } from 'firebase/firestore';
+import { auth, db } from '../services/FirebaseConfig';
+import { kaydet, siradaki } from '../services/muhasebe';
 import { renk } from '../theme';
 
 const iki = (n) => String(n).padStart(2, '0');
@@ -15,18 +16,35 @@ export const tl = (k) => {
 };
 
 // ponytail: koleksiyonların tamamı okunur (eksik okuma yanlış sonuç verir); binlerce kayıtta ay ay toplama geçilir.
-/** veri null: yükleniyor ya da okunamadı. Üçü de gelmeden hesap ve denetim yapılmaz. */
+/** veri null: yükleniyor ya da okunamadı. Hepsi gelmeden hesap ve denetim yapılmaz. */
+const KOLEKSIYON = ['defter', 'anlasmalar', 'anlasmaOlaylari', 'bankaDokumleri', 'bankaEslesme'];
 export function useMuhasebe() {
   const [v, setV] = useState({});
   const [hata, setHata] = useState(false);
   useEffect(() => {
-    const dinle = ['defter', 'anlasmalar', 'anlasmaOlaylari'].map((ad) => onSnapshot(collection(db, ad), (s) => {
+    const dinle = KOLEKSIYON.map((ad) => onSnapshot(collection(db, ad), (s) => {
       setV((o) => ({ ...o, [ad]: s.docs.map((d) => { const x = d.data(); return { ...x, id: d.id, giris: gunYaz(x.at?.toDate?.() || new Date()) }; }) }));
     }, () => setHata(true)));
     return () => dinle.forEach((f) => f());
   }, []);
-  const hazir = !hata && v.defter && v.anlasmalar && v.anlasmaOlaylari;
-  return { hata, veri: hazir ? { defter: v.defter, anlasmalar: v.anlasmalar, olaylar: v.anlasmaOlaylari } : null };
+  const hazir = !hata && KOLEKSIYON.every((k) => v[k]);
+  return { hata, veri: hazir ? { defter: v.defter, anlasmalar: v.anlasmalar, olaylar: v.anlasmaOlaylari, dokumler: v.bankaDokumleri, eslesmeler: v.bankaEslesme } : null };
+}
+
+/** yazilar: [[yol, veri]] — tek pakette, hepsi ya da hiçbiri. Hata metni döner. */
+export async function paketYaz(yazilar) {
+  const p = writeBatch(db);
+  for (const [ref, v] of yazilar) p.set(ref, { ...v, giren: auth.currentUser?.uid, at: serverTimestamp() });
+  try { await p.commit(); return ''; } catch (e) {
+    return e.code === 'permission-denied' ? 'Kaydedilemedi. Yönetici izni yok ya da bu belge zaten kayıtlı.' : 'Kaydedilemedi. Bağlantını kontrol edip yeniden dene.';
+  }
+}
+export const olayRef = () => doc(collection(db, 'anlasmaOlaylari'));
+export function defterFisi(defter, f) {
+  const y = siradaki(defter, f);
+  if (defter.some((x) => x.anahtar === y.anahtar)) throw new Error('Bu belge numarası muhasebede zaten kayıtlı.');
+  kaydet(defter, y);
+  return [doc(db, 'defter', encodeURIComponent(y.anahtar)), y];
 }
 
 export const Alan = ({ ad, ...p }) => (

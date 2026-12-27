@@ -2,7 +2,7 @@
  * DENETÇİ AJANIN EĞİTİM VAKALARI. Yeni bir hata türü yaşanınca ya da mali müşavir bir durum söyleyince
  * buraya bir vaka ekle: girdi + ajanın bulması gereken kodlar. Testler hepsini her seferinde dener.
  */
-import { giderBelgesi, hizmetFaturasi, tahsilat, tersKayit } from './muhasebe.js';
+import { bankaMasrafi, giderBelgesi, giderOdemesi, hizmetFaturasi, tahsilat, tersKayit } from './muhasebe.js';
 
 const G = (belgeNo, matrah = 10000, ek = {}) => ({ ...giderBelgesi({ satici: 'Sunucu', belgeNo, tarih: '2026-12-10', matrah, kdvKurus: matrah / 5, ...ek }), giris: ek.giris || '2026-12-10' });
 const F = (belgeNo, matrah = 100000, kdvKurus = matrah / 5, tarih = '2026-12-05') => ({ ...hizmetFaturasi({ alici: 'Marka', belgeNo, tarih, matrah, kdvKurus }), giris: tarih });
@@ -11,6 +11,9 @@ const A = (ek) => ({ id: 'a1', sporcu: 'Ali', sponsor: 'Marka', federasyon: 'TFF
 const O = (id, tur, tarih, ek) => ({ id, anlasmaId: 'a1', tur, tarih, ...ek });
 const bildirim = O('b', 'bildirim', '2026-12-03'), fatura = O('f', 'fatura', '2026-12-05', { belgeNo: 'YS1', kurus: 100000, kdvKurus: 20000 });
 const ode = (id, alici, kurus, ek) => O(id, 'odeme', '2026-12-08', { alici, belgeNo: id, kurus, kesintiKurus: 0, kdvKurus: 0, ...ek });
+// Banka dökümü: [gün, no, kuruş]...; bakiye açılıştan yürür.
+const D = (acilis, ...l) => { let b = acilis; const satirlar = l.map(([tarih, no, kurus]) => ({ tarih, no, kurus, bakiye: (b += kurus), aciklama: '' })); return { bas: l[0][0], son: l[l.length - 1][0], acilis, kapanis: b, satirlar }; };
+const P = (bankaNo, kurus, tarih = '2026-12-11', f = giderOdemesi) => ({ ...f({ bankaNo, tarih, kurus }), giris: tarih });
 const E = 'METIN_ESKI';   // sözleşme metinleri güncellenene kadar her anlaşmada çıkar
 
 export const VAKALAR = [
@@ -30,7 +33,7 @@ export const VAKALAR = [
   { ad: 'geçen yılın gideri', bugun: '2027-01-29', defter: [G('1', 10000, { tarih: '2026-12-30', giris: '2027-01-29' })], beklenen: ['YIL_ASIMI'] },
   { ad: 'KDV beyan ayı', bugun: '2027-01-05', defter: [G('1')], beklenen: ['KDV_BEYANI'] },
   { ad: 'düzgün anlaşma', anlasmalar: [A()], olaylar: [bildirim, fatura], defter: [F('YS1')], beklenen: [E] },
-  { ad: 'tamamı ödenmiş anlaşma', anlasmalar: [A()], olaylar: [bildirim, fatura, ode('d1', 'platform', 120000, { kdvKurus: 20000 }), ode('d2', 'sporcu', 722500, { kesintiKurus: 127500 }), ode('d3', 'federasyon', 50000)], defter: [F('YS1'), T('d1', 120000)], bugun: '2027-01-30', beklenen: [E] },
+  { ad: 'tamamı ödenmiş anlaşma', anlasmalar: [A()], olaylar: [bildirim, fatura, ode('d1', 'platform', 120000, { kdvKurus: 20000 }), ode('d2', 'sporcu', 722500, { kesintiKurus: 127500 }), ode('d3', 'federasyon', 50000)], defter: [F('YS1'), T('d1', 120000)], bugun: '2027-01-30', beklenen: [E, 'BANKA_DOKUM_YOK'] },
   { ad: 'bakanlık bildirimi gecikmiş', anlasmalar: [A()], bugun: '2026-12-12', beklenen: [E, 'GECIKEN_IS'] },
   { ad: 'bakanlık bildirimi yaklaşıyor', anlasmalar: [A()], bugun: '2026-12-09', beklenen: [E, 'YAKLASAN_IS'] },
   { ad: 'yükümlülük raporu gecikmiş', anlasmalar: [A()], olaylar: [bildirim, O('x', 'bitti', '2026-12-04')], beklenen: [E, 'GECIKEN_IS'] },
@@ -46,4 +49,14 @@ export const VAKALAR = [
   { ad: 'veli onayı imzadan sonra', anlasmalar: [A({ kucuk: true, veliOnay: '2026-12-02' })], olaylar: [bildirim], beklenen: [E, 'VELI_ONAYI'] },
   { ad: 'yaşı bilinmeyen çocuk sayılır', anlasmalar: [A({ kucuk: undefined })], olaylar: [bildirim], beklenen: [E, 'VELI_ONAYI'] },
   { ad: 'fesihte açık pay', anlasmalar: [A()], olaylar: [O('x', 'fesih', '2026-12-09')], bugun: '2027-01-30', beklenen: [E, 'FESIH_ACIK'] },
+  { ad: 'bankada kaydedilmemiş hareket', defter: [G('1'), P('B1', 12000), P('B2', 500, '2026-12-11', bankaMasrafi)], dokumler: [D(0, ['2026-12-01', 'B0', 0 - 700], ['2026-12-11', 'B1', -12000], ['2026-12-11', 'B2', -500])], eslesmeler: [], beklenen: ['BANKA_DEFTERDE_YOK'] },
+  { ad: 'banka tam tutuyor', defter: [G('1'), P('B1', 12000)], dokumler: [D(50000, ['2026-12-11', 'B1', -12000])], beklenen: [] },
+  { ad: 'üst üste binen dökümler iki kez sayılmaz', defter: [G('1'), P('B1', 12000)], dokumler: [D(50000, ['2026-12-11', 'B1', -12000]), D(50000, ['2026-12-11', 'B1', -12000])], beklenen: [] },
+  { ad: 'elle bağlanan satır', defter: [G('1'), P('X9', 12000)], dokumler: [D(50000, ['2026-12-11', 'B1', -12000])], eslesmeler: [{ satir: '2026-12-11|-12000|38000|B1|1', anahtar: 'banka_X9' }], beklenen: [] },
+  { ad: 'bankada olmayan ödeme', defter: [G('1'), P('B1', 12000)], dokumler: [D(50000, ['2026-12-10', 'B8', -1], ['2026-12-12', 'B9', 1])], beklenen: ['BANKADA_YOK', 'BANKA_DEFTERDE_YOK'] },
+  { ad: 'tutar bankadan farklı', defter: [G('1'), P('B1', 11000)], dokumler: [D(50000, ['2026-12-11', 'B1', -12000])], beklenen: ['BANKA_TUTAR'] },
+  { ad: 'iki döküm arası eksik', defter: [G('1'), P('B1', 6000), P('B2', 6000, '2026-12-14')], dokumler: [D(50000, ['2026-12-11', 'B1', -6000]), D(43000, ['2026-12-14', 'B2', -6000])], beklenen: ['BANKA_BOSLUK'] },
+  { ad: 'geçen ayın dökümü yüklenmemiş', defter: [G('1', 10000, { tarih: '2026-10-10', giris: '2026-10-10' }), P('B1', 12000, '2026-10-11')], beklenen: ['BANKA_DOKUM_YOK'] },
+  { ad: 'faturasız gider ödemesi', defter: [P('B1', 12000)], beklenen: ['BELGESIZ_ODEME'] },
+  { ad: 'faturasız tahsilat', defter: [T('B1', 12000)], beklenen: ['FATURASIZ_TAHSILAT'] },
 ];

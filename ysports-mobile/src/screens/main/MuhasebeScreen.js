@@ -9,6 +9,7 @@ import { doc, serverTimestamp, setDoc } from 'firebase/firestore';
 import { auth, db } from '../../services/FirebaseConfig';
 import { HESAP, ayOzeti, devredenKdv, giderBelgesi, hizmetFaturasi, iptalMi, kaydet, kurusOku, siradaki, tarihOku, tersKayit } from '../../services/muhasebe';
 import { gecerliOlaylar } from '../../services/odemeTakip';
+import { bankaDurumu } from '../../services/banka';
 import { denetle } from '../../services/denetimAjani';
 import PanelBaslik from '../../components/PanelBaslik';
 import { Alan, Satir, bugun, goster, st, tl, useMuhasebe } from '../../components/MuhasebeParca';
@@ -112,6 +113,7 @@ export default function MuhasebeScreen({ navigation }) {
   if (defter && !okunamadi) {
     try { o = ayOzeti(defter, ay, { banka: [], devredenKdv: devredenKdv(defter, ay) }); } catch (e) { hesapHatasi = e.message; }
   }
+  const bk = o && bankaDurumu(veri);
   const canliOlay = (veri?.anlasmalar || []).flatMap((x) => gecerliOlaylar(veri.olaylar, x.id));
   const bagli = (f) => canliOlay.some((x) => x.belgeNo === f.belgeNo && f.anahtar.startsWith(x.tur === 'fatura' ? 'fatura_' : x.alici === 'platform' ? 'banka_' : '\n'));
   const kayitlar = (defter || []).filter((f) => f.tarih.startsWith(ay)).sort((a, b) => b.tarih.localeCompare(a.tarih));
@@ -135,12 +137,21 @@ export default function MuhasebeScreen({ navigation }) {
             <Satir ad={o.vergiOncesiSonuc < 0 ? 'Vergi öncesi zarar' : 'Vergi öncesi kâr'} deger={tl(Math.abs(o.vergiOncesiSonuc))} kalin />
             <Satir ad="Ödenecek KDV" deger={tl(o.odenecekKdv)} />
             <Satir ad="Sonraki aya devreden KDV" deger={tl(o.sonrakiAyaDevredenKdv)} />
-            <Text style={st.solgun}>Ön özettir, beyanname değildir. Banka dökümüyle karşılaştırılmadı; mali müşavirin onaylamalı.</Text>
+            <Text style={st.solgun}>Ön özettir, beyanname değildir. Mali müşavirin onaylamalı.</Text>
           </View>
         )}
         {o && !form && <Denetci bulgular={denetle({ ...veri, bugun: bugun() })} />}
         {o && !form && (
           <TouchableOpacity style={[st.kart, st.satir]} onPress={() => navigation.navigate('OdemeTakip')}><Text style={st.metin}>Ödeme takibi: anlaşmalar, paylar, süreler</Text><Text style={st.metin}>›</Text></TouchableOpacity>
+        )}
+        {o && !form && (
+          <TouchableOpacity style={[st.kart, st.satir]} onPress={() => navigation.navigate('Banka')}>
+            <View style={{ flex: 1, gap: 4 }}>
+              <Text style={st.metin}>Banka karşılaştırması</Text>
+              <Text style={bk.eslesmeyen.length ? st.uyari : st.solgun}>{!bk.son ? 'Henüz döküm yüklenmedi' : `${goster(bk.son)} tarihine kadar · ${bk.eslesmeyen.length ? `${bk.eslesmeyen.length} hareket bekliyor` : 'hepsi eşleşti'}`}</Text>
+            </View>
+            <Text style={st.metin}>›</Text>
+          </TouchableOpacity>
         )}
         {o && (form ? <Form key={form} tur={form} yaz={yaz} kapat={(a) => { setForm(null); if (a) setAy(a); }} /> : (
           <View style={st.sira}>

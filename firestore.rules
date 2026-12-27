@@ -644,7 +644,7 @@ service cloud.firestore {
     // hata ters kayıtla düzelir. Her fişte 2-3 satır vardır ve borç = alacak olmalıdır.
     function defterSatiri(s) {
       return s.keys().hasOnly(['hesap', 'borc', 'alacak']) && s.keys().hasAll(['hesap', 'borc', 'alacak'])
-        && s.hesap in ['102', '120', '191', '320', '391', '600', '770']
+        && s.hesap in ['102', '120', '191', '320', '331', '360', '391', '600', '770']
         && s.borc is int && s.borc >= 0 && s.borc <= 200000000000
         && s.alacak is int && s.alacak >= 0 && s.alacak <= 200000000000;
     }
@@ -668,6 +668,25 @@ service cloud.firestore {
                            && request.resource.data.satirlar[0].borc + request.resource.data.satirlar[1].borc + request.resource.data.satirlar[2].borc
                               == request.resource.data.satirlar[0].alacak + request.resource.data.satirlar[1].alacak + request.resource.data.satirlar[2].alacak));
       allow update, delete: if false;
+    }
+
+    // Banka dökümü: bankadaki aslının kopyasıdır; değiştirilemez, yanlış dosya silinip yeniden yüklenir.
+    match /bankaDokumleri/{id} {
+      allow read, delete: if isAdmin();
+      allow create: if isAdmin() && takipDamgasi()
+                    && request.resource.data.keys().hasOnly(['bas', 'son', 'acilis', 'kapanis', 'satirlar', 'giren', 'at'])
+                    && gunMetni(request.resource.data.bas) && gunMetni(request.resource.data.son) && request.resource.data.bas <= request.resource.data.son
+                    && request.resource.data.acilis is int && request.resource.data.kapanis is int
+                    && request.resource.data.satirlar is list && request.resource.data.satirlar.size() > 0 && request.resource.data.satirlar.size() <= 500;
+      allow update: if false;
+    }
+    // Hangi banka satırı hangi defter kaydı: yalnız işaret, para bilgisi değil.
+    match /bankaEslesme/{id} {
+      allow read, delete: if isAdmin();
+      allow create, update: if isAdmin() && takipDamgasi()
+                    && request.resource.data.keys().hasOnly(['satir', 'anahtar', 'giren', 'at'])
+                    && request.resource.data.satir is string && request.resource.data.satir.size() > 0 && request.resource.data.satir.size() <= 200
+                    && request.resource.data.anahtar is string && request.resource.data.anahtar.size() > 0 && request.resource.data.anahtar.size() <= 200;
     }
 
     // Ödeme takibi: anlaşma ve olayları. Yalnız yönetici okur ve ekler; düzeltme "iptal" olayıyla olur.

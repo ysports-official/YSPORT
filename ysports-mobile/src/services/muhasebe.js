@@ -46,7 +46,7 @@ export function odemePlani({ brutKurus, alicilar, tarih, ayar }) {
 }
 
 /* ─── DEFTER ─── Yalnız Y SPORTS'un kendi parası. Satır silinmez, değişmez; hata ters kayıtla düzelir. */
-export const HESAP = Object.freeze({ banka: '102', alicilar: '120', indirilecekKdv: '191', saticilar: '320', hesaplananKdv: '391', gelir: '600', gider: '770' });
+export const HESAP = Object.freeze({ banka: '102', alicilar: '120', indirilecekKdv: '191', saticilar: '320', ortak: '331', vergi: '360', hesaplananKdv: '391', gelir: '600', gider: '770' });
 const B = (hesap, borc) => ({ hesap, borc, alacak: 0 });
 const A = (hesap, alacak) => ({ hesap, borc: 0, alacak });
 
@@ -76,6 +76,13 @@ export const giderBelgesi = ({ satici, belgeNo, tarih, matrah, kdvKurus }) => {
 };
 export const tahsilat = ({ bankaNo, tarih, kurus }) => fis(`banka_${bankaNo}`, tarih, bankaNo, 'Sponsordan tahsilat', [B(HESAP.banka, tutar(kurus, 'Tahsilat')), A(HESAP.alicilar, kurus)]);
 export const giderOdemesi = ({ bankaNo, tarih, kurus }) => fis(`banka_${bankaNo}`, tarih, bankaNo, 'Gider ödemesi', [B(HESAP.saticilar, tutar(kurus, 'Ödeme')), A(HESAP.banka, kurus)]);
+/** Banka kendi kestiği masraf: ayrı faturası yoktur, dekont belgedir. */
+export const bankaMasrafi = ({ bankaNo, tarih, kurus }) => fis(`banka_${bankaNo}`, tarih, bankaNo, 'Banka masrafı', [B(HESAP.gider, tutar(kurus, 'Masraf')), A(HESAP.banka, kurus)]);
+/** Gider SAYILMAZ: ödenen vergi, tahakkuk etmiş borcu kapatır. */
+export const vergiOdemesi = ({ bankaNo, tarih, kurus }) => fis(`banka_${bankaNo}`, tarih, bankaNo, 'Vergi veya SGK ödemesi', [B(HESAP.vergi, tutar(kurus, 'Ödeme')), A(HESAP.banka, kurus)]);
+/** Gelir ya da gider SAYILMAZ: ortağın koyduğu/çektiği para. */
+export const ortakHareketi = ({ bankaNo, tarih, kurus, giris }) => fis(`banka_${bankaNo}`, tarih, bankaNo, giris ? 'Ortaktan gelen para' : 'Ortağa giden para',
+  giris ? [B(HESAP.banka, tutar(kurus, 'Tutar')), A(HESAP.ortak, kurus)] : [B(HESAP.ortak, tutar(kurus, 'Tutar')), A(HESAP.banka, kurus)]);
 export const tersKayit = (f, { belgeNo, tarih }) => {
   if (f.anahtar.startsWith('ters_')) dur('Ters kaydın tersi alınmaz');
   if (tarih < f.tarih) dur('Ters kayıt asıl kayıttan önce olamaz');
