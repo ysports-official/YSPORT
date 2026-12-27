@@ -143,6 +143,8 @@ export function bankaDurumu({ defter = [], dokumler = [], eslesmeler = [] }) {
     if (on && d.bas > on.son && d.acilis !== on.kapanis) bosluk.push([on.son, d.bas]);
     if (!on || d.son >= on.son) on = d;
   }
+  // Aynı günün ortasında eksik kalan hareket de yakalanır.
+  satirlar.forEach((s, i) => { const o = satirlar[i - 1]; if (o && o.bakiye + s.kurus !== s.bakiye && !bosluk.some(([x, y]) => x === o.tarih && y === s.tarih)) bosluk.push([o.tarih, s.tarih]); });
   return {
     satirlar, eslesmeyen: satirlar.filter((s) => !s.fis), tutarFarkli, bosluk, son: on?.son || null,
     bankadaYok: [...acik.values()].filter((f) => kapsar(f.tarih)),
@@ -173,6 +175,28 @@ export function turler(s, { defter, anlasmalar, olaylar }, bugun) {
   const giderVar = defter.some((f) => f.anahtar.startsWith('gider_') && !iptalMi(defter, f) && f.satirlar.some((x) => x.hesap === HESAP.saticilar && x.alacak === 0 - s.kurus));
   const ilk = giderVar ? 'gider' : /\b(vergi|gib|sgk|vergi dairesi)\b/.test(m) ? 'vergi' : /masraf|ucret|komisyon|bsmv/.test(m) ? 'masraf' : null;
   return [ilk, ...l.filter((x) => x !== ilk)];
+}
+
+/**
+ * Kullanıcıya sormadan kaydedilebilecek KESİN hareketler; şüphe varsa listeye girmez. Fiş iptal edilirse yeniden önerilmez.
+ *  anlasma: faturası kesilmiş, tutarı kuruşuna tutan TEK anlaşma, TEK hareket
+ *  gider: açıklamada satıcının adı geçiyor ve aynı tutarda gider belgesi var · masraf: bankanın kendi kesintisi, en çok 1.000 TL
+ */
+export function otomatikler(veri, bugun) {
+  const { defter, anlasmalar, olaylar, eslesmeler, kapanislar } = veri, d = bankaDurumu(veri);
+  const canli = defter.filter((f) => f.anahtar.startsWith('gider_') && !iptalMi(defter, f));
+  return d.eslesmeyen.flatMap((s) => {
+    const ay = s.tarih.slice(0, 7);
+    if (s.farkli || eslesmeler.some((e) => e.satir === s.id) || kapanislar.some((k) => k.durum === 'kapali' && k.ay >= ay) || adaylar(d, s).length) return [];
+    if (s.kurus > 0) {
+      const a = anlasmaAdaylari(s, anlasmalar, olaylar, bugun);
+      return a.length === 1 && d.eslesmeyen.filter((x) => x.kurus === s.kurus).length === 1 ? [{ s, tur: 'anlasma', aday: a[0] }] : [];
+    }
+    const m = ` ${sade(s.aciklama)} `, ayni = canli.filter((f) => f.satirlar.some((x) => x.hesap === HESAP.saticilar && x.alacak === 0 - s.kurus));
+    const adi = (f) => sade(f.aciklama.replace(/^Gider: /, '')).split(' ').filter((x) => x.length > 2).slice(0, 2);
+    if (ayni.some((f) => adi(f).length && adi(f).every((x) => m.includes(` ${x} `)))) return [{ s, tur: 'gider' }];
+    return !ayni.length && s.kurus >= -100000 && / (bsmv|hesap isletim|masraf|masrafi|(havale|eft|fast|islem) ucreti) /.test(m) ? [{ s, tur: 'masraf' }] : [];
+  });
 }
 
 /** Banka satırından defter fişi. Dekont no yoksa ya da başka kayıtta kullanıldıysa satırdan benzersiz no üretilir. */

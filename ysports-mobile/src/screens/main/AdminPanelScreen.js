@@ -12,6 +12,7 @@ import {
 } from 'firebase/firestore';
 import { auth, db } from '../../services/FirebaseConfig';
 import { yatirimBekleyenler, yatirimGeldi } from '../../services/SponsorlukService';
+import DepartmanDugmeleri from '../../components/DepartmanDugmeleri';
 import { gezginAcikMi } from './PanelGezginiScreen';
 
 /**
@@ -153,9 +154,7 @@ export default function AdminPanelScreen({ navigation }) {
         <TouchableOpacity style={s.gezginBtn} onPress={() => navigation.navigate('DestekYanit')}>
           <Text style={s.gezginText}><I name="help-circle-outline" size={14} color={renk.metinIkinci} /> Destek soruları — oku, cevapla</Text>
         </TouchableOpacity>
-        <TouchableOpacity style={s.gezginBtn} onPress={() => navigation.navigate('Muhasebe')}>
-          <Text style={s.gezginText}><I name="calculator-variant-outline" size={14} color={renk.metinIkinci} /> Muhasebe — gider, fatura, ay özeti</Text>
-        </TouchableOpacity>
+        <DepartmanDugmeleri navigation={navigation} stil={s.gezginBtn} yaziStil={s.gezginText} />
         <TouchableOpacity style={s.gezginBtn} onPress={() => navigation.navigate('AjanOnay')}>
           <Text style={s.gezginText}><I name="robot-outline" size={14} color={renk.metinIkinci} /> Ajan önerileri — onayla / reddet</Text>
         </TouchableOpacity>

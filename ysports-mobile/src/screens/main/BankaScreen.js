@@ -2,18 +2,46 @@
  * BANKA KARŞILAŞTIRMASI (yönetici) — dökümü okur, defterle eşleştirir. Hesap: services/banka.js.
  * Bankaya bağlanmaz, para göndermez. Döküm bakiye sağlamasını geçmezse hiç kaydedilmez.
  */
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Alert, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { File } from 'expo-file-system';
 import { collection, deleteDoc, doc } from 'firebase/firestore';
 import { db } from '../../services/FirebaseConfig';
-import { TUR_ADI, adaylar, anlasmaAdaylari, bankaDurumu, dokumOku, metneCevir, satirFisi, turler } from '../../services/banka';
+import { TUR_ADI, adaylar, anlasmaAdaylari, bankaDurumu, dokumOku, metneCevir, otomatikler, satirFisi, turler } from '../../services/banka';
 import { olayOlustur } from '../../services/odemeTakip';
 import PanelBaslik from '../../components/PanelBaslik';
 import { Dugme, Satir, bugun, defterFisi, goster, olayRef, paketYaz, st, tl, useMuhasebe } from '../../components/MuhasebeParca';
 
 const eslesmeYaz = (s, anahtar) => [doc(db, 'bankaEslesme', encodeURIComponent(s.id)), { satir: s.id, anahtar }];
+
+/** Bir banka satırının yazılacak kayıtları: defter fişi, işaret ve anlaşmaysa ödeme olayı (hepsi ya da hiçbiri). */
+function satirKaydi(veri, s, tur, aday) {
+  const f = defterFisi(veri, satirFisi(s, tur, veri.defter)), y = [f, eslesmeYaz(s, f[1].anahtar)];
+  if (aday) y.push([olayRef(), olayOlustur(aday.a, veri.olaylar, { tur: 'odeme', alici: 'platform', tarih: s.tarih, belgeNo: f[1].belgeNo, kurus: s.kurus, kesintiKurus: 0, kdvKurus: aday.kdvKurus }, bugun())]);
+  return y;
+}
+
+/** Kesin hareketleri sırayla kaydeder; her kayıttan sonra yeni veriyle yeniden bakar. Başarısız olan kullanıcıya kalır. */
+function useOtomatik(veri) {
+  const denenen = useRef(new Set()), mesgul = useRef(false);
+  const [sayi, setSayi] = useState(0);
+  useEffect(() => {
+    if (!veri || mesgul.current) return;
+    const o = otomatikler(veri, bugun()).find((x) => !denenen.current.has(x.s.id));
+    if (!o) return;
+    denenen.current.add(o.s.id);
+    mesgul.current = true;
+    (async () => {
+      let h;
+      try { h = await paketYaz(satirKaydi(veri, o.s, o.tur, o.aday)); } catch (e) { h = e.message; }
+      mesgul.current = false;
+      setSayi((n) => n + (h ? 0 : 1));
+      if (h) console.warn('otomatik banka kaydı:', h);
+    })();
+  }, [veri, sayi]);
+  return sayi;
+}
 
 function Yukle({ veri, kapat }) {
   const [metin, setMetin] = useState('');
@@ -74,15 +102,8 @@ function Hareket({ s, durum, veri }) {
     setMesgul(false);
     if (h) setHata(h);
   };
-  const kaydet = (tur) => calis(() => {
-    const f = defterFisi(veri, satirFisi(s, tur, veri.defter));
-    return [f, eslesmeYaz(s, f[1].anahtar)];
-  });
-  const anlasmaKaydet = ({ a, kdvKurus }) => calis(() => {
-    const f = defterFisi(veri, satirFisi(s, 'anlasma', veri.defter));
-    const o = olayOlustur(a, veri.olaylar, { tur: 'odeme', alici: 'platform', tarih: s.tarih, belgeNo: f[1].belgeNo, kurus: s.kurus, kesintiKurus: 0, kdvKurus }, bugun());
-    return [f, [olayRef(), o], eslesmeYaz(s, f[1].anahtar)];
-  });
+  const kaydet = (tur) => calis(() => satirKaydi(veri, s, tur));
+  const anlasmaKaydet = (aday) => calis(() => satirKaydi(veri, s, 'anlasma', aday));
   const [ilk, ...diger] = turler(s, veri, bugun());
   return (
     <View style={st.kart}>
@@ -109,6 +130,7 @@ function Hareket({ s, durum, veri }) {
 export default function BankaScreen({ navigation }) {
   const { veri, hata } = useMuhasebe();
   const [yukle, setYukle] = useState(false);
+  const otomatik = useOtomatik(veri);
   const d = veri && bankaDurumu(veri);
   const kilitli = (x) => veri.kapanislar.some((k) => k.durum === 'kapali' && k.ay >= x.bas.slice(0, 7));
   const sil = (x) => Alert.alert('Döküm silinsin mi?', `${goster(x.bas)} – ${goster(x.son)}\n\nMuhasebe kayıtları silinmez. Dökümü bankadan yeniden yükleyebilirsin.`, [
@@ -128,7 +150,8 @@ export default function BankaScreen({ navigation }) {
             {!!d.son && (
               <View style={st.kart}>
                 <Satir ad="Eşleşen hareket" deger={`${d.satirlar.length - d.eslesmeyen.length} / ${d.satirlar.length}`} kalin />
-                {d.bosluk.map(([x, y]) => <Text key={x} style={st.uyari}>{goster(x)} ile {goster(y)} arasında eksik hareket var. Bu tarihleri kapsayan dökümü yükle.</Text>)}
+                <Text style={st.solgun}>{otomatik ? `${otomatik} kesin hareket otomatik kaydedildi. ` : 'Kesin olan hareketler otomatik kaydedilir. '}Yanlışsa Muhasebe ya da Ödeme takibinden iptal et.</Text>
+                {d.bosluk.map(([x, y]) => <Text key={x + y} style={st.uyari}>{goster(x)} ile {goster(y)} arasında eksik hareket var. Bu tarihleri kapsayan dökümü yükle.</Text>)}
                 {d.bankadaYok.map((f) => <Text key={f.anahtar} style={st.uyari}>Defterde var, bankada yok: {f.aciklama} · No {f.belgeNo} · {goster(f.tarih)}</Text>)}
               </View>
             )}

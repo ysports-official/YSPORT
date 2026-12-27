@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { adaylar, anlasmaAdaylari, bankaDurumu, dokumOku, metneCevir, satirFisi, satirlariBirlestir, turler } from './banka.js';
+import { adaylar, anlasmaAdaylari, bankaDurumu, dokumOku, metneCevir, otomatikler, satirFisi, satirlariBirlestir, turler } from './banka.js';
 import { HESAP, ayOzeti, giderBelgesi, giderOdemesi, tersKayit } from './muhasebe.js';
 
 const B = '2026-12-28';
@@ -69,4 +69,20 @@ test('elle bağlama yalnız aynı tutar ve yakın tarih için', () => {
   const p = (bankaNo, kurus, tarih) => giderOdemesi({ bankaNo, kurus, tarih });
   const u = bankaDurumu({ defter: [p('Z1', 1250, '2026-12-04'), p('Z2', 1250, '2026-12-20'), p('Z3', 1251, '2026-12-04')], dokumler: [d] });
   assert.deepEqual(adaylar(u, u.satirlar[1]).map((f) => f.belgeNo), ['Z1']);
+});
+
+test('yalnız kesin hareket otomatik kaydedilir', () => {
+  const dok = (...l) => { let b = 1000000; const satirlar = l.map(([aciklama, kurus, no = '']) => ({ tarih: '2026-12-10', no, kurus, aciklama, bakiye: (b += kurus) })); return { bas: '2026-12-10', son: '2026-12-10', acilis: 1000000, kapanis: b, satirlar }; };
+  const g = giderBelgesi({ satici: 'Türk Telekom A.Ş.', belgeNo: '1', tarih: '2026-12-01', matrah: 10000, kdvKurus: 2000 });
+  const a = (id) => ({ id, sporcu: 'Ali', sponsor: 'M', federasyon: 'F', kulup: '', temsilci: '', brutKurus: 1000000, imza: '2026-12-01', kucuk: false });
+  const f = (id) => ({ id: `f${id}`, anlasmaId: id, tur: 'fatura', tarih: '2026-12-02', belgeNo: `Y${id}`, kurus: 100000, kdvKurus: 20000 });
+  const o = (dokum, ek) => otomatikler({ defter: [g], anlasmalar: [a('1')], olaylar: [f('1')], eslesmeler: [], kapanislar: [], dokumler: [dokum], ...ek }, B).map((x) => x.tur);
+  assert.deepEqual(o(dok(['TÜRK TELEKOM FATURA', -12000], ['EFT ÜCRETİ', -1250], ['MARKA', 120000])), ['gider', 'masraf', 'anlasma']);
+  // Şüpheliler kullanıcıya kalır
+  assert.deepEqual(o(dok(['TÜRK HAVA YOLLARI', -12000], ['KOMİSYON ALİ', -5000], ['VERGİ DAİRESİ', -900], ['MASRAF', -100001], ['MARKA', 119999])), []);
+  assert.deepEqual(o(dok(['M', 120000], ['M', 120000])), [], 'aynı tutar iki kez');
+  assert.deepEqual(o(dok(['M', 120000]), { anlasmalar: [a('1'), a('2')], olaylar: [f('1'), f('2')] }), [], 'iki anlaşma uyuyor');
+  const d = dok(['EFT ÜCRETİ', -1250]), id = satirlariBirlestir([d])[0].id;
+  assert.deepEqual(o(d, { eslesmeler: [{ satir: id, anahtar: 'banka_x' }] }), [], 'iptal edilmiş kayıt yeniden yazılmaz');
+  assert.deepEqual(o(d, { kapanislar: [{ ay: '2026-12', durum: 'kapali' }] }), [], 'kapalı ay');
 });

@@ -10,12 +10,13 @@ import { renk } from '../../theme';
 import Ikon from '../../theme/Ikon';
 
 const PAY_ADI = { sporcu: 'Sporcu', platform: 'Y SPORTS', kulup: 'Kulüp', federasyon: 'Federasyon', temsilci: 'İl temsilcisi' };
-const AJAN = { kayit: 'Kayıt', temsilci: 'Temsilci', destek: 'Destek', sponsor: 'Sponsor eşleştirme', muhasebe: 'Muhasebe raporu', denetim: 'Muhasebe denetçisi' };
+const AJAN = { kayit: 'Kayıt', temsilci: 'Temsilci', destek: 'Destek', sponsor: 'Sponsor eşleştirme', muhasebe: 'Muhasebe raporu', denetim: 'Muhasebe denetçisi', hukuk: 'Hukuk denetçisi' };
 const NE_OLUR = {
   temsilci: 'Onaylarsan görevler temsilcinin ekranına düşer.',
   destek: 'Onaylarsan cevap soruyu soran kişiye gider. Aşağıya yazarsan taslağın yerine senin cevabın gider.',
   kayit: 'Onay yalnız "taslak uygun" demektir; mesajı sen gönderirsin.',
   sponsor: 'Onay yalnız "taslak uygun" demektir; teklifi sen gönderirsin. Tutar ve koşul senin kararın.',
+  hukuk: 'Yalnız uyarı; ayrıntısı Hukuk ekranında.',
   denetim: 'Yalnız uyarı; düzeltmeyi Muhasebe ekranından sen yaparsın.',
   muhasebe: 'Yalnız rapor; para hareketi yok. Paylar belirlenen orana göre, vergi hariç.',
 };

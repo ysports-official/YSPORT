@@ -1,0 +1,23 @@
+/**
+ * AVUKATA VE MALİ MÜŞAVİRE AÇIK SORULAR — uygulamadaki tek liste (ayrıntı: docs/MUHASEBE_mali_musavir_sorulari.md).
+ * kimlik DEĞİŞMEZ: verilen cevaplar ona bağlıdır. Soru değişirse yeni kimlikle ekle.
+ * once: gerçek anlaşma imzalanmadan cevabı gereken soru.
+ */
+export const SORULAR = [
+  { id: 'a1', kime: 'avukat', once: true, soru: 'Federasyona sponsorluktan %5 pay verilebilir mi? Verilemezse kime geçer? Yeni oranlarla (75/10/5/5/5) metinler uygun mu?' },
+  { id: 'a2', kime: 'avukat', once: true, soru: 'Sözleşmelerin dayandığı Sponsorluk Yönetmeliği maddeleri (m.8, m.12) bugün yürürlükte mi, numaraları doğru mu?' },
+  { id: 'a3', kime: 'avukat', once: true, soru: 'Kulüp ve il temsilcisi payını kim öder: sponsor mu, Y SPORTS mu?' },
+  { id: 'a4', kime: 'avukat', once: true, soru: 'Sponsor sporcuya, kulübe, federasyona ve temsilciye kaç gün içinde ödeme yapmalı? Sözleşmelerde gün yazmıyor.' },
+  { id: 'a5', kime: 'avukat', once: false, soru: 'Veriler yurt dışındaki Google Cloud\'da tutuluyor. 2024\'te değişen KVKK m.9\'a göre açık rıza yeterli mi, standart sözleşme ve Kurum\'a bildirim gerekir mi?' },
+  { id: 'a6', kime: 'avukat', once: false, soru: 'Veli onayını 24 saatten sonra yalnız e-postayla geri alabiliyor. Metinler "her zaman" diyor; bu yol yeterli mi?' },
+  { id: 'a7', kime: 'avukat', once: false, soru: 'Sporcu 18 yaşına girince yeni onay nasıl alınmalı, eski veli onayıyla yayınlanan içerik ne olmalı?' },
+  { id: 'a8', kime: 'avukat', once: false, soru: 'VERBİS kaydı ile saklama ve imha politikası bizim için zorunlu mu?' },
+  { id: 'm1', kime: 'musavir', once: true, soru: 'Her alıcı (sporcu, kulüp, federasyon, temsilci) için belge türü, KDV ve stopaj oranı nedir, stopajı kim beyan eder?' },
+  { id: 'm2', kime: 'musavir', once: true, soru: 'Y SPORTS hizmet faturasında KDV oranı nedir, tevkifat var mı? Fatura hangi gün kesilmeli?' },
+  { id: 'm3', kime: 'musavir', once: false, soru: '%1 e-ticaret stopajı ve bildirim yükümlülüğü bize uygulanır mı?' },
+  { id: 'm4', kime: 'musavir', once: false, soru: 'Yurt dışı giderlerde (Google, Apple, Expo) KDV ve stopaj nasıl beyan edilir?' },
+  { id: 'm5', kime: 'musavir', once: false, soru: 'KDV beyannamesinin son günü ayın 26\'sı mı, 28\'i mi?' },
+  { id: 'm6', kime: 'musavir', once: false, soru: 'Geçen yılın faturasındaki KDV bu yıl indirilebilir mi, hangi şartla?' },
+  { id: 'm7', kime: 'musavir', once: false, soru: 'Banka masrafı 770, ödenen vergi ve SGK 360, ortak parası 331 hesabına yazılıyor. Şirket türümüze uygun mu?' },
+  { id: 'm8', kime: 'musavir', once: false, soru: 'Ay sonunda KDV\'nin 360 hesabına devri hangi fişle ve kim tarafından yapılacak?' },
+];

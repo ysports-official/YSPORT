@@ -89,6 +89,9 @@ export const tersKayit = (f, { belgeNo, tarih }) => {
   return fis(`ters_${f.anahtar}`, tarih, belgeNo, `Ters kayıt: ${f.anahtar}`, f.satirlar.map((s) => ({ hesap: s.hesap, borc: s.alacak, alacak: s.borc })));
 };
 
+/** Ay hâlâ açıksa iptal ASIL tarihe yazılır: yoksa eski ay yanlış tutarı taşır, düzeltilmişi de eklenince iki kez sayılır. */
+export const tersTarihi = (kapanislar, f, bugun) => (kapanislar.some((k) => k.durum === 'kapali' && k.ay >= f.tarih.slice(0, 7)) ? bugun : f.tarih);
+
 // Karşılaştırma alan sırasından etkilenmesin (Firestore alanları kendi sırasıyla döndürür).
 const oz = (f) => JSON.stringify([f.tarih, f.belgeNo, f.satirlar.map((s) => [s.hesap, s.borc, s.alacak])]);
 export const iptalMi = (defter, f) => defter.some((x) => x.anahtar === `ters_${f.anahtar}`);

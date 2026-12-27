@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { aySonuBakiye, kapanisKontrol, kapat, musavirMetni, yenidenAc } from './ayKapanis.js';
-import { giderBelgesi, giderOdemesi, kilitDenetle, tersKayit } from './muhasebe.js';
+import { aySonuBakiye, kanitliBakiye, kapanisKontrol, kapat, musavirMetni, yenidenAc } from './ayKapanis.js';
+import { giderBelgesi, giderOdemesi, ayKarnesi, kilitDenetle, siradaki, tahsilat, tersKayit, tersTarihi } from './muhasebe.js';
 
 const B = '2027-01-10', AY = '2026-12';
 const G = (belgeNo, tarih = '2026-12-05', matrah = 10000) => ({ ...giderBelgesi({ satici: 'S', belgeNo, tarih, matrah, kdvKurus: matrah / 5 }), giris: tarih });
@@ -70,4 +70,20 @@ test('müşavir metni: sütun kaymaz, formül çalışmaz', () => {
   const m = musavirMetni([{ ...G('=1+1;x') }], AY, { karne: { gelir: 0, gider: 10000, odenecekKdv: 0, devredenKdv: 2000 }, bankaKurus: -5 });
   assert.match(m, /bakiyesi: -0,05 TL/); assert.match(m, /;'=1\+1 x;/);
   assert.ok(m.split('\n').slice(8).every((s) => s.split(';').length === 6));
+});
+test('açık ayda iptal asıl tarihe yazılır: düzeltilen gider iki kez sayılmaz', () => {
+  const g = G('9', '2026-12-05', 100000), t = tersTarihi([], g, B), l = [g, tersKayit(g, { belgeNo: 'I', tarih: t })];
+  assert.equal(ayKarnesi([...l, siradaki(l, G('9'))], AY).gider, 10000);
+  assert.equal(tersTarihi([{ ay: AY, durum: 'kapali' }], g, B), B);
+});
+test('dökümü olmayan banka kaydı, tutarlar birbirini götürse de ayı kapatmaz', () => {
+  const on = { ay: '2026-11', durum: 'kapali', bankaKurus: 700, karne: { gelir: 0, gider: 0, odenecekKdv: 0, devredenKdv: 0 }, gecmis: [] };
+  assert.match(e({ defter: [G('1'), P('B1'), tahsilat({ bankaNo: 'B2', tarih: '2026-12-07', kurus: 12000 })], dokumler: [], kapanislar: [on] }, 700), /dökümünü yükle/);
+});
+test('ay sonu bakiyesi yalnız sonraki aya kopuksuz geçiliyorsa kanıtlıdır', () => {
+  const a = ['2026-12-06', 'B1', -12000], s = ['2027-01-04', 'Y', -5];
+  assert.equal(kanitliBakiye(AY, [D(50000, a, s)]), 38000);
+  assert.equal(kanitliBakiye(AY, [D(50000, a)]), null);
+  assert.equal(kanitliBakiye(AY, [D(50000, a), D(37000, s)]), null);
+  assert.equal(kanitliBakiye(AY, [D(900, s)]), 900);
 });

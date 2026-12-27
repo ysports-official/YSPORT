@@ -34,3 +34,10 @@ Ajan `denetimAjani.js` sabit kurallarla çalışır. Şunlar resmî kaynaktan do
 14. Avukat (S2): Sponsorun sporcuya, kulübe, federasyona ve temsilciye ödeme süresi kaç gün? Sözleşmelerde sponsorun ödemesi için gün yazmıyor; ajan bu yüzden gecikme uyarısı veremiyor.
 15. Banka masrafı ve BSMV doğrudan gider (770), ödenen vergi/SGK 360, ortağın koyduğu/çektiği para 331 hesabına yazılıyor. Şirket türümüze uygun mu? (Şahıs işletmesinde 331 yerine başka hesap gerekebilir; SGK için 361 mi?)
 16. KDV'nin 360'a devri (ay sonu mahsup fişi) uygulamada YOK; ay kapatmayı kim, hangi fişle yapacak?
+
+## Hukuk ekranıyla eklenen avukat soruları (28.12.2026)
+Uygulamadaki liste: `ysports-mobile/src/data/hukukSorulari.js`. Cevaplar Hukuk ekranına işlenir.
+17. Veriler Google Cloud'da yurt dışında. 2024'te değişen KVKK m.9'a göre açık rıza yeterli mi, standart sözleşme ve Kurum'a 5 iş günü içinde bildirim gerekir mi?
+18. Veli, onayını 24 saatten sonra yalnız e-postayla geri alabiliyor. Metinler "her zaman" diyor (sporcu m.2.6, KVKK m.7.3). Bu yol yeterli mi?
+19. Sporcu 18 yaşına girince yeni onay nasıl alınmalı, eski veli onayıyla yayınlanan içerik ne olmalı?
+20. VERBİS kaydı ile saklama ve imha politikası zorunlu mu? (Yönetmelik m.11: politika varsa imha aralığı en çok 6 ay.)
