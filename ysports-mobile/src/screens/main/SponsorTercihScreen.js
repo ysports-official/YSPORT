@@ -10,6 +10,7 @@ import { db, auth } from '../../services/FirebaseConfig';
 import { ILLER } from '../../services/kartKurallari';
 import { SPORTS_CATALOG } from '../../data/sportsCatalog';
 import { renk } from '../../theme';
+import PanelBaslik from '../../components/PanelBaslik';
 
 const kucuk = (x) => x.toLocaleLowerCase('tr').trim();
 /** "futbol, voleybol" → katalogdaki/il listesindeki doğru yazımlar; bilinmeyenler ayrı döner. */
@@ -60,7 +61,8 @@ export default function SponsorTercihScreen({ navigation }) {
   };
 
   return (
-    <SafeAreaView style={st.kap} edges={['bottom']}>
+    <SafeAreaView style={st.kap} edges={['top']}>
+      <PanelBaslik baslik="Tercihlerim" navigation={navigation} />
       <ScrollView contentContainerStyle={{ padding: 16 }} keyboardShouldPersistTaps="handled">
         <Text style={st.solgun}>Virgülle ayır. Bu tercihlere uyan sporcular yöneticiye öneri olarak gider; sana kendiliğinden teklif ya da mesaj gitmez.</Text>
         <Alan ad="İlgilendiğin branşlar" ipucu="Futbol, Voleybol" deger={f.branslar} degis={(v) => setF({ ...f, branslar: v })} />

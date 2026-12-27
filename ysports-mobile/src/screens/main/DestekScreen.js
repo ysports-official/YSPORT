@@ -8,20 +8,22 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { collection, addDoc, query, where, onSnapshot, serverTimestamp } from 'firebase/firestore';
 import { db, auth } from '../../services/FirebaseConfig';
 import { renk } from '../../theme';
+import PanelBaslik from '../../components/PanelBaslik';
 
-export default function DestekScreen() {
+export default function DestekScreen({ navigation }) {
   const uid = auth.currentUser?.uid || '';
   const [soru, setSoru] = useState('');
   const [liste, setListe] = useState([]);
   const [mesgul, setMesgul] = useState(false);
+  const [okunamadi, setOkunamadi] = useState(false);
 
   useEffect(() => {
     if (!uid) return undefined;
     return onSnapshot(query(collection(db, 'destekSorulari'), where('uid', '==', uid)), (s) => {
       const l = s.docs.map((d) => ({ id: d.id, ...d.data() }));
       l.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
-      setListe(l);
-    }, () => setListe([]));
+      setListe(l); setOkunamadi(false);
+    }, () => setOkunamadi(true));
   }, [uid]);
 
   const gonder = async () => {
@@ -37,7 +39,8 @@ export default function DestekScreen() {
   };
 
   return (
-    <SafeAreaView style={st.kap} edges={['bottom']}>
+    <SafeAreaView style={st.kap} edges={['top']}>
+      <PanelBaslik baslik="Destek" navigation={navigation} />
       <ScrollView contentContainerStyle={{ padding: 16 }}>
         <Text style={st.baslik}>Sorunu yaz</Text>
         <Text style={st.solgun}>Şifre, kart numarası veya sağlık bilgisi yazma.</Text>
@@ -48,7 +51,7 @@ export default function DestekScreen() {
         </TouchableOpacity>
 
         <Text style={[st.baslik, { marginTop: 24 }]}>Soruların</Text>
-        {liste.length === 0 && <Text style={st.solgun}>Henüz soru yok.</Text>}
+        {liste.length === 0 && <Text style={st.solgun}>{okunamadi ? 'Soruların şu an açılamadı. Bağlantını kontrol edip sayfayı yeniden aç.' : 'Henüz soru yok.'}</Text>}
         {liste.map((q) => (
           <View key={q.id} style={st.kart}>
             <Text style={st.metin}>{q.soru}</Text>

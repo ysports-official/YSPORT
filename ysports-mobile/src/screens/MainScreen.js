@@ -120,6 +120,11 @@ function BanaOzelStack({ role, uid }) {
       <Stack.Screen name="SporcuListesi"     component={SporcuListesiScreen}     initialParams={p} />
       <Stack.Screen name="Paketler"          component={PaketlerScreen} />
       <Stack.Screen name="SponsorTercih" getComponent={() => require('./main/SponsorTercihScreen').default} options={{ title: 'Sponsor tercihlerim' }} />
+      {/* Destek, kulüp paneli, yönetici paneli ve panel gezgini bu sekmeden açılır. Denetim: gezinti.test.mjs */}
+      <Stack.Screen name="Destek"            getComponent={() => require('./main/DestekScreen').default} />
+      <Stack.Screen name="SporcuAra"         getComponent={() => require('./main/SporcuAraScreen').default} />
+      <Stack.Screen name="AjanOnay"          getComponent={() => require('./main/AjanOnayScreen').default} />
+      <Stack.Screen name="PerformansGiris"   component={PerformansGirisScreen} />
       <Stack.Screen name="SozlesmeImza"      component={SozlesmeImzaScreen}      initialParams={p} />
     </Stack.Navigator>
   );
