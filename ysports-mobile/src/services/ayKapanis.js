@@ -3,7 +3,7 @@
  * Beyanname vermez. Yanlış kapanan ay nedeni yazılarak açılır; açma ve kapatma geçmişi silinmez.
  */
 import { HESAP, ayKarnesi, iptalMi } from './muhasebe.js';
-import { satirlariBirlestir } from './banka.js';
+import { bankaDurumu, satirlariBirlestir } from './banka.js';
 import { denetle } from './denetimAjani.js';
 
 const aySonu = (ay) => new Date(Date.UTC(Number(ay.slice(0, 4)), Number(ay.slice(5)), 0)).toISOString().slice(0, 10);
@@ -16,6 +16,14 @@ export function aySonuBakiye(ay, dokumler, kapanislar) {
   const on = kapanislar.filter((k) => k.durum === 'kapali' && k.ay < ay).sort((a, b) => a.ay.localeCompare(b.ay)).pop();
   if (on && (!son || son.tarih <= aySonu(on.ay))) return on.bankaKurus;
   return son ? son.bakiye : null;
+}
+
+/** Döküm sonraki aya da uzanıyor ve arada kopukluk yoksa ay sonu bakiyesi KANITLIDIR, sorulmaz; yoksa null. */
+export function kanitliBakiye(ay, dokumler) {
+  const l = satirlariBirlestir(dokumler), i = l.findIndex((s) => s.tarih > aySonu(ay));
+  if (i < 0) return null;
+  const bas = l[i].bakiye - l[i].kurus;
+  return !i || l[i - 1].bakiye === bas ? bas : null;
 }
 
 /**
@@ -44,6 +52,7 @@ export function kapanisKontrol(veri, ay, bankaKurus, bugun) {
   for (const s of ayin) { if (b !== null && b + s.kurus !== s.bakiye) kopuk = true; b = s.bakiye; }
   if (kopuk) engeller.push('Banka dökümünde eksik hareket var. Ayın tamamını kapsayan dökümü yükle.');
 
+  if (bankaDurumu(veri).dokumBekleyen.some((f) => f.tarih.startsWith(ay))) engeller.push('Bu ayın banka dökümünü yükle.');
   const bizde = aySonuBakiye(ay, dokumler, kapanislar);
   const bankaKaydi = defter.some((f) => f.tarih.startsWith(ay) && !f.anahtar.startsWith('ters_') && !iptalMi(defter, f) && f.satirlar.some((s) => s.hesap === HESAP.banka));
   if (!Number.isInteger(bankaKurus)) engeller.push('Bankadaki ay sonu bakiyesini yaz.');

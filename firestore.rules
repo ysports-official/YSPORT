@@ -752,10 +752,10 @@ service cloud.firestore {
       function kaydinAynisi() {
         let d = request.resource.data;
         let u = get(/databases/$(database)/documents/users/$(uid)).data;
-        return d.keys().hasOnly(['rol', 'cocuk', 'onay', 'dogumYili', 'sozlesme', 'aydinlatma', 'at']) && d.at == request.time
+        return d.keys().hasOnly(['rol', 'cocuk', 'onay', 'dogum', 'sozlesme', 'aydinlatma', 'at']) && d.at == request.time
           && d.rol == u.get('role', '') && d.cocuk == (u.get('isMinor', true) != false)
           && d.onay == u.get('consentStatus', '')
-          && d.dogumYili is string && (d.dogumYili == '' ? u.get('birthDate', null) in [null, ''] : d.dogumYili == u.birthDate[0:4])
+          && d.dogum is string && (d.dogum == '' ? u.get('birthDate', null) in [null, ''] : d.dogum == u.birthDate[0:7])
           && d.sozlesme == u.get(['consents', 'sozlesme', 'surum'], '') && d.aydinlatma == u.get(['consents', 'aydinlatma', 'surum'], '');
       }
       allow read:           if isSelf(uid) || isAdmin();

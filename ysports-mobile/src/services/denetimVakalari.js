@@ -55,6 +55,8 @@ export const VAKALAR = [
   { ad: 'elle bağlanan satır', defter: [G('1'), P('X9', 12000)], dokumler: [D(50000, ['2026-12-11', 'B1', -12000])], eslesmeler: [{ satir: '2026-12-11|-12000|38000|B1|1', anahtar: 'banka_X9' }], beklenen: [] },
   { ad: 'bankada olmayan ödeme', defter: [G('1'), P('B1', 12000)], dokumler: [D(50000, ['2026-12-10', 'B8', -1], ['2026-12-12', 'B9', 1])], beklenen: ['BANKADA_YOK', 'BANKA_DEFTERDE_YOK'] },
   { ad: 'tutar bankadan farklı', defter: [G('1'), P('B1', 11000)], dokumler: [D(50000, ['2026-12-11', 'B1', -12000])], beklenen: ['BANKA_TUTAR'] },
+  { ad: 'aynı belge, satıcı adı ve numara farklı yazılmış', defter: [{ ...giderBelgesi({ satici: 'Google', belgeNo: 'INV-77', tarih: '2026-12-01', matrah: 10000, kdvKurus: 2000 }), giris: '2026-12-02' }, { ...giderBelgesi({ satici: 'Google Cloud', belgeNo: 'inv 77', tarih: '2026-12-09', matrah: 10000, kdvKurus: 2000 }), giris: '2026-12-09' }], beklenen: ['BENZER_BELGE'] },
+  { ad: 'aynı gün içinde eksik hareket', defter: [G('1'), P('B1', 6000), P('B2', 6000)], dokumler: [D(50000, ['2026-12-11', 'B1', -6000]), D(43000, ['2026-12-11', 'B2', -6000])], beklenen: ['BANKA_BOSLUK'] },
   { ad: 'iki döküm arası eksik', defter: [G('1'), P('B1', 6000), P('B2', 6000, '2026-12-14')], dokumler: [D(50000, ['2026-12-11', 'B1', -6000]), D(43000, ['2026-12-14', 'B2', -6000])], beklenen: ['BANKA_BOSLUK'] },
   { ad: 'geçen ayın dökümü yüklenmemiş', defter: [G('1', 10000, { tarih: '2026-10-10', giris: '2026-10-10' }), P('B1', 12000, '2026-10-11')], beklenen: ['BANKA_DOKUM_YOK', 'AY_KAPATILMADI'] },
   { ad: 'kapatılmış ay', bugun: '2027-01-29', defter: [G('1')], kapanislar: [{ ay: '2026-12', durum: 'kapali', karne: ayKarnesi([G('1')], '2026-12') }], beklenen: [] },

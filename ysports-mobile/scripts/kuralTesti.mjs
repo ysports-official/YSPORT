@@ -454,11 +454,11 @@ for (const u of ['z', 'kA', 'tS']) {
 }
 // Onay özeti: users kaydıyla aynı olmak zorunda
 await kur('users/oz', { role: 'sporcu', isMinor: true, consentStatus: 'pending', birthDate: '2012-03-04', email: 'oz@x.com', consents: { sozlesme: { surum: 's1' } } });
-const oz = (ek) => () => setDoc(D('oz', 'hukukOzet/oz'), { rol: 'sporcu', cocuk: true, onay: 'pending', dogumYili: '2012', sozlesme: 's1', aydinlatma: '', at: serverTimestamp(), ...ek });
+const oz = (ek) => () => setDoc(D('oz', 'hukukOzet/oz'), { rol: 'sporcu', cocuk: true, onay: 'pending', dogum: '2012-03', sozlesme: 's1', aydinlatma: '', at: serverTimestamp(), ...ek });
 await dene('kişi kendi özetini yazar', true, oz());
-for (const ek of [{ rol: 'kulup' }, { cocuk: false }, { onay: 'approved' }, { dogumYili: '2000' }, { dogumYili: '' }, { sozlesme: 's2' }, { aydinlatma: 'x' }, { email: 'oz@x.com' }]) await dene(`özet uydurulamaz ${Object.keys(ek)}`, false, oz(ek));
+for (const ek of [{ rol: 'kulup' }, { cocuk: false }, { onay: 'approved' }, { dogum: '2000-03' }, { dogum: '' }, { sozlesme: 's2' }, { aydinlatma: 'x' }, { email: 'oz@x.com' }]) await dene(`özet uydurulamaz ${Object.keys(ek)}`, false, oz(ek));
 await kur('users/oz2', { role: 'izleyici' });
-await dene('doğum tarihi olmayan eski hesap özet yazar', true, () => setDoc(D('oz2', 'hukukOzet/oz2'), { rol: 'izleyici', cocuk: true, onay: '', dogumYili: '', sozlesme: '', aydinlatma: '', at: serverTimestamp() }));
+await dene('doğum tarihi olmayan eski hesap özet yazar', true, () => setDoc(D('oz2', 'hukukOzet/oz2'), { rol: 'izleyici', cocuk: true, onay: '', dogum: '', sozlesme: '', aydinlatma: '', at: serverTimestamp() }));
 await dene('başkasının özeti yazılamaz', false, () => setDoc(D('z', 'hukukOzet/oz'), { rol: 'sporcu' }));
 await dene('başkası özet okuyamaz', false, () => getDoc(D('kA', 'hukukOzet/oz')));
 await dene('yönetici özetleri listeler', true, () => getDocs(collection(kim('ad'), 'hukukOzet')));

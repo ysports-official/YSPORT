@@ -4,7 +4,7 @@ const OK = (belge = 'sporcu', surum = 's2') => ({ id: `ok_${belge}_${surum}`, tu
 const B = (konu, tarih, id = 'b') => ({ id, tur: 'basvuru', konu, tarih, not: 'x' });
 const S = (tarih, hedef = 'b') => ({ id: `s${hedef}`, tur: 'sonuc', hedef, tarih, not: 'x' });
 const Q = [{ id: 'q1', kime: 'avukat', once: true, soru: '?' }, { id: 'q2', kime: 'avukat', once: false, soru: '?' }];
-const C = (ek) => ({ id: 'c', ad: 'Ali', isMinor: true, consentStatus: 'approved', visibility: 'restricted', dogumYili: '2012', ...ek });
+const C = (ek) => ({ id: 'c', ad: 'Ali', isMinor: true, consentStatus: 'approved', visibility: 'restricted', dogum: '2012', ...ek });
 const D = (soru, ek) => ({ soru, cevaplandi: false, gun: '2026-12-10', ...ek });
 
 export const VAKALAR = [
@@ -22,16 +22,21 @@ export const VAKALAR = [
   { ad: 'standart sözleşme hafta sonu sayılmaz', kayitlar: [B('aktarim', '2026-12-10')], beklenen: ['BASVURU_YAKIN'] },
   { ad: 'destekte silme isteği', destek: [D('Merhaba verilerimi silin lütfen')], beklenen: ['DESTEKTE_BASVURU'] },
   { ad: 'destekte hesap kapatma', destek: [D('hesabımı kapatmak istiyorum')], beklenen: ['DESTEKTE_BASVURU'] },
+  { ad: 'büyük harfle silme isteği', destek: [D('VERİLERİMİ SİLİN')], beklenen: ['DESTEKTE_BASVURU'] },
+  { ad: 'destekten veli geri alması aynı gün biter', destek: [D('onayımı geri çekiyorum')], beklenen: ['BASVURU_GECIKTI'] },
+  { ad: 'destekte cevapsız kalan istek', destek: [D('hesabımın silinmesini istiyorum', { gun: '2026-11-01' })], beklenen: ['BASVURU_GECIKTI'] },
+  { ad: 'geçen ay on sekiz oldu', sporcular: [C({ dogum: '2008-11' })], beklenen: ['ON_SEKIZ'] },
+  { ad: 'bu ay on sekiz oluyor: gün bilinmez, kesin değil', sporcular: [C({ dogum: '2008-12' })], beklenen: [] },
   { ad: 'destekte sıradan soru', destek: [D('Videom neden yüklenmiyor?')], beklenen: [] },
   { ad: 'destekte cevaplanmış istek', destek: [D('KVKK başvurusu', { cevaplandi: true })], beklenen: [] },
   { ad: 'onaylı çocuk', sporcular: [C()], beklenen: [] },
   { ad: 'onaysız çocuk kısıtlı', sporcular: [C({ consentStatus: 'pending' })], beklenen: [] },
   { ad: 'onaysız çocuk herkese açık', sporcular: [C({ consentStatus: 'pending', visibility: 'public' })], beklenen: ['COCUK_ACIK'] },
   { ad: 'yaşı bilinmeyen herkese açık', sporcular: [C({ isMinor: undefined, consentStatus: undefined, visibility: 'public' })], beklenen: ['COCUK_ACIK'] },
-  { ad: 'yetişkin herkese açık', sporcular: [C({ isMinor: false, visibility: 'public', consentStatus: 'not_required', dogumYili: '2000' })], beklenen: [] },
+  { ad: 'yetişkin herkese açık', sporcular: [C({ isMinor: false, visibility: 'public', consentStatus: 'not_required', dogum: '2000' })], beklenen: [] },
   { ad: 'veli geri almış', sporcular: [C({ consentStatus: 'revoked' })], beklenen: ['VELI_GERI_ALDI'] },
-  { ad: 'on sekizini doldurmuş', sporcular: [C({ dogumYili: '2007' })], beklenen: ['ON_SEKIZ'] },
-  { ad: 'bu yıl dolduracak: kesin değil', sporcular: [C({ dogumYili: '2008' })], beklenen: [] },
+  { ad: 'on sekizini doldurmuş', sporcular: [C({ dogum: '2007' })], beklenen: ['ON_SEKIZ'] },
+  { ad: 'bu yıl dolduracak: kesin değil', sporcular: [C({ dogum: '2008' })], beklenen: [] },
   { ad: 'onaylı metin, güncel kullanıcı', metinler: [M()], kayitlar: [OK()], ozetler: [{ id: 'u', rol: 'sporcu', sozlesme: 's2', aydinlatma: 'x' }], beklenen: [] },
   { ad: 'eski sürüme verilen avukat onayı yetmez', metinler: [M()], kayitlar: [OK('sporcu', 's1')], beklenen: ['METIN_ONAYSIZ'] },
   { ad: 'eski sürümü onaylamış kullanıcı', metinler: [M()], kayitlar: [OK()], ozetler: [{ id: 'u', rol: 'sporcu', sozlesme: 's1' }, { id: 'k', rol: 'kulup', sozlesme: 's1' }], beklenen: ['ESKI_SURUM'] },

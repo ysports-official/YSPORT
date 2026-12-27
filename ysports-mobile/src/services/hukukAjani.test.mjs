@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { KURALLAR, basvurular, cevabi, hukukDenetle, isGunuEkle, kayitOlustur, kisiselVeriVar, metinleriOku, soruDosyasi } from './hukukAjani.js';
+import { KURALLAR, basvurular, cevabi, hukukDenetle, isGunuEkle, kayitOlustur, kisiselVeriVar, kvkkKonusu, metinleriOku, soruDosyasi } from './hukukAjani.js';
 import { VAKALAR } from './hukukVakalari.js';
 import { SORULAR } from '../data/hukukSorulari.js';
 import { BELGELER, SOZLESMELER } from '../data/legalTexts.js';
@@ -21,6 +21,16 @@ test('soru kimlikleri benzersiz', () => assert.equal(new Set(SORULAR.map((s) => 
 
 const T = (satirlar) => ({ x: { baslik: 'X', surum: '1', metin: satirlar.join('\n') } });
 const c = (satirlar) => metinleriOku(T(satirlar), PAY_ORANLARI)[0].celiskiler;
+test('destek sorusunun konusu', () => {
+  for (const [s, k] of [['onayımı geri çekiyorum', 'veli'], ['Rızamı geri alıyorum', 'veli'], ['velisiyim, verdiğim onayı iptal edin', 'veli'], ['VERİLERİMİ SİLİN', 'silme'], ['hesabımın silinmesini istiyorum', 'silme'], ['çocuğumun fotoğraflarını kaldırın', 'silme'],
+    ['üyeliğimi kapatın', 'silme'], ['KİŞİSEL VERİLERİMİ İSTİYORUM', 'bilgi'], ['hangi verilerim var', 'bilgi'], ['doğum tarihim yanlış', 'duzeltme'], ['ölçüm sonucuma itiraz ediyorum', 'itiraz'],
+    ['Videom silinmiş neden', null], ['hesabıma giremiyorum', null], ['Sprint nasıl çekilir?', null], ['', null], [undefined, null]]) assert.equal(kvkkKonusu(s), k, String(s));
+});
+test('destekten gelen başvuru cevapla kapanır', () => {
+  const d = { id: 'x', soru: 'verilerimi silin', gun: '2026-11-01' };
+  assert.equal(basvurular([], G, [d])[0].gecikti, true);
+  assert.deepEqual([basvurular([], G, [{ ...d, cevaplandi: true, cevapGun: '2026-11-05' }])[0].gecikti, basvurular([], G, [{ ...d, cevaplandi: true, cevapGun: '2026-12-05' }])[0].gecikti], [false, true]);
+});
 test('pay tablosu denetimi', () => {
   assert.deepEqual(c(['| **Sporcu** | **%75** |', '| Platform (hizmet bedeli) | %10 |', '| Kulüp (varsa) | %5 |', '| Federasyon | %5 |', '| **İl Temsilcisi** | %5 |']), []);
   assert.equal(c(['| Sporcu | %80 |', '| Platform | %12 |', '| Kulüp | %5 |', '| İl Temsilcisi | %3 |']).length, 4);

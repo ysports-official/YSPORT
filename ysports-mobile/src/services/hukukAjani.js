@@ -74,10 +74,22 @@ export function gecerli(kayitlar) {
   const iptal = new Set(kayitlar.filter((k) => k.tur === 'iptal').map((k) => k.hedef));
   return kayitlar.filter((k) => k.tur !== 'iptal' && !iptal.has(k.id));
 }
-export function basvurular(kayitlar, bugun) {
+const sade = (m) => String(m).toLocaleLowerCase('tr').replace(/[ışçğüöâîû]/g, (c) => ({ ı: 'i', ş: 's', ç: 'c', ğ: 'g', ü: 'u', ö: 'o', â: 'a', î: 'i', û: 'u' })[c]).replace(/[^a-z0-9]+/g, ' ');
+/** Destek sorusu KVKK başvurusuysa konusu, değilse null. Kuşkuluysa başvuru sayılır: fazladan cevap vermek zararsızdır. */
+export function kvkkKonusu(soru) {
+  const m = sade(soru), kendi = /\b(veri|bilgi|hesab|hesap|profil|foto|goruntu|resim|resm|uyelig|kayd|kayit)/;
+  if (/\b(onay|riza|izin|izn)\w*( \w+)? (geri|iptal)|vazgec\w* .*\b(onay|riza)/.test(m)) return 'veli';
+  if (/\b(sil(?!ind|inm[iu]s)|kaldir|kapat|yok et)/.test(m) && kendi.test(m)) return 'silme';
+  if (/itiraz/.test(m) && /olcum|puan|yapay|analiz|sonuc/.test(m)) return 'itiraz';
+  if (/duzelt|yanlis/.test(m) && /\b(kisisel|veri|bilgi|dogum|adim|soyad)/.test(m)) return 'duzeltme';
+  return /kvkk|kisisel veri|hangi (veri|bilgi)|(veri|bilgi)lerim\w* (\w+ )?(iste|gor|ogren|ver|paylas|aktar)/.test(m) ? 'bilgi' : null;
+}
+/** destek: [{ id, soru, cevaplandi, gun, cevapGun }] — KVKK isteği olanlar kendiliğinden başvuru sayılır, cevaplanınca kapanır. */
+export function basvurular(kayitlar, bugun, destek = []) {
   const l = gecerli(kayitlar);
-  return l.filter((k) => k.tur === 'basvuru').map((b) => {
-    const sonuc = l.find((k) => k.tur === 'sonuc' && k.hedef === b.id) || null, sonGun = KONULAR[b.konu].son(b.tarih);
+  const gelen = destek.flatMap((d) => { const konu = kvkkKonusu(d.soru); return konu ? [{ id: `destek_${d.id}`, destek: true, konu, tarih: d.gun, not: 'Destek sorusundan geldi', cevap: d.cevaplandi ? { tarih: d.cevapGun || d.gun, not: 'Destekten cevaplandı' } : null }] : []; });
+  return [...l.filter((k) => k.tur === 'basvuru'), ...gelen].map((b) => {
+    const sonuc = b.cevap || l.find((k) => k.tur === 'sonuc' && k.hedef === b.id) || null, sonGun = KONULAR[b.konu].son(b.tarih);
     return { ...b, ad: KONULAR[b.konu].ad, sonGun, sonuc, gecikti: sonuc ? sonuc.tarih > sonGun : sonGun < bugun };
   }).sort((x, y) => !!x.sonuc - !!y.sonuc || x.sonGun.localeCompare(y.sonGun));
 }
@@ -121,7 +133,7 @@ export const KURALLAR = Object.freeze({
   COCUK_ACIK: ['hata', '18 yaşından küçük sporcunun profili veli onayı olmadan herkese açık', 'Profili hemen kısıtla ve veli onayını kontrol et.'],
   BASVURU_GECIKTI: ['hata', 'Başvurunun yasal süresi geçti', 'Hemen sonuçlandır ve avukata haber ver.'],
   BASVURU_YAKIN: ['uyari', 'Başvurunun son günü yaklaşıyor', 'Son günden önce yazılı cevap ver ve sonucu işle.'],
-  DESTEKTE_BASVURU: ['uyari', 'Destek sorusu bir KVKK başvurusu olabilir', 'Oku; öyleyse başvuru olarak kaydet. 30 günlük süre sorunun geldiği gün başlar.'],
+  DESTEKTE_BASVURU: ['uyari', 'Destekten yeni KVKK başvurusu geldi', 'İsteği yerine getir ve Destek soruları ekranından cevapla. Cevaplayınca kendiliğinden kapanır.'],
   METIN_CELISKI: ['hata', 'Sözleşme metni uygulamayla çelişiyor', 'Avukat onayıyla metni düzelt. O zamana kadar gerçek anlaşma imzalatma.'],
   ANLASMA_ONAYSIZ_METIN: ['hata', 'Avukat onayı olmayan metinle anlaşma kaydedilmiş', 'Avukata göster; gerekirse yeni metinle yeniden imzalat.'],
   METIN_ONAYSIZ: ['uyari', 'Metnin bu sürümünü avukat onaylamadı', 'Avukata gönder; onaylayınca onayı işle.'],
@@ -132,27 +144,29 @@ export const KURALLAR = Object.freeze({
 });
 const sira = { hata: 0, uyari: 1, bilgi: 2 };
 const goster = (t) => t.split('-').reverse().join('.');
-const KVKK_SORUSU = /kvkk|ki[sş]isel veri|veri(ler)?imi? (sil|kald[ıi]r|iste|ver)|hesab[ıi]m[ıi]? (sil|kapat)|bilgilerimi (sil|kald[ıi]r|d[üu]zelt)|(onay|r[ıi]za)(m|y)?[ıi]? geri/i;
+/** dogum: 'YYYY-AA' (gün tutulmaz) ya da yalnız 'YYYY'. 18 KESİN dolmuşsa true. */
+const onSekizDoldu = (dogum, bugun) => {
+  const [y, a = 13] = String(dogum || '').split('-').map(Number), [by, ba] = bugun.split('-').map(Number);
+  return y > 1900 && (by - y) * 12 + ba - a > 216 - (a === 13 ? 1 : 0);
+};
 
-/** ozetler: [{ id, rol, sozlesme, aydinlatma }] · sporcular: [{ id, ad, isMinor, consentStatus, visibility, dogumYili }] */
+/** ozetler: [{ id, rol, sozlesme, aydinlatma }] · sporcular: [{ id, ad, isMinor, consentStatus, visibility, dogum }] */
 export function hukukDenetle({ kayitlar = [], metinler = [], sorular = [], ozetler = [], sporcular = [], destek = [], anlasmalar = [], bugun }) {
   const b = [], ekle = (kod, nerede) => { const [seviye, baslik, yap] = KURALLAR[kod]; b.push({ kod, seviye, baslik, yap, nerede }); };
 
-  for (const x of basvurular(kayitlar, bugun)) {
+  for (const x of basvurular(kayitlar, bugun, destek)) {
     if (x.sonuc) continue;
     if (x.gecikti) ekle('BASVURU_GECIKTI', `${x.ad} · geliş ${goster(x.tarih)} · son gün ${goster(x.sonGun)}`);
     else if (x.sonGun <= gunEkle(bugun, 7)) ekle('BASVURU_YAKIN', `${x.ad} · son gün ${goster(x.sonGun)}`);
+    else if (x.destek) ekle('DESTEKTE_BASVURU', `${x.ad} · geliş ${goster(x.tarih)} · son gün ${goster(x.sonGun)}`);
   }
-  const bekleyen = destek.filter((d) => !d.cevaplandi && KVKK_SORUSU.test(d.soru || ''));
-  if (bekleyen.length) ekle('DESTEKTE_BASVURU', `${bekleyen.length} soru · en eskisi ${goster(bekleyen.map((d) => d.gun).sort()[0])}`);
 
   for (const s of sporcular) {
     // Yaşı bilinmeyen kişi çocuk sayılır.
     if (s.isMinor === false) continue;
     if (s.visibility === 'public' && s.consentStatus !== 'approved') ekle('COCUK_ACIK', s.ad);
     if (s.consentStatus === 'revoked') ekle('VELI_GERI_ALDI', s.ad);
-    // Yalnız doğum YILI tutulur: 19 fark varsa 18 kesin dolmuştur.
-    if (Number(s.dogumYili) > 1900 && Number(bugun.slice(0, 4)) - Number(s.dogumYili) >= 19) ekle('ON_SEKIZ', s.ad);
+    if (onSekizDoldu(s.dogum, bugun)) ekle('ON_SEKIZ', s.ad);
   }
 
   for (const m of metinler) {

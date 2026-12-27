@@ -47,6 +47,7 @@ export const KURALLAR = Object.freeze({
   KDV_BEYANI: ['bilgi', 'Geçen ayın KDV beyanı bu ay verilir', 'Son gün için kaynaklar 26 ve 28 diyor; 20\'sine kadar belgeleri mali müşavire ilet.'],
 });
 
+const noSade = (f) => f.belgeNo.replace(/[^\p{L}\d]/gu, '').toUpperCase();
 const sira = { hata: 0, uyari: 1, bilgi: 2 };
 const net = (f, h) => f.satirlar.reduce((t, s) => t + (s.hesap === h ? s.borc - s.alacak : 0), 0);
 const tl = (k) => `${String(Math.floor(k / 100)).replace(/\B(?=(\d{3})+$)/g, '.')},${String(k % 100).padStart(2, '0')} TL`;
@@ -73,8 +74,9 @@ export function denetle({ defter = [], anlasmalar = [], olaylar = [], dokumler =
     const m = x.gider || x.gelir;
     if (!KDV_ORANLARI.some((o) => Math.abs(x.kdv - (m * o) / 100) <= 5)) ekle('KDV_ORANI', x.ad, x.f.tarih);
     if (x.gelir && !x.kdv) ekle('FATURA_KDVSIZ', x.ad, x.f.tarih);
-    if (belgeler.slice(0, i).some((y) => y.f.aciklama.toLocaleLowerCase('tr') === x.f.aciklama.toLocaleLowerCase('tr') && y.gider === x.gider && y.gelir === x.gelir && y.f.belgeNo !== x.f.belgeNo
-      && Math.abs(Date.parse(y.f.tarih) - Date.parse(x.f.tarih)) <= 3 * 864e5)) ekle('BENZER_BELGE', x.ad, x.f.tarih);
+    if (belgeler.slice(0, i).some((y) => y.gider === x.gider && y.gelir === x.gelir
+      // Aynı kişi, yakın gün, başka numara; ya da aynı numara, kişi adı farklı yazılmış.
+      && ((y.f.aciklama.toLocaleLowerCase('tr') === x.f.aciklama.toLocaleLowerCase('tr') && y.f.belgeNo !== x.f.belgeNo && Math.abs(Date.parse(y.f.tarih) - Date.parse(x.f.tarih)) <= 3 * 864e5) || (y.f.anahtar !== x.f.anahtar && noSade(y.f) === noSade(x.f))))) ekle('BENZER_BELGE', x.ad, x.f.tarih);
     if (x.gider) {
       const o = belgeler.filter((y) => y !== x && y.gider && y.f.aciklama === x.f.aciklama).map((y) => y.gider).sort((p, q) => p - q);
       if (o.length >= 3 && x.gider > 5 * o[Math.floor(o.length / 2)]) ekle('OLAGAN_DISI', `${x.ad} · ${tl(x.gider)}`, x.f.tarih);

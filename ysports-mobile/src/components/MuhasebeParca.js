@@ -1,5 +1,5 @@
 /** Muhasebe ve Ödeme takibi ekranlarının ortak parçaları: veri okuma, tutar/tarih yazımı, satır ve alan. */
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { collection, doc, onSnapshot, serverTimestamp, writeBatch } from 'firebase/firestore';
 import { auth, db } from '../services/FirebaseConfig';
@@ -17,27 +17,48 @@ export const tl = (k) => {
 
 // ponytail: koleksiyonların tamamı okunur (eksik okuma yanlış sonuç verir); binlerce kayıtta ay ay toplama geçilir.
 /** veri null: yükleniyor ya da okunamadı. Hepsi gelmeden hesap ve denetim yapılmaz. */
-const KOLEKSIYON = ['defter', 'anlasmalar', 'anlasmaOlaylari', 'bankaDokumleri', 'bankaEslesme', 'ayKapanis'];
-export function useMuhasebe() {
+/**
+ * Koleksiyonları canlı dinler. İnternet yokken Firestore BOŞ önbellek gösterir; o yüzden sunucudan gelmeden veri verilmez,
+ * yoksa defter boş ve "sorun yok" görünürdü. Dönen v: { ad: [belge] } ya da null.
+ */
+let cevrimdisi = false;
+export function useKoleksiyonlar(adlar) {
   const [v, setV] = useState({});
   const [hata, setHata] = useState(false);
+  const [gec, setGec] = useState(false);
   useEffect(() => {
-    const dinle = KOLEKSIYON.map((ad) => onSnapshot(collection(db, ad), (s) => {
-      setV((o) => ({ ...o, [ad]: s.docs.map((d) => { const x = d.data(); return { ...x, id: d.id, giris: gunYaz(x.at?.toDate?.() || new Date()) }; }) }));
+    const dinle = adlar.map((ad) => onSnapshot(collection(db, ad), { includeMetadataChanges: true }, (s) => {
+      cevrimdisi = s.metadata.fromCache;
+      if (!cevrimdisi) setV((o) => ({ ...o, [ad]: s.docs.map((d) => ({ ...d.data(), id: d.id })) }));
     }, () => setHata(true)));
-    return () => dinle.forEach((f) => f());
+    const t = setTimeout(() => setGec(true), 12000);
+    return () => { clearTimeout(t); dinle.forEach((f) => f()); };
   }, []);
-  const hazir = !hata && KOLEKSIYON.every((k) => v[k]);
-  return { hata, veri: hazir ? { defter: v.defter, anlasmalar: v.anlasmalar, olaylar: v.anlasmaOlaylari, dokumler: v.bankaDokumleri, eslesmeler: v.bankaEslesme, kapanislar: v.ayKapanis } : null };
+  const hazir = !hata && adlar.every((k) => v[k]);
+  return { v: hazir ? v : null, hata: hata || (gec && !hazir) };
+}
+const KOLEKSIYON = ['defter', 'anlasmalar', 'anlasmaOlaylari', 'bankaDokumleri', 'bankaEslesme', 'ayKapanis'];
+export function useMuhasebe() {
+  const { v: ham, hata } = useKoleksiyonlar(KOLEKSIYON);
+  const veri = useMemo(() => {
+    if (!ham) return null;
+    const v = Object.fromEntries(KOLEKSIYON.map((ad) => [ad, ham[ad].map((x) => ({ ...x, giris: gunYaz(x.at?.toDate?.() || new Date()) }))]));
+    return { defter: v.defter, anlasmalar: v.anlasmalar, olaylar: v.anlasmaOlaylari, dokumler: v.bankaDokumleri, eslesmeler: v.bankaEslesme, kapanislar: v.ayKapanis };
+  }, [ham]);
+  return { hata, veri };
 }
 
 /** yazilar: [[yol, veri]] — tek pakette, hepsi ya da hiçbiri. Hata metni döner. */
 export async function paketYaz(yazilar) {
+  // Çevrimdışı yazma kuyruğa girer, kullanıcı yeniden girer ve kayıt iki kez oluşurdu.
+  if (cevrimdisi) return 'İnternet bağlantısı yok. Kaydedilmedi, bağlantı gelince yeniden dene.';
   const p = writeBatch(db);
   for (const [ref, v] of yazilar) p.set(ref, { ...v, giren: auth.currentUser?.uid, at: serverTimestamp() });
-  try { await p.commit(); return ''; } catch (e) {
+  let t;
+  const sure = new Promise((r) => { t = setTimeout(() => r('Bağlantı yavaş. Yeniden girme; kayıt birazdan listede görünmezse sayfayı kapatıp aç ve kontrol et.'), 15000); });
+  try { return await Promise.race([p.commit().then(() => ''), sure]); } catch (e) {
     return e.code === 'permission-denied' ? 'Kaydedilemedi. Yönetici izni yok, belge zaten kayıtlı ya da ay kapalı.' : 'Kaydedilemedi. Bağlantını kontrol edip yeniden dene.';
-  }
+  } finally { clearTimeout(t); }
 }
 export const olayRef = () => doc(collection(db, 'anlasmaOlaylari'));
 export function defterFisi({ defter, kapanislar }, f) {

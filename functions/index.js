@@ -21,6 +21,7 @@ import { gunlukSonuc, kontrolZamaniMi } from './sosyalKontrol.js';
 import { dogrulamaKodu } from './kartKurallari.js';
 import { kayitAjani, temsilciAjani, destekAjani, sponsorAjani, muhasebeAjani, oneri } from './ajanKurallari.js';
 import { denetle } from './denetimAjani.js';
+import { hukukDenetle } from './hukukAjani.js';
 import { kesifOzeti, kesifSorgusu, haftalikListe, kriterTemizle } from './kesifKurallari.js';
 
 initializeApp();
@@ -154,6 +155,16 @@ export const ajanlarGunluk = onSchedule(
       (await db.collection(ad).get()).docs.map((d) => ({ ...d.data(), id: d.id, giris: gunu(d.data().at?.toDate?.() || new Date(simdi)) }))));
     const bulgu = denetle({ defter, anlasmalar, olaylar, dokumler, eslesmeler, kapanislar, bugun: gunu(new Date(simdi)) }).filter((b) => b.seviye !== 'bilgi');
     if (bulgu.length) l.push(oneri('denetim', gunu(new Date(simdi)), `Denetçi: ${bulgu.length} bulgu`, bulgu.slice(0, 20).map((b) => `• ${b.baslik} (${b.nerede})`).join('\n')));
+    // Hukuk denetçisi: başvuru süreleri ve 18 yaş altı. Metin ve uzman soruları yalnız uygulamada denetlenir.
+    const [hk, oz, ds] = await Promise.all(['hukukKayitlari', 'hukukOzet', 'destekSorulari'].map(async (ad) => ikili(await db.collection(ad).get())));
+    const ozet = new Map(oz), g = (t) => gunu(t?.toDate?.() || new Date(simdi));
+    const hukuk = hukukDenetle({
+      kayitlar: hk.map(([id, k]) => ({ ...k, id })),
+      destek: ds.map(([id, d]) => ({ id, soru: d.soru, cevaplandi: !!d.cevap, gun: g(d.createdAt), cevapGun: d.cevap ? g(d.cevapTarihi) : '' })),
+      sporcular: sporcular.map(([id, s]) => { const o = ozet.get(id); return { id, ad: s.fullName || id, visibility: s.visibility, isMinor: o ? o.cocuk : s.isMinor, consentStatus: o ? o.onay : s.consentStatus, dogum: o?.dogum || s.dogumYili }; }),
+      bugun: gunu(new Date(simdi)),
+    });
+    if (hukuk.length) l.push(oneri('hukuk', gunu(new Date(simdi)), `Hukuk denetçisi: ${hukuk.length} bulgu`, hukuk.slice(0, 20).map((b) => `• ${b.baslik} (${b.nerede})`).join('\n')));
     const bugun = new Date(simdi);
     if (bugun.getDate() === 1) {
       const bas = new Date(bugun.getFullYear(), bugun.getMonth() - 1, 1), son = new Date(bugun.getFullYear(), bugun.getMonth(), 1);

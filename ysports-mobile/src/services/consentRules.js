@@ -202,7 +202,7 @@ export const onayOzeti = (p) => ({
   rol: p.role || '',
   cocuk: p.isMinor !== false,
   onay: p.consentStatus || '',
-  dogumYili: String(p.birthDate || '').slice(0, 4),
+  dogum: String(p.birthDate || '').slice(0, 7),
   sozlesme: p.consents?.sozlesme?.surum || '',
   aydinlatma: p.consents?.aydinlatma?.surum || '',
 });

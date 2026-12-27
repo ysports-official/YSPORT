@@ -2,64 +2,21 @@
  * HUKUK (yönetici) — denetçi bulguları, KVKK başvuruları, uzman soruları, metin onayları, kullanıcı onayları.
  * Kurallar: services/hukukAjani.js. Hukuki görüş vermez, sözleşme metnini değiştirmez.
  */
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { ActivityIndicator, Alert, ScrollView, Share, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { collection, doc, getDocs, limit, onSnapshot, orderBy, query, startAfter, where } from 'firebase/firestore';
+import { collection, doc } from 'firebase/firestore';
 import { db } from '../../services/FirebaseConfig';
-import { KONULAR, basvurular, cevabi, gecerli, hukukDenetle, kayitOlustur, metinOnayi, metinleriOku, soruDosyasi } from '../../services/hukukAjani';
-import { PAY_ORANLARI } from '../../services/ajanKurallari';
-import { BELGELER, SOZLESMELER } from '../../data/legalTexts';
+import { KONULAR, basvurular, cevabi, gecerli, hukukDenetle, kayitOlustur, metinOnayi, soruDosyasi } from '../../services/hukukAjani';
 import { SORULAR } from '../../data/hukukSorulari';
+import { EK, METINLER, useHukuk } from '../../components/HukukParca';
 import PanelBaslik from '../../components/PanelBaslik';
-import { Alan, Dugme, Satir, bugun, goster, gunYaz, paketYaz, st } from '../../components/MuhasebeParca';
+import { Alan, Dugme, Satir, bugun, goster, paketYaz, st } from '../../components/MuhasebeParca';
 import { renk } from '../../theme';
 
-const METINLER = metinleriOku({ ...SOZLESMELER, ...BELGELER }, PAY_ORANLARI);
-const EK = { metinler: METINLER, sorular: SORULAR };
 const KIME = { avukat: 'Avukat', musavir: 'Mali müşavir' };
 const RENK = { hata: renk.hata, uyari: renk.uyari, bilgi: renk.metinIkinci };
-const gunu = (t) => gunYaz(t?.toDate?.() || new Date());
 const tarihOku = (t) => String(t).trim().split('.').reverse().join('-');
-
-/** Herkese açık sporcular, 100'er 100'er (kural daha fazlasına izin vermez). */
-async function acikSporcular() {
-  const l = [];
-  for (let son = null; ;) {
-    const s = await getDocs(query(collection(db, 'sporcular'), where('visibility', '==', 'public'), orderBy('__name__'), ...(son ? [startAfter(son)] : []), limit(100)));
-    l.push(...s.docs.map((d) => ({ ...d.data(), id: d.id })));
-    if (s.size < 100) return l;
-    son = s.docs[s.size - 1];
-  }
-}
-
-function useHukuk() {
-  const [v, setV] = useState({});
-  const [hata, setHata] = useState(false);
-  useEffect(() => {
-    const yaz = (ad, l) => setV((o) => ({ ...o, [ad]: l }));
-    const dinle = ['hukukKayitlari', 'hukukOzet', 'destekSorulari', 'anlasmalar'].map((ad) => onSnapshot(collection(db, ad),
-      (s) => yaz(ad, s.docs.map((d) => ({ ...d.data(), id: d.id }))), () => setHata(true)));
-    acikSporcular().then((l) => yaz('acik', l), () => setHata(true));
-    return () => dinle.forEach((f) => f());
-  }, []);
-  const hazir = !hata && ['hukukKayitlari', 'hukukOzet', 'destekSorulari', 'anlasmalar', 'acik'].every((k) => v[k]);
-  const veri = useMemo(() => {
-    if (!hazir) return null;
-    const acik = new Map(v.acik.map((s) => [s.id, s])), ozet = new Map(v.hukukOzet.map((o) => [o.id, o]));
-    const ids = new Set([...acik.keys(), ...v.hukukOzet.filter((o) => o.rol === 'sporcu').map((o) => o.id)]);
-    return {
-      kayitlar: v.hukukKayitlari.map((k) => ({ ...k, sira: k.at?.toMillis?.() || Date.now() })),
-      ozetler: v.hukukOzet, anlasmalar: v.anlasmalar,
-      destek: v.destekSorulari.map((d) => ({ soru: d.soru, cevaplandi: !!d.cevaplandi, gun: gunu(d.createdAt) })),
-      sporcular: [...ids].map((id) => {
-        const s = acik.get(id), o = ozet.get(id);
-        return { id, ad: s?.fullName || `Hesap ${id.slice(0, 6)}`, visibility: s ? 'public' : 'restricted', isMinor: o ? o.cocuk : s?.isMinor, consentStatus: o ? o.onay : s?.consentStatus, dogumYili: o?.dogumYili || s?.dogumYili };
-      }),
-    };
-  }, [hazir, v]);
-  return { hata, veri };
-}
 
 /** alanlar: [[anahtar, etiket, çokSatır]] */
 function Form({ baslik, sabit, alanlar, kayitlar, kapat, aciklama }) {
@@ -91,7 +48,7 @@ function Form({ baslik, sabit, alanlar, kayitlar, kapat, aciklama }) {
 }
 const Bag = ({ yazi, onPress }) => <TouchableOpacity onPress={onPress} style={{ paddingVertical: 6 }}><Text style={{ color: renk.vurgu, fontSize: 14 }}>{yazi}</Text></TouchableOpacity>;
 
-export default function HukukScreen() {
+export default function HukukScreen({ navigation }) {
   const { hata, veri } = useHukuk();
   const [acik, setAcik] = useState('');          // açık form: 'basvuru:silme' | 'sonuc:id' | 'cevap:id' | 'metin:belge'
   const [bitenler, setBitenler] = useState(false);
@@ -107,7 +64,7 @@ export default function HukukScreen() {
   if (!veri) {
     return (
       <SafeAreaView style={st.kap} edges={['top']}>
-        <PanelBaslik baslik="Hukuk" altBaslik="Onaylar, başvurular, sorular" />
+        <PanelBaslik baslik="Hukuk" navigation={navigation} />
         {hata ? <Text style={[st.uyari, { padding: 16 }]}>Kayıtlar okunamadı. Bağlantını ve yönetici iznini kontrol et.</Text> : <ActivityIndicator color={renk.vurgu} style={{ marginTop: 40 }} />}
       </SafeAreaView>
     );
@@ -122,14 +79,14 @@ export default function HukukScreen() {
     } },
   ]);
   const paylas = (kime) => Share.share({ message: soruDosyasi(kime, { kayitlar, ...EK }) }).catch(() => {});
-  const bs = basvurular(kayitlar, bugun()), biten = bs.filter((b) => b.sonuc);
+  const bs = basvurular(kayitlar, bugun(), veri.destek), biten = bs.filter((b) => b.sonuc);
   const iptalSayisi = kayitlar.filter((k) => k.tur === 'iptal').length;
   const cocuk = ozetler.filter((o) => o.cocuk);
   const konu = acik.startsWith('basvuru:') ? acik.slice(8) : '';
 
   return (
     <SafeAreaView style={st.kap} edges={['top']}>
-      <PanelBaslik baslik="Hukuk" altBaslik="Onaylar, başvurular, sorular" />
+      <PanelBaslik baslik="Hukuk" navigation={navigation} />
       <ScrollView contentContainerStyle={st.ic} keyboardShouldPersistTaps="handled">
         <Text style={st.solgun}>Bu ekran takip içindir, hukuki görüş vermez. Son sözü avukat söyler.</Text>
 
@@ -148,16 +105,17 @@ export default function HukukScreen() {
 
         <View style={st.kart}>
           <Text style={st.bolum}>Başvurular</Text>
-          <Text style={st.solgun}>E-postayla ya da destekten gelen isteği buraya yaz. Son günü ekran hesaplar.</Text>
+          <Text style={st.solgun}>Destekten gelen istekler kendiliğinden eklenir. E-postayla geleni sen yaz.</Text>
           {bs.filter((b) => !b.sonuc || bitenler).map((b) => (
             <View key={b.id} style={{ gap: 4 }}>
               <Satir ad={b.ad} deger={b.sonuc ? `Bitti ${goster(b.sonuc.tarih)}` : `Son gün ${goster(b.sonGun)}`} kalin />
               <Text style={st.solgun}>{`Geliş ${goster(b.tarih)} · ${b.not}${b.sonuc ? ` · ${b.sonuc.not}` : ''}`}</Text>
               {b.gecikti && <Text style={{ color: renk.hata, fontSize: 14 }}>{b.sonuc ? 'Süresinden sonra bitti' : 'Süresi geçti'}</Text>}
-              <View style={{ flexDirection: 'row', gap: 20 }}>
+              {b.destek && !b.sonuc && <Bag yazi="Destekten cevapla" onPress={() => navigation.navigate('DestekYanit')} />}
+              {!b.destek && <View style={{ flexDirection: 'row', gap: 20 }}>
                 {!b.sonuc && <Bag yazi="Sonucu yaz" onPress={() => setAcik(`sonuc:${b.id}`)} />}
                 <Bag yazi={b.sonuc ? 'Sonucu iptal et' : 'Başvuruyu iptal et'} onPress={() => iptal(b.sonuc?.id || b.id, b.sonuc ? 'Sonuç' : 'Başvuru')} />
-              </View>
+              </View>}
               {acik === `sonuc:${b.id}` && <Form baslik="Sonuç" sabit={{ tur: 'sonuc', hedef: b.id }} alanlar={[['not', 'Ne yapıldı', true]]} kayitlar={kayitlar} kapat={kapat} />}
             </View>
           ))}

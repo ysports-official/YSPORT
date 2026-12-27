@@ -5,15 +5,15 @@
 import React, { useState } from 'react';
 import { ActivityIndicator, Alert, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { doc, serverTimestamp, setDoc } from 'firebase/firestore';
-import { auth, db } from '../../services/FirebaseConfig';
-import { HESAP, ayOzeti, devredenKdv, giderBelgesi, hizmetFaturasi, iptalMi, kaydet, kilitDenetle, kurusOku, siradaki, tarihOku, tersKayit } from '../../services/muhasebe';
+import { doc } from 'firebase/firestore';
+import { db } from '../../services/FirebaseConfig';
+import { HESAP, ayOzeti, devredenKdv, giderBelgesi, hizmetFaturasi, iptalMi, kaydet, kilitDenetle, kurusOku, siradaki, tarihOku, tersKayit, tersTarihi } from '../../services/muhasebe';
 import { gecerliOlaylar } from '../../services/odemeTakip';
 import { bankaDurumu } from '../../services/banka';
 import { denetle } from '../../services/denetimAjani';
 import AyKapanis from '../../components/AyKapanis';
 import PanelBaslik from '../../components/PanelBaslik';
-import { Alan, Satir, bugun, goster, st, tl, useMuhasebe } from '../../components/MuhasebeParca';
+import { Alan, Satir, bugun, goster, paketYaz, st, tl, useMuhasebe } from '../../components/MuhasebeParca';
 
 const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
 const iki = (n) => String(n).padStart(2, '0');
@@ -96,17 +96,12 @@ export default function MuhasebeScreen({ navigation }) {
       kilitDenetle(veri.kapanislar, f.tarih);
       kaydet(defter, f);   // borç = alacak denetimi
     } catch (e) { return e.message; }
-    try {
-      await setDoc(doc(db, 'defter', encodeURIComponent(f.anahtar)), { ...f, giren: auth.currentUser?.uid, at: serverTimestamp() });
-      return '';
-    } catch (e) {
-      return e.code === 'permission-denied' ? 'Kaydedilemedi. Yönetici izni yok, ay kapalı ya da bu belge başka cihazdan girilmiş.' : 'Kaydedilemedi. Bağlantını kontrol edip yeniden dene.';
-    }
+    return paketYaz([[doc(db, 'defter', encodeURIComponent(f.anahtar)), f]]);
   };
-  const iptal = (f) => Alert.alert('Kayıt iptal edilsin mi?', `${f.aciklama} · ${tl(toplami(f))}\n\nKayıt silinmez; bugünün tarihiyle ters kayıt yazılır. Geri alınamaz.`, [
+  const iptal = (f) => Alert.alert('Kayıt iptal edilsin mi?', `${f.aciklama} · ${tl(toplami(f))}\n\nKayıt silinmez; ${goster(tersTarihi(veri.kapanislar, f, bugun()))} tarihli ters kayıt yazılır. Geri alınamaz.`, [
     { text: 'Vazgeç', style: 'cancel' },
     { text: 'İptal et', style: 'destructive', onPress: async () => {
-      const h = await yaz(() => tersKayit(f, { belgeNo: `IPTAL-${f.belgeNo}`, tarih: bugun() }));
+      const h = await yaz(() => tersKayit(f, { belgeNo: `IPTAL-${f.belgeNo}`, tarih: tersTarihi(veri.kapanislar, f, bugun()) }));
       if (h) Alert.alert('İptal edilemedi', h);
     } },
   ]);

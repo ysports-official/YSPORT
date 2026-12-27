@@ -7,7 +7,7 @@ import { ActivityIndicator, Alert, ScrollView, Text, TouchableOpacity, View } fr
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { collection, doc } from 'firebase/firestore';
 import { db } from '../../services/FirebaseConfig';
-import { hizmetFaturasi, iptalMi, kurusOku, tahsilat, tarihOku, tersKayit } from '../../services/muhasebe';
+import { hizmetFaturasi, iptalMi, kurusOku, tahsilat, tarihOku, tersKayit, tersTarihi } from '../../services/muhasebe';
 import { ALICI_ADI, anlasmaDurumu, anlasmaOlustur, gecerliOlaylar, olayOlustur } from '../../services/odemeTakip';
 import { SOZLESME_METNI_GUNCEL } from '../../services/denetimAjani';
 import PanelBaslik from '../../components/PanelBaslik';
@@ -103,7 +103,7 @@ function Anlasma({ a, veri }) {
         const y = [[olayRef(), { anlasmaId: a.id, tur: 'iptal', hedef: o.id, tarih: bugun() }]];
         const on = o.tur === 'fatura' ? 'fatura_' : o.alici === 'platform' ? 'banka_' : null;
         const f = on && veri.defter.find((x) => x.anahtar.startsWith(on) && x.belgeNo === o.belgeNo && !iptalMi(veri.defter, x));
-        if (f) y.push(defterFisi(veri, tersKayit(f, { belgeNo: `IPTAL-${f.belgeNo}`, tarih: bugun() })));
+        if (f) y.push(defterFisi(veri, tersKayit(f, { belgeNo: `IPTAL-${f.belgeNo}`, tarih: tersTarihi(veri.kapanislar, f, bugun()) })));
         h = await paketYaz(y);
       } catch (e) { h = e.message; }
       if (h) Alert.alert('İptal edilemedi', h);
