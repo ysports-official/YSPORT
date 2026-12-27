@@ -141,7 +141,7 @@ export const ajanlarGunluk = onSchedule(
     }
     const temsilciler = ikili(await db.collection('ilTemsilcileri').where('onayli', '==', true).get());
     const sponsorlar = ikili(await db.collection('users').where('role', '==', 'sponsor').limit(500).get())
-      .map(([id, u]) => [id, { ...(u.sponsorTercih || {}), firmaAdi: u.firmaAdi || u.fullName }]);
+      .map(([id, u]) => [id, { firmaAdi: u.fullName, ...(u.sponsorTercih || {}) }]);
     const sorular = ikili(await db.collection('destekSorulari').where('cevaplandi', '==', false).limit(200).get());
     const l = [
       ...kayitAjani(sporcular, simdi),

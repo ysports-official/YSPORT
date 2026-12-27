@@ -13,11 +13,13 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import SonAramalar, { useSonAramalar } from '../../components/SonAramalar';
 import { sadelestir } from '../../services/aramaGecmisi';
-import { View, Text, TextInput, FlatList, TouchableOpacity, StyleSheet, ActivityIndicator, RefreshControl } from 'react-native';
+import { Share, View, Text, TextInput, FlatList, TouchableOpacity, StyleSheet, ActivityIndicator, RefreshControl } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { collection, doc, getDoc, query, where, limit, getDocs } from 'firebase/firestore';
 import { auth, db } from '../../services/FirebaseConfig';
 import { KAPSAM, kapsamSuzgeci } from '../../services/kurumKapsami';
+import { veliBekliyor } from '../../services/bugunKurallari';
+import { VELI_MESAJI } from '../../services/buyumeAjani';
 import { renk } from '../../theme';
 import Ikon from '../../theme/Ikon';
 
@@ -26,6 +28,7 @@ const kucuk = (t) => sadelestir(t);
 
 export default function SporcuListesiScreen({ navigation, route }) {
   const sadeceBekleyen = route?.params?.filtre === 'bekliyor';
+  const veliSuz = route?.params?.filtre === 'veli';
   const role = route?.params?.role;
   const [liste, setListe] = useState(null);
   const [kisitli, setKisitli] = useState('');
@@ -37,6 +40,7 @@ export default function SporcuListesiScreen({ navigation, route }) {
   const yukle = useCallback(async () => {
     setHata('');
     const tabloyaCevir = (docs) => [...new Map(docs.map((d) => [d.id, d])).values()].map((d) => ({ id: d.id, ...d.data() }))
+      .filter((v) => !veliSuz || veliBekliyor(v))
       .map((v) => ({
         id: v.id, ad: adOf(v), sporDali: v.sporDali || '', sehir: v.sehir || '', kulup: v.kulup || '',
         cocuk: v.isMinor !== false, onay: v.consentStatus, onayDurumu: v.onayDurumu, lisansNo: v.lisansNo || '',
@@ -64,7 +68,7 @@ export default function SporcuListesiScreen({ navigation, route }) {
       setListe([]);
     }
     setYenile(false);
-  }, [sadeceBekleyen, role]);
+  }, [sadeceBekleyen, veliSuz, role]);
 
   useEffect(() => { yukle(); }, [yukle]);
 
@@ -76,13 +80,18 @@ export default function SporcuListesiScreen({ navigation, route }) {
     <SafeAreaView style={st.kap} edges={['top']}>
       <View style={st.ust}>
         <TouchableOpacity onPress={() => navigation.goBack()} hitSlop={12} style={{ width: 36 }} accessibilityLabel="Geri"><Ikon ad="geriDon" boyut={28} renkli={renk.metin} /></TouchableOpacity>
-        <Text style={st.baslik}>{sadeceBekleyen ? 'Onay bekleyen sporcular' : 'Sporcu listesi'}</Text>
+        <Text style={st.baslik}>{sadeceBekleyen ? 'Onay bekleyen sporcular' : veliSuz ? 'Veli onayı bekleyenler' : 'Sporcu listesi'}</Text>
         <Text style={st.sayi}>{liste ? gorunen.length : ''}</Text>
       </View>
       <TextInput style={st.ara} value={ara} onChangeText={setAra} placeholder="Ad, branş, il veya kulüp ara"
         placeholderTextColor={renk.metinSolgun} autoCorrect={false}
         returnKeyType="search" onSubmitEditing={() => sonAra.ekle(ara)} />
       {!ara && <SonAramalar arama={sonAra} onSec={setAra} />}
+      {veliSuz && (
+        <TouchableOpacity style={st.paylas} onPress={() => Share.share({ message: VELI_MESAJI }).catch(() => {})}>
+          <Text style={st.paylasYazi}>Veliye hatırlatma mesajı paylaş</Text>
+        </TouchableOpacity>
+      )}
       {!!kisitli && <Text style={st.uyari}>{kisitli}</Text>}
       {liste === null ? <ActivityIndicator color={renk.vurgu} style={{ marginTop: 40 }} /> : (
         <FlatList keyboardShouldPersistTaps="handled"
@@ -120,6 +129,8 @@ const st = StyleSheet.create({
   sayi: { color: renk.metinIkinci, fontWeight: '700' },
   ara: { marginHorizontal: 16, marginBottom: 8, backgroundColor: renk.yuzey, color: renk.metin, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 10 },
   uyari: { marginHorizontal: 16, marginBottom: 8, color: renk.uyari, fontSize: 12.5, lineHeight: 18 },
+  paylas: { marginHorizontal: 16, marginBottom: 8, backgroundColor: renk.vurgu, borderRadius: 12, padding: 14, alignItems: 'center' },
+  paylasYazi: { color: renk.metin, fontWeight: '700' },
   bos: { color: renk.metinSolgun, textAlign: 'center', marginTop: 40 },
   satir: { flexDirection: 'row', gap: 12, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: renk.cizgi },
   harfKutu: { width: 40, height: 40, borderRadius: 20, backgroundColor: renk.yuzey2, alignItems: 'center', justifyContent: 'center' },

@@ -23,11 +23,16 @@ async function acikSporcular() {
   }
 }
 
+export function useAcikSporcular() {
+  const [liste, setListe] = useState(null);
+  const [hata, setHata] = useState(false);
+  useEffect(() => { acikSporcular().then(setListe, () => setHata(true)); }, []);
+  return { liste, hata };
+}
+
 export function useHukuk() {
   const { v, hata } = useKoleksiyonlar(['hukukKayitlari', 'hukukOzet', 'destekSorulari', 'anlasmalar']);
-  const [acikL, setAcikL] = useState(null);
-  const [acikHata, setAcikHata] = useState(false);
-  useEffect(() => { acikSporcular().then(setAcikL, () => setAcikHata(true)); }, []);
+  const { liste: acikL, hata: acikHata } = useAcikSporcular();
   const veri = useMemo(() => {
     if (!v || !acikL) return null;
     const acik = new Map(acikL.map((s) => [s.id, s])), ozet = new Map(v.hukukOzet.map((o) => [o.id, o]));

@@ -1,11 +1,11 @@
 /**
- * SPONSOR TERCİHİ — sponsor eşleştirme ajanının okuduğu users/{uid}.sponsorTercih:
- * { branslar, iller, istenmeyenBranslar }. Ajan yalnız TASLAK öneri yazar; teklif yöneticiden çıkar.
+ * SPONSOR TERCİHİ — users/{uid}.sponsorTercih ve aynısı sponsorTercihleri/{uid} (yönetici users'ı okuyamaz):
+ * { firmaAdi, branslar, iller, istenmeyenBranslar }. Uyan sporcular Sporcular sayfasında "Sana uygun" altında çıkar; teklif başlatmaz.
  */
 import React, { useEffect, useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, ScrollView, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { doc, getDoc, setDoc } from 'firebase/firestore';
+import { doc, getDoc, serverTimestamp, writeBatch } from 'firebase/firestore';
 import { db, auth } from '../../services/FirebaseConfig';
 import { ILLER } from '../../services/kartKurallari';
 import { SPORTS_CATALOG } from '../../data/sportsCatalog';
@@ -36,25 +36,30 @@ function Alan({ ad, ipucu, deger, degis }) {
 
 export default function SponsorTercihScreen({ navigation }) {
   const uid = auth.currentUser?.uid || '';
-  const [f, setF] = useState({ branslar: '', iller: '', istenmeyen: '' });
+  const [f, setF] = useState({ firma: '', branslar: '', iller: '', istenmeyen: '' });
   const [mesgul, setMesgul] = useState(false);
 
   useEffect(() => {
     if (!uid) return;
     getDoc(doc(db, 'users', uid)).then((d) => {
       const t = d.data()?.sponsorTercih || {};
-      setF({ branslar: (t.branslar || []).join(', '), iller: (t.iller || []).join(', '), istenmeyen: (t.istenmeyenBranslar || []).join(', ') });
+      setF({ firma: t.firmaAdi || '', branslar: (t.branslar || []).join(', '), iller: (t.iller || []).join(', '), istenmeyen: (t.istenmeyenBranslar || []).join(', ') });
     }).catch(() => {});
   }, [uid]);
 
   const kaydet = async () => {
+    const firmaAdi = f.firma.trim();
+    if (firmaAdi.length < 2) { Alert.alert('Firma adı eksik', 'Firmanın adını yaz.'); return; }
     const b = listeTemizle(f.branslar, BRANSLAR), i = listeTemizle(f.iller, ILLER), x = listeTemizle(f.istenmeyen, BRANSLAR);
     const bilinmeyen = [...b.bilinmeyen, ...i.bilinmeyen, ...x.bilinmeyen];
     if (bilinmeyen.length) { Alert.alert('Tanınmadı', `${bilinmeyen.join(', ')} — yazımı kontrol et.`); return; }
     setMesgul(true);
     try {
-      await setDoc(doc(db, 'users', uid), { sponsorTercih: { branslar: b.tamam, iller: i.tamam, istenmeyenBranslar: x.tamam } }, { merge: true });
-      Alert.alert('Kaydedildi', 'Eşleşen sporcular yöneticiye taslak olarak önerilecek.');
+      const t = { firmaAdi, branslar: b.tamam, iller: i.tamam, istenmeyenBranslar: x.tamam }, p = writeBatch(db);
+      p.set(doc(db, 'users', uid), { sponsorTercih: t }, { merge: true });
+      p.set(doc(db, 'sponsorTercihleri', uid), { ...t, at: serverTimestamp() });
+      await p.commit();
+      Alert.alert('Kaydedildi', 'Uyan sporcular, Sporcular sayfasında "Sana uygun" altında çıkar.');
       navigation?.goBack?.();
     } catch (e) { Alert.alert('Kaydedilemedi', e.message); }
     setMesgul(false);
@@ -64,7 +69,8 @@ export default function SponsorTercihScreen({ navigation }) {
     <SafeAreaView style={st.kap} edges={['top']}>
       <PanelBaslik baslik="Tercihlerim" navigation={navigation} />
       <ScrollView contentContainerStyle={{ padding: 16 }} keyboardShouldPersistTaps="handled">
-        <Text style={st.solgun}>Virgülle ayır. Bu tercihlere uyan sporcular yöneticiye öneri olarak gider; sana kendiliğinden teklif ya da mesaj gitmez.</Text>
+        <Text style={st.solgun}>Branş ve illeri virgülle ayır. Uyan sporcular, Sporcular sayfasında "Sana uygun" altında çıkar. Firma adını ve tercihlerini Y SPORTS yöneticisi de görür.</Text>
+        <Alan ad="Firma adı" ipucu="Firmanın adı" deger={f.firma} degis={(v) => setF({ ...f, firma: v.slice(0, 80) })} />
         <Alan ad="İlgilendiğin branşlar" ipucu="Futbol, Voleybol" deger={f.branslar} degis={(v) => setF({ ...f, branslar: v })} />
         <Alan ad="İller" ipucu="İstanbul, İzmir" deger={f.iller} degis={(v) => setF({ ...f, iller: v })} />
         <Alan ad="İstemediğin branşlar" ipucu="Boş bırakabilirsin" deger={f.istenmeyen} degis={(v) => setF({ ...f, istenmeyen: v })} />

@@ -799,6 +799,25 @@ service cloud.firestore {
       allow create, update: if isSelf(uid) && kaydinAynisi();
       allow delete:         if isSelf(uid);
     }
+    // Sponsorun eşleştirme tercihi (SponsorTercihScreen). Yönetici users kaydını okuyamadığı için ayrı durur.
+    match /sponsorTercihleri/{uid} {
+      function tercihListesi(l) { return l is list && l.size() <= 30; }
+      allow read:           if isSelf(uid) || isAdmin();
+      allow create, update: if isSelf(uid) && rolu(uid) == 'sponsor'
+                    && request.resource.data.keys().hasOnly(['firmaAdi', 'branslar', 'iller', 'istenmeyenBranslar', 'at'])
+                    && request.resource.data.at == request.time
+                    && kisaMetin(request.resource.data.firmaAdi) && request.resource.data.firmaAdi.size() >= 2
+                    && tercihListesi(request.resource.data.branslar) && tercihListesi(request.resource.data.iller) && tercihListesi(request.resource.data.istenmeyenBranslar);
+      allow delete:         if isSelf(uid);
+    }
+    // Büyüme ajanının haftalık sayıları (buyumeAjani.js → say). Yalnız sayı; belge kimliği haftanın pazartesisi.
+    match /buyumeHafta/{hafta} {
+      function sayi(k) { let n = request.resource.data[k]; return n is int && n >= 0; }
+      allow read:           if isAdmin();
+      allow create, update: if isAdmin() && takipDamgasi() && gunMetni(hafta)
+                    && request.resource.data.keys().hasOnly(['sporcu', 'veli', 'gorunur', 'hazir', 'sponsor', 'tercihli', 'giren', 'at'])
+                    && sayi('sporcu') && sayi('veli') && sayi('gorunur') && sayi('hazir') && sayi('sponsor') && sayi('tercihli');
+    }
     match /anlasmalar/{id} {
       allow read:   if isAdmin();
       allow create: if isAdmin() && takipDamgasi()
