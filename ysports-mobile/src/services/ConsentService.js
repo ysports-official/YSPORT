@@ -18,7 +18,7 @@ import { Platform } from 'react-native';
 import { doc, getDoc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { db } from './FirebaseConfig';
 import { gerekenBelgeler, RIZALAR, ACIK_RIZA_SURUMU } from '../data/legalTexts';
-import { eksikHesapla } from './consentRules';
+import { eksikHesapla, onayOzeti } from './consentRules';
 
 const CACHE = uid => `consents_${uid}`;
 
@@ -160,6 +160,16 @@ export async function rizaDegistir(uid, anahtar, verildi) {
     },
     consentsUpdatedAt: serverTimestamp(),
   }, { merge: true });
+}
+
+/** Onay özetini yazar; değişmediyse sunucuya gitmez. Başarısız olursa sonraki açılışta yeniden denenir. */
+export async function onayOzetiYaz(uid, profil) {
+  const ozet = onayOzeti(profil), metin = JSON.stringify(ozet), anahtar = `onayOzeti_${uid}`;
+  try {
+    if (await AsyncStorage.getItem(anahtar) === metin) return;
+    await setDoc(doc(db, 'hukukOzet', uid), { ...ozet, at: serverTimestamp() });
+    await AsyncStorage.setItem(anahtar, metin);
+  } catch (e) { console.warn('onay özeti:', e.message); }
 }
 
 /** Çıkışta önbelleği temizle — başka kullanıcı aynı cihaza girebilir. */

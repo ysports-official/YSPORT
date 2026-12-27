@@ -722,6 +722,46 @@ service cloud.firestore {
     function gunMetni(t) { return t is string && t.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$'); }
     function kisaMetin(t) { return t is string && t.size() <= 80; }
     function kurusMu(k) { return k is int && k >= 0 && k <= 200000000000; }
+    // Hukuk: başvuru, sonuç, uzman cevabı, metin onayı. Yalnız yönetici okur ve ekler; silinmez, düzeltme "iptal" kaydıyla olur.
+    function hukukMetni(k, cok) {
+      let m = request.resource.data.get(k, null);
+      return m is string && m.size() >= 2 && m.size() <= cok;
+    }
+    function hukukHedefi(turler) {
+      let h = request.resource.data.get('hedef', '');
+      return h is string && h.size() > 0 && exists(/databases/$(database)/documents/hukukKayitlari/$(h))
+        && get(/databases/$(database)/documents/hukukKayitlari/$(h)).data.tur in turler;
+    }
+    match /hukukKayitlari/{id} {
+      allow read:   if isAdmin();
+      allow create: if isAdmin() && takipDamgasi() && gunMetni(request.resource.data.tarih)
+                    && ((request.resource.data.tur == 'basvuru' && request.resource.data.keys().hasOnly(['tur', 'tarih', 'konu', 'not', 'giren', 'at'])
+                         && request.resource.data.konu in ['bilgi', 'silme', 'duzeltme', 'itiraz', 'veli', 'ihlal', 'aktarim'] && hukukMetni('not', 300))
+                     || (request.resource.data.tur == 'sonuc' && request.resource.data.keys().hasOnly(['tur', 'tarih', 'hedef', 'not', 'giren', 'at'])
+                         && hukukHedefi(['basvuru']) && hukukMetni('not', 300))
+                     || (request.resource.data.tur == 'cevap' && request.resource.data.keys().hasOnly(['tur', 'tarih', 'soru', 'kim', 'not', 'giren', 'at'])
+                         && hukukMetni('soru', 20) && hukukMetni('kim', 80) && hukukMetni('not', 1000))
+                     || (request.resource.data.tur == 'metinOnayi' && request.resource.data.keys().hasOnly(['tur', 'tarih', 'belge', 'surum', 'kim', 'giren', 'at'])
+                         && hukukMetni('belge', 20) && hukukMetni('surum', 20) && hukukMetni('kim', 80))
+                     || (request.resource.data.tur == 'iptal' && request.resource.data.keys().hasOnly(['tur', 'tarih', 'hedef', 'giren', 'at'])
+                         && hukukHedefi(['basvuru', 'sonuc', 'cevap', 'metinOnayi'])));
+      allow update, delete: if false;
+    }
+    // Onay özeti: kişi KENDİ users kaydının aynısını yazar (consentRules.js → onayOzeti). Yönetici users'ı okuyamadığı için var; ad ve e-posta yok.
+    match /hukukOzet/{uid} {
+      function kaydinAynisi() {
+        let d = request.resource.data;
+        let u = get(/databases/$(database)/documents/users/$(uid)).data;
+        return d.keys().hasOnly(['rol', 'cocuk', 'onay', 'dogumYili', 'sozlesme', 'aydinlatma', 'at']) && d.at == request.time
+          && d.rol == u.get('role', '') && d.cocuk == (u.get('isMinor', true) != false)
+          && d.onay == u.get('consentStatus', '')
+          && d.dogumYili is string && (d.dogumYili == '' ? u.get('birthDate', null) in [null, ''] : d.dogumYili == u.birthDate[0:4])
+          && d.sozlesme == u.get(['consents', 'sozlesme', 'surum'], '') && d.aydinlatma == u.get(['consents', 'aydinlatma', 'surum'], '');
+      }
+      allow read:           if isSelf(uid) || isAdmin();
+      allow create, update: if isSelf(uid) && kaydinAynisi();
+      allow delete:         if isSelf(uid);
+    }
     match /anlasmalar/{id} {
       allow read:   if isAdmin();
       allow create: if isAdmin() && takipDamgasi()

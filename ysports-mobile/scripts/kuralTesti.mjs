@@ -430,6 +430,41 @@ for (const u of ['z', 'kA', 'tS']) {
   await dene(`${u} ay kapatamaz`, false, () => setDoc(D(u, 'ayKapanis/2026-07'), kpn(u, { ay: '2026-07' })));
 }
 
+// Hukuk kayıtları
+const hk = (u, ek) => ({ tur: 'basvuru', tarih: '2026-12-28', konu: 'silme', not: 'silme istedi', giren: u, at: serverTimestamp(), ...ek });
+const hkz = (u, id, v) => () => setDoc(D(u, `hukukKayitlari/${id}`), v);
+const { konu: _k, not: _n, ...bosHk } = hk('ad');
+await dene('yönetici başvuru kaydeder', true, hkz('ad', 'h1', hk('ad')));
+await dene('tanınmayan konu olmaz', false, hkz('ad', 'h2', hk('ad', { konu: 'x' })));
+await dene('başka alan yazılamaz', false, hkz('ad', 'h2', hk('ad', { eposta: 'a@b.c' })));
+await dene('başkası adına yazılamaz', false, hkz('ad', 'h2', hk('z')));
+await dene('sonuç var olan başvuruya yazılır', true, hkz('ad', 'h2', { ...bosHk, tur: 'sonuc', hedef: 'h1', not: 'silindi' }));
+await dene('olmayan başvuruya sonuç olmaz', false, hkz('ad', 'h3', { ...bosHk, tur: 'sonuc', hedef: 'yok', not: 'silindi' }));
+await dene('sonuca sonuç olmaz', false, hkz('ad', 'h3', { ...bosHk, tur: 'sonuc', hedef: 'h2', not: 'silindi' }));
+await dene('cevap yazılır', true, hkz('ad', 'h3', { ...bosHk, tur: 'cevap', soru: 'a1', kim: 'Avukat', not: 'evet' }));
+await dene('kimin verdiği belli olmayan cevap olmaz', false, hkz('ad', 'h4', { ...bosHk, tur: 'cevap', soru: 'a1', not: 'evet' }));
+await dene('metin onayı yazılır', true, hkz('ad', 'h4', { ...bosHk, tur: 'metinOnayi', belge: 'sporcu', surum: 'abc', kim: 'Avukat' }));
+await dene('iptal yazılır', true, hkz('ad', 'h5', { ...bosHk, tur: 'iptal', hedef: 'h4' }));
+await dene('iptal iptal edilemez', false, hkz('ad', 'h6', { ...bosHk, tur: 'iptal', hedef: 'h5' }));
+await dene('hukuk kaydı değişmez', false, () => updateDoc(D('ad', 'hukukKayitlari/h1'), { not: 'başka' }));
+await dene('hukuk kaydı silinmez', false, () => deleteDoc(D('ad', 'hukukKayitlari/h1')));
+for (const u of ['z', 'kA', 'tS']) {
+  await dene(`${u} hukuk kaydı okuyamaz`, false, () => getDoc(D(u, 'hukukKayitlari/h1')));
+  await dene(`${u} hukuk kaydı yazamaz`, false, hkz(u, 'h9', hk(u)));
+}
+// Onay özeti: users kaydıyla aynı olmak zorunda
+await kur('users/oz', { role: 'sporcu', isMinor: true, consentStatus: 'pending', birthDate: '2012-03-04', email: 'oz@x.com', consents: { sozlesme: { surum: 's1' } } });
+const oz = (ek) => () => setDoc(D('oz', 'hukukOzet/oz'), { rol: 'sporcu', cocuk: true, onay: 'pending', dogumYili: '2012', sozlesme: 's1', aydinlatma: '', at: serverTimestamp(), ...ek });
+await dene('kişi kendi özetini yazar', true, oz());
+for (const ek of [{ rol: 'kulup' }, { cocuk: false }, { onay: 'approved' }, { dogumYili: '2000' }, { dogumYili: '' }, { sozlesme: 's2' }, { aydinlatma: 'x' }, { email: 'oz@x.com' }]) await dene(`özet uydurulamaz ${Object.keys(ek)}`, false, oz(ek));
+await kur('users/oz2', { role: 'izleyici' });
+await dene('doğum tarihi olmayan eski hesap özet yazar', true, () => setDoc(D('oz2', 'hukukOzet/oz2'), { rol: 'izleyici', cocuk: true, onay: '', dogumYili: '', sozlesme: '', aydinlatma: '', at: serverTimestamp() }));
+await dene('başkasının özeti yazılamaz', false, () => setDoc(D('z', 'hukukOzet/oz'), { rol: 'sporcu' }));
+await dene('başkası özet okuyamaz', false, () => getDoc(D('kA', 'hukukOzet/oz')));
+await dene('yönetici özetleri listeler', true, () => getDocs(collection(kim('ad'), 'hukukOzet')));
+await dene('yönetici users okuyamaz', false, () => getDoc(D('ad', 'users/oz')));
+await dene('kişi özetini siler', true, () => deleteDoc(D('oz', 'hukukOzet/oz')));
+
 // Ödeme takibi
 const anl = (uid, ek) => ({ sporcu: 'Ali', sponsor: 'M', federasyon: 'TFF', kulup: '', temsilci: '', brutKurus: 1000, imza: '2026-12-01', kucuk: false, veliOnay: '', giren: uid, at: serverTimestamp(), ...ek });
 const oly = (uid, ek) => ({ anlasmaId: 'an1', tur: 'bildirim', tarih: '2026-12-02', giren: uid, at: serverTimestamp(), ...ek });

@@ -193,3 +193,16 @@ export function onayKaniti({ token, rol, kanal = ONAY_KANALI }) {
     // saf fonksiyon Firebase'e bağımlı olmasın diye burada üretilmez.
   };
 }
+
+/**
+ * Yöneticinin hukuk ekranı için onay özeti (hukukOzet/{uid}). Yönetici users kaydını OKUYAMAZ;
+ * ad, e-posta, tam doğum tarihi ve sağlık bilgisi bilerek burada yok. Kural, alanların users kaydıyla aynı olmasını şart koşar.
+ */
+export const onayOzeti = (p) => ({
+  rol: p.role || '',
+  cocuk: p.isMinor !== false,
+  onay: p.consentStatus || '',
+  dogumYili: String(p.birthDate || '').slice(0, 4),
+  sozlesme: p.consents?.sozlesme?.surum || '',
+  aydinlatma: p.consents?.aydinlatma?.surum || '',
+});

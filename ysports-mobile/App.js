@@ -20,6 +20,8 @@ import MainScreen           from './src/screens/MainScreen';
 import ConsentPendingScreen from './src/screens/ConsentPendingScreen';
 import OnayKapisiScreen from './src/screens/OnayKapisiScreen';
 import { gerekenBelgeler } from './src/data/legalTexts';
+import { onayOzeti } from './src/services/consentRules';
+import { onayOzetiYaz } from './src/services/ConsentService';
 import ParentConsentScreen  from './src/screens/ParentConsentScreen';
 import ProfilTamamlaScreen  from './src/screens/ProfilTamamlaScreen';
 
@@ -86,6 +88,10 @@ export default function App() {
         .catch((e) => console.warn('consent revoke:', e.message));
     }, (e) => console.warn('consent watch:', e.message));
   }, [user, onayliIstek]);
+
+  // Yönetici sözleşme ve veli onayı eksiklerini bu küçük özetten görür (ad ve e-posta içermez).
+  const ozet = user && profile?.role ? JSON.stringify(onayOzeti(profile)) : null;
+  useEffect(() => { if (ozet) onayOzetiYaz(user.uid, profile); }, [user, ozet]);
 
   if (showSplash) return <SplashScreen onFinish={() => setShowSplash(false)} />;
   if (user === undefined) return <Loading />;
