@@ -1,22 +1,26 @@
 /**
  * DESTEK SORULARI (yönetici) — soruları okur, cevap yazar; cevap kişinin Destek sayfasında görünür.
- * Sunucu gerekmez. Taslak ajanKurallari.destekAjani'ndan gelir ve kendiliğinden GÖNDERİLMEZ.
+ * Sunucu gerekmez. Taslak cevapAjani'ndan gelir ve kendiliğinden GÖNDERİLMEZ.
  */
 import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, Alert, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { collection, doc, getDoc, limit, onSnapshot, orderBy, query, serverTimestamp, updateDoc } from 'firebase/firestore';
 import { db } from '../../services/FirebaseConfig';
-import { destekAjani } from '../../services/ajanKurallari';
+import { ROLLER } from '../../services/cevapAjani';
+import { taslak as taslakBul } from '../../services/ajanDenetimi';
+import OgretForm from '../../components/OgretForm';
 import { renk } from '../../theme';
 import PanelBaslik from '../../components/PanelBaslik';
 
 const tarih = (t) => t?.toDate?.().toLocaleString('tr-TR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) || '';
 
-function Soru({ q, kisi }) {
+function Soru({ q, kisi, bilgiler }) {
+  const [ogret, setOgret] = useState(false);
+  const ogrendi = bilgiler.some((b) => b.id === q.id && b.durum === 'acik');
   const [metin, setMetin] = useState(null);   // null: kapalı
   const [mesgul, setMesgul] = useState(false);
-  const taslak = q.cevap ? '' : destekAjani(q.id, q.soru)?.veri?.taslak || '';
+  const taslak = q.cevap ? '' : taslakBul(q.rol || 'sporcu', q.soru, bilgiler);
 
   const gonder = async () => {
     const cevap = metin.trim();
@@ -33,9 +37,13 @@ function Soru({ q, kisi }) {
 
   return (
     <View style={st.kart}>
-      <Text style={st.solgun}>{[kisi, tarih(q.createdAt)].filter(Boolean).join(' · ')}</Text>
+      <Text style={st.solgun}>{[ROLLER[q.rol], kisi, tarih(q.createdAt)].filter(Boolean).join(' · ')}</Text>
       <Text style={st.metin}>{q.soru}</Text>
       {!!q.cevap && metin === null && <Text style={st.cevap}>{q.cevap}</Text>}
+      {!!q.cevap && metin === null && (ogret
+        ? <OgretForm ilk={{ id: q.id, soru: q.soru.slice(0, 200), cevap: q.cevap.slice(0, 1000), roller: ROLLER[q.rol] ? [q.rol] : [] }} bilgiler={bilgiler} kapat={() => setOgret(false)} />
+        : ogrendi ? <Text style={st.solgun}>Ajan bu cevabı biliyor, aynı soruya kendisi cevap verir.</Text>
+          : <TouchableOpacity style={st.dugme} onPress={() => setOgret(true)}><Text style={st.dugmeYazi}>Ajana öğret</Text></TouchableOpacity>)}
       {metin === null ? (
         <TouchableOpacity style={[st.dugme, !!q.cevap && st.ikincil]} onPress={() => setMetin(q.cevap || taslak)}>
           <Text style={st.dugmeYazi}>{q.cevap ? 'Cevabı düzelt' : 'Cevapla'}</Text>
@@ -61,6 +69,8 @@ export default function DestekYanitScreen({ navigation }) {
   const [liste, setListe] = useState(null);
   const [hata, setHata] = useState(false);
   const [kisiler, setKisiler] = useState({});
+  const [bilgiler, setBilgiler] = useState([]);
+  useEffect(() => onSnapshot(collection(db, 'ajanBilgi'), (s) => setBilgiler(s.docs.map((d) => ({ ...d.data(), id: d.id }))), () => {}), []);
 
   // ponytail: son 200 soru; daha fazlası gerekirse sayfalama eklenir.
   useEffect(() => onSnapshot(query(collection(db, 'destekSorulari'), orderBy('createdAt', 'desc'), limit(200)),
@@ -84,9 +94,9 @@ export default function DestekYanitScreen({ navigation }) {
         {liste === null && <ActivityIndicator color={renk.vurgu} />}
         {hata && <Text style={st.uyari}>Sorular açılamadı. Bağlantını kontrol edip sayfayı yeniden aç.</Text>}
         {liste && !hata && <Text style={st.bolum}>{bekleyen.length ? `Cevap bekleyen (${bekleyen.length})` : 'Cevap bekleyen soru yok'}</Text>}
-        {bekleyen.map((q) => <Soru key={q.id} q={q} kisi={kisiler[q.uid]} />)}
+        {bekleyen.map((q) => <Soru key={q.id} q={q} kisi={kisiler[q.uid]} bilgiler={bilgiler} />)}
         {biten.length > 0 && <Text style={st.bolum}>Cevaplananlar</Text>}
-        {biten.map((q) => <Soru key={q.id} q={q} kisi={kisiler[q.uid]} />)}
+        {biten.map((q) => <Soru key={q.id} q={q} kisi={kisiler[q.uid]} bilgiler={bilgiler} />)}
       </ScrollView>
     </SafeAreaView>
   );

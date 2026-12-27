@@ -6,6 +6,7 @@ import {
   ScrollView, View, Text, TextInput, TouchableOpacity,
   ActivityIndicator, FlatList, StatusBar, StyleSheet, Alert,
 } from 'react-native';
+import KocKarti, { useKoc } from '../../components/KocKarti';
 import PanelBaslik, { onayDusecekSor } from '../../components/PanelBaslik';
 import { KAPSAM, onayDuser } from '../../services/kurumKapsami';
 import { ILLER } from '../../services/kartKurallari';
@@ -46,6 +47,9 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
   const [saving, setSaving]         = useState(false);
   const [saved, setSaved]           = useState(false);
   const scrollRef = useRef(null);
+  const koc = useKoc(uid);
+  // Panele her dönüşte koç kayıtları yeniden sayar.
+  useEffect(() => { if (!uid) return undefined; koc.yukle(); return navigation.addListener?.('focus', koc.yukle); }, [uid]);
 
   // ── init ──
   useEffect(() => {
@@ -243,6 +247,11 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
             <Text style={s.editBtnText}>Düzenle</Text>
           </TouchableOpacity>
         </View>
+
+        <KocKarti koc={koc} uid={uid} />
+        <TouchableOpacity style={[s.approveBtn, { marginTop: 10, alignItems: 'center' }]} onPress={() => navigation.navigate('Destek', { uid, role: 'temsilci' })}>
+          <Text style={s.approveTxt}>Koçuna soru sor</Text>
+        </TouchableOpacity>
 
         {/* ── İstatistikler ── */}
         <Text style={s.sectionTitle}>İl İstatistikleri</Text>

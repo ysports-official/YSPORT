@@ -9,7 +9,7 @@ const PANEL = { kulup: 'KulupPanel', federasyon: 'FederasyonPanel', temsilci: 'I
 /** Adayın hâlâ karar bekleyip beklemediği (eski kayıtlarda `durum` yok). */
 export const adayBekliyor = (a) => !a.durum || a.durum === 'bekliyor';
 
-export function bugunIsleri({ role, kurum = {}, user = {}, belgeler = [], bekleyen = null, puansiz = null, antrenman = '' }) {
+export function bugunIsleri({ role, kurum = {}, user = {}, belgeler = [], bekleyen = null, puansiz = null, antrenman = '', yeniHafta = false }) {
   const panel = PANEL[role];
   if (!panel) return [];
   const l = [];
@@ -32,6 +32,7 @@ export function bugunIsleri({ role, kurum = {}, user = {}, belgeler = [], bekley
     if (role === 'federasyon') ekle('bekleyen', 'sporcu', `${bekleyen} sporcu onayını bekliyor`, 'Listeyi aç', 'uyari', { ekran: 'SporcuListesi', params: { filtre: 'bekliyor' } });
     if (role === 'temsilci') ekle('bekleyen', 'sporcu', `${bekleyen} aday onayını bekliyor`, 'Kulüplerin eklediği sporcular', 'uyari', { ekran: panel });
   }
+  if (role === 'temsilci' && yeniHafta) ekle('koc', 'liste', 'Yeni haftalık planın hazır', 'Koçunun önerilerine bak', 'uyari', { ekran: 'Destek' });
   if (role === 'temsilci' && puansiz > 0) {
     ekle('puansiz', 'performans', `${puansiz} sporcunun puanı doğrulanmadı`, 'Ölçümlerine bak, doğrula', 'bilgi', { ekran: panel });
   }

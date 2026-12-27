@@ -1,0 +1,114 @@
+/**
+ * CEVAP AJANI — sporcu, kulüp, federasyon, sponsor ve il temsilcisinin sorularına cevap verir. SAF; telefonda çalışır.
+ * Dışarıya soru gitmez, dış yapay zekâ yoktur. Yalnız denetlenmiş bilgiden (ajanBilgi.js + yöneticinin öğrettikleri)
+ * cevap verir; bilmediğini uydurmaz, "Yöneticiye sor"u gösterir. Para, hukuk, sağlık ve güvenlik konusunda karar vermez.
+ */
+import { BILGI } from '../data/ajanBilgi.js';
+import { SINAV } from '../data/ajanSinavi.js';
+import { kisiselVeriVar, kvkkKonusu } from './hukukAjani.js';
+
+export const ROLLER = Object.freeze({ sporcu: 'Sporcu', kulup: 'Kulüp', federasyon: 'Federasyon', sponsor: 'Sponsor', temsilci: 'İl temsilcisi' });
+
+const HARF = { ı: 'i', ş: 's', ç: 'c', ğ: 'g', ü: 'u', ö: 'o', â: 'a', î: 'i', û: 'u' };
+export const sade = (m) => String(m || '').toLocaleLowerCase('tr').replace(/[ışçğüöâîû]/g, (c) => HARF[c]).replace(/[^a-z0-9]+/g, ' ').trim();
+const BOS = new Set('ve veya ya da de nedir miyiz musun misiniz mudur midir mi mu miyim muyum misin ben bana beni benim bir bu su o icin ile ama gibi var yok nasil neden nicin ne nerede nereden hangi kim kac cok daha olur olarak istiyorum istiyoruz lazim gerek lutfen merhaba selam acaba y sports'.split(' '));
+const anlamli = (m) => sade(m).split(' ').filter((w) => w.length > 1 && !BOS.has(w));
+
+const ACIL = /\b(taciz|istismar|tehdit|siddet|dayak|dovdu|dovuyor|intihar|kacir(di|iyor|acak)|santaj|elle(di|yor)|dokun(du|uyor)|soyun|ciplak|cinsel|uygunsuz|tecavuz|olmek ist|oldur|kendi(me|ne|mi) zarar|rahatsiz edi|korkuyorum|kotu davran|zorluyor|(bana|beni|cocug\w+|ogl\w+|kiz\w+) (\w+ )?vur(du|uyor))/;
+const SAGLIK = /\b(sakat|agri(?! (il|ili|ilinde|ilinden|temsilci\w*)\b)|ilac|doping|hasta|ameliyat|diyet|kilo (al|ver)|kemik|bilegim|dizim|bas donme|steroid|takviye)/;
+const HASSAS = /\b(para|ucret|odeme|odenecek|pay(im|i|imi|lar|lari)?\b|yuzde|komisyon|vergi|fatura|stopaj|iade|maas|sozlesme|madde|avukat|dava|mahkeme|tazminat|fesih|feshet|sikayet|ceza|imzala)/;
+
+/** Bir harf hatasını hoş görür (yalnız uzun kelimede). */
+function basi(w, k) {
+  if (w.startsWith(k)) return true;
+  if (k.length < 6 || w.length < k.length - 1) return false;
+  for (const n of [k.length - 1, k.length, k.length + 1]) {
+    const p = w.slice(0, n); let i = 0;
+    while (i < p.length && p[i] === k[i]) i++;
+    if (i > 1 && (p.slice(i + 1) === k.slice(i + 1) || p.slice(i) === k.slice(i + 1) || p.slice(i + 1) === k.slice(i))) return true;
+  }
+  return false;
+}
+const grupVar = (metin, kelimeler, g) => g.split('|').some((k) => (k.includes(' ') ? ` ${metin}`.includes(` ${k}`) : k.length < 3 ? kelimeler.includes(k) : kelimeler.some((w) => basi(w, k))));
+
+/** Yöneticinin öğrettiği cevap: anahtar kelimeleri sorusundan çıkar. */
+const ogretilen = (b) => ({ id: b.id, r: b.roller, soru: b.soru, c: b.cevap, k: [...new Set(anlamli(b.soru).map((w) => w.slice(0, 4)))], ogrenildi: true });
+
+/** Rolün bildiği her şey. Aynı kimlikli öğretilmiş kayıt hazır cevabın yerine geçer; 'kapali' olan söylenmez. */
+export function bilgiListesi(rol, ogrenilen = []) {
+  const o = new Map(ogrenilen.map((b) => [b.id, b]));
+  return [...ogrenilen.filter((b) => b.durum === 'acik').map((b) => { const h = BILGI.find((x) => x.id === b.id); return h ? { ...h, r: b.roller, c: b.cevap, koc: undefined, ogrenildi: true } : ogretilen(b); }),
+    ...BILGI.filter((b) => !o.has(b.id))].filter((b) => b.r.includes('*') || b.r.includes(rol));
+}
+
+/** Boş ekranda gösterilen örnek sorular. */
+export const ornekler = (rol, ogrenilen = [], n = 5) => {
+  const l = bilgiListesi(rol, ogrenilen);
+  return [...l.filter((b) => !b.r.includes('*') && b.r.length < 3), ...l.filter((b) => b.r.includes('*') || b.r.length >= 3)].slice(0, n).map((b) => ({ id: b.id, soru: b.soru }));
+};
+
+/**
+ * tur: 'cevap' (bilgi) · 'secenek' (emin değil, sorar) · 'yonetici' (karar insanda) · 'saglik' · 'acil' · 'bilmiyor'
+ * sor: "Yöneticiye sor" düğmesi gösterilsin mi
+ */
+export function cevapla(rol, soru, ogrenilen = []) {
+  const metin = sade(soru), kelimeler = metin.split(' ').filter(Boolean);
+  if (!kelimeler.length) return { tur: 'bilmiyor', metin: 'Sorunu birkaç kelimeyle yaz.', sor: false };
+  if (ACIL.test(metin)) return { tur: 'acil', sor: true, metin: 'Tehlikedeysen hemen 112\'yi ara. Sosyal destek için 183\'ü arayabilirsin. Güvendiğin bir yetişkine de söyle. İstersen "Yöneticiye sor" ile bize bildir; yönetici okur.' };
+  const liste = bilgiListesi(rol, ogrenilen), anlam = anlamli(soru);
+  const ayni = liste.find((b) => sade(b.soru) === metin);
+  const puanli = liste.map((b) => {
+    const tutan = b.k.filter((g) => grupVar(metin, kelimeler, g)).length;
+    const kapsam = b.k.length ? tutan / b.k.length : 0;
+    const soruda = anlam.length ? anlam.filter((w) => b.k.some((g) => grupVar(w, [w], g))).length / anlam.length : 0;
+    // Öğretilen cevap kısa ve rastlantı eseri uymasın: en az iki kelime tutmalı.
+    const tam = b.ogrenildi && !BILGI.some((x) => x.id === b.id) ? tutan >= 2 && kapsam >= 0.75 : kapsam === 1;
+    return { b, tam, tutan, kapsam, soruda, p: tutan + soruda + kapsam };
+  }).sort((x, y) => y.p - x.p);
+  const tamlar = puanli.filter((x) => x.tam), en = tamlar[0];
+  const ver = (b) => ({ tur: 'cevap', id: b.id, soru: b.soru, metin: b.c, git: b.git, koc: b.koc, sor: true });
+
+  if (ayni) return ver(ayni);
+  if (en?.b.acik) return ver(en.b);
+  if (kvkkKonusu(soru)) return { tur: 'yonetici', sor: true, metin: 'Bu, kişisel verilerinle ilgili bir istek olabilir ve yasal süresi var. "Yöneticiye sor"a dokunursan başvuru olarak kaydedilir ve cevabı Soruların bölümünde görürsün.' };
+  if (SAGLIK.test(metin)) return { tur: 'saglik', sor: false, metin: 'Sağlık konusunda cevap veremem. Doktoruna danış, antrenörüne haber ver. Buraya sağlık bilgini yazma.' };
+  if (HASSAS.test(metin)) return { tur: 'yonetici', sor: true, metin: 'Para, sözleşme ve şikâyet konularında karar yöneticinindir; ben tahmin yürütmem. Soruyu ona iletebilirsin.' };
+  if (en && !(tamlar[1] && tamlar[1].p === en.p)) return ver(en.b);
+  const secenek = puanli.filter((x) => x.tam || (x.kapsam >= 0.5 && x.soruda > 0)).slice(0, 3).map(({ b }) => ({ id: b.id, soru: b.soru }));
+  if (secenek.length) return { tur: 'secenek', secenek, sor: true, metin: 'Tam emin olamadım. Bunlardan birini mi soruyorsun?' };
+  return { tur: 'bilmiyor', sor: true, metin: 'Bunu bilmiyorum, uydurmak da istemem. "Yöneticiye sor"a dokunursan cevabı burada görürsün.' };
+}
+
+/* ─── DENETÇİ ─── Öğretilen cevap yayına girmeden ve her panel açılışında bu süzgeçten geçer. */
+const SOZ = /\b(garanti (ediyor|ederiz|veriyor)|kesinlikle sponsor|soz veriyoruz|mutlaka (sponsor|kazan))/;
+
+/** Sınav: sabit sorulara beklenen cevap geliyor mu? Yanlışları döner. */
+export const sinav = (ogrenilen = []) => SINAV.map(([rol, soru, beklenen]) => ({ rol, soru, beklenen, gelen: ((c) => (c.tur === 'cevap' ? c.id : c.tur))(cevapla(rol, soru, ogrenilen)) }))
+  .filter((x) => x.gelen !== x.beklenen);
+
+/** Metnin kendisindeki sorunlar: kişisel veri, söz, oran, sağlık, güvenlik. */
+export function metinSorunlari(yeni) {
+  const s = [], soru = String(yeni.soru || '').trim(), cevap = String(yeni.cevap || '').trim();
+  const ikisi = `${soru} ${cevap}`;
+  if (!yeni.roller?.length || yeni.roller.some((r) => !ROLLER[r])) s.push('Kimlere cevap verileceğini seç.');
+  if (soru.length < 8 || soru.length > 200) s.push('Soruyu 8 ile 200 harf arasında yaz.');
+  if (cevap.length < 10 || cevap.length > 1000) s.push('Cevabı 10 ile 1000 harf arasında yaz.');
+  if (kisiselVeriVar(ikisi)) s.push('Telefon, e-posta ya da kimlik numarası var. Herkes okuyacağı için çıkar.');
+  if (SOZ.test(sade(cevap))) s.push('Cevapta kesin söz var. Sponsor ya da kazanç sözü verme.');
+  if (/% ?\d|\d ?%|yuzde \d/.test(cevap.toLocaleLowerCase('tr').replace('yüzde', 'yuzde'))) s.push('Oran yazma. Pay oranı sözleşmede yazar, yeni metni avukat onaylamadı.');
+  if (SAGLIK.test(sade(ikisi))) s.push('Sağlık konusu ajana öğretilemez.');
+  if (ACIL.test(sade(ikisi))) s.push('Güvenlik konusu ajana öğretilemez; bu soruları sen okumalısın.');
+  if (new Set(anlamli(soru).map((w) => w.slice(0, 4))).size < 2 && !BILGI.some((b) => b.id === yeni.id)) s.push('Soruyu biraz daha açık yaz; tek kelimeyle yanlış sorulara cevap verir.');
+  return s;
+}
+/** Yeni öğretilecek cevabın sorunları (boş liste = öğretilebilir). */
+export function ogretimDenetle(yeni, ogrenilen = []) {
+  const s = metinSorunlari(yeni);
+  if (s.length) return s;
+  const diger = ogrenilen.filter((b) => b.id !== yeni.id);
+  const cakisan = diger.find((b) => b.durum === 'acik' && sade(b.soru) === sade(yeni.soru) && b.roller.some((r) => yeni.roller.includes(r)));
+  if (cakisan) return ['Bu soru zaten öğretilmiş. Eskisini durdur ya da düzelt.'];
+  const once = new Set(sinav(diger).map((x) => x.rol + x.soru));
+  const bozulan = sinav([...diger, { ...yeni, durum: 'acik' }]).filter((x) => !once.has(x.rol + x.soru));
+  return bozulan.length ? [`Bu cevap başka soruları bozuyor. Örnek: "${bozulan[0].soru}". Soruyu daha açık yaz.`] : [];
+}
