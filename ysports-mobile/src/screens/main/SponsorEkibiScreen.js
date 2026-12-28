@@ -1,12 +1,13 @@
 /** SPONSOR BULMA (yönetici) — beş ajanın işi: nerede ara, kimi seç, ne yaz, ne zaman hatırlat, hata var mı. Mesajı gönderen sensin. */
 import React, { useMemo, useState } from 'react';
-import { ActivityIndicator, Alert, Linking, ScrollView, Share, Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Alert, ScrollView, Share, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { collection, doc } from 'firebase/firestore';
 import PanelBaslik from '../../components/PanelBaslik';
 import { Alan, Dugme, Satir, bugun, goster, paketYaz, st } from '../../components/MuhasebeParca';
 import { useSponsorEkibi } from '../../components/SponsorEkibiParca';
 import { db } from '../../services/FirebaseConfig';
+import { baglantiAc } from '../../services/destegeYaz';
 import { ILLER } from '../../services/kartKurallari';
 import { listedenBul } from '../../services/aramaGecmisi';
 import { DURUMLAR, GORUSME, HAFTALIK, SEKTORLER, SONRAKI, adayOlustur, arastir, ekipDenetle, ele, hafta, hazirlar, ilerlet, kaynaklar, mesaj, takip } from '../../services/sponsorEkibi';
@@ -74,12 +75,12 @@ export default function SponsorEkibiScreen({ navigation }) {
           <View style={st.kart}>
             <Baslik ad="Nerede aramalı?" ne={h.hazir.length ? `Araştırmacı ajan, sponsora hazır sporcuların iline baktı: ${h.hazir.slice(0, 3).map((x) => `${x.il} ${x.dal} (${x.n})`).join(', ')}.` : 'Sponsora hazır sporcu yok. Önce Büyüme ekranındaki adımları tamamla; aranacak il o zaman belli olur.'} />
             {h.ara.map((x) => (
-              <TouchableOpacity key={x.soz} style={[st.satir, { minHeight: 48 }]} accessibilityRole="link" onPress={() => Linking.openURL(x.adres).catch(() => {})}>
+              <TouchableOpacity key={x.soz} style={[st.satir, { minHeight: 48 }]} accessibilityRole="link" onPress={() => baglantiAc(x.adres)}>
                 <Text style={[st.metin, { flex: 1 }]}>{x.soz}</Text><Text style={{ color: renk.vurgu, fontWeight: '700' }}>Haritada ara</Text>
               </TouchableOpacity>
             ))}
             {kaynaklar(veri.sporcular).map((x) => (
-              <TouchableOpacity key={x.ad} style={[st.satir, { minHeight: 48 }]} accessibilityRole="link" onPress={() => Linking.openURL(x.adres).catch(() => {})}>
+              <TouchableOpacity key={x.ad} style={[st.satir, { minHeight: 48 }]} accessibilityRole="link" onPress={() => baglantiAc(x.adres)}>
                 <Text style={[st.metin, { flex: 1 }]}>{x.ad}</Text><Text style={{ color: renk.vurgu, fontWeight: '700' }}>İnternette ara</Text>
               </TouchableOpacity>
             ))}

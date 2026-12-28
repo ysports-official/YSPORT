@@ -31,7 +31,7 @@ export function kaynaklar(sporcular) {
   const { il, dal } = hazirlar(sporcular)[0] || {};
   if (!il) return [];
   return [
-    ['Sponsorluk başvurusu alan firmalar', '"sponsorluk başvurusu" formu spor firma'],
+    ['Sponsorluk başvurusu alan firmalar', 'sponsorluk başvurusu kabul eden şirketler spor Türkiye'],
     [`${il} çevresinde spora destek veren firmalar`, `${il} ${dal} sponsor firma`],
     ['Bu dalda sponsor olan markalar', `${dal} turnuva sponsorları Türkiye`],
     [`${il} ticaret ve sanayi odası üyeleri`, `${il} ticaret ve sanayi odası üye firmalar`],

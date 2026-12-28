@@ -1,12 +1,13 @@
 /** FEDERASYON İLİŞKİLERİ (yönetici) — her dalın federasyonuyla yazışma: kime yaz, ne yaz, gelen yazıya ne cevap ver. Gönderen sensin. */
 import React, { useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, Alert, Linking, ScrollView, Share, Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Alert, ScrollView, Share, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { doc } from 'firebase/firestore';
 import PanelBaslik from '../../components/PanelBaslik';
 import { Alan, Dugme, Satir, bugun, goster, paketYaz, st } from '../../components/MuhasebeParca';
 import { Bulgular, useFederasyonlar } from '../../components/DestekParca';
 import { db } from '../../services/FirebaseConfig';
+import { baglantiAc } from '../../services/destegeYaz';
 import { sade } from '../../services/cevapAjani';
 import { DURUMLAR, FEDERASYONSUZ, KONULAR, SONRAKI, cevapOner, eksikKonular, federasyonDenetle, ilerlet, mesaj, ozet, sirala, takip } from '../../services/federasyonIliskileri';
 import { renk } from '../../theme';
@@ -92,7 +93,7 @@ export default function FederasyonIliskiScreen({ navigation }) {
                 </TouchableOpacity>
                 {acik === f.id && <>
                   <Text style={st.solgun}>Dallar: {f.dallar.join(', ')}</Text>
-                  {!!f.web && <Hap yazi={`Sitesini aç: ${f.web}`} onPress={() => Linking.openURL(`https://${f.web}`).catch(() => {})} />}
+                  {!!f.web && <Hap yazi={`Sitesini aç: ${f.web}`} onPress={() => baglantiAc(`https://${f.web}`)} />}
                   {k.durum !== 'istemiyor' && <Yaz key={`i${k.iletisim}`} ad="Kurumsal e-posta ya da telefon (kişisel numara yazma)" ilk={k.iletisim} maxLength={120} autoCapitalize="none" kaydet={(iletisim) => yaz(f, k, { iletisim })} />}
                   {k.durum === 'cevapladi' && <Cevapla gonder={(m) => paylas(f, k, m, 'cevaplandi')} />}
                   {!!k.iletisim && SONRAKI[k.durum].includes('yazildi') && <View style={st.sira}><Dugme yazi={k.durum === 'yazilmadi' ? 'İlk yazıyı hazırla' : 'Yeniden yaz'} pasif={mesgul} onPress={() => paylas(f, k, mesaj(f, k, k.durum === 'yazilmadi' ? 'ilk' : 'bilgi'), 'yazildi')} /></View>}
