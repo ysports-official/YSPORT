@@ -1,6 +1,6 @@
 /** SPOR DALI AJANI ekranı. Sohbet kaydedilmez, soru telefondan çıkmaz (services/dalAjani.js). */
 import React, { useRef, useState } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { KeyboardAvoidingView, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import PanelBaslik from '../../components/PanelBaslik';
 import { sporBul } from '../../data/sportsCatalog';
@@ -22,7 +22,7 @@ export default function DalAjaniScreen({ route, navigation }) {
   return (
     <SafeAreaView style={st.kap} edges={['top']}>
       <PanelBaslik baslik={`${s.name} ajanı`} navigation={navigation} />
-      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
         <ScrollView ref={kaydir} keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 16, gap: 12 }} onContentSizeChange={() => sohbet.length && kaydir.current?.scrollToEnd({ animated: true })}>
           {!sohbet.length && <View style={{ gap: 8 }}><Text style={st.baslik}>Ne öğrenmek istiyorsun?</Text><Secenek l={ornekSorular(sporId)} /></View>}
           {sohbet.map((x) => (
