@@ -635,6 +635,7 @@ başkasıyla
 başla
 başladı
 başladığında
+başladıktan
 başlama
 başlamadan
 başlamak
@@ -721,6 +722,7 @@ belgeleri
 belgelerin
 belgelerinden
 belgelerini
+belgelersen
 belgenin
 belgesi
 belgesinde
@@ -753,6 +755,7 @@ benimsediği
 benzeri
 benzerleri
 beraberlik
+beraberlikte
 beslenme
 beş
 beşinci
@@ -767,6 +770,7 @@ beyannamede
 beyannamesi
 beyannamesinin
 beyaz
+bgl
 bırak
 bırakabilirsin
 bırakın
@@ -1052,6 +1056,7 @@ büyükler
 büyüklerde
 büyüklerin
 büyüklükler
+büyüksen
 büyükşehir
 büyüme
 büyümeden
@@ -1080,6 +1085,7 @@ cevapsız
 cevapta
 ceza
 cezai
+cezalı
 cezası
 cihaz
 cihazı
@@ -1158,7 +1164,9 @@ cümleyle
 çevresinde
 çevrilmez
 çevrimi
+çeyrektir
 çık
+çıkabilir
 çıkan
 çıkar
 çıkarılarak
@@ -1351,6 +1359,7 @@ değiştiremez
 değiştiremezsin
 değiştirilemedi
 değiştirilemez
+değiştirilmez
 değiştiririm
 değiştirirsen
 değiştiriyorsun
@@ -1529,6 +1538,7 @@ doğruysa
 doğum
 doğumlu
 doğumlular
+doğumlulardır
 doğumluyum
 doğurur
 doktor
@@ -1628,6 +1638,7 @@ dursun
 durum
 durumda
 durumlar
+durumlarda
 durumları
 durumu
 durumum
@@ -1718,6 +1729,7 @@ eder
 ederim
 ederiz
 ederse
+edersem
 edildi
 edildiği
 edilecek
@@ -1873,6 +1885,7 @@ erişme
 eriştiği
 erkek
 erkekler
+erkeklerde
 erken
 ermesinden
 erzincan
@@ -2223,6 +2236,7 @@ gerekiyor
 gerekiyorsa
 gerekli
 gerekliyse
+gerekmeden
 gerekmediğini
 gerekmez
 gerekmiyor
@@ -2263,6 +2277,7 @@ girdiği
 girdiğin
 girdin
 girdiysen
+girebilir
 giremez
 giren
 girenler
@@ -2559,6 +2574,7 @@ haftanın
 haiz
 hak
 hakaret
+hakarette
 hakem
 hakemin
 hakemindir
@@ -3175,6 +3191,7 @@ kademeli
 kademesi
 kadın
 kadınlar
+kadınlarda
 kadraj
 kadraja
 kadrajda
@@ -3305,6 +3322,7 @@ kapsamında
 kapsamındaki
 kapsar
 kapsayan
+kaptanına
 kâr
 karabük
 karada
@@ -3388,6 +3406,7 @@ kategoride
 kategoriden
 kategorileri
 kategorilerini
+kategorinde
 kategorini
 kategorisi
 kategorisinde
@@ -3414,6 +3433,8 @@ katma
 katsayılar
 katsayısı
 kaval
+kavga
+kavgada
 kavrama
 kay
 kayak
@@ -3488,6 +3509,7 @@ kaynakta
 kaynaktan
 kayseri
 kayyım
+kazanabilirsin
 kazanan
 kazanç
 kazandıran
@@ -3816,6 +3838,7 @@ kurallar
 kurallara
 kurallarda
 kuralları
+kuralların
 kurallarına
 kurallarında
 kurallarını
@@ -3896,9 +3919,12 @@ libero
 lig
 ligde
 ligi
+ligi'nde
 ligi'ne
+ligidir
 liginde
 ligler
+liglerde
 ligleri
 link
 linkini
@@ -3947,6 +3973,7 @@ maçlar
 maçları
 maçlarını
 maçlarının
+maçlık
 maçta
 maçtaki
 maçtan
@@ -4002,11 +4029,13 @@ mecralarından
 medeni
 medya
 medyada
+medyadaki
 medyasında
 mekaniği
 mekaniğidir
 mekiği
 mekik
+men
 menajer
 menajeri
 menajerle
@@ -4119,6 +4148,7 @@ mücadele
 mücbir
 müdahale
 müdürlüğü
+müdürlüğünden
 müdürlüğüne
 mühimmat
 mükellefi
@@ -4441,8 +4471,12 @@ oynanır
 oynar
 oynat
 oynatıcı
+oynatılmadığını
+oynatılman
+oynatmıyor
 oynayabilir
 oynayabilirim
+oynayabilirsin
 oynayanlar
 oynuyor
 oysa
@@ -4932,6 +4966,7 @@ saklanmasını
 saklar
 saklat
 saklıdır
+saldırıda
 salı
 salınım
 salınımı
@@ -5085,6 +5120,7 @@ serbesttir
 seri
 seriler
 serilerde
+serileri
 serinin
 sertifika
 sertifikaya
@@ -5343,6 +5379,7 @@ söyler
 söylüyor
 söylüyoruz
 söz
+sözler
 sözleri
 sözleşme
 sözleşmede
@@ -5422,6 +5459,7 @@ sporları
 sporlarında
 sporlarının
 sportif
+sportmenliğe
 sports
 sporu
 sprint
@@ -5597,10 +5635,12 @@ takıma
 takımdan
 takımı
 takımın
+takımına
 takımla
 takımlar
 takımları
 takımlarından
+takımlarının
 takibi
 takibinden
 takip
@@ -5906,6 +5946,7 @@ tutarları
 tutarlılığı
 tutma
 tutmak
+tutmayan
 tutmaz
 tutmuyor
 tuttu
@@ -5998,6 +6039,7 @@ uygulamayı
 uygulamayla
 uygulanabilir
 uygulanacak
+uygulandığını
 uygulanır
 uygulanmaz
 uygulanmıyordu
@@ -6038,6 +6080,7 @@ uzunluğunda
 üçlü
 üçten
 üçüncü
+üçünde
 ülke
 ülkeden
 ülken
@@ -6353,6 +6396,7 @@ yaptıktan
 yaptım
 yaptın
 yaptır
+yaptırdığın
 yaptırılır
 yaptırım
 yaptırımı
@@ -6426,6 +6470,7 @@ yaşın
 yaşına
 yaşında
 yaşındaki
+yaşındakilerden
 yaşından
 yaşındasın
 yaşını
@@ -6436,6 +6481,7 @@ yaşıtlarıyla
 yaşla
 yaşlar
 yaşlarda
+yaşların
 yaşlarında
 yaşlarını
 yaşta

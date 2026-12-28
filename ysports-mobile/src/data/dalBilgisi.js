@@ -11,7 +11,7 @@ export const DAL_BILGISI = Object.freeze({
   1: { yas: ['2026-2027 Gelişim Ligleri: U19 2008-2011, U17 2010 ve sonrası, U16 2011 ve sonrası, U15 2012 ve sonrası, U14 2013 ve sonrası doğumlular. Bazı gruplarda sınırlı sayıda bir yaş büyük oyuncu oynayabilir.', 'tff.org'],
     secme: ['Genç milli takımlar için federasyon ve bölge temsilcilikleri seçme maçları yapar, teknik ekip maçları izler. Yayımlanmış sayısal bir baraj yok.', 'tff.org'],
     sira: ['Oyuncuya özel resmî bir puan sıralaması yok. Gelişim Ligleri takım puanıyla sıralanır.', 'tff.org'] },
-  2: { yas: ['U14 13-14, U16 15-16, U18 17-18, Ümitler 19-21, Büyükler 22 ve üstü. Yaş, sezonun ikinci yılından doğum yılı çıkarılarak bulunur.', 'tbf.org.tr'] },
+  2: { yas: ['U14 13-14, U16 15-16, U18 17-18, Ümitler 19-21, Büyükler 22 ve üstü. Yaş, sezonun ikinci yılından doğum yılı çıkarılarak bulunur. Bu hesapla 2026-27 sezonunda U10 2017-2019, U11 2016, U12 2015, U14 2013-2014, U16 2011-2012, U18 2009-2010 doğumlulardır.', 'tbf.org.tr', '2026-12-29'] },
   3: { yas: ['Küçük 2011 ve sonrası, Yıldız 2009 ve sonrası, Genç 2007 ve sonrası, Midi 2013 ve sonrası, Minik 2015 ve sonrası doğumlular.', 'tvf.org.tr'],
     secme: ['Federasyonun eğitim sunumunda seçim üç aşamalı anlatılır; son aşamada en önemli ölçüt maçtaki performanstır. Bu bir eğitim sunumudur, bağlayıcı seçme kuralı değildir.', 'tvf.org.tr'] },
   4: { secme: ['Sporcu Eğitim Merkezi 2025-2026 için 12-17 yaş aranır; Türkiye Şampiyonası ya da Milli Takım Belirleme Turnuvası ilk 3 derecesi yollardan biridir. Uluslararası sıralamayla da başvurulabilir.', ED],

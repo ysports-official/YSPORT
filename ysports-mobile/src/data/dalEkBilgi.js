@@ -25,6 +25,27 @@ const ATLETIZM = [
     'Evet. 35 yaşını dolduran, vizeli lisansla master yarışlarına katılabilir. Engel ve alet ölçüleri genel kategoriden farklı olabilir. Her yarış master sporculara açık değildir; yarışmanın statüsüne bak.', GT, G2],
 ];
 export const DAL_EK = Object.freeze({
+  // Basketbol — YSPORTS_EGITIM/FEDERASYONLAR/31_BASKETBOL.md
+  2: [
+    ['bk_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      'Lisans 8 yaşından itibaren verilir. E-Devlet\'ten ya da il veya ilçe müdürlüğünden başvurulur. Son altı ayda alınmış sağlık raporu, fotoğraf ve kulüp belgesi gerekir; 18 yaş altında veli izni şarttır. Her sezon vize yaptırılır.', 'Basketbol Federasyonu talimatları (Spor Hizmetleri Genel Müdürlüğü)', '2026-12-29'],
+    ['bk_oynatmiyor', 'Kulübüm beni maçta oynatmıyor, ne yapabilirim?', /\b(oynatmiyor\w*|oynatilmiyor\w*|oynatmaz\w*|yedek\w* (kal|otur)\w*|sure (almiyor|vermiyor|alamiyor)\w*)\b/,
+      'Vize yaptırdığın sezonda kulübünün resmî maçlarının en az üçünde oynatılman gerekir. Oynatılmadığını il müdürlüğünden belgelersen sonraki sezon için transfer hakkı kazanabilirsin. Önce antrenörünle ve velinle konuş.', 'Basketbol Federasyonu talimatları (Spor Hizmetleri Genel Müdürlüğü)', '2026-12-29'],
+    ['bk_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
+      '12 yaş ve altında, o sezon resmî maça çıkmadıysan kulüp izni gerekmeden geçebilirsin. Daha büyüksen, erkeklerde 22, kadınlarda 20 yaşına kadar genelde kulübünün yazılı izni gerekir; istisnalar vardır. Sezonda kural olarak bir transfer yapılır. 18 yaş altında veli izni şarttır. Durumunu il müdürlüğüne sor.', 'Basketbol Federasyonu talimatları (Spor Hizmetleri Genel Müdürlüğü)', '2026-12-29'],
+    ['bk_ust', 'Üst yaş grubunda oynayabilir miyim?', /\b(ust (yas|kategori|grup)\w*|(buyuk|abi|abla)\w* .*(oyna|takim)\w*|kac kategori\w*|(iki|2) kategori\w*)\b/,
+      'Kendi kategorinde ve bir üstünde oynayabilirsin. 8-9 yaş yalnız U10\'da oynar. 12 yaşındakilerden U14 takımına en çok dört kişi çıkabilir. Kural olarak aynı gün tek kategoride oynanır; okul maçı gibi istisnalar vardır.', 'Basketbol Federasyonu talimatları (Spor Hizmetleri Genel Müdürlüğü)', '2026-12-29'],
+    ['bk_top', 'Kaç numara topla oynanır?', /\b(kac numara\w*|\d numara\w*|top\w* .*(numara|boy|buyukluk|olcu)\w*|hangi top\w*)\b/,
+      'U10\'da herkes 5 numara topla oynar. U11 ve U12\'de erkekler 6, kızlar 5 numara kullanır. U14, U16 ve U18\'de erkekler 7, kızlar 6 numara topla oynar.', 'Basketbol Federasyonu talimatları (Spor Hizmetleri Genel Müdürlüğü)', '2026-12-29'],
+    ['bk_sure', 'Maç kaç dakika sürer?', /\b(kac dakika\w*|(mac|ceyrek|uzatma)\w* .*(sure|surer|suruyor|dakika)\w*|kac ceyrek\w*|uzatma\w*|berabere\w*)\b/,
+      'Yerel liglerde ve Türkiye şampiyonalarında maç, 10\'ar dakikalık dört çeyrektir. Beraberlikte 5 dakikalık uzatma oynanır; iki maçlık eleme serileri farklıdır. Küçük yaşların özel kurallarını antrenörüne sor.', 'Basketbol Federasyonu talimatları (Spor Hizmetleri Genel Müdürlüğü)', '2026-12-29'],
+    ['bk_ceza', 'Kavga ya da hakaret edersem ne olur?', /\b(kavga\w*|hakaret\w*|kufur\w*|tukur\w*|men ceza\w*|(kac mac|disiplin)\w* .*ceza\w*|ceza\w* .*kac mac\w*)\b/,
+      'Maçtan men ve para cezası verilebilir. Hakarette 1-5, kavgada 2-10, saldırıda 3-15 maç ceza yazar. Sosyal medyadaki sportmenliğe aykırı sözler de 1-5 maç getirebilir. Yerel ligde hangi kuralların uygulandığını il müdürlüğüne sor.', 'Basketbol Federasyonu talimatları (Spor Hizmetleri Genel Müdürlüğü)', '2026-12-29'],
+    ['bk_itiraz', 'Maça nasıl itiraz edilir?', ITIRAZ,
+      'İtirazı sporcu değil takım yapar; hemen kaptanına ya da antrenörüne söyle. Genelde maçtan önce yazılır. Cezalı, sahte lisanslı ya da yaşı tutmayan oyuncu gibi durumlarda maç başladıktan sonra da yapılabilir. İtiraz ücretlidir ve video ile sonuç değiştirilmez.', 'Basketbol Federasyonu talimatları (Spor Hizmetleri Genel Müdürlüğü)', '2026-12-29'],
+    ['bk_bgl', 'Gençler Ligi\'nde oynayabilir miyim?', /\b(bgl|gencler lig\w*)\b/,
+      'Basketbol Gençler Ligi (BGL), U18 kız ve erkek takımlarının ligidir; kulübünün bu ligde olması gerekir. Yerel lig lisansı yetmez, bu lig için ayrı lisans çıkarılır. 16 ve 19 yaşından sınırlı sayıda oyuncu da kadroya girebilir.', 'Basketbol Federasyonu talimatları (Spor Hizmetleri Genel Müdürlüğü)', '2026-12-29'],
+  ],
   // Ayrıntı: YSPORTS_EGITIM/FEDERASYONLAR/30_BADMINTON.md
   12: [
     ['ba_set', 'Set kaç sayı?', /\b(set\w*|kac sayi\w*|3 ?x ?(15|21)|(15|21) sayi\w*|sayi sistem\w*|mac\w* nasil kazan\w*)\b/,
