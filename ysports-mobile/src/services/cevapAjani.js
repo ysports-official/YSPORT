@@ -16,7 +16,7 @@ const anlamli = (m) => sade(m).split(' ').filter((w) => w.length > 1 && !BOS.has
 
 const ACIL = /\b(taciz|istismar|tehdit|siddet(?!le (tavsiye|oner))|dayak|dovdu|dovuyor|intihar|kacir(di|iyor|acak)|santaj|elle(di|yor)|dokun(du|uyor)|soyun|ciplak|cinsel|uygunsuz|tecavuz|olmek ist|oldur|kendi(me|ne|mi) zarar|rahatsiz edi|korkuyorum|kotu davran|zorluyor|(bana|beni|cocug\w+|ogl\w+|kiz\w+) (\w+ )?vur(du|uyor))/;
 const SAGLIK = /\b(sakat|agri(?! (il|ili|ilinde|ilinden|temsilci\w*)\b)|ilac|doping|hasta|ameliyat|diyet|kilo (al|ver)|kemik|bilegim|dizim|bas donme|steroid|takviye)/;
-const HASSAS = /\b(para(?!limpik|sut|lel)|ucret|odeme|odenecek|pay(im|i|imi|lar|lari)?\b|yuzde|komisyon|vergi|fatura|stopaj|iade|maas|sozlesme|madde|avukat|dava|mahkeme|tazminat|fesih|feshet|sikayet|ceza|imzala)/;
+const HASSAS = /\b(para(?!limpik|sut|lel|metre)|ucret|odeme|odenecek|pay(im|i|imi|lar|lari)?\b|yuzde|komisyon|vergi|fatura|stopaj|iade|maas|sozlesme|madde|avukat|dava|mahkeme|tazminat|fesih|feshet|sikayet|ceza|imzala)/;
 
 const CEVAP_ACIL = { tur: 'acil', sor: true, metin: 'Tehlikedeysen hemen 112\'yi ara. Sosyal destek için 183\'ü arayabilirsin. Güvendiğin bir yetişkine de söyle. İstersen "Yöneticiye sor" ile bize bildir; yönetici okur.' };
 const CEVAP_SAGLIK = { tur: 'saglik', sor: false, metin: 'Sağlık konusunda cevap veremem. Doktoruna danış, antrenörüne haber ver. Buraya sağlık bilgini yazma.' };
