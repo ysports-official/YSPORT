@@ -39,6 +39,8 @@ for (const [soru, bek] of [
   ['set kaç sayı', 'ba_set'], ['15 sayılık sistem ne zaman başlıyor', 'ba_set'], ['lisans için hangi belgeler gerekir', 'ba_lisans'], ['transfer olmak istiyorum', 'ba_transfer'], ['türkiye şampiyonası ne zaman', 'ba_takvim'], ['kaç kategoride oynayabilirim', 'ba_kategori'],
   ['maça itiraz etmek istiyorum', 'ba_itiraz'], ['yurt dışı turnuvaya gidebilir miyim', 'ba_yurtdisi'], ['kampa gidemezsem ne olur', 'ba_mazeret'], ['yaş grupları', 'yas'], ['milli takıma nasıl girerim', 'secme'], ['kaç set yapmalıyım kilo vermek için', 'saglik'],
 ]) { const c = dalCevapla(12, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `12 ${soru}`); }
+for (const x of ['kulüpte zorbalık var', 'zorbalığa uğruyorum', 'arkadaşlarım benimle dalga geçiyor', 'takımda beni dışlıyorlar']) assert.equal(dalCevapla(2, x).tur, 'acil', x);
+assert.notEqual(dalCevapla(2, 'dalga geçen rakip').tur, 'acil');
 // Basketbol — YSPORTS_EGITIM/FEDERASYONLAR/31_BASKETBOL.md
 for (const [soru, bek] of [
   ['lisans için hangi belgeler gerekir', 'bk_lisans'],
