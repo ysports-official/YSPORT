@@ -140,6 +140,7 @@ blockquote{{color:#444;border-left:3px solid #bbb;margin:8px 0;padding-left:12px
 <p>Ad Soyad: <span id="ad">..............................</span></p>
 <p>Onay zamanı: <span id="tarih">..............................</span></p>
 <p>Belge sürümü: {surum} <span id="surumUyari" style="color:#b00"></span></p>
+<p id="kodSatir" style="display:none">Doğrulama kodu: <b id="kod"></b></p>
 <div id="cizim"><p>İmza: ..............................</p></div>
 <p style="font-size:11px;color:#555">Bu belge Y SPORTS uygulamasında basit elektronik imza ile onaylanmıştır
 (5070 sayılı Kanun ve TBK m.14 çerçevesinde; güvenli elektronik imza değildir). Onay kaydı sunucu saatiyle saklanır.</p>
@@ -148,7 +149,7 @@ blockquote{{color:#444;border-left:3px solid #bbb;margin:8px 0;padding-left:12px
 (function(){{
   var h=new URLSearchParams(location.hash.slice(1));
   function yaz(id,v){{if(v)document.getElementById(id).textContent=v;}}
-  yaz('ad',h.get('ad')); yaz('tarih',h.get('tarih'));
+  yaz('ad',h.get('ad')); yaz('tarih',h.get('tarih')); if(/^[0-9A-F]{{4}}(-[0-9A-F]{{4}}){{2}}$/.test(h.get('kod')||'')){{yaz('kod',h.get('kod'));document.getElementById('kodSatir').style.display='';}}
   if(h.get('surum')&&h.get('surum')!=='{surum}')
     document.getElementById('surumUyari').textContent='(imzalanan sürüm '+h.get('surum')+' — metin sonradan değişti)';
   var y=h.get('imza');

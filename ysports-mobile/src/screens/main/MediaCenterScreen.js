@@ -46,7 +46,7 @@ export default function MediaCenterScreen({ navigation, route }) {
       setProgress(null);
       if (saved.visibility === 'restricted') {
         Alert.alert('Yüklendi',
-          'Videon yüklendi. 18 yaş altı olduğun için herkese açık listelerde görünmez; yalnızca sen ve yetkili kurumlar görebilir.');
+          `Videon yüklendi. ${saved.kucuk ? '18 yaş altı olduğun için' : 'Profilin kapalı ya da genel keşif izni vermediğin için'} herkese açık listelerde görünmez; yalnız sen ve yetkili kurumlar görür.`);
       }
     } catch (e) {
       setProgress(null);

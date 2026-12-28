@@ -67,6 +67,7 @@ function HomeStack({ route }) {
       <Stack.Screen name="Banka" getComponent={() => require('./main/BankaScreen').default} />
       <Stack.Screen name="Hukuk" getComponent={() => require('./main/HukukScreen').default} />
       <Stack.Screen name="Ajanlar" getComponent={() => require('./main/AjanlarScreen').default} />
+      <Stack.Screen name="BasDenetim" getComponent={() => require('./main/BasDenetimScreen').default} />
       <Stack.Screen name="Buyume" getComponent={() => require('./main/BuyumeScreen').default} />
       <Stack.Screen name="OdemeTakip" getComponent={() => require('./main/OdemeTakipScreen').default} />
       <Stack.Screen name="SporcuDashboard" component={SporcuDashboardScreen} />
@@ -84,6 +85,12 @@ function HomeStack({ route }) {
       <Stack.Screen name="PanelGezgini"      component={PanelGezginiScreen}      />
       <Stack.Screen name="SporcuKart"        component={SporcuKartScreen}        />
       <Stack.Screen name="SporcuListesi"     component={SporcuListesiScreen}     initialParams={{ uid, role }} />
+      <Stack.Screen name="SporcuYolu" getComponent={() => require('./main/SporcuYoluScreen').default} />
+      <Stack.Screen name="SponsorEkibi" getComponent={() => require('./main/SponsorEkibiScreen').default} />
+      <Stack.Screen name="FederasyonIliski" getComponent={() => require('./main/FederasyonIliskiScreen').default} />
+      <Stack.Screen name="TemsilciDestek" getComponent={() => require('./main/TemsilciDestekScreen').default} />
+      <Stack.Screen name="SozlesmeImza" component={SozlesmeImzaScreen} initialParams={{ uid, role }} />
+      <Stack.Screen name="Bildirimler" getComponent={() => require('./main/BildirimlerScreen').default} initialParams={{ uid, role }} />
       {/* Hesap silme Ayarlar'dan açılır; Ayarlar bu stack'te olduğu için
           burada kayıtlı olmak zorunda (kardeş stack'e navigate edilemez). */}
       <Stack.Screen
@@ -125,6 +132,10 @@ function BanaOzelStack({ role, uid }) {
       <Stack.Screen name="AdminPanel"        component={AdminPanelScreen}        initialParams={p} />
       <Stack.Screen name="PanelGezgini"      component={PanelGezginiScreen}      initialParams={p} />
       <Stack.Screen name="SporcuListesi"     component={SporcuListesiScreen}     initialParams={p} />
+      <Stack.Screen name="SporcuYolu" getComponent={() => require('./main/SporcuYoluScreen').default} />
+      <Stack.Screen name="SponsorEkibi" getComponent={() => require('./main/SponsorEkibiScreen').default} />
+      <Stack.Screen name="FederasyonIliski" getComponent={() => require('./main/FederasyonIliskiScreen').default} />
+      <Stack.Screen name="TemsilciDestek" getComponent={() => require('./main/TemsilciDestekScreen').default} />
       <Stack.Screen name="Paketler"          component={PaketlerScreen} />
       <Stack.Screen name="SponsorTercih" getComponent={() => require('./main/SponsorTercihScreen').default} options={{ title: 'Sponsor tercihlerim' }} />
       {/* Destek, kulüp paneli, yönetici paneli ve panel gezgini bu sekmeden açılır. Denetim: gezinti.test.mjs */}
@@ -136,6 +147,7 @@ function BanaOzelStack({ role, uid }) {
       <Stack.Screen name="Banka"       getComponent={() => require('./main/BankaScreen').default} />
       <Stack.Screen name="Hukuk"       getComponent={() => require('./main/HukukScreen').default} />
       <Stack.Screen name="Ajanlar"       getComponent={() => require('./main/AjanlarScreen').default} />
+      <Stack.Screen name="BasDenetim" getComponent={() => require('./main/BasDenetimScreen').default} />
       <Stack.Screen name="Buyume"       getComponent={() => require('./main/BuyumeScreen').default} />
       <Stack.Screen name="OdemeTakip"       getComponent={() => require('./main/OdemeTakipScreen').default} />
       <Stack.Screen name="PerformansGiris"   component={PerformansGirisScreen} />
@@ -246,6 +258,8 @@ export default function MainScreen({ route }) {
             <Stack.Navigator screenOptions={{ headerShown: false }}>
               <Stack.Screen name="SportsList"  component={SportsScreen} />
               <Stack.Screen name="SportDetail" component={SportDetailScreen} initialParams={{ role }} />
+              <Stack.Screen name="DalAjani" getComponent={() => require('./main/DalAjaniScreen').default} />
+              <Stack.Screen name="Destek" getComponent={() => require('./main/DestekScreen').default} />
               {/* Bu stack HomeStack'in kardeşi; navigate kardeş stack'e geçemediği
                   için performans girişi burada da kayıtlı olmak zorunda */}
               <Stack.Screen

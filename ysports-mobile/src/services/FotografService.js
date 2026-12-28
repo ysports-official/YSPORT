@@ -19,6 +19,7 @@ import * as ImagePicker from 'expo-image-picker';
 import { ref, deleteObject } from 'firebase/storage';
 import { doc, getDoc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { storage, db } from './FirebaseConfig';
+import { hukukBak, kisiDurumu } from './HukukServisi';
 import { dogrulaGorsel, dosyaUzantisi, icerikTuru, yolOlustur } from './fotografKurallari';
 import { dosyaYukle } from './yerelDosya';
 
@@ -50,6 +51,7 @@ export async function fotografSec() {
 export async function fotografYukle(uid, secim, onProgress) {
   if (!uid) throw new Error('Oturum bulunamadı.');
   if (!secim?.uri) throw new Error('Fotoğraf seçilmedi.');
+  hukukBak('fotograf', await kisiDurumu(uid));
 
   const uz = dosyaUzantisi(secim.uri);
   const yol = yolOlustur(uid, uz);

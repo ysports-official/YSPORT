@@ -1,11 +1,16 @@
 /** AJAN DENETÇİSİ — cevap ajanlarını ve il temsilcisi koçunu denetler. SAF. Yönetici paneli açılınca çalışır. */
 import { BILGI } from '../data/ajanBilgi.js';
+import { dalSinavlari } from './dalAjani.js';
+import { KURALLAR as TK } from './temsilciDenetimi.js';
 import { cevapla, metinSorunlari, sinav } from './cevapAjani.js';
 
 export const KURALLAR = Object.freeze({
+  DAL_SINAVI_BOZUK: ['hata', 'Bir spor dalı ajanı sınavda yanlış cevap verdi', 'Bu, uygulama güncellemesiyle düzelir. Yazılımcıya ilet.'],
   SINAV_BOZUK: ['hata', 'Cevap ajanı sınavda yanlış cevap verdi', 'Son öğretilen cevabı durdur ya da sorusunu daha açık yaz.'],
   OGRETIM_SORUNLU: ['hata', 'Öğretilen cevapta sakıncalı bilgi var', 'Cevabı durdur, düzeltip yeniden öğret.'],
   PLAN_TUTARSIZ: ['hata', 'Temsilcinin plan sayıları tutmuyor', 'Temsilcinin panelini yeniden açmasını iste; düzelmezse kayıtlarını kontrol et.'],
+  TEMSILCI_HATASI: ['hata', 'Temsilcinin denetçisi işinde hata buldu', 'Temsilci doğrusunu kendi panelinde görüyor. Birkaç günde düzelmezse ara.'],
+  TEMSILCI_EKSIGI: ['uyari', 'Temsilcinin bekleyen ya da kontrol edilecek işi var', 'Temsilci listeyi panelinde görüyor. Uzun sürerse ara, yardım gerekiyor mu sor.'],
   COK_YARAMADI: ['uyari', 'Kullanıcılar bu cevabı işe yaramaz buldu', 'Cevabı düzelt.'],
   CEVAP_DURDU: ['bilgi', 'Beğenilmeyen cevap durduruldu', 'Aşağıda "Düzelt"e dokun; kaydedince ajan yeniden kullanır.'],
   SORU_BEKLIYOR: ['uyari', 'İki günden uzun süredir cevap bekleyen soru var', 'Destek soruları ekranından cevapla, sonra ajana öğret.'],
@@ -36,6 +41,7 @@ export function ajanDenetle({ bilgiler = [], geri = [], temsilciler = [], kocler
   const b = [], ekle = (kod, nerede) => { const [seviye, baslik, yap] = KURALLAR[kod]; b.push({ kod, seviye, baslik, yap, nerede }); };
   const acik = bilgiler.filter((x) => x.durum === 'acik');
   for (const x of sinav(bilgiler).filter((x) => !bilgiler.some((k) => k.id === x.beklenen))) ekle('SINAV_BOZUK', x.soru);
+  for (const x of dalSinavlari()) if (x.yanlis.length) ekle('DAL_SINAVI_BOZUK', `${x.ad} · ${x.yanlis.length} yanlış`);
   for (const x of acik) for (const s of metinSorunlari(x)) ekle('OGRETIM_SORUNLU', `${x.soru} · ${s}`);
   for (const x of yaramayanlar(bilgiler, geri)) ekle(bilgiler.find((k) => k.id === x.id)?.durum === 'kapali' ? 'CEVAP_DURDU' : 'COK_YARAMADI', `${soruMetni(x.id, bilgiler)} · ${x.kotu} olumsuz, ${x.iyi} olumlu`);
   for (const d of destek) if (!d.cevap && simdi - d.atMs > 2 * GUN) ekle('SORU_BEKLIYOR', `${Math.floor((simdi - d.atMs) / GUN)} gün: ${String(d.soru).slice(0, 80)}`);
@@ -46,6 +52,10 @@ export function ajanDenetle({ bilgiler = [], geri = [], temsilciler = [], kocler
     if (simdi - Math.max(k?.atMs || 0, t.onayMs || 0) > 14 * GUN) { ekle('TEMSILCI_SESSIZ', ad); continue; }
     if (!k) continue;
     if (k.il === t.il && [...(k.hedefler || []), ...(k.gecmis || []).map((g) => ({ biten: g.biten, hedef: g.verilen }))].some((h) => !(h.biten >= 0 && h.biten <= h.hedef))) ekle('PLAN_TUTARSIZ', ad);
+    for (const [sv, kod] of [['hata', 'TEMSILCI_HATASI'], ['uyari', 'TEMSILCI_EKSIGI']]) {
+      const l = Object.entries(k.denetim || {}).filter(([x, n]) => n > 0 && TK[x]?.[0] === sv);
+      if (l.length) ekle(kod, `${ad}: ${l.map(([x, n]) => `${TK[x][1]} (${n})`).join(', ')}`);
+    }
     const son = (k.gecmis || []).slice(-3);
     if (son.length === 3 && son.every((g) => g.biten === 0)) ekle('TEMSILCI_ZORLANIYOR', ad);
   }

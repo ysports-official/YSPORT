@@ -92,6 +92,7 @@ export async function hesabiSil(rol = 'sporcu', ilerleme = () => {}) {
   ilerleme('Ölçümler ve gönderiler siliniyor…');
   await altKoleksiyonuSil(['sporcular', uid, 'performans']);
   await altKoleksiyonuSil(['sporcular', uid, 'sosyalGonderiler']);
+  for (const alt of ['yol', 'yonlendirme']) await altKoleksiyonuSil(['sporcular', uid, alt]);
 
   // Adını taşıyan duyurular (yeni video, sponsorluk)
   const duyurular = await getDocs(query(collection(db, 'bildirimler'), where('sporcuUid', '==', uid)));
@@ -113,10 +114,12 @@ export async function hesabiSil(rol = 'sporcu', ilerleme = () => {}) {
     if (yol) await deleteObject(ref(storage, yol));
   } catch (e) { console.warn('fotoğraf dosyası:', e.message); }
   if (rol === 'kulup') {
-    for (const alt of ['sponsorlar', 'takvim']) await altKoleksiyonuSil(['kulupler', uid, alt]);
+    for (const alt of ['sponsorlar', 'takvim', 'egitim']) await altKoleksiyonuSil(['kulupler', uid, alt]);
     const adaylar = await getDocs(query(collection(db, 'pendingAthletes'), where('ekleyenKulup', '==', uid)));
     for (const d of adaylar.docs) await deleteDoc(d.ref);
   }
+
+  if (rol === 'federasyon') await altKoleksiyonuSil(['federasyonlar', uid, 'egitim']);
 
   // ─ 3. Profil kayıtları ─
   ilerleme('Profil siliniyor…');
@@ -128,6 +131,9 @@ export async function hesabiSil(rol = 'sporcu', ilerleme = () => {}) {
   if (rol === 'sponsor') {
     try { await deleteDoc(doc(db, 'sponsorTercihleri', uid)); } catch (e) { console.warn('sponsor tercihi silinemedi:', e.message); }
   }
+  try {
+    for (const d of (await getDocs(query(collection(db, 'hukukIzleri'), where('uid', '==', uid)))).docs) await deleteDoc(d.ref);
+  } catch (e) { console.warn('hukuk kayıtları silinemedi:', e.message); }
   try { await deleteDoc(doc(db, 'hukukOzet', uid)); } catch (e) { console.warn('onay özeti silinemedi:', e.message); }
   try {
     await deleteDoc(doc(db, 'kocOzet', uid));

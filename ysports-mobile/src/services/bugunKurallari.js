@@ -3,6 +3,7 @@
  * Okunamayan sayı `null` gelir ve satırı hiç yazılmaz ("0 bekleyen" demek yanlış olurdu).
  * Öğe: { id, ikon, baslik, alt, onem: 'uyari'|'bilgi', hedef: { ekran, params, sekme? } }
  */
+import { imzaliMi } from './imzaKurallari.js';
 export const GUNLER = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
 const PANEL = { kulup: 'KulupPanel', federasyon: 'FederasyonPanel', temsilci: 'IlTemsilcisiPanel' };
 
@@ -26,7 +27,7 @@ export function bugunIsleri({ role, kurum = {}, user = {}, belgeler = [], bekley
       : !kurum.il && 'Görev ilini';
   if (eksik) ekle('bilgi', 'panel', `${eksik} gir`, 'Sporcuların buna göre listelenir', 'uyari', { ekran: panel });
 
-  const imzasiz = belgeler.filter((b) => user.imzalar?.[b.anahtar]?.surum !== b.surum);
+  const imzasiz = belgeler.filter((b) => !imzaliMi(user.imzalar?.[b.anahtar], b));
   if (imzasiz.length) {
     ekle('imza', 'sozlesme', imzasiz.length === 1 ? `${imzasiz[0].baslik} imzanı bekliyor` : `${imzasiz.length} belge imzanı bekliyor`,
       'Oku ve imzala', 'uyari', { sekme: 'BanaOzel', ekran: 'SozlesmeImza', params: { anahtar: imzasiz[0].anahtar } });

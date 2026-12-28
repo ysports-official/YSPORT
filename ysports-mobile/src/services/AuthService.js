@@ -34,6 +34,7 @@ import {
   serverTimestamp, limit,
 } from 'firebase/firestore';
 import { auth, db } from './FirebaseConfig';
+import { hukukBak } from './HukukServisi';
 import {
   veliOnayiGerekli, yasCokKucuk, rizaYasi, ulkeKoduNormalize, MUTLAK_ALT_YAS,
 } from './yasKurallari';
@@ -127,6 +128,7 @@ export async function signUp({ email, password, fullName, birthDate, role, paren
     throw new Error(`Y SPORTS ${MUTLAK_ALT_YAS} yaşından küçükler için uygun değildir.`);
   }
   const ulkeKodu = ulkeKoduNormalize(ulke);
+  hukukBak('kayit', { yas: age, kucuk: veliOnayiGerekli(age, ulkeKodu), veliEposta: parentEmail });
   if (veliOnayiGerekli(age, ulkeKodu)) {
     if (!parentEmail) {
       throw new Error(
@@ -171,6 +173,7 @@ export async function hesapProfiliniAc({ uid, email, fullName, birthDate, role, 
   // Ülke bilinmiyorsa en KATI eşik (18) uygulanır — bkz. yasKurallari.js.
   const ulkeKodu = ulkeKoduNormalize(ulke);
   const minor = veliOnayiGerekli(age, ulkeKodu);
+  hukukBak('kayit', { yas: age, kucuk: minor, veliEposta: parentEmail });
   if (minor) {
     if (!parentEmail) {
       throw new Error(

@@ -1,33 +1,23 @@
-/** Yönetici panelindeki Muhasebe, Hukuk, Ajanlar ve Büyüme düğmeleri: panel açılınca dört denetçi kendiliğinden çalışır, sonucu burada yazar. */
-import React, { useMemo } from 'react';
+/** Yönetici panelindeki denetim düğmeleri: panel açılınca bütün denetçiler kendiliğinden çalışır, sonucu burada yazar. */
+import React from 'react';
 import { Text, TouchableOpacity } from 'react-native';
 import { MaterialCommunityIcons as I } from '@expo/vector-icons';
-import { denetle } from '../services/denetimAjani';
-import { hukukDenetle } from '../services/hukukAjani';
-import { ajanDenetle } from '../services/ajanDenetimi';
-import { buyumeDenetle } from '../services/buyumeAjani';
-import { useAjanlar } from './AjanParca';
-import { useBuyume } from './BuyumeParca';
-import { bugun, useMuhasebe } from './MuhasebeParca';
-import { EK, useHukuk } from './HukukParca';
+import { useBasDenetim } from './BasDenetim';
 import { renk } from '../theme';
 
-const sonuc = (hata, l) => {
-  if (hata) return ['Okunamadı', renk.uyari];
-  if (!l) return ['Kontrol ediliyor…', renk.metinIkinci];
-  const n = l.filter((b) => b.seviye === 'hata').length, u = l.filter((b) => b.seviye === 'uyari').length;
-  return n ? [`${n} sorun${u ? `, ${u} uyarı` : ''}`, renk.hata] : u ? [`${u} uyarı`, renk.uyari] : ['Sorun bulunmadı', renk.basari];
-};
+const RENK = { hata: renk.hata, uyari: renk.uyari, bekle: renk.metinIkinci, iyi: renk.basari };
+export const bolumSonucu = (b) => (b.okunamadi ? ['Okunamadı', renk.uyari] : !b.bulgular ? ['Kontrol ediliyor…', renk.metinIkinci]
+  : b.hata ? [`${b.hata} sorun${b.uyari ? `, ${b.uyari} uyarı` : ''}`, renk.hata] : b.uyari ? [`${b.uyari} uyarı`, renk.uyari] : ['Sorun bulunmadı', renk.basari]);
 
 export default function DepartmanDugmeleri({ navigation, stil, yaziStil }) {
-  const m = useMuhasebe(), h = useHukuk(), a = useAjanlar(), b = useBuyume();
-  const ml = useMemo(() => m.veri && denetle({ ...m.veri, bugun: bugun() }), [m.veri]);
-  const hl = useMemo(() => h.veri && hukukDenetle({ ...h.veri, ...EK, bugun: bugun() }), [h.veri]);
-  const al = useMemo(() => a.veri && ajanDenetle(a.veri), [a.veri]);
-  const bl = useMemo(() => b.veri && buyumeDenetle(b.veri), [b.veri]);
-  return [['Muhasebe', 'calculator-variant-outline', sonuc(m.hata, ml)], ['Hukuk', 'scale-balance', sonuc(h.hata, hl)], ['Ajanlar', 'robot-outline', sonuc(a.hata, al)], ['Büyüme', 'chart-line', sonuc(b.hata, bl), 'Buyume']].map(([ad, ikon, [yazi, r], ekran = ad]) => (
+  const d = useBasDenetim();
+  const dugme = (ad, ikon, yazi, r, ekran) => (
     <TouchableOpacity key={ad} style={stil} onPress={() => navigation.navigate(ekran)}>
       <Text style={yaziStil}><I name={ikon} size={14} color={renk.metinIkinci} /> {ad}: <Text style={{ color: r }}>{yazi}</Text></Text>
     </TouchableOpacity>
-  ));
+  );
+  return <>
+    {dugme('Baş denetçi', 'shield-check-outline', d.durum, RENK[d.seviye], 'BasDenetim')}
+    {['Muhasebe', 'Hukuk', 'Ajanlar', 'Büyüme', 'Sponsor bulma', 'Federasyon ilişkileri', 'İl temsilcisi desteği'].map((ad) => { const b = d.bolumler.find((x) => x.ad === ad); return dugme(ad, b.ikon, ...bolumSonucu(b), b.ekran); })}
+  </>;
 }

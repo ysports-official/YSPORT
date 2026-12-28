@@ -3,7 +3,8 @@
  * sporcu izin verdiyse herkese duyurulur (tutar yazılmaz). Yetkiyi firestore.rules denetler.
  */
 import { collection, doc, deleteDoc, getDoc, getDocs, limit, query, serverTimestamp, updateDoc, where, writeBatch } from 'firebase/firestore';
-import { db } from './FirebaseConfig';
+import { auth, db } from './FirebaseConfig';
+import { hukukBak, kisiDurumu } from './HukukServisi';
 
 const oku = async (alan, deger) => {
   const s = await getDocs(query(collection(db, 'sponsorTeklifleri'), where(alan, '==', deger), limit(100)));
@@ -13,7 +14,14 @@ const teklif = (id) => doc(db, 'sponsorTeklifleri', id);
 const duyuru = (id) => doc(db, 'bildirimler', `sponsorluk_${id}`);
 
 export const tekliflerim = (uid) => oku('athleteId', uid);
-export const teklifYanitla = (id, durum, duyuruIzni = false) => updateDoc(teklif(id), { durum, duyuruIzni, yanitTarihi: serverTimestamp() });
+/** Reddetmek her zaman serbesttir; kabul önce hukuk kontrolünden geçer. */
+export async function teklifYanitla(t, durum, duyuruIzni = false) {
+  if (durum === 'kabul') {
+    const uid = auth.currentUser.uid, [kisi, kart] = await Promise.all([kisiDurumu(uid), getDoc(doc(db, 'sporcular', uid))]);
+    hukukBak('kabul', { ...kisi, sponsor: t.sponsorAdi, lisansli: !!String(kart.data()?.lisansNo || '').trim() });
+  }
+  await updateDoc(teklif(t.id), { durum, duyuruIzni, yanitTarihi: serverTimestamp() });
+}
 
 export async function duyuruyuKaldir(t) {
   await updateDoc(teklif(t.id), { duyuruIzni: false });

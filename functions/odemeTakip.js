@@ -49,9 +49,9 @@ export function anlasmaDurumu(a, olaylar, bugun) {
   const is = (kod, ad, sonTarih, olay) => ({ kod, ad, sonTarih, bitti: olay?.tarih || null, gecikti: !fesih && !olay && !!sonTarih && sonTarih < bugun });
   const isler = [
     is('fatura', 'Y SPORTS faturasını kes', null, fatura),
-    is('bildirim', 'Sözleşmeyi Bakanlığa bildir', gunEkle(a.imza, SURE.bakanlikBildirimi), bul('bildirim')),
+    is('bildirim', 'Sporcu sözleşmeyi Bakanlığa bildirsin (e-Devlet)', gunEkle(a.imza, SURE.bakanlikBildirimi), bul('bildirim')),
     is('bitti', 'Kampanya bitişini işle', null, bitis),
-    ...(bitis ? [is('rapor', 'Yükümlülük raporunu düzenle', gunEkle(bitis.tarih, SURE.yukumlulukRaporu), bul('rapor'))] : []),
+    ...(bitis ? [is('rapor', 'Yükümlülük raporu ve sporcunun Bakanlık bilgi formu', gunEkle(bitis.tarih, SURE.yukumlulukRaporu), bul('rapor'))] : []),
   ];
   return { kalemler, isler, fesih: fesih?.tarih || null, tamam: kalemler.every((k) => k.kalan === 0) && isler.every((i) => i.bitti) };
 }

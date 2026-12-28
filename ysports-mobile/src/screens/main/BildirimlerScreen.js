@@ -41,20 +41,20 @@ export default function BildirimlerScreen({ navigation, route }) {
 
   const teklifYukle = () => tekliflerim(uid).then(setTeklifler).catch((e) => console.warn('teklifler:', e.message));
   const calistir = async (is) => {
-    try { await is(); } catch { Alert.alert('Kaydedilemedi', 'İnternetini kontrol edip tekrar dene.'); }
+    try { await is(); } catch (e) { Alert.alert(e.name === 'HukukEngeli' ? 'Şimdilik kabul edilemez' : 'Kaydedilemedi', e.name === 'HukukEngeli' ? e.message : 'İnternetini kontrol edip tekrar dene.'); }
     teklifYukle();
   };
   const kabul = (t) => Alert.alert('Diğer kullanıcılara duyurulsun mu?',
     'Yatırım gelince adın ve sponsorun adı bildirimlerde görünür. Tutar görünmez. İstediğin zaman kaldırabilirsin.', [
       { text: 'Vazgeç', style: 'cancel' },
-      { text: 'Kabul et, duyurma', onPress: () => calistir(() => teklifYanitla(t.id, 'kabul', false)) },
-      { text: 'Kabul et, duyur', onPress: () => calistir(() => teklifYanitla(t.id, 'kabul', true)) },
+      { text: 'Kabul et, duyurma', onPress: () => calistir(() => teklifYanitla(t, 'kabul', false)) },
+      { text: 'Kabul et, duyur', onPress: () => calistir(() => teklifYanitla(t, 'kabul', true)) },
     ]);
   const teklifAc = (t) => {
     if (!t.durum) {
       Alert.alert(t.sponsorAdi || 'Sponsorluk teklifi', `${t.miktar ? `Teklif: ${t.miktar} ₺\n` : ''}${t.kulup ? `Gönderen: ${t.kulup}\n` : ''}\nKabul, teklifle ilgilendiğini bildirir; sözleşme ayrıca imzalanır.`, [
         { text: 'Vazgeç', style: 'cancel' },
-        { text: 'Reddet', style: 'destructive', onPress: () => calistir(() => teklifYanitla(t.id, 'red')) },
+        { text: 'Reddet', style: 'destructive', onPress: () => calistir(() => teklifYanitla(t, 'red')) },
         { text: 'Kabul et', onPress: () => kabul(t) },
       ]);
     } else {

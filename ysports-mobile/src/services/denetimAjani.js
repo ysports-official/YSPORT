@@ -23,7 +23,7 @@ export const KURALLAR = Object.freeze({
   FATURA_ATLAMA: ['uyari', 'Fatura numaralarında boşluk var', 'Eksik numaralı faturayı bul ve gir.'],
   OLAGAN_DISI: ['uyari', 'Tutar bu satıcının önceki belgelerinden çok yüksek', 'Virgülü ve sıfırları kontrol et.'],
   GEC_KAYIT: ['uyari', 'Belge, beyan dönemi geçtikten sonra girilmiş', 'Düzeltme beyannamesi gerekip gerekmediğini mali müşavire sor.'],
-  YIL_ASIMI: ['hata', 'Geçen yılın gideri bu yıl girilmiş; KDV indirimi hakkı kaybolmuş olabilir', 'KDV\'yi indirim konusu yapmadan önce mali müşavire sor.'],
+  YIL_ASIMI: ['hata', 'İki yıl ya da daha eski gider girilmiş; KDV indirimi hakkı bitmiş', 'KDV\'yi indirim konusu yapma, mali müşavire sor (KDV Kanunu m.29/3).'],
   FATURA_DEFTERDE_YOK: ['hata', 'Anlaşmadaki fatura defterde yok ya da tutarı farklı', 'Faturayı iptal edip ödeme takibinden yeniden gir.'],
   TAHSILAT_DEFTERDE_YOK: ['hata', 'Anlaşmadaki tahsilat defterde yok ya da tutarı farklı', 'Tahsilatı iptal edip yeniden gir.'],
   BANKA_DEFTERDE_YOK: ['hata', 'Bankadaki hareket defterde yok', 'Banka ekranından ne olduğunu seçip kaydet.'],
@@ -44,9 +44,14 @@ export const KURALLAR = Object.freeze({
   VELI_ONAYI: ['hata', '18 yaşından küçük sporcuda veli onayı eksik', 'Ödemeyi ve yayını durdur, veli onayını al.'],
   FESIH_ACIK: ['uyari', 'Feshedilen anlaşmada ödenmemiş pay var', 'Hak edilen kısmı avukatla belirle.'],
   METIN_ESKI: ['hata', 'Sözleşme metinleri eski oranları (80/12/5/3) yazıyor', 'Avukat onayıyla metinler değişmeden yeni anlaşma imzalatma.'],
-  KDV_BEYANI: ['bilgi', 'Geçen ayın KDV beyanı bu ay verilir', 'Son gün için kaynaklar 26 ve 28 diyor; 20\'sine kadar belgeleri mali müşavire ilet.'],
+  KDV_BEYANI: ['bilgi', 'Geçen ayın KDV beyanı bu ay verilir', 'Belgeleri ayın 20\'sine kadar mali müşavire ilet. Yurt dışı hizmetlerin KDV\'si (sorumlu sıfatıyla) ayın 25\'inde biter.'],
 });
 
+/** ay: 'YYYY-AA'. KDV beyanının son günü: izleyen ayın 28'i, hafta sonuysa pazartesi (VUK 149 sayılı sirküler). Resmî tatil hesaba katılmaz. */
+export function kdvSonGun(ay) {
+  const [y, a] = ay.split('-').map(Number), t = `${a === 12 ? y + 1 : y}-${String((a % 12) + 1).padStart(2, '0')}-28`, g = new Date(t).getUTCDay();
+  return gunEkle(t, g === 6 ? 2 : g === 0 ? 1 : 0);
+}
 const noSade = (f) => f.belgeNo.replace(/[^\p{L}\d]/gu, '').toUpperCase();
 const sira = { hata: 0, uyari: 1, bilgi: 2 };
 const net = (f, h) => f.satirlar.reduce((t, s) => t + (s.hesap === h ? s.borc - s.alacak : 0), 0);
@@ -82,9 +87,8 @@ export function denetle({ defter = [], anlasmalar = [], olaylar = [], dokumler =
       if (o.length >= 3 && x.gider > 5 * o[Math.floor(o.length / 2)]) ekle('OLAGAN_DISI', `${x.ad} · ${tl(x.gider)}`, x.f.tarih);
     }
     if (x.f.giris) {
-      const [yil, ay] = x.f.tarih.split('-').map(Number);
-      if (x.gider && x.kdv && x.f.giris.slice(0, 4) > x.f.tarih.slice(0, 4)) ekle('YIL_ASIMI', x.ad, x.f.tarih);
-      else if (x.f.giris > `${ay === 12 ? yil + 1 : yil}-${String((ay % 12) + 1).padStart(2, '0')}-26`) ekle('GEC_KAYIT', x.ad, x.f.tarih);
+      if (x.gider && x.kdv && x.f.giris.slice(0, 4) - x.f.tarih.slice(0, 4) > 1) ekle('YIL_ASIMI', x.ad, x.f.tarih);
+      else if (x.f.giris > kdvSonGun(x.f.tarih.slice(0, 7))) ekle('GEC_KAYIT', x.ad, x.f.tarih);
     }
   });
   // İptal edilen faturanın numarası da kullanılmış sayılır; boşluk değildir.
@@ -95,7 +99,7 @@ export function denetle({ defter = [], anlasmalar = [], olaylar = [], dokumler =
     for (let i = 1; i < l.length; i++) if (l[i] - l[i - 1] > 1) ekle('FATURA_ATLAMA', `${on}${l[i - 1]} ile ${on}${l[i]} arası`);
   }
   const gecenAy = gunEkle(`${bugun.slice(0, 7)}-01`, -1).slice(0, 7);
-  if (bugun.slice(8) <= '28' && belgeler.some((x) => x.f.tarih.startsWith(gecenAy))) ekle('KDV_BEYANI', goster(`${gecenAy}-01`).slice(3));
+  if (bugun <= kdvSonGun(gecenAy) && belgeler.some((x) => x.f.tarih.startsWith(gecenAy))) ekle('KDV_BEYANI', `${goster(`${gecenAy}-01`).slice(3)} · son gün ${goster(kdvSonGun(gecenAy))}`);
 
   // ─── Ay kapanışı ───
   const kapali = kapanislar.filter((k) => k.durum === 'kapali');

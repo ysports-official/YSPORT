@@ -28,6 +28,9 @@ export const DESTEK_EPOSTA = 'yalcinperik@gmail.com';
 /** Veri sorumlusunun tescilli ticaret unvanı. */
 export const UNVAN = 'Yalçın Perik Yazılım ve Danışmanlık';
 
+/** Ticari iletide zorunlu (yönetmelik m.8): tacirde MERSİS, esnafta vergi numarası. Alınınca yaz, ör. 'MERSİS 0123…'. */
+export const TICARI_NO = '';
+
 /** Yerleşim yeri — hukuki metinlerde ve mağaza listelemesinde kullanılır. */
 export const SEHIR = 'Samsun, Türkiye';
 
@@ -50,4 +53,4 @@ export const GIZLILIK_URL = '';
  */
 export const HESAP_SILME_URL = '';
 
-export default { DESTEK_EPOSTA, UNVAN, SEHIR, GIZLILIK_URL, HESAP_SILME_URL };
+export default { DESTEK_EPOSTA, UNVAN, TICARI_NO, SEHIR, GIZLILIK_URL, HESAP_SILME_URL };

@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import { BOLUMLER, KURALLAR, basDenetle, bolumDenetle, denetciSina } from './bolumDenetimi.js';
+import { VAKALAR } from './bolumVakalari.js';
+assert.deepEqual(denetciSina(bolumDenetle, VAKALAR), []);
+const v = new Set(VAKALAR.flatMap((x) => x.beklenen));
+assert.deepEqual(Object.keys(KURALLAR).filter((k) => !v.has(k)), [], 'vakası olmayan kural');
+for (const x of VAKALAR) for (const b of bolumDenetle(x)) assert(BOLUMLER[b.bolum], b.kod);
+assert.deepEqual(denetciSina(() => [], VAKALAR).length, VAKALAR.filter((x) => x.beklenen.length).length, 'kör denetçi yakalanır');
+const H = { seviye: 'hata' }, U = { seviye: 'uyari' };
+assert.equal(basDenetle([{ ad: 'A', bulgular: [] }]).durum, 'Sorun bulunmadı');
+assert.equal(basDenetle([{ ad: 'A', bulgular: [] }, { ad: 'B', bulgular: null, okunamadi: true }]).durum, '1 bölüm okunamadı');
+assert.equal(basDenetle([{ ad: 'A', bulgular: null }]).seviye, 'bekle');
+const r = basDenetle([{ ad: 'A', bulgular: [U] }, { ad: 'B', ekran: 'X', bulgular: [H, U] }]);
+assert.deepEqual([r.durum, r.bolumler[0].ad, r.isler.length, r.isler[0].ekran], ['1 sorun var', 'B', 1, 'X']);
+assert.match(basDenetle([{ ad: 'A', bulgular: [] }], [{ ad: 'A', yanlis: ['x'] }]).durum, /sınavı geçemedi/);
+const c = basDenetle([{ ad: 'H', bulgular: [{ ...H, kod: 'X', nerede: '1' }, { ...H, kod: 'X', nerede: '2' }] }, { ad: 'V', bulgular: [{ ...H, kod: 'VIDEO_COCUK_ACIK', nerede: '3' }] }]);
+assert.deepEqual([c.durum, c.isler.map((x) => [x.kod, x.yerler.length])], ['3 sorun var', [['VIDEO_COCUK_ACIK', 1], ['X', 2]]]);
+console.log(`${VAKALAR.length} vaka geçti`);

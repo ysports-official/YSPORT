@@ -41,3 +41,11 @@ Uygulamadaki liste: `ysports-mobile/src/data/hukukSorulari.js`. Cevaplar Hukuk e
 18. Veli, onayını 24 saatten sonra yalnız e-postayla geri alabiliyor. Metinler "her zaman" diyor (sporcu m.2.6, KVKK m.7.3). Bu yol yeterli mi?
 19. Sporcu 18 yaşına girince yeni onay nasıl alınmalı, eski veli onayıyla yayınlanan içerik ne olmalı?
 20. VERBİS kaydı ile saklama ve imha politikası zorunlu mu? (Yönetmelik m.11: politika varsa imha aralığı en çok 6 ay.)
+
+## Mevzuat araştırması (28.12.2026)
+Kendi okuduğumuzdur, avukat ve mali müşavir cevabının yerine geçmez. Uygulamada her sorunun altında "Bulduğumuz" diye görünür.
+- KDV beyanı (soru 11): izleyen ayın 28'i (VUK 149 sirküleri), sorumlu sıfatıyla 25'i (VUK 164). Hafta sonuysa ilk iş günü. Uygulama düzeltildi.
+- Geçen yılın KDV'si (soru 12): KDVK 29/3'e göre izleyen takvim yılının sonuna kadar indirilir. Uygulama düzeltildi.
+- Sponsorluk Yönetmeliği: yalnız lisanslı sporcu (m.5), yazılı sözleşme ve sporcunun 10 gün içinde Bakanlığa bildirmesi (m.8), nakit desteklenenin banka hesabına (m.12), vergi/SGK borcundan takipteki firma sponsor olamaz (m.13).
+- Yeni sorular: a17 (bedelin beşe bölünerek ödenmesi m.12'ye uygun mu), a18 (15-17 yaş gizli hesap), m9 (e-Arşiv ve defter türü), m10 (sporcunun gelir türü, GVK geçici 72).
+- Sosyal ağ yönetmeliği (RG 10.10.2026/33396): mevcut hesaplar 31.3.2027'ye kadar doğrulanır; kapsamda olup olmadığımız a9.

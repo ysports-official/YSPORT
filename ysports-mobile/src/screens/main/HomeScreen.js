@@ -5,7 +5,7 @@ import {
   StatusBar, ActivityIndicator, Image, Animated,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { getFirestore, doc, getDoc, collection, getDocs, query, orderBy, limit } from 'firebase/firestore';
+import { getFirestore, doc, getDoc } from 'firebase/firestore';
 import { getApp } from 'firebase/app';
 
 import Ikon from '../../theme/Ikon';
@@ -15,7 +15,8 @@ import { renk } from '../../theme';
 
 const LOGO = require('../../../assets/icon.png');
 import { SPORTS_CATALOG } from '../../data/sportsCatalog';
-import { sporcuSiradakiAdim } from '../../services/sporcuAdim';
+import { yol } from '../../services/sporcuYolu';
+import { hedefleriOku, yolumuOku } from '../../services/YolServisi';
 
 // Tek tip menü kartı — her kartta bir başlık, bir alt satır.
 function MenuKart({ ikon, baslik, alt, renk: r, onPress }) {
@@ -55,7 +56,8 @@ export default function HomeScreen({ navigation, route }) {
 
   const [profile, setProfile]   = useState(null);
   const [loading, setLoading]   = useState(true);
-  const [stats,   setStats]     = useState({ sgd: null, olcum: 0, videos: 0, contracts: 0 });
+  const [yolum, setYolum]       = useState(null);   // sporcunun yolu (sporcuYolu.js)
+  const [hedefler, setHedefler] = useState([]);
   const pulse = useRef(new Animated.Value(1)).current;
 
   useEffect(() => {
@@ -77,22 +79,8 @@ export default function HomeScreen({ navigation, route }) {
         const snap = await getDoc(doc(db, 'users', u.uid));
         if (snap.exists()) setProfile(snap.data());
         if (role === 'sporcu') {
-          // Eskiden "Performans Videoları" sayısı aslında ÖLÇÜM sayısıydı ve
-          // SGD hiç okunmuyordu (hep 0). Artık her biri kendi kaynağından.
-          const bos = { docs: [] };
-          const [sp, perf, vid] = await Promise.all([
-            getDoc(doc(db, 'sporcular', u.uid)).catch(() => null),
-            getDocs(query(collection(db, 'sporcular', u.uid, 'performans'), limit(100))).catch(() => bos),
-            getDocs(query(collection(db, 'sporcular', u.uid, 'videolar'), limit(20))).catch(() => bos),
-          ]);
-          const spv = sp?.exists() ? sp.data() : {};
-          setStats({
-            sgd: typeof spv.sgdScore === 'number' ? spv.sgdScore : null,
-            // AI kamera kayıtları test ölçümü değildir (`olcumler` taşımaz, SGD'ye girmez).
-            olcum: perf.docs.filter((d) => d.data().olcumler).length,
-            videos: vid.docs.length,
-            contracts: 0,
-          });
+          hedefleriOku(u.uid).then(setHedefler, () => {});
+          await yolumuOku(u.uid).then(setYolum);
         }
       } catch (e) {
         console.warn('HomeScreen load error:', e.message);
@@ -101,6 +89,14 @@ export default function HomeScreen({ navigation, route }) {
       }
     })();
   }, [uid]);
+
+  // Adım bitirip geri dönünce kart yenilensin.
+  useEffect(() => (role !== 'sporcu' ? undefined : navigation.addListener?.('focus', () => {
+    const u = auth.currentUser?.uid;
+    if (!u) return;
+    hedefleriOku(u).then(setHedefler, () => {});
+    yolumuOku(u).then(setYolum, () => {});
+  })), [navigation, role]);
 
   const displayName = profile?.fullName || profile?.displayName || profile?.ad || '';
   const city        = profile?.sehir || '';
@@ -131,7 +127,7 @@ export default function HomeScreen({ navigation, route }) {
           </View>
           {role === 'sporcu' && (
             <View style={s.sgdBadge}>
-              <Text style={s.sgdNum}>{stats.sgd ?? '—'}</Text>
+              <Text style={s.sgdNum}>{typeof yolum?.sporcu.sgdScore === 'number' ? yolum.sporcu.sgdScore : '—'}</Text>
               <Text style={s.sgdLbl}>SGD</Text>
             </View>
           )}
@@ -141,18 +137,14 @@ export default function HomeScreen({ navigation, route }) {
 
         {/* SPORCU: ekranın tek büyük işi — sıradaki adım (Oura "one big thing").
             Boş ekran "0" göstermez, ne yapılacağını söyler. */}
-        {role === 'sporcu' && (() => {
-          const adim = sporcuSiradakiAdim(stats);
+        {role === 'sporcu' && yolum && (() => {
+          const y = yol(yolum), a = y.siradaki, acik = hedefler.filter((h) => h.durum === 'acik').length;
           return (
-            <TouchableOpacity
-              style={s.adimKart}
-              onPress={() => navigation.navigate(adim.ekran, { uid, role })}
-              activeOpacity={0.85}
-            >
-              <Text style={s.adimUst}>SIRADAKİ ADIM · {adim.ilerleme}</Text>
-              <Text style={s.adimBaslik}>{adim.baslik}</Text>
-              <Text style={s.adimAlt}>{adim.alt}</Text>
-              <View style={s.adimBtn}><Text style={s.adimBtnText}>{adim.buton}  ›</Text></View>
+            <TouchableOpacity style={s.adimKart} onPress={() => navigation.navigate('SporcuYolu')} activeOpacity={0.85}>
+              <Text style={s.adimUst}>SIRADAKİ ADIM · {y.biten}/{y.toplam}</Text>
+              <Text style={s.adimBaslik}>{a.ad}</Text>
+              <Text style={s.adimAlt}>{a.sen}{acik ? `\n\n${acik} hedefin seni bekliyor.` : ''}</Text>
+              <View style={s.adimBtn}><Text style={s.adimBtnText}>Yolumu gör  ›</Text></View>
             </TouchableOpacity>
           );
         })()}

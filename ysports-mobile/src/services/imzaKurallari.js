@@ -6,6 +6,8 @@
  * elektronik onayın görsel karşılığıdır. Yazdırılabilir sayfa site/sozlesme/.
  */
 export const SITE = 'https://ysports-31e37.web.app';
+/** Belgenin bugünkü sürümü, doğrulanabilir (kodlu) imzayla imzalanmış mı? */
+export const imzaliMi = (k, b) => !!k?.kod && !!b && k.surum === b.surum;
 export const IMZA_AZAMI = 6000;   // karakter — Firestore ve adres sınırı için
 
 /** Yalnız M/L komutları ve sayılar; sayılar 0-300 / 0-120 kutusuna kırpılır. */
@@ -34,9 +36,9 @@ export function tarihMetni(ms) {
 }
 
 /** Yazdırma sayfasının adresi. Kişisel bilgi # sonrasında: sunucuya gitmez. */
-export function yazdirmaAdresi({ anahtar, ad, ms, surum, imza }) {
+export function yazdirmaAdresi({ anahtar, ad, ms, surum, imza, kod }) {
   const sayfa = `${SITE}/sozlesme/${encodeURIComponent(anahtar)}.html`;
   if (!imza) return sayfa;
-  const p = new URLSearchParams({ ad: ad || '', tarih: ms ? tarihMetni(ms) : '', surum: surum || '', imza });
+  const p = new URLSearchParams({ ad: ad || '', tarih: ms ? tarihMetni(ms) : '', surum: surum || '', imza, ...(kod ? { kod } : {}) });
   return `${sayfa}#${p.toString()}`;
 }

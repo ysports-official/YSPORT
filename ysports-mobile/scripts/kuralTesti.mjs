@@ -92,7 +92,7 @@ await kur('admins/ad', { x: 1 });
 await kur('users/y1', { role: 'sporcu', isMinor: false });
 await kur('users/c1', { role: 'sporcu', isMinor: true });
 const T = (uid, id) => doc(kim(uid), `sponsorTeklifleri/${id}`);
-await kur('sporcular/y1', { kulup: 'A Kulübü', visibility: 'restricted' });
+await kur('sporcular/y1', { isMinor: false, kulup: 'A Kulübü', visibility: 'restricted' });
 await kur('sporcular/c1', { kulup: 'A Kulübü', visibility: 'restricted' });
 const tek = (a) => ({ kulupUid: 'kA', athleteId: a, sponsorAdi: 'ABC', miktar: '5000' });
 const duyur = (uid, id, s, ek = {}, onayla = true) => () => {
@@ -102,7 +102,8 @@ const duyur = (uid, id, s, ek = {}, onayla = true) => () => {
   return b.commit();
 };
 const yanit = (uid, id, durum, duyuruIzni) => () => updateDoc(T(uid, id), { durum, duyuruIzni, yanitTarihi: serverTimestamp() });
-for (const [id, a] of [['t1', 'y1'], ['t2', 'y1'], ['t3', 'c1']]) await dene(`kulüp teklif yazar ${id}`, true, () => setDoc(T('kA', id), tek(a)));
+for (const [id, a] of [['t1', 'y1'], ['t2', 'y1']]) await dene(`kulüp teklif yazar ${id}`, true, () => setDoc(T('kA', id), tek(a)));
+await kur('sponsorTeklifleri/t3', tek('c1'));   // eski kuralla yazılmış teklif
 await dene('kulüp kabul edilmiş teklif uyduramaz', false, () => setDoc(T('kA', 't9'), { ...tek('y1'), durum: 'kabul' }));
 await dene('kulüp sporcu yerine kabul edemez', false, yanit('kA', 't1', 'kabul', true));
 await dene('başka sporcu yanıtlayamaz', false, yanit('s1', 't1', 'kabul', true));
@@ -128,7 +129,7 @@ await dene('sporcu duyurusunu kaldırır', true, () => deleteDoc(doc(kim('y1'), 
 const VURL = 'https://firebasestorage.googleapis.com/v0/b/ysports-31e37.firebasestorage.app/o/videos%2Fn1%2F1.mp4?alt=media&token=t';
 // ── Çocuk güvenliği: yaş, onay ve görünürlük alanları ──
 const D = (uid, yol) => doc(kim(uid), yol), m = { merge: true };
-const hesap = (uid, kucuk, ek = {}) => ({ uid, role: 'sporcu', birthDate: kucuk ? '2012-01-01' : '2000-01-01', isMinor: kucuk, consentStatus: kucuk ? 'pending' : 'not_required', visibility: kucuk ? 'restricted' : 'public', consentToken: kucuk ? 'ABCD2345' : null, ...ek });
+const hesap = (uid, kucuk, ek = {}) => ({ uid, role: 'sporcu', birthDate: kucuk ? '2010-01-01' : '2000-01-01', isMinor: kucuk, consentStatus: kucuk ? 'pending' : 'not_required', visibility: kucuk ? 'restricted' : 'public', consentToken: kucuk ? 'ABCD2345' : null, ...ek });
 const kart = (uid, kucuk, ek = {}) => ({ uid, isMinor: kucuk, visibility: kucuk ? 'restricted' : 'public', ...ek });
 const jeton = (uid) => ({ uid, status: 'pending', athleteEmail: uid + '@x.com', parentEmail: 'veli@x.com', expiresAt: new Date(Date.now() + 36e5) });
 const kabul = (id) => ({ status: 'approved', approvedAt: serverTimestamp(), consentProof: { jetonKimligi: id, metinSurumleri: {}, onayZamani: serverTimestamp() } });
@@ -136,7 +137,7 @@ await dene('yetişkin kaydolur', true, () => setDoc(D('n1', 'users/n1'), hesap('
 await dene('yetişkin açık kart açar', true, () => setDoc(D('n1', 'sporcular/n1'), kart('n1', false), m));
 await dene('çocuk kaydolur (gizli)', true, () => setDoc(D('n2', 'users/n2'), hesap('n2', true), m));
 await dene('çocuk gizli kart açar', true, () => setDoc(D('n2', 'sporcular/n2'), kart('n2', true), m));
-await dene('kayıt ekranı kartı tamamlar', true, () => setDoc(D('n2', 'sporcular/n2'), { ad: 'A', birthDate: '2012-01-01' }, m));
+await dene('kayıt ekranı kartı tamamlar', true, () => setDoc(D('n2', 'sporcular/n2'), { ad: 'A', birthDate: '2010-01-01' }, m));
 await dene('çocuk açık hesapla kaydolamaz', false, () => setDoc(D('n3', 'users/n3'), hesap('n3', true, { visibility: 'public' })));
 await dene('çocuk onaylı kaydolamaz', false, () => setDoc(D('n3', 'users/n3'), hesap('n3', true, { consentStatus: 'approved' })));
 await dene('çocuk kartını açamaz', false, () => setDoc(D('n2', 'sporcular/n2'), { visibility: 'public' }, m));
@@ -177,6 +178,8 @@ await dene('yaşı bilinmeyen kart açık olamaz', false, () => setDoc(D('g1', '
 await dene('Google profili sonra tamamlanır', true, () => setDoc(D('g1', 'users/g1'), hesap('g1', false), m));
 const V = (uid, id) => D(uid, `sporcular/${uid}/videolar/${id}`), vid = (g, ek = {}) => ({ title: 'x', url: g === 'restricted' ? VURL.replace('n1', 'n2') : VURL, visibility: g, reviewStatus: 'pending', ...ek });
 await dene('yetişkin açık video yükler', true, () => setDoc(V('n1', 'v1'), vid('public')));
+await dene('onayı geri alınan çocuk video yükleyemez', false, () => setDoc(V('n2', 'v1'), vid('restricted')));
+await setDoc(doc(kim('sahip'), 'users/n2'), { consentStatus: 'approved', consentToken: 'VIDE2345' }, m); await kur('parentalConsents/VIDE2345', { uid: 'n2', status: 'approved', permissions: { videoYukleme: true } });
 await dene('çocuk gizli video yükler', true, () => setDoc(V('n2', 'v1'), vid('restricted')));
 await dene('çocuk açık video yükleyemez', false, () => setDoc(V('n2', 'v2'), vid('public')));
 await dene('çocuk videosunu sonradan açamaz', false, () => updateDoc(V('n2', 'v1'), { visibility: 'public' }));
@@ -267,7 +270,7 @@ await kur('sozlesmeler/z1', { clubId: 'kA', athleteId: 'y1' });
 await dene('başka kulüp sözleşmeyi okuyamaz', false, () => getDoc(D('kB', 'sozlesmeler/z1')));
 await dene('sporcu sözleşmesini listeler', true, () => getDocs(query(collection(kim('y1'), 'sozlesmeler'), where('athleteId', '==', 'y1'), limit(20))));
 // ── Saldırı turu: değiştirilmiş istemciyle denenebilecekler ──
-await dene('çocuk doğum tarihiyle yetişkin kaydolamaz', false, () => setDoc(D('n5', 'users/n5'), hesap('n5', false, { birthDate: '2012-01-01' })));
+await dene('çocuk doğum tarihiyle yetişkin kaydolamaz', false, () => setDoc(D('n5', 'users/n5'), hesap('n5', false, { birthDate: '2010-01-01' })));
 await dene('doğum tarihsiz yetişkin kaydolamaz', false, () => setDoc(D('n5', 'users/n5'), { uid: 'n5', role: 'sporcu', isMinor: false }));
 await dene('bozuk doğum tarihiyle yetişkin kaydolamaz', false, () => setDoc(D('n5', 'users/n5'), hesap('n5', false, { birthDate: 'x' })));
 await dene('29 Şubat doğumlu yetişkin kaydolur', true, () => setDoc(D('n6', 'users/n6'), hesap('n6', false, { birthDate: '2000-02-29' })));
@@ -300,6 +303,7 @@ const topluTeklif = (uid, id, spr) => () => {
   b.set(doc(kim(uid), `kulupler/${uid}/sponsorlar/${id}`), { sponsorAdi: 'ABC', miktar: '5000' });
   return b.commit();
 };
+await setDoc(doc(kim('sahip'), 'sporcular/ck1'), { isMinor: false }, m);
 await dene('kulüp teklifi ve listesini birlikte yazar', true, topluTeklif('kA', 'tb1', 'ck1'));
 await dene('toplu yazımla başka kulübün sporcusuna teklif yazılamaz', false, topluTeklif('kA', 'tb2', 'ck2'));
 await dene('kulüp kendi adaylarını listeler (hesap silme)', true, () => getDocs(query(collection(kim('kA'), 'pendingAthletes'), where('ekleyenKulup', '==', 'kA'))));
@@ -381,6 +385,8 @@ await dene('temsilci başka il adına yazamaz', false, () => setDoc(D('tS', 'koc
 await dene('başkasının planı yazılamaz', false, () => setDoc(D('kA', 'kocOzet/tS'), koc()));
 await dene('onaysız kişi plan yazamaz', false, () => setDoc(D('z', 'kocOzet/z'), koc()));
 await dene('plana sporcu listesi eklenemez', false, () => setDoc(D('tS', 'kocOzet/tS'), koc({ sporcular: ['Ali'] })));
+await dene('denetçinin bulduğu sayılar yazılır', true, () => setDoc(D('tS', 'kocOzet/tS'), koc({ denetim: { ADAY_GECIKTI: 2 } })));
+await dene('denetime ad yazılamaz', false, () => setDoc(D('tS', 'kocOzet/tS'), koc({ denetim: { ad: 'Ali' } })));
 await dene('sayılara ad eklenemez', false, () => setDoc(D('tS', 'kocOzet/tS'), koc({ sayilar: { ad: 'Ali' } })));
 await dene('kulüp temsilci planını okuyamaz', false, () => getDoc(D('kA', 'kocOzet/tS')));
 await dene('yönetici planları listeler', true, () => getDocs(collection(kim('ad'), 'kocOzet')));
@@ -507,8 +513,8 @@ for (const u of ['z', 'kA', 'tS']) {
   await dene(`${u} hukuk kaydı yazamaz`, false, hkz(u, 'h9', hk(u)));
 }
 // Onay özeti: users kaydıyla aynı olmak zorunda
-await kur('users/oz', { role: 'sporcu', isMinor: true, consentStatus: 'pending', birthDate: '2012-03-04', email: 'oz@x.com', consents: { sozlesme: { surum: 's1' } } });
-const oz = (ek) => () => setDoc(D('oz', 'hukukOzet/oz'), { rol: 'sporcu', cocuk: true, onay: 'pending', dogum: '2012-03', sozlesme: 's1', aydinlatma: '', at: serverTimestamp(), ...ek });
+await kur('users/oz', { role: 'sporcu', isMinor: true, consentStatus: 'pending', birthDate: '2010-03-04', email: 'oz@x.com', consents: { sozlesme: { surum: 's1' } } });
+const oz = (ek) => () => setDoc(D('oz', 'hukukOzet/oz'), { rol: 'sporcu', cocuk: true, onay: 'pending', dogum: '2010-03', sozlesme: 's1', aydinlatma: '', at: serverTimestamp(), ...ek });
 await dene('kişi kendi özetini yazar', true, oz());
 for (const ek of [{ rol: 'kulup' }, { cocuk: false }, { onay: 'approved' }, { dogum: '2000-03' }, { dogum: '' }, { sozlesme: 's2' }, { aydinlatma: 'x' }, { email: 'oz@x.com' }]) await dene(`özet uydurulamaz ${Object.keys(ek)}`, false, oz(ek));
 await kur('users/oz2', { role: 'izleyici' });
@@ -550,5 +556,133 @@ for (const u of ['z', 'kA', 'tS']) {
 
 await dene('yönetici soruyu silemez', false, () => deleteDoc(D('ad', 'destekSorulari/q1')));
 await dene('tanımsız koleksiyon kapalı', false, () => setDoc(D('z', 'baska/x'), { x: 1 }));
+// ─── HUKUK KAPISI ve DİJİTAL İMZA (28 Ara 2026) ───
+{
+  const { imzaKaydi, imzaKimligi } = await import('../src/services/dijitalImza.js');
+  const { SOZLESMELER } = await import('../src/data/legalTexts.js');
+  const { hukukKontrol, ISLEMLER } = await import('../src/services/hukukKapisi.js');
+  const gunOnce = (yil, gun) => { const t = new Date(); t.setUTCFullYear(t.getUTCFullYear() - yil); t.setUTCDate(t.getUTCDate() + gun); return t.toISOString().slice(0, 10); };
+  await dene('14 yaşında yeni hesap açılamaz', false, () => setDoc(D('g14', 'users/g14'), hesap('g14', true, { birthDate: gunOnce(15, 5) })));
+  await dene('15 yaşında yeni hesap açılır', true, () => setDoc(D('g15', 'users/g15'), hesap('g15', true, { birthDate: gunOnce(15, -1) })));
+  await kur('users/gg', { role: 'sporcu', email: 'gg@x.com' });
+  await dene('Google hesabına 14 yaş yazılamaz', false, () => setDoc(D('gg', 'users/gg'), hesap('gg', true, { birthDate: gunOnce(14, 0) }), m));
+  await kur('users/eski14', hesap('eski14', true, { birthDate: gunOnce(14, 0) }));
+  await dene('eski 14 yaş hesabı çalışmaya devam eder', true, () => updateDoc(D('eski14', 'users/eski14'), { fullName: 'Ali' }));
+
+  const S = SOZLESMELER.sporcu, belge = { anahtar: 'sporcu', surum: S.surum };
+  await kur('users/im', { role: 'sporcu', isMinor: false }); await kur('users/ic', { role: 'sporcu', isMinor: true, consentStatus: 'pending' }); await kur('users/io', { role: 'sporcu', isMinor: true, consentStatus: 'approved' });
+  const K = (uid, ek = {}, yaz = {}) => ({ ...imzaKaydi({ uid, rol: 'sporcu', belge, metin: S.metin, ad: 'Ayşe Güneş Işık', imza: 'M 1 1 L 2 2', cihaz: 'android 34', kucuk: false, ...ek }), at: serverTimestamp(), ...yaz });
+  const I = (uid, kim2 = uid) => D(kim2, `imzalar/${imzaKimligi(uid, 'sporcu', S.surum)}`);
+  await dene('özeti tutmayan imza yazılamaz', false, () => setDoc(I('im'), K('im', {}, { ad: 'Başka Biri' })));
+  await dene('kodu uydurma imza yazılamaz', false, () => setDoc(I('im'), K('im', {}, { kod: 'AAAA-BBBB-CCCC' })));
+  await dene('başkası adına imza yazılamaz', false, () => setDoc(I('im', 'y1'), K('im')));
+  await dene('geçmiş tarihli imza yazılamaz', false, () => setDoc(I('im'), K('im', {}, { at: new Date(0) })));
+  await dene('yetişkin imzalar', true, () => setDoc(I('im'), K('im')));
+  await dene('imza değiştirilemez', false, () => setDoc(I('im'), K('im', { ad: 'Yeni Ad' })));
+  await dene('imza silinemez', false, () => deleteDoc(I('im')));
+  await dene('sahibi imzasını okur', true, () => getDoc(I('im')));
+  await dene('başkası imzayı okuyamaz', false, () => getDoc(I('im', 'y1')));
+  await dene('yönetici yetişkin imzasını koddan bulur', true, () => getDocs(query(collection(kim('ad'), 'imzalar'), where('cocuk', '==', false), where('kod', '==', K('im').kod), limit(1))));
+  await dene('veli onayı olmayan çocuk imzalayamaz', false, () => setDoc(I('ic'), K('ic', { kucuk: true })));
+  await dene('çocuk yetişkin gibi imzalayamaz', false, () => setDoc(I('io'), K('io', { kucuk: false })));
+  await dene('onaylı çocuk imzalar', true, () => setDoc(I('io'), K('io', { kucuk: true })));
+  await dene('yönetici çocuğun imzasını göremez', false, () => getDoc(I('io', 'ad')));
+  await dene('yönetici bütün imzaları listeleyemez', false, () => getDocs(collection(kim('ad'), 'imzalar')));
+
+  const V = (uid) => () => setDoc(D(uid, `sporcular/${uid}/videolar/hv`), { title: 'x', url: `https://firebasestorage.googleapis.com/v0/b/ysports-31e37.firebasestorage.app/o/videos%2F${uid}%2Fa.mp4?alt=media`, visibility: 'restricted', reviewStatus: 'pending' });
+  for (const [u, izin, onay] of [['v1', true, 'approved'], ['v2', false, 'approved'], ['v3', true, 'pending']]) {
+    const jeton = `JETON${u.toUpperCase()}X`;
+    await kur(`users/${u}`, { role: 'sporcu', isMinor: true, consentStatus: onay, consentToken: jeton }); await kur(`parentalConsents/${jeton}`, { uid: u, status: onay, permissions: { videoYukleme: izin } });
+  }
+  await dene('velisi izin veren çocuk video ekler', true, V('v1'));
+  await dene('velisi görüntüye izin vermeyen çocuk video ekleyemez', false, V('v2'));
+  await dene('veli onayı bekleyen çocuk video ekleyemez', false, V('v3'));
+
+  await kur('sporcular/tCocuk', { kulup: 'A Kulübü', isMinor: true }); await kur('sporcular/tYetiskin', { kulup: 'A Kulübü', isMinor: false });
+  const teklifYaz = (a) => () => setDoc(T('kA', `h_${a}`), { sponsorAdi: 'X', miktar: '1', kulupUid: 'kA', athleteId: a });
+  await dene('kulüp çocuğa sponsorluk teklifi yazamaz', false, teklifYaz('tCocuk'));
+  await dene('kulüp yetişkine teklif yazar', true, teklifYaz('tYetiskin'));
+
+  for (const islem of Object.keys(ISLEMLER)) { const { sonuc, kodlar } = hukukKontrol(islem); await dene(`hukuk izi: ${islem}`, true, () => setDoc(D('y1', `hukukIzleri/${islem}`), { uid: 'y1', islem, sonuc, kodlar, at: serverTimestamp() })); }
+  const Z = (uid, ek) => () => setDoc(D(uid, 'hukukIzleri/z' + Math.random()), { uid, islem: 'video', sonuc: 'uygun', kodlar: [], at: serverTimestamp(), ...ek });
+  await dene('hukuk izi başkası adına yazılamaz', false, Z('y1', { uid: 'im' }));
+  await dene('hukuk izine ad yazılamaz', false, Z('y1', { ad: 'Ali' }));
+  await dene('hukuk izi değiştirilemez', false, () => updateDoc(D('y1', 'hukukIzleri/video'), { sonuc: 'uygun' }));
+  await dene('yönetici hukuk izlerini okur', true, () => getDocs(collection(kim('ad'), 'hukukIzleri')));
+  await dene('başkası hukuk izini okuyamaz', false, () => getDoc(D('im', 'hukukIzleri/video')));
+  await dene('hesabını silen izlerini de siler', true, async () => { for (const d of (await getDocs(query(collection(kim('y1'), 'hukukIzleri'), where('uid', '==', 'y1')))).docs) await deleteDoc(d.ref); });
+}
+
+// ── Sporcunun yolu, hedefler, sponsor bulma ekibi ──
+{
+  await kur('users/h1', { role: 'sporcu' }); await kur('sporcular/h1', { kulup: 'A Kulübü', sehir: 'Samsun', sporDali: 'Judo', visibility: 'restricted', isMinor: true, consentStatus: 'approved' });
+  await kur('sporcular/h2', { kulup: 'A Kulübü', visibility: 'restricted', isMinor: true, consentStatus: 'pending' });
+  const H2 = (konu) => () => setDoc(D('kA', `sporcular/h2/yonlendirme/${konu}`), { konu, kimden: 'kulup', veren: 'kA', durum: 'acik', at: serverTimestamp() });
+  await dene('onaysız çocuğa çalışma hedefi verilemez', false, H2('surat'));
+  await dene('onaysız çocuğa veli hedefi verilir', true, H2('veli'));
+  await kur('federasyonlar/fJ', { sporDali: 'Judo', onayli: true }); await kur('federasyonlar/fY', { sporDali: 'Yüzme', onayli: true });
+  const H = (uid, id, ek) => () => setDoc(D(uid, `sporcular/h1/yonlendirme/${id}`), { konu: 'olcum', kimden: 'kulup', veren: uid, durum: 'acik', at: serverTimestamp(), ...ek });
+  await dene('kulüp kendi sporcusuna hedef verir', true, H('kA', 'a'));
+  await dene('temsilci ilindeki sporcuya hedef verir', true, H('tS', 'b', { kimden: 'temsilci', konu: 'secme' }));
+  await dene('federasyon dalındaki sporcuya hedef verir', true, H('fJ', 'c', { kimden: 'federasyon', konu: 'kural' }));
+  await dene('başka kulüp hedef veremez', false, H('kB', 'd'));
+  await dene('onaysız kulüp hedef veremez', false, H('kX', 'd'));
+  await dene('başka ilin temsilcisi hedef veremez', false, H('tI', 'd', { kimden: 'temsilci' }));
+  await dene('başka dalın federasyonu hedef veremez', false, H('fY', 'd', { kimden: 'federasyon' }));
+  await dene('kulüp temsilci gibi yazamaz', false, H('kA', 'd', { kimden: 'temsilci' }));
+  await dene('kulüp federasyon konusunu veremez', false, H('kA', 'd', { konu: 'kural' }));
+  await dene('hedefe serbest yazı eklenemez', false, H('kA', 'd', { not: 'beni ara' }));
+  await dene('konu yerine yazı yazılamaz', false, H('kA', 'd', { konu: 'beni ara' }));
+  await dene('hedef başkası adına verilemez', false, H('kA', 'd', { veren: 'kB' }));
+  await dene('sporcu kendine hedef uyduramaz', false, H('h1', 'd'));
+  await dene('kulüp hedefi yapılmış gösteremez', false, () => updateDoc(D('kA', 'sporcular/h1/yonlendirme/a'), { durum: 'yapildi', yapildiAt: serverTimestamp() }));
+  await dene('sporcu hedefin konusunu değiştiremez', false, () => updateDoc(D('h1', 'sporcular/h1/yonlendirme/a'), { konu: 'mac' }));
+  await dene('sporcu yaptım der', true, () => updateDoc(D('h1', 'sporcular/h1/yonlendirme/a'), { durum: 'yapildi', yapildiAt: serverTimestamp() }));
+  await dene('temsilci kulübün hedefini görür', true, () => getDocs(query(collection(kim('tS'), 'sporcular/h1/yonlendirme'), orderBy('at', 'desc'), limit(20))));
+  await dene('yabancı hedefleri göremez', false, () => getDocs(collection(kim('kB'), 'sporcular/h1/yonlendirme')));
+  await dene('sporcu yolunun özetini yazar', true, () => setDoc(D('h1', 'sporcular/h1/yol/durum'), { olcum: 4, imzali: true, teklif: 'yok', at: serverTimestamp() }));
+  await dene('temsilci yol özetini okur', true, () => getDoc(D('tS', 'sporcular/h1/yol/durum')));
+  await dene('temsilci yol özetini değiştiremez', false, () => setDoc(D('tS', 'sporcular/h1/yol/durum'), { teklif: 'odendi' }));
+  await dene('yabancı yol özetini okuyamaz', false, () => getDoc(D('kB', 'sporcular/h1/yol/durum')));
+  await dene('sporcu hedefleri siler (hesap silme)', true, async () => { for (const d of (await getDocs(collection(kim('h1'), 'sporcular/h1/yonlendirme'))).docs) await deleteDoc(d.ref); });
+  await dene('federasyon lisans numarası yazar', true, () => updateDoc(D('fJ', 'sporcular/h1'), { lisansNo: '12', updatedAt: serverTimestamp() }));
+  await dene('kulüp yoklama yazar', true, () => setDoc(D('kA', 'kulupler/kA/egitim/durum'), { yoklama: [{ gun: '2026-12-28', gelen: ['h1'], liste: ['h1'] }] }));
+  await dene('başkası yoklamayı okuyamaz', false, () => getDoc(D('tS', 'kulupler/kA/egitim/durum')));
+
+  const g0 = [{ d: 'yeni', gun: '2026-12-01' }], F = (uid, ek, id = 'f') => () => setDoc(D(uid, `sponsorAdaylari/${id}`), { ad: 'ABC', sektor: 'gida', il: 'Ordu', iletisim: '', durum: 'yeni', gecmis: g0, giren: uid, at: serverTimestamp(), ...ek });
+  const g1 = [...g0, { d: 'yazildi', gun: '2026-12-02' }], g2 = [...g1, { d: 'istemiyor', gun: '2026-12-03' }];
+  await dene('yönetici firma ekler', true, F('ad'));
+  await dene('kulüp firma ekleyemez', false, F('kA', {}, 'g'));
+  await dene('kulüp firmaları göremez', false, () => getDocs(collection(kim('kA'), 'sponsorAdaylari')));
+  await dene('firma yazılmış olarak doğamaz', false, F('ad', { durum: 'yazildi', gecmis: g1 }, 'g'));
+  await dene('iletişim sonradan yazılır', true, F('ad', { iletisim: 'info@abc.com' }));
+  await dene('adım geçmişe eklenir', true, F('ad', { durum: 'yazildi', gecmis: g1 }));
+  await dene('geçmiş silinemez', false, F('ad', { durum: 'gorusme', gecmis: [{ d: 'gorusme', gun: '2026-12-05' }] }));
+  await dene('durum geçmişle aynı olmalı', false, F('ad', { durum: 'gorusme', gecmis: g2 }));
+  await dene('firma istemiyor diye işaretlenir', true, F('ad', { durum: 'istemiyor', gecmis: g2 }));
+  await dene('istemeyen firmaya dönülemez', false, F('ad', { durum: 'yazildi', gecmis: [...g2, { d: 'yazildi', gun: '2026-12-06' }] }));
+  await dene('istemeyen firma silinemez', false, () => deleteDoc(D('ad', 'sponsorAdaylari/f')));
+
+  const y0 = [{ d: 'yazildi', gun: '2026-12-01' }], y1 = [...y0, { d: 'istemiyor', gun: '2026-12-02' }];
+  const Fe = (uid, ek, id = 'turkiye_judo') => () => setDoc(D(uid, `federasyonIliskileri/${id}`), { durum: 'yazilmadi', gecmis: [], iletisim: 'a@b.tr', cevaplar: {}, giren: uid, at: serverTimestamp(), ...ek });
+  await dene('yönetici federasyon kaydı açar', true, Fe('ad'));
+  await dene('kulüp federasyon kaydı açamaz', false, Fe('kA', {}, 'baska'));
+  await dene('kulüp federasyon kayıtlarını göremez', false, () => getDocs(collection(kim('kA'), 'federasyonIliskileri')));
+  await dene('federasyona yazıldı', true, Fe('ad', { durum: 'yazildi', gecmis: y0 }));
+  await dene('durum geçmişle aynı olmalı (federasyon)', false, Fe('ad', { durum: 'isbirligi', gecmis: y0 }));
+  await dene('tanımsız konu yazılamaz', false, Fe('ad', { durum: 'yazildi', gecmis: y0, cevaplar: { pay: 'x' } }));
+  await dene('federasyon istemiyor', true, Fe('ad', { durum: 'istemiyor', gecmis: y1 }));
+  await dene('istemeyen federasyona yazılamaz', false, Fe('ad', { durum: 'yazildi', gecmis: [...y1, { d: 'yazildi', gun: '2026-12-03' }] }));
+  await dene('istemeyenin kuralı yine yazılır', true, Fe('ad', { durum: 'istemiyor', gecmis: y1, cevaplar: { reklam: 'izin gerekir' } }));
+  await dene('federasyon kaydı silinemez', false, () => deleteDoc(D('ad', 'federasyonIliskileri/turkiye_judo')));
+
+  const Td = (uid, ek) => () => setDoc(D(uid, 'temsilciDestek/tS'), { mesaj: 'Merhaba, eline sağlık', gecmis: [{ tur: 'moral', gun: '2026-12-01' }], giren: uid, at: serverTimestamp(), ...ek });
+  await dene('yönetici temsilciye yazar', true, Td('ad'));
+  await dene('temsilci kendi mesajını okur', true, () => getDoc(D('tS', 'temsilciDestek/tS')));
+  await dene('temsilci kendine mesaj yazamaz', false, Td('tS'));
+  await dene('kulüp temsilcinin mesajını okuyamaz', false, () => getDoc(D('kA', 'temsilciDestek/tS')));
+  await dene('boş mesaj gitmez', false, Td('ad', { mesaj: '' }));
+}
+
 console.log(`${n - kaldi}/${n} geçti`);
 process.exit(kaldi ? 1 : 0);

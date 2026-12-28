@@ -1,3 +1,4 @@
+import { imzaliMi } from './imzaKurallari.js';
 import { sadelestir } from './aramaGecmisi.js';
 
 /**
@@ -17,7 +18,7 @@ export function sistemBildirimleri({ role, user = {}, sporcu = {}, videolar = []
     const k = user.imzalar?.[b.anahtar];
     if (!k) l.push({ id: 'imza-' + b.anahtar, ikon: 'sozlesme', baslik: `${b.baslik} imzanı bekliyor`, alt: 'Oku ve imzala', onem: 'uyari',
       hedef: { ekran: 'SozlesmeImza', params: { anahtar: b.anahtar } } });
-    else if (k.surum !== b.surum) l.push({ id: 'imza-' + b.anahtar, ikon: 'sozlesme', baslik: `${b.baslik} güncellendi`, alt: 'Yeni metni oku, yeniden imzala', onem: 'uyari',
+    else if (!imzaliMi(k, b)) l.push({ id: 'imza-' + b.anahtar, ikon: 'sozlesme', baslik: k.surum === b.surum ? `${b.baslik}: imzanı yenile` : `${b.baslik} güncellendi`, alt: k.surum === b.surum ? 'Yeni imza doğrulama kodu taşıyor' : 'Yeni metni oku, yeniden imzala', onem: 'uyari',
       hedef: { ekran: 'SozlesmeImza', params: { anahtar: b.anahtar } } });
   }
   if (role === 'sporcu') {

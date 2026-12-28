@@ -15,6 +15,7 @@ import {
   addDoc, doc, where, serverTimestamp,
 } from 'firebase/firestore';
 import { getApp } from 'firebase/app';
+import { hukukBak } from '../../services/HukukServisi';
 import SikayetSheet from '../../components/SikayetSheet';
 import { engellenenleriOku, engellileriEle } from '../../services/ModerasyonService';
 
@@ -360,6 +361,7 @@ export default function ScoutFeedScreen({ navigation }) {
     if (!uid || !athlete || ekli.current.has(athlete.id)) return;
     ekli.current.add(athlete.id);
     try {
+      hukukBak('eslesme', { acik: athlete.visibility === 'public' && athlete.isMinor === false });
       const db = getFirestore(getApp());
       await addDoc(collection(db, 'matches'), {
         scoutId:     uid,
@@ -378,7 +380,7 @@ export default function ScoutFeedScreen({ navigation }) {
       ekli.current.delete(athlete.id);
       console.warn('saveMatch:', e.message);
       setMatchCount(c => Math.max(0, c - 1));
-      Alert.alert('Kaydedilemedi', `${adOf(athlete)} listene eklenemedi. İnternetini kontrol edip tekrar dene.`);
+      Alert.alert('Kaydedilemedi', e.name === 'HukukEngeli' ? e.message : `${adOf(athlete)} listene eklenemedi. İnternetini kontrol edip tekrar dene.`);
     }
   }, [uid]);
 

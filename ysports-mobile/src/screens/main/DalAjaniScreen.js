@@ -1,0 +1,68 @@
+/** SPOR DALI AJANI ekranı. Sohbet kaydedilmez, soru telefondan çıkmaz (services/dalAjani.js). */
+import React, { useRef, useState } from 'react';
+import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import PanelBaslik from '../../components/PanelBaslik';
+import { sporBul } from '../../data/sportsCatalog';
+import { dalCevapla, dalKonu, ornekSorular } from '../../services/dalAjani';
+import { renk } from '../../theme';
+
+export default function DalAjaniScreen({ route, navigation }) {
+  const { sporId, role } = route.params || {};
+  const s = sporBul(sporId);
+  const [sohbet, setSohbet] = useState([]);
+  const [soru, setSoru] = useState('');
+  const kaydir = useRef(null);
+  const ekle = (metin, c) => setSohbet((l) => [...l, { no: l.length, soru: metin, c }]);
+  const sor = () => { const m = soru.trim().slice(0, 500); if (m) { ekle(m, dalCevapla(sporId, m)); setSoru(''); } };
+  const Secenek = ({ l }) => l.map((o) => (
+    <TouchableOpacity key={o.id} style={st.ornek} onPress={() => ekle(o.soru, dalKonu(sporId, o.id))}><Text style={st.metin}>{o.soru}</Text></TouchableOpacity>
+  ));
+  if (!s) return <SafeAreaView style={st.kap} edges={['top']}><PanelBaslik baslik="Dal ajanı" navigation={navigation} /><Text style={[st.solgun, { padding: 16 }]}>Bu spor dalı bulunamadı.</Text></SafeAreaView>;
+  return (
+    <SafeAreaView style={st.kap} edges={['top']}>
+      <PanelBaslik baslik={`${s.name} ajanı`} navigation={navigation} />
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+        <ScrollView ref={kaydir} keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 16, gap: 12 }} onContentSizeChange={() => sohbet.length && kaydir.current?.scrollToEnd({ animated: true })}>
+          {!sohbet.length && <View style={{ gap: 8 }}><Text style={st.baslik}>Ne öğrenmek istiyorsun?</Text><Secenek l={ornekSorular()} /></View>}
+          {sohbet.map((x) => (
+            <View key={x.no} style={{ gap: 8 }}>
+              <View style={st.benim}><Text style={st.metin}>{x.soru}</Text></View>
+              <View style={[st.kart, x.c.tur === 'acil' && { borderColor: renk.hata }]}>
+                <Text style={st.cevap}>{x.c.metin}</Text>
+                {!!x.c.kaynak && <Text style={st.solgun}>{`Kaynak: ${x.c.kaynak}, ${x.c.tarih.split('-').reverse().join('.')} tarihinde okundu. Kurallar her sezon değişebilir.`}</Text>}
+                {!!x.c.secenek && <Secenek l={x.c.secenek} />}
+                {!!x.c.git && role !== 'sponsor' && <TouchableOpacity style={st.btn} onPress={() => navigation.navigate(x.c.git.ekran, x.c.git.params)}><Text style={st.btnYazi}>{x.c.git.yazi}</Text></TouchableOpacity>}
+                {!!x.c.dal && <TouchableOpacity style={st.btn} onPress={() => navigation.push('DalAjani', { sporId: x.c.dal, role })}><Text style={st.btnYazi}>{`${sporBul(x.c.dal).name} ajanını aç`}</Text></TouchableOpacity>}
+                {x.c.tur === 'cevap' && x.no === sohbet.length - 1 && <TouchableOpacity hitSlop={8} onPress={() => ekle('Bunu sormadım', { tur: 'secenek', metin: 'Hangisini soruyorsun?', secenek: ornekSorular().filter((o) => o.id !== x.c.id) })}><Text style={[st.solgun, { textDecorationLine: 'underline' }]}>Bunu sormadım</Text></TouchableOpacity>}
+                {(x.c.tur === 'acil' || x.c.tur === 'yonetici') && <TouchableOpacity style={st.btn} onPress={() => navigation.navigate('Destek', { role })}><Text style={st.btnYazi}>Yardımcını aç</Text></TouchableOpacity>}
+              </View>
+            </View>
+          ))}
+        </ScrollView>
+        <View style={st.alt}>
+          <TextInput style={st.inp} multiline maxLength={500} value={soru} onChangeText={setSoru} accessibilityLabel="Sorun" placeholder="Sorunu yaz" placeholderTextColor={renk.metinSolgun} />
+          <TouchableOpacity style={[st.gonder, !soru.trim() && { opacity: 0.5 }]} disabled={!soru.trim()} onPress={sor}><Text style={st.btnYazi}>Sor</Text></TouchableOpacity>
+        </View>
+        <Text style={st.dip}>Cevaplar otomatiktir, sohbet kaydedilmez. Sağlık bilgisi yazma.</Text>
+      </KeyboardAvoidingView>
+    </SafeAreaView>
+  );
+}
+
+const st = StyleSheet.create({
+  kap: { flex: 1, backgroundColor: renk.zemin },
+  baslik: { color: renk.metin, fontSize: 17, fontWeight: '700' },
+  metin: { color: renk.metin, fontSize: 15, lineHeight: 21 },
+  solgun: { color: renk.metinIkinci, fontSize: 13, flexShrink: 1 },
+  cevap: { color: renk.metin, fontSize: 16, lineHeight: 23 },
+  benim: { alignSelf: 'flex-end', maxWidth: '85%', backgroundColor: renk.vurguSis, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 10 },
+  kart: { backgroundColor: renk.yuzey, borderRadius: 14, padding: 14, borderWidth: 1, borderColor: renk.cizgi, gap: 10 },
+  ornek: { backgroundColor: renk.yuzey2, borderRadius: 12, paddingHorizontal: 14, paddingVertical: 12 },
+  btn: { backgroundColor: renk.vurgu, borderRadius: 10, padding: 12, alignItems: 'center' },
+  btnYazi: { color: renk.metin, fontWeight: '700', fontSize: 15 },
+  alt: { flexDirection: 'row', gap: 8, alignItems: 'flex-end', paddingHorizontal: 12, paddingTop: 8, borderTopWidth: 1, borderTopColor: renk.cizgi },
+  inp: { flex: 1, minHeight: 46, maxHeight: 120, borderWidth: 1, borderColor: renk.cizgi, borderRadius: 12, color: renk.metin, paddingHorizontal: 14, paddingVertical: 11, fontSize: 16, backgroundColor: renk.yuzey },
+  gonder: { height: 46, paddingHorizontal: 20, borderRadius: 12, backgroundColor: renk.vurgu, alignItems: 'center', justifyContent: 'center' },
+  dip: { color: renk.metinIkinci, fontSize: 12, textAlign: 'center', paddingHorizontal: 12, paddingVertical: 8 },
+});

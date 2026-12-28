@@ -2,7 +2,8 @@
  * SÖZLEŞME İMZA VE YAZDIRMA (21 Ara 2026) — basit elektronik imza.
  *
  * Akış: metni oku → adını yaz → parmağınla imzala → onay kutusu → İmzala.
- * Kayıt: users/{uid}.imzalar.<anahtar> = { ad, surum, imza, onayZamani (SUNUCU saati), cihaz }.
+ * Kayıt: imzalar/{uid_belge_surum} — değişmez, özeti sunucu kuralında doğrulanır (services/dijitalImza.js).
+ *        users/{uid}.imzalar.<anahtar> — ekranların okuduğu kısa kopya; kanıt DEĞİLDİR.
  * Yazdır: site/sozlesme/<anahtar>.html tarayıcıda açılır; ad/tarih/imza adresin
  * # kısmında gider (sunucuya gönderilmez), sayfa "Yazdır / PDF" düğmesi sunar.
  *
@@ -13,10 +14,13 @@ import React, { useEffect, useRef, useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, ScrollView, Alert, Linking, Platform, ActivityIndicator } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { WebView } from 'react-native-webview';
-import { doc, getDoc, setDoc, serverTimestamp } from 'firebase/firestore';
+import { doc, getDoc, serverTimestamp, writeBatch } from 'firebase/firestore';
 import { db, auth } from '../../services/FirebaseConfig';
-import { imzaYoluTemizle, yazdirmaAdresi, tarihMetni } from '../../services/imzaKurallari';
+import { imzaYoluTemizle, imzaliMi, yazdirmaAdresi, tarihMetni } from '../../services/imzaKurallari';
 import { imzaBelgesi } from '../../services/imzaBelgeleri';
+import { imzaDogrula, imzaKaydi, imzaKimligi } from '../../services/dijitalImza';
+import { hukukBak, kisiDurumu } from '../../services/HukukServisi';
+import { BELGELER, SOZLESMELER } from '../../data/legalTexts';
 import { renk } from '../../theme';
 import Ikon from '../../theme/Ikon';
 
@@ -46,6 +50,8 @@ export default function SozlesmeImzaScreen({ route, navigation }) {
   const [imza, setImza] = useState('');
   const [onay, setOnay] = useState(false);
   const [mesgul, setMesgul] = useState(false);
+  const [denetim, setDenetim] = useState('');
+  const metin = (BELGELER[anahtar] || SOZLESMELER[anahtar])?.metin;
   const [cizim, setCizim] = useState(false);   // çizerken sayfa kaymasın
 
   useEffect(() => {
@@ -59,7 +65,7 @@ export default function SozlesmeImzaScreen({ route, navigation }) {
 
   if (!belge) return <SafeAreaView style={st.kap}><Text style={st.solgun}>Belge bulunamadı.</Text></SafeAreaView>;
 
-  const imzalaninca = kayit && kayit.surum === belge.surum;
+  const imzalaninca = imzaliMi(kayit, belge);
   const ms = kayit?.onayZamani?.toMillis?.() || null;
 
   const imzala = async () => {
@@ -69,19 +75,30 @@ export default function SozlesmeImzaScreen({ route, navigation }) {
     if (!onay) return Alert.alert('Onay', 'Metni okuduğunu ve onayladığını işaretle.');
     setMesgul(true);
     try {
-      const yeni = {
-        ad: ad.trim().slice(0, 80), surum: belge.surum, imza: temiz, baslik: belge.baslik,
-        onayZamani: serverTimestamp(), cihaz: `${Platform.OS} ${Platform.Version}`,
-      };
-      await setDoc(doc(db, 'users', uid), { imzalar: { [anahtar]: yeni } }, { merge: true });
+      const [kisi, u] = await Promise.all([kisiDurumu(uid), getDoc(doc(db, 'users', uid))]);
+      hukukBak('imza', kisi);
+      const k = imzaKaydi({ uid, rol: u.data()?.role || '', belge, metin, ad, imza: temiz, cihaz: `${Platform.OS} ${Platform.Version}`, kucuk: kisi.kucuk });
+      // İkisi birlikte yazılır: kanıt kaydı reddedilirse ekranda "imzalandı" görünmez.
+      const b = writeBatch(db);
+      b.set(doc(db, 'imzalar', imzaKimligi(uid, anahtar, belge.surum)), { ...k, at: serverTimestamp() });
+      b.set(doc(db, 'users', uid), { imzalar: { [anahtar]: { ad: k.ad, surum: k.surum, imza: k.imza, baslik: belge.baslik, kod: k.kod, cihaz: k.cihaz, onayZamani: serverTimestamp() } } }, { merge: true });
+      await b.commit();
       const s = await getDoc(doc(db, 'users', uid));
       setKayit(s.data()?.imzalar?.[anahtar] || null);
-    } catch (e) { Alert.alert('Kaydedilemedi', e.message); }
+    } catch (e) { Alert.alert(e.name === 'HukukEngeli' ? 'Şimdilik imzalanamaz' : 'Kaydedilemedi', e.code ? 'İmzan kaydedilemedi. İnternetini kontrol edip tekrar dene.' : e.message); }
     setMesgul(false);
   };
 
+  const dogrula = async () => {
+    setDenetim('Kontrol ediliyor…');
+    try {
+      const s = await getDoc(doc(db, 'imzalar', imzaKimligi(uid, anahtar, kayit.surum)));
+      const r = s.data()?.kod === kayit.kod ? imzaDogrula(s.data(), metin) : 'bozuk';
+      setDenetim({ gecerli: 'İmza geçerli. Metin ve imza, imzaladığın andaki hâliyle aynı.', metinDegisti: 'İmza sağlam, ama belgenin metni sonradan değişmiş.', bozuk: 'İmza doğrulanamadı. Destekten bize yaz.' }[r]);
+    } catch { setDenetim('Kontrol edilemedi. İnternetini kontrol edip tekrar dene.'); }
+  };
   const yazdir = () => Linking.openURL(imzalaninca
-    ? yazdirmaAdresi({ anahtar, ad: kayit.ad, ms, surum: kayit.surum, imza: kayit.imza })
+    ? yazdirmaAdresi({ anahtar, ad: kayit.ad, ms, surum: kayit.surum, imza: kayit.imza, kod: kayit.kod })
     : yazdirmaAdresi({ anahtar }));
 
   return (
@@ -100,10 +117,13 @@ export default function SozlesmeImzaScreen({ route, navigation }) {
           <View style={st.kutu}>
             <Text style={st.tamam}>İmzalandı</Text>
             <Text style={st.alt}>{kayit.ad}{ms ? ` · ${tarihMetni(ms)}` : ''}</Text>
+            <Text style={st.alt} selectable>Doğrulama kodu: {kayit.kod}</Text>
+            <TouchableOpacity style={st.ikincil} onPress={dogrula}><Text style={st.ikincilYazi}>İmzayı kontrol et</Text></TouchableOpacity>
+            {!!denetim && <Text style={st.alt}>{denetim}</Text>}
           </View>
         ) : (
           <>
-            {kayit && <Text style={st.uyari}>Metin, imzaladığın sürümden ({kayit.surum}) sonra değişti. Yeni sürümü imzalaman gerekiyor.</Text>}
+            {kayit && <Text style={st.uyari}>{kayit.surum === belge.surum ? 'İmza sistemi yenilendi. Doğrulama kodlu yeni imza için bir kez daha imzala.' : `Metin, imzaladığın sürümden (${kayit.surum}) sonra değişti. Yeni sürümü imzalaman gerekiyor.`}</Text>}
             <Text style={st.etiket}>Ad Soyad</Text>
             <TextInput style={st.inp} value={ad} onChangeText={setAd} placeholder="Adın ve soyadın" placeholderTextColor={renk.metinSolgun} />
             <View style={st.satir}>
@@ -129,7 +149,7 @@ export default function SozlesmeImzaScreen({ route, navigation }) {
         </TouchableOpacity>
         <Text style={[st.solgun, { marginTop: 12 }]}>
           Sayfa tarayıcıda açılır; "Yazdır / PDF" ile yazıcıya gönderebilir veya PDF kaydedebilirsin.
-          Bu basit elektronik imzadır, güvenli elektronik imza (e-imza) değildir. Onay zamanı sunucu saatiyle kaydedilir.
+          Bu basit elektronik imzadır, güvenli elektronik imza (e-imza) değildir. Onay zamanı sunucu saatiyle kaydedilir; imza sonradan değiştirilemez.
         </Text>
       </ScrollView>
     </SafeAreaView>

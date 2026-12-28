@@ -28,6 +28,10 @@ export const BILGI = Object.freeze([
     c: 'Önce internetini kontrol et, uygulamayı kapatıp iki kez yeniden aç. Düzelmezse Bana Özel menüsündeki "Hata bildir"e dokun; telefon ve sürüm bilgin kendiliğinden eklenir.', git: { yazi: 'Menüyü aç', sekme: 'BanaOzel', ekran: 'BanaOzelMenu' } },
 
   // ─── Sporcu ───
+  { id: 's_yol', r: ['sporcu'], soru: 'Sıradaki adımım ne?', k: ['adim|siradaki|yolum|asama', 'ne|nere|kac|nasil|sira|hangi'], acik: true,
+    c: 'Yolum sayfasında kayıttan sponsora ve sonrasına kadar bütün adımların yazar. Sıradaki adım en üstte durur; kimin yapacağı da yanında yazar.', git: { yazi: 'Yolum', ekran: 'SporcuYolu' } },
+  { id: 's_hedef', r: ['sporcu'], soru: 'Hedefimi nasıl işaretlerim?', k: ['hedef'],
+    c: 'Kulübün, il temsilcin ya da federasyonun verdiği hedefler Yolum sayfasında durur. Yapınca "Yaptım"a dokun; hedefi veren bunu görür.', git: { yazi: 'Yolum', ekran: 'SporcuYolu' } },
   { id: 's_video', r: ['sporcu'], soru: 'Video nasıl yüklerim?', k: ['video', 'yukle|ekle|paylas|koy|sure|saniye|kac'],
     c: 'Video yükle sayfasında "Video seç ve yükle"ye dokun. Video en az 15 saniye ve en fazla 200 MB olmalı. İncelendikten sonra yayına girer.', git: { yazi: 'Video yükle', ekran: 'MediaCenter' } },
   { id: 's_video_bekle', r: ['sporcu'], soru: 'Videom neden yayında değil?', k: ['video', 'yayin|gorunm|onay|incele|bekli|cikmi'],
@@ -90,6 +94,12 @@ export const BILGI = Object.freeze([
     c: 'Hayır, hiçbir sonuç garanti edilmez. Karşılığında ne alacağın pakette yazar; örneğin ayda kaç içerik ya da formada logo.' },
 
   // ─── İl temsilcisi ───
+  { id: 'c_yoklama', r: ['kulup'], soru: 'Yoklamayı nasıl alırım?', k: ['yoklama|devam'],
+    c: 'Kulüp Paneli\'nde "Eğitim" bölümünde "Bugünün yoklamasını al"a dokun, gelenleri işaretle ve kaydet. Gelmeyenin nedenini yazma. Yoklamayı yalnız kulübün görür.', git: { yazi: 'Panelim', ekran: 'KulupPanel' } },
+  { id: 'c_hedef', r: ['kulup', 'federasyon', 'temsilci'], soru: 'Sporcuya nasıl hedef veririm?', k: ['hedef|yonlendir', 'sporcu|nasil|ver|gonder'],
+    c: 'Sporcu listesinden sporcuyu aç, "Hedef ver" bölümünden konuyu seç. Hedef sporcunun ana ekranına düşer; yapınca aynı yerde işaretli görürsün.', git: { yazi: 'Sporcu listesi', ekran: 'SporcuListesi' } },
+  { id: 't_denetci', r: ['temsilci'], soru: 'Denetçim ne yapıyor?', k: ['denetci|denetle|denetim|hatam'],
+    c: 'Panelini her açtığında işini kayıtlardan kontrol eder: geciken aday, eksik ölçümle verilen onay, eskiyen ölçüm gibi. Yanlışı ve doğrusunu yazar. Yönetici yalnız sayıları görür.', git: { yazi: 'Panelim', ekran: 'IlTemsilcisiPanel' } },
   { id: 't_plan', r: ['temsilci'], soru: 'Bu hafta ne yapmalıyım?', k: ['hafta|bugun|simdi|once|gorev|plan|nereden', 'yap|basla|is|gorev|plan|ne'], koc: 'plan' },
   { id: 't_durum', r: ['temsilci'], soru: 'Durumum nasıl?', k: ['durum|gidiyor|basari|ilerle|karne', 'nasil|ne|kac|goster|m'], koc: 'durum' },
   { id: 't_rapor', r: ['temsilci'], soru: 'Aylık raporu nasıl hazırlarım?', k: ['rapor'], koc: 'rapor' },

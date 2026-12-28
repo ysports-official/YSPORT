@@ -1,7 +1,7 @@
 import assert from 'node:assert';
 import { sistemBildirimleri, aktiviteBildirimleri, duyuruBildirimleri } from './bildirimKurallari.js';
 const belgeler = [{ anahtar: 'sporcu', baslik: 'Sporcu Sözleşmesi', surum: 2 }, { anahtar: 'aydinlatma', baslik: 'Aydınlatma', surum: 1 }];
-const l = sistemBildirimleri({ role: 'sporcu', user: { isMinor: true, consentStatus: 'pending', imzalar: { sporcu: { surum: 1 }, aydinlatma: { surum: 1 } } },
+const l = sistemBildirimleri({ role: 'sporcu', user: { isMinor: true, consentStatus: 'pending', imzalar: { sporcu: { surum: 1, kod: 'A' }, aydinlatma: { surum: 1, kod: 'A' } } },
   sporcu: {}, videolar: [{ id: 'a', title: 'Sprint', reviewStatus: 'rejected' }, { id: 'b', title: 'Atlama', reviewStatus: 'approved' }], belgeler });
 assert.deepStrictEqual(l.map((x) => x.id), ['veli', 'imza-sporcu', 'v-a', 'kart', 'v-b']);
 assert.ok(l.find((x) => x.id === 'imza-sporcu').baslik.includes('güncellendi'));

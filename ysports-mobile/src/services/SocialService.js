@@ -14,6 +14,7 @@ import {
   collection, addDoc, getDocs, query, where, orderBy, onSnapshot, serverTimestamp, limit,
 } from 'firebase/firestore';
 import { db } from './FirebaseConfig';
+import { hukukBak, kisiDurumu } from './HukukServisi';
 import { baglantiyiDenetle } from './sosyalRules';
 
 /**
@@ -25,6 +26,7 @@ export async function gonderiBildir(uid, hamLink) {
 
   const sonuc = baglantiyiDenetle(hamLink);
   if (!sonuc.ok) throw new Error(sonuc.hata);
+  hukukBak('gonderi', await kisiDurumu(uid));
 
   const koleksiyon = collection(db, 'sporcular', uid, 'sosyalGonderiler');
 
