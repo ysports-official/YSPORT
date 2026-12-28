@@ -25,6 +25,29 @@ const ATLETIZM = [
     'Evet. 35 yaşını dolduran, vizeli lisansla master yarışlarına katılabilir. Engel ve alet ölçüleri genel kategoriden farklı olabilir. Her yarış master sporculara açık değildir; yarışmanın statüsüne bak.', GT, G2],
 ];
 export const DAL_EK = Object.freeze({
+  // Curling — YSPORTS_EGITIM/FEDERASYONLAR/74_CURLING.md
+  37: [
+    ['cu_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      'Lisans 5-85 yaş arasında alınır. Sağlık raporu, fotoğraf ve 18 yaş altında veli izniyle e-Devlet\'ten ya da il veya ilçe müdürlüğünden başvurulur. Her sezon (1 Temmuz-30 Haziran) vize yaptırılır.', 'curling.org.tr', '2026-12-29'],
+    ['cu_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
+      'Sezonda bir transfer yapılır. Kulübün izin verirse ve o sezon onun adına resmî maça çıkmadıysan geçebilirsin; millî yarışma ve seçmeler sayılmaz. İzin yoksa bir yıl bekleme gibi şartlar vardır. 18 yaş altında veli izni gerekir; il müdürlüğüne sor.', 'curling.org.tr', '2026-12-29'],
+    ['cu_takim', 'Takım kaç kişi, maç kaç bölüm?', /\b(kac kisi\w*|kac end\w*|kac bolum\w*|kac tas\w*|(takim|mac)\w* .*(kisi|end|bolum)\w*)\b/,
+      'Takım 4 kişidir, bir yedek olabilir; herkes her bölümde (end) iki taş atar. Maçlar çoğunlukla 8, en az 6 bölüm oynanır. Karışık Çiftler 2 kişiliktir ve takım her bölümde 5 taş atar.', 'curling.org.tr', '2026-12-29'],
+    ['cu_gec', 'Maça geç kalırsak ne olur?', /\b(gec kal\w*|gecik\w*|hukmen\w*)\b/,
+      'Buzda 1 dakikadan az gecikmeye ceza yoktur. 1-15 dakikada rakip 1, 15-30 dakikada 2 puan alır; 30 dakikada maç kaybedilir. Karışık Çiftlerde ve salon (floor) curlinginde süreler farklıdır. Millî seçmelerde geç kalan oynatılmayabilir.', 'curling.org.tr', '2026-12-29'],
+    ['cu_sure', 'Düşünme süresi var mı?', /\b(dusunme\w*|kac dakika\w*|(mac|sure)\w* .*(sure|surer|suruyor|dakika)\w*)\b/,
+      'Saat tutulan maçta her takımın toplam düşünme süresi vardır: 8 bölümde 30, 10 bölümde 38, Karışık Çiftlerde 22 dakika. Süresi biten takım kaybeder. Bazı seçmelerde süre tutulmaz, geciktiren uyarılır.', 'curling.org.tr', '2026-12-29'],
+    ['cu_ayakkabi', 'Buzda ne giyerim?', /\b(ayakkabi\w*|ne giy\w*|giyil\w*|kiyafet\w*|forma\w*)\b/,
+      'Takım aynı formayı giyer. Bazı millî seçmelerde buzda yalnız curling ayakkabısına izin verilir; bazı turnuvalarda temiz tabanlı spor ayakkabı da olur. Yarışmadan önce antrenörüne sor.', 'curling.org.tr', '2026-12-29'],
+    ['cu_kask', 'Kask zorunlu mu?', /\b(kask\w*|koruyucu\w*)\b/,
+      'Okuduğum belgelerde kask kuralı bulamadım. Buzda düşme riski vardır; özellikle yeni başlıyorsan antrenörüne kask sor.', 'curling.org.tr', '2026-12-29'],
+    ['cu_ruh', 'Curling ruhu ne demek?', /\b(ruh\w*|centilmen\w*|fair play|saygi\w*)\b/,
+      'Rakibine saygı gösterir, dikkatini dağıtmaz ve kendi hatanı ilk sen söylersin. Maç sonunda rakibi kutlamamak ya da törene çıkmamak uyarı cezası getirebilir.', 'curling.org.tr', '2026-12-29'],
+    ['cu_floor', 'Salon (floor) curlingi nasıl oynanır?', /\b(floor\w*|salon curling\w*)\b/,
+      'O sezon vizeli curling lisansın olmalı. Erkek ya da kadın takımı 2 oyuncu ve 1 yedektir; karma takım 1 kadın ve 1 erkektir, yedeği yoktur. Maç 8, en az 5 bölüm oynanır.', 'curling.org.tr', '2026-12-29'],
+    ['cu_itiraz', 'Seçme sonucuna nasıl itiraz edilir?', ITIRAZ,
+      'Millî takım seçmesinde, sonuç yayımlandıktan sonra 24 saat içinde gerekçeli dilekçeyle federasyona başvurulur ve itiraz bedeli yatırılır; 18 yaş altında başvuruyu veli yapar. Lig maçları için süreyi bulamadım; hemen antrenörüne söyle.', 'curling.org.tr', '2026-12-29'],
+  ],
   // Cimnastik — YSPORTS_EGITIM/FEDERASYONLAR/42_CIMNASTIK.md
   10: [
     ['cm_lisans', 'Lisans ve vize için ne gerekir?', LISANS,

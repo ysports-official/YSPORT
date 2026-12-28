@@ -281,3 +281,8 @@ artistikte
 parkur
 minder
 antrenörsüz
+floor
+end
+curlingi
+curlinginde
+tabanlı

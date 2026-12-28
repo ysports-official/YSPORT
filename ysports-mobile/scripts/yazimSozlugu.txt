@@ -259,7 +259,6 @@ alt
 alta
 alternatif
 altı
-altıdır
 altıgen
 altıgende
 altın
@@ -448,6 +447,7 @@ atak
 atalım
 atama
 atan
+atar
 atarken
 ateşli
 atı
@@ -494,6 +494,7 @@ ayağın
 ayak
 ayakkabı
 ayakkabısı
+ayakkabısına
 ayakla
 ayaklar
 ayakların
@@ -697,6 +698,7 @@ başlığı
 başlık
 başlıkları
 başlıyor
+başlıyorsan
 başlıyorum
 başlıyoruz
 baştan
@@ -782,6 +784,7 @@ belirle
 belirlediği
 belirleme
 belirlemez
+belirlendi
 belirlenen
 belirlenir
 belirlenmedi
@@ -1018,6 +1021,7 @@ bölgenizdeki
 bölgesel
 bölgesi
 bölüm
+bölümde
 bölümden
 bölüme
 bölümler
@@ -1105,6 +1109,7 @@ burgu
 burs
 bursa
 buz
+buzda
 bükerek
 bükülme
 bünyesinde
@@ -1265,6 +1270,7 @@ cümleyle
 çıkmadıysan
 çıkmak
 çıkmalı
+çıkmamak
 çıkmamış
 çıkmayan
 çıkmaz
@@ -1274,6 +1280,7 @@ cümleyle
 çifte
 çifti
 çiftler
+çiftlerde
 çiz
 çizgi
 çizgiden
@@ -1302,6 +1309,7 @@ cümleyle
 çocuktur
 çoğaltma
 çoğu
+çoğunlukla
 çok
 çoklu
 çorum
@@ -1332,6 +1340,7 @@ daireleri
 dairesi
 dakika
 dakikada
+dakikadan
 dakikadır
 dakikalık
 dakikası
@@ -1551,6 +1560,7 @@ dik
 dikey
 dikkat
 dikkate
+dikkatini
 dil
 dile
 dilekçe
@@ -1790,6 +1800,7 @@ düşükleri
 düşülerek
 düşülür
 düşünceyi
+düşünme
 düşürme
 düşüş
 düşüşler
@@ -2007,6 +2018,7 @@ eriştiği
 erkek
 erkekler
 erkeklerde
+erkektir
 erken
 erkense
 ermesinden
@@ -2261,7 +2273,9 @@ gdpr
 geciken
 gecikmede
 gecikmeksizin
+gecikmeye
 gecikti
+geciktiren
 geç
 geçebilirsin
 geçemedi
@@ -2372,6 +2386,7 @@ gerçekte
 gerçekten
 gereği
 gerekçe
+gerekçeli
 gerekebilir
 gerekecek
 gereken
@@ -2815,6 +2830,7 @@ hata
 hataları
 hatalarla
 hatalı
+hatanı
 hatası
 hatasıdır
 hatay
@@ -3437,6 +3453,7 @@ kalemi
 kalemleri
 kalıcı
 kalır
+kalırsak
 kalırsam
 kalitesini
 kalk
@@ -3650,6 +3667,7 @@ kayak
 kayar
 kaybeder
 kaybedersin
+kaybedilir
 kaybettirmez
 kaybı
 kayda
@@ -3830,11 +3848,13 @@ kimseyle
 kişi
 kişide
 kişiden
+kişidir
 kişileri
 kişilerin
 kişilerle
 kişiliğini
 kişilik
+kişiliktir
 kişinin
 kişisel
 kişiye
@@ -4121,6 +4141,7 @@ kuruş
 kusma
 kusurlu
 kuşak
+kutlamamak
 kutudan
 kutunuzdaki
 kutusu
@@ -4209,7 +4230,6 @@ m’ye
 maç
 maça
 maçı
-maçın
 maçında
 maçını
 maçlar
@@ -4512,6 +4532,7 @@ okçuluk
 okçuluktan
 okluk
 oku
+okuduğum
 okuduğunu
 okudum
 okul
@@ -4739,6 +4760,7 @@ oturuş
 oturuşta
 oynadıysan
 oynamadıysan
+oynamak
 oynaması
 oynamış
 oynanabiliyordu
@@ -4749,6 +4771,7 @@ oynat
 oynatıcı
 oynatılmadığını
 oynatılman
+oynatılmayabilir
 oynatmıyor
 oynayabilir
 oynayabilirim
@@ -4916,6 +4939,7 @@ oyunu
 öteki
 ötesine
 özel
+özellikle
 özelliklerini
 özerklik
 özet
@@ -5126,6 +5150,7 @@ rakibe
 rakibi
 rakibimi
 rakibin
+rakibine
 rakibinin
 rakip
 rakiplerin
@@ -5335,6 +5360,7 @@ sayfasından
 sayfasını
 sayfaya
 sayfayı
+saygı
 saygılarımızla
 saygıyı
 sayı
@@ -5394,9 +5420,11 @@ seçip
 seçme
 seçmede
 seçmeler
+seçmelerde
 seçmelere
 seçmelisin
 seçmesi
+seçmesinde
 seçmesini
 seçmeye
 seçmeyle
@@ -5700,6 +5728,7 @@ söylemiyor
 söylenmemiş
 söylenmez
 söyler
+söylersin
 söylüyor
 söylüyoruz
 söz
@@ -5883,6 +5912,7 @@ süzebilir
 şartla
 şartlar
 şartları
+şarttı
 şarttır
 şeffaflığı
 şehir
@@ -5981,7 +6011,6 @@ takımdan
 takımı
 takımın
 takımına
-takımla
 takımlar
 takımları
 takımlarından
@@ -6268,6 +6297,7 @@ topu
 topuğa
 topuk
 topun
+törene
 töreni
 törensel
 tpssf
@@ -6281,8 +6311,9 @@ tunceli
 tunus'ta
 tur
 tura
-turda
+turdan
 turizm
+turlu
 turnuva
 turnuvada
 turnuvalara
@@ -6318,6 +6349,8 @@ tutmaz
 tutmuyor
 tuttu
 tutulamaz
+tutulan
+tutulmaz
 tutulmuyordu
 tutulur
 tutuluyor
@@ -6384,6 +6417,7 @@ uyar
 uyarak
 uyarı
 uyarıda
+uyarılır
 uyarınca
 uyarınız
 uyarır
@@ -6913,6 +6947,7 @@ yay
 yayılan
 yayımlamadı
 yayımlamamıştı
+yayımlandıktan
 yayımlanır
 yayımlanmış
 yayımlar
@@ -7009,8 +7044,10 @@ yazmaz
 yazmazsa
 yazmıştım
 yazmıyor
+yedeği
 yedeğini
 yedek
+yedektir
 yedili
 yedim
 yelek
@@ -7135,6 +7172,7 @@ yönde
 yöndeki
 yönelen
 yöneltilir
+yönergesine
 yönet
 yönetici
 yöneticinden
