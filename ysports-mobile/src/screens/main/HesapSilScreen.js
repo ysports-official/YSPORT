@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import {
-  View, Text, ScrollView, TouchableOpacity, TextInput,
+  View, Text, TouchableOpacity, TextInput,
   StyleSheet, StatusBar, ActivityIndicator, Alert,
 } from 'react-native';
+import KlavyeKaydir from '../../components/KlavyeKaydir';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { renk, yazi, bosluk, yaricap, DOKUNMA_MIN } from '../../theme';
 import Ikon from '../../theme/Ikon';
@@ -71,7 +72,7 @@ export default function HesapSilScreen({ navigation, route }) {
         <View style={{ width: 36 }} />
       </View>
 
-      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={s.govde} showsVerticalScrollIndicator={false}>
+      <KlavyeKaydir contentContainerStyle={s.govde} showsVerticalScrollIndicator={false}>
 
         <View style={s.uyariKutu}>
           <Ikon ad="uyari" boyut={22} renkli={renk.hata} />
@@ -142,7 +143,7 @@ export default function HesapSilScreen({ navigation, route }) {
         <Text style={s.dipnot}>
           Uygulamayı kurmadan da silme talebi gönderebilirsin: {DESTEK_EPOSTA}
         </Text>
-      </ScrollView>
+      </KlavyeKaydir>
     </SafeAreaView>
   );
 }

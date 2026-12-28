@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import {
+  KeyboardAvoidingView,
   View, Text, Modal, ScrollView, TouchableOpacity,
   TextInput, StyleSheet, ActivityIndicator, Alert,
 } from 'react-native';
@@ -71,7 +72,7 @@ export default function SikayetSheet({ hedef, onKapat, onEngellendi }) {
 
   return (
     <Modal visible={acik} transparent animationType="slide" onRequestClose={onKapat}>
-      <View style={s.perde}>
+      <KeyboardAvoidingView style={s.perde} behavior="padding">
         <View style={s.sayfa}>
           <View style={s.tutamak} />
 
@@ -137,14 +138,14 @@ export default function SikayetSheet({ hedef, onKapat, onEngellendi }) {
             <Text style={s.iptalYazi}>Vazgeç</Text>
           </TouchableOpacity>
         </View>
-      </View>
+      </KeyboardAvoidingView>
     </Modal>
   );
 }
 
 const s = StyleSheet.create({
   perde:   { flex: 1, backgroundColor: renk.perde, justifyContent: 'flex-end' },
-  sayfa:   { backgroundColor: renk.yuzey, borderTopLeftRadius: yaricap.l, borderTopRightRadius: yaricap.l, paddingHorizontal: bosluk.l, paddingTop: bosluk.m, paddingBottom: bosluk.xxl },
+  sayfa:   { flexShrink: 1, backgroundColor: renk.yuzey, borderTopLeftRadius: yaricap.l, borderTopRightRadius: yaricap.l, paddingHorizontal: bosluk.l, paddingTop: bosluk.m, paddingBottom: bosluk.xxl },
   tutamak: { width: 40, height: 4, backgroundColor: renk.yuzey2, borderRadius: 2, alignSelf: 'center', marginBottom: bosluk.l },
 
   baslik:  { ...yazi.altBaslik, color: renk.metin, textAlign: 'center' },

@@ -1,8 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import {
-  View, Text, ScrollView, TouchableOpacity, TextInput,
+  View, Text, TouchableOpacity, TextInput,
   StyleSheet, StatusBar, Switch, Alert, ActivityIndicator, Image,
 } from 'react-native';
+import KlavyeKaydir from '../../components/KlavyeKaydir';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { getFirestore, doc, getDoc, setDoc } from 'firebase/firestore';
 import { getApp } from 'firebase/app';
@@ -198,7 +199,7 @@ export default function ProfileSettingsScreen({ navigation, route }) {
         <View style={{ width: 36 }} />
       </View>
 
-      <ScrollView keyboardShouldPersistTaps="handled" ref={kaydir} contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
+      <KlavyeKaydir ref={kaydir} contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
 
         {/* Profil fotoğrafı — 3 Eyl 2026'ya kadar "Resim Değiştir" butonu
             hiçbir şeye bağlı DEĞİLDİ; basınca hiçbir şey olmuyordu. */}
@@ -372,7 +373,7 @@ export default function ProfileSettingsScreen({ navigation, route }) {
           <Text style={s.hesapSilAlt}>Verilerin kalıcı olarak kaldırılır</Text>
         </TouchableOpacity>
 
-      </ScrollView>
+      </KlavyeKaydir>
     </SafeAreaView>
   );
 }

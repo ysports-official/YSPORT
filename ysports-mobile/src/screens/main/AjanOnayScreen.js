@@ -1,7 +1,8 @@
 // Yönetici: ajan önerilerini onayla / reddet. Kurallar: src/services/ajanKurallari.js, firestore.rules (ajanOnerileri)
 // Onay yalnız temsilci görevini ve destek cevabını yürütür; teklif, hatırlatma ve pay raporu GÖNDERİLMEZ.
 import React, { useCallback, useEffect, useState } from 'react';
-import { ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View, ActivityIndicator } from 'react-native';
+import { StyleSheet, Text, TextInput, TouchableOpacity, View, ActivityIndicator } from 'react-native';
+import KlavyeKaydir from '../../components/KlavyeKaydir';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { collection, doc, getDocs, limit, query, updateDoc, where, serverTimestamp } from 'firebase/firestore';
 import { db } from '../../services/FirebaseConfig';
@@ -61,7 +62,7 @@ export default function AjanOnayScreen({ navigation }) {
         <TouchableOpacity onPress={() => navigation.goBack()} hitSlop={12} accessibilityLabel="Geri"><Ikon ad="geriDon" boyut={28} renkli={renk.metin} /></TouchableOpacity>
         <Text style={st.baslik}>Ajan önerileri</Text>
       </View>
-      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={st.ic}>
+      <KlavyeKaydir contentContainerStyle={st.ic}>
         {!!hata && <Text style={st.uyari}>{hata}</Text>}
         {liste === null && <ActivityIndicator color={renk.vurgu} />}
         {liste && liste.length === 0 && <Text style={st.satir}>Bekleyen öneri yok. Bu liste sunucu açılınca dolar. Şu an çalışan denetçiler: Muhasebe, Hukuk, Ajanlar ve Büyüme.</Text>}
@@ -80,7 +81,7 @@ export default function AjanOnayScreen({ navigation }) {
             </View>
           </View>
         ))}
-      </ScrollView>
+      </KlavyeKaydir>
     </SafeAreaView>
   );
 }

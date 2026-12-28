@@ -3,7 +3,7 @@
  * Ajan bilmezse ya da konu para/hukuk ise soru, kişi dokununca destekSorulari'na gider; cevabı yönetici yazar, burada görünür.
  */
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { View, Text, TextInput, TouchableOpacity, StyleSheet, ScrollView, Alert, KeyboardAvoidingView, Platform } from 'react-native';
+import { View, Text, TextInput, TouchableOpacity, StyleSheet, ScrollView, Alert, KeyboardAvoidingView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { collection, addDoc, doc, getDoc, query, where, onSnapshot, serverTimestamp, setDoc } from 'firebase/firestore';
 import { db, auth } from '../../services/FirebaseConfig';
@@ -63,7 +63,7 @@ export default function DestekScreen({ navigation, route }) {
   return (
     <SafeAreaView style={st.kap} edges={['top']}>
       <PanelBaslik baslik={rol === 'temsilci' ? 'Koçun' : 'Yardımcın'} navigation={navigation} />
-      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
         <ScrollView ref={kaydir} keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 16, gap: 12 }}>
           {rol === 'temsilci' && <KocKarti koc={koc} uid={uid} sor={bilgiSor} />}
           {!!rol && !sohbet.length && (

@@ -1,10 +1,12 @@
 import { renk } from '../../theme';
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import {
-  ScrollView, View, Text, TextInput,
+  KeyboardAvoidingView,
+  View, Text, TextInput,
   TouchableOpacity, ActivityIndicator, StatusBar,
   Modal, Alert, StyleSheet,
 } from 'react-native';
+import KlavyeKaydir from '../../components/KlavyeKaydir';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   getFirestore, doc, getDoc, setDoc, collection,
@@ -182,7 +184,7 @@ export default function FederasyonPanelScreen({ navigation, route }) {
 
       {/* Lisans Modal */}
       <Modal visible={lisansModal} animationType="slide" transparent>
-        <View style={s.modalOverlay}>
+        <KeyboardAvoidingView style={s.modalOverlay} behavior="padding">
           <View style={s.modalBox}>
             <Text style={s.modalTitle}>Lisans Ver</Text>
             <TextInput
@@ -208,7 +210,7 @@ export default function FederasyonPanelScreen({ navigation, route }) {
               <Text style={s.btnText}>Kapat</Text>
             </TouchableOpacity>
           </View>
-        </View>
+        </KeyboardAvoidingView>
       </Modal>
 
       <Modal visible={dalModal} animationType="slide" onRequestClose={() => setDalModal(false)}>
@@ -222,7 +224,7 @@ export default function FederasyonPanelScreen({ navigation, route }) {
       </Modal>
 
       <PanelBaslik baslik="Federasyon Paneli" navigation={navigation} />
-      <ScrollView ref={kaydir} keyboardShouldPersistTaps="handled" contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
+      <KlavyeKaydir ref={kaydir} keyboardShouldPersistTaps="handled" contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
         {!onayli && <OnayBekliyor />}
 
         {/* Header */}
@@ -302,7 +304,7 @@ export default function FederasyonPanelScreen({ navigation, route }) {
         </View>
 
         <View style={{ height: 32 }} />
-      </ScrollView>
+      </KlavyeKaydir>
     </SafeAreaView>
   );
 }

@@ -5,6 +5,7 @@ ab'de
 abc
 acentelik
 acentesi
+acın
 aç
 açabilir
 açabilirsin
@@ -19,6 +20,7 @@ açıkça
 açıklama
 açıklamasına
 açıklamasıyla
+açıklanır
 açıklar
 açıklığı
 açıklığını
@@ -111,6 +113,7 @@ ağırlığı
 ağırlık
 ağırlıklı
 ağırlıkta
+ağızdan
 ağların
 ağlarıyla
 ağrı
@@ -215,6 +218,7 @@ alınması
 alınmasını
 alınmaz
 alınmış
+alıp
 alır
 alırım
 alırsanız
@@ -227,6 +231,7 @@ alma
 almadan
 almadı
 almak
+almaktır
 alman
 almanız
 alması
@@ -261,6 +266,7 @@ amaçlı
 amaçlıdır
 amasya
 amatör
+amatörde
 amuda
 an
 ana
@@ -417,6 +423,7 @@ atıcılık
 atılan
 atılır
 atılma
+atılması
 atın
 atıp
 atış
@@ -638,6 +645,7 @@ başlıca
 başlığı
 başlık
 başlıkları
+başlıyor
 başlıyoruz
 baştan
 başvurabilir
@@ -871,6 +879,7 @@ bitince
 bitir
 bitirdin
 bitiremedi
+bitirir
 bitiriş
 bitirişi
 bitiriyorsun
@@ -892,6 +901,7 @@ bize
 bizim
 bloğu
 blok
+bloktan
 boğma
 boğmak
 boks
@@ -1027,6 +1037,7 @@ büyümeden
 bwf
 c
 can
+canlandırmak
 canlı
 cetvel
 cevabı
@@ -1067,6 +1078,7 @@ cümleyle
 çabuk
 çağrılır
 çağrıştıran
+çaldıktan
 çalım
 çalışabilir
 çalışan
@@ -1210,6 +1222,7 @@ dakikada
 dakikadır
 dakikalık
 dakikası
+dakikaya
 dakikayı
 dal
 dala
@@ -1237,9 +1250,12 @@ danışmanlık
 dans
 danstır
 dar
+darbe
+darbeyle
 dart
 dava
 davranış
+davranışı
 daya
 dayalıdır
 dayanağı
@@ -1484,6 +1500,8 @@ doğumlu
 doğumlular
 doğumluyum
 doğurur
+doktor
+doktora
 doktoruna
 dokun
 dokunabilirsin
@@ -1535,6 +1553,7 @@ dökümünü
 dön
 döndürerek
 döndürülemez
+döneceğine
 dönelim
 dönem
 dönemi
@@ -1658,6 +1677,7 @@ edebiliriz
 edebilirsin
 edeceğiz
 edecek
+edemeyene
 edemez
 eden
 eder
@@ -1757,6 +1777,7 @@ elazığ
 elde
 eldiven
 eldivene
+eldivenle
 elektronik
 eleme
 element
@@ -1840,7 +1861,9 @@ eşit
 eşitleme
 eşitlendi
 eşitliğe
+eşitlik
 eşitlikte
+eşitse
 eşittir
 eşleme
 eşlenmişti
@@ -1883,6 +1906,7 @@ etkinliklerde
 etkinlikleri
 etkinliklerinde
 etkinlikte
+etkisi
 etme
 etmeden
 etmedi
@@ -1893,6 +1917,7 @@ etmen
 etmesi
 etmesini
 etmez
+etmezse
 etmiyoruz
 etnik
 etsin
@@ -2103,6 +2128,7 @@ gelire
 geliri
 gelirinden
 gelirleri
+gelirse
 geliş
 gelişen
 gelişim
@@ -2124,6 +2150,7 @@ gelmediğini
 gelmediyse
 gelmeyenin
 gelmez
+gelmezsen
 genç
 gençler
 gençlere
@@ -2162,6 +2189,7 @@ geri
 geride
 geriye
 getir
+getirebilir
 getireceğin
 getirildi
 getirilir
@@ -2394,6 +2422,7 @@ gözle
 gözlemci
 gözlemcinin
 gözlemin
+gözünde
 gps
 grekoromen
 grubu
@@ -2560,12 +2589,14 @@ hatırlatmayı
 hava
 havada
 havalı
+havlu
 havuz
 hayatı
 hayır
 hazır
 hazırla
 hazırlan
+hazırlanırım
 hazırlanıyor
 hazırlanmış
 hazırlar
@@ -2690,6 +2721,7 @@ hükümsüzdür
 ısı
 ısınmadan
 ısırmak
+ıslak
 ıso
 ısparta
 ısrarlı
@@ -2727,6 +2759,7 @@ içinde
 içindeki
 içinden
 içindir
+içme
 idare
 idari
 iddia
@@ -2856,6 +2889,7 @@ incelendikten
 incelenir
 inceleniyor
 inceler
+incelerim
 inceleyip
 inceliyoruz
 indeksi
@@ -3281,6 +3315,7 @@ kasığa
 kasık
 kasım
 kask
+kasksız
 kast
 kastamonu
 kasten
@@ -3317,6 +3352,7 @@ kavrama
 kay
 kayak
 kayar
+kaybedersin
 kaybı
 kayda
 kaydedebileceğin
@@ -3429,6 +3465,7 @@ kesinti
 kesintiler
 kesintisiz
 kesmeden
+kesmez
 kestiğin
 keşfet
 keşif
@@ -3607,6 +3644,8 @@ koymak
 koymaktadır
 koymaz
 köken
+köşede
+köşedekilerin
 köşesi
 kötü
 kötüleme
@@ -3660,6 +3699,7 @@ kullanımına
 kullanımlık
 kullanır
 kullanırken
+kullanıyor
 kullanma
 kullanmasını
 kullanmasının
@@ -3820,11 +3860,13 @@ lütfen
 m
 m’ye
 maç
+maça
 maçı
 maçın
 maçında
 maçını
 maçları
+maçlarını
 maçlarının
 maçta
 maçtaki
@@ -3849,6 +3891,7 @@ malzeme
 malzemeler
 malzemeleri
 malzemesi
+malzemeyi
 manevra
 manevrası
 manisa
@@ -4019,6 +4062,8 @@ müzik
 müzikle
 nabız
 nabzı
+nakavt
+nakavttan
 nakdî
 nakit
 namlu
@@ -4102,6 +4147,7 @@ okunan
 okundu
 okunmalı
 okunmaz
+okunup
 okunur
 okunuyor
 okur
@@ -4275,6 +4321,7 @@ oranlarla
 oranlı
 orantılı
 ordu
+organizasyonlar
 organize
 orta
 ortadan
@@ -4434,6 +4481,7 @@ oyunu
 önerilen
 önerileri
 önerilerine
+önerilir
 önerilmez
 önerimiz
 önerinin
@@ -4600,6 +4648,7 @@ pozitif
 pozun
 problem
 profesyonel
+profesyonelde
 profesyoneller
 profil
 profilde
@@ -4649,11 +4698,16 @@ puanlarının
 puansız
 pubg
 pusulası
+püskürtmek
 radarla
 rahatsa
 rahatsız
 raket
 rakibe
+rakibi
+rakibimi
+rakibin
+rakibinin
 rakip
 rakiplerin
 ralli
@@ -4662,6 +4716,8 @@ raporu
 raporunu
 raundu
 raunt
+rauntta
+raunttur
 reaktif
 reddedildi
 reddedilen
@@ -4701,6 +4757,8 @@ rızayı
 rızayla
 ribaunt
 rica
+ringde
+ringe
 riski
 riskini
 ritim
@@ -4788,6 +4846,7 @@ saklıdır
 salı
 salınım
 salınımı
+sallamak
 salon
 samsun
 sana
@@ -4802,6 +4861,7 @@ saniyeye
 santim
 sarı
 sarkma
+sarsılan
 satıcı
 satıcılara
 satıcının
@@ -4859,9 +4919,11 @@ sayılmasına
 sayılmayabilir
 sayılmaz
 sayım
+sayımı
 sayın
 sayısal
 sayısı
+sayma
 saymaya
 seans
 seanslarınızı
@@ -4915,7 +4977,10 @@ sekmesinde
 sekmesindeki
 sektirme
 sektörde
+selamlaşır
 selamlaşma
+seminer
+seminerinde
 sen
 senden
 seni
@@ -5319,6 +5384,7 @@ sürümünü
 sürümüyle
 sürüş
 sürüyor
+sürüyorsa
 süz
 süzebilir
 şamandıra
@@ -5375,6 +5441,7 @@ süzebilir
 şimdilik
 şirket
 şirketler
+şişesinden
 şöhreti
 şu
 şubat
@@ -6043,6 +6110,7 @@ vize
 vizeli
 voleybol
 vuk
+vurana
 vurmak
 vuruş
 vuruşlar
@@ -6094,6 +6162,7 @@ yanıtlamak
 yanıtlanır
 yanıtsız
 yani
+yanlarını
 yanlı
 yanlış
 yanlışı
@@ -6340,6 +6409,7 @@ yazmaz
 yazmazsa
 yazmıştım
 yazmıyor
+yedek
 yedili
 yedim
 yelken
@@ -6444,6 +6514,8 @@ yolunda
 yolunu
 yolunun
 yoluyla
+yorulana
+yoruluyor
 yorumlanır
 yozgat
 yön

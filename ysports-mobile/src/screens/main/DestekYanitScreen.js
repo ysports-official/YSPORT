@@ -3,7 +3,8 @@
  * Sunucu gerekmez. Taslak cevapAjani'ndan gelir ve kendiliğinden GÖNDERİLMEZ.
  */
 import React, { useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Alert, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import KlavyeKaydir from '../../components/KlavyeKaydir';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { collection, doc, getDoc, limit, onSnapshot, orderBy, query, serverTimestamp, updateDoc } from 'firebase/firestore';
 import { db } from '../../services/FirebaseConfig';
@@ -90,14 +91,14 @@ export default function DestekYanitScreen({ navigation }) {
   return (
     <SafeAreaView style={st.kap} edges={['top']}>
       <PanelBaslik baslik="Destek soruları" navigation={navigation} />
-      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={st.ic}>
+      <KlavyeKaydir contentContainerStyle={st.ic}>
         {liste === null && <ActivityIndicator color={renk.vurgu} />}
         {hata && <Text style={st.uyari}>Sorular açılamadı. Bağlantını kontrol edip sayfayı yeniden aç.</Text>}
         {liste && !hata && <Text style={st.bolum}>{bekleyen.length ? `Cevap bekleyen (${bekleyen.length})` : 'Cevap bekleyen soru yok'}</Text>}
         {bekleyen.map((q) => <Soru key={q.id} q={q} kisi={kisiler[q.uid]} bilgiler={bilgiler} />)}
         {biten.length > 0 && <Text style={st.bolum}>Cevaplananlar</Text>}
         {biten.map((q) => <Soru key={q.id} q={q} kisi={kisiler[q.uid]} bilgiler={bilgiler} />)}
-      </ScrollView>
+      </KlavyeKaydir>
     </SafeAreaView>
   );
 }

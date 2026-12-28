@@ -9,9 +9,9 @@
  */
 import React, { useState, useEffect } from 'react';
 import {
-  View, Text, StyleSheet, TouchableOpacity, ScrollView,
-  ActivityIndicator, Alert, StatusBar, TextInput,
+  View, Text, StyleSheet, TouchableOpacity, ActivityIndicator, Alert, StatusBar, TextInput,
 } from 'react-native';
+import KlavyeKaydir from '../components/KlavyeKaydir';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons as I } from '@expo/vector-icons';
 import { renk } from '../theme';
@@ -107,7 +107,7 @@ export default function ConsentPendingScreen({ route, navigation }) {
   return (
     <SafeAreaView style={s.safe}>
       <StatusBar barStyle="light-content" backgroundColor={renk.zemin} />
-      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={s.scroll}>
+      <KlavyeKaydir contentContainerStyle={s.scroll}>
 
         <I name="account-child" size={52} color={renk.metinIkinci} style={s.emoji} />
         <Text style={s.title}>Veli onayı bekleniyor</Text>
@@ -185,7 +185,7 @@ export default function ConsentPendingScreen({ route, navigation }) {
           <Text style={s.outText}>Çıkış yap</Text>
         </TouchableOpacity>
 
-      </ScrollView>
+      </KlavyeKaydir>
     </SafeAreaView>
   );
 }

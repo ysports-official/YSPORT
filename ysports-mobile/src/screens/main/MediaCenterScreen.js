@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import {
-  View, Text, ScrollView, TouchableOpacity, TextInput,
+  View, Text, TouchableOpacity, TextInput,
   StyleSheet, StatusBar, Alert, ActivityIndicator, Linking,
 } from 'react-native';
+import KlavyeKaydir from '../../components/KlavyeKaydir';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons as I } from '@expo/vector-icons';
 import { renk as tema } from '../../theme';
@@ -94,7 +95,7 @@ export default function MediaCenterScreen({ navigation, route }) {
 
       <PanelBaslik baslik="Medya Merkezi" navigation={navigation} />
 
-      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
+      <KlavyeKaydir contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
 
         <View style={s.kart}>
           <Text style={s.kartBaslik}>Yeni video</Text>
@@ -218,7 +219,7 @@ export default function MediaCenterScreen({ navigation, route }) {
           })}
         </View>
 
-      </ScrollView>
+      </KlavyeKaydir>
     </SafeAreaView>
   );
 }

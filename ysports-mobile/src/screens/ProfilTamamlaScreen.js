@@ -16,7 +16,7 @@ import { renk } from '../theme';
 import React, { useState } from 'react';
 import {
   View, Text, TextInput, TouchableOpacity, StyleSheet, NativeModules,
-  StatusBar, Alert, ActivityIndicator, ScrollView, KeyboardAvoidingView, Platform,
+  StatusBar, Alert, ActivityIndicator, ScrollView, KeyboardAvoidingView,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ageFromBirthDate, hesapProfiliniAc, signOut } from '../services/AuthService';
@@ -83,7 +83,7 @@ export default function ProfilTamamlaScreen({ uid, profile, email, displayName }
   return (
     <SafeAreaView style={s.safe}>
       <StatusBar barStyle="light-content" backgroundColor={C.bg} />
-      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}>
+      <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }}>
         <ScrollView contentContainerStyle={s.scroll} keyboardShouldPersistTaps="handled">
           <Text style={s.baslik}>Bir adım kaldı</Text>
           <Text style={s.aciklama}>

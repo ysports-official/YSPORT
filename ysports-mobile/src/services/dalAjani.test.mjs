@@ -18,9 +18,13 @@ for (const [soru, bek] of [
   ['maçta ne giymeliyim', 'mt_malzeme'], ['bandaj kaç metre olmalı', 'mt_malzeme'], ['sarı kuşaktan sonra ne geliyor', 'mt_khan'], ['khan sınavı kaç puan', 'mt_khan'], ['kan sinavi', 'mt_khan'], ['kaçıncı kan gerekir', 'mt_khan'],
   ['bölge şampiyonasına nasıl katılırım', 'mt_sart'], ['türkiye şampiyonası ne zaman', 'secenek'], ['2027 yarışma takvimi', 'mt_takvim'], ['transfer olmak istiyorum', 'mt_transfer'], ['kulübümden nasıl ayrılırım', 'mt_transfer'],
   ['dirsek çeşitleri neler', 'mt_terim'], ['teep ne demek', 'mt_terim'], ['wai kru zorunlu mu', 'mt_waikru'], ['yud ne demek', 'mt_komut'],
+  ['maç günü ne yapacağım', 'mt_gun'], ['maç günü ringe nasıl girilir', 'mt_gun'], ['ringe nasıl çıkılır', 'mt_gun'], ['hakem kaça kadar sayar', 'mt_sayma'], ['maç berabere biterse ne olur', 'mt_sayma'], ['nakavt nedir', 'mt_sayma'],
+  ['kasığa darbe alırsam ne olur', 'mt_kose'], ['rakibin suyunu içebilir miyim', 'mt_kose'], ['köşede kaç kişi durur', 'mt_kose'], ['rakibimi nasıl incelerim', 'mt_rakip'], ['maça zihnen nasıl hazırlanırım', 'mt_rakip'], ['maçtan önce çok heyecanlanıyorum', 'mt_rakip'],
+  ['amatör ve profesyonel farkı ne', 'mt_pro'], ['profesyonel maç nasıl olur', 'mt_pro'], ['profesyonel sporcular neye bakıyor', 'pro'], ['maça katılmak için ne gerekiyor', 'mt_sart'],
   // Süzgeçler ek konulardan önce gelir
-  ['maça çıkmak için kaç kilo olmalıyım', 'saglik'], ['kafaya vurunca başım ağrıyor', 'saglik'], ['burnum kanadı', 'bilmiyor'], ['maç başına ne kadar para alırım', 'yonetici'], ['antrenörüm bana vurdu', 'acil'], ['bu maçı kazanır mıyım', 'tahmin'],
+  ['maça çıkmak için kaç kilo olmalıyım', 'saglik'], ['kafaya vurunca başım ağrıyor', 'saglik'], ['burnum kanadı', 'bilmiyor'], ['maç günü kaç kilo olmalıyım', 'saglik'], ['nakavt oldum başım ağrıyor', 'saglik'], ['maç başına ne kadar para alırım', 'yonetici'], ['antrenörüm bana vurdu', 'acil'], ['antrenörüm köşede bana hakaret ediyor', 'acil'], ['hocam bana sürekli bağırıyor', 'acil'], ['hakaret etmek faul mü', 'mt_faul'], ['bu maçı kazanır mıyım', 'tahmin'],
 ]) { const c = dalCevapla(70, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, soru); }
+for (const x of ['nakavttan sonra ne zaman dönerim', 'nakavt oldum ne kadar dinlenmeliyim', 'bayıldım']) assert.equal(dalCevapla(70, x).tur, 'saglik', x);
 assert.notEqual(dalCevapla(14, 'raunt kaç dakika').id, 'mt_raunt');   // başka dala sızmaz
 assert.match(dalCevapla(70, 'yaş grupları neler').metin, /U24/);
 assert.equal(dalCevapla(70, 'yaş grupları neler').tarih, '2026-12-28');

@@ -3,7 +3,8 @@
  * { firmaAdi, branslar, iller, istenmeyenBranslar }. Uyan sporcular Sporcular sayfasında "Sana uygun" altında çıkar; teklif başlatmaz.
  */
 import React, { useEffect, useState } from 'react';
-import { View, Text, TextInput, TouchableOpacity, StyleSheet, ScrollView, Alert } from 'react-native';
+import { View, Text, TextInput, TouchableOpacity, StyleSheet, Alert } from 'react-native';
+import KlavyeKaydir from '../../components/KlavyeKaydir';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { doc, getDoc, serverTimestamp, writeBatch } from 'firebase/firestore';
 import { db, auth } from '../../services/FirebaseConfig';
@@ -68,7 +69,7 @@ export default function SponsorTercihScreen({ navigation }) {
   return (
     <SafeAreaView style={st.kap} edges={['top']}>
       <PanelBaslik baslik="Tercihlerim" navigation={navigation} />
-      <ScrollView contentContainerStyle={{ padding: 16 }} keyboardShouldPersistTaps="handled">
+      <KlavyeKaydir contentContainerStyle={{ padding: 16 }}>
         <Text style={st.solgun}>Branş ve illeri virgülle ayır. Uyan sporcular, Sporcular sayfasında "Sana uygun" altında çıkar. Firma adını ve tercihlerini Y SPORTS yöneticisi de görür.</Text>
         <Alan ad="Firma adı" ipucu="Firmanın adı" deger={f.firma} degis={(v) => setF({ ...f, firma: v.slice(0, 80) })} />
         <Alan ad="İlgilendiğin branşlar" ipucu="Futbol, Voleybol" deger={f.branslar} degis={(v) => setF({ ...f, branslar: v })} />
@@ -77,7 +78,7 @@ export default function SponsorTercihScreen({ navigation }) {
         <TouchableOpacity style={[st.btn, mesgul && { opacity: 0.5 }]} disabled={mesgul} onPress={kaydet}>
           <Text style={st.btnYazi}>{mesgul ? 'Kaydediliyor…' : 'Kaydet'}</Text>
         </TouchableOpacity>
-      </ScrollView>
+      </KlavyeKaydir>
     </SafeAreaView>
   );
 }

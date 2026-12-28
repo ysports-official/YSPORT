@@ -3,7 +3,8 @@
  * Para GÖNDERMEZ. Y SPORTS faturası ve tahsilatı aynı anda muhasebe defterine de yazılır (ikisi birden ya da hiçbiri).
  */
 import React, { useState } from 'react';
-import { ActivityIndicator, Alert, ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Alert, Text, TouchableOpacity, View } from 'react-native';
+import KlavyeKaydir from '../../components/KlavyeKaydir';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons as I } from '@expo/vector-icons';
 import { collection, doc } from 'firebase/firestore';
@@ -171,7 +172,7 @@ export default function OdemeTakipScreen({ navigation }) {
   return (
     <SafeAreaView style={st.kap} edges={['top']}>
       <PanelBaslik baslik="Ödeme takibi" navigation={navigation} />
-      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={st.ic}>
+      <KlavyeKaydir contentContainerStyle={st.ic}>
         {!veri && !hata && <ActivityIndicator />}
         {hata && <Text style={st.uyari}>Kayıtlar açılamadı. Bağlantını kontrol edip sayfayı yeniden aç.</Text>}
         {veri && !SOZLESME_METNI_GUNCEL && <Text style={st.uyari}>Sözleşme metinleri hâlâ eski oranları yazıyor. Avukat onayıyla metinler değişmeden gerçek anlaşma imzalatma.</Text>}
@@ -179,7 +180,7 @@ export default function OdemeTakipScreen({ navigation }) {
         {veri && (yeni ? <AnlasmaFormu kapat={() => setYeni(false)} /> : <View style={st.sira}><Dugme yazi="Anlaşma ekle" onPress={() => setYeni(true)} /></View>)}
         {veri && !veri.anlasmalar.length && <Text style={st.bolum}>Henüz anlaşma yok</Text>}
         {veri && [...veri.anlasmalar].sort((x, y) => y.imza.localeCompare(x.imza)).map((a) => <Anlasma key={a.id} a={a} veri={veri} />)}
-      </ScrollView>
+      </KlavyeKaydir>
     </SafeAreaView>
   );
 }

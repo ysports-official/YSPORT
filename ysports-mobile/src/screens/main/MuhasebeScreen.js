@@ -3,7 +3,8 @@
  * Kayıt silinmez ve değişmez; yanlış kayıt "İptal et" ile ters kayda çevrilir. Para hareketi ve beyan YOK.
  */
 import React, { useState } from 'react';
-import { ActivityIndicator, Alert, ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Alert, Text, TouchableOpacity, View } from 'react-native';
+import KlavyeKaydir from '../../components/KlavyeKaydir';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { doc } from 'firebase/firestore';
 import { db } from '../../services/FirebaseConfig';
@@ -118,7 +119,7 @@ export default function MuhasebeScreen({ navigation }) {
   return (
     <SafeAreaView style={st.kap} edges={['top']}>
       <PanelBaslik baslik="Muhasebe" navigation={navigation} />
-      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={st.ic}>
+      <KlavyeKaydir contentContainerStyle={st.ic}>
         <View style={st.satir}>
           <TouchableOpacity style={st.ok} accessibilityLabel="Önceki ay" onPress={() => setAy(ayKaydir(ay, -1))}><Text style={st.okYazi}>‹</Text></TouchableOpacity>
           <Text style={st.bolum}>{ayAdi(ay)}</Text>
@@ -173,7 +174,7 @@ export default function MuhasebeScreen({ navigation }) {
             </View>
           );
         })}
-      </ScrollView>
+      </KlavyeKaydir>
     </SafeAreaView>
   );
 }

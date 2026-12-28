@@ -14,7 +14,7 @@ import { MaterialCommunityIcons as I } from '@expo/vector-icons';
 import React, { useState } from 'react';
 import {
   View, Text, TextInput, TouchableOpacity, StyleSheet,
-  SafeAreaView, KeyboardAvoidingView, Platform, ScrollView,
+  SafeAreaView, KeyboardAvoidingView, ScrollView,
   ActivityIndicator, Alert, StatusBar,
 } from 'react-native';
 import * as Updates from 'expo-updates';
@@ -123,7 +123,7 @@ export default function LoginScreen({ navigation, route }) {
   return (
     <SafeAreaView style={s.container}>
       <StatusBar barStyle="light-content" backgroundColor={renk.zemin} />
-      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
         <ScrollView contentContainerStyle={s.scroll} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
 
           <TouchableOpacity style={s.backBtn} onPress={() => navigation.goBack()} accessibilityLabel="Geri">

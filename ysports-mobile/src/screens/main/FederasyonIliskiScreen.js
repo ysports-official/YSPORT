@@ -1,6 +1,7 @@
 /** FEDERASYON İLİŞKİLERİ (yönetici) — her dalın federasyonuyla yazışma: kime yaz, ne yaz, gelen yazıya ne cevap ver. Gönderen sensin. */
 import React, { useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, Alert, ScrollView, Share, Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Alert, Share, Text, TouchableOpacity, View } from 'react-native';
+import KlavyeKaydir from '../../components/KlavyeKaydir';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { doc } from 'firebase/firestore';
 import PanelBaslik from '../../components/PanelBaslik';
@@ -57,7 +58,7 @@ export default function FederasyonIliskiScreen({ navigation }) {
   return (
     <SafeAreaView style={st.kap} edges={['top']}>
       <PanelBaslik baslik="Federasyon ilişkileri" navigation={navigation} />
-      <ScrollView ref={kay} contentContainerStyle={st.ic} keyboardShouldPersistTaps="handled">
+      <KlavyeKaydir ref={kay} contentContainerStyle={st.ic}>
         {hata && <Text style={st.uyari}>Bilgiler okunamadı. İnternetini kontrol edip sayfayı yeniden aç.</Text>}
         {!h && !hata && <ActivityIndicator color={renk.vurgu} />}
         {h && <>
@@ -114,7 +115,7 @@ export default function FederasyonIliskiScreen({ navigation }) {
           </View>
           <Bulgular liste={h.denetim} />
         </>}
-      </ScrollView>
+      </KlavyeKaydir>
     </SafeAreaView>
   );
 }

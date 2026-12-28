@@ -1,6 +1,7 @@
 /** AJANLAR (yönetici) — cevap ajanlarının denetimi, il temsilcilerinin planları, ajana öğretilen cevaplar. */
 import React, { useMemo, useState } from 'react';
-import { ActivityIndicator, ScrollView, Text, View } from 'react-native';
+import { ActivityIndicator, Text, View } from 'react-native';
+import KlavyeKaydir from '../../components/KlavyeKaydir';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import PanelBaslik from '../../components/PanelBaslik';
 import OgretForm from '../../components/OgretForm';
@@ -37,7 +38,7 @@ export default function AjanlarScreen({ navigation }) {
   return (
     <SafeAreaView style={st.kap} edges={['top']}>
       <PanelBaslik baslik="Ajanlar" navigation={navigation} />
-      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={st.ic}>
+      <KlavyeKaydir contentContainerStyle={st.ic}>
         {hata && <Text style={st.uyari}>Bilgiler okunamadı. İnternetini kontrol edip sayfayı yeniden aç.</Text>}
         {!veri && !hata && <ActivityIndicator color={renk.vurgu} />}
         {!!mesaj && <Text style={st.uyari}>{mesaj}</Text>}
@@ -100,7 +101,7 @@ export default function AjanlarScreen({ navigation }) {
             <Dugme yazi="Yeni cevap öğret" onPress={() => setForm({ id: `y${Date.now()}` })} />
           </View>
         </>}
-      </ScrollView>
+      </KlavyeKaydir>
     </SafeAreaView>
   );
 }
