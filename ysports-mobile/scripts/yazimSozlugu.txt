@@ -127,6 +127,7 @@ aidat
 aile
 aileler
 ailelere
+ailen
 ailene
 ailesiyle
 ait
@@ -660,6 +661,7 @@ başlıyorum
 başlıyoruz
 baştan
 başvurabilir
+başvurabilirsin
 başvuru
 başvurudan
 başvurulabilir
@@ -696,6 +698,7 @@ beğenilmeyen
 bekle
 bekleme
 beklemeden
+beklemen
 beklendiği
 beklenen
 beklenir
@@ -879,6 +882,7 @@ birini
 birinin
 birkaç
 birleşimi
+birleştirilir
 birliğiyle
 birlikte
 bisiklet
@@ -1046,6 +1050,7 @@ bütünlüğünün
 büyük
 büyükler
 büyüklerde
+büyüklerin
 büyüklükler
 büyükşehir
 büyüme
@@ -1071,6 +1076,7 @@ cevaplanması
 cevaplar
 cevaplayabilirim
 cevaplayınca
+cevapsız
 cevapta
 ceza
 cezai
@@ -1273,6 +1279,7 @@ darbe
 darbeyle
 dart
 dava
+davetini
 davranış
 davranışı
 daya
@@ -1316,6 +1323,7 @@ değilsin
 değişebilir
 değişen
 değişikliği
+değişikliğinde
 değişikliğini
 değişiklik
 değişiklikler
@@ -1446,6 +1454,7 @@ dikkat
 dil
 dile
 dilekçeyi
+dilekçeyle
 dilerseniz
 din
 dinamik
@@ -1717,6 +1726,7 @@ edilemez
 edilen
 edilerek
 edilir
+edilirse
 ediliyor
 edilmeden
 edilmedi
@@ -2117,6 +2127,7 @@ geçersizliği
 geçici
 geçilen
 geçilir
+geçilmeden
 geçince
 geçir
 geçirdiğimiz
@@ -2236,6 +2247,7 @@ gezgin
 gezgini
 gıda
 gibi
+gidebilir
 gidemeyeceksen
 gidemezsem
 giden
@@ -2250,6 +2262,7 @@ gir
 girdiği
 girdiğin
 girdin
+girdiysen
 giremez
 giren
 girenler
@@ -2802,6 +2815,7 @@ içindir
 içme
 idare
 idarecin
+idarecine
 idari
 iddia
 iddiası
@@ -2893,6 +2907,7 @@ illerin
 imaj
 imha
 imkânı
+imkânımla
 imkânlar
 imza
 imzadan
@@ -3533,6 +3548,7 @@ kırpıp
 kırşehir
 kısa
 kısaca
+kısadır
 kısıt
 kısıtla
 kısıtlanır
@@ -3927,6 +3943,7 @@ maçı
 maçın
 maçında
 maçını
+maçlar
 maçları
 maçlarını
 maçlarının
@@ -4418,11 +4435,14 @@ oturuş
 oturuşta
 oynaması
 oynamış
+oynanabiliyordu
 oynanan
+oynanır
 oynar
 oynat
 oynatıcı
 oynayabilir
+oynayabilirim
 oynayanlar
 oynuyor
 oysa
@@ -4981,6 +5001,7 @@ sayıları
 sayılarına
 sayılı
 sayılık
+sayılıktır
 sayılır
 sayılmalıdır
 sayılması
@@ -5075,6 +5096,7 @@ sesleniyor
 sesli
 set
 setiyle
+setler
 sette
 seviye
 seviyede
@@ -5201,6 +5223,7 @@ sisteme
 sistemi
 sistemi'ne
 sistemin
+sistemine
 sistemlerle
 sitesi
 sitesinden
@@ -5239,6 +5262,7 @@ sonrasında
 sonu
 sonuca
 sonucu
+sonucudur
 sonucun
 sonucuna
 sonucunu
@@ -5471,6 +5495,7 @@ süzebilir
 şampiyonaları
 şampiyonalarında
 şampiyonası
+şampiyonası'nda
 şampiyonasıdır
 şampiyonasına
 şampiyonasında
@@ -5487,6 +5512,7 @@ süzebilir
 şartla
 şartlar
 şartları
+şarttır
 şeffaflığı
 şehir
 şehirde
@@ -5730,6 +5756,7 @@ tekrarda
 tekrarı
 tekrarla
 tekrarlanan
+tekrarlanır
 tekrarlı
 telefon
 telefona
@@ -5848,13 +5875,16 @@ trapez
 tunceli
 tunus'ta
 tur
+tura
 turda
 turizm
 turnuva
 turnuvalara
 turnuvalarda
+turnuvalarına
 turnuvası
 turnuvasıyla
+turnuvaya
 turu
 turuna
 tuş
@@ -5992,6 +6022,7 @@ uzaklığı
 uzakta
 uzan
 uzanma
+uzatma
 uzmanına
 uzun
 uzunluğunda
@@ -6132,6 +6163,7 @@ verilerinizi
 verilerinizin
 verilerinle
 verilir
+verilirse
 veriliyor
 verilmedi
 verilmediyse
@@ -6321,6 +6353,7 @@ yaptıktan
 yaptım
 yaptın
 yaptır
+yaptırılır
 yaptırım
 yaptırımı
 yaptırımla
@@ -6363,6 +6396,7 @@ yarışlarında
 yarışlarını
 yarışma
 yarışmada
+yarışmadan
 yarışmadıysan
 yarışmalar
 yarışmalardan
@@ -6402,6 +6436,7 @@ yaşıtlarıyla
 yaşla
 yaşlar
 yaşlarda
+yaşlarında
 yaşlarını
 yaşta
 yaştaki
@@ -6412,6 +6447,7 @@ yatarak
 yatay
 yatılı
 yatırılacağını
+yatırılarak
 yatırılır
 yatırım
 yatırımı
@@ -6611,6 +6647,7 @@ yoktur
 yokuş
 yol
 yoldan
+yollar
 yollardan
 yolu
 yolum

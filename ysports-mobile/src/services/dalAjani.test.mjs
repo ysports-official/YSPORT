@@ -34,6 +34,11 @@ for (const [id, soru, bek] of [
   [31, 'gülle atmak için kaç kilo olmalıyım', 'saglik'], [31, 'gülle atıyorum kaç kilo vermeliyim', 'saglik'], [31, 'gülle atıcısı kaç kiloda olmalı', 'saglik'], [31, 'kaç kilo olmalıyım', 'saglik'], [14, 'gülle kaç kilo', 'saglik'],
   [31, 'transfer olursam ne kadar para alırım', 'yonetici'], [31, 'hakem bana hakaret etti', 'acil'],
 ]) { const c = dalCevapla(id, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `${id} ${soru}`); }
+// Badminton
+for (const [soru, bek] of [
+  ['set kaç sayı', 'ba_set'], ['15 sayılık sistem ne zaman başlıyor', 'ba_set'], ['lisans için hangi belgeler gerekir', 'ba_lisans'], ['transfer olmak istiyorum', 'ba_transfer'], ['türkiye şampiyonası ne zaman', 'ba_takvim'], ['kaç kategoride oynayabilirim', 'ba_kategori'],
+  ['maça itiraz etmek istiyorum', 'ba_itiraz'], ['yurt dışı turnuvaya gidebilir miyim', 'ba_yurtdisi'], ['kampa gidemezsem ne olur', 'ba_mazeret'], ['yaş grupları', 'yas'], ['milli takıma nasıl girerim', 'secme'], ['kaç set yapmalıyım kilo vermek için', 'saglik'],
+]) { const c = dalCevapla(12, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `12 ${soru}`); }
 // Atıcılık
 for (const [soru, bek] of [
   ['silah almak istiyorum', 'ac_silah'], ['tüfek nereden satın alınır', 'ac_silah'], ['mermi fiyatları', 'ac_silah'], ['tabancayı nasıl taşırım', 'ac_silah'], ['ruhsat gerekir mi', 'ac_silah'], ['poligonda nelere dikkat etmeliyim', 'ac_emniyet'], ['emniyet kuralları', 'ac_emniyet'],

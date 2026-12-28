@@ -5,8 +5,9 @@
  */
 const MT = 'muaythai.gov.tr', G = '2026-12-28';
 const SEMINER = 'muaythai.gov.tr (seminer videoları, 2021)', G2 = '2026-12-29';   // otomatik altyazıdan; yalnız açıkça anlaşılan
-const TAT = 'taf.gov.tr (Atıcılık Federasyonu)', TAF = 'taf.org.tr', GT = 'Atletizm Federasyonu talimatları (Spor Hizmetleri Genel Müdürlüğü)';
+const TBAD = 'badminton.org.tr', TAT = 'taf.gov.tr (Atıcılık Federasyonu)', TAF = 'taf.org.tr', GT = 'Atletizm Federasyonu talimatları (Spor Hizmetleri Genel Müdürlüğü)';
 // Federasyonların ortak sorularının tanıma kuralları
+const TAKVIM = /\b(takvim\w*|(sampiyona|yaris|musabaka|lig)\w* .*ne zaman|hangi tarih\w*|tarihleri\w*|2027 .*(yaris|sampiyona)\w*)\b/;
 const LISANS = /\b(lisans\w* .*(belge|evrak|kac yas|yenile|gerek|iste)\w*|kac yas\w* .*lisans\w*|vize\w*)\b/;
 const TRANSFER = /\b(transfer\w*|kulu(p|b)\w* .*(degis|ayril|gec|birak)\w*|muvafakat\w*|ilisiksiz\w*)\b/;
 const ITIRAZ = /\b(itiraz\w*|juri\w*|hakem\w* .*(yanlis|hata|haksiz)\w*)\b/;
@@ -18,12 +19,31 @@ const ATLETIZM = [
     'Kulübün onay verirse ve bu sezon onun adına yarışmadıysan geçebilirsin; millî yarışmalar gibi bazı yarışlar sayılmaz. Sözleşme, 18 yaş altında veli izni gerekir. Sezonda en çok iki transfer yapılır. Onay yoksa bekleme süresi ve yaş sınırı vardır; il değiştirmek gibi istisnalar da var. Durumunu il müdürlüğüne sor.', GT, G2],
   ['at_itiraz', 'Sonuca nasıl itiraz ederim?', ITIRAZ,
     'Sonuç açıklandıktan sonra en geç 30 dakika içinde ilgili başhakeme itiraz edilir. Karar değişmezse jüriye ücretli yazılı başvuru yapılır. Yaş kategorisi itirazı yarıştan önce teknik delegeye yapılır. Ayrıntı yarışmanın statüsünde yazar.', GT, G2],
-  ['at_takvim', '2027 takviminde neler var?', /\b(takvim\w*|(sampiyona|yaris|musabaka|lig)\w* .*ne zaman|hangi tarih\w*|tarihleri\w*|2027 .*(yaris|sampiyona)\w*)\b/,
+  ['at_takvim', '2027 takviminde neler var?', TAKVIM,
     '2027 taslak takviminde Türkiye şampiyonaları: yürüyüş 18 Nisan, U20 5-6 Haziran, U18 11-13 Haziran, büyükler 31 Temmuz-1 Ağustos, kros 13 Kasım. Tarihler değişebilir; federasyonun sitesinden bak.', TAF, G2],
   ['at_master', '35 yaş üstü yarışabilir mi?', /\b(master\w*|veteran\w*|(3[5-9]|[4-9]\d) yas\w*)\b/,
     'Evet. 35 yaşını dolduran, vizeli lisansla master yarışlarına katılabilir. Engel ve alet ölçüleri genel kategoriden farklı olabilir. Her yarış master sporculara açık değildir; yarışmanın statüsüne bak.', GT, G2],
 ];
 export const DAL_EK = Object.freeze({
+  // Ayrıntı: YSPORTS_EGITIM/FEDERASYONLAR/30_BADMINTON.md
+  12: [
+    ['ba_set', 'Set kaç sayı?', /\b(set\w*|kac sayi\w*|3 ?x ?(15|21)|(15|21) sayi\w*|sayi sistem\w*|mac\w* nasil kazan\w*)\b/,
+      '4 Ocak 2027\'den itibaren maçlar 15 sayılık 3 set üzerinden oynanır. O güne kadar setler 21 sayılıktır. Uzatma ve ara için güncel oyun kurallarına bak.', TBAD, G2],
+    ['ba_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      'Lisans 6-85 yaş arasında alınır. Sağlık raporu, fotoğraf ve 18 yaş altında veli izniyle e-Devlet\'ten ya da il veya ilçe müdürlüğüne başvurulur. Kulüp lisansında kulübün belgesi de gerekir. Her sezon vize yaptırılır.', TBAD, G2],
+    ['ba_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
+      'Kulübün izin verirse ve bu sezon onun adına resmî yarışmaya çıkmadıysan geçebilirsin; millî yarışma ve seçmeler sayılmaz. İzin yoksa iki sezon yarışmadan beklemen gerekir. Okul ya da il değişikliğinde özel yollar vardır; il müdürlüğüne sor.', TBAD, G2],
+    ['ba_takvim', '2027 Türkiye şampiyonaları ne zaman?', TAKVIM,
+      '2027 taslak takviminde Türkiye şampiyonaları: U17 1-5 Şubat, U19 24-28 Şubat, U15 7-11 Nisan, U11 21-25 Nisan, U13 9-13 Haziran. Tarihler değişebilir; federasyonun sitesinden bak.', TBAD, G2],
+    ['ba_kategori', 'Kaç kategoride oynayabilirim?', /\b(kac kategori\w*|(iki|uc|2|3) kategori\w*|(tek|cift|karisik)\w* .*(birlikte|ayni anda|ikisi)\w*)\b/,
+      '2026 kurallarında Türkiye Şampiyonası\'nda en fazla iki kategoride oynanabiliyordu. Vizeli lisansın olmalı. Yeni sezon için yarışmanın kurallarına bak.', TBAD, G2],
+    ['ba_itiraz', 'Maça nasıl itiraz edilir?', ITIRAZ,
+      'Hemen antrenörüne ya da kafile idarecine söyle. İtiraz, sonraki tura geçilmeden dilekçeyle ve itiraz bedeli yatırılarak yapılır; video varsa eklenir. Maç ancak kural hatası kabul edilirse tekrarlanır.', TBAD, G2],
+    ['ba_yurtdisi', 'Yurt dışındaki turnuvaya kendi imkânımla gidebilir miyim?', /\b(yurt ?dis\w*|uluslararasi turnuva\w*|kendi imkan\w*)\b/,
+      'Bu ya da önceki sezonun Türkiye Şampiyonası\'nda yaş grubunda ilk 8\'e, büyüklerde ilk 16\'ya girdiysen başvurabilirsin. Belgeler son başvurudan en az 7 gün önce federasyonun sistemine yüklenir ve onay gerekir. 18 yaşından küçüksen veli izni ve sorumlu antrenör şarttır.', TBAD, G2],
+    ['ba_mazeret', 'Yarışmaya ya da kampa gidemezsem ne olur?', /\b(mazeret\w*|(yaris|kamp|turnuva|musabaka|sampiyona)\w* .*(gidemez|gidemem|gitmez|katilamaz)\w*)\b/,
+      'Haklı mazeretini en az üç gün önce yazılı bildir; millî takım ya da kamp davetini cevapsız bırakma. Bildirmezsen ceza alabilirsin. Ceza verilirse itiraz süresi kısadır; ailen ve kulübünle hemen görüş.', TBAD, G2],
+  ],
   31: [...ATLETIZM,
     ['at_alet', 'U18 ve U20\'de gülle kaç kilogram?', /\b(gulle\w*|(alet|cirit|disk|cekic)\w* .*(agirli|kac|gram)\w*)\b/,
       '2026 kulüpler yarışmalarında gülle U18\'de kızlar için 3, erkekler için 5 kilogramdı. U20\'de kızlar için 4, erkekler için 6 kilogramdı. Öteki aletler ve yeni sezon için yarışmanın statüsüne bak.', TAF, G2],
