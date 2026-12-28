@@ -24,6 +24,7 @@ açıklamasıyla
 açıklandıktan
 açıklanır
 açıklar
+açıklayana
 açıklığı
 açıklığını
 açıktır
@@ -299,6 +300,7 @@ anlaşmada
 anlaşmadaki
 anlaşmadan
 anlaşmalar
+anlaşmalı
 anlaşması
 anlaşmaya
 anlaşmazlıklarında
@@ -422,6 +424,7 @@ aşaması
 aşamasında
 aşan
 aşarsa
+aşarsan
 aşıldığında
 aşırı
 aşısı
@@ -432,6 +435,7 @@ atabilirsin
 atağı
 atak
 atalım
+atama
 atan
 atarken
 ateşli
@@ -682,6 +686,7 @@ başlıyor
 başlıyorum
 başlıyoruz
 baştan
+başvur
 başvurabilir
 başvurabilirsin
 başvurmadan
@@ -942,6 +947,7 @@ bitişik
 bitişini
 bitişten
 bitlis
+bitmeden
 bitmedi
 bitmemiş
 bitmiş
@@ -1129,6 +1135,7 @@ cezayı
 cihaz
 cihazı
 cihazın
+cihazlar
 cinsel
 cinsinden
 cinsiyet
@@ -1144,6 +1151,8 @@ cumhuriyeti
 cümlesi
 cümleyle
 çabuk
+çağır
+çağırmak
 çağrılabilir
 çağrılınca
 çağrılır
@@ -1273,6 +1282,7 @@ cümleyle
 çömelmede
 çöz
 çözelim
+çözmeye
 çözülemezse
 çözüm
 d
@@ -1418,6 +1428,7 @@ değiştirmez
 değme
 değmez
 deklarasyon
+deklare
 dekont
 dekontlar
 dekontları
@@ -1504,6 +1515,7 @@ diğeriyle
 diğerleri
 diğerlerine
 diğerlerini
+diğerlerinin
 dijital
 dik
 dikey
@@ -1546,6 +1558,7 @@ dizisi
 dizlerin
 dizlik
 doğan
+doğanlar
 doğar
 doğmasına
 doğmaz
@@ -1625,6 +1638,7 @@ doldurulmadan
 doldurulmaz
 doldurulur
 doldurur
+dolmadan
 dolmalı
 dolmuş
 dolu
@@ -1659,6 +1673,7 @@ dönemlerinde
 dönenler
 döner
 dönerek
+dönersen
 dönme
 dönsün
 dönük
@@ -1678,6 +1693,7 @@ dört
 dövüş
 dripling
 dur
+duraksamadan
 duran
 durarak
 durdu
@@ -1790,6 +1806,7 @@ ederim
 ederiz
 ederse
 edersem
+edersen
 edildi
 edildiği
 edilebilir
@@ -1895,6 +1912,7 @@ elemeye
 elenirim
 elenmektir
 eleyici
+eli
 elimdeki
 elindeki
 eline
@@ -2117,6 +2135,7 @@ federasyonunun
 federasyonunuz
 federasyonunuzun
 feı
+ferdî
 feshedebilir
 feshedildi
 feshedilen
@@ -2169,6 +2188,7 @@ football
 form
 forma
 formada
+forması
 formasında
 formayı
 formu
@@ -2203,6 +2223,7 @@ gecikti
 geç
 geçebilirsin
 geçemedi
+geçemezsin
 geçen
 geçer
 geçerli
@@ -2287,6 +2308,7 @@ gelmez
 gelmezsen
 genç
 gençler
+gençlerde
 gençlere
 gençleri
 gençlik
@@ -2306,6 +2328,7 @@ gerçekte
 gerçekten
 gereği
 gerekçe
+gerekebilir
 gerekecek
 gereken
 gerekip
@@ -2332,6 +2355,7 @@ getirilir
 getirilmez
 getirilmiştir
 getirir
+getirme
 getirmek
 getirmesinden
 getirmesini
@@ -2567,6 +2591,7 @@ göstermek
 göstermeksizin
 göstermez
 göstermiyoruz
+götürebilir
 gövde
 gövden
 gövdeni
@@ -2651,6 +2676,7 @@ güvenme
 haber
 haberdar
 haberi
+haberleşebilirsin
 hafif
 hafifletelim
 hafta
@@ -2670,6 +2696,7 @@ hakaret
 hakarette
 hakem
 hakeme
+hakemi
 hakemin
 hakemindir
 hakemler
@@ -2681,6 +2708,7 @@ hakkın
 hakkına
 hakkında
 hakkından
+hakkını
 hakkının
 hakkınız
 hakkınızda
@@ -2741,6 +2769,7 @@ hatalı
 hatası
 hatasıdır
 hatay
+hataya
 hatırlat
 hatırlatıldı
 hatırlatılır
@@ -2755,6 +2784,7 @@ havada
 havalı
 havlu
 havuz
+havuzundan
 hayatı
 hayır
 hazır
@@ -2838,6 +2868,8 @@ hiç
 hiçbir
 hiçbiri
 hiçbirini
+hile
+hiledir
 hilesi
 hissetsen
 hit
@@ -2891,6 +2923,7 @@ hükümsüzdür
 ıslak
 ıso
 ısparta
+ısrar
 ısrarlı
 ıstac
 ısu
@@ -2955,6 +2988,7 @@ ii
 iki
 ikiden
 ikili
+ikilide
 ikinci
 ikisi
 ikisine
@@ -3164,6 +3198,7 @@ işaretlensin
 işaretler
 işaretleri
 işaretlerim
+işaretleşebilir
 işaretleyelim
 işaretli
 işaretten
@@ -3272,6 +3307,7 @@ iznin
 iznini
 izniyle
 jant
+jest
 jetonu
 jimnastik
 jpg
@@ -3311,6 +3347,7 @@ kafile
 kahramanmaraş
 kahverengi
 kal
+kalabilirsin
 kalamadı
 kalan
 kalana
@@ -3375,6 +3412,7 @@ kampanyada
 kampanyalarda
 kampanyaya
 kampı
+kampına
 kamu
 kamusal
 kamuya
@@ -3430,6 +3468,7 @@ kapsamında
 kapsamındaki
 kapsar
 kapsayan
+kaptanın
 kaptanına
 kâr
 karabük
@@ -3498,6 +3537,7 @@ kartının
 kartlar
 kartları
 kartlarını
+kartlarıyla
 kartta
 kas
 kasığa
@@ -3524,6 +3564,7 @@ kategoriydi
 kategoriye
 katı
 katılabilir
+katılabiliyor
 katılamaz
 katılan
 katılanlar
@@ -3553,6 +3594,7 @@ kayak
 kayar
 kaybeder
 kaybedersin
+kaybettirmez
 kaybı
 kayda
 kaydedebileceğin
@@ -3741,6 +3783,7 @@ kişisel
 kişiye
 kişiyi
 kişiyse
+kitapçığındadır
 klasik
 klasman
 klasmanda
@@ -4061,6 +4104,7 @@ ligleri
 link
 linkini
 lisans
+lisansa
 lisansı
 lisansın
 lisansında
@@ -4149,6 +4193,7 @@ market
 mart
 marta
 masa
+masada
 masanın
 masasına
 masraf
@@ -4482,6 +4527,7 @@ olunur
 olup
 olur
 olursa
+olursun
 olursunuz
 oluşan
 oluştu
@@ -4588,6 +4634,9 @@ organize
 orta
 ortadan
 ortağa
+ortağımla
+ortağın
+ortağınla
 ortak
 ortaklık
 ortaktan
@@ -4611,6 +4660,7 @@ oturumun
 oturumunuz
 oturuş
 oturuşta
+oynadıysan
 oynaması
 oynamış
 oynanabiliyordu
@@ -4633,6 +4683,7 @@ oyuna
 oyuncu
 oyuncuların
 oyuncunun
+oyuncusuysan
 oyuncuya
 oyunları
 oyunların
@@ -5233,6 +5284,7 @@ seç
 seçebilirsin
 seçeneğiyle
 seçenek
+seçenekleri
 seçer
 seçildi
 seçileceğini
@@ -5432,6 +5484,7 @@ sistematik
 sistemdir
 sisteme
 sistemi
+sistemi'nden
 sistemi'ne
 sistemin
 sistemine
@@ -5821,6 +5874,7 @@ takıldığın
 takılır
 takım
 takıma
+takımda
 takımdan
 takımı
 takımın
@@ -6081,6 +6135,7 @@ tl
 tmk
 tohm
 tokat
+tonu
 top
 topal
 topla
@@ -6200,7 +6255,11 @@ unutma
 unuttum
 unvan
 unvanı
+unvanlar
+usta
 ustalar
+ustalık
+ustası
 ustaya
 usul
 usulünce
@@ -6326,6 +6385,7 @@ uzunluğunda
 üstüne
 üye
 üyeleri
+üyeliği
 üyelik
 üyesi
 üzere
@@ -6479,6 +6539,7 @@ vizeli
 vizesi
 vizesiz
 voleybol
+vp
 vuk
 vurana
 vurduysa
@@ -6540,6 +6601,7 @@ yanlarını
 yanlı
 yanlış
 yanlışı
+yanlışlıkla
 yanlışsa
 yanlıydı
 yap
@@ -6616,6 +6678,7 @@ yaptırımı
 yaptırımla
 yaptırımlar
 yaptırmayan
+yaptırmazsan
 yaptıysan
 yaradı
 yaralı
@@ -6842,6 +6905,7 @@ yeniletin
 yenileyebilir
 yenileyebilirsin
 yenilgi
+yenilir
 yer
 yerde
 yerdeki
@@ -6871,6 +6935,7 @@ yetenekli
 yeter
 yeterince
 yeterli
+yeterlidir
 yeterlilik
 yetersiz
 yetişkin
@@ -6907,6 +6972,7 @@ yılıyla
 yıllar
 yılları
 yılların
+yıllarını
 yıllık
 yine
 yoğun

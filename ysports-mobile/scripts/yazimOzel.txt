@@ -252,3 +252,6 @@ ons
 onstur
 dişlik
 mersin'de
+deklare
+ferdî
+işaretleşebilir

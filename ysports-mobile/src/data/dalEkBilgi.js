@@ -25,6 +25,27 @@ const ATLETIZM = [
     'Evet. 35 yaşını dolduran, vizeli lisansla master yarışlarına katılabilir. Engel ve alet ölçüleri genel kategoriden farklı olabilir. Her yarış master sporculara açık değildir; yarışmanın statüsüne bak.', GT, G2],
 ];
 export const DAL_EK = Object.freeze({
+  // Briç — YSPORTS_EGITIM/FEDERASYONLAR/39_BRIC.md
+  59: [
+    ['br_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      'Lisans 6 yaşından itibaren alınır ve her sezon vize ister. 18 yaş altında veli izni gerekir. 2027 vizesi için sağlık belgesi e-Devlet\'teki Spor Bilgi Sistemi\'nden alınır, sonra il ya da ilçe müdürlüğüne başvurulur. Yalnız masterpoint üyeliği resmî yarışmaya yetmez.', 'tbricfed.org.tr', '2026-12-29'],
+    ['br_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
+      'Genelde kulübünün yazılı izni gerekir; izin yoksa bir sezon beklemen gerekebilir. Bu sezon kulübün adına oynadıysan önce il müdürlüğüne ve federasyona sor. Kulüpten ferdî lisansa dönersen 4 ay dolmadan başka kulübe geçemezsin.', 'tbricfed.org.tr', '2026-12-29'],
+    ['br_telefon', 'Turnuvaya telefon götürebilir miyim?', /\b(telefon(?!la\b)\w*|akilli saat\w*|elektronik\w*|cihaz\w*)\b/,
+      'Telefonun kapalı olmalı ve rakibin göreceği yerde durmalı. Son kurallarda telefon dışındaki elektronik cihazlar yasaktır; akıllı saatini getirme. Açık telefon ceza getirir, ısrar edersen yarışma dışı kalabilirsin.', 'tbricfed.org.tr', '2026-12-29'],
+    ['br_gec', 'Maça geç kalırsam ne olur?', /\b(gec kal\w*|gecik\w*|hukmen\w*)\b/,
+      'Takım maçında ilk 5 dakikada 1 puan (VP), sonraki her 5 dakikada 1 puan daha silinir. 30 dakikayı aşarsan takım hükmen yenilir. İkilide cezayı hakem belirler. Bazı yarışmalarda ceza farklıdır; yarışmanın kurallarına bak.', 'tbricfed.org.tr', '2026-12-29'],
+    ['br_hakem', 'Masada bir hata olursa ne yapmalıyım?', /\b(hakem\w* .*cagir\w*|masa\w* .*(hata|yanlis|sorun)\w*|renk ver\w*|yanlis (kart|deklare)\w*)\b/,
+      'Kendin çözmeye çalışma, hemen hakemi çağır; çağırmak hakkını kaybettirmez. Hakem seçenekleri açıklayana kadar bekle. Yer oyuncusuysan el bitmeden hataya sen dikkat çekme.', 'tbricfed.org.tr', '2026-12-29'],
+    ['br_itiraz', 'Hakem kararına nasıl itiraz edilir?', ITIRAZ,
+      'Hakeme ya da başhakeme yazılı başvurulur ve itiraz bedeli yatırılır. Süre kısadır ve yarışmaya göre değişir; beklemeden başvur, süreyi hakeme sor. İkilide iki ortağın da, takım maçında kaptanın onayı gerekir.', 'tbricfed.org.tr', '2026-12-29'],
+    ['br_hile', 'Ortağımla işaretleşebilir miyim?', /\b(hile\w*|isaretles\w*|isaret\w*|kopya\w*)\b/,
+      'Hayır, bu hiledir. Ortağınla yalnız deklare ve oyun kartlarıyla haberleşebilirsin; jest, ses tonu ya da duraksamadan gelen bilgiyi kullanma. Anlaşmalı hile uzun men cezası getirebilir. Yanlışlıkla bir eli görürsen hemen hakemi çağır.', 'tbricfed.org.tr', '2026-12-29'],
+    ['br_unvan', 'Masterpoint ile hangi unvanlar alınır?', /\b(unvan\w*|usta\w*|masterpoint\w*|mp)\b/,
+      '30 ustalık puanında Kulüp Ustası, 60\'ta Bölge Ustası olursun. Bronz Usta için 120 ustalık puanı ve en az 20 sarı puan gerekir. Yıl sonuna kadar vize yaptırmazsan o yılın puanları silinir. Güncel tablo federasyonun kitapçığındadır.', 'tbricfed.org.tr', '2026-12-29'],
+    ['br_kiyafet', 'Turnuvada ne giyilir?', /\b(kiyafet\w*|ne giy\w*|giyin\w*|giyil\w*|forma\w*)\b/,
+      'Temiz ve düzenli olman yeterlidir; belirli bir kıyafet zorunlu değildir. Lig ve kulüpler şampiyonasında kulüp forması istenebilir. Millî takımda federasyonun verdiği kıyafet giyilir.', 'tbricfed.org.tr', '2026-12-29'],
+  ],
   // Boks — YSPORTS_EGITIM/FEDERASYONLAR/38_BOKS.md
   5: [
     ['bo_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
