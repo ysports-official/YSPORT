@@ -36,7 +36,9 @@ export default function SporcuDetayScreen({ route, navigation }) {
     (async () => {
       setHata(false);
       try {
-        const snap = await getDoc(doc(db, 'sporcular', id));
+        // Sponsor yalnız kartı okuyabilir; kartı henüz oluşmamış sporcuyu diğer roller asıl kayıttan görür.
+        let snap = await getDoc(doc(db, 'sponsorKartlari', id));
+        if (!snap.exists()) snap = await getDoc(doc(db, 'sporcular', id));
         if (!snap.exists() || !sponsoraGorunurMu(snap.data())) { setP(null); return; }
         setP(sponsorProfili(id, snap.data()));
         // Kural: başkası yalnız visibility=='public' videoları okuyabilir; şart sorguda olmalı.

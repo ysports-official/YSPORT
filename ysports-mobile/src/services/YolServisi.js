@@ -3,6 +3,7 @@ import { collection, doc, getDoc, getDocs, limit, orderBy, query, serverTimestam
 import { db } from './FirebaseConfig';
 import { imzaBelgesi } from './imzaBelgeleri';
 import { imzaliMi } from './imzaKurallari';
+import { olcumSayisi } from './puanDurumu';
 import { guncelOlcumler } from './SgdSync';
 import { tekliflerim } from './SponsorlukService';
 import { teklifDurumu } from './sporcuYolu';
@@ -19,7 +20,7 @@ export async function yolumuOku(uid) {
   const user = u.data() || {};
   // Onay ve yaşın kaynağı kişinin hesabıdır; sporcu kartındaki kopya gecikebilir.
   const sporcu = { ...user, ...sp.data(), isMinor: user.isMinor, consentStatus: user.consentStatus };
-  const d = { olcum: Object.keys(guncelOlcumler(perf.docs.map((x) => x.data()))).length, imzali: imzaliMi(user.imzalar?.sporcu, imzaBelgesi('sporcu')), teklif: teklifDurumu(tekl) };
+  const d = { olcum: olcumSayisi(sporcu.sporDali, guncelOlcumler(perf.docs.map((x) => x.data()))), imzali: imzaliMi(user.imzalar?.sporcu, imzaBelgesi('sporcu')), teklif: teklifDurumu(tekl) };
   const e = eski.data();
   if (sp.exists() && (!e || Object.keys(d).some((k) => d[k] !== e[k]))) setDoc(durumRef(uid), { ...d, at: serverTimestamp() }).catch((x) => console.warn('yol:', x.message));
   return { sporcu, ...d };

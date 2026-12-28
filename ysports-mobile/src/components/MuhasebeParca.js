@@ -4,6 +4,7 @@ import { StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-nativ
 import { collection, doc, onSnapshot, serverTimestamp, writeBatch } from 'firebase/firestore';
 import { auth, db } from '../services/FirebaseConfig';
 import { kaydet, kilitDenetle, siradaki } from '../services/muhasebe';
+import { olayKimligi } from '../services/odemeTakip';
 import { renk } from '../theme';
 
 const iki = (n) => String(n).padStart(2, '0');
@@ -60,7 +61,8 @@ export async function paketYaz(yazilar) {
     return e.code === 'permission-denied' ? 'Kaydedilemedi. Yönetici izni yok, belge zaten kayıtlı ya da ay kapalı.' : 'Kaydedilemedi. Bağlantını kontrol edip yeniden dene.';
   } finally { clearTimeout(t); }
 }
-export const olayRef = () => doc(collection(db, 'anlasmaOlaylari'));
+/** Ödeme takibi kaydı: [yol, veri]. Kimlik belgeden gelir, aynı belge iki kez yazılamaz. */
+export const olayYaz = (o, olaylar) => [doc(db, 'anlasmaOlaylari', olayKimligi(o, olaylar)), o];
 export function defterFisi({ defter, kapanislar }, f) {
   kilitDenetle(kapanislar, f.tarih);
   const y = siradaki(defter, f);

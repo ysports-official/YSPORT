@@ -17,6 +17,7 @@ import { getFirestore, doc, getDoc, setDoc, collection, addDoc, getDocs,
   query, where, orderBy, limit, serverTimestamp } from 'firebase/firestore';
 import { getApp } from 'firebase/app';
 import { adayBekliyor } from '../../services/bugunKurallari';
+import { puanlanabilir } from '../../services/puanDurumu';
 import { sgdDogrula, kocPuaniKaydet } from '../../services/SgdSync';
 import { piyasaDegeri, bantMetni } from '../../services/piyasaDegeri';
 import { KIM, dagilim, yol } from '../../services/sporcuYolu';
@@ -125,8 +126,8 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
     setIslem(a.id);
     try {
       const r = await sgdDogrula(a.id, uid);
-      setSporcularim(l => l.map(x => x.id === a.id ? { ...x, sgdScore: r.sgd } : x));
-      Alert.alert('Doğrulandı', r.sgd == null ? (r.uyari || 'Yeterli ölçüm yok.') : `SGD ${r.sgd} yayınlandı.`);
+      setSporcularim(l => l.map(x => x.id === a.id ? { ...x, sgdScore: r.sgd, sgdDogrulayan: r.girilenSayisi ? uid : null } : x));
+      Alert.alert(r.girilenSayisi && (r.sgd != null || !puanlanabilir(a.sporDali)) ? 'Doğrulandı' : 'Doğrulanamadı', r.sgd == null ? (!r.girilenSayisi ? 'Sporcunun girdiği ölçüm yok.' : !puanlanabilir(a.sporDali) ? 'Sonuçları doğrulandı. Bu dalda genel puan hesaplanmaz.' : r.uyari || 'Yeterli ölçüm yok.') : `SGD ${r.sgd} yayınlandı.`);
     } catch (e) { Alert.alert('Hata', 'Doğrulama yapılamadı: ' + e.message); }
     finally { setIslem(''); }
   };

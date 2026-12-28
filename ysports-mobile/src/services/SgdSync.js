@@ -28,7 +28,8 @@ export async function sgdKaydet(uid, sonuc, dogrulayanUid) {
     sgdTestSayisi: sonuc?.testSayisi ?? 0,
     sgdBant: sonuc?.bant ?? null,
     sgdGuncelleme: serverTimestamp(),
-    sgdDogrulayan: dogrulayanUid || null,
+    // Girilmiş ölçüm yoksa doğrulanan bir şey de yok.
+    sgdDogrulayan: sonuc?.girilenSayisi ? dogrulayanUid || null : null,
   }, { merge: true });
 }
 

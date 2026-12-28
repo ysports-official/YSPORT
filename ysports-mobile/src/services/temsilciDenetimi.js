@@ -3,6 +3,8 @@
  * Temsilci panelini açınca kendiliğinden çalışır; yöneticiye yalnız SAYI gider (kocOzet.denetim), sporcu adı gitmez.
  * Temsilci işçi değildir (sözleşme m.1.2): denetçi ceza ya da puan vermez; bulur, doğrusunu gösterir.
  */
+import { puanBekliyor } from './puanDurumu.js';
+
 const GUN = 864e5, DK = 6e4;
 const ms = (t) => (t?.toMillis ? t.toMillis() : typeof t === 'number' ? t : typeof t === 'string' ? Date.parse(t) || 0 : 0);
 const adi = (s) => s.fullName || [s.ad, s.soyad].filter(Boolean).join(' ') || 'İsimsiz';
@@ -14,7 +16,7 @@ export const KURALLAR = Object.freeze({
   HIZLI_KARAR: ['uyari', 'Kısa sürede çok sayıda aday onaylanmış', 'Her aday için kulüple konuştuğundan emin ol. Emin olmadığını yeniden sor.'],
   AYNI_PUAN: ['uyari', 'Arka arkaya çok sporcuya aynı yıldız verilmiş', 'Yıldızı yalnız izlediğin sporcuya ver. İzlemediklerini sahada gör, puanı düzelt.'],
   VELI_GECIKTI: ['uyari', 'Veli onayı bir haftadan uzun süredir bekliyor', 'Kulübüyle birlikte veliye ulaş. Onayı veli kendi telefonundan verir.'],
-  PUAN_GECIKTI: ['uyari', 'İki haftadır kayıtlı sporcunun puanı yok', 'Bir antrenmanda ölçümünü yaptır, sonra doğrula.'],
+  PUAN_GECIKTI: ['uyari', 'İki haftadır kayıtlı sporcunun ölçümü doğrulanmadı', 'Bir antrenmanda ölçümünü yaptır, sonra doğrula.'],
   OLCUM_ESKI: ['uyari', 'Ölçümü iki aydan eski', 'Yeniden ölçüm için sporcuya hedef gönder.'],
   KART_EKSIK: ['uyari', 'Sporcunun dalı yazılı değil', 'Kartını tamamlaması için hedef gönder. Dalı yoksa sponsorla eşleşemez.'],
 });
@@ -36,7 +38,7 @@ export function temsilciDenetle({ sporcular = [], adaylar = [], uid, simdi = Dat
     if (puan && s.sgdDogrulayan === uid && !(s.sgdTestSayisi >= EN_AZ_OLCUM)) ekle('OLCUMSUZ_ONAY', ad, s.id);
     if (onaysiz) { if (gecti(s.createdAt, 7)) ekle('VELI_GECIKTI', ad, s.id); continue; }   // onaysız çocuktan ölçüm istenmez
     if (!s.sporDali) ekle('KART_EKSIK', ad, s.id);
-    if (!puan && gecti(s.createdAt, 14)) ekle('PUAN_GECIKTI', ad, s.id);
+    if (puanBekliyor(s) && gecti(s.createdAt, 14)) ekle('PUAN_GECIKTI', ad, s.id);
     if (puan && gecti(s.sgdGuncelleme, 60)) ekle('OLCUM_ESKI', ad, s.id);
   }
   // Son 30 günün işi denetlenir; eski bir gün sonsuza kadar uyarı olarak kalmasın.
@@ -67,6 +69,8 @@ export const VAKALAR = [
   { ad: 'veli bekliyor, ölçüm istenmez', sporcular: [S({ isMinor: true, consentStatus: 'pending', sgdScore: null, createdAt: once(20) })], beklenen: ['VELI_GECIKTI'] },
   { ad: 'yaşı bilinmeyen çocuk sayılır', sporcular: [S({ isMinor: undefined })], beklenen: ['VELI_GECIKTI'] },
   { ad: 'puansız on beş gün', sporcular: [S({ sgdScore: null, createdAt: once(15) })], beklenen: ['PUAN_GECIKTI'] },
+  { ad: 'puan çıkmayan dal, ölçüm doğrulanmış', sporcular: [S({ sporDali: 'Okçuluk', sgdScore: null, sgdTestSayisi: 0 })], beklenen: [] },
+  { ad: 'puan çıkmayan dal, doğrulanmamış', sporcular: [S({ sporDali: 'Okçuluk', sgdScore: null, sgdDogrulayan: null })], beklenen: ['PUAN_GECIKTI'] },
   { ad: 'yeni kayıt', sporcular: [S({ sgdScore: null, createdAt: once(3) })], beklenen: [] },
   { ad: 'eski ölçüm', sporcular: [S({ sgdGuncelleme: once(61) })], beklenen: ['OLCUM_ESKI'] },
   { ad: 'dalı yok', sporcular: [S({ sporDali: '' })], beklenen: ['KART_EKSIK'] },

@@ -5,6 +5,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import { collection, doc, getDoc, getDocs, limit, query, where } from 'firebase/firestore';
 import { db } from '../services/FirebaseConfig';
 import { rolBelgeleri } from '../services/imzaBelgeleri';
+import { puanBekliyor } from '../services/puanDurumu';
 import { bugunIsleri, adayBekliyor, veliBekliyor, GUNLER } from '../services/bugunKurallari';
 import { haftaBasi } from '../services/kocAjani';
 import { bugun } from './MuhasebeParca';
@@ -30,7 +31,7 @@ async function oku(role, uid) {
   } else if (kurum.onayli === true && kurum.il) {
     [v.bekleyen, v.puansiz, v.yeniHafta] = await Promise.all([
       say(query(collection(db, 'pendingAthletes'), where('il', '==', kurum.il), limit(300)), adayBekliyor),
-      say(query(sporcular, where('sehir', '==', kurum.il), limit(100)), (s) => typeof s.sgdScore !== 'number'),
+      say(query(sporcular, where('sehir', '==', kurum.il), limit(100)), puanBekliyor),
       getDoc(doc(db, 'kocOzet', uid)).then((s) => s.data()?.hafta !== haftaBasi(bugun())).catch(() => false),
     ]);
   }

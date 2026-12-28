@@ -3,6 +3,8 @@
  * Sporcu, kulüp, federasyon, il temsilcisi ve yönetici AYNI adımları görür; her adımda sıradaki işi kimin yapacağı yazar.
  * Tutar ve pay oranı burada geçmez. 18 yaş altında sponsorluk adımları kapalıdır (Medeni K. m.345, avukat sorusu a11).
  */
+import { puanBekliyor, puanlanabilir } from './puanDurumu.js';
+
 export const GEREKEN_OLCUM = 4;
 export const KIM = Object.freeze({ sporcu: 'Sporcu', veli: 'Veli', temsilci: 'İl temsilcisi', kulup: 'Kulüp', platform: 'Y SPORTS' });
 
@@ -19,6 +21,11 @@ export const ADIMLAR = Object.freeze({
   odeme: { ad: 'Ödeme', kim: 'platform', sen: 'Teklifi kabul ettin. Y SPORTS ödemenin bankaya gelip gelmediğini izliyor; gelince burada görürsün.', kurum: 'Y SPORTS ödemeyi izliyor. Gelince bu adım tamamlanır.', ekran: 'Destek', dugme: 'Soru sor' },
   sonra: { ad: 'Sponsorluk sürüyor', kim: 'sporcu', sen: 'Sponsora verdiğin sözleri yerine getir, ölçümünü iki ayda bir yenile. Bu, sonraki sponsorluğa da hazırlar.', kurum: 'Sporcunun sponsora verdiği sözleri ve ölçümünü takip et.', ekran: 'PerformansGiris', dugme: 'Ölçümümü yenile' },
 });
+/** Genel puan çıkmayan dallar (okçuluk, satranç gibi): puan yerine dalın sonucu ve temsilcinin doğrulaması beklenir. */
+const PUANSIZ_DAL = {
+  olcum: { sen: 'Dalının sonuçlarını gir. Bu dalda genel puan hesaplanmaz.', kurum: 'Dalının sonuçlarını girmesini sağla. Bu dalda genel puan hesaplanmaz.' },
+  dogrulama: { ad: 'Sonuçların doğrulanması', sen: 'İl temsilcin sonuçlarına bakıp doğrulayacak.', kurum: 'İl temsilcisi sonuçlara bakıp doğrular.' },
+};
 const SPONSORLUK = ['sozlesme', 'sponsor', 'teklif', 'odeme', 'sonra'];
 export const YAS_NOTU = '18 yaşından küçüklerde sponsorluk adımları şimdilik kapalı. Bu sürede ölçüm ve gelişim devam eder.';
 const GELISIM = { sen: 'Bugünkü adımların tamam. Ölçümünü iki ayda bir yenile, kulübünün verdiği çalışmaları işaretle.', kurum: 'Adımları tamam. Ölçümünü iki ayda bir yeniletin.', ekran: 'PerformansGiris', dugme: 'Ölçümümü yenile', kim: 'sporcu', ad: 'Gelişimini sürdür' };
@@ -36,16 +43,17 @@ export function teklifDurumu(teklifler = []) {
  * durum: bitti · simdi (sıradaki tek adım) · sonra · kapali · bilinmiyor
  */
 export function yol({ sporcu = {}, olcum = null, imzali = null, teklif = null } = {}) {
-  const yetiskin = sporcu.isMinor === false, puan = typeof sporcu.sgdScore === 'number', T = ['yok', 'geldi', 'kabul', 'odendi'].indexOf(teklif);
+  const yetiskin = sporcu.isMinor === false, puanli = puanlanabilir(sporcu.sporDali), puan = !puanBekliyor(sporcu), T = ['yok', 'geldi', 'kabul', 'odendi'].indexOf(teklif);
   const bitti = {
     kayit: true, veli: yetiskin || sporcu.consentStatus === 'approved', kart: !!(sporcu.sporDali && (sporcu.sehir || sporcu.il)),
-    olcum: puan || (olcum ?? 0) >= GEREKEN_OLCUM, dogrulama: puan,
+    olcum: puan || (olcum ?? 0) >= (puanli ? GEREKEN_OLCUM : 1), dogrulama: puan,
     sozlesme: imzali, sponsor: T >= 1, teklif: T >= 2, odeme: T >= 3, sonra: false,
   };
   // Cevap bekleyen teklif ve gelmesi beklenen ödeme her şeyin önüne geçer; eksik ölçümün arkasında kalmasın.
   const once = yetiskin && ['', 'teklif', 'odeme'][T];
   let bulundu = false;
-  const adimlar = Object.entries(ADIMLAR).map(([kod, a]) => {
+  const adimlar = Object.entries(ADIMLAR).map(([kod, ham]) => {
+    const a = puanli ? ham : { ...ham, ...PUANSIZ_DAL[kod] };
     if (!yetiskin && SPONSORLUK.includes(kod)) return { kod, ...a, durum: 'kapali' };
     if (bitti[kod] === true) return { kod, ...a, durum: 'bitti' };
     // Kurum, sporcunun imzasını göremez: bilinmeyen adım yolu tıkamaz, "bitti" de denmez.
