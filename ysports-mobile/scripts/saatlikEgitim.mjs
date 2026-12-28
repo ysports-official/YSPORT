@@ -8,6 +8,8 @@
  */
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync, appendFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { createHash } from 'node:crypto';
+import { inflateSync } from 'node:zlib';
 import { ROLLER, bilgiListesi, cevapla, sade, sinav } from '../src/services/cevapAjani.js';
 import { KONULAR, dalCevapla } from '../src/services/dalAjani.js';
 import { SPORTS_CATALOG } from '../src/data/sportsCatalog.js';
@@ -54,14 +56,24 @@ try {
 
 const kalan = [...sinavlar().filter((s) => s.yanlis.length).map((s) => s.ad), ...(sinav().some((x) => x.gelen !== x.beklenen) ? ['Cevap ajanları'] : [])];
 
-// Mevzuat: sunucu "son değişme" tarihi veriyorsa ona, vermiyorsa (iki yönetmelik) belgenin boyuna bakılır. ponytail: küçük değişiklik boydan anlaşılmaz.
+// Mevzuat: sunucu "son değişme" tarihi veriyorsa ona, vermiyorsa (iki yönetmelik) PDF'in içindeki metne bakılır.
+// Dosyanın kendisi karşılaştırılmaz: site aynı metni her seferinde başka boyda üretiyor.
+function pdfMetinIzi(b) {
+  const s = b.toString('latin1'), h = createHash('sha256'); let n = 0;
+  for (const m of s.matchAll(/<<([^]*?)>>\s*stream\r?\n/g)) {
+    const i = m.index + m[0].length;
+    try { const d = inflateSync(b.subarray(i, s.indexOf('endstream', i))); if (/\bBT\b/.test(d.toString('latin1'))) { h.update(d); n++; } } catch { /* metin değil */ }
+  }
+  if (!n) throw new Error('metin yok');
+  return 'metin:' + h.digest('hex').slice(0, 16);
+}
 const eski = oku('mevzuat.json', {}), yeni = { ...eski }, degisen = [], okunamayan = [];
 await Promise.all(Object.keys(KANUNLAR).map(async (k) => {
   try {
     let r = await fetch(kanunAdresi(k), { method: 'HEAD', signal: AbortSignal.timeout(30000) }), iz = r.headers.get('last-modified');
-    if (!r.ok || !iz) { r = await fetch(kanunAdresi(k), { signal: AbortSignal.timeout(30000) }); const b = Buffer.from(await r.arrayBuffer()); if (!r.ok || b.subarray(0, 4).toString() !== '%PDF') throw 0; iz = r.headers.get('last-modified') || b.length; }
+    if (!r.ok || !iz) { r = await fetch(kanunAdresi(k), { signal: AbortSignal.timeout(30000) }); const b = Buffer.from(await r.arrayBuffer()); if (!r.ok || b.subarray(0, 4).toString() !== '%PDF') throw 0; iz = r.headers.get('last-modified') || pdfMetinIzi(b); }
     const e = eski[k];
-    if (e !== undefined && (typeof iz === 'number' && typeof e === 'number' ? Math.abs(iz - e) > 200 : iz !== e)) { degisen.push(KANUNLAR[k].ad); ekle({ ajan: 'hukuk', konu: k, soru: `${KANUNLAR[k].ad} değişti (${iz}), maddeleri yeniden oku`, beklenen: kanunAdresi(k), gelen: String(e), tur: 'mevzuat' }); }
+    if (typeof e === 'string' && iz !== e) { degisen.push(KANUNLAR[k].ad); ekle({ ajan: 'hukuk', konu: k, soru: `${KANUNLAR[k].ad} değişti (${iz}), maddeleri yeniden oku`, beklenen: kanunAdresi(k), gelen: String(e), tur: 'mevzuat' }); }
     yeni[k] = iz;
   } catch { okunamayan.push(KANUNLAR[k].ad); }
 }));
