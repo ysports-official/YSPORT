@@ -233,3 +233,5 @@ Kru
 mongkon
 yud
 yaek
+gong
+kavallık
