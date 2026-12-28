@@ -235,3 +235,4 @@ yud
 yaek
 gong
 kavallık
+master

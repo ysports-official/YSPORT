@@ -5,7 +5,32 @@
  */
 const MT = 'muaythai.gov.tr', G = '2026-12-28';
 const SEMINER = 'muaythai.gov.tr (seminer videoları, 2021)', G2 = '2026-12-29';   // otomatik altyazıdan; yalnız açıkça anlaşılan
+const TAF = 'taf.org.tr', GT = 'Atletizm Federasyonu talimatları (Spor Hizmetleri Genel Müdürlüğü)';
+/** Atletizm, yürüyüş ve kros aynı federasyona bağlıdır. Ayrıntı ve denetim: YSPORTS_EGITIM/FEDERASYONLAR/29_ATLETIZM.md */
+const ATLETIZM = [
+  ['at_lisans', 'Lisans ve vize için ne gerekir?', /\b(lisans\w* .*(belge|evrak|kac yas|yenile|gerek|iste)\w*|vize\w*)\b/,
+    'Gençlik ve spor il ya da ilçe müdürlüğüne başvurulur. Sağlık raporu ve fotoğraf, kulüp lisansında kulüp belgesi, 18 yaş altında veli izni istenir. Lisans 7 yaşından itibaren verilir. Her sezon vize gerekir; sezon 1 Kasım-31 Ekim arasıdır. Vizesiz yarışamazsın, son güne bırakma.', GT, G2],
+  ['at_transfer', 'Kulübümü nasıl değiştiririm?', /\b(transfer\w*|kulu(p|b)\w* .*(degis|ayril|gec|birak)\w*|muvafakat\w*|ilisiksiz\w*)\b/,
+    'Kulübün onay verirse ve bu sezon onun adına yarışmadıysan geçebilirsin; millî yarışmalar gibi bazı yarışlar sayılmaz. Sözleşme, 18 yaş altında veli izni gerekir. Sezonda en çok iki transfer yapılır. Onay yoksa bekleme süresi ve yaş sınırı vardır; il değiştirmek gibi istisnalar da var. Durumunu il müdürlüğüne sor.', GT, G2],
+  ['at_itiraz', 'Sonuca nasıl itiraz ederim?', /\b(itiraz\w*|juri\w*|hakem\w* .*(yanlis|hata|haksiz)\w*)\b/,
+    'Sonuç açıklandıktan sonra en geç 30 dakika içinde ilgili başhakeme itiraz edilir. Karar değişmezse jüriye ücretli yazılı başvuru yapılır. Yaş kategorisi itirazı yarıştan önce teknik delegeye yapılır. Ayrıntı yarışmanın statüsünde yazar.', GT, G2],
+  ['at_takvim', '2027 takviminde neler var?', /\b(takvim\w*|(sampiyona|yaris|musabaka|lig)\w* .*ne zaman|hangi tarih\w*|tarihleri\w*|2027 .*(yaris|sampiyona)\w*)\b/,
+    '2027 taslak takviminde Türkiye şampiyonaları: yürüyüş 18 Nisan, U20 5-6 Haziran, U18 11-13 Haziran, büyükler 31 Temmuz-1 Ağustos, kros 13 Kasım. Tarihler değişebilir; federasyonun sitesinden bak.', TAF, G2],
+  ['at_master', '35 yaş üstü yarışabilir mi?', /\b(master\w*|veteran\w*|(3[5-9]|[4-9]\d) yas\w*)\b/,
+    'Evet. 35 yaşını dolduran, vizeli lisansla master yarışlarına katılabilir. Engel ve alet ölçüleri genel kategoriden farklı olabilir. Her yarış master sporculara açık değildir; yarışmanın statüsüne bak.', GT, G2],
+];
 export const DAL_EK = Object.freeze({
+  31: [...ATLETIZM,
+    ['at_alet', 'U18 ve U20\'de gülle kaç kilogram?', /\b(gulle\w*|(alet|cirit|disk|cekic)\w* .*(agirli|kac|gram)\w*)\b/,
+      '2026 kulüpler yarışmalarında gülle U18\'de kızlar için 3, erkekler için 5 kilogramdı. U20\'de kızlar için 4, erkekler için 6 kilogramdı. Öteki aletler ve yeni sezon için yarışmanın statüsüne bak.', TAF, G2],
+    ['at_yol', 'Halk koşusuna ya da maratona yaşım tutar mı?', /\b(maraton\w*|halk kosu\w*|yol (kosu|yaris)\w*|patika\w*|ultra\w*)\b/,
+      '16 yaşından küçükler ve yıldızlar kategorisi, 10 kilometre ve daha uzun özel yarışlara katılamaz. Maratondan uzun yarışlar 18 yaş ve üstü içindir. Yarışın izinli olduğundan emin ol ve kurallarını oku.', GT, G2]],
+  51: [...ATLETIZM,
+    ['at_yuruyus', 'Yaşıma göre kaç kilometre yürürüm?', /\b(mesafe\w*|kac (kilometre|km|metre)\w*|ne kadar yuru\w*)\b/,
+      '2026 Türkiye şampiyonasında U16 için 3, U18 ve U20 için 5, büyükler için 10 kilometre ve yarı maraton vardı. 2027 için yarışmanın statüsüne bak.', TAF, G2]],
+  52: [...ATLETIZM,
+    ['at_kros', 'Kros yarışında kaç kilometre koşarım?', /\b(mesafe\w*|kac (kilometre|km|metre)\w*|ne kadar kos\w*)\b/,
+      '2027 kulüpler kros liginde kızlar ve erkekler aynı mesafeyi koşar: U18 3, U20 4,5, büyükler 7,5 kilometre. Başka kros yarışlarında mesafe değişebilir; yarışmanın statüsüne bak.', TAF, G2]],
   70: [
     ['mt_vurus', 'Yaşıma göre hangi vuruşlar yasak?', /(kafaya|basa|yuze) .*(vur|diz|dirsek|yumruk|tekme|yasak|serbest)|yas\w* .*(vurus|dirsek|diz|tekme)\w* .*(yasak|serbest)|vurus\w* .*yasak\w*/,
       'Uluslararası kurallarda (2021) 16-17 yaşta kafaya diz ve dirsek, 14-15 yaşta kafaya her vuruş yasak. Büyüklerde böyle bir kısıt yok. Türkiye\'deki belgeler küçük yaşlarda birbirinden farklı yazıyor; okul maçı ile federasyon şampiyonası da farklı olabilir. Maçtan önce o yarışmanın talimatını antrenörünle oku.', MT, G],

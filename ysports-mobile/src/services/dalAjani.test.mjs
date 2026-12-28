@@ -26,6 +26,15 @@ for (const [soru, bek] of [
 ]) { const c = dalCevapla(70, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, soru); }
 for (const x of ['nakavttan sonra ne zaman dönerim', 'nakavt oldum ne kadar dinlenmeliyim', 'bayıldım']) assert.equal(dalCevapla(70, x).tur, 'saglik', x);
 assert.notEqual(dalCevapla(14, 'raunt kaç dakika').id, 'mt_raunt');   // başka dala sızmaz
+// Atletizm, yürüyüş ve kros (aynı federasyon)
+for (const [id, soru, bek] of [
+  [31, 'lisans için hangi belgeler gerekir', 'at_lisans'], [51, 'vizemi ne zaman yaptırmalıyım', 'at_lisans'], [31, 'lisans nasıl çıkarılır', 'fed'], [52, 'kulübümden nasıl ayrılırım', 'at_transfer'], [31, 'sonuca itiraz edebilir miyim', 'at_itiraz'],
+  [31, 'türkiye şampiyonası ne zaman', 'at_takvim'], [51, '2027 yarışma takvimi', 'at_takvim'], [31, '40 yaşındayım yarışabilir miyim', 'at_master'], [31, 'gülle kaç kilo', 'at_alet'], [31, 'cirit kaç gram', 'at_alet'],
+  [31, 'maratona katılabilir miyim', 'at_yol'], [51, 'kaç kilometre yürürüm', 'at_yuruyus'], [52, 'kros mesafeleri', 'at_kros'], [52, 'kaç metre koşacağım', 'at_kros'], [31, '2012 doğumluyum hangi gruptayım', 'yas'],
+  [31, 'gülle atmak için kaç kilo olmalıyım', 'saglik'], [31, 'gülle atıyorum kaç kilo vermeliyim', 'saglik'], [31, 'gülle atıcısı kaç kiloda olmalı', 'saglik'], [31, 'kaç kilo olmalıyım', 'saglik'], [14, 'gülle kaç kilo', 'saglik'],
+  [31, 'transfer olursam ne kadar para alırım', 'yonetici'], [31, 'hakem bana hakaret etti', 'acil'],
+]) { const c = dalCevapla(id, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `${id} ${soru}`); }
+for (const id of [31, 51, 52]) assert.match(dalCevapla(id, 'yaş grupları neler').metin, /2027/);
 assert.match(dalCevapla(70, 'yaş grupları neler').metin, /U24/);
 assert.equal(dalCevapla(70, 'yaş grupları neler').tarih, '2026-12-28');
 console.log(`${l.length} dal × ${DAL_SINAVI.length + KONULAR.length * 4 + 1} soru ve denetim geçti; belgeli ${l.filter((x) => x.belge).length} dal`);

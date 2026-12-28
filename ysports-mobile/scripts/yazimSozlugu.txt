@@ -20,6 +20,7 @@ açıkça
 açıklama
 açıklamasına
 açıklamasıyla
+açıklandıktan
 açıklanır
 açıklar
 açıklığı
@@ -195,6 +196,7 @@ alçak
 aldı
 aldığı
 alet
+aletler
 aleyhe
 aleyhine
 aleyhinize
@@ -611,6 +613,7 @@ başarılarını
 başarılı
 başarısı
 başarısız
+başhakeme
 başı
 başın
 başına
@@ -1312,6 +1315,7 @@ değişiyor
 değişmeden
 değişmeyen
 değişmezlik
+değişmezse
 değişmiş
 değişti
 değiştiğinde
@@ -1338,6 +1342,7 @@ dekontlar
 dekontları
 dekonttaki
 dekontu
+delegeye
 delil
 demek
 demektir
@@ -1521,6 +1526,7 @@ dolaylı
 doldu
 dolduğunda
 doldur
+dolduran
 doldurdu
 doldurduğunda
 doldurmamış
@@ -1835,6 +1841,7 @@ erişimini
 erişme
 eriştiği
 erkek
+erkekler
 erken
 ermesinden
 erzincan
@@ -2074,6 +2081,7 @@ gecikmede
 gecikmeksizin
 gecikti
 geç
+geçebilirsin
 geçemedi
 geçen
 geçer
@@ -2445,6 +2453,7 @@ gücünü
 güç
 güçlendir
 güçlü
+gülle
 gümüş
 gümüşhane
 gün
@@ -2974,6 +2983,7 @@ istismara
 istismarı
 istisna
 istisnadır
+istisnalar
 istisnaları
 istisnasıdır
 istiyor
@@ -3070,6 +3080,7 @@ izinlerimi
 izinlerin
 izinlerinden
 izinlerini
+izinli
 izinsiz
 izle
 izlediğin
@@ -3098,6 +3109,7 @@ jetonu
 jimnastik
 jpg
 judo
+jüriye
 kabul
 kaç
 kaçan
@@ -3323,13 +3335,17 @@ kat
 kata
 kategori
 kategoride
+kategoriden
 kategorileri
 kategorilerini
 kategorini
+kategorisi
 kategorisinde
 kategorisine
 kategoriye
 katı
+katılabilir
+katılamaz
 katılanlar
 katılanlardan
 katıldığı
@@ -3493,10 +3509,14 @@ kıyaslanmaz
 kız
 kızak
 kızdır
+kızlar
 kilis
 kilit
 kilitlemek
 kilo
+kilogram
+kilogramdı
+kilometre
 kilon
 kim
 kime
@@ -3622,6 +3642,8 @@ korunması
 korunur
 koruyucu
 koş
+koşar
+koşarım
 koşu
 koşul
 koşulları
@@ -3633,6 +3655,7 @@ koşulu
 koşuluna
 koşunun
 koşusu
+koşusuna
 koşusunu
 koşusuyla
 kotası
@@ -3827,8 +3850,10 @@ link
 linkini
 lisans
 lisansı
+lisansında
 lisansını
 lisansının
+lisansla
 lisanslı
 lisanslılar
 lisanssız
@@ -3894,6 +3919,8 @@ manevra
 manevrası
 manisa
 maraton
+maratona
+maratondan
 mardin
 marka
 markalar
@@ -4000,6 +4027,7 @@ mikrofonla
 mikrofonuyla
 miktarı
 milli
+millî
 mini
 minik
 minikler
@@ -4421,6 +4449,7 @@ oyunu
 ölçüleceği
 ölçülemedi
 ölçülemez
+ölçüleri
 ölçülmesine
 ölçülmez
 ölçülür
@@ -5010,7 +5039,9 @@ seyahat
 sezon
 sezona
 sezonda
+sezonu
 sezonun
+sezonunda
 sezonunundur
 sgd
 sgk
@@ -5325,6 +5356,7 @@ standart
 stant
 statü
 statüsü
+statüsünde
 statüsüne
 stil
 stili
@@ -5522,6 +5554,7 @@ talimatı
 talimatına
 talimatında
 talimatını
+talimatları
 talimatta
 tam
 tamam
@@ -5913,6 +5946,7 @@ uzunluğunda
 ücrete
 ücreti
 ücretinde
+ücretli
 ücretsiz
 ücretsizdir
 üç
@@ -6059,6 +6093,7 @@ verinin
 veriniz
 verir
 veririm
+verirse
 verisi
 verisini
 veriyi
@@ -6104,6 +6139,7 @@ virgülle
 virgülü
 vize
 vizeli
+vizesiz
 voleybol
 vuk
 vurana
@@ -6254,17 +6290,28 @@ yarın
 yarısı
 yarısından
 yarış
+yarışabilir
+yarışamazsın
+yarışın
+yarışında
 yarışını
 yarışırım
+yarışlar
+yarışlara
 yarışlarda
 yarışları
+yarışlarına
+yarışlarında
 yarışlarını
 yarışma
 yarışmada
+yarışmadıysan
 yarışmalar
 yarışmalardan
 yarışmaları
+yarışmalarında
 yarışmanın
+yarıştan
 yas
 yasağı
 yasağın
@@ -6280,6 +6327,7 @@ yaş
 yaşa
 yaşar
 yaşı
+yaşım
 yaşıma
 yaşın
 yaşına
@@ -6601,6 +6649,7 @@ yürürken
 yürürlük
 yürürlükte
 yürürlükteki
+yürürüm
 yürütemez
 yürüten
 yürütmek
