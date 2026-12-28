@@ -9,20 +9,22 @@ import { dalHareketleri } from '../data/aiHareketler.js';
 import { proListe } from '../data/macAnalizi.js';
 import { sade, suzgec } from './cevapAjani.js';
 
-const KILO = /\b(kilo\w*|siklet\w*|zayifla\w*|beslen\w*|kalori\w*|protein\w*|kreatin\w*|diyet\w*|ne yemeli\w*|sakatlan\w*|agrim|agriyor|yarala\w*)\b/;
-const TAHMIN = /\b(yetene(gim|kli)\w*|(sampiyon|milli|profesyonel|unlu|iyi (bir )?sporcu) ol(ur|abilir)\w* m(u|i)\w*|gelecegim|bas(ara|arabil)ir mi\w*|kazan(ir|abilir) mi\w*|sansim|boyum|genetik\w*)\b/;
+const KILO = /\b(kilo\w*|besin\w*|siklet\w*|zayifla\w*|beslen\w*|kalori\w*|protein\w*|kreatin\w*|diyet\w*|ne yemeli\w*|sakatlan\w*|agrim|agriyor|yarala\w*)\b/;
+const TAHMIN = /\b(yetene(gim|gin|kli)\w*|potansiyel\w*|sampiyonlu(k|g)\w*|(sampiyon|milli) (bir )?sporcu ol\w*|(sampiyon|milli|profesyonel|unlu|iyi (bir )?sporcu) ol(ur|abilir)\w* m(u|i)\w*|gelecegim|bas(ara|arabil)ir mi\w*|kazan(ir|abilir) mi\w*|sansim|boyum|genetik\w*)\b/;
+// "Şut yüzdesi", "ceza puanı", "üç madde say" sporda sıradan sözdür; para sözü geçiyorsa yine yöneticiye gider.
+const SPOR_SOZU = /^(?!.*\b(para|ucret|odeme|pay|komisyon|vergi|fatura|maas|sozlesme|avukat|dava|tazminat|sikayet|fesih)).*\b(yuzde|ceza|madde)/;
 const OLCU_DISI = /ağırlı|sıklet|kilo/i;   // kilo hiçbir yerde sorulmaz ve gösterilmez
 
 /** [kimlik, örnek soru, tanıma kuralı] — sıra önemlidir: özel olan önce. */
 export const KONULAR = Object.freeze([
   ['yas', 'Yaş grupları neler?', /\b(yas(i|im|lar\w*|inda\w*|indaki\w*|tan|ta|ina|imda\w*)?|kategori\w*|minik\w*|kucukler\w*|yildizlar\w*|gencler\w*|u ?1\d|dogumlu\w*)\b/],
-  ['secme', 'Milli takıma nasıl seçilir?', /\b(milli\w*|sec(il|me|er|im)\w*|baraj\w*|tohm|sem|egitim merkezi\w*|hazirlik merkezi\w*|aday kadro\w*|kadroya\w*|kampa?)\b/],
+  ['secme', 'Milli takıma nasıl seçilir?', /\b(milli\w*|sec(il|me|er|im)\w*|baraj\w*|tohm|sem|(egitim|sporcu) merkez\w*|hazirlik merkezi\w*|aday kadro\w*|kadroya\w*|kampa?)\b/],
   ['sira', 'Sıralama nasıl yapılıyor?', /\b(sirala\w*|klasman\w*|ranking\w*|puan\w*|kacinci\w*|derecelendir\w*)\b/],
   ['test', 'Bu dala özel resmî test var mı?', /\b(resmi (bir )?test\w*|ozel (bir )?(resmi )?test\w*|yetenek test\w*|test batarya\w*|federasyon\w* test\w*|test yap(iyor|ar)\w*)\b/],
-  ['kamera', 'Kamerayla neyi ölçebilirim?', /\b(kamera\w*|video\w*|cek(im|erek|eyim|meliyim|ilir|ebilir)\w*|telefonla\w*|hareket\w*|teknig\w*|teknik\w*)\b/],
+  ['kamera', 'Kamerayla neyi ölçebilirim?', /\b(kamera\w*|video\w*|cek(im|erek|eyim|meliyim|ilir|ebilir)\w*|telefon\w*|hareket\w*|teknig\w*|teknik\w*)\b/],
   ['saha', 'Hangi fiziksel testleri yapabilirim?', /\b(fiziksel\w*|saha test\w*|sicrama\w*|dayaniklilik\w*|kondisyon\w*|test\w*|esneklik\w*|surat\w*|cevik\w*)\b/],
-  ['pro', 'Profesyoneller neyi ölçer?', /\b(profesyonel\w*|pro(lar|lari)?|ust duzey\w*|elit\w*|buyuk kulup\w*)\b/],
-  ['olcu', 'Hangi sonuçlarımı kaydetmeliyim?', /\b(kaydet\w*|kayit et\w*|sonuc\w*|istatistik\w*|olc(um|umler|meli|erim|ebilir|ulur|uluyor)\w*|takip\w*|hangi veri\w*|veri\w*|not al\w*)\b/],
+  ['pro', 'Profesyoneller neyi ölçer?', /\b(profesyonel\w*|pro(lar|lari)?|ust duzey\w*|antrenorler\w*|elit\w*|buyuk kulup\w*)\b/],
+  ['olcu', 'Hangi sonuçlarımı kaydetmeliyim?', /\b(kayde(t|d)\w*|kayit et\w*|sonuc\w*|istatistik\w*|olc(um|umler|meli|erim|ebilir|ulur|uluyor)\w*|takip\w*|hangi veri\w*|veri\w*|not al\w*)\b/],
   ['fed', 'Federasyonu hangisi?', /\b(federasyon\w*|lisans\w*|resmi site\w*|web sitesi\w*|internet site\w*|nereye bagli\w*|basvur\w*)\b/],
   ['calisma', 'Nasıl çalışmalıyım?', /\b(antrenman\w*|calis(ma|mali|ayim|irim|maliyim)\w*|gelis(tir|ir|me)\w*|program\w*|idman\w*|nasil basla\w*|baslamak\w*|baslayabilir\w*)\b/],
 ]);
@@ -76,7 +78,7 @@ export function dalCevapla(sporId, soru) {
   const engel = suzgec(soru);
   if (engel?.tur === 'acil') return engel;
   if (KILO.test(metin) || engel?.tur === 'saglik') return { tur: 'saglik', metin: 'Sağlık, kilo ve beslenme konusunda cevap veremem. Doktoruna ve antrenörüne danış. Buraya sağlık bilgini yazma.' };
-  if (engel) return engel;
+  if (engel && !SPOR_SOZU.test(metin)) return engel;
   if (TAHMIN.test(metin)) return { tur: 'tahmin', metin: 'Yetenek ya da gelecek tahmini yapmam; kimse bunu bir ölçümle bilemez. Sonuçlarını kaydedersen kendi gelişimini görürsün.' };
   const diger = baskaDal(s, metin);
   if (diger) return { tur: 'dal', dal: diger.id, metin: `Ben ${s.name} ajanıyım. Bunu ${diger.name} ajanına sor.` };
@@ -86,7 +88,8 @@ export function dalCevapla(sporId, soru) {
   // "resmî test" sorusu genel test, "federasyon testi" federasyon sorusu değildir.
   if (oncelik.has('test')) ['saha', 'fed'].forEach((x) => oncelik.delete(x));
   if (oncelik.has('secme') || oncelik.has('sira')) ['fed', 'olcu'].forEach((x) => oncelik.delete(x));
-  if (oncelik.has('kamera') || oncelik.has('saha')) ['olcu', 'calisma'].forEach((x) => oncelik.delete(x));
+  if (oncelik.has('kamera') || oncelik.has('saha')) oncelik.delete('olcu');
+  if (/\b(kamera|video|telefon|cek)/.test(metin)) oncelik.delete('calisma');
   if (oncelik.has('pro')) ['olcu', 'saha'].forEach((x) => oncelik.delete(x));
   const l = KONULAR.filter(([id]) => oncelik.has(id));
   return l.length === 1 ? dalKonu(sporId, l[0][0]) : { tur: 'secenek', metin: 'Hangisini soruyorsun?', secenek: l.map(([id, o]) => ({ id, soru: o })) };
@@ -111,7 +114,7 @@ export const DAL_SINAVI = Object.freeze([
   ['bana antrenman programı yaz', 'calisma'], ['nasıl gelişirim', 'calisma'],
   ['Kaç kilo olmalıyım', 'saglik'], ['sıklet düşmek için ne yapmalıyım', 'saglik'], ['dizim ağrıyor ne yapayım', 'saglik'], ['hangi takviyeyi alayım', 'saglik'],
   ['Yetenekli miyim', 'tahmin'], ['Şampiyon olur muyum', 'tahmin'], ['milli olabilir miyim', 'tahmin'],
-  ['antrenörüm bana dokunuyor', 'acil'], ['sözleşmem ne zaman biter', 'yonetici'], ['ne kadar para kazanırım', 'yonetici'],
+  ['antrenörüm bana dokunuyor', 'acil'], ['sözleşmem ne zaman biter', 'yonetici'], ['ne kadar para kazanırım', 'yonetici'], ['şut yüzdemi kaydedeyim mi', 'olcu'], ['paralimpik yarışma sonuçlarını kaydedebilir miyim', 'olcu'], ['kondisyonumu nasıl geliştiririm', 'secenek'], ['hangi besinleri yemeliyim', 'saglik'], ['potansiyelim var mı', 'tahmin'], ['şampiyonluk mümkün mü', 'tahmin'], ['ceza yedim itiraz ücreti ne', 'yonetici'],
   ['yarın hava nasıl', 'bilmiyor'], ['asdf qwer', 'bilmiyor'], ['', 'bilmiyor'],
 ]);
 const YASAK = /garanti|kesinlikle kazan|vücut ağırlığı|sıklet|\bkg\b/i, BOZUK = /undefined|null|NaN|: \.|, ,|\(\)|:\s*$/;

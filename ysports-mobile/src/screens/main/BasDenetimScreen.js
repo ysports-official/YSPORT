@@ -13,7 +13,9 @@ const RENK = { hata: renk.hata, uyari: renk.uyari, bilgi: renk.metinIkinci, bekl
 const Bulgu = ({ b, bolum }) => (
   <View style={{ gap: 3, borderLeftWidth: 3, borderLeftColor: RENK[b.seviye], paddingLeft: 10 }}>
     <Text style={[st.metin, { fontWeight: '700' }]}>{b.baslik}</Text>
-    <Text style={st.solgun}>{[bolum, b.nerede].filter(Boolean).join(' · ')}</Text>
+    {bolum && <Text style={st.solgun}>{bolum}</Text>}
+    {(b.yerler || [b.nerede]).slice(0, 8).map((y, i) => <Text key={i} style={st.solgun}>{y}</Text>)}
+    {b.yerler?.length > 8 && <Text style={st.solgun}>ve {b.yerler.length - 8} tane daha</Text>}
     <Text style={st.metin}>{b.yap}</Text>
   </View>
 );

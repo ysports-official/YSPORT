@@ -13,4 +13,6 @@ assert.equal(basDenetle([{ ad: 'A', bulgular: null }]).seviye, 'bekle');
 const r = basDenetle([{ ad: 'A', bulgular: [U] }, { ad: 'B', ekran: 'X', bulgular: [H, U] }]);
 assert.deepEqual([r.durum, r.bolumler[0].ad, r.isler.length, r.isler[0].ekran], ['1 sorun var', 'B', 1, 'X']);
 assert.match(basDenetle([{ ad: 'A', bulgular: [] }], [{ ad: 'A', yanlis: ['x'] }]).durum, /sınavı geçemedi/);
+const c = basDenetle([{ ad: 'H', bulgular: [{ ...H, kod: 'X', nerede: '1' }, { ...H, kod: 'X', nerede: '2' }] }, { ad: 'V', bulgular: [{ ...H, kod: 'VIDEO_COCUK_ACIK', nerede: '3' }] }]);
+assert.deepEqual([c.durum, c.isler.map((x) => [x.kod, x.yerler.length])], ['3 sorun var', [['VIDEO_COCUK_ACIK', 1], ['X', 2]]]);
 console.log(`${VAKALAR.length} vaka geçti`);

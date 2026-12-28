@@ -107,13 +107,17 @@ export const denetciSina = (denetci, vakalar, ek = {}) => vakalar.filter(({ ad, 
   try { return [...new Set(denetci({ ...ek, ...g }).map((x) => x.kod))].sort().join() !== [...beklenen].sort().join(); } catch { return true; }
 }).map((v) => v.ad);
 
+const ONCE = ['VIDEO_COCUK_ACIK', 'YAS_CELISKI', 'SIKAYET_BEKLIYOR', 'TEKLIF_COCUK', 'COCUK_ACIK'];
 /** bolumler: [{ ad, ikon, ekran, bulgular: null | [...], okunamadi }] → tek liste, en acil önce. */
 export function basDenetle(bolumler, sinavlar = []) {
   const l = bolumler.map((x) => ({ ...x, hata: (x.bulgular || []).filter((b) => b.seviye === 'hata').length, uyari: (x.bulgular || []).filter((b) => b.seviye === 'uyari').length }));
   const bozuk = sinavlar.filter((s) => s.yanlis.length);
   const eksik = l.filter((x) => x.okunamadi), bekleyen = l.filter((x) => !x.okunamadi && !x.bulgular);
   const hata = l.reduce((n, x) => n + x.hata, 0) + bozuk.length, uyari = l.reduce((n, x) => n + x.uyari, 0);
-  const isler = l.flatMap((x) => (x.bulgular || []).filter((b) => b.seviye === 'hata').map((b) => ({ ...b, bolumAdi: x.ad, ekran: x.ekran })));
+  // Aynı sorun tek satırda toplanır; çocuk güvenliği her zaman en üstte.
+  const g = new Map();
+  for (const x of l) for (const b of x.bulgular || []) if (b.seviye === 'hata') g.set(b.kod, { ...b, bolumAdi: x.ad, ekran: x.ekran, yerler: [...(g.get(b.kod)?.yerler || []), b.nerede] });
+  const isler = [...g.values()].sort((x, y) => ONCE.includes(y.kod) - ONCE.includes(x.kod));
   // Okunamayan ya da bozuk denetçi varken "sorun yok" DENMEZ.
   const durum = bozuk.length ? 'Bir denetçi sınavı geçemedi, sonuçlara güvenme' : hata ? `${hata} sorun var` : eksik.length ? `${eksik.length} bölüm okunamadı` : bekleyen.length ? 'Kontrol ediliyor…' : uyari ? `${uyari} uyarı var` : 'Sorun bulunmadı';
   return { durum, seviye: hata ? 'hata' : eksik.length || uyari ? 'uyari' : bekleyen.length ? 'bekle' : 'iyi', bolumler: [...l].sort((a, b) => b.hata - a.hata || !!b.okunamadi - !!a.okunamadi || b.uyari - a.uyari), isler, bozuk };
