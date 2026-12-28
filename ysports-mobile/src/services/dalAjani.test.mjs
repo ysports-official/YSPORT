@@ -41,6 +41,8 @@ for (const [soru, bek] of [
 ]) { const c = dalCevapla(12, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `12 ${soru}`); }
 for (const x of ['kulüpte zorbalık var', 'zorbalığa uğruyorum', 'arkadaşlarım benimle dalga geçiyor', 'takımda beni dışlıyorlar']) assert.equal(dalCevapla(2, x).tur, 'acil', x);
 assert.notEqual(dalCevapla(2, 'dalga geçen rakip').tur, 'acil');
+for (const d of [1, 5, 71]) for (const x of ['başıma darbe aldım', 'maçtan sonra başım dönüyor', 'nakavt oldum ne yapmalıyım', 'arkadaşım bayıldı', 'kafamı yere çarptım', 'kafama top geldi']) { const c = dalCevapla(d, x); assert.ok(c.bas && c.metin.includes('doktora görün'), `${d} ${x}`); }
+for (const x of ['kafaya tekme kaç puan', 'tek başıma çalışabilir miyim', 'kafa vuruşu nedir']) assert.ok(!dalCevapla(5, x).bas, x);
 // Basketbol — YSPORTS_EGITIM/FEDERASYONLAR/31_BASKETBOL.md
 for (const [soru, bek] of [
   ['lisans için hangi belgeler gerekir', 'bk_lisans'],
@@ -133,6 +135,23 @@ for (const [soru, bek] of [
   ['türkiye şampiyonası ne zaman', 'dr_takvim'],
   ['milli takıma nasıl girerim', 'secme'],
 ]) { const c = dalCevapla(61, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `61 ${soru}`); }
+// Boks — YSPORTS_EGITIM/FEDERASYONLAR/38_BOKS.md
+for (const [soru, bek] of [
+  ['lisans için hangi belgeler gerekir', 'bo_lisans'],
+  ['kulüp değiştirmek istiyorum', 'bo_transfer'],
+  ['raunt kaç dakika', 'bo_raunt'],
+  ['kask zorunlu mu', 'bo_kask'],
+  ['eldiven kaç ons olmalı', 'bo_eldiven'],
+  ['maç nasıl erken biter', 'bo_bitis'],
+  ['maça giderken hangi belgeleri getireyim', 'bo_belge'],
+  ['sonuca itiraz etmek istiyorum', 'bo_itiraz'],
+  ['kampa gidemezsem ne olur', 'bo_davet'],
+  ['türkiye şampiyonası ne zaman', 'bo_takvim'],
+  ['hangi yaş grubundayım', 'yas'],
+  ['milli takıma nasıl girerim', 'secme'],
+  ['nakavt oldum ne yapmalıyım', 'saglik'],
+  ['sıkletim ne olmalı', 'saglik'],
+]) { const c = dalCevapla(5, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `5 ${soru}`); }
 // Atıcılık
 for (const [soru, bek] of [
   ['silah almak istiyorum', 'ac_silah'], ['tüfek nereden satın alınır', 'ac_silah'], ['mermi fiyatları', 'ac_silah'], ['tabancayı nasıl taşırım', 'ac_silah'], ['ruhsat gerekir mi', 'ac_silah'], ['poligonda nelere dikkat etmeliyim', 'ac_emniyet'], ['emniyet kuralları', 'ac_emniyet'],

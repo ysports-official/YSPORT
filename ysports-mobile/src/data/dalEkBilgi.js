@@ -25,6 +25,29 @@ const ATLETIZM = [
     'Evet. 35 yaşını dolduran, vizeli lisansla master yarışlarına katılabilir. Engel ve alet ölçüleri genel kategoriden farklı olabilir. Her yarış master sporculara açık değildir; yarışmanın statüsüne bak.', GT, G2],
 ];
 export const DAL_EK = Object.freeze({
+  // Boks — YSPORTS_EGITIM/FEDERASYONLAR/38_BOKS.md
+  5: [
+    ['bo_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      'Lisans 10-45 yaş arasında alınır. Sağlık raporu, fotoğraf ve 18 yaş altında veli izniyle il ya da ilçe müdürlüğüne başvurulur. Kulüp lisansında kulübün belgesi de istenir. Her sezon vize ve sağlık beyanı gerekir.', 'turkboks.gov.tr', '2026-12-29'],
+    ['bo_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
+      'Sezonda bir kez transfer olunur. Kulübün izin verirse ve o sezon onun adına resmî maça çıkmadıysan geçebilirsin; millî yarışma ve seçmeler sayılmaz. İzin yoksa genelde iki yıl beklenir; istisnalar vardır. 18 yaş altında veli izni gerekir.', 'turkboks.gov.tr', '2026-12-29'],
+    ['bo_raunt', 'Maç kaç raunt, kaç dakika?', /\b(raunt\w*|round\w*|(mac|ara)\w* .*(sure|surer|suruyor|dakika)\w*|kac dakika\w*)\b/,
+      'Üç raunt oynanır, aralar birer dakikadır. Bir raunt U13\'te 1, U15\'te 1,5, U17\'de 2 dakikadır; U19, U23 ve büyüklerde 3 dakikadır. Yarışmanın talimatına bak.', 'turkboks.gov.tr', '2026-12-29'],
+    ['bo_kask', 'Kask ve dişlik zorunlu mu?', /\b(kask\w*|dislik\w*|koruyucu\w*)\b/,
+      'Dişlik herkese zorunludur. Kask U13, U15, U17 ve U19\'da kız erkek herkese, U23 ve büyüklerde kadınlara zorunludur; U23 erkekler maçta kask takmaz. Antrenmanda antrenörünün dediği koruyucuları tak.', 'turkboks.gov.tr', '2026-12-29'],
+    ['bo_eldiven', 'Eldivenim nasıl olmalı?', /\b(eldiven\w*|ons)\b/,
+      'U13, U15 ve U17\'de 10 ons eldiven kullanılır; U23 ve büyük kadınlarda da 10 onstur. Diğer gruplarda antrenörünle birlikte yarışmanın talimatına bak.', 'turkboks.gov.tr', '2026-12-29'],
+    ['bo_bitis', 'Maç nasıl erken biter?', /\b(erken bit\w*|rsc|sayma\w*|hakem\w* .*(durdur|say)\w*|nakavt (nedir|ne demek))\b/,
+      'Orta hakem, boksörü korumak için maçı durdurabilir. Sayma sınırı dolunca da maç biter: U13 ve U15\'te bir rauntta 2, maçta 3; U17 ve üstünde bir rauntta 3, maçta 4 sayma.', 'turkboks.gov.tr', '2026-12-29'],
+    ['bo_belge', 'Maça giderken yanımda ne olmalı?', /\b((mac|yarisma|sampiyona)\w* .*(yanim|belge|evrak|getir|gotur)\w*|kafile\w*|kimli[kg]\w*)\b/,
+      'Fotoğraflı kimliğin ve o yılın vizesi yapılmış lisansın yanında olmalı. Adın, il müdürlüğünün onayladığı kafile listesinde bulunmalı. Başka belge gerekip gerekmediğini kulübüne sor.', 'turkboks.gov.tr', '2026-12-29'],
+    ['bo_itiraz', 'Maç sonucuna nasıl itiraz edilir?', ITIRAZ,
+      'Maç sonucuna itiraz süresini belgelerde bulamadım; kısa olabilir. Hemen antrenörüne söyle ve yarışmanın talimatına bakın.', 'turkboks.gov.tr', '2026-12-29'],
+    ['bo_davet', 'Millî takım davetine gidemezsem ne olur?', /\b(mazeret\w*|(davet|kamp)\w* .*(gidemez|gidemem|gitmez|katilamaz)\w*)\b/,
+      'Federasyona dilekçeyle bildir ve mazeretini gösteren belgeyi ekle. Geçerli mazeretin olmadan gitmezsen disiplin kuruluna gönderilebilirsin. Antrenörüne hemen haber ver.', 'turkboks.gov.tr', '2026-12-29'],
+    ['bo_takvim', '2027 şampiyonaları ne zaman?', TAKVIM,
+      'Büyükler Türkiye Şampiyonası 16-24 Ocak 2027\'de Mersin\'de, U17 Türkiye Şampiyonası 2-10 Mayıs 2027\'dedir; U17\'nin ili sonra duyurulacak. Diğer tarihler için federasyonun duyurularına bak.', 'turkboks.gov.tr', '2026-12-29'],
+  ],
   // Dart — YSPORTS_EGITIM/FEDERASYONLAR/37_BOCCE_BOWLING_DART.md
   61: [
     ['dr_lisans', 'Lisans ve vize için ne gerekir?', LISANS,

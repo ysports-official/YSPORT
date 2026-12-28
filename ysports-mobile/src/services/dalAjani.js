@@ -82,7 +82,7 @@ export function dalCevapla(sporId, soru) {
   const ayni = [...ek, ...KONULAR].find(([, o]) => sade(o) === metin);
   if (ayni) return dalKonu(sporId, ayni[0]);
   const engel = suzgec(soru);
-  if (engel?.tur === 'acil') return engel;
+  if (engel?.tur === 'acil' || engel?.bas) return engel;
   if ((KILO.test(metin) && !(s.id === 31 && ALET_KILO.test(metin))) || engel?.tur === 'saglik') return { tur: 'saglik', metin: 'Sağlık, kilo ve beslenme konusunda cevap veremem. Doktoruna ve antrenörüne danış. Buraya sağlık bilgini yazma.' };
   if (engel && !SPOR_SOZU.test(metin)) return engel;
   if (TAHMIN.test(metin)) return { tur: 'tahmin', metin: 'Yetenek ya da gelecek tahmini yapmam; kimse bunu bir ölçümle bilemez. Sonuçlarını kaydedersen kendi gelişimini görürsün.' };

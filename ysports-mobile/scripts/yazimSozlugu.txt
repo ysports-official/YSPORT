@@ -120,6 +120,7 @@ ağızdan
 ağların
 ağlarıyla
 ağrı
+ağrısı
 ağrıyor
 ağustos
 ağustosta
@@ -347,6 +348,7 @@ aradığını
 aralar
 araların
 aralığı
+aralığından
 aralığını
 aralık
 aralıkları
@@ -699,6 +701,7 @@ başvuruyu
 bataryası
 batman
 bayburt
+bayılma
 bayrakta
 baz
 bazı
@@ -891,6 +894,7 @@ birbirinin
 birçok
 birden
 birebir
+birer
 bireyin
 bireysel
 biri
@@ -955,6 +959,7 @@ bloktan
 boğma
 boğmak
 boks
+boksörü
 bolu
 borcu
 borcundan
@@ -1139,6 +1144,7 @@ cumhuriyeti
 cümlesi
 cümleyle
 çabuk
+çağrılabilir
 çağrılınca
 çağrılır
 çağrıştıran
@@ -1324,6 +1330,7 @@ darbe
 darbeyle
 dart
 dava
+davetine
 davetini
 davranış
 davranışı
@@ -1341,6 +1348,7 @@ dayanıklılık
 dayanıklılıkta
 dayanmıyor
 de
+dediği
 defans
 defter
 defterde
@@ -1651,6 +1659,7 @@ dönemlerinde
 dönenler
 döner
 dönerek
+dönme
 dönsün
 dönük
 dönün
@@ -1673,6 +1682,7 @@ duran
 durarak
 durdu
 durdur
+durdurabilir
 durdurabilirsiniz
 durdurmadığı
 durdurmaz
@@ -1705,9 +1715,11 @@ duvarın
 duyur
 duyurma
 duyuru
+duyurulacak
 duyurulan
 duyurular
 duyuruları
+duyurularına
 duyuruldu
 duyurulsun
 duyurulur
@@ -1874,6 +1886,7 @@ elazığ
 elde
 eldiven
 eldivene
+eldivenim
 eldivenle
 elektronik
 eleme
@@ -2011,6 +2024,7 @@ etkinlikler
 etkinliklerde
 etkinlikleri
 etkinliklerinde
+etkinliklerine
 etkinlikte
 etkisi
 etme
@@ -2164,6 +2178,7 @@ fotoğrafı
 fotoğrafın
 fotoğrafını
 fotoğrafla
+fotoğraflı
 freestyle
 frekansı
 fren
@@ -2332,6 +2347,7 @@ giden
 gider
 giderilmesini
 giderin
+giderken
 giderlerde
 gidip
 gidişatını
@@ -2381,6 +2397,7 @@ girsin
 git
 gitmeden
 gitmez
+gitmezsen
 gitmiş
 gitti
 giyer
@@ -2419,6 +2436,7 @@ gönderen
 gönderi
 gönderide
 gönderildi
+gönderilebilirsin
 gönderileceğini
 gönderilecek
 gönderilemedi
@@ -2480,6 +2498,7 @@ görülme
 görülmedi
 görülmez
 görülünce
+görün
 göründüğünü
 görünebilir
 görünecek
@@ -2675,6 +2694,7 @@ haksız
 hâlâ
 hale
 hâle
+hâli
 hâlinde
 hâline
 hâlini
@@ -2819,6 +2839,7 @@ hiçbir
 hiçbiri
 hiçbirini
 hilesi
+hissetsen
 hit
 hizmet
 hizmeti
@@ -3273,6 +3294,7 @@ kademeli
 kademesi
 kadın
 kadınlar
+kadınlara
 kadınlarda
 kadraj
 kadraja
@@ -3811,6 +3833,7 @@ koruması
 korunması
 korunur
 koruyucu
+koruyucuları
 koş
 koşar
 koşarım
@@ -3973,6 +3996,7 @@ kurulmuş
 kurulu
 kurulu'na
 kurulu'nda
+kuruluna
 kurulup
 kurulur
 kurulursa
@@ -3987,6 +4011,7 @@ kurumsal
 kurumu
 kurumum
 kuruş
+kusma
 kusurlu
 kuşak
 kutudan
@@ -4134,6 +4159,7 @@ mavi
 mayıs
 mayıs'ta
 mayıs'tadır
+mazeretin
 mazeretini
 mb
 mecralarından
@@ -4173,6 +4199,7 @@ merkezler
 merkezlere
 merkezli
 mersin
+mersin'de
 mersis
 mesafe
 mesafeler
@@ -4263,6 +4290,7 @@ müdahale
 müdürlüğü
 müdürlüğünden
 müdürlüğüne
+müdürlüğünün
 mühimmat
 mükellefi
 mükerrer
@@ -4533,6 +4561,8 @@ onaysız
 ondan
 onlarla
 onluk
+ons
+onstur
 onu
 onun
 onunla
@@ -4608,6 +4638,7 @@ oyunları
 oyunların
 oyunlarında
 oyunu
+öbürlerini
 ödeme
 ödemede
 ödemeler
@@ -4718,6 +4749,7 @@ oyunu
 öne
 önemli
 öner
+önerebilir
 önerelim
 öneri
 öneride
@@ -5718,6 +5750,7 @@ süzebilir
 şırnak
 şiddet
 şiddeti
+şiddetli
 şifre
 şifreli
 şifremi
@@ -5804,6 +5837,7 @@ takipçi
 takipte
 taklidi
 takmak
+takmaz
 takvim
 takvimi
 takviminde
@@ -5827,6 +5861,7 @@ talimata
 talimatı
 talimatına
 talimatında
+talimatından
 talimatını
 talimatları
 talimatta
@@ -6246,6 +6281,7 @@ uzunluğunda
 ücretsiz
 ücretsizdir
 üç
+üçe
 üçlü
 üçten
 üçüncü
@@ -6440,10 +6476,12 @@ virgülle
 virgülü
 vize
 vizeli
+vizesi
 vizesiz
 voleybol
 vuk
 vurana
+vurduysa
 vurmak
 vuruş
 vuruşlar
@@ -6488,6 +6526,7 @@ yalova
 yana
 yandan
 yanıltıcı
+yanımda
 yanına
 yanında
 yanındaki
