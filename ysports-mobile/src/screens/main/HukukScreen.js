@@ -206,6 +206,7 @@ export default function HukukScreen({ navigation }) {
               return (
                 <View key={s.id} style={{ gap: 3 }}>
                   <Text style={st.metin}>{s.soru}</Text>
+                  {!!s.bulgu && !c && <Text style={st.solgun}>Bulduğumuz: {s.bulgu}</Text>}
                   {c ? <Text style={st.solgun}>{`${c.not} (${c.kim}, ${goster(c.tarih)})`}</Text> : s.once && <Text style={st.uyari}>Anlaşma imzalamadan önce cevap gerekli</Text>}
                   <View style={{ flexDirection: 'row', gap: 20 }}>
                     <Bag yazi={c ? 'Yeni cevap yaz' : 'Cevabı yaz'} onPress={() => setAcik(`cevap:${s.id}`)} />

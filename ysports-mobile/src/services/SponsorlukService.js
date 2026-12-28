@@ -16,7 +16,10 @@ const duyuru = (id) => doc(db, 'bildirimler', `sponsorluk_${id}`);
 export const tekliflerim = (uid) => oku('athleteId', uid);
 /** Reddetmek her zaman serbesttir; kabul önce hukuk kontrolünden geçer. */
 export async function teklifYanitla(t, durum, duyuruIzni = false) {
-  if (durum === 'kabul') hukukBak('kabul', { ...(await kisiDurumu(auth.currentUser.uid)), sponsor: t.sponsorAdi });
+  if (durum === 'kabul') {
+    const uid = auth.currentUser.uid, [kisi, kart] = await Promise.all([kisiDurumu(uid), getDoc(doc(db, 'sporcular', uid))]);
+    hukukBak('kabul', { ...kisi, sponsor: t.sponsorAdi, lisansli: !!String(kart.data()?.lisansNo || '').trim() });
+  }
   await updateDoc(teklif(t.id), { durum, duyuruIzni, yanitTarihi: serverTimestamp() });
 }
 

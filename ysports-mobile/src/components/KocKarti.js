@@ -5,7 +5,7 @@ import { collection, doc, getDocFromServer, getDocsFromServer, limit, query, ser
 import { db } from '../services/FirebaseConfig';
 import { ISLER, ilerle, kocMesaji, raporMetni } from '../services/kocAjani';
 import { denetimSayilari, temsilciDenetle } from '../services/temsilciDenetimi';
-import { bugun, st } from './MuhasebeParca';
+import { bugun, goster, st } from './MuhasebeParca';
 import { renk } from '../theme';
 
 /** Yalnız sunucudan okur: çevrimdışı boş liste "iş kalmadı" sanılır ve koç yanlış öğrenirdi. */
@@ -15,7 +15,9 @@ async function oku(uid) {
   if (k.onayli !== true || !il) return { bekle: !il ? 'Panelinden görev ilini gir. Yönetici hesabını onaylayınca haftalık planın hazır olur.' : 'Yönetici hesabını onaylayınca haftalık planın hazır olur.' };
   const al = (kol, alan, n) => getDocsFromServer(query(collection(db, kol), where(alan, '==', il), limit(n))).then((s) => s.docs.map((d) => ({ ...d.data(), id: d.id })));
   const [a, b, adaylar, duyurular, kulupler] = await Promise.all([al('sporcular', 'sehir', 300), al('sporcular', 'il', 300), al('pendingAthletes', 'il', 300), al('duyurular', 'il', 300), al('kulupler', 'sehir', 300)]);
-  return { ad: k.ad || '', il, ozet: o.data() || null, ham: { sporcular: [...new Map([...a, ...b].map((s) => [s.id, s])).values()], adaylar, duyurular, kulup: kulupler.length } };
+  // Yöneticinin son mesajı; okunamazsa plan yine açılır.
+  const not = await getDocFromServer(doc(db, 'temsilciDestek', uid)).then((s) => s.data() || null, () => null);
+  return { ad: k.ad || '', il, not, ozet: o.data() || null, ham: { sporcular: [...new Map([...a, ...b].map((s) => [s.id, s])).values()], adaylar, duyurular, kulup: kulupler.length } };
 }
 const denetle = (uid, ham) => temsilciDenetle({ ...ham, uid });
 const kaydet = (uid, o, ham) => setDoc(doc(db, 'kocOzet', uid), { ...o, denetim: denetimSayilari(denetle(uid, ham)), at: serverTimestamp() });
@@ -45,9 +47,13 @@ export default function KocKarti({ koc, uid, sor }) {
   if (!v) return <View style={st.kart}><Text style={st.solgun}>Haftalık planın hazırlanıyor…</Text></View>;
   if (v.hata) return <TouchableOpacity style={st.kart} onPress={yukle}><Text style={st.uyari}>Haftalık planın açılamadı. İnternetini kontrol et, yeniden denemek için dokun.</Text></TouchableOpacity>;
   if (v.bekle) return <View style={st.kart}><Text style={st.metin}>{v.bekle}</Text></View>;
-  const { o } = v, bugunVar = o.etkinlikler.includes(bugun());
+  const { o, not } = v, bugunVar = o.etkinlikler.includes(bugun());
   return (
     <View style={st.kart}>
+      {!!not?.mesaj && <View style={{ gap: 4, borderLeftWidth: 3, borderLeftColor: renk.vurgu, paddingLeft: 10 }}>
+        <Text style={[st.metin, { fontWeight: '700' }]}>Yöneticinden mesaj · {goster(not.gecmis.at(-1).gun)}</Text>
+        <Text style={[st.metin, { lineHeight: 21 }]}>{not.mesaj}</Text>
+      </View>}
       <Text style={st.bolum}>Bu haftaki planın</Text>
       <Text style={[st.metin, { lineHeight: 21 }]}>{kocMesaji(o, v.ad)}</Text>
       {o.hedefler.map((h) => {

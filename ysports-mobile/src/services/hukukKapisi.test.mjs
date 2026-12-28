@@ -4,7 +4,7 @@ import { ISLEMLER, KURALLAR, hukukKontrol, islemListesi, kimlikVar, sakincaliSpo
 import { KANUNLAR, MADDELER, kanunAdresi } from '../data/mevzuat.js';
 import { SORULAR } from '../data/hukukSorulari.js';
 
-const YETISKIN = { yas: 25, kucuk: false, onay: 'not_required', aydinlatma: true, rizaOlcum: true, imzali: true, metinUygun: true, kurumOnayli: true, haberVar: true, acik: true, sponsor: 'Akın Spor', tutar: '10.000', metin: 'Antrenman 18:00' };
+const YETISKIN = { lisansli: true, sponsorTemiz: true, sozlesmeTam: true, yas: 25, kucuk: false, onay: 'not_required', aydinlatma: true, rizaOlcum: true, imzali: true, metinUygun: true, kurumOnayli: true, haberVar: true, acik: true, sponsor: 'Akın Spor', tutar: '10.000', metin: 'Antrenman 18:00' };
 const COCUK = { ...YETISKIN, yas: 16, kucuk: true, onay: 'approved', veliEposta: 'v@x.com', veliIzin: { videoYukleme: true, aiAnaliz: true } };
 
 // [işlem, girdi, beklenen kodlar]
@@ -21,7 +21,8 @@ const V = [
   ['teklif', { ...YETISKIN, kurumOnayli: false }, ['KURUM_ONAY']], ['teklif', { ...YETISKIN, sponsor: '' }, ['SPONSOR_AD']],
   ['teklif', { ...YETISKIN, tutar: '' }, ['BEDEL']], ['teklif', { ...YETISKIN, tutar: '0' }, ['BEDEL']], ['teklif', { ...YETISKIN, sponsor: 'Süper Bahis A.Ş.' }, ['SAKINCALI']],
   ['kabul', { ...YETISKIN, imzali: false }, ['IMZA']], ['kabul', { ...YETISKIN, metinUygun: false }, ['METIN']],
-  ['anlasma', { ...YETISKIN, metinUygun: undefined }, ['METIN']], ['aday', { ...YETISKIN, haberVar: false }, ['KISI_HABER']],
+  ['anlasma', { ...YETISKIN, metinUygun: undefined }, ['METIN']], ['anlasma', { ...YETISKIN, lisansli: undefined }, ['LISANS']], ['kabul', { ...YETISKIN, lisansli: false }, ['LISANS']],
+  ['anlasma', { ...YETISKIN, sponsorTemiz: undefined }, ['SPONSOR_BORC']], ['anlasma', { ...YETISKIN, sozlesmeTam: false }, ['SOZLESME_BILGI']], ['aday', { ...YETISKIN, haberVar: false }, ['KISI_HABER']],
   ['duyuru', { ...YETISKIN, metin: 'Ödeme TR33 0006 1005 1978 6457 8413 26' }, ['KIMLIK']], ['eslesme', { ...YETISKIN, acik: false }, ['ACIK_SPORCU']],
 ];
 for (const [islem, v, kodlar] of V) test(`${islem} ${v.yas ?? '?'} → ${kodlar.join(',') || 'uygun'}`, () => {
@@ -45,7 +46,7 @@ test('tanımsız işlem hata verir', () => { assert.throws(() => hukukKontrol('x
 test('dayanaklar ve sorular gerçekten var', () => {
   for (const [k, r] of Object.entries(KURALLAR)) { assert.ok(MADDELER[r[1]], k); if (r[0] === 'avukat') assert.ok(SORULAR.some((s) => s.id === r[4]), k); }
   for (const [k, m] of Object.entries(MADDELER)) { assert.ok(KANUNLAR[m[0]], k); assert.ok(m[2].length > 20 && m[2].length < 180, k); }
-  for (const k of Object.keys(KANUNLAR)) assert.match(kanunAdresi(k), /^https:\/\/www\.mevzuat\.gov\.tr\/MevzuatMetin\/1\.[345]\.\d+\.pdf$/);
+  for (const k of Object.keys(KANUNLAR)) assert.match(kanunAdresi(k), /^https:\/\/www\.(mevzuat\.gov\.tr\/(MevzuatMetin\/1\.[345]\.\d+\.pdf|File\/GeneratePdf\?mevzuatNo=\d+&.*)|resmigazete\.gov\.tr\/.*\.pdf)$/);
   assert.equal(islemListesi().length, Object.keys(ISLEMLER).length);
 });
 test('sponsor adı süzgeci', () => {

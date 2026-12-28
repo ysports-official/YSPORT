@@ -5,6 +5,7 @@
  */
 import { sakincaliSponsor } from './hukukKapisi.js';
 import { sade } from './cevapAjani.js';
+import { DESTEK_EPOSTA, TICARI_NO, UNVAN } from '../data/iletisim.js';
 import { sponsoraGorunurMu } from './sponsorGorunum.js';
 
 const GUN = 864e5;
@@ -16,12 +17,32 @@ export const SEKTORLER = Object.freeze({
 /** Haritada ne aranacak: sektörün işe yarayan arama sözü. Spora en yakın olan önce. */
 const ARAMA = [['spor', 'spor malzemeleri mağazası'], ['gida', 'gıda toptancısı'], ['okul', 'özel okul'], ['oto', 'otomotiv bayi'], ['insaat', 'inşaat firması'], ['finans', 'sigorta acentesi'], ['turizm', 'otel']];
 export const DURUMLAR = Object.freeze({
-  yeni: 'Yeni', yazildi: 'Yazıldı', hatirlatildi: 'Hatırlatıldı', gorusme: 'Görüşülüyor', kayitli: 'Sponsor oldu', olmadi: 'Olmadı', istemiyor: 'Yazılmasını istemiyor',
+  yeni: 'Yeni', yazildi: 'Yazıldı', hatirlatildi: 'Hatırlatıldı', gorusme: 'Görüşülüyor', kayitli: 'Sponsor oldu', rapor: 'Sponsor, raporu gönderildi', olmadi: 'Olmadı', istemiyor: 'Yazılmasını istemiyor',
 });
 /** Bir durumdan sonra yapılabilecekler. istemiyor: çıkışı yok. */
 export const SONRAKI = Object.freeze({
   yeni: ['yazildi', 'olmadi'], yazildi: ['gorusme', 'hatirlatildi', 'olmadi', 'istemiyor'], hatirlatildi: ['gorusme', 'olmadi', 'istemiyor'],
-  gorusme: ['kayitli', 'olmadi', 'istemiyor'], kayitli: [], olmadi: ['gorusme', 'istemiyor'], istemiyor: [],
+  gorusme: ['kayitli', 'olmadi', 'istemiyor'], kayitli: ['rapor', 'olmadi'], rapor: ['rapor', 'olmadi'], olmadi: ['gorusme', 'istemiyor'], istemiyor: [],
+});
+const SPONSOR = ['kayitli', 'rapor'];
+export const RAPOR_GUN = 30;
+/** Firmaların sponsorluk verdiği ve duyurduğu yerler: hazır sporcunun ili ve dalı için arama sözleri. */
+export function kaynaklar(sporcular) {
+  const { il, dal } = hazirlar(sporcular)[0] || {};
+  if (!il) return [];
+  return [
+    ['Sponsorluk başvurusu alan firmalar', '"sponsorluk başvurusu" formu spor firma'],
+    [`${il} çevresinde spora destek veren firmalar`, `${il} ${dal} sponsor firma`],
+    ['Bu dalda sponsor olan markalar', `${dal} turnuva sponsorları Türkiye`],
+    [`${il} ticaret ve sanayi odası üyeleri`, `${il} ticaret ve sanayi odası üye firmalar`],
+    [`${il} organize sanayi bölgesi firmaları`, `${il} organize sanayi bölgesi firma listesi`],
+  ].map(([ad, soz]) => ({ ad, adres: `https://www.google.com/search?q=${encodeURIComponent(soz)}` }));
+}
+/** Görüşmeye hazırlık: firmalar sponsorluğu izleyici uyumu, maliyet ve ölçülebilir sonuçla tartar. Önce dinle, sonra öner. */
+export const GORUSME = Object.freeze({
+  'Önce sor': ['Kime ulaşmak istiyorsunuz: hangi il, hangi yaş, hangi aileler?', 'Daha önce sponsor oldunuz mu, ne işe yaradı?', 'Yıllık tanıtım bütçesi ne zaman planlanıyor, kararı kim veriyor?', 'Para yerine ürün ya da hizmet vermek daha mı kolay?'],
+  'Sonra öner': ['Küçük bir başlangıç, orta ve geniş olmak üzere üç seçenek sun.', 'Verebileceklerini say: formada logo, sosyal medya paylaşımı, etkinlikte stant, firmada sporcu ziyareti. Federasyonun reklam kuralını önce kontrol et.', 'Ne zaman ve nasıl rapor vereceğini söyle.', 'Bakanlık onaylı sponsorluk vergi beyanında indirilebiliyor; şartını mali müşavirine sormasını söyle.'],
+  'Yapma': ['Satış artışı ya da başarı sözü verme.', 'Sporcunun izni olmadan adını ve bilgisini verme.', 'Tutamayacağın bir şeyi yazma; konuşulanı yazılı hâle getir.'],
 });
 const anahtar = (a) => sade(a.ad).replace(/[^a-z0-9]+/g, '');
 const dur = (m) => { throw new Error(m); };
@@ -39,6 +60,7 @@ export function adayOlustur(v, adaylar, gun) {
 }
 export function ilerlet(a, d, gun) {
   if (!SONRAKI[a.durum]?.includes(d)) dur('Bu adım şu anda yapılamaz.');
+  if (a.gecmis.length >= 40) dur('Bu firmanın geçmişi doldu. Yazılımcıya ilet.');
   if (d === 'yazildi' && !a.iletisim) dur('Önce firmanın telefonunu ya da e-postasını yaz.');
   return { durum: d, gecmis: [...a.gecmis, { d, gun }] };
 }
@@ -67,11 +89,15 @@ export function ele(a, sporcular) {
   if (a.sektor === 'spor') { puan += 25; neden.push('işi doğrudan sporla ilgili'); } else if (['gida', 'okul', 'giyim'].includes(a.sektor)) { puan += 15; neden.push('ailelere ve gençlere sesleniyor'); } else puan += 5;
   return { puan, neden };
 }
+/** Ticari iletide kimin yazdığı ve nasıl ulaşılacağı yazmak zorunda (İleti Yönetmeliği m.8). */
+const IMZA = `\n\nY SPORTS · ${[UNVAN, TICARI_NO].filter(Boolean).join(' · ')}\n${DESTEK_EPOSTA}`;
 /** YAZAR: taslak. Sponsor adayına özel kısım il, dal ve sektör; sporcu adı yok, söz yok. */
 export function mesaj(a, sporcular, tur = 'ilk') {
   const dallar = [...new Set(hazirlar(sporcular).filter((h) => h.il === a.il).map((h) => h.dal))].slice(0, 3);
-  const son = '\n\nBu mesajları almak istemezseniz "istemiyorum" yazmanız yeterli; bir daha yazmayız.\n\nY SPORTS';
+  const son = '\n\nBu mesajları almak istemezseniz "istemiyorum" yazmanız yeterli; bir daha yazmayız.' + IMZA;
   if (tur === 'hatirlatma') return `Merhaba ${a.ad},\n\nGeçen hafta ${a.il} sporcuları için yazmıştım. Kısa bir görüşmeye uygun olduğunuz bir gün var mı? İlgilenmiyorsanız bunu yazmanız da yeterli.${son}`;
+  if (tur === 'rapor') return `Merhaba ${a.ad},\n\nDesteğinizin son bir ayını özetliyorum:\n- Yapılan paylaşım ve etkinlikler: \n- Görülme ve etkileşim sayıları: \n- Sporcunun katıldığı yarışmalar: \n- Gelecek ay planı: \n\nEksik gördüğünüz ya da değiştirmek istediğiniz bir şey var mı?${IMZA}`;
+  if (tur === 'yenileme') return `Merhaba ${a.ad},\n\nBirlikte geçirdiğimiz bir yılı değerlendirmek isterim. Neler işinize yaradı, neyi değiştirelim? Yeni dönem için kısa bir görüşmeye uygun olduğunuz bir gün var mı?${IMZA}`;
   return `Merhaba ${a.ad},\n\nY SPORTS, sporcuları ölçümleri ve gelişimleriyle tanıtan bir uygulama. ${dallar.length ? `${a.il} ilinde ${dallar.join(', ')} dalında sponsor arayan sporcularımız var.` : `${a.il} ilindeki sporcularla çalışmaya başlıyoruz.`} Firmanızın bölgenizdeki bir sporcuyu desteklemesi mümkün olur mu?\n\nUygulamada sponsor hesabı açıp ilgilendiğiniz dalı ve ili yazabilirsiniz; size uygun sporcular listelenir. İsterseniz 10 dakikalık bir görüşmede anlatayım.${son}`;
 }
 /** TAKİPÇİ: bugün yapılacaklar, en acil önce. */
@@ -82,13 +108,16 @@ export function takip(adaylar, sporcular, gun) {
     if (a.durum === 'gorusme' && g >= 7) l.push({ a, oncelik: 0, is: 'Görüşme bir haftadır ilerlemedi. Ara, sonucu işaretle.' });
     else if (a.durum === 'yazildi' && g >= 7) l.push({ a, oncelik: 1, is: 'Bir haftadır cevap yok. Bir kez hatırlat.', mesaj: 'hatirlatma', d: 'hatirlatildi' });
     else if (a.durum === 'hatirlatildi' && g >= 7) l.push({ a, oncelik: 2, is: 'Hatırlatmaya da cevap yok. "Olmadı" diye kapat, üçüncü kez yazma.' });
-    else if (a.durum === 'yeni') l.push(a.iletisim ? { a, oncelik: 3 - ele(a, sporcular).puan / 1000, is: 'İlk mesajı gönder.', mesaj: 'ilk', d: 'yazildi' } : { a, oncelik: 4, is: 'Telefonunu ya da e-postasını bul, yaz.' });
+    else if (SPONSOR.includes(a.durum) && g >= RAPOR_GUN) {
+      const yil = simdi - gunMs(a.gecmis.find((x) => x.d === 'kayitli')?.gun) >= 330 * GUN;
+      l.push({ a, oncelik: 1.5, is: yil ? 'Destek bir yıla yaklaştı. Yenilemeyi konuş.' : 'Sponsorun aylık raporunu hazırla. Boşlukları doldur, sonra gönder.', mesaj: yil ? 'yenileme' : 'rapor', d: 'rapor' });
+    } else if (a.durum === 'yeni') l.push(a.iletisim ? { a, oncelik: 3 - ele(a, sporcular).puan / 1000, is: 'İlk mesajı gönder.', mesaj: 'ilk', d: 'yazildi' } : { a, oncelik: 4, is: 'Telefonunu ya da e-postasını bul, yaz.' });
   }
   return l.sort((x, y) => x.oncelik - y.oncelik);
 }
 export function hafta(adaylar, gun) {
   const bas = gunMs(gun) - 6 * GUN, say = (d) => adaylar.filter((a) => (a.gecmis || []).some((x) => x.d === d && gunMs(x.gun) >= bas)).length;
-  return { yeni: say('yeni'), yazilan: say('yazildi'), gorusme: adaylar.filter((a) => a.durum === 'gorusme').length, sponsor: adaylar.filter((a) => a.durum === 'kayitli').length };
+  return { yeni: say('yeni'), yazilan: say('yazildi'), gorusme: adaylar.filter((a) => a.durum === 'gorusme').length, sponsor: adaylar.filter((a) => SPONSOR.includes(a.durum)).length };
 }
 
 export const KURALLAR = Object.freeze({
@@ -97,6 +126,7 @@ export const KURALLAR = Object.freeze({
   COK_YAZILDI: ['hata', 'Aynı firmaya ikiden çok mesaj gitmiş', 'Artık yazma. Firma isterse kendisi döner.'],
   ADAY_CIFT: ['uyari', 'Aynı firma iki kez eklenmiş', 'Birini "Olmadı" diye kapat; firmaya iki kez yazılmasın.'],
   GORUSME_DURDU: ['uyari', 'İki haftadır ilerlemeyen görüşme var', 'Firmayı ara, sonucu işaretle.'],
+  RAPOR_GECIKTI: ['uyari', 'Sponsora bir buçuk aydır rapor verilmedi', 'Sponsor bulma ekranından raporu hazırla. Haber alamayan sponsor yenilemez.'],
   ARAMA_DURDU: ['uyari', 'Bu hafta sponsor aranmadı', `Sponsor bulma ekranını aç: haftada ${HAFTALIK.yeni} yeni firma ekle, ${HAFTALIK.yazilan} firmaya yaz.`],
 });
 /** DENETÇİ: ekibin işini kontrol eder. */
@@ -112,6 +142,7 @@ export function ekipDenetle({ adaylar = [], sporcular = [], gun }) {
     if (sakincaliSponsor(a.ad)) ekle('ADAY_SAKINCALI', a.ad);
     const k = `${anahtar(a)}|${a.il}`; if (gorulen.has(k)) ekle('ADAY_CIFT', `${a.ad} · ${a.il}`); gorulen.add(k);
     if (a.durum === 'gorusme' && gunMs(gun) - sonGun(a) >= 14 * GUN) ekle('GORUSME_DURDU', a.ad);
+    if (SPONSOR.includes(a.durum) && gunMs(gun) - sonGun(a) >= 45 * GUN) ekle('RAPOR_GECIKTI', a.ad);
   }
   const h = hafta(adaylar, gun);
   if (hazirlar(sporcular).length && !h.yeni && !h.yazilan && !h.gorusme) ekle('ARAMA_DURDU', `${hazirlar(sporcular).reduce((n, x) => n + x.n, 0)} hazır sporcu sponsor bekliyor`);
@@ -133,5 +164,7 @@ export const VAKALAR = [
   { ad: 'üç mesaj', adaylar: [A({ gecmis: G(['yazildi', '2026-12-10'], ['hatirlatildi', '2026-12-12'], ['yazildi', '2026-12-14']) })], beklenen: ['COK_YAZILDI'] },
   { ad: 'aynı firma', adaylar: [A(), A({ ad: 'abc GIDA' })], beklenen: ['ADAY_CIFT'] },
   { ad: 'aynı ad başka il', adaylar: [A(), A({ il: 'Rize' })], beklenen: [] },
+  { ad: 'sponsora rapor verilmemiş', adaylar: [A({ durum: 'kayitli', gecmis: G(['kayitli', '2026-10-20']) })], beklenen: ['RAPOR_GECIKTI'] },
+  { ad: 'raporu yeni verilmiş sponsor', adaylar: [A({ durum: 'rapor', gecmis: G(['kayitli', '2026-09-01'], ['rapor', '2026-12-01']) })], beklenen: [] },
   { ad: 'duran görüşme', adaylar: [A({ durum: 'gorusme', gecmis: G(['gorusme', '2026-12-01']) })], beklenen: ['GORUSME_DURDU'] },
 ];

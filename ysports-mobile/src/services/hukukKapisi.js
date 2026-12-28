@@ -39,6 +39,9 @@ export const KURALLAR = Object.freeze({
   COCUK_SPONSOR: ['avukat', 'tm345', '18 yaşından küçük sporcunun sponsorluğu avukata sorulmadan ilerlemez.', cocuk, 'a11'],
   IMZA: ['eksik', 'tb21', 'Önce sporcu sözleşmesini oku ve imzala.', (v) => v.imzali !== true],
   METIN: ['avukat', 'tb27', 'Sözleşme metni henüz avukat onayından geçmedi. Onaydan sonra kabul edebilirsin.', (v) => v.metinUygun !== true, 'a1'],
+  LISANS: ['eksik', 'sy5', 'Sponsorluk için sporcunun lisansı gerekir. Önce lisans numarası eklenmeli.', (v) => v.lisansli !== true],
+  SPONSOR_BORC: ['eksik', 'sy13', 'Vergi ya da SGK borcu yüzünden takipte olan firma sponsor olamaz. Sponsordan yazılı beyan al.', (v) => v.sponsorTemiz !== true],
+  SOZLESME_BILGI: ['eksik', 'sy8', 'Sözleşmede tarafların adresi ve vergi bilgisi, tutar, başlangıç ve bitiş, yer, sporcunun banka hesabı ve uyuşmazlık yolu yazmalı.', (v) => v.sozlesmeTam !== true],
   ACIK_SPORCU: ['eksik', 'ay41', 'Bu sporcunun profili herkese açık değil. İletişim isteği gönderilemez.', (v) => v.acik !== true],
 });
 
@@ -51,8 +54,8 @@ export const ISLEMLER = Object.freeze({
   olcum: { ad: 'Yapay zekâ ölçümü', kurallar: ['AYDINLATMA', 'VELI_ONAY', 'VELI_OLCUM', 'RIZA_OLCUM'] },
   teklif: { ad: 'Sponsorluk teklifi gönderme', kurallar: ['KURUM_ONAY', 'SPONSOR_AD', 'BEDEL', 'SAKINCALI'] },
   teklifSporcu: { ad: 'Belirli bir sporcuya teklif', kurallar: ['KURUM_ONAY', 'SPONSOR_AD', 'BEDEL', 'SAKINCALI', 'COCUK_SPONSOR'] },
-  kabul: { ad: 'Teklifi kabul etme', kurallar: ['COCUK_SPONSOR', 'SAKINCALI', 'IMZA', 'METIN'] },
-  anlasma: { ad: 'Anlaşma kaydetme', kurallar: ['SAKINCALI', 'COCUK_SPONSOR', 'METIN'] },
+  kabul: { ad: 'Teklifi kabul etme', kurallar: ['COCUK_SPONSOR', 'SAKINCALI', 'LISANS', 'IMZA', 'METIN'] },
+  anlasma: { ad: 'Anlaşma kaydetme', kurallar: ['SAKINCALI', 'COCUK_SPONSOR', 'LISANS', 'SPONSOR_BORC', 'SOZLESME_BILGI', 'METIN'] },
   aday: { ad: 'Kulübün sporcu eklemesi', kurallar: ['KURUM_ONAY', 'KISI_HABER'] },
   lisans: { ad: 'Lisans kaydı', kurallar: ['KURUM_ONAY'] },
   duyuru: { ad: 'Duyuru yayınlama', kurallar: ['KURUM_ONAY', 'KIMLIK'] },

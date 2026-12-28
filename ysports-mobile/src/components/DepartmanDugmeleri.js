@@ -18,6 +18,6 @@ export default function DepartmanDugmeleri({ navigation, stil, yaziStil }) {
   );
   return <>
     {dugme('Baş denetçi', 'shield-check-outline', d.durum, RENK[d.seviye], 'BasDenetim')}
-    {['Muhasebe', 'Hukuk', 'Ajanlar', 'Büyüme', 'Sponsor bulma'].map((ad) => { const b = d.bolumler.find((x) => x.ad === ad); return dugme(ad, b.ikon, ...bolumSonucu(b), b.ekran); })}
+    {['Muhasebe', 'Hukuk', 'Ajanlar', 'Büyüme', 'Sponsor bulma', 'Federasyon ilişkileri', 'İl temsilcisi desteği'].map((ad) => { const b = d.bolumler.find((x) => x.ad === ad); return dugme(ad, b.ikon, ...bolumSonucu(b), b.ekran); })}
   </>;
 }

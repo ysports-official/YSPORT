@@ -722,7 +722,7 @@ service cloud.firestore {
           && v.ad is string && v.ad.size() >= 2 && v.ad.size() <= 80 && v.il is string && v.il.size() > 0 && v.il.size() <= 40
           && v.iletisim is string && v.iletisim.size() <= 120
           && v.sektor in ['spor', 'gida', 'okul', 'oto', 'insaat', 'giyim', 'teknoloji', 'finans', 'turizm', 'diger']
-          && v.durum in ['yeni', 'yazildi', 'hatirlatildi', 'gorusme', 'kayitli', 'olmadi', 'istemiyor']
+          && v.durum in ['yeni', 'yazildi', 'hatirlatildi', 'gorusme', 'kayitli', 'rapor', 'olmadi', 'istemiyor']
           && v.gecmis is list && v.gecmis.size() <= 40 && v.gecmis[v.gecmis.size() - 1].d == v.durum
           && (v.gecmis == eski || (v.gecmis.size() == eski.size() + 1 && (eski.size() == 0 || v.gecmis[0:eski.size()] == eski)));
       }
@@ -730,6 +730,33 @@ service cloud.firestore {
       allow create: if isAdmin() && request.resource.data.durum == 'yeni' && adayGecerli([]);
       allow update: if isAdmin() && resource.data.durum != 'istemiyor' && adayGecerli(resource.data.gecmis);
       allow delete: if isAdmin() && resource.data.durum != 'istemiyor';
+    }
+
+    // FEDERASYON İLİŞKİLERİ (federasyonIliskileri.js): federasyonla yazışmanın durumu. Yalnız yönetici. Gelen yazı saklanmaz.
+    match /federasyonIliskileri/{id} {
+      function fedGecerli() {
+        let v = request.resource.data;
+        return takipDamgasi() && id.matches('^[a-z0-9_]{3,120}$') && v.keys().hasOnly(['durum', 'gecmis', 'iletisim', 'cevaplar', 'giren', 'at'])
+          && v.durum in ['yazilmadi', 'yazildi', 'hatirlatildi', 'cevapladi', 'cevaplandi', 'isbirligi', 'olmadi', 'istemiyor']
+          && v.gecmis is list && v.gecmis.size() <= 40
+          && ((v.durum == 'yazilmadi' && v.gecmis.size() == 0) || (v.gecmis.size() > 0 && v.gecmis[v.gecmis.size() - 1].d == v.durum))
+          && v.iletisim is string && v.iletisim.size() <= 120
+          && v.cevaplar is map && v.cevaplar.keys().hasOnly(['menajer', 'reklam', 'lisans', 'yas', 'takvim', 'kisi']);
+      }
+      allow read:   if isAdmin();
+      allow create: if isAdmin() && fedGecerli();
+      // "İstemiyor" diyene bir daha yazılmaz; öğrenilen kurallar yine yazılabilir.
+      allow update: if isAdmin() && fedGecerli() && (resource.data.durum != 'istemiyor' || (request.resource.data.durum == 'istemiyor' && request.resource.data.gecmis == resource.data.gecmis));
+      allow delete: if false;
+    }
+
+    // İL TEMSİLCİSİ DESTEĞİ (temsilciDestek.js): yöneticinin temsilciye son mesajı. Temsilci yalnız kendininkini okur.
+    match /temsilciDestek/{uid} {
+      allow read:   if isSelf(uid) || isAdmin();
+      allow create, update: if isAdmin() && takipDamgasi() && request.resource.data.keys().hasOnly(['mesaj', 'gecmis', 'giren', 'at'])
+                    && request.resource.data.mesaj is string && request.resource.data.mesaj.size() >= 5 && request.resource.data.mesaj.size() <= 1500
+                    && request.resource.data.gecmis is list && request.resource.data.gecmis.size() >= 1 && request.resource.data.gecmis.size() <= 60;
+      allow delete: if isSelf(uid) || isAdmin();
     }
 
     // Y SPORTS'un kendi muhasebe defteri: yalnız yönetici okur ve EKLER. Değiştirme ve silme yok;

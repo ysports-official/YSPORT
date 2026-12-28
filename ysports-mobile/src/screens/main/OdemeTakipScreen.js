@@ -5,6 +5,7 @@
 import React, { useState } from 'react';
 import { ActivityIndicator, Alert, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { MaterialCommunityIcons as I } from '@expo/vector-icons';
 import { collection, doc } from 'firebase/firestore';
 import { db } from '../../services/FirebaseConfig';
 import { hizmetFaturasi, iptalMi, kurusOku, tahsilat, tarihOku, tersKayit, tersTarihi } from '../../services/muhasebe';
@@ -13,8 +14,15 @@ import { SOZLESME_METNI_GUNCEL } from '../../services/denetimAjani';
 import { hukukBak, metinUygun } from '../../services/HukukServisi';
 import PanelBaslik from '../../components/PanelBaslik';
 import { Alan, Dugme, Satir, bugun, defterFisi, goster, olayRef, paketYaz, st, tl, useMuhasebe } from '../../components/MuhasebeParca';
+import { renk } from '../../theme';
 
 const ISLEM = { fatura: 'Y SPORTS faturası', bildirim: 'Bakanlık bildirimi', bitti: 'Kampanya bitişi', rapor: 'Yükümlülük raporu', fesih: 'Fesih' };
+
+const SARTLAR = [
+  ['lisansli', 'Sporcunun geçerli lisansı var'],
+  ['sponsorTemiz', 'Sponsor, vergi ve SGK borcundan takipte olmadığını yazılı bildirdi'],
+  ['sozlesmeTam', 'Sözleşmede adresler, vergi bilgisi, tutar, tarihler, yer, sporcunun banka hesabı ve uyuşmazlık yolu yazıyor'],
+];
 
 function useForm(ilk) {
   const [v, setV] = useState(ilk);
@@ -40,10 +48,10 @@ const Alt = ({ f, kapat, bas }) => (
 );
 
 function AnlasmaFormu({ kapat }) {
-  const f = useForm({ sporcu: '', sponsor: '', federasyon: '', kulup: '', temsilci: '', bedel: '', imza: goster(bugun()), kucuk: null, veliOnay: '' });
+  const f = useForm({ sporcu: '', sponsor: '', federasyon: '', kulup: '', temsilci: '', bedel: '', imza: goster(bugun()), kucuk: null, veliOnay: '', lisansli: false, sponsorTemiz: false, sozlesmeTam: false });
   const bas = () => f.gonder(() => {
     const a = anlasmaOlustur({ ...f.v, brutKurus: kurusOku(f.v.bedel), imza: tarihOku(f.v.imza), veliOnay: tarihOku(f.v.veliOnay) }, bugun());
-    hukukBak('anlasma', { kucuk: a.kucuk, sponsor: a.sponsor, metinUygun: metinUygun() });
+    hukukBak('anlasma', { kucuk: a.kucuk, sponsor: a.sponsor, metinUygun: metinUygun(), lisansli: f.v.lisansli, sponsorTemiz: f.v.sponsorTemiz, sozlesmeTam: f.v.sozlesmeTam });
     return [[doc(collection(db, 'anlasmalar')), a]];
   }, kapat);
   return (
@@ -59,6 +67,12 @@ function AnlasmaFormu({ kapat }) {
       <Alan ad="İl temsilcisi (yoksa boş bırak, payı sporcuya geçer)" maxLength={80} {...f.al('temsilci')} />
       <Alan ad="Sponsorluk bedeli, vergi hariç (TL)" placeholder="10.000" keyboardType="decimal-pad" maxLength={18} {...f.al('bedel')} />
       <Alan ad="İmza tarihi" placeholder="28.12.2026" maxLength={10} {...f.al('imza')} />
+      <Text style={st.solgun}>Sponsorluk Yönetmeliği şartları. Kontrol ettiklerini işaretle.</Text>
+      {SARTLAR.map(([k, yazi]) => (
+        <TouchableOpacity key={k} style={{ flexDirection: 'row', gap: 10, minHeight: 44, alignItems: 'center' }} accessibilityRole="checkbox" accessibilityState={{ checked: f.v[k] }} onPress={() => f.sec(k, !f.v[k])}>
+          <I name={f.v[k] ? 'checkbox-marked' : 'checkbox-blank-outline'} size={22} color={renk.vurgu} /><Text style={[st.metin, { flex: 1 }]}>{yazi}</Text>
+        </TouchableOpacity>
+      ))}
       <Alt f={f} kapat={kapat} bas={bas} />
     </View>
   );

@@ -9,7 +9,8 @@ import { useSponsorEkibi } from '../../components/SponsorEkibiParca';
 import { db } from '../../services/FirebaseConfig';
 import { ILLER } from '../../services/kartKurallari';
 import { listedenBul } from '../../services/aramaGecmisi';
-import { DURUMLAR, HAFTALIK, SEKTORLER, SONRAKI, adayOlustur, arastir, ekipDenetle, ele, hafta, hazirlar, ilerlet, mesaj, takip } from '../../services/sponsorEkibi';
+import { DURUMLAR, GORUSME, HAFTALIK, SEKTORLER, SONRAKI, adayOlustur, arastir, ekipDenetle, ele, hafta, hazirlar, ilerlet, kaynaklar, mesaj, takip } from '../../services/sponsorEkibi';
+import { TICARI_NO } from '../../data/iletisim';
 import { renk } from '../../theme';
 
 const BOS = { ad: '', sektor: 'spor', il: '', iletisim: '' };
@@ -33,6 +34,10 @@ export default function SponsorEkibiScreen({ navigation }) {
   const ekle = () => dene(async () => { if (await yaz('', adayOlustur({ ...form, il: listedenBul(ILLER, form.il) }, veri.adaylar, gun))) setForm(null); });
   const gec = (a, d) => dene(() => yaz(a.id, { ...temiz(a), ...ilerlet(a, d, gun) }));
   const sor = (a, d) => Alert.alert(a.ad, d === 'istemiyor' ? 'Firma yazılmasını istemiyor diye işaretlenecek. Bu geri alınamaz; firmaya bir daha yazılmaz.' : `"${DURUMLAR[d]}" diye işaretlensin mi?`, [{ text: 'Vazgeç', style: 'cancel' }, { text: 'İşaretle', onPress: () => gec(a, d) }]);
+  /** İleti Yönetmeliği m.6: firmaya ilk yazıdan önce İYS kaydı ve ret kontrolü. */
+  const hazirla = (a, tur, d) => (['ilk', 'hatirlatma'].includes(tur)
+    ? Alert.alert('Göndermeden önce', `Firmanın adresini İleti Yönetim Sistemi'ne (İYS) kaydettin mi, ret vermediğine baktın mı?${TICARI_NO ? '' : ' Mesajın sonuna MERSİS numaranı, esnafsan vergi numaranı ekle.'}`, [{ text: 'Henüz değil', style: 'cancel' }, { text: 'Evet, baktım', onPress: () => paylas(a, tur, d) }])
+    : paylas(a, tur, d));
   const paylas = async (a, tur, d) => {
     await Share.share({ message: mesaj(a, veri.sporcular, tur) }).catch(() => {});
     Alert.alert('Mesajı gönderdin mi?', 'Gönderdiysen işaretleyelim; takip buna göre yapılır.', [{ text: 'Göndermedim', style: 'cancel' }, { text: 'Gönderdim', onPress: () => gec(a, d) }]);
@@ -53,7 +58,7 @@ export default function SponsorEkibiScreen({ navigation }) {
               <View key={x.a.id} style={{ gap: 6 }}>
                 <Text style={[st.metin, { fontWeight: '700' }]}>{x.a.ad} · {x.a.il}</Text>
                 <Text style={st.solgun}>{x.is}</Text>
-                {!!x.mesaj && <View style={st.sira}><Dugme yazi={x.mesaj === 'ilk' ? 'Mesajı hazırla' : 'Hatırlatmayı hazırla'} pasif={mesgul} onPress={() => paylas(x.a, x.mesaj, x.d)} /></View>}
+                {!!x.mesaj && <View style={st.sira}><Dugme yazi={{ ilk: 'Mesajı hazırla', hatirlatma: 'Hatırlatmayı hazırla', rapor: 'Raporu hazırla', yenileme: 'Mesajı hazırla' }[x.mesaj]} pasif={mesgul} onPress={() => hazirla(x.a, x.mesaj, x.d)} /></View>}
               </View>
             ))}
           </View>
@@ -71,6 +76,11 @@ export default function SponsorEkibiScreen({ navigation }) {
             {h.ara.map((x) => (
               <TouchableOpacity key={x.soz} style={[st.satir, { minHeight: 48 }]} accessibilityRole="link" onPress={() => Linking.openURL(x.adres).catch(() => {})}>
                 <Text style={[st.metin, { flex: 1 }]}>{x.soz}</Text><Text style={{ color: renk.vurgu, fontWeight: '700' }}>Haritada ara</Text>
+              </TouchableOpacity>
+            ))}
+            {kaynaklar(veri.sporcular).map((x) => (
+              <TouchableOpacity key={x.ad} style={[st.satir, { minHeight: 48 }]} accessibilityRole="link" onPress={() => Linking.openURL(x.adres).catch(() => {})}>
+                <Text style={[st.metin, { flex: 1 }]}>{x.ad}</Text><Text style={{ color: renk.vurgu, fontWeight: '700' }}>İnternette ara</Text>
               </TouchableOpacity>
             ))}
             {form ? <>
@@ -102,6 +112,13 @@ export default function SponsorEkibiScreen({ navigation }) {
                 </>}
               </View>
             ))}
+          </View>
+
+          <View style={st.kart}>
+            <TouchableOpacity style={[st.satir, { minHeight: 44 }]} onPress={() => setAcik(acik === 'gorusme' ? '' : 'gorusme')} accessibilityRole="button" accessibilityState={{ expanded: acik === 'gorusme' }}>
+              <Text style={st.bolum}>Görüşmeye hazırlan</Text><Text style={{ color: renk.vurgu, fontWeight: '700' }}>{acik === 'gorusme' ? 'Kapat' : 'Aç'}</Text>
+            </TouchableOpacity>
+            {acik === 'gorusme' && Object.entries(GORUSME).map(([ad, l]) => <View key={ad} style={{ gap: 6 }}><Text style={[st.metin, { fontWeight: '700' }]}>{ad}</Text>{l.map((x) => <Text key={x} style={st.metin}>• {x}</Text>)}</View>)}
           </View>
 
           <View style={st.kart}>

@@ -13,6 +13,9 @@ import { BOLUMLER, basDenetle, bolumDenetle, denetciSina } from '../services/bol
 import { VAKALAR as BOLUM_VAKA } from '../services/bolumVakalari';
 import { VAKALAR as TEMSILCI_VAKA, sinavIcin } from '../services/temsilciDenetimi';
 import { VAKALAR as EKIP_VAKA, ekipDenetle } from '../services/sponsorEkibi';
+import { VAKALAR as FED_VAKA, federasyonDenetle } from '../services/federasyonIliskileri';
+import { VAKALAR as DESTEK_VAKA, destekDenetle, sinavIcin as destekSinav } from '../services/temsilciDestek';
+import { useFederasyonlar, useTemsilciDestek } from './DestekParca';
 import { useSponsorEkibi } from './SponsorEkibiParca';
 import { useAjanlar } from './AjanParca';
 import { useBuyume } from './BuyumeParca';
@@ -28,6 +31,8 @@ const sinavlar = () => (sinav ||= [
   { ad: 'Bölümler', soru: BOLUM_VAKA.length, yanlis: denetciSina(bolumDenetle, BOLUM_VAKA) },
   { ad: 'İl temsilcileri', soru: TEMSILCI_VAKA.length, yanlis: denetciSina(sinavIcin, TEMSILCI_VAKA) },
   { ad: 'Sponsor bulma', soru: EKIP_VAKA.length, yanlis: denetciSina(ekipDenetle, EKIP_VAKA, { gun: '2026-12-15' }) },
+  { ad: 'Federasyon ilişkileri', soru: FED_VAKA.length, yanlis: denetciSina(federasyonDenetle, FED_VAKA, { gun: '2026-12-15' }) },
+  { ad: 'İl temsilcisi desteği', soru: DESTEK_VAKA.length, yanlis: denetciSina(destekSinav, DESTEK_VAKA) },
   { ad: 'Spor dalı ajanları', soru: dalSinavlari().length, yanlis: dalSinavlari().filter((d) => d.yanlis.length).map((d) => d.ad) },
 ]);
 
@@ -56,7 +61,9 @@ function useBolumler() {
 }
 
 export function useBasDenetim() {
-  const m = useMuhasebe(), h = useHukuk(), a = useAjanlar(), b = useBuyume(), k = useBolumler(), e = useSponsorEkibi();
+  const m = useMuhasebe(), h = useHukuk(), a = useAjanlar(), b = useBuyume(), k = useBolumler(), e = useSponsorEkibi(), f = useFederasyonlar(), t = useTemsilciDestek();
+  const fl = useMemo(() => f.veri && federasyonDenetle({ ...f.veri, gun: bugun() }), [f.veri]);
+  const tl = useMemo(() => t.veri && destekDenetle(t.veri), [t.veri]);
   const el = useMemo(() => e.veri && ekipDenetle({ ...e.veri, gun: bugun() }), [e.veri]);
   const ml = useMemo(() => m.veri && denetle({ ...m.veri, bugun: bugun() }), [m.veri]);
   const hl = useMemo(() => h.veri && hukukDenetle({ ...h.veri, ...EK, bugun: bugun() }), [h.veri]);
@@ -69,6 +76,8 @@ export function useBasDenetim() {
     { ad: 'Ajanlar', ikon: 'robot-outline', ekran: 'Ajanlar', bulgular: al, okunamadi: a.hata },
     { ad: 'Büyüme', ikon: 'chart-line', ekran: 'Buyume', bulgular: bl, okunamadi: b.hata },
     { ad: 'Sponsor bulma', ikon: 'magnify', ekran: 'SponsorEkibi', bulgular: el, okunamadi: e.hata },
+    { ad: 'Federasyon ilişkileri', ikon: 'bank-outline', ekran: 'FederasyonIliski', bulgular: fl, okunamadi: f.hata },
+    { ad: 'İl temsilcisi desteği', ikon: 'account-heart-outline', ekran: 'TemsilciDestek', bulgular: tl, okunamadi: t.hata },
     ...Object.entries(BOLUMLER).map(([id, [ad, ikon]]) => ({ ad, ikon, bulgular: kl && kl.filter((x) => x.bolum === id), okunamadi: k.hata })),
-  ], sinavlar()) }), [ml, hl, al, bl, kl, el, m.hata, h.hata, a.hata, b.hata, k.hata, e.hata]);
+  ], sinavlar()) }), [ml, hl, al, bl, kl, el, fl, tl, f.hata, t.hata, m.hata, h.hata, a.hata, b.hata, k.hata, e.hata]);
 }

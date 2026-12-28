@@ -662,6 +662,26 @@ await dene('tanımsız koleksiyon kapalı', false, () => setDoc(D('z', 'baska/x'
   await dene('firma istemiyor diye işaretlenir', true, F('ad', { durum: 'istemiyor', gecmis: g2 }));
   await dene('istemeyen firmaya dönülemez', false, F('ad', { durum: 'yazildi', gecmis: [...g2, { d: 'yazildi', gun: '2026-12-06' }] }));
   await dene('istemeyen firma silinemez', false, () => deleteDoc(D('ad', 'sponsorAdaylari/f')));
+
+  const y0 = [{ d: 'yazildi', gun: '2026-12-01' }], y1 = [...y0, { d: 'istemiyor', gun: '2026-12-02' }];
+  const Fe = (uid, ek, id = 'turkiye_judo') => () => setDoc(D(uid, `federasyonIliskileri/${id}`), { durum: 'yazilmadi', gecmis: [], iletisim: 'a@b.tr', cevaplar: {}, giren: uid, at: serverTimestamp(), ...ek });
+  await dene('yönetici federasyon kaydı açar', true, Fe('ad'));
+  await dene('kulüp federasyon kaydı açamaz', false, Fe('kA', {}, 'baska'));
+  await dene('kulüp federasyon kayıtlarını göremez', false, () => getDocs(collection(kim('kA'), 'federasyonIliskileri')));
+  await dene('federasyona yazıldı', true, Fe('ad', { durum: 'yazildi', gecmis: y0 }));
+  await dene('durum geçmişle aynı olmalı (federasyon)', false, Fe('ad', { durum: 'isbirligi', gecmis: y0 }));
+  await dene('tanımsız konu yazılamaz', false, Fe('ad', { durum: 'yazildi', gecmis: y0, cevaplar: { pay: 'x' } }));
+  await dene('federasyon istemiyor', true, Fe('ad', { durum: 'istemiyor', gecmis: y1 }));
+  await dene('istemeyen federasyona yazılamaz', false, Fe('ad', { durum: 'yazildi', gecmis: [...y1, { d: 'yazildi', gun: '2026-12-03' }] }));
+  await dene('istemeyenin kuralı yine yazılır', true, Fe('ad', { durum: 'istemiyor', gecmis: y1, cevaplar: { reklam: 'izin gerekir' } }));
+  await dene('federasyon kaydı silinemez', false, () => deleteDoc(D('ad', 'federasyonIliskileri/turkiye_judo')));
+
+  const Td = (uid, ek) => () => setDoc(D(uid, 'temsilciDestek/tS'), { mesaj: 'Merhaba, eline sağlık', gecmis: [{ tur: 'moral', gun: '2026-12-01' }], giren: uid, at: serverTimestamp(), ...ek });
+  await dene('yönetici temsilciye yazar', true, Td('ad'));
+  await dene('temsilci kendi mesajını okur', true, () => getDoc(D('tS', 'temsilciDestek/tS')));
+  await dene('temsilci kendine mesaj yazamaz', false, Td('tS'));
+  await dene('kulüp temsilcinin mesajını okuyamaz', false, () => getDoc(D('kA', 'temsilciDestek/tS')));
+  await dene('boş mesaj gitmez', false, Td('ad', { mesaj: '' }));
 }
 
 console.log(`${n - kaldi}/${n} geçti`);

@@ -10,8 +10,13 @@ export const KANUNLAR = {
   borclar: { ad: 'Türk Borçlar Kanunu', no: 6098 }, eimza: { ad: 'Elektronik İmza Kanunu', no: 5070 }, internet: { ad: 'İnternet Yayınları Kanunu', no: 5651 },
   eticaret: { ad: 'Elektronik Ticaret Kanunu', no: 6563 }, spor: { ad: 'Spor Kulüpleri ve Spor Federasyonları Kanunu', no: 7405 }, ticaret: { ad: 'Türk Ticaret Kanunu', no: 6102 },
   vuk: { ad: 'Vergi Usul Kanunu', no: 213, tertip: 4 }, ceza: { ad: 'Türk Ceza Kanunu', no: 5237 }, fikir: { ad: 'Fikir ve Sanat Eserleri Kanunu', no: 5846, tertip: 3 },
+  gsb: { ad: '3289 sayılı Gençlik ve Spor Hizmetleri Kanunu', no: 3289 }, kdv: { ad: 'Katma Değer Vergisi Kanunu', no: 3065 }, kurumlar: { ad: 'Kurumlar Vergisi Kanunu', no: 5520 },
+  // Yönetmelikler: kendi adresleri var.
+  sponsorluk: { ad: 'Sponsorluk Yönetmeliği', url: 'https://www.mevzuat.gov.tr/File/GeneratePdf?mevzuatNo=4193&mevzuatTur=KurumVeKurulusYonetmeligi&mevzuatTertip=5' },
+  sosyalag: { ad: 'Sosyal Ağ Çocuk Koruma Yönetmeliği', url: 'https://www.resmigazete.gov.tr/eskiler/2026/10/20261010-15.pdf' },
+  ileti: { ad: 'Ticari İleti Yönetmeliği', url: 'https://www.mevzuat.gov.tr/File/GeneratePdf?mevzuatNo=20914&mevzuatTur=KurumVeKurulusYonetmeligi&mevzuatTertip=5' },
 };
-export const kanunAdresi = (k) => adres(KANUNLAR[k].no, 1, KANUNLAR[k].tertip);
+export const kanunAdresi = (k) => KANUNLAR[k].url || adres(KANUNLAR[k].no, 1, KANUNLAR[k].tertip);
 
 /** anahtar: [kanun, madde, özet] */
 export const MADDELER = {
@@ -53,6 +58,17 @@ export const MADDELER = {
   vu231: ['vuk', '231', 'Fatura, hizmetten sonra en geç 7 gün içinde düzenlenir.'],
   vu253: ['vuk', '253', 'Defter ve belgeler, izleyen yılın başından itibaren 5 yıl saklanır.'],
   tc136: ['ceza', '134 ve 136', 'Özel hayatı ihlal etmek ve kişisel veriyi hukuka aykırı olarak yaymak suçtur.'],
+  sy5: ['sponsorluk', '5', 'Kişiye sponsorluk, izin verilen yarışmalar için lisanslı sporcuya yapılır.'],
+  sy8: ['sponsorluk', '8', 'Sözleşme yazılıdır; adres, vergi, tutar, süre, yer, banka hesabı ve uyuşmazlık yolu yazar. Sporcu örneğini 10 gün içinde Bakanlığa verir.'],
+  sy12: ['sponsorluk', '12', 'Nakit destek, desteklenen kişinin banka hesabına yatırılır.'],
+  sy13: ['sponsorluk', '13', 'Vergi ya da SGK borcu yüzünden takipte olan kişi sponsor olamaz. Zararlı alışkanlık reklamı yapılamaz.'],
+  gs3: ['gsb', 'ek 3', 'Sponsorluk harcaması doğrudan yapılır ya da desteklenen kişinin banka hesabına yatırılır.'],
+  sa8: ['sosyalag', '8', '15-17 yaşındaki hesaplar gizlidir ve herkese açılamaz; canlı yayın ve takip etmediği kişiden mesaj kapalıdır.'],
+  saG: ['sosyalag', 'geçici 1', 'Mevcut hesapların yaşı 31.3.2027 gününe kadar doğrulanır; 15 yaş altı hesaplar kapatılır.'],
+  il6: ['ileti', '6', 'Tacir ve esnafa ilk iletide önceden onay gerekmez, ama adres İYS\'ye kaydedilir ve ret olup olmadığına bakılır.'],
+  il8: ['ileti', '8 ve 9', 'İletide unvan, MERSİS (esnafta ad ve vergi numarası), iletişim bilgisi ve ücretsiz ret yolu yazar.'],
+  kd29: ['kdv', '29/3', 'KDV indirimi, belgenin ait olduğu yılı izleyen takvim yılının sonuna kadar kullanılabilir.'],
+  ku10: ['kurumlar', '10/1-b', 'Bakanlık onaylı sponsorluk harcamasının tamamı amatör, yarısı profesyonel sporda beyannamede indirilir.'],
   fi86: ['fikir', '86', 'Kişinin resmi, izni olmadan kural olarak yayınlanamaz.'],
 };
 /** "Medeni Kanun m.14" biçiminde kısa atıf */
