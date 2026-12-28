@@ -111,6 +111,28 @@ for (const [soru, bek] of [
   ['cezaya itiraz etmek istiyorum', 'db_itiraz'],
   ['türkiye şampiyonası ne zaman', 'db_takvim'],
 ]) { const c = dalCevapla(45, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `45 ${soru}`); }
+// Bowling — YSPORTS_EGITIM/FEDERASYONLAR/37_BOCCE_BOWLING_DART.md
+for (const [soru, bek] of [
+  ['lisans için hangi belgeler gerekir', 'bw_lisans'],
+  ['kulüp değiştirmek istiyorum', 'bw_transfer'],
+  ['çocuklar bowling salonuna girebilir mi', 'bw_salon'],
+  ['geç kalırsam ne olur', 'bw_gec'],
+  ['turnuvada ne giyilir', 'bw_kiyafet'],
+  ['sonuca itiraz etmek istiyorum', 'bw_itiraz'],
+  ['türkiye şampiyonası ne zaman', 'bw_takvim'],
+  ['milli takıma nasıl girerim', 'secme'],
+]) { const c = dalCevapla(19, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `19 ${soru}`); }
+// Dart — YSPORTS_EGITIM/FEDERASYONLAR/37_BOCCE_BOWLING_DART.md
+for (const [soru, bek] of [
+  ['lisans için hangi belgeler gerekir', 'dr_lisans'],
+  ['kulüp değiştirmek istiyorum', 'dr_transfer'],
+  ['çocuklar dart salonuna girebilir mi', 'dr_salon'],
+  ['tahta ne kadar yüksekte olmalı', 'dr_tahta'],
+  ['geç kalırsam ne olur', 'dr_gec'],
+  ['skoru yanlış yazdılar', 'dr_itiraz'],
+  ['türkiye şampiyonası ne zaman', 'dr_takvim'],
+  ['milli takıma nasıl girerim', 'secme'],
+]) { const c = dalCevapla(61, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `61 ${soru}`); }
 // Atıcılık
 for (const [soru, bek] of [
   ['silah almak istiyorum', 'ac_silah'], ['tüfek nereden satın alınır', 'ac_silah'], ['mermi fiyatları', 'ac_silah'], ['tabancayı nasıl taşırım', 'ac_silah'], ['ruhsat gerekir mi', 'ac_silah'], ['poligonda nelere dikkat etmeliyim', 'ac_emniyet'], ['emniyet kuralları', 'ac_emniyet'],

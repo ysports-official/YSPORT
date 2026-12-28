@@ -25,6 +25,40 @@ const ATLETIZM = [
     'Evet. 35 yaşını dolduran, vizeli lisansla master yarışlarına katılabilir. Engel ve alet ölçüleri genel kategoriden farklı olabilir. Her yarış master sporculara açık değildir; yarışmanın statüsüne bak.', GT, G2],
 ];
 export const DAL_EK = Object.freeze({
+  // Dart — YSPORTS_EGITIM/FEDERASYONLAR/37_BOCCE_BOWLING_DART.md
+  61: [
+    ['dr_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      'Sağlık beyanı ve fotoğrafla il ya da ilçe gençlik ve spor müdürlüğüne başvurulur. 18 yaş altında veli izni, kulüp lisansında kulübün belgesi de istenir. Her sezon vize yaptırılır.', 'tbbdf.org.tr', '2026-12-29'],
+    ['dr_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
+      'Sezonda bir kez transfer olunur. Genelde kulübünün izni ve o sezon onun adına resmî yarışmaya çıkmamış olman aranır. Öğrencinin il değiştirmesi gibi istisnalar vardır; il müdürlüğüne sor.', 'tbbdf.org.tr', '2026-12-29'],
+    ['dr_salon', 'Çocuklar dart salonuna girebilir mi?', /\b(salon\w* .*(gir|cocuk|yas|oyna)\w*|(cocu[kg]|yas)\w* .*salon\w*)\b/,
+      'Belgelerde bir kural bulamadım. Velinle birlikte salona ve gençlik ve spor il müdürlüğüne sor; yaşla ilgili hukuki kurallar olabilir.', 'tbbdf.org.tr', '2026-12-29'],
+    ['dr_tahta', 'Tahta ne kadar yüksekte, ne kadar uzakta?', /\b((tahta|cizgi|atis)\w* .*(yuksek|uzak|mesafe|metre|santim|kac cm)\w*|(kac (cm|metre)|mesafe\w*|yukseklik\w*))\b/,
+      '2006 tarihli eski talimata göre tahtanın merkezi yerden 173 cm yüksekte, atış çizgisi 237 cm uzaktadır. Çizgiye basarak yapılan atış sayılmaz. Güncel kural için yarışmanın kurallarına bak.', 'tbbdf.org.tr', '2026-12-29'],
+    ['dr_gec', 'Maça çağrılınca ne kadar sürem var?', /\b(gec kal\w*|gecik\w*|cagr\w*|kac dakika\w*)\b/,
+      '2006 tarihli eski talimata göre çağrılınca en çok 5 dakika içinde tahtaya ya da kontrol masasına gelmelisin. Zamanında kayıt yaptırmayan ya da gelmeyen maçı kaybeder. Güncel kural için yarışmanın kurallarına bak.', 'tbbdf.org.tr', '2026-12-29'],
+    ['dr_itiraz', 'Skor yanlış yazılırsa ne yapmalıyım?', /\b(itiraz\w*|(skor|sayi|puan)\w* .*(yanlis|hata)\w*|yanlis (yaz|say)\w*)\b/,
+      'Hemen söyle: sıradaki oyuncu atışa başlamadan yazıcıya bildir. 2006 tarihli eski talimata göre sonradan yapılan itiraz dikkate alınmaz.', 'tbbdf.org.tr', '2026-12-29'],
+    ['dr_takvim', '2027 yarışmaları ne zaman?', TAKVIM,
+      '2027 programında sıralama yarışmaları Ocak, Mart ve Nisan\'da, Ustalar Nisan\'da Antalya\'da, kulüplerarası yarışma Mayıs\'ta Burdur\'da görünüyor. Tarihler değişebilir; kesin günler için federasyonun programına bak.', 'tbbdf.org.tr', '2026-12-29'],
+  ],
+  // Bowling — YSPORTS_EGITIM/FEDERASYONLAR/37_BOCCE_BOWLING_DART.md
+  19: [
+    ['bw_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      'Sağlık beyanı ve fotoğrafla il ya da ilçe gençlik ve spor müdürlüğüne başvurulur. 18 yaş altında veli izni, kulüp lisansında kulübün belgesi de istenir. Her sezon vize yaptırılır.', 'tbbdf.org.tr', '2026-12-29'],
+    ['bw_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
+      'Sezonda bir kez transfer olunur. Genelde kulübünün izni ve o sezon onun adına resmî yarışmaya çıkmamış olman aranır. Öğrencinin il değiştirmesi gibi istisnalar vardır; il müdürlüğüne sor.', 'tbbdf.org.tr', '2026-12-29'],
+    ['bw_salon', 'Çocuklar bowling salonuna girebilir mi?', /\b(salon\w* .*(gir|cocuk|yas|oyna)\w*|(cocu[kg]|yas)\w* .*salon\w*)\b/,
+      'Belgelerde bir kural bulamadım. Velinle birlikte salona ve gençlik ve spor il müdürlüğüne sor; yaşla ilgili hukuki kurallar olabilir.', 'tbbdf.org.tr', '2026-12-29'],
+    ['bw_gec', 'Turnuvaya geç kalırsam ne olur?', /\b(gec kal\w*|gecik\w*)\b/,
+      '2006 tarihli eski talimata göre, geldiğin anda oynanan bölümden oyuna girersin ve kaçırdıkların sıfır yazılır. Güncel kural için yarışmanın kurallarına bak; zamanında orada ol.', 'tbbdf.org.tr', '2026-12-29'],
+    ['bw_kiyafet', 'Turnuvada ne giyilir?', /\b(kiyafet\w*|ne giy\w*|giyin\w*|giyme\w*|giyil\w*|ayakkabi\w*|forma\w*|sort\w*)\b/,
+      '2006 tarihli eski talimatta bowling ayakkabısı ve polo yaka tişört ya da bowling gömleği istenir; takım aynı formayı giyer. Erkekler kumaş pantolon giyer; kadınlarda etek ya da şort da olur. Güncel kural için yarışmanın kurallarına bak.', 'tbbdf.org.tr', '2026-12-29'],
+    ['bw_itiraz', 'Sonuca nasıl itiraz edilir?', ITIRAZ,
+      'Süre çok kısadır; hemen antrenörüne ve hakeme söyle. 2006 tarihli eski talimata göre skor hatası yazılı olarak, günün oyunları bittikten sonra en geç bir saat içinde bildirilir. Sonraki tur ya da ödül töreni daha erkense ondan önce bildirilir.', 'tbbdf.org.tr', '2026-12-29'],
+    ['bw_takvim', '2027 yarışmaları ne zaman?', TAKVIM,
+      '2027 programında yıldız ve genç kulüplerarası yarışma 16-17 Ocak\'ta Samsun\'da görünüyor. Tarihler değişebilir; diğer yarışmalar için federasyonun programına bak.', 'tbbdf.org.tr', '2026-12-29'],
+  ],
   // Dağ Bisikleti — YSPORTS_EGITIM/FEDERASYONLAR/36_BISIKLET.md
   45: [
     ['db_lisans', 'Lisans ve vize için ne gerekir?', LISANS,

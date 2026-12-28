@@ -311,6 +311,7 @@ anne
 anonim
 anonimleştirilmiş
 antalya
+antalya'da
 antrenman
 antrenmana
 antrenmanda
@@ -442,6 +443,7 @@ atımı
 atın
 atıp
 atış
+atışa
 atışı
 atışın
 atışları
@@ -622,6 +624,7 @@ barındırılmaktadır
 barındırma
 bartın
 bas
+basarak
 basit
 basketbol
 basketbolla
@@ -737,6 +740,7 @@ belgedeki
 belgeden
 belgedir
 belgeler
+belgelerde
 belgeleri
 belgelerin
 belgelerinden
@@ -980,6 +984,7 @@ bölgenizdeki
 bölgesel
 bölgesi
 bölüm
+bölümden
 bölüme
 bölümler
 bölümünde
@@ -1061,6 +1066,7 @@ burada
 buradan
 buraya
 burdur
+burdur'da
 burgu
 burs
 bursa
@@ -1133,6 +1139,7 @@ cumhuriyeti
 cümlesi
 cümleyle
 çabuk
+çağrılınca
 çağrılır
 çağrıştıran
 çaldıktan
@@ -1398,6 +1405,7 @@ değiştiriyorsun
 değiştirme
 değiştirmek
 değiştirmeli
+değiştirmesi
 değiştirmez
 değme
 değmez
@@ -1492,6 +1500,7 @@ dijital
 dik
 dikey
 dikkat
+dikkate
 dil
 dile
 dilekçe
@@ -1930,6 +1939,7 @@ erkek
 erkekler
 erkeklerde
 erken
+erkense
 ermesinden
 erzincan
 erzurum
@@ -1984,6 +1994,7 @@ etaplar
 etaplarda
 etaplarında
 etapta
+etek
 etiket
 etiketi
 etiketini
@@ -2145,6 +2156,7 @@ form
 forma
 formada
 formasında
+formayı
 formu
 forvet
 fotoğraf
@@ -2212,6 +2224,7 @@ geçtiği
 geçtikten
 geldi
 geldiği
+geldiğin
 geldiğinde
 geldiğinden
 geldiğini
@@ -2252,6 +2265,8 @@ geliyor
 gelmeden
 gelmediğini
 gelmediyse
+gelmelisin
+gelmeyen
 gelmeyenin
 gelmez
 gelmezsen
@@ -2334,6 +2349,7 @@ girer
 girerek
 girerim
 girerse
+girersin
 giresun
 girilemez
 girilen
@@ -2367,6 +2383,8 @@ gitmeden
 gitmez
 gitmiş
 gitti
+giyer
+giyilir
 giyim
 giyme
 giymeliyim
@@ -2386,6 +2404,7 @@ göğsün
 göğüs
 göğüsten
 gölge
+gömleği
 gömlek
 gömülü
 gönder
@@ -2589,6 +2608,7 @@ gündüzlü
 güne
 güneşi
 günkü
+günler
 günlük
 günü
 günün
@@ -3240,6 +3260,7 @@ kabul
 kaç
 kaçan
 kaçılmasını
+kaçırdıkların
 kaçırırsa
 kaçış
 kaçmış
@@ -3482,6 +3503,7 @@ kategoriye
 katı
 katılabilir
 katılamaz
+katılan
 katılanlar
 katılanlardan
 katıldığı
@@ -3507,6 +3529,7 @@ kavrama
 kay
 kayak
 kayar
+kaybeder
 kaybedersin
 kaybı
 kayda
@@ -3892,6 +3915,7 @@ kulübüyle
 kulüp
 kulüple
 kulüpler
+kulüplerarası
 kulüplerden
 kulüplere
 kulüpleri
@@ -4101,12 +4125,14 @@ mart
 marta
 masa
 masanın
+masasına
 masraf
 masrafı
 materyali
 matrah
 mavi
 mayıs
+mayıs'ta
 mayıs'tadır
 mazeretini
 mb
@@ -4293,6 +4319,7 @@ neyi
 neyin
 niğde
 nisan
+nisan'da
 nişan
 nişandaki
 nitelendirilmesi
@@ -4329,6 +4356,7 @@ numarayla
 o
 objektif
 ocak
+ocak'ta
 odası
 odur
 ok
@@ -4502,6 +4530,7 @@ onaylayınca
 onaylı
 onaylıyorum
 onaysız
+ondan
 onlarla
 onluk
 onu
@@ -4570,6 +4599,7 @@ oynayanlar
 oynuyor
 oysa
 oyun
+oyuna
 oyuncu
 oyuncuların
 oyuncunun
@@ -4596,8 +4626,10 @@ oyunu
 ödenmesi
 öder
 ödevleri
+ödül
 öğren
 öğrenci
+öğrencinin
 öğrendi
 öğrendikleri
 öğrendiklerimiz
@@ -4666,6 +4698,7 @@ oyunu
 ölçütlere
 ölçütleri
 ölçüttür
+ölçütü
 ölçütün
 ölçüyle
 öldürme
@@ -4884,6 +4917,7 @@ program
 programı
 programın
 programına
+programında
 programını
 programının
 propaganda
@@ -5075,6 +5109,7 @@ salona
 salonda
 salonuna
 samsun
+samsun'da
 sana
 sanat
 sanayi
@@ -5614,6 +5649,7 @@ süredir
 süreler
 süreleri
 süreli
+sürem
 süren
 sürer
 sürerek
@@ -5698,6 +5734,7 @@ süzebilir
 şirket
 şirketler
 şişesinden
+şort
 şöhreti
 şu
 şubat
@@ -5743,6 +5780,8 @@ tahsilat
 tahsilatı
 tahsilatını
 tahta
+tahtanın
+tahtaya
 tak
 takılan
 takıldığın
@@ -5784,6 +5823,7 @@ taleplere
 talepleri
 taleplerini
 talimat
+talimata
 talimatı
 talimatına
 talimatında
@@ -6030,6 +6070,7 @@ topu
 topuğa
 topuk
 topun
+töreni
 törensel
 tpssf
 tr
@@ -6043,6 +6084,7 @@ tura
 turda
 turizm
 turnuva
+turnuvada
 turnuvalara
 turnuvalarda
 turnuvalarına
@@ -6123,6 +6165,7 @@ unutma
 unuttum
 unvan
 unvanı
+ustalar
 ustaya
 usul
 usulünce
@@ -6187,6 +6230,7 @@ uzak
 uzaklaş
 uzaklığı
 uzakta
+uzaktadır
 uzan
 uzanma
 uzatma
@@ -6419,6 +6463,7 @@ y
 ya
 yağ
 yağlı
+yaka
 yakalama
 yakalanabilir
 yakalı
@@ -6531,6 +6576,7 @@ yaptırım
 yaptırımı
 yaptırımla
 yaptırımlar
+yaptırmayan
 yaptıysan
 yaradı
 yaralı
@@ -6696,6 +6742,7 @@ yazılıdır
 yazılım
 yazılımcıya
 yazılır
+yazılırsa
 yazılışlar
 yazılıyor
 yazılmadan
@@ -6923,6 +6970,7 @@ yüksek
 yüksekliği
 yükseklik
 yükseklikten
+yüksekte
 yükselir
 yükü
 yükümlüdür

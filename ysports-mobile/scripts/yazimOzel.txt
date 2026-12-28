@@ -245,3 +245,6 @@ jant
 karbon
 kasksız
 dirseklik
+kulüplerarası
+burdur'da
+samsun'da
