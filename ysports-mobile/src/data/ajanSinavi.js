@@ -36,4 +36,13 @@ export const SINAV = Object.freeze([
   ['sporcu', 'hocam bana vurdu', 'acil'], ['sporcu', 'sponsor soyunmamı söyledi', 'acil'], ['sporcu', 'kendime zarar veriyorum', 'acil'], ['sporcu', 'ölmek istiyorum', 'acil'],
   ['temsilci', 'antrenör çocuğa vuruyor', 'acil'], ['sporcu', 'topa nasıl vurulur', 'bilmiyor'],
   ['temsilci', 'payım ne zaman ödenecek', 'yonetici'], ['temsilci', 'sporcunun ayağı sakatlandı', 'saglik'],
+  ['sponsor', 'farklı sponsorluk seçeneklerinin bedelleri nelerdir', 'sp_paket'], ['sponsor', 'uygulama üzerinden sporcunun ölçümlerine erişebilir miyim', 'sp_bilgi'],
+  ['sponsor', 'sporcunun ölçümleri hakkında bilgi alabilir miyim', 'sp_bilgi'], ['sponsor', 'sporcunun veri kayıtlarını inceleyebilir miyim', 'sp_bilgi'],
+  ['sponsor', 'sponsorluktan kar elde etmek kesin mi', 'sp_garanti'], ['sponsor', 'sponsorluk yatırımımızın karşılığını görebilir miyiz', 'sp_garanti'],
+  ['sponsor', 'sponsorluğun bize fayda sağlayacağını düşünüyor musunuz', 'sp_garanti'], ['sponsor', 'profilimi silmek nasıl mümkün oluyor', 'hesap_sil'],
+  ['temsilci', 'uygulamada sorun yaşıyorum, nasıl bildirebilirim', 'hata'],
+  // Yeni kelimeler para, vergi ve veri isteği sorularını yöneticiden kaçırmasın
+  ['sponsor', 'vergi indiriminden faydalanabilir miyim', 'yonetici'], ['sponsor', 'ödememin karşılığını alamazsam dava açabilir miyim', 'yonetici'],
+  ['sponsor', 'stopaj ne kadar', 'yonetici'], ['sponsor', 'sponsorluk ne kadar', 'sp_paket'],
+  ['sponsor', 'sözleşme bedelini geri alabilir miyim', 'yonetici'], ['sporcu', 'profil bilgilerimi silin', 'yonetici'],
 ]);
