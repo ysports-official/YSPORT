@@ -14,7 +14,7 @@ const TABS = [
   { key: 'all',      label: 'Tümü'    },
   { key: 'pending',  label: 'Bekleyen' },
   { key: 'accepted', label: 'Kabul'   },
-  { key: 'rejected', label: 'Red'     },
+  { key: 'rejected', label: 'Ret'     },
 ];
 
 function relativeTime(ts) {

@@ -241,7 +241,7 @@ EK_ALANLAR = {
          ("checkout_yuzde", "Checkout yüzdesi", "%", "yuksek"), ("yuz_seksen", "180 sayısı", "adet", "yuksek")],
     # --- takim (bireysel istatistik federasyon belgesinde zorunlu değil: ÖNERİ, puana girmez)
     1:  [("gol", "Gol", "adet", "bilgi", _ONERI), ("asist", "Asist", "adet", "bilgi", _ONERI), ("ayak", "Kullandığı ayak", _M, "bilgi", _ONERI)],
-    2:  [("sayi", "Sayı", "adet", "bilgi", _ONERI), ("ribaund", "Ribaund", "adet", "bilgi", _ONERI),
+    2:  [("sayi", "Sayı", "adet", "bilgi", _ONERI), ("ribaund", "Ribaunt", "adet", "bilgi", _ONERI),
          ("asist", "Asist", "adet", "bilgi", _ONERI), ("top_calma", "Top çalma", "adet", "bilgi", _ONERI), ("blok", "Blok", "adet", "bilgi", _ONERI)],
     3:  [("smac", "Smaç sayısı", "adet", "bilgi", _ONERI), ("blok", "Blok", "adet", "bilgi", _ONERI), ("servis_sayisi", "Servis sayısı", "adet", "bilgi", _ONERI)],
     26: [("gol", "Gol", "adet", "bilgi", _ONERI), ("asist", "Asist", "adet", "bilgi", _ONERI), ("ceza_dk", "Ceza dakikası", "dakika", "bilgi", _ONERI)],

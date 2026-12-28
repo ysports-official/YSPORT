@@ -123,6 +123,9 @@ export async function hesabiSil(rol = 'sporcu', ilerleme = () => {}) {
 
   // ─ 3. Profil kayıtları ─
   ilerleme('Profil siliniyor…');
+  if (rol === 'sporcu') {
+    try { await deleteDoc(doc(db, 'sponsorKartlari', uid)); } catch (e) { console.warn('sponsor kartı silinemedi:', e.message); }
+  }
   const kurumKoleksiyonu = { kulup: 'kulupler', federasyon: 'federasyonlar', temsilci: 'ilTemsilcileri' }[rol];
   for (const kol of ['sporcular', kurumKoleksiyonu].filter(Boolean)) {
     try { await deleteDoc(doc(db, kol, uid)); }

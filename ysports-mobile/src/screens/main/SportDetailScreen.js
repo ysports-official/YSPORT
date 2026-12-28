@@ -38,7 +38,7 @@ export default function SportDetailScreen({ route, navigation }) {
 
   useEffect(() => {
     getDocs(query(
-      collection(db, 'sporcular'),
+      collection(db, sponsor ? 'sponsorKartlari' : 'sporcular'),
       where('sporDali', '==', sport.name),
       // GÖRÜNÜRLÜK FİLTRESİ (3 Ağu 2026): iki eşitlik filtresi birlikte
       // bileşik dizin gerektirmez, Firestore tek alan dizinleriyle karşılar.

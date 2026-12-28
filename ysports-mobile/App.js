@@ -22,6 +22,7 @@ import OnayKapisiScreen from './src/screens/OnayKapisiScreen';
 import { gerekenBelgeler } from './src/data/legalTexts';
 import { onayOzeti } from './src/services/consentRules';
 import { onayOzetiYaz } from './src/services/ConsentService';
+import { kartiIzle } from './src/services/SponsorKarti';
 import ParentConsentScreen  from './src/screens/ParentConsentScreen';
 import ProfilTamamlaScreen  from './src/screens/ProfilTamamlaScreen';
 
@@ -92,6 +93,10 @@ export default function App() {
   // Yönetici sözleşme ve veli onayı eksiklerini bu küçük özetten görür (ad ve e-posta içermez).
   const ozet = user && profile?.role ? JSON.stringify(onayOzeti(profile)) : null;
   useEffect(() => { if (ozet) onayOzetiYaz(user.uid, profile); }, [user, ozet]);
+
+  // Sponsorun gördüğü kart, sporcunun kaydı değiştikçe yenilenir.
+  const sporcuMu = profile?.role === 'sporcu';
+  useEffect(() => (user && sporcuMu ? kartiIzle(user.uid) : undefined), [user, sporcuMu]);
 
   if (showSplash) return <SplashScreen onFinish={() => setShowSplash(false)} />;
   if (user === undefined) return <Loading />;

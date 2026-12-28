@@ -151,7 +151,7 @@ export default function PanelGezginiScreen({ navigation }) {
         <Text style={s.bolum}>TEST VERİSİ</Text>
         <Text style={s.bolumAlt}>
           Boş ekranı test etmek bir şey söylemez. Bu düğme KENDİ hesabına örnek
-          ölçüm yazar; hepsi test:true işaretli, tek düğmeyle silinir.
+          ölçüm yazar; hepsi deneme diye işaretli, tek düğmeyle silinir.
         </Text>
 
         <TouchableOpacity style={[s.btn, { borderColor: renk.basari }]}

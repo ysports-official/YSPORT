@@ -13,7 +13,7 @@ import { ALICI_ADI, anlasmaDurumu, anlasmaOlustur, gecerliOlaylar, olayOlustur }
 import { SOZLESME_METNI_GUNCEL } from '../../services/denetimAjani';
 import { hukukBak, metinUygun } from '../../services/HukukServisi';
 import PanelBaslik from '../../components/PanelBaslik';
-import { Alan, Dugme, Satir, bugun, defterFisi, goster, olayRef, paketYaz, st, tl, useMuhasebe } from '../../components/MuhasebeParca';
+import { Alan, Dugme, Satir, bugun, defterFisi, goster, olayYaz, paketYaz, st, tl, useMuhasebe } from '../../components/MuhasebeParca';
 import { renk } from '../../theme';
 
 const ISLEM = { fatura: 'Y SPORTS faturası', bildirim: 'Bakanlık bildirimi', bitti: 'Kampanya bitişi', rapor: 'Yükümlülük raporu', fesih: 'Fesih' };
@@ -83,7 +83,7 @@ function OlayFormu({ a, tur, alici, veri, kapat }) {
   const odeme = tur === 'odeme', fatura = tur === 'fatura';
   const bas = () => f.gonder(() => {
     const o = olayOlustur(a, veri.olaylar, { tur, alici, tarih: tarihOku(f.v.tarih), belgeNo: f.v.belgeNo, kurus: kurusOku(f.v.kurus), kesintiKurus: kurusOku(f.v.kesinti), kdvKurus: kurusOku(f.v.kdv) }, bugun());
-    const y = [[olayRef(), o]];
+    const y = [olayYaz(o, veri.olaylar)];
     if (fatura) y.push(defterFisi(veri, hizmetFaturasi({ alici: a.sponsor, belgeNo: o.belgeNo, tarih: o.tarih, matrah: o.kurus, kdvKurus: o.kdvKurus })));
     if (odeme && alici === 'platform') y.push(defterFisi(veri, tahsilat({ bankaNo: o.belgeNo, tarih: o.tarih, kurus: o.kurus })));
     return y;
@@ -116,7 +116,7 @@ function Anlasma({ a, veri }) {
       try {
         if (o.tur === 'fatura' && olaylar.some((x) => x.tur === 'odeme' && x.alici === 'platform')) throw new Error('Önce bu faturanın tahsilatını iptal et.');
         if (o.tur === 'bitti' && olaylar.some((x) => x.tur === 'rapor')) throw new Error('Önce yükümlülük raporunu iptal et.');
-        const y = [[olayRef(), { anlasmaId: a.id, tur: 'iptal', hedef: o.id, tarih: bugun() }]];
+        const y = [olayYaz({ anlasmaId: a.id, tur: 'iptal', hedef: o.id, tarih: bugun() }, veri.olaylar)];
         const on = o.tur === 'fatura' ? 'fatura_' : o.alici === 'platform' ? 'banka_' : null;
         const f = on && veri.defter.find((x) => x.anahtar.startsWith(on) && x.belgeNo === o.belgeNo && !iptalMi(veri.defter, x));
         if (f) y.push(defterFisi(veri, tersKayit(f, { belgeNo: `IPTAL-${f.belgeNo}`, tarih: tersTarihi(veri.kapanislar, f, bugun()) })));

@@ -153,6 +153,28 @@ service cloud.firestore {
         && (d.get('consentStatus', '') == once.get('consentStatus', '')
             || d.get('consentStatus', '') == get(/databases/$(database)/documents/users/$(uid)).data.get('consentStatus', ''));
     }
+    function sponsorMu() {
+      let yol = /databases/$(database)/documents/users/$(request.auth.uid);
+      return exists(yol) && get(yol).data.get('role', '') == 'sponsor';
+    }
+    // Sponsor kartının her alanı asıl kayıtla aynı olmalı; fazlası (puan, kulüp, telefon) yazılamaz.
+    function kartSosyal(d, s, ag) {
+      return !(ag in d.sosyal) || (d.sosyal[ag] == s.get('sosyal', {}).get(ag, null) && s.get('sosyalDogrulama', {}).get(ag, false) == true);
+    }
+    function kartUygun(uid) {
+      let d = request.resource.data;
+      let s = get(/databases/$(database)/documents/sporcular/$(uid)).data;
+      return d.keys().hasOnly(['fullName', 'sporDali', 'sehir', 'fotoUrl', 'sporcuNotu', 'sosyal', 'sosyalDogrulama', 'visibility', 'isMinor', 'updatedAt'])
+        && s.get('visibility', '') == 'public' && s.get('isMinor', true) == false && yetiskin(uid)
+        && d.visibility == 'public' && d.isMinor == false && d.updatedAt == request.time
+        && d.fullName is string && d.fullName.size() > 0
+        && (d.fullName == s.get('fullName', '') || d.fullName == s.get('ad', '') + ' ' + s.get('soyad', '') || d.fullName == s.get('ad', ''))
+        && d.sporDali == s.get('sporDali', '') && d.sehir == s.get('sehir', '') && d.fotoUrl == s.get('fotoUrl', null)
+        && (d.sporcuNotu == '' || d.sporcuNotu == s.get('sporcuNotu', ''))
+        && d.sosyal is map && d.sosyal.keys().hasOnly(['instagram', 'tiktok', 'youtube', 'x'])
+        && d.sosyalDogrulama is map && d.sosyalDogrulama.keys().hasOnly(d.sosyal.keys())
+        && kartSosyal(d, s, 'instagram') && kartSosyal(d, s, 'tiktok') && kartSosyal(d, s, 'youtube') && kartSosyal(d, s, 'x');
+    }
     function acikSporcu(uid) {
       let yol = /databases/$(database)/documents/sporcular/$(uid);
       return exists(yol) && get(yol).data.get('visibility', '') == 'public';
@@ -198,12 +220,22 @@ service cloud.firestore {
       allow delete: if isSelf(uid);
     }
 
+    // ─── sponsorKartlari ────────────────────────────────────────────────
+    match /sponsorKartlari/{uid} {
+      allow get:    if isAuth();
+      allow list:   if isAuth() && request.query.limit <= 100;
+      allow create, update: if isSelf(uid) && kartUygun(uid);
+      allow delete: if isSelf(uid);
+    }
+
     // ─── sporcular ──────────────────────────────────────────────────────
     // Halka açık keşif (ScoutFeed, Athletes, SportDetail) yalnızca
     // visibility=='public' olanları görür. 18 yaş altı hesaplar
     // 'restricted' açıldığı için buraya DÜŞMEZ.
     match /sporcular/{uid} {
-      allow get:    if isSelf(uid) || resource.data.visibility == 'public' || kapsamda(resource.data);
+      // SPONSOR (28 Ara 2026): bu kayıtta puan, kulüp, lisans ve doğum yılı var; sponsor yalnız
+      // aşağıdaki sponsorKartlari'nı okur (Sponsor Aracılık Sözleşmesi m.8.2).
+      allow get:    if isSelf(uid) || (isAuth() && resource.data.visibility == 'public' && !sponsorMu()) || kapsamda(resource.data);
 
       // ⚠️ BURASI BİR ÇOCUK GÜVENLİĞİ KURALIDIR — gevşetilmemeli.
       //
@@ -225,7 +257,8 @@ service cloud.firestore {
       allow list:   if kapsamda(resource.data) ||
                        (isAuth()
                         && request.query.limit <= 100
-                        && resource.data.visibility == 'public');
+                        && resource.data.visibility == 'public'
+                        && !sponsorMu());
       // Yalnızca sporcu rolü sporcu kaydı açabilir ve doğrulanmış alanları
       // kendisi dolduramaz.
       allow create: if isSelf(uid) && rolu(uid) == 'sporcu'

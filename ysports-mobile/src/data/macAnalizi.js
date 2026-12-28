@@ -8,6 +8,8 @@
  * kaynak: yoksa liste genel spor bilgisidir, yayınla doğrulanmadı.
  */
 const T = (olay, diger, ...kaynak) => ({ olay, diger, kaynak });
+/** Yazımı düzeltilen adların kayıttaki eski anahtarı: geçmiş maçlar kopmasın. */
+const ESKI_ANAHTAR = { Ribaunt: 'ribaund' };
 const PMC = (n) => `https://pmc.ncbi.nlm.nih.gov/articles/PMC${n}/`;
 const GURES = 'https://academy.uww.org/app/uploads/2019/10/TECHNICAL-ACTICAL-ANALYSIS-OF-MEN’S-WRESTLING-A-CASE-STUDY-OF-THE-72ND-NATIONAL-ATHLETIC-MEET-OF-2017-IN-JAPAN.pdf';
 const GPS = ['Koşu mesafesi ve sprint|c', 'Hızlanma ve yavaşlama|c'];
@@ -15,7 +17,7 @@ const GPS = ['Koşu mesafesi ve sprint|c', 'Hızlanma ve yavaşlama|c'];
 export const PRO = {
   'Futbol': T(['Şut+', 'Pas+', 'İkili mücadele+', 'Çalım+', 'Top kaybı', 'Top kazanma'], ['Gol ve asist|f:gol', 'Dakika|f:dakika', 'Şut tekniği|a:sut_ayak', ...GPS, 'Beklenen gol (xG)|k', 'Saha konumu ve ısı haritası|y'],
     PMC(6806213), 'https://barcainnovationhub.fcbarcelona.com/blog/physical-kpis-in-modern-football-what-to-measure-and-why/', 'https://geospatialworld.net/prime/case-study/location-and-business-intelligence/how-location-technology-helps-real-madrid-improve-team-performance-2/'),
-  'Basketbol': T(['İki sayılık+', 'Üç sayılık+', 'Serbest atış+', 'Ribaund', 'Asist', 'Top kaybı'], ['Sayı, blok, top çalma|f:sayi', 'Atış tekniği|a:basket_sut', 'Sıçrama|a:sicrama', 'Oyuncu yükü|c', 'Şut haritası|y'],
+  'Basketbol': T(['İki sayılık+', 'Üç sayılık+', 'Serbest atış+', 'Ribaunt', 'Asist', 'Top kaybı'], ['Sayı, blok, top çalma|f:sayi', 'Atış tekniği|a:basket_sut', 'Sıçrama|a:sicrama', 'Oyuncu yükü|c', 'Şut haritası|y'],
     'https://www.researchgate.net/publication/326219561_Load_monitoring_system_in_top-level_basketball_team_Relationship_between_external_and_internal_training_load'),
   'Voleybol': T(['Smaç+', 'Servis+', 'Servis karşılama+', 'Blok+', 'Savunma', 'Sıçrama'], ['Smaç kolu|a:smac', 'Sıçrama yüksekliği (yaklaşık)|a:sicrama', 'Sıçrama yükü|c'], PMC(9610012)),
   'Tenis': T(['Birinci servis+', 'İkinci servis+', 'Kazandıran vuruş', 'Basit hata', 'Kısa ralli puanı+', 'File puanı+'], ['Servis hareketi|a:servis', 'Sıralama puanı|f:siralama_puani', 'Servis hızı ve top yeri|k'], 'https://www.researchgate.net/publication/12114376_A_notational_analysis_of_elite_tennis_strategy'),
@@ -74,7 +76,7 @@ export const PRO = {
   'E-Spor': T(['Öldürme', 'Asist', 'Ölüm', 'Hedef alma+', 'Takım savaşı+'], ['Reyting|f:reyting', 'Galibiyet oranı|f:galibiyet_orani', 'Oturuş|a:oturus', 'Oyun içi veri (API)|y'], 'https://opus.lib.uts.edu.au/bitstream/10453/144305/2/Performance%20analysis%20in%20esports%20combined%20v3%20Authors%20Manuscript.pdf'),
   'Satranç': T(['Hamle geçişi@', 'Büyük hata', 'Kaçan fırsat', 'Taktik+'], ['Reyting|f:reyting', 'Oturuş|a:oturus', 'Hamle doğruluğu (motorla)|y'], 'https://www.lichess.org/page/accuracy'),
   'Briç': T(['Kontrat+', 'Savunma+', 'Deklarasyon hatası', 'Oyun hatası'], ['Yüzde skoru|f:yuzde_skoru', 'Oturuş|a:oturus']),
-  'Bilardo': T(['Vuruş+', 'Uzun vuruş+', 'Savunma vuruşu+', 'Faul'], ['Ortalama|f:ortalama_ga', 'En yüksek seri|f:en_yuksek_seri', 'Isteka hareketi|a:isteka']),
+  'Bilardo': T(['Vuruş+', 'Uzun vuruş+', 'Savunma vuruşu+', 'Faul'], ['Ortalama|f:ortalama_ga', 'En yüksek seri|f:en_yuksek_seri', 'Istaka hareketi|a:isteka']),
   'Dart': T(['Triple 20+', 'Bitiriş (double)+', '180', '100 üstü seri'], ['Üç ok ortalaması|f:uc_ok_ortalama', 'Bitiriş yüzdesi|f:checkout_yuzde', 'Atış kolu|a:dart_atis'], 'https://mssanz.org.au/modsim2025/files/M01.aly.pdf'),
   'Powerlifting': T(['Squat denemesi+', 'Bench denemesi+', 'Deadlift denemesi+'], ['Toplam kilo|f:toplam_kg', 'Squat açısı|a:squat', 'Bench tekrarı|a:bench', 'Bar hızı|c']),
   'Parkur': T(['Engel+', 'İniş+', 'Bölüm geçişi@', 'Düşme'], ['Hakem puanı|f:toplam', 'Sıçrama|a:sicrama']),
@@ -100,7 +102,7 @@ export const olayAnahtari = (ad) => ad.toLocaleLowerCase('tr').replace(/[çğı�
 export function dalOlaylari(dal) {
   return (Object.hasOwn(PRO, dal) ? PRO[dal].olay : []).map((s) => {
     const son = s.at(-1), ad = '+@'.includes(son) ? s.slice(0, -1) : s;
-    return { k: olayAnahtari(ad), ad, tur: son === '+' ? 'isabet' : son === '@' ? 'gecis' : 'sayi' };
+    return { k: ESKI_ANAHTAR[ad] || olayAnahtari(ad), ad, tur: son === '+' ? 'isabet' : son === '@' ? 'gecis' : 'sayi' };
   });
 }
 

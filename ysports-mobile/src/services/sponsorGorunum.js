@@ -22,6 +22,18 @@ export function sponsoraGorunurMu(s) {
   return s.consentStatus === 'approved';
 }
 
+/** Sponsora açılan kaydın alanları (sponsorKartlari/{uid}); görünmemesi gereken sporcuda null. 18 yaş altına kart açılmaz. */
+export function sponsorKarti(s) {
+  if (!sponsoraGorunurMu(s) || s.isMinor !== false) return null;
+  const p = sponsorProfili('', s);
+  if (!p.ad) return null;
+  return {
+    fullName: p.ad, sporDali: p.sporDali, sehir: p.sehir, fotoUrl: p.fotoUrl, sporcuNotu: p.sporcuNotu,
+    sosyal: p.sosyal, sosyalDogrulama: Object.fromEntries(Object.keys(p.sosyal).map((k) => [k, true])),
+    visibility: 'public', isMinor: false,
+  };
+}
+
 const cocukMu = (s) => s.isMinor !== false;
 
 /** Kart ve detay için profil — yalnız izinli alanlar. */

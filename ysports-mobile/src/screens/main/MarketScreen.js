@@ -67,7 +67,7 @@ function SponsorPiyasa({ navigation, route }) {
   const yukle = useCallback(async () => {
     setErr('');
     try {
-      const snap = await getDocs(query(collection(db, 'sporcular'), where('visibility', '==', 'public'), limit(100)));
+      const snap = await getDocs(query(collection(db, 'sponsorKartlari'), limit(100)));
       setListe(snap.docs
         .filter((d) => sponsoraGorunurMu(d.data()))
         .map((d) => ({ p: sponsorProfili(d.id, d.data()), ms: d.data().updatedAt?.toMillis?.() || 0 }))

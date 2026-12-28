@@ -7,6 +7,8 @@
  * Temsilci işçi değildir (sözleşme m.1.2): koç ÖNERİR, emir vermez, ceza ya da bedel hesabı yapmaz.
  * kocOzet/{uid} belgesinde yalnız sayı durur; sporcu adı yazılmaz.
  */
+import { puanBekliyor } from './puanDurumu.js';
+
 const GUN = 864e5;
 export const YILLIK_ETKINLIK = 4;   // temsilci sözleşmesi m.3.2
 const ms = (t) => (t?.toMillis ? t.toMillis() : typeof t === 'number' ? t : typeof t === 'string' ? Date.parse(t) || 0 : 0);
@@ -37,7 +39,7 @@ export function olc(ham, uid, hafta, simdi = Date.now()) {
     sporcu: sporcular.length, kulup,
     aday: adaylar.filter((a) => !a.durum || a.durum === 'bekliyor').length,
     veli: sporcular.filter((s) => s.isMinor === true && s.consentStatus !== 'approved').length,
-    dogrula: sporcular.filter((s) => typeof s.sgdScore !== 'number').length,
+    dogrula: sporcular.filter(puanBekliyor).length,
     degerlendir: sporcular.filter((s) => !s.kocPuani).length,
     etkinlik: etkinlikler.filter((g) => g.startsWith(yil)).length,
   };
@@ -45,7 +47,7 @@ export function olc(ham, uid, hafta, simdi = Date.now()) {
     sayi, duyuruVar: benim.some((d) => simdi - ms(d.createdAt) < 30 * GUN),
     yapilan: {
       aday: adaylar.filter((a) => a.kararVeren === uid && icinde(a.kararTarihi)).length,
-      dogrula: sporcular.filter((s) => s.sgdDogrulayan === uid && typeof s.sgdScore === 'number' && icinde(s.sgdGuncelleme)).length,
+      dogrula: sporcular.filter((s) => s.sgdDogrulayan === uid && !puanBekliyor(s) && icinde(s.sgdGuncelleme)).length,
       degerlendir: sporcular.filter((s) => s.kocDegerlendiren === uid && s.kocPuani && icinde(s.kocTarih)).length,
       sporcu: sporcular.filter((s) => icinde(s.createdAt)).length,
       duyuru: benim.filter((d) => icinde(d.createdAt)).length,

@@ -613,6 +613,24 @@ await dene('tanımsız koleksiyon kapalı', false, () => setDoc(D('z', 'baska/x'
   await dene('hesabını silen izlerini de siler', true, async () => { for (const d of (await getDocs(query(collection(kim('y1'), 'hukukIzleri'), where('uid', '==', 'y1')))).docs) await deleteDoc(d.ref); });
 }
 
+// ── Sponsor yalnız sponsor kartını okur (Sponsor Aracılık Sözleşmesi m.8.2) ──
+{
+  await kur('users/spK', { role: 'sponsor' }); await kur('users/skA', { role: 'sporcu', isMinor: false }); await kur('users/skC', { role: 'sporcu', isMinor: true });
+  await kur('sporcular/skA', { fullName: 'Ali Can', ad: 'Ali', soyad: 'Can', sporDali: 'Judo', sehir: 'Ordu', visibility: 'public', isMinor: false, sgdScore: 70, kulup: 'K', sosyal: { instagram: 'ali', x: 'ali2' }, sosyalDogrulama: { instagram: true } });
+  await kur('sporcular/skC', { fullName: 'Ece', sporDali: 'Judo', sehir: 'Ordu', visibility: 'restricted', isMinor: true, consentStatus: 'approved' });
+  const kart = (ek) => ({ fullName: 'Ali Can', sporDali: 'Judo', sehir: 'Ordu', fotoUrl: null, sporcuNotu: '', sosyal: { instagram: 'ali' }, sosyalDogrulama: { instagram: true }, visibility: 'public', isMinor: false, updatedAt: serverTimestamp(), ...ek });
+  const kyaz = (u, ek, id = u) => () => setDoc(doc(kim(u), `sponsorKartlari/${id}`), kart(ek));
+  await dene('sporcu sponsor kartını yazar', true, kyaz('skA'));
+  for (const [ad, ek] of [['puan', { sgdScore: 70 }], ['başka ad', { fullName: 'Ünlü' }], ['başka il', { sehir: 'Rize' }], ['başka not', { sporcuNotu: 'ara: 0555' }], ['doğrulanmamış sosyal', { sosyal: { instagram: 'ali', x: 'ali2' } }], ['başka sosyal', { sosyal: { instagram: 'veli' } }], ['başka fotoğraf', { fotoUrl: 'https://x.com/a.png' }]]) await dene(`sponsor kartına ${ad} yazılamaz`, false, kyaz('skA', ek));
+  await dene('çocuğa sponsor kartı açılamaz', false, kyaz('skC', { fullName: 'Ece', sosyal: {}, sosyalDogrulama: {} }));
+  await dene('başkasının sponsor kartı yazılamaz', false, kyaz('skC', {}, 'skA'));
+  await dene('sponsor kartı okur', true, () => getDoc(doc(kim('spK'), 'sponsorKartlari/skA')));
+  await dene('sponsor kartları listeler', true, () => getDocs(query(collection(kim('spK'), 'sponsorKartlari'), limit(100))));
+  await dene('sponsor sporcu kaydını okuyamaz', false, () => getDoc(doc(kim('spK'), 'sporcular/skA')));
+  await dene('sponsor sporcu kayıtlarını listeleyemez', false, () => getDocs(query(collection(kim('spK'), 'sporcular'), where('visibility', '==', 'public'), limit(50))));
+  await dene('başka sporcu açık kaydı okur', true, () => getDoc(doc(kim('skC'), 'sporcular/skA')));
+  await dene('sporcu kartını kaldırır', true, () => deleteDoc(doc(kim('skA'), 'sponsorKartlari/skA')));
+}
 // ── Sporcunun yolu, hedefler, sponsor bulma ekibi ──
 {
   await kur('users/h1', { role: 'sporcu' }); await kur('sporcular/h1', { kulup: 'A Kulübü', sehir: 'Samsun', sporDali: 'Judo', visibility: 'restricted', isMinor: true, consentStatus: 'approved' });

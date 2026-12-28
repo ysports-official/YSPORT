@@ -57,6 +57,17 @@ export function anlasmaDurumu(a, olaylar, bugun) {
 }
 
 /** Yeni olayı denetler; uygunsa kaydedilecek halini döner. */
+/**
+ * Kaydın veritabanı kimliği. Aynı dekont, fatura ya da iptal iki telefondan aynı anda girilirse kimlik aynı çıkar ve
+ * veritabanı ikinciyi reddeder (kayıtlar değiştirilemez). İptal edilen belge yeniden girilebilsin diye sıra eklenir.
+ */
+export function olayKimligi(o, olaylar) {
+  if (o.tur === 'iptal') return `iptal_${o.hedef}`;
+  const ayni = (x) => x.tur === o.tur && (o.tur === 'odeme' ? x.belgeNo === o.belgeNo : x.anlasmaId === o.anlasmaId);
+  const n = olaylar.filter((x) => ayni(x) && olaylar.some((i) => i.tur === 'iptal' && i.hedef === x.id)).length;
+  return `${o.tur}_${encodeURIComponent(o.tur === 'odeme' ? o.belgeNo : o.anlasmaId)}${n ? `#${n}` : ''}`;
+}
+
 export function olayOlustur(a, olaylar, v, bugun) {
   const l = gecerliOlaylar(olaylar, a.id), d = anlasmaDurumu(a, olaylar, bugun);
   if (!gunMu(v.tarih) || v.tarih > bugun) dur('Tarihi kontrol et. İleri tarih girilemez.');

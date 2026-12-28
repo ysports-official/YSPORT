@@ -11,14 +11,14 @@ import { db } from '../../services/FirebaseConfig';
 import { TUR_ADI, adaylar, anlasmaAdaylari, bankaDurumu, dokumOku, metneCevir, otomatikler, satirFisi, turler } from '../../services/banka';
 import { olayOlustur } from '../../services/odemeTakip';
 import PanelBaslik from '../../components/PanelBaslik';
-import { Dugme, Satir, bugun, defterFisi, goster, olayRef, paketYaz, st, tl, useMuhasebe } from '../../components/MuhasebeParca';
+import { Dugme, Satir, bugun, defterFisi, goster, olayYaz, paketYaz, st, tl, useMuhasebe } from '../../components/MuhasebeParca';
 
 const eslesmeYaz = (s, anahtar) => [doc(db, 'bankaEslesme', encodeURIComponent(s.id)), { satir: s.id, anahtar }];
 
 /** Bir banka satırının yazılacak kayıtları: defter fişi, işaret ve anlaşmaysa ödeme olayı (hepsi ya da hiçbiri). */
 function satirKaydi(veri, s, tur, aday) {
   const f = defterFisi(veri, satirFisi(s, tur, veri.defter)), y = [f, eslesmeYaz(s, f[1].anahtar)];
-  if (aday) y.push([olayRef(), olayOlustur(aday.a, veri.olaylar, { tur: 'odeme', alici: 'platform', tarih: s.tarih, belgeNo: f[1].belgeNo, kurus: s.kurus, kesintiKurus: 0, kdvKurus: aday.kdvKurus }, bugun())]);
+  if (aday) y.push(olayYaz(olayOlustur(aday.a, veri.olaylar, { tur: 'odeme', alici: 'platform', tarih: s.tarih, belgeNo: f[1].belgeNo, kurus: s.kurus, kesintiKurus: 0, kdvKurus: aday.kdvKurus }, bugun()), veri.olaylar));
   return y;
 }
 
