@@ -3,9 +3,10 @@ import { renk } from '../../theme';
 import { MaterialCommunityIcons as I } from '@expo/vector-icons';
 import React, { useEffect, useState, useCallback, useRef } from 'react';
 import {
-  ScrollView, View, Text, TextInput, TouchableOpacity,
+  View, Text, TextInput, TouchableOpacity,
   ActivityIndicator, FlatList, StatusBar, StyleSheet, Alert, Linking,
 } from 'react-native';
+import KlavyeKaydir from '../../components/KlavyeKaydir';
 import KocKarti, { DenetciKarti, useKoc } from '../../components/KocKarti';
 import { hukukBak } from '../../services/HukukServisi';
 import PanelBaslik, { onayDusecekSor } from '../../components/PanelBaslik';
@@ -242,7 +243,7 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
     <SafeAreaView style={s.root}>
       <StatusBar barStyle="light-content" backgroundColor={C.bg} />
       <PanelBaslik baslik="İl Temsilcisi Paneli" navigation={navigation} />
-      <ScrollView keyboardShouldPersistTaps="handled" ref={scrollRef} contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
+      <KlavyeKaydir ref={scrollRef} contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
 
         {/* ── Header ── */}
         <View style={s.header}>
@@ -465,7 +466,7 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
         </View>
 
         <View style={{ height: 40 }} />
-      </ScrollView>
+      </KlavyeKaydir>
     </SafeAreaView>
   );
 }

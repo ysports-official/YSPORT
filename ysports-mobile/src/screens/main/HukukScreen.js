@@ -3,7 +3,8 @@
  * Kurallar: services/hukukAjani.js. Hukuki görüş vermez, sözleşme metnini değiştirmez.
  */
 import React, { useMemo, useState } from 'react';
-import { ActivityIndicator, Alert, ScrollView, Share, Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Alert, Share, Text, TouchableOpacity, View } from 'react-native';
+import KlavyeKaydir from '../../components/KlavyeKaydir';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { collection, doc, getDocs, limit, query, where } from 'firebase/firestore';
 import { db } from '../../services/FirebaseConfig';
@@ -150,7 +151,7 @@ export default function HukukScreen({ navigation }) {
   return (
     <SafeAreaView style={st.kap} edges={['top']}>
       <PanelBaslik baslik="Hukuk" navigation={navigation} />
-      <ScrollView contentContainerStyle={st.ic} keyboardShouldPersistTaps="handled">
+      <KlavyeKaydir contentContainerStyle={st.ic}>
         <Text style={st.solgun}>Bu ekran takip içindir, hukuki görüş vermez. Son sözü avukat söyler.</Text>
 
         <View style={st.kart}>
@@ -246,7 +247,7 @@ export default function HukukScreen({ navigation }) {
           <Text style={st.solgun}>Bir hesap, uygulamanın yeni sürümünü açınca burada sayılır. Ad ve e-posta gösterilmez.</Text>
           {iptalSayisi > 0 && <Text style={st.solgun}>{`İptal edilen hukuk kaydı: ${iptalSayisi}. Geçerli kayıt: ${gecerli(kayitlar).length}.`}</Text>}
         </View>
-      </ScrollView>
+      </KlavyeKaydir>
     </SafeAreaView>
   );
 }

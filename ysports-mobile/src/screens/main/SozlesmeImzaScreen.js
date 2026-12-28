@@ -11,7 +11,8 @@
  * WebView kullanılır (APK'da zaten var — yeni native modül OTA ile gelmez).
  */
 import React, { useEffect, useRef, useState } from 'react';
-import { View, Text, TextInput, TouchableOpacity, StyleSheet, ScrollView, Alert, Linking, Platform, ActivityIndicator } from 'react-native';
+import { View, Text, TextInput, TouchableOpacity, StyleSheet, Alert, Linking, Platform, ActivityIndicator } from 'react-native';
+import KlavyeKaydir from '../../components/KlavyeKaydir';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { WebView } from 'react-native-webview';
 import { doc, getDoc, serverTimestamp, writeBatch } from 'firebase/firestore';
@@ -107,7 +108,7 @@ export default function SozlesmeImzaScreen({ route, navigation }) {
         <TouchableOpacity onPress={() => navigation.goBack()} hitSlop={12} style={{ width: 36 }} accessibilityLabel="Geri"><Ikon ad="geriDon" boyut={28} renkli={renk.metin} /></TouchableOpacity>
         <Text style={st.baslik} numberOfLines={1}>{belge.baslik}</Text>
       </View>
-      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 16, paddingBottom: 40 }} scrollEnabled={!cizim}>
+      <KlavyeKaydir contentContainerStyle={{ padding: 16, paddingBottom: 40 }} scrollEnabled={!cizim}>
         <Text style={st.solgun}>Sürüm {belge.surum}</Text>
         <TouchableOpacity style={st.ikincil} onPress={() => navigation.navigate('ContractView', { contractType: anahtar })}>
           <Text style={st.ikincilYazi}>Metni oku</Text>
@@ -151,7 +152,7 @@ export default function SozlesmeImzaScreen({ route, navigation }) {
           Sayfa tarayıcıda açılır; "Yazdır / PDF" ile yazıcıya gönderebilir veya PDF kaydedebilirsin.
           Bu basit elektronik imzadır, güvenli elektronik imza (e-imza) değildir. Onay zamanı sunucu saatiyle kaydedilir; imza sonradan değiştirilemez.
         </Text>
-      </ScrollView>
+      </KlavyeKaydir>
     </SafeAreaView>
   );
 }

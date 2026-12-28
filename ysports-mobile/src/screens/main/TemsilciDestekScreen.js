@@ -1,6 +1,7 @@
 /** İL TEMSİLCİSİ DESTEĞİ (yönetici) — her temsilci için hazır mesaj: moral, destek, hata uyarısı. Okuyup gönderirsin, temsilci panelinde görür. */
 import React, { useMemo, useState } from 'react';
-import { ActivityIndicator, Alert, ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Alert, Text, TouchableOpacity, View } from 'react-native';
+import KlavyeKaydir from '../../components/KlavyeKaydir';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { doc } from 'firebase/firestore';
 import PanelBaslik from '../../components/PanelBaslik';
@@ -50,7 +51,7 @@ export default function TemsilciDestekScreen({ navigation }) {
   return (
     <SafeAreaView style={st.kap} edges={['top']}>
       <PanelBaslik baslik="İl temsilcisi desteği" navigation={navigation} />
-      <ScrollView contentContainerStyle={st.ic} keyboardShouldPersistTaps="handled">
+      <KlavyeKaydir contentContainerStyle={st.ic}>
         {hata && <Text style={st.uyari}>Bilgiler okunamadı. İnternetini kontrol edip sayfayı yeniden aç.</Text>}
         {!h && !hata && <ActivityIndicator color={renk.vurgu} />}
         {h && <>
@@ -68,7 +69,7 @@ export default function TemsilciDestekScreen({ navigation }) {
           </View>}
           <Bulgular liste={h.denetim} />
         </>}
-      </ScrollView>
+      </KlavyeKaydir>
     </SafeAreaView>
   );
 }

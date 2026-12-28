@@ -9,9 +9,9 @@
  */
 import React, { useEffect, useState } from 'react';
 import {
-  View, Text, Image, TextInput, TouchableOpacity, StyleSheet, ScrollView,
-  Alert, Linking, Share, ActivityIndicator,
+  View, Text, Image, TextInput, TouchableOpacity, StyleSheet, Alert, Linking, Share, ActivityIndicator,
 } from 'react-native';
+import KlavyeKaydir from '../../components/KlavyeKaydir';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { doc, onSnapshot, setDoc, serverTimestamp } from 'firebase/firestore';
 import { db, auth } from '../../services/FirebaseConfig';
@@ -92,7 +92,7 @@ export default function SporcuKartScreen({ route, navigation }) {
 
   return (
     <SafeAreaView style={st.kap} edges={['top']}>
-      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
+      <KlavyeKaydir contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
         <View style={st.ust}>
           <TouchableOpacity onPress={() => navigation.goBack()} hitSlop={12}><Ikon ad="geriDon" boyut={28} renkli={renk.metin} /></TouchableOpacity>
           <Text style={st.baslik}>Sporcu Kartım</Text>
@@ -183,7 +183,7 @@ export default function SporcuKartScreen({ route, navigation }) {
           Sponsorlar yalnızca doğrulanmış hesapları görür. Doğrulamak için hesabının biyografisine
           bu kodu yaz: <Text style={{ color: renk.metin, fontWeight: '800' }}>{dogrulamaKodu(uid)}</Text> — il temsilcin kontrol edip onaylar.
         </Text>
-      </ScrollView>
+      </KlavyeKaydir>
     </SafeAreaView>
   );
 }

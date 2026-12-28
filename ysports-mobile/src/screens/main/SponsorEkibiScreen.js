@@ -1,6 +1,7 @@
 /** SPONSOR BULMA (yönetici) — beş ajanın işi: nerede ara, kimi seç, ne yaz, ne zaman hatırlat, hata var mı. Mesajı gönderen sensin. */
 import React, { useMemo, useState } from 'react';
-import { ActivityIndicator, Alert, ScrollView, Share, Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Alert, Share, Text, TouchableOpacity, View } from 'react-native';
+import KlavyeKaydir from '../../components/KlavyeKaydir';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { collection, doc } from 'firebase/firestore';
 import PanelBaslik from '../../components/PanelBaslik';
@@ -48,7 +49,7 @@ export default function SponsorEkibiScreen({ navigation }) {
   return (
     <SafeAreaView style={st.kap} edges={['top']}>
       <PanelBaslik baslik="Sponsor bulma" navigation={navigation} />
-      <ScrollView contentContainerStyle={st.ic} keyboardShouldPersistTaps="handled">
+      <KlavyeKaydir contentContainerStyle={st.ic}>
         {hata && <Text style={st.uyari}>Bilgiler okunamadı. İnternetini kontrol edip sayfayı yeniden aç.</Text>}
         {!h && !hata && <ActivityIndicator color={renk.vurgu} />}
         {h && <>
@@ -132,7 +133,7 @@ export default function SponsorEkibiScreen({ navigation }) {
             ))}
           </View>
         </>}
-      </ScrollView>
+      </KlavyeKaydir>
     </SafeAreaView>
   );
 }

@@ -1,9 +1,10 @@
 import { auth } from '../../services/FirebaseConfig';
 import React, { useState } from 'react';
 import {
-  View, Text, ScrollView, TouchableOpacity, TextInput,
+  View, Text, TouchableOpacity, TextInput,
   StyleSheet, StatusBar, Alert, ActivityIndicator,
 } from 'react-native';
+import KlavyeKaydir from '../../components/KlavyeKaydir';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { getFirestore, doc, setDoc } from 'firebase/firestore';
 import { getApp } from 'firebase/app';
@@ -80,7 +81,7 @@ export default function OnboardingScreen({ navigation, route }) {
     <SafeAreaView style={s.safe}>
       <StatusBar barStyle="light-content" backgroundColor={renk.zemin} />
 
-      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
+      <KlavyeKaydir contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
 
         {/* Hero */}
         <View style={s.hero}>
@@ -158,7 +159,7 @@ export default function OnboardingScreen({ navigation, route }) {
           </TouchableOpacity>
         )}
 
-      </ScrollView>
+      </KlavyeKaydir>
     </SafeAreaView>
   );
 }

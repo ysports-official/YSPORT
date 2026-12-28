@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import {
-  View, Text, ScrollView, TouchableOpacity, TextInput,
+  View, Text, TouchableOpacity, TextInput,
   StyleSheet, StatusBar, Alert, ActivityIndicator,
 } from 'react-native';
+import KlavyeKaydir from '../../components/KlavyeKaydir';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons as I } from '@expo/vector-icons';
 import { renk } from '../../theme';
@@ -111,7 +112,7 @@ export default function PerformansGirisScreen({ navigation, route }) {
         <View style={{ width: 36 }} />
       </View>
 
-      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
+      <KlavyeKaydir contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
 
         <View style={[s.badge, { borderColor: guven.color + '55' }]}>
           <Text style={[s.badgeText, { color: guven.color }]}>{guven.text}</Text>
@@ -166,7 +167,7 @@ export default function PerformansGirisScreen({ navigation, route }) {
           Girdiğin değerler beyan olarak kaydedilir. Federasyon veya antrenör onayı
           geldiğinde ölçümün doğrulanmış olarak işaretlenir.
         </Text>
-      </ScrollView>
+      </KlavyeKaydir>
     </SafeAreaView>
   );
 }

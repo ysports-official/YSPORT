@@ -3,7 +3,8 @@
  * Sporcu kendi yolunu açar; kulüp, federasyon ve il temsilcisi `sporcuUid` ve `rol` ile kendi sporcusununkini açıp hedef verir.
  */
 import React, { useCallback, useState } from 'react';
-import { ActivityIndicator, Alert, ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Alert, Text, TouchableOpacity, View } from 'react-native';
+import KlavyeKaydir from '../../components/KlavyeKaydir';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect } from '@react-navigation/native';
 import { doc, serverTimestamp, setDoc } from 'firebase/firestore';
@@ -47,7 +48,7 @@ export default function SporcuYoluScreen({ navigation, route }) {
   return (
     <SafeAreaView style={st.kap} edges={['top']}>
       <PanelBaslik baslik={kurum ? (v ? adi(v.sporcu) : 'Sporcunun yolu') : 'Yolum'} navigation={navigation} />
-      <ScrollView contentContainerStyle={st.ic} keyboardShouldPersistTaps="handled">
+      <KlavyeKaydir contentContainerStyle={st.ic}>
         {hata && <TouchableOpacity onPress={yukle}><Text style={st.uyari}>Bilgiler okunamadı. İnternetini kontrol et, yeniden denemek için dokun.</Text></TouchableOpacity>}
         {!v && !hata && <ActivityIndicator color={renk.vurgu} />}
         {v && <>
@@ -77,7 +78,7 @@ export default function SporcuYoluScreen({ navigation, route }) {
           </View>}
           {kurum && !!rol && <HedefGonder rol={rol} veren={ben} uidler={[uid]} konular={konularim(rol).filter((k) => konuUygun(k.kod, v.sporcu))} onBitti={yukle} />}
         </>}
-      </ScrollView>
+      </KlavyeKaydir>
     </SafeAreaView>
   );
 }

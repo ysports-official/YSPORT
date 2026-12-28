@@ -3,7 +3,8 @@
  * Bankaya bağlanmaz, para göndermez. Döküm bakiye sağlamasını geçmezse hiç kaydedilmez.
  */
 import React, { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Alert, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Alert, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import KlavyeKaydir from '../../components/KlavyeKaydir';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { File } from 'expo-file-system';
 import { collection, deleteDoc, doc } from 'firebase/firestore';
@@ -140,7 +141,7 @@ export default function BankaScreen({ navigation }) {
   return (
     <SafeAreaView style={st.kap} edges={['top']}>
       <PanelBaslik baslik="Banka karşılaştırması" navigation={navigation} />
-      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={st.ic}>
+      <KlavyeKaydir contentContainerStyle={st.ic}>
         {!veri && !hata && <ActivityIndicator />}
         {hata && <Text style={st.uyari}>Kayıtlar açılamadı. Bağlantını kontrol edip sayfayı yeniden aç.</Text>}
         {veri && (yukle ? <Yukle veri={veri} kapat={() => setYukle(false)} /> : <View style={st.sira}><Dugme yazi="Döküm yükle" onPress={() => setYukle(true)} /></View>)}
@@ -166,7 +167,7 @@ export default function BankaScreen({ navigation }) {
             ))}
           </>
         )}
-      </ScrollView>
+      </KlavyeKaydir>
     </SafeAreaView>
   );
 }
