@@ -73,6 +73,6 @@ test('sponsor: rapor, yenileme, kaynaklar, imza', () => {
   assert.equal(S.takip([a], SP, '2027-12-15')[0].mesaj, 'yenileme');
   assert.equal(S.hafta([{ ...a, ...S.ilerlet(a, 'rapor', '2026-12-15') }], '2026-12-15').sponsor, 1);
   for (const tur of ['ilk', 'hatirlatma', 'rapor', 'yenileme']) { const m = S.mesaj(a, SP, tur); assert.match(m, /@/); assert.ok(!YASAK.test(m)); }
-  assert.equal(S.kaynaklar(SP).length, 5); assert.deepEqual(S.kaynaklar([]), []);
+  assert.equal(S.kaynaklar(SP).length, 5); assert.deepEqual(S.kaynaklar([]), []); assert.match(decodeURIComponent(S.kaynaklar(SP)[0].adres), /kabul eden şirketler/);
   assert.ok(!YASAK.test(JSON.stringify(S.GORUSME)));
 });
