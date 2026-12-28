@@ -1,0 +1,137 @@
+/**
+ * SPONSOR BULMA EKİBİ — beş ajan: Araştırmacı, Eleyici, Yazar, Takipçi, Denetçi. SAF; yönetici ekranı açılınca çalışır.
+ * Ekip kimseye mesaj GÖNDERMEZ: firmayı nerede arayacağını, kimi önce arayacağını, ne yazacağını ve ne zaman hatırlatacağını söyler; gönderen yönetici.
+ * Mesajda sporcu adı, para sözü, kazanç ya da pay oranı geçmez. "Yazmayın" diyen firmaya bir daha yazılmaz; kayıt silinmez.
+ */
+import { sakincaliSponsor } from './hukukKapisi.js';
+import { sade } from './cevapAjani.js';
+import { sponsoraGorunurMu } from './sponsorGorunum.js';
+
+const GUN = 864e5;
+const gunMs = (g) => { const [y, a, d] = String(g || '').split('-').map(Number); return y ? new Date(y, a - 1, d).getTime() : 0; };
+export const HAFTALIK = Object.freeze({ yeni: 5, yazilan: 5 });
+export const SEKTORLER = Object.freeze({
+  spor: 'Spor malzemesi', gida: 'Gıda ve içecek', okul: 'Özel okul ve kurs', oto: 'Otomotiv ve ulaşım', insaat: 'İnşaat ve yapı', giyim: 'Giyim', teknoloji: 'Teknoloji ve iletişim', finans: 'Banka ve sigorta', turizm: 'Otel ve turizm', diger: 'Diğer',
+});
+/** Haritada ne aranacak: sektörün işe yarayan arama sözü. Spora en yakın olan önce. */
+const ARAMA = [['spor', 'spor malzemeleri mağazası'], ['gida', 'gıda toptancısı'], ['okul', 'özel okul'], ['oto', 'otomotiv bayi'], ['insaat', 'inşaat firması'], ['finans', 'sigorta acentesi'], ['turizm', 'otel']];
+export const DURUMLAR = Object.freeze({
+  yeni: 'Yeni', yazildi: 'Yazıldı', hatirlatildi: 'Hatırlatıldı', gorusme: 'Görüşülüyor', kayitli: 'Sponsor oldu', olmadi: 'Olmadı', istemiyor: 'Yazılmasını istemiyor',
+});
+/** Bir durumdan sonra yapılabilecekler. istemiyor: çıkışı yok. */
+export const SONRAKI = Object.freeze({
+  yeni: ['yazildi', 'olmadi'], yazildi: ['gorusme', 'hatirlatildi', 'olmadi', 'istemiyor'], hatirlatildi: ['gorusme', 'olmadi', 'istemiyor'],
+  gorusme: ['kayitli', 'olmadi', 'istemiyor'], kayitli: [], olmadi: ['gorusme', 'istemiyor'], istemiyor: [],
+});
+const anahtar = (a) => sade(a.ad).replace(/[^a-z0-9]+/g, '');
+const dur = (m) => { throw new Error(m); };
+
+export function adayOlustur(v, adaylar, gun) {
+  const a = { ad: String(v.ad || '').trim(), sektor: v.sektor, il: String(v.il || '').trim(), iletisim: String(v.iletisim || '').trim(), durum: 'yeni', gecmis: [{ d: 'yeni', gun }] };
+  if (a.ad.length < 2 || a.ad.length > 80) dur('Firmanın adını yaz.');
+  if (!SEKTORLER[a.sektor]) dur('Firmanın ne iş yaptığını seç.');
+  if (!a.il) dur('Firmanın ilini yaz.');
+  if (a.iletisim.length > 120) dur('İletişim bilgisi çok uzun.');
+  if (sakincaliSponsor(a.ad)) dur('Bahis, alkol ya da tütünle ilgili firmalar avukata sorulmadan eklenemez.');
+  const ayni = adaylar.find((x) => anahtar(x) === anahtar(a) && x.il === a.il);
+  if (ayni) dur(ayni.durum === 'istemiyor' ? 'Bu firma kendisine yazılmasını istemedi. Yeniden eklenemez.' : 'Bu firma zaten listede.');
+  return a;
+}
+export function ilerlet(a, d, gun) {
+  if (!SONRAKI[a.durum]?.includes(d)) dur('Bu adım şu anda yapılamaz.');
+  if (d === 'yazildi' && !a.iletisim) dur('Önce firmanın telefonunu ya da e-postasını yaz.');
+  return { durum: d, gecmis: [...a.gecmis, { d, gun }] };
+}
+const sonGun = (a) => gunMs(a.gecmis?.at(-1)?.gun);
+
+/** Sponsora hazır sporcular nerede ve hangi dalda? En kalabalık önce. */
+export function hazirlar(sporcular) {
+  const m = new Map();
+  for (const s of sporcular) if (sponsoraGorunurMu(s) && s.sporDali && s.sehir) { const k = `${s.sehir}|${s.sporDali}`; m.set(k, (m.get(k) || 0) + 1); }
+  return [...m].map(([k, n]) => { const [il, dal] = k.split('|'); return { il, dal, n }; }).sort((a, b) => b.n - a.n || a.il.localeCompare(b.il, 'tr') || a.dal.localeCompare(b.dal, 'tr'));
+}
+/** ARAŞTIRMACI: hazır sporcunun ilinde, listede en az firması olan sektörden başlar. Adreste yalnız il ve sektör geçer. */
+export function arastir(sporcular, adaylar, kac = 3) {
+  const iller = [...new Set(hazirlar(sporcular).map((h) => h.il))], l = [];
+  for (const il of iller) for (const [sektor, soz] of ARAMA) l.push({ il, sektor, soz: `${soz} ${il}`, var_: adaylar.filter((a) => a.il === il && a.sektor === sektor).length, ilSira: iller.indexOf(il) });
+  return l.sort((a, b) => a.var_ - b.var_ || a.ilSira - b.ilSira).slice(0, kac)
+    .map(({ il, sektor, soz }) => ({ il, sektor, soz, adres: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(soz)}` }));
+}
+/** ELEYİCİ: 0-100 uygunluk ve nedeni. */
+export function ele(a, sporcular) {
+  if (sakincaliSponsor(a.ad)) return { puan: 0, neden: ['avukata sorulmadan olmaz'] };
+  const h = hazirlar(sporcular), ilde = h.filter((x) => x.il === a.il).reduce((n, x) => n + x.n, 0), neden = [];
+  let puan = 0;
+  if (ilde) { puan += 50; neden.push(`ilinde ${ilde} hazır sporcu var`); } else neden.push('ilinde hazır sporcu yok');
+  if (a.iletisim) { puan += 25; neden.push('iletişimi yazılı'); } else neden.push('iletişimi eksik');
+  if (a.sektor === 'spor') { puan += 25; neden.push('işi doğrudan sporla ilgili'); } else if (['gida', 'okul', 'giyim'].includes(a.sektor)) { puan += 15; neden.push('ailelere ve gençlere sesleniyor'); } else puan += 5;
+  return { puan, neden };
+}
+/** YAZAR: taslak. Sponsor adayına özel kısım il, dal ve sektör; sporcu adı yok, söz yok. */
+export function mesaj(a, sporcular, tur = 'ilk') {
+  const dallar = [...new Set(hazirlar(sporcular).filter((h) => h.il === a.il).map((h) => h.dal))].slice(0, 3);
+  const son = '\n\nBu mesajları almak istemezseniz "istemiyorum" yazmanız yeterli; bir daha yazmayız.\n\nY SPORTS';
+  if (tur === 'hatirlatma') return `Merhaba ${a.ad},\n\nGeçen hafta ${a.il} sporcuları için yazmıştım. Kısa bir görüşmeye uygun olduğunuz bir gün var mı? İlgilenmiyorsanız bunu yazmanız da yeterli.${son}`;
+  return `Merhaba ${a.ad},\n\nY SPORTS, sporcuları ölçümleri ve gelişimleriyle tanıtan bir uygulama. ${dallar.length ? `${a.il} ilinde ${dallar.join(', ')} dalında sponsor arayan sporcularımız var.` : `${a.il} ilindeki sporcularla çalışmaya başlıyoruz.`} Firmanızın bölgenizdeki bir sporcuyu desteklemesi mümkün olur mu?\n\nUygulamada sponsor hesabı açıp ilgilendiğiniz dalı ve ili yazabilirsiniz; size uygun sporcular listelenir. İsterseniz 10 dakikalık bir görüşmede anlatayım.${son}`;
+}
+/** TAKİPÇİ: bugün yapılacaklar, en acil önce. */
+export function takip(adaylar, sporcular, gun) {
+  const l = [], simdi = gunMs(gun);
+  for (const a of adaylar) {
+    const g = Math.floor((simdi - sonGun(a)) / GUN);
+    if (a.durum === 'gorusme' && g >= 7) l.push({ a, oncelik: 0, is: 'Görüşme bir haftadır ilerlemedi. Ara, sonucu işaretle.' });
+    else if (a.durum === 'yazildi' && g >= 7) l.push({ a, oncelik: 1, is: 'Bir haftadır cevap yok. Bir kez hatırlat.', mesaj: 'hatirlatma', d: 'hatirlatildi' });
+    else if (a.durum === 'hatirlatildi' && g >= 7) l.push({ a, oncelik: 2, is: 'Hatırlatmaya da cevap yok. "Olmadı" diye kapat, üçüncü kez yazma.' });
+    else if (a.durum === 'yeni') l.push(a.iletisim ? { a, oncelik: 3 - ele(a, sporcular).puan / 1000, is: 'İlk mesajı gönder.', mesaj: 'ilk', d: 'yazildi' } : { a, oncelik: 4, is: 'Telefonunu ya da e-postasını bul, yaz.' });
+  }
+  return l.sort((x, y) => x.oncelik - y.oncelik);
+}
+export function hafta(adaylar, gun) {
+  const bas = gunMs(gun) - 6 * GUN, say = (d) => adaylar.filter((a) => (a.gecmis || []).some((x) => x.d === d && gunMs(x.gun) >= bas)).length;
+  return { yeni: say('yeni'), yazilan: say('yazildi'), gorusme: adaylar.filter((a) => a.durum === 'gorusme').length, sponsor: adaylar.filter((a) => a.durum === 'kayitli').length };
+}
+
+export const KURALLAR = Object.freeze({
+  ADAY_SAKINCALI: ['hata', 'Listede bahis, alkol ya da tütün firması var', 'Yazma. "Olmadı" diye kapat, avukata sor.'],
+  ISTEMEYENE_YAZILDI: ['hata', '"Yazmayın" diyen firmaya yeniden yazılmış', 'Firmadan özür dile ve bir daha yazma.'],
+  COK_YAZILDI: ['hata', 'Aynı firmaya ikiden çok mesaj gitmiş', 'Artık yazma. Firma isterse kendisi döner.'],
+  ADAY_CIFT: ['uyari', 'Aynı firma iki kez eklenmiş', 'Birini "Olmadı" diye kapat; firmaya iki kez yazılmasın.'],
+  GORUSME_DURDU: ['uyari', 'İki haftadır ilerlemeyen görüşme var', 'Firmayı ara, sonucu işaretle.'],
+  ARAMA_DURDU: ['uyari', 'Bu hafta sponsor aranmadı', `Sponsor bulma ekranını aç: haftada ${HAFTALIK.yeni} yeni firma ekle, ${HAFTALIK.yazilan} firmaya yaz.`],
+});
+/** DENETÇİ: ekibin işini kontrol eder. */
+export function ekipDenetle({ adaylar = [], sporcular = [], gun }) {
+  const b = [], ekle = (kod, nerede) => { const [seviye, baslik, yap] = KURALLAR[kod]; b.push({ kod, seviye, baslik, yap, nerede }); };
+  const acik = adaylar.filter((a) => !['olmadi', 'istemiyor'].includes(a.durum)), gorulen = new Set();
+  for (const a of adaylar) {
+    const g = a.gecmis || [], red = g.findIndex((x) => x.d === 'istemiyor');
+    if (red >= 0 && red < g.length - 1) ekle('ISTEMEYENE_YAZILDI', a.ad);
+    if (g.filter((x) => ['yazildi', 'hatirlatildi'].includes(x.d)).length > 2) ekle('COK_YAZILDI', a.ad);
+  }
+  for (const a of acik) {
+    if (sakincaliSponsor(a.ad)) ekle('ADAY_SAKINCALI', a.ad);
+    const k = `${anahtar(a)}|${a.il}`; if (gorulen.has(k)) ekle('ADAY_CIFT', `${a.ad} · ${a.il}`); gorulen.add(k);
+    if (a.durum === 'gorusme' && gunMs(gun) - sonGun(a) >= 14 * GUN) ekle('GORUSME_DURDU', a.ad);
+  }
+  const h = hafta(adaylar, gun);
+  if (hazirlar(sporcular).length && !h.yeni && !h.yazilan && !h.gorusme) ekle('ARAMA_DURDU', `${hazirlar(sporcular).reduce((n, x) => n + x.n, 0)} hazır sporcu sponsor bekliyor`);
+  const s = { hata: 0, uyari: 1 };
+  return b.sort((x, y) => s[x.seviye] - s[y.seviye]);
+}
+
+/* ─── DENETÇİNİN SINAVI ─── */
+const A = (ek) => ({ ad: 'ABC Gıda', il: 'Ordu', sektor: 'gida', iletisim: 'x', durum: 'yeni', gecmis: [{ d: 'yeni', gun: '2026-12-14' }], ...ek });
+const G = (...l) => l.map(([d, gun]) => ({ d, gun }));
+const SP = [{ id: 's', visibility: 'public', isMinor: false, sporDali: 'Judo', sehir: 'Ordu' }];
+export const VAKALAR = [
+  { ad: 'boş', beklenen: [] }, { ad: 'düzgün', sporcular: SP, adaylar: [A()], beklenen: [] },
+  { ad: 'hazır sporcu var, arama yok', sporcular: SP, beklenen: ['ARAMA_DURDU'] },
+  { ad: 'görüşme sürerken arama uyarısı yok', sporcular: SP, adaylar: [A({ durum: 'gorusme', gecmis: G(['yeni', '2026-11-01'], ['gorusme', '2026-12-05']) })], beklenen: [] },
+  { ad: 'bahis firması', adaylar: [A({ ad: 'Süper Bahis' })], beklenen: ['ADAY_SAKINCALI'] },
+  { ad: 'kapatılmış bahis firması', adaylar: [A({ ad: 'Süper Bahis', durum: 'olmadi' })], beklenen: [] },
+  { ad: 'istemeyene yazılmış', adaylar: [A({ durum: 'yazildi', gecmis: G(['yeni', '2026-12-10'], ['istemiyor', '2026-12-12'], ['yazildi', '2026-12-14']) })], beklenen: ['ISTEMEYENE_YAZILDI'] },
+  { ad: 'üç mesaj', adaylar: [A({ gecmis: G(['yazildi', '2026-12-10'], ['hatirlatildi', '2026-12-12'], ['yazildi', '2026-12-14']) })], beklenen: ['COK_YAZILDI'] },
+  { ad: 'aynı firma', adaylar: [A(), A({ ad: 'abc GIDA' })], beklenen: ['ADAY_CIFT'] },
+  { ad: 'aynı ad başka il', adaylar: [A(), A({ il: 'Rize' })], beklenen: [] },
+  { ad: 'duran görüşme', adaylar: [A({ durum: 'gorusme', gecmis: G(['gorusme', '2026-12-01']) })], beklenen: ['GORUSME_DURDU'] },
+];

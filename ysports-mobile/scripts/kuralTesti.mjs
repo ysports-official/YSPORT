@@ -385,6 +385,8 @@ await dene('temsilci başka il adına yazamaz', false, () => setDoc(D('tS', 'koc
 await dene('başkasının planı yazılamaz', false, () => setDoc(D('kA', 'kocOzet/tS'), koc()));
 await dene('onaysız kişi plan yazamaz', false, () => setDoc(D('z', 'kocOzet/z'), koc()));
 await dene('plana sporcu listesi eklenemez', false, () => setDoc(D('tS', 'kocOzet/tS'), koc({ sporcular: ['Ali'] })));
+await dene('denetçinin bulduğu sayılar yazılır', true, () => setDoc(D('tS', 'kocOzet/tS'), koc({ denetim: { ADAY_GECIKTI: 2 } })));
+await dene('denetime ad yazılamaz', false, () => setDoc(D('tS', 'kocOzet/tS'), koc({ denetim: { ad: 'Ali' } })));
 await dene('sayılara ad eklenemez', false, () => setDoc(D('tS', 'kocOzet/tS'), koc({ sayilar: { ad: 'Ali' } })));
 await dene('kulüp temsilci planını okuyamaz', false, () => getDoc(D('kA', 'kocOzet/tS')));
 await dene('yönetici planları listeler', true, () => getDocs(collection(kim('ad'), 'kocOzet')));
@@ -609,6 +611,57 @@ await dene('tanımsız koleksiyon kapalı', false, () => setDoc(D('z', 'baska/x'
   await dene('yönetici hukuk izlerini okur', true, () => getDocs(collection(kim('ad'), 'hukukIzleri')));
   await dene('başkası hukuk izini okuyamaz', false, () => getDoc(D('im', 'hukukIzleri/video')));
   await dene('hesabını silen izlerini de siler', true, async () => { for (const d of (await getDocs(query(collection(kim('y1'), 'hukukIzleri'), where('uid', '==', 'y1')))).docs) await deleteDoc(d.ref); });
+}
+
+// ── Sporcunun yolu, hedefler, sponsor bulma ekibi ──
+{
+  await kur('users/h1', { role: 'sporcu' }); await kur('sporcular/h1', { kulup: 'A Kulübü', sehir: 'Samsun', sporDali: 'Judo', visibility: 'restricted', isMinor: true, consentStatus: 'approved' });
+  await kur('sporcular/h2', { kulup: 'A Kulübü', visibility: 'restricted', isMinor: true, consentStatus: 'pending' });
+  const H2 = (konu) => () => setDoc(D('kA', `sporcular/h2/yonlendirme/${konu}`), { konu, kimden: 'kulup', veren: 'kA', durum: 'acik', at: serverTimestamp() });
+  await dene('onaysız çocuğa çalışma hedefi verilemez', false, H2('surat'));
+  await dene('onaysız çocuğa veli hedefi verilir', true, H2('veli'));
+  await kur('federasyonlar/fJ', { sporDali: 'Judo', onayli: true }); await kur('federasyonlar/fY', { sporDali: 'Yüzme', onayli: true });
+  const H = (uid, id, ek) => () => setDoc(D(uid, `sporcular/h1/yonlendirme/${id}`), { konu: 'olcum', kimden: 'kulup', veren: uid, durum: 'acik', at: serverTimestamp(), ...ek });
+  await dene('kulüp kendi sporcusuna hedef verir', true, H('kA', 'a'));
+  await dene('temsilci ilindeki sporcuya hedef verir', true, H('tS', 'b', { kimden: 'temsilci', konu: 'secme' }));
+  await dene('federasyon dalındaki sporcuya hedef verir', true, H('fJ', 'c', { kimden: 'federasyon', konu: 'kural' }));
+  await dene('başka kulüp hedef veremez', false, H('kB', 'd'));
+  await dene('onaysız kulüp hedef veremez', false, H('kX', 'd'));
+  await dene('başka ilin temsilcisi hedef veremez', false, H('tI', 'd', { kimden: 'temsilci' }));
+  await dene('başka dalın federasyonu hedef veremez', false, H('fY', 'd', { kimden: 'federasyon' }));
+  await dene('kulüp temsilci gibi yazamaz', false, H('kA', 'd', { kimden: 'temsilci' }));
+  await dene('kulüp federasyon konusunu veremez', false, H('kA', 'd', { konu: 'kural' }));
+  await dene('hedefe serbest yazı eklenemez', false, H('kA', 'd', { not: 'beni ara' }));
+  await dene('konu yerine yazı yazılamaz', false, H('kA', 'd', { konu: 'beni ara' }));
+  await dene('hedef başkası adına verilemez', false, H('kA', 'd', { veren: 'kB' }));
+  await dene('sporcu kendine hedef uyduramaz', false, H('h1', 'd'));
+  await dene('kulüp hedefi yapılmış gösteremez', false, () => updateDoc(D('kA', 'sporcular/h1/yonlendirme/a'), { durum: 'yapildi', yapildiAt: serverTimestamp() }));
+  await dene('sporcu hedefin konusunu değiştiremez', false, () => updateDoc(D('h1', 'sporcular/h1/yonlendirme/a'), { konu: 'mac' }));
+  await dene('sporcu yaptım der', true, () => updateDoc(D('h1', 'sporcular/h1/yonlendirme/a'), { durum: 'yapildi', yapildiAt: serverTimestamp() }));
+  await dene('temsilci kulübün hedefini görür', true, () => getDocs(query(collection(kim('tS'), 'sporcular/h1/yonlendirme'), orderBy('at', 'desc'), limit(20))));
+  await dene('yabancı hedefleri göremez', false, () => getDocs(collection(kim('kB'), 'sporcular/h1/yonlendirme')));
+  await dene('sporcu yolunun özetini yazar', true, () => setDoc(D('h1', 'sporcular/h1/yol/durum'), { olcum: 4, imzali: true, teklif: 'yok', at: serverTimestamp() }));
+  await dene('temsilci yol özetini okur', true, () => getDoc(D('tS', 'sporcular/h1/yol/durum')));
+  await dene('temsilci yol özetini değiştiremez', false, () => setDoc(D('tS', 'sporcular/h1/yol/durum'), { teklif: 'odendi' }));
+  await dene('yabancı yol özetini okuyamaz', false, () => getDoc(D('kB', 'sporcular/h1/yol/durum')));
+  await dene('sporcu hedefleri siler (hesap silme)', true, async () => { for (const d of (await getDocs(collection(kim('h1'), 'sporcular/h1/yonlendirme'))).docs) await deleteDoc(d.ref); });
+  await dene('federasyon lisans numarası yazar', true, () => updateDoc(D('fJ', 'sporcular/h1'), { lisansNo: '12', updatedAt: serverTimestamp() }));
+  await dene('kulüp yoklama yazar', true, () => setDoc(D('kA', 'kulupler/kA/egitim/durum'), { yoklama: [{ gun: '2026-12-28', gelen: ['h1'], liste: ['h1'] }] }));
+  await dene('başkası yoklamayı okuyamaz', false, () => getDoc(D('tS', 'kulupler/kA/egitim/durum')));
+
+  const g0 = [{ d: 'yeni', gun: '2026-12-01' }], F = (uid, ek, id = 'f') => () => setDoc(D(uid, `sponsorAdaylari/${id}`), { ad: 'ABC', sektor: 'gida', il: 'Ordu', iletisim: '', durum: 'yeni', gecmis: g0, giren: uid, at: serverTimestamp(), ...ek });
+  const g1 = [...g0, { d: 'yazildi', gun: '2026-12-02' }], g2 = [...g1, { d: 'istemiyor', gun: '2026-12-03' }];
+  await dene('yönetici firma ekler', true, F('ad'));
+  await dene('kulüp firma ekleyemez', false, F('kA', {}, 'g'));
+  await dene('kulüp firmaları göremez', false, () => getDocs(collection(kim('kA'), 'sponsorAdaylari')));
+  await dene('firma yazılmış olarak doğamaz', false, F('ad', { durum: 'yazildi', gecmis: g1 }, 'g'));
+  await dene('iletişim sonradan yazılır', true, F('ad', { iletisim: 'info@abc.com' }));
+  await dene('adım geçmişe eklenir', true, F('ad', { durum: 'yazildi', gecmis: g1 }));
+  await dene('geçmiş silinemez', false, F('ad', { durum: 'gorusme', gecmis: [{ d: 'gorusme', gun: '2026-12-05' }] }));
+  await dene('durum geçmişle aynı olmalı', false, F('ad', { durum: 'gorusme', gecmis: g2 }));
+  await dene('firma istemiyor diye işaretlenir', true, F('ad', { durum: 'istemiyor', gecmis: g2 }));
+  await dene('istemeyen firmaya dönülemez', false, F('ad', { durum: 'yazildi', gecmis: [...g2, { d: 'yazildi', gun: '2026-12-06' }] }));
+  await dene('istemeyen firma silinemez', false, () => deleteDoc(D('ad', 'sponsorAdaylari/f')));
 }
 
 console.log(`${n - kaldi}/${n} geçti`);

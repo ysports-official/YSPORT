@@ -312,6 +312,28 @@ service cloud.firestore {
                         .affectedKeys().hasOnly(['reviewStatus', 'reviewedBy', 'reviewedAt']);
       }
 
+      // HEDEFLER (28 Ara 2026): kendi kulübü, federasyonu ya da il temsilcisi verir. Konu sabit listeden gelir (sporcuYolu.js → KONULAR);
+      // serbest yazı YOK: çocukla kapalı yazışma açılmaz, sağlık bilgisi yazılamaz. Sporcu yalnız "yaptım" der.
+      match /yonlendirme/{hid} {
+        function onayliKisi(u) {
+          let s = get(/databases/$(database)/documents/sporcular/$(u)).data;
+          return s.get('isMinor', true) == false || s.get('consentStatus', '') == 'approved';
+        }
+        function konular(rol) {
+          return rol == 'kulup' && onayliKurum('kulupler') ? ['kart', 'veli', 'olcum', 'mac', 'teknik', 'surat', 'dayaniklilik', 'esneklik', 'lisans']
+            : rol == 'temsilci' && onayliKurum('ilTemsilcileri') ? ['kart', 'veli', 'olcum', 'mac', 'secme']
+            : rol == 'federasyon' && onayliKurum('federasyonlar') ? ['olcum', 'lisans', 'secme', 'kural'] : [];
+        }
+        allow create: if sporcusu(uid) && request.resource.data.keys().hasOnly(['konu', 'kimden', 'veren', 'durum', 'at'])
+                      && request.resource.data.veren == request.auth.uid && request.resource.data.durum == 'acik' && request.resource.data.at == request.time
+                      && request.resource.data.konu in konular(request.resource.data.kimden)
+                      // Veli onayı gelmeden çocuğa çalışma hedefi verilmez (yaşı bilinmeyen çocuk sayılır).
+                      && (request.resource.data.konu in ['kart', 'veli'] || onayliKisi(uid));
+        allow update: if isSelf(uid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['durum', 'yapildiAt'])
+                      && request.resource.data.durum == 'yapildi' && request.resource.data.yapildiAt == request.time;
+        allow delete: if isSelf(uid) || (isAuth() && resource.data.veren == request.auth.uid);
+      }
+
       // ⚠️ Kurallar VEYA ile birleşir: bu genel blok videolar/ ve
       // sosyalGonderiler/ yollarına da uyar. Dışlanmazsa yukarıdaki "yalnızca
       // sporcu yükler" ve "sporcu kendi gönderisini onaylayamaz" kuralları
@@ -319,7 +341,7 @@ service cloud.firestore {
       match /{alt}/{rest=**} {   // en az 1 alt parça: belgenin kendisine UYMAZ
         // `ozel` sosyal hesap anahtarlarını tutar: yalnız sunucu ve sahibi görür.
         allow read:  if isSelf(uid) || (alt != 'ozel' && sporcusu(uid));
-        allow write: if isSelf(uid) && !(alt in ['videolar', 'sosyalGonderiler', 'performans']);
+        allow write: if isSelf(uid) && !(alt in ['videolar', 'sosyalGonderiler', 'performans', 'yonlendirme']);
       }
     }
 
@@ -678,7 +700,9 @@ service cloud.firestore {
     match /kocOzet/{uid} {
       allow read:           if isSelf(uid) || isAdmin();
       allow create, update: if isSelf(uid) && onayliKurum('ilTemsilcileri')
-                    && request.resource.data.keys().hasOnly(['il', 'hafta', 'hedefler', 'gecmis', 'ogrenme', 'sayilar', 'etkinlikler', 'at'])
+                    && request.resource.data.keys().hasOnly(['il', 'hafta', 'hedefler', 'gecmis', 'ogrenme', 'sayilar', 'etkinlikler', 'denetim', 'at'])
+                    // Denetçinin bulduğu işler: yalnız kod ve sayı.
+                    && request.resource.data.get('denetim', {}) is map && request.resource.data.get('denetim', {}).keys().hasOnly(['OLCUMSUZ_ONAY', 'ADAY_GECIKTI', 'HIZLI_KARAR', 'AYNI_PUAN', 'VELI_GECIKTI', 'PUAN_GECIKTI', 'OLCUM_ESKI', 'KART_EKSIK'])
                     && request.resource.data.il == kurumAlani('ilTemsilcileri', 'il') && request.resource.data.at == request.time
                     && request.resource.data.hafta is string && request.resource.data.hafta.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
                     && request.resource.data.hedefler is list && request.resource.data.hedefler.size() <= 3
@@ -687,6 +711,25 @@ service cloud.firestore {
                     && request.resource.data.ogrenme is map && request.resource.data.ogrenme.keys().hasOnly(['aday', 'veli', 'dogrula', 'degerlendir', 'sporcu', 'kulup', 'etkinlik', 'duyuru'])
                     && request.resource.data.sayilar is map && request.resource.data.sayilar.keys().hasOnly(['sporcu', 'kulup', 'aday', 'veli', 'dogrula', 'degerlendir', 'etkinlik']);
       allow delete:         if isSelf(uid);
+    }
+
+    // SPONSOR BULMA EKİBİ (sponsorEkibi.js): sponsor adayı firmalar. Yalnız yönetici. "İstemiyor" diyen firma bir daha değişmez ve
+    // silinmez ki yeniden yazılmasın. Geçmişe yalnız EKLENİR.
+    match /sponsorAdaylari/{id} {
+      function adayGecerli(eski) {
+        let v = request.resource.data;
+        return takipDamgasi() && v.keys().hasOnly(['ad', 'sektor', 'il', 'iletisim', 'durum', 'gecmis', 'giren', 'at'])
+          && v.ad is string && v.ad.size() >= 2 && v.ad.size() <= 80 && v.il is string && v.il.size() > 0 && v.il.size() <= 40
+          && v.iletisim is string && v.iletisim.size() <= 120
+          && v.sektor in ['spor', 'gida', 'okul', 'oto', 'insaat', 'giyim', 'teknoloji', 'finans', 'turizm', 'diger']
+          && v.durum in ['yeni', 'yazildi', 'hatirlatildi', 'gorusme', 'kayitli', 'olmadi', 'istemiyor']
+          && v.gecmis is list && v.gecmis.size() <= 40 && v.gecmis[v.gecmis.size() - 1].d == v.durum
+          && (v.gecmis == eski || (v.gecmis.size() == eski.size() + 1 && (eski.size() == 0 || v.gecmis[0:eski.size()] == eski)));
+      }
+      allow read:   if isAdmin();
+      allow create: if isAdmin() && request.resource.data.durum == 'yeni' && adayGecerli([]);
+      allow update: if isAdmin() && resource.data.durum != 'istemiyor' && adayGecerli(resource.data.gecmis);
+      allow delete: if isAdmin() && resource.data.durum != 'istemiyor';
     }
 
     // Y SPORTS'un kendi muhasebe defteri: yalnız yönetici okur ve EKLER. Değiştirme ve silme yok;

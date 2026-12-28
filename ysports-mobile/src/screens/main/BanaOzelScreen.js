@@ -50,6 +50,7 @@ export const ROL_BOLUMLERI = {
   sporcu: {
     baslik: 'Sporculuğum',
     satirlar: [
+      { ikon: 'onay', baslik: 'Yolum', alt: 'Kayıttan sponsora adımların ve hedeflerin', ekran: 'SporcuYolu' },
       { ikon: 'sporcu', baslik: 'Sporcu Kartım', alt: 'Fotoğraf, video, not — sponsorun gördüğü', ekran: 'SporcuKart' },
       { ikon: 'paylas', baslik: 'Kartımı paylaş', alt: 'Bağlantını sosyal medyada paylaş', eylem: 'kartPaylas' },
       { ikon: 'performans', baslik: 'Profilim ve Videolarım', alt: 'Puanın, videoların, sözleşmelerin', ekran: 'SporcuDashboard' },

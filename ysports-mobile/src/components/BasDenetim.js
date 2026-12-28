@@ -11,6 +11,9 @@ import { dalSinavlari } from '../services/dalAjani';
 import { buyumeDenetle } from '../services/buyumeAjani';
 import { BOLUMLER, basDenetle, bolumDenetle, denetciSina } from '../services/bolumDenetimi';
 import { VAKALAR as BOLUM_VAKA } from '../services/bolumVakalari';
+import { VAKALAR as TEMSILCI_VAKA, sinavIcin } from '../services/temsilciDenetimi';
+import { VAKALAR as EKIP_VAKA, ekipDenetle } from '../services/sponsorEkibi';
+import { useSponsorEkibi } from './SponsorEkibiParca';
 import { useAjanlar } from './AjanParca';
 import { useBuyume } from './BuyumeParca';
 import { bugun, useKoleksiyonlar, useMuhasebe } from './MuhasebeParca';
@@ -23,6 +26,8 @@ const sinavlar = () => (sinav ||= [
   { ad: 'Muhasebe', soru: MUHASEBE_VAKA.length, yanlis: denetciSina(denetle, MUHASEBE_VAKA, { bugun: '2026-12-15' }) },
   { ad: 'Hukuk', soru: HUKUK_VAKA.length, yanlis: denetciSina(hukukDenetle, HUKUK_VAKA, { bugun: '2026-12-15' }) },
   { ad: 'Bölümler', soru: BOLUM_VAKA.length, yanlis: denetciSina(bolumDenetle, BOLUM_VAKA) },
+  { ad: 'İl temsilcileri', soru: TEMSILCI_VAKA.length, yanlis: denetciSina(sinavIcin, TEMSILCI_VAKA) },
+  { ad: 'Sponsor bulma', soru: EKIP_VAKA.length, yanlis: denetciSina(ekipDenetle, EKIP_VAKA, { gun: '2026-12-15' }) },
   { ad: 'Spor dalı ajanları', soru: dalSinavlari().length, yanlis: dalSinavlari().filter((d) => d.yanlis.length).map((d) => d.ad) },
 ]);
 
@@ -51,7 +56,8 @@ function useBolumler() {
 }
 
 export function useBasDenetim() {
-  const m = useMuhasebe(), h = useHukuk(), a = useAjanlar(), b = useBuyume(), k = useBolumler();
+  const m = useMuhasebe(), h = useHukuk(), a = useAjanlar(), b = useBuyume(), k = useBolumler(), e = useSponsorEkibi();
+  const el = useMemo(() => e.veri && ekipDenetle({ ...e.veri, gun: bugun() }), [e.veri]);
   const ml = useMemo(() => m.veri && denetle({ ...m.veri, bugun: bugun() }), [m.veri]);
   const hl = useMemo(() => h.veri && hukukDenetle({ ...h.veri, ...EK, bugun: bugun() }), [h.veri]);
   const al = useMemo(() => a.veri && ajanDenetle(a.veri), [a.veri]);
@@ -62,6 +68,7 @@ export function useBasDenetim() {
     { ad: 'Hukuk', ikon: 'scale-balance', ekran: 'Hukuk', bulgular: hl, okunamadi: h.hata },
     { ad: 'Ajanlar', ikon: 'robot-outline', ekran: 'Ajanlar', bulgular: al, okunamadi: a.hata },
     { ad: 'Büyüme', ikon: 'chart-line', ekran: 'Buyume', bulgular: bl, okunamadi: b.hata },
+    { ad: 'Sponsor bulma', ikon: 'magnify', ekran: 'SponsorEkibi', bulgular: el, okunamadi: e.hata },
     ...Object.entries(BOLUMLER).map(([id, [ad, ikon]]) => ({ ad, ikon, bulgular: kl && kl.filter((x) => x.bolum === id), okunamadi: k.hata })),
-  ], sinavlar()) }), [ml, hl, al, bl, kl, m.hata, h.hata, a.hata, b.hata, k.hata]);
+  ], sinavlar()) }), [ml, hl, al, bl, kl, el, m.hata, h.hata, a.hata, b.hata, k.hata, e.hata]);
 }

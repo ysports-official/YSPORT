@@ -85,6 +85,10 @@ function HomeStack({ route }) {
       <Stack.Screen name="PanelGezgini"      component={PanelGezginiScreen}      />
       <Stack.Screen name="SporcuKart"        component={SporcuKartScreen}        />
       <Stack.Screen name="SporcuListesi"     component={SporcuListesiScreen}     initialParams={{ uid, role }} />
+      <Stack.Screen name="SporcuYolu" getComponent={() => require('./main/SporcuYoluScreen').default} />
+      <Stack.Screen name="SponsorEkibi" getComponent={() => require('./main/SponsorEkibiScreen').default} />
+      <Stack.Screen name="SozlesmeImza" component={SozlesmeImzaScreen} initialParams={{ uid, role }} />
+      <Stack.Screen name="Bildirimler" getComponent={() => require('./main/BildirimlerScreen').default} initialParams={{ uid, role }} />
       {/* Hesap silme Ayarlar'dan açılır; Ayarlar bu stack'te olduğu için
           burada kayıtlı olmak zorunda (kardeş stack'e navigate edilemez). */}
       <Stack.Screen
@@ -126,6 +130,8 @@ function BanaOzelStack({ role, uid }) {
       <Stack.Screen name="AdminPanel"        component={AdminPanelScreen}        initialParams={p} />
       <Stack.Screen name="PanelGezgini"      component={PanelGezginiScreen}      initialParams={p} />
       <Stack.Screen name="SporcuListesi"     component={SporcuListesiScreen}     initialParams={p} />
+      <Stack.Screen name="SporcuYolu" getComponent={() => require('./main/SporcuYoluScreen').default} />
+      <Stack.Screen name="SponsorEkibi" getComponent={() => require('./main/SponsorEkibiScreen').default} />
       <Stack.Screen name="Paketler"          component={PaketlerScreen} />
       <Stack.Screen name="SponsorTercih" getComponent={() => require('./main/SponsorTercihScreen').default} options={{ title: 'Sponsor tercihlerim' }} />
       {/* Destek, kulüp paneli, yönetici paneli ve panel gezgini bu sekmeden açılır. Denetim: gezinti.test.mjs */}

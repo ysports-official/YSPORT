@@ -18,7 +18,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { collection, doc, getDoc, query, where, limit, getDocs } from 'firebase/firestore';
 import { auth, db } from '../../services/FirebaseConfig';
 import { KAPSAM, kapsamSuzgeci } from '../../services/kurumKapsami';
-import { veliBekliyor } from '../../services/bugunKurallari';
+import { SUZGEC } from '../../services/kurumAjani';
 import { VELI_MESAJI } from '../../services/buyumeAjani';
 import { renk } from '../../theme';
 import Ikon from '../../theme/Ikon';
@@ -28,7 +28,7 @@ const kucuk = (t) => sadelestir(t);
 
 export default function SporcuListesiScreen({ navigation, route }) {
   const sadeceBekleyen = route?.params?.filtre === 'bekliyor';
-  const veliSuz = route?.params?.filtre === 'veli';
+  const filtre = route?.params?.filtre, veliSuz = filtre === 'veli', suz = SUZGEC[filtre];
   const role = route?.params?.role;
   const [liste, setListe] = useState(null);
   const [kisitli, setKisitli] = useState('');
@@ -40,7 +40,7 @@ export default function SporcuListesiScreen({ navigation, route }) {
   const yukle = useCallback(async () => {
     setHata('');
     const tabloyaCevir = (docs) => [...new Map(docs.map((d) => [d.id, d])).values()].map((d) => ({ id: d.id, ...d.data() }))
-      .filter((v) => !veliSuz || veliBekliyor(v))
+      .filter((v) => !suz || suz[1](v))
       .map((v) => ({
         id: v.id, ad: adOf(v), sporDali: v.sporDali || '', sehir: v.sehir || '', kulup: v.kulup || '',
         cocuk: v.isMinor !== false, onay: v.consentStatus, onayDurumu: v.onayDurumu, lisansNo: v.lisansNo || '',
@@ -68,7 +68,7 @@ export default function SporcuListesiScreen({ navigation, route }) {
       setListe([]);
     }
     setYenile(false);
-  }, [sadeceBekleyen, veliSuz, role]);
+  }, [sadeceBekleyen, suz, role]);
 
   useEffect(() => { yukle(); }, [yukle]);
 
@@ -80,7 +80,7 @@ export default function SporcuListesiScreen({ navigation, route }) {
     <SafeAreaView style={st.kap} edges={['top']}>
       <View style={st.ust}>
         <TouchableOpacity onPress={() => navigation.goBack()} hitSlop={12} style={{ width: 36 }} accessibilityLabel="Geri"><Ikon ad="geriDon" boyut={28} renkli={renk.metin} /></TouchableOpacity>
-        <Text style={st.baslik}>{sadeceBekleyen ? 'Onay bekleyen sporcular' : veliSuz ? 'Veli onayı bekleyenler' : 'Sporcu listesi'}</Text>
+        <Text style={st.baslik}>{sadeceBekleyen ? 'Onay bekleyen sporcular' : suz ? suz[0] : 'Sporcu listesi'}</Text>
         <Text style={st.sayi}>{liste ? gorunen.length : ''}</Text>
       </View>
       <TextInput style={st.ara} value={ara} onChangeText={setAra} placeholder="Ad, branş, il veya kulüp ara"
@@ -101,7 +101,8 @@ export default function SporcuListesiScreen({ navigation, route }) {
           refreshControl={<RefreshControl refreshing={yenile} onRefresh={() => { setYenile(true); yukle(); }} tintColor={renk.vurgu} />}
           ListEmptyComponent={<Text style={st.bos}>{hata || (ara ? 'Aramana uyan sporcu yok.' : 'Kayıtlı sporcu yok.')}</Text>}
           renderItem={({ item: s }) => (
-            <View style={st.satir}>
+            <TouchableOpacity style={st.satir} disabled={!KAPSAM[role] || !!kisitli} accessibilityRole="button" accessibilityLabel={`${s.ad || 'Sporcu'}, yolunu aç`}
+              onPress={() => navigation.navigate('SporcuYolu', { sporcuUid: s.id, rol: role })}>
               <View style={st.harfKutu}><Text style={st.harf}>{(s.ad || '?')[0]}</Text></View>
               <View style={{ flex: 1 }}>
                 <Text style={st.ad} numberOfLines={1}>{s.ad || 'Adı girilmemiş'}</Text>
@@ -114,7 +115,8 @@ export default function SporcuListesiScreen({ navigation, route }) {
                   {!s.acik && <Text style={st.etiket}>kısıtlı profil</Text>}
                 </View>
               </View>
-            </View>
+              {!!KAPSAM[role] && !kisitli && <Ikon ad="ileri" boyut={22} renkli={renk.metinSolgun} />}
+            </TouchableOpacity>
           )}
         />
       )}

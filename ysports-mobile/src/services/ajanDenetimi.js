@@ -1,6 +1,7 @@
 /** AJAN DENETÇİSİ — cevap ajanlarını ve il temsilcisi koçunu denetler. SAF. Yönetici paneli açılınca çalışır. */
 import { BILGI } from '../data/ajanBilgi.js';
 import { dalSinavlari } from './dalAjani.js';
+import { KURALLAR as TK } from './temsilciDenetimi.js';
 import { cevapla, metinSorunlari, sinav } from './cevapAjani.js';
 
 export const KURALLAR = Object.freeze({
@@ -8,6 +9,8 @@ export const KURALLAR = Object.freeze({
   SINAV_BOZUK: ['hata', 'Cevap ajanı sınavda yanlış cevap verdi', 'Son öğretilen cevabı durdur ya da sorusunu daha açık yaz.'],
   OGRETIM_SORUNLU: ['hata', 'Öğretilen cevapta sakıncalı bilgi var', 'Cevabı durdur, düzeltip yeniden öğret.'],
   PLAN_TUTARSIZ: ['hata', 'Temsilcinin plan sayıları tutmuyor', 'Temsilcinin panelini yeniden açmasını iste; düzelmezse kayıtlarını kontrol et.'],
+  TEMSILCI_HATASI: ['hata', 'Temsilcinin denetçisi işinde hata buldu', 'Temsilci doğrusunu kendi panelinde görüyor. Birkaç günde düzelmezse ara.'],
+  TEMSILCI_EKSIGI: ['uyari', 'Temsilcinin bekleyen ya da kontrol edilecek işi var', 'Temsilci listeyi panelinde görüyor. Uzun sürerse ara, yardım gerekiyor mu sor.'],
   COK_YARAMADI: ['uyari', 'Kullanıcılar bu cevabı işe yaramaz buldu', 'Cevabı düzelt.'],
   CEVAP_DURDU: ['bilgi', 'Beğenilmeyen cevap durduruldu', 'Aşağıda "Düzelt"e dokun; kaydedince ajan yeniden kullanır.'],
   SORU_BEKLIYOR: ['uyari', 'İki günden uzun süredir cevap bekleyen soru var', 'Destek soruları ekranından cevapla, sonra ajana öğret.'],
@@ -49,6 +52,10 @@ export function ajanDenetle({ bilgiler = [], geri = [], temsilciler = [], kocler
     if (simdi - Math.max(k?.atMs || 0, t.onayMs || 0) > 14 * GUN) { ekle('TEMSILCI_SESSIZ', ad); continue; }
     if (!k) continue;
     if (k.il === t.il && [...(k.hedefler || []), ...(k.gecmis || []).map((g) => ({ biten: g.biten, hedef: g.verilen }))].some((h) => !(h.biten >= 0 && h.biten <= h.hedef))) ekle('PLAN_TUTARSIZ', ad);
+    for (const [sv, kod] of [['hata', 'TEMSILCI_HATASI'], ['uyari', 'TEMSILCI_EKSIGI']]) {
+      const l = Object.entries(k.denetim || {}).filter(([x, n]) => n > 0 && TK[x]?.[0] === sv);
+      if (l.length) ekle(kod, `${ad}: ${l.map(([x, n]) => `${TK[x][1]} (${n})`).join(', ')}`);
+    }
     const son = (k.gecmis || []).slice(-3);
     if (son.length === 3 && son.every((g) => g.biten === 0)) ekle('TEMSILCI_ZORLANIYOR', ad);
   }

@@ -4,7 +4,7 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import {
   View, Text, ScrollView, TextInput, TouchableOpacity,
   Modal, Alert, ActivityIndicator, KeyboardAvoidingView,
-  StyleSheet, StatusBar,
+  StyleSheet, StatusBar, Share, Linking,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
@@ -20,6 +20,10 @@ import { KAPSAM, onayDuser } from '../../services/kurumKapsami';
 import { ILLER } from '../../services/kartKurallari';
 import { listedenBul } from '../../services/aramaGecmisi';
 import { adayBekliyor } from '../../services/bugunKurallari';
+import { KAYIT_DAVETI, kulupIsleri } from '../../services/kurumAjani';
+import { CALISMA, konularim, yol } from '../../services/sporcuYolu';
+import { IsListesi } from '../../components/YolParca';
+import { TopluHedef, Yoklama, useEgitim } from '../../components/EgitimParca';
 
 // ponytail: lazy getter — avoids module-level getApp() before Firebase init
 const db = () => getFirestore(getApp());
@@ -74,6 +78,10 @@ export default function KulupPanelScreen({ navigation, route }) {
   // Veriler
   const [sporcular,      setSporcular]      = useState([]);
   const [adaylar,        setAdaylar]        = useState([]);
+  const [tumAdaylar,     setTumAdaylar]     = useState([]);
+  const [temsilci,       setTemsilci]       = useState(null);   // null: okunmadı, false: yok
+  const egitim = useEgitim('kulupler', uid);
+  const kaydir = useRef(null), yerler = useRef({});
   const [eksikVeri,      setEksikVeri]      = useState(false);
   const [sponsorlar,     setSponsorlar]     = useState([]);
   const [haberler,       setHaberler]       = useState([]);
@@ -131,8 +139,17 @@ export default function KulupPanelScreen({ navigation, route }) {
     // Temsilcinin kararını bekleyen adaylar: eklenen sporcu listede görünmeyince yeniden ekleniyordu.
     await dene('adaylar', async () => {
       const as = await getDocs(query(collection(db(), 'pendingAthletes'), where('ekleyenKulup', '==', resolvedUid)));
-      setAdaylar(as.docs.map(d => ({ id: d.id, ...d.data() })).filter(adayBekliyor));
+      const l = as.docs.map(d => ({ id: d.id, ...d.data() }));
+      setTumAdaylar(l);
+      setAdaylar(l.filter(adayBekliyor));
     });
+
+    // Sporcunun işini birlikte yürüttüğü il temsilcisi (yalnız onaylı kurum görebilir).
+    if (data.onayli === true && base.sehir) await dene('temsilci', async () => {
+      const ts = await getDocs(query(collection(db(), 'ilTemsilcileri'), where('il', '==', base.sehir)));
+      setTemsilci(ts.docs.map(d => d.data()).find(t => t.onayli === true) || false);
+    });
+    if (data.onayli === true) egitim.yukle();
 
     // Sponsorlar
     await dene('sponsorlar', async () => {
@@ -278,6 +295,13 @@ export default function KulupPanelScreen({ navigation, route }) {
     setSaving(false);
   };
 
+  const eylem = (e) => {
+    if (e === 'ekle') setSporcuModal(true);
+    else if (e === 'davet') Share.share({ message: KAYIT_DAVETI }).catch(() => {});
+    else kaydir.current?.scrollTo({ y: Math.max(0, (yerler.current[e] || 0) - 12), animated: true });
+  };
+  const yeri = (ad) => ({ onLayout: (o) => { yerler.current[ad] = o.nativeEvent.layout.y; } });
+
   if (loading) {
     return (
       <SafeAreaView style={s.root}>
@@ -291,7 +315,7 @@ export default function KulupPanelScreen({ navigation, route }) {
     <SafeAreaView style={s.root}>
       <StatusBar barStyle="light-content" backgroundColor={C.bg} />
       <PanelBaslik baslik="Kulüp Paneli" navigation={navigation} />
-      <ScrollView contentContainerStyle={s.scroll}>
+      <ScrollView ref={kaydir} contentContainerStyle={s.scroll}>
         {!onayli && <OnayBekliyor />}
         {eksikVeri && (
           <TouchableOpacity onPress={loadAll} style={s.eksik} accessibilityRole="button">
@@ -325,6 +349,18 @@ export default function KulupPanelScreen({ navigation, route }) {
           {saved && <Text style={s.savedMsg}><I name="check" size={14} color={C.green} /> Kaydedildi</Text>}
         </Card>
 
+        {onayli && !!egitim.d && !eksikVeri && <View style={{ marginBottom: 16 }}>
+          <IsListesi isler={kulupIsleri({ sporcular, adaylar: tumAdaylar, takvim, durum: egitim.d })} navigation={navigation} onEylem={eylem} />
+        </View>}
+        {onayli && temsilci !== null && (
+          <Card>
+            <Text style={s.fieldLabel}>İl temsilcin</Text>
+            <Text style={s.listName}>{temsilci ? [temsilci.ad, temsilci.soyad].filter(Boolean).join(' ') || 'Adını henüz yazmamış' : 'İlinde henüz temsilci yok. Y SPORTS yöneticisine Destek\'ten yazabilirsin.'}</Text>
+            {!!temsilci && <Text style={s.listSub}>Sporcularını onaylar, ölçümlerini doğrular, sponsor bulunana kadar seninle birlikte takip eder.</Text>}
+            {!!temsilci?.telefon && <Btn label="Temsilciyi ara" color={C.ikincil} style={{ marginTop: 10 }} onPress={() => Linking.openURL(`tel:${String(temsilci.telefon).replace(/[^\d+]/g, '')}`).catch(() => {})} />}
+          </Card>
+        )}
+
         {/* ── 2. Özet İstatistikler ── */}
         <SectionTitle title="Özet" />
         <View style={s.statsRow}>
@@ -339,10 +375,10 @@ export default function KulupPanelScreen({ navigation, route }) {
           {sporcular.length === 0
             ? (adaylar.length === 0 && <Empty msg="Henüz sporcu yok" />)
             : sporcular.map(sp => (
-              <TouchableOpacity key={sp.id} style={s.listRow} accessibilityLabel={`${sp.fullName || sp.ad || 'Sporcu'}, maç analizi`}
-                onPress={() => navigation.navigate('MacAnalizi', { uid: sp.id, sporcuAdi: sp.fullName || [sp.ad, sp.soyad].filter(Boolean).join(' ') || 'İsimsiz', onayTur: 'kulup' })}>
+              <TouchableOpacity key={sp.id} style={s.listRow} accessibilityLabel={`${sp.fullName || sp.ad || 'Sporcu'}, yolunu aç`}
+                onPress={() => navigation.navigate('SporcuYolu', { sporcuUid: sp.id, rol: 'kulup' })}>
                 <Text style={s.listName}>{sp.fullName || [sp.ad, sp.soyad].filter(Boolean).join(' ') || 'İsimsiz'}</Text>
-                <Text style={[s.listSub, { color: C.primary }]}>{[sp.sporDali, 'Maç analizi'].filter(Boolean).join(' · ')}</Text>
+                <Text style={[s.listSub, { color: C.primary }]}>Sıradaki: {yol({ sporcu: sp }).siradaki.ad}</Text>
               </TouchableOpacity>
             ))
           }
@@ -358,8 +394,14 @@ export default function KulupPanelScreen({ navigation, route }) {
           <Btn label="Sporcu ara (keşif)" onPress={() => navigation.navigate('SporcuAra')} color={C.ikincil} style={{ marginTop: 10 }} />
         </Card>
 
+        {/* ── Eğitim: yoklama ve haftanın çalışma konusu ── */}
+        {onayli && <>
+          <View {...yeri('yoklama')}><SectionTitle title="Eğitim" /><Yoklama egitim={egitim} sporcular={sporcular} /></View>
+          <View {...yeri('konu')} style={{ marginTop: 12, marginBottom: 16 }}><TopluHedef egitim={egitim} sporcular={sporcular} rol="kulup" uid={uid} konular={konularim('kulup').filter((k) => CALISMA.includes(k.kod))} baslik="Haftanın çalışma konusu" /></View>
+        </>}
+
         {/* ── 4. Antrenman Takvimi ── */}
-        <SectionTitle title="Antrenman Takvimi" />
+        <View {...yeri('takvim')}><SectionTitle title="Antrenman Takvimi" /></View>
         <Card>
           {DAYS.map(gun => (
             <View key={gun} style={s.takvimRow}>

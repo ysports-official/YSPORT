@@ -18,6 +18,8 @@ export const SORULAR = [
   { id: 'a12', kime: 'avukat', once: true, soru: '"İl temsilcisi" unvanı Spor Kanunu m.37\'de federasyonun Bakanlık onaylı görevlisi için kullanılıyor. m.47/6\'daki suç yüzünden uygulamadaki unvanı değiştirmeli miyiz?' },
   { id: 'a13', kime: 'avukat', once: true, soru: 'Uygulamadaki imza basit elektronik imza (çizim, sunucu saati, değişmezlik özeti). Sözleşmeler için yeterli mi, yoksa güvenli elektronik imza ya da mobil imza şart mı?' },
   { id: 'a14', kime: 'avukat', once: false, soru: 'Sporcu bulma ve sponsorla eşleştirme işi, spor dallarındaki menajerlik ya da sporcu temsilciliği kurallarına göre izin ya da belge gerektirir mi?' },
+  { id: 'a15', kime: 'avukat', once: true, soru: 'İl temsilcisi, kulüp ve federasyon kendi sporcularının adını, yolunun hangi adımında olduğunu ve ölçümünü görüyor, listeden seçilmiş hedef gönderiyor; kulüp antrenman yoklaması tutuyor. KVKK metninde ise il temsilcisinin yalnız toplu sayı gördüğü yazıyor. Metin nasıl düzeltilmeli, veliden ayrı izin gerekir mi?' },
+  { id: 'a16', kime: 'avukat', once: false, soru: 'Sponsor adayı firmaya e-posta ya da WhatsApp ile ilk tanıtım mesajı atarken İleti Yönetim Sistemi (İYS) kaydı ya da önceden izin gerekir mi (6563 sayılı Kanun)?' },
   { id: 'm1', kime: 'musavir', once: true, soru: 'Her alıcı (sporcu, kulüp, federasyon, temsilci) için belge türü, KDV ve stopaj oranı nedir, stopajı kim beyan eder?' },
   { id: 'm2', kime: 'musavir', once: true, soru: 'Y SPORTS hizmet faturasında KDV oranı nedir, tevkifat var mı? Fatura hangi gün kesilmeli?' },
   { id: 'm3', kime: 'musavir', once: false, soru: '%1 e-ticaret stopajı ve bildirim yükümlülüğü bize uygulanır mı?' },

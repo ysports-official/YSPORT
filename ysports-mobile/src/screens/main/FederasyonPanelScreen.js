@@ -1,5 +1,5 @@
 import { renk } from '../../theme';
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import {
   ScrollView, View, Text, TextInput,
   TouchableOpacity, ActivityIndicator, StatusBar,
@@ -8,13 +8,17 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   getFirestore, doc, getDoc, setDoc, collection,
-  addDoc, getDocs, query, where, serverTimestamp, getCountFromServer,
+  addDoc, getDocs, query, where, serverTimestamp, limit,
 } from 'firebase/firestore';
 import { getApp } from 'firebase/app';
 import { auth } from '../../services/FirebaseConfig';
 import { hukukBak } from '../../services/HukukServisi';
 import PanelBaslik, { OnayBekliyor, onayDusecekSor } from '../../components/PanelBaslik';
 import DalListesi from '../../components/DalListesi';
+import { federasyonIsleri } from '../../services/kurumAjani';
+import { konularim } from '../../services/sporcuYolu';
+import { IsListesi } from '../../components/YolParca';
+import { TopluHedef, useEgitim } from '../../components/EgitimParca';
 import { KAPSAM, kapsamSuzgeci, onayDuser } from '../../services/kurumKapsami';
 
 // ponytail: lazy getter — avoids module-level getApp() before Firebase init
@@ -36,6 +40,9 @@ export default function FederasyonPanelScreen({ navigation, route }) {
   // İstatistikler
   const [stats, setStats]           = useState({ sporcu: null, lisans: 0 });
   const [onayli, setOnayli]         = useState(true);
+  const [sporcular, setSporcular]   = useState(null);   // null: okunmadı
+  const egitim = useEgitim('federasyonlar', uid);
+  const kaydir = useRef(null), yerler = useRef({});
   const [yuklenemedi, setYuklenemedi] = useState(false);
 
   // Duyurular
@@ -70,8 +77,8 @@ export default function FederasyonPanelScreen({ navigation, route }) {
         setStats(x => ({ ...x, lisans: d.lisansSayisi || 0 }));
         const [suzgec] = kapsamSuzgeci('federasyon', d);
         if (suzgec) {
-          const n = await getCountFromServer(query(collection(db(), 'sporcular'), where(suzgec[0], '==', suzgec[1])));
-          if (active) setStats(x => ({ ...x, sporcu: n.data().count }));
+          const l = (await getDocs(query(collection(db(), 'sporcular'), where(suzgec[0], '==', suzgec[1]), limit(500)))).docs.map(x => ({ id: x.id, ...x.data() }));
+          if (active) { setSporcular(l); setStats(x => ({ ...x, sporcu: l.length })); }
         }
       } catch (e) { console.warn('FederasyonPanel bilgi:', e.message); if (active) setYuklenemedi(true); }
       try {
@@ -84,6 +91,10 @@ export default function FederasyonPanelScreen({ navigation, route }) {
     })();
     return () => { active = false; };
   }, []);
+
+  useEffect(() => { if (uid && sporcular) egitim.yukle(); }, [uid, sporcular]);
+  const eylem = (e) => kaydir.current?.scrollTo({ y: Math.max(0, (yerler.current[e] || 0) - 12), animated: true });
+  const yeri = (ad) => ({ onLayout: (o) => { yerler.current[ad] = o.nativeEvent.layout.y; } });
 
   // ─── Kaydet ─────────────────────────────────────────────────────
   const kaydet = useCallback(async () => {
@@ -98,7 +109,7 @@ export default function FederasyonPanelScreen({ navigation, route }) {
         fedAdi, email, telefon, sporDali, ...(dusecek && { onayli: false }), updatedAt: serverTimestamp(),
       }, { merge: true });
       setKayitliDal(sporDali);
-      if (dusecek) { setOnayli(false); setStats(x => ({ ...x, sporcu: null })); }
+      if (dusecek) { setOnayli(false); setSporcular(null); setStats(x => ({ ...x, sporcu: null })); }
       Alert.alert('Kaydedildi', 'Federasyon bilgileri güncellendi.');
     } catch (e) {
       console.warn('kaydet error:', e);
@@ -145,7 +156,7 @@ export default function FederasyonPanelScreen({ navigation, route }) {
       const ref = await addDoc(collection(db(), 'duyurular'), {
         fedUid: uid, metin: duyuruText, createdAt: serverTimestamp(),
       });
-      setDuyurular(prev => [{ id: ref.id, metin: duyuruText }, ...prev].slice(0, 3));
+      setDuyurular(prev => [{ id: ref.id, metin: duyuruText, createdAt: Date.now() }, ...prev].slice(0, 3));
       setDuyuruText('');
     } catch (e) {
       console.warn('duyuru error:', e);
@@ -211,7 +222,7 @@ export default function FederasyonPanelScreen({ navigation, route }) {
       </Modal>
 
       <PanelBaslik baslik="Federasyon Paneli" navigation={navigation} />
-      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
+      <ScrollView ref={kaydir} keyboardShouldPersistTaps="handled" contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
         {!onayli && <OnayBekliyor />}
 
         {/* Header */}
@@ -225,10 +236,15 @@ export default function FederasyonPanelScreen({ navigation, route }) {
           <StatCard label="Verilen lisans" value={stats.lisans} />
         </View>
 
+        {!!sporcular && !!egitim.d && <>
+          <View style={{ marginTop: 16 }}><IsListesi isler={federasyonIsleri({ sporcular, duyurular, durum: egitim.d })} navigation={navigation} onEylem={eylem} /></View>
+          <View {...yeri('konu')} style={{ marginTop: 12 }}><TopluHedef egitim={egitim} sporcular={sporcular} rol="federasyon" uid={uid} konular={konularim('federasyon')} baslik="Dalındaki sporculara yönlendirme" /></View>
+        </>}
+
         {/* Sporcu Yönetimi */}
         <SectionTitle>Sporcu Yönetimi</SectionTitle>
         <View style={s.card}>
-          <TouchableOpacity activeOpacity={0.85} style={s.btnPrimary} onPress={() => navigation.navigate('SporcuListesi')}>
+          <TouchableOpacity activeOpacity={0.85} style={s.btnPrimary} onPress={() => navigation.navigate('SporcuListesi', { role: 'federasyon' })}>
             <Text style={s.btnText}>Sporcu listesi</Text>
           </TouchableOpacity>
           <TouchableOpacity activeOpacity={0.85} style={[s.btnPrimary, s.btnIkincil, s.mt8]} onPress={() => setLisansModal(true)}>
@@ -237,7 +253,7 @@ export default function FederasyonPanelScreen({ navigation, route }) {
         </View>
 
         {/* Duyurular */}
-        <SectionTitle>Duyuru Yayınla</SectionTitle>
+        <View {...yeri('duyuru')}><SectionTitle>Duyuru Yayınla</SectionTitle></View>
         <View style={s.card}>
           <TextInput
             style={[s.input, s.textArea]}

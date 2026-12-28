@@ -4,9 +4,9 @@ import { MaterialCommunityIcons as I } from '@expo/vector-icons';
 import React, { useEffect, useState, useCallback, useRef } from 'react';
 import {
   ScrollView, View, Text, TextInput, TouchableOpacity,
-  ActivityIndicator, FlatList, StatusBar, StyleSheet, Alert,
+  ActivityIndicator, FlatList, StatusBar, StyleSheet, Alert, Linking,
 } from 'react-native';
-import KocKarti, { useKoc } from '../../components/KocKarti';
+import KocKarti, { DenetciKarti, useKoc } from '../../components/KocKarti';
 import { hukukBak } from '../../services/HukukServisi';
 import PanelBaslik, { onayDusecekSor } from '../../components/PanelBaslik';
 import { KAPSAM, onayDuser } from '../../services/kurumKapsami';
@@ -19,6 +19,8 @@ import { getApp } from 'firebase/app';
 import { adayBekliyor } from '../../services/bugunKurallari';
 import { sgdDogrula, kocPuaniKaydet } from '../../services/SgdSync';
 import { piyasaDegeri, bantMetni } from '../../services/piyasaDegeri';
+import { KIM, dagilim, yol } from '../../services/sporcuYolu';
+import { yollariOku } from '../../services/YolServisi';
 
 // ponytail: lazy getter — avoids module-level getApp() before Firebase init
 const db = () => getFirestore(getApp());
@@ -39,6 +41,8 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
   // KOÇ GÖREVİ: ilimdeki sporcular — ölçüm doğrulama + 1–5 değerlendirme
   const [sporcularim, setSporcularim] = useState([]);
   const [islem, setIslem] = useState('');
+  const [yollar, setYollar] = useState({});       // sporcunun telefonunun yazdığı özet: ölçüm, imza, teklif
+  const [kulupler, setKulupler] = useState([]);
   const [duyurular, setDuyurular] = useState([]);
   const duyuruMesgul = useRef(false);
   const [duyuruText, setDuyuruText] = useState('');
@@ -96,6 +100,7 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
       const thisMonth = new Date(); thisMonth.setDate(1); thisMonth.setHours(0,0,0,0);
       const kayit = new Map([...ilSnap.docs, ...sehirSnap.docs].map((d) => [d.id, d.data().createdAt?.toDate?.()]));
       const yeniKayit = [...kayit.values()].filter((t) => t >= thisMonth).length;
+      setKulupler(kSnap.docs.map((d) => ({ id: d.id, ...d.data() })).filter((k) => k.onayli === true));
       setStats({ sporcu: kayit.size, kulup: kSnap.size, yeniKayit });
     } catch (e) { console.warn('fetchStats:', e); }
   };
@@ -110,7 +115,9 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
       ]);
       const m = new Map();
       [...a.docs, ...b.docs].forEach(d => m.set(d.id, { id: d.id, ...d.data() }));
-      setSporcularim([...m.values()]);
+      const l = [...m.values()];
+      setSporcularim(l);
+      yollariOku(l).then(setYollar);
     } catch (e) { console.warn('fetchSporcularim:', e); }
   };
 
@@ -251,6 +258,7 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
         </View>
 
         <KocKarti koc={koc} uid={uid} />
+        <DenetciKarti koc={koc} navigation={navigation} />
         <TouchableOpacity style={[s.approveBtn, { marginTop: 10, alignItems: 'center' }]} onPress={() => navigation.navigate('Destek', { uid, role: 'temsilci' })}>
           <Text style={s.approveTxt}>Koçuna soru sor</Text>
         </TouchableOpacity>
@@ -312,6 +320,16 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
 
         {/* ── Sporcularım (koç görevi) ── */}
         <Text style={s.sectionTitle}>Sporcularım ({sporcularim.length})</Text>
+        {sporcularim.length > 0 && (
+          <View style={[s.card, { marginBottom: 10 }]}>
+            {dagilim(sporcularim, yollar).map((d) => (
+              <View key={d.kod} style={[s.row, { justifyContent: 'space-between', minHeight: 28 }]}>
+                <Text style={[s.white, { flex: 1 }]}>{d.ad}</Text>
+                <Text style={s.muted}>{d.n} sporcu · sıra: {KIM[d.kim]}</Text>
+              </View>
+            ))}
+          </View>
+        )}
         {temsilci.onayli === true && sporcularim.length > 0 && (
           <TouchableOpacity style={[s.approveBtn, { alignSelf: 'flex-start', marginBottom: 10 }]}
             onPress={() => navigation.navigate('HizliKayit', { onayTur: 'temsilci', sporcular: sporcularim.map((sp) => ({ id: sp.id, ad: sp.fullName || [sp.ad, sp.soyad].filter(Boolean).join(' ') || 'İsimsiz' })) })}>
@@ -321,10 +339,17 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
         {sporcularim.length === 0
           ? <View style={s.card}><Text style={s.muted}>Bu ilde kayıtlı sporcu yok.</Text></View>
           : sporcularim.map(a => {
+            const y = yol({ sporcu: a, ...yollar[a.id] });
             const deger = piyasaDegeri({ sgd: a.sgdScore, gelisim: a.sgdGelisim, kocPuani: a.kocPuani });
             return (
               <View key={a.id} style={s.card}>
-                <Text style={s.white}>{a.fullName || [a.ad, a.soyad].filter(Boolean).join(' ') || 'İsimsiz'}</Text>
+                <TouchableOpacity style={[s.row, { minHeight: 44 }]} accessibilityRole="button" onPress={() => navigation.navigate('SporcuYolu', { sporcuUid: a.id, rol: 'temsilci' })}>
+                  <View style={{ flex: 1 }}>
+                    <Text style={s.white}>{a.fullName || [a.ad, a.soyad].filter(Boolean).join(' ') || 'İsimsiz'}</Text>
+                    <Text style={[s.muted, { color: C.primary }]}>Sıradaki: {y.siradaki.ad} · {y.biten}/{y.toplam}</Text>
+                  </View>
+                  <I name="chevron-right" size={22} color={C.muted} />
+                </TouchableOpacity>
                 <Text style={s.muted}>{a.sporDali || '—'} · SGD {typeof a.sgdScore === 'number' ? a.sgdScore : '—'} · {bantMetni(deger)}</Text>
                 <View style={[s.row, { marginTop: 8, flexWrap: 'wrap' }]}>
                   <TouchableOpacity style={s.approveBtn} disabled={islem === a.id} onPress={() => handleDogrula(a)}>
@@ -344,6 +369,23 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
                     ))}
                   </View>
                 </View>
+              </View>
+            );
+          })}
+
+        {/* ── Kulüplerim: sporcunun işini kulübüyle birlikte yürütür ── */}
+        <Text style={s.sectionTitle}>Kulüplerim ({kulupler.length})</Text>
+        {kulupler.length === 0
+          ? <View style={s.card}><Text style={s.muted}>İlinde onaylı kulüp yok.</Text></View>
+          : kulupler.map((k) => {
+            const l = sporcularim.filter((x) => x.kulup === k.kulupAdi), d = [...dagilim(l, yollar)].sort((x, z) => z.n - x.n)[0];
+            return (
+              <View key={k.id} style={[s.card, s.row]}>
+                <View style={{ flex: 1 }}>
+                  <Text style={s.white}>{k.kulupAdi}</Text>
+                  <Text style={s.muted}>{l.length} sporcu{d ? ` · en çok bekleyen adım: ${d.ad}` : ''}</Text>
+                </View>
+                {!!k.telefon && <TouchableOpacity style={s.smallBtn} onPress={() => Linking.openURL(`tel:${String(k.telefon).replace(/[^\d+]/g, '')}`).catch(() => {})}><Text style={s.smallBtnText}>Ara</Text></TouchableOpacity>}
               </View>
             );
           })}
