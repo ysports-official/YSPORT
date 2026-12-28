@@ -58,6 +58,20 @@ for (const [soru, bek] of [
   ['antrenörüm bana hakaret ediyor', 'acil'],
   ['hocam bana küfür ediyor', 'acil'],
 ]) { const c = dalCevapla(2, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `2 ${soru}`); }
+// Bilardo — YSPORTS_EGITIM/FEDERASYONLAR/34_BILARDO.md
+for (const [soru, bek] of [
+  ['lisans için hangi belgeler gerekir', 'bl_lisans'],
+  ['kulüp değiştirmek istiyorum', 'bl_transfer'],
+  ['çocuklar bilardo salonuna girebilir mi', 'bl_salon'],
+  ['maça geç kalırsam ne olur', 'bl_gec'],
+  ['turnuvada ne giymeliyim', 'bl_kiyafet'],
+  ['kaç sayıda biter', 'bl_sure'],
+  ['cezaya itiraz etmek istiyorum', 'bl_itiraz'],
+  ['türkiye şampiyonası ne zaman', 'bl_takvim'],
+  ['hangi yaş grubundayım', 'yas'],
+  ['milli takıma nasıl girerim', 'secme'],
+  ['klasman puanı nasıl hesaplanır', 'sira'],
+]) { const c = dalCevapla(60, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `60 ${soru}`); }
 // Atıcılık
 for (const [soru, bek] of [
   ['silah almak istiyorum', 'ac_silah'], ['tüfek nereden satın alınır', 'ac_silah'], ['mermi fiyatları', 'ac_silah'], ['tabancayı nasıl taşırım', 'ac_silah'], ['ruhsat gerekir mi', 'ac_silah'], ['poligonda nelere dikkat etmeliyim', 'ac_emniyet'], ['emniyet kuralları', 'ac_emniyet'],

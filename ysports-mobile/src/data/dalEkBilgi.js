@@ -25,6 +25,25 @@ const ATLETIZM = [
     'Evet. 35 yaşını dolduran, vizeli lisansla master yarışlarına katılabilir. Engel ve alet ölçüleri genel kategoriden farklı olabilir. Her yarış master sporculara açık değildir; yarışmanın statüsüne bak.', GT, G2],
 ];
 export const DAL_EK = Object.freeze({
+  // Bilardo — YSPORTS_EGITIM/FEDERASYONLAR/34_BILARDO.md
+  60: [
+    ['bl_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      'Lisans 8-85 yaş arasında alınır. 18 yaşından küçüksen velinin yazılı izni gerekir. Başvuru e-Devlet\'ten ya da gençlik ve spor il veya ilçe müdürlüğünden yapılır. Yarışmak için lisansını her sezon vize ettirmelisin.', 'bilardo.org.tr', '2026-12-29'],
+    ['bl_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
+      'Sezonda bir kez transfer olunur. Kulübün izin verirse ve o sezon onun adına resmî yarışmaya çıkmadıysan geçebilirsin; millî yarışma ve seçmeler sayılmaz. İzinsiz geçişte iki yıl bekleme gibi şartlar vardır. 18 yaş altında veli izni gerekir. Durumunu il müdürlüğüne sor.', 'bilardo.org.tr', '2026-12-29'],
+    ['bl_salon', 'Çocuklar bilardo salonuna girebilir mi?', /\b(salon\w* .*(gir|cocuk|yas|oyna)\w*|(cocu[kg]|yas)\w* .*salon\w*)\b/,
+      'Bunu velinle birlikte salona ve gençlik ve spor il müdürlüğüne sor; yaşla ilgili hukuki kurallar olabilir. Ben bu konuda kesin bilgi veremem.', 'bilardo.org.tr', '2026-12-29'],
+    ['bl_gec', 'Maça geç kalırsam ne olur?', /\b(gec kal\w*|gecik\w*|hukmen\w*|kac dakika once\w*)\b/,
+      'Geç kalana set cezası ya da hükmen yenilgi verilir; süre branşa göre değişir. 2026\'da pool ve U17 3 bantta 15, snookerde 10 dakikada hükmen yenilgi vardı. En az 30 dakika önce salonda ol ve yarışmanın kurallarına bak.', 'bilardo.org.tr', '2026-12-29'],
+    ['bl_kiyafet', 'Maçta ne giymeliyim?', /\b(kiyafet\w*|ne giy\w*|giyin\w*|giyme\w*|yelek\w*|papyon\w*|pantolon\w*|kot\w*)\b/,
+      'Branşa göre değişir. 2026\'da U17 3 bantta siyah kumaş pantolon ve polo tişört, pool\'da koyu pantolon ve yakalı tişört, snookerde gömlek, yelek ve papyon istendi. Kot giyme. Gitmeden yarışmanın kıyafet kuralını oku.', 'bilardo.org.tr', '2026-12-29'],
+    ['bl_sure', '3 bantta maç kaç sayı, süre ne kadar?', /\b(kac sayi\w*|kac istaka\w*|kac saniye\w*|(vurus|mac)\w* .*(sure|suruyor|surer|saniye)\w*)\b/,
+      '2026 U17 3 bantta grup maçları 25 sayı ve 45 ıstaka, yarı final 30 sayıydı. Her vuruş için 40 saniye vardı. Diğer yaşlarda ve branşlarda değişebilir; yarışmanın kurallarına bak.', 'bilardo.org.tr', '2026-12-29'],
+    ['bl_itiraz', 'Cezaya nasıl itiraz edilir?', ITIRAZ,
+      'Elimdeki disiplin talimatı eski tarihlidir. Orada, karar bildirildikten sonra 10 gün içinde Tahkim Kurulu\'na başvurulacağı ve itirazın cezayı durdurmadığı yazar. Hemen velin ve kulübünle konuş; güncel süreyi federasyona sor.', 'bilardo.org.tr', '2026-12-29'],
+    ['bl_takvim', '2027 yarışmaları ne zaman?', TAKVIM,
+      '29 Aralık 2026\'da federasyonun takviminde 2027 yarışması görünmüyordu. Güncel tarihler için federasyonun sitesine bak.', 'bilardo.org.tr', '2026-12-29'],
+  ],
   // Basketbol — YSPORTS_EGITIM/FEDERASYONLAR/31_BASKETBOL.md
   2: [
     ['bk_lisans', 'Lisans ve vize için ne gerekir?', LISANS,

@@ -236,3 +236,5 @@ yaek
 gong
 kavallık
 master
+pool
+pool'da

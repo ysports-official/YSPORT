@@ -599,6 +599,7 @@ bankandan
 bankasından
 bankaya
 bant
+bantta
 bar
 baraj
 barajı
@@ -663,9 +664,11 @@ başlıyoruz
 baştan
 başvurabilir
 başvurabilirsin
+başvurmadan
 başvuru
 başvurudan
 başvurulabilir
+başvurulacağı
 başvurulamaz
 başvurular
 başvuruların
@@ -784,6 +787,7 @@ bildirdi
 bildirdiğin
 bildirdiğiniz
 bildirebilir
+bildirildikten
 bildirilen
 bildirilip
 bildirilir
@@ -976,6 +980,7 @@ branşının
 branşınızı
 branşlar
 branşlara
+branşlarda
 branşları
 branşta
 branştaki
@@ -1087,6 +1092,8 @@ ceza
 cezai
 cezalı
 cezası
+cezaya
+cezayı
 cihaz
 cihazı
 cihazın
@@ -1620,6 +1627,7 @@ dönüştürmek
 dönüşü
 dönüşümlü
 dönüşür
+dördüncü
 dört
 dövüş
 dripling
@@ -1629,6 +1637,7 @@ durarak
 durdu
 durdur
 durdurabilirsiniz
+durdurmadığı
 durdurulan
 durduruldu
 durdurulur
@@ -1664,6 +1673,7 @@ duyuruları
 duyuruldu
 duyurulsun
 duyurulur
+duyuruya
 duyuruyu
 düğme
 düğmesine
@@ -1831,6 +1841,7 @@ eleme
 element
 elemeye
 eleyici
+elimdeki
 elindeki
 eline
 elini
@@ -1982,6 +1993,7 @@ ettiklerini
 ettim
 ettin
 ettir
+ettirmelisin
 eurofıt
 ev
 evet
@@ -2146,6 +2158,7 @@ geçir
 geçirdiğimiz
 geçiş
 geçişi
+geçişte
 geçmedi
 geçmek
 geçmelidir
@@ -2314,10 +2327,13 @@ girmiş
 girmiyor
 girsin
 git
+gitmeden
 gitmez
 gitmiş
 gitti
 giyim
+giyme
+giymeliyim
 gizle
 gizlenmeli
 gizlenmez
@@ -2334,6 +2350,7 @@ göğsün
 göğüs
 göğüsten
 gölge
+gömlek
 gömülü
 gönder
 gönderdik
@@ -2420,6 +2437,7 @@ görünmez
 görünmezse
 görünmezsin
 görünmüyor
+görünmüyordu
 görünsün
 görüntü
 görüntüde
@@ -2768,6 +2786,7 @@ huninin
 hunisinin
 hücum
 hücumu
+hükmen
 hükmü
 hükmün
 hüküm
@@ -3029,6 +3048,7 @@ istemez
 istemezseniz
 istemiyor
 istemiyorum
+istendi
 istenir
 istenmeyen
 istenmez
@@ -3209,6 +3229,7 @@ kahverengi
 kal
 kalamadı
 kalan
+kalana
 kalanı
 kalanlar
 kalça
@@ -3241,6 +3262,7 @@ kalemi
 kalemleri
 kalıcı
 kalır
+kalırsam
 kalitesini
 kalk
 kalkar
@@ -3578,6 +3600,7 @@ kısıtlı
 kısmen
 kısmı
 kış
+kıyafet
 kıyaslanmaz
 kız
 kızak
@@ -3732,12 +3755,14 @@ koşusu
 koşusuna
 koşusunu
 koşusuyla
+kot
 kotası
 koy
 koyan
 koymak
 koymaktadır
 koymaz
+koyu
 köken
 köşede
 köşedekilerin
@@ -3826,6 +3851,7 @@ kulüpsüz
 kulüpten
 kulvar
 kumar
+kumaş
 kupalarından
 kupası
 kupasında
@@ -3869,6 +3895,7 @@ kurulamaz
 kurulan
 kurulmuş
 kurulu
+kurulu'na
 kurulup
 kurulur
 kurulursa
@@ -4334,6 +4361,7 @@ olsun
 olta
 olumlu
 olunca
+olunur
 olup
 olur
 olursa
@@ -4665,6 +4693,8 @@ paneline
 panelini
 panellere
 panellerini
+pantolon
+papyon
 para
 param
 parametreler
@@ -4761,6 +4791,7 @@ politika
 politikanın
 politikası
 politikasıdır
+polo
 popüler
 potansiyelim
 poz
@@ -4972,6 +5003,9 @@ salınım
 salınımı
 sallamak
 salon
+salona
+salonda
+salonuna
 samsun
 sana
 sanat
@@ -5018,6 +5052,7 @@ sayfalık
 sayfanda
 sayfanın
 sayfanıza
+sayfası
 sayfasına
 sayfasında
 sayfasındaki
@@ -5048,6 +5083,7 @@ sayımı
 sayın
 sayısal
 sayısı
+sayıydı
 sayma
 saymaya
 seans
@@ -5266,6 +5302,7 @@ sitesinden
 sitesine
 sitesini
 sivas
+siyah
 siyasi
 size
 sizi
@@ -5513,6 +5550,7 @@ süresinde
 süresinden
 süresiyle
 süresizdir
+süreyi
 süreyle
 sürüm
 sürümden
@@ -5744,6 +5782,7 @@ tarihini
 tarihler
 tarihleri
 tarihli
+tarihlidir
 tarihte
 tartışmalı
 tartışmasız
@@ -5879,6 +5918,7 @@ tırmanış
 tırmanma
 ticaret
 ticari
+tişört
 tl
 tmk
 tohm
@@ -6294,6 +6334,7 @@ yağ
 yağlı
 yakalama
 yakalanabilir
+yakalı
 yakın
 yakında
 yakınlarına
@@ -6442,11 +6483,13 @@ yarışma
 yarışmada
 yarışmadan
 yarışmadıysan
+yarışmak
 yarışmalar
 yarışmalardan
 yarışmaları
 yarışmalarında
 yarışmanın
+yarışması
 yarışmaya
 yarıştan
 yas
@@ -6599,6 +6642,7 @@ yazmıyor
 yedek
 yedili
 yedim
+yelek
 yelken
 yem
 yeni
@@ -6613,6 +6657,7 @@ yenilenir
 yeniletin
 yenileyebilir
 yenileyebilirsin
+yenilgi
 yer
 yerde
 yerdeki
