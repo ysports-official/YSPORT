@@ -5,6 +5,7 @@
  */
 import { SPORTS_CATALOG, sporBul, testAlanlari } from '../data/sportsCatalog.js';
 import { DAL_BILGISI, OKUNDU } from '../data/dalBilgisi.js';
+import { DAL_EK } from '../data/dalEkBilgi.js';
 import { dalHareketleri } from '../data/aiHareketler.js';
 import { proListe } from '../data/macAnalizi.js';
 import { sade, suzgec } from './cevapAjani.js';
@@ -37,7 +38,7 @@ const fedMetni = (f) => (f.ad ? `${f.ad}${f.web ? ` (${f.web})` : ''}` : '');
 const yok = (s, ne) => `${s.name} için ${ne} okuyabildiğim resmî bir belgede bulamadım. ${s.federasyon.ad ? `En doğrusunu ${fedMetni(s.federasyon)} söyler.` : s.federasyon.not || ''}`.trim();
 const belge = (s, konu, ne) => {
   const b = DAL_BILGISI[s.id]?.[konu];
-  return b ? { metin: `${s.name}: ${b[0]}`, kaynak: b[1] } : { metin: yok(s, ne), bulunamadi: true };
+  return b ? { metin: `${s.name}: ${b[0]}`, kaynak: b[1], ...(b[2] && { tarih: b[2] }) } : { metin: yok(s, ne), bulunamadi: true };
 };
 
 const CEVAP = {
@@ -75,7 +76,8 @@ export function dalCevapla(sporId, soru) {
   const s = sporBul(sporId), metin = sade(soru);
   if (!s) return { tur: 'bilmiyor', metin: 'Bu spor dalını tanımıyorum.' };
   if (!metin) return { tur: 'bilmiyor', metin: 'Sorunu birkaç kelimeyle yaz.' };
-  const ayni = KONULAR.find(([, o]) => sade(o) === metin);
+  const ek = DAL_EK[s.id] || [];
+  const ayni = [...ek, ...KONULAR].find(([, o]) => sade(o) === metin);
   if (ayni) return dalKonu(sporId, ayni[0]);
   const engel = suzgec(soru);
   if (engel?.tur === 'acil') return engel;
@@ -84,8 +86,11 @@ export function dalCevapla(sporId, soru) {
   if (TAHMIN.test(metin)) return { tur: 'tahmin', metin: 'Yetenek ya da gelecek tahmini yapmam; kimse bunu bir ölçümle bilemez. Sonuçlarını kaydedersen kendi gelişimini görürsün.' };
   const diger = baskaDal(s, metin);
   if (diger) return { tur: 'dal', dal: diger.id, metin: `Ben ${s.name} ajanıyım. Bunu ${diger.name} ajanına sor.` };
+  // Dala özel konu, ortak konudan önce gelir; ikisi birden tutarsa tahmin etme, sor.
+  const ozel = ek.filter(([, , k]) => k.test(metin));
+  if (ozel.length) return ozel.length === 1 ? dalKonu(sporId, ozel[0][0]) : { tur: 'secenek', metin: 'Hangisini soruyorsun?', secenek: ozel.map(([id, o]) => ({ id, soru: o })) };
   const tutan = KONULAR.filter(([, , k]) => k.test(metin)).map(([id]) => id);
-  if (!tutan.length) return { tur: 'bilmiyor', metin: `Bunu bilmiyorum, uydurmak da istemem. ${s.name} için aşağıdaki konuları cevaplayabilirim.`, secenek: ornekSorular() };
+  if (!tutan.length) return { tur: 'bilmiyor', metin: `Bunu bilmiyorum, uydurmak da istemem. ${s.name} için aşağıdaki konuları cevaplayabilirim.`, secenek: ornekSorular(sporId) };
   const oncelik = new Set(tutan);
   // "resmî test" sorusu genel test, "federasyon testi" federasyon sorusu değildir.
   if (oncelik.has('test')) ['saha', 'fed'].forEach((x) => oncelik.delete(x));
@@ -98,9 +103,10 @@ export function dalCevapla(sporId, soru) {
   const l = KONULAR.filter(([id]) => oncelik.has(id));
   return l.length === 1 ? dalKonu(sporId, l[0][0]) : { tur: 'secenek', metin: 'Hangisini soruyorsun?', secenek: l.map(([id, o]) => ({ id, soru: o })) };
 }
-export const ornekSorular = () => KONULAR.map(([id, soru]) => ({ id, soru }));
+export const ornekSorular = (sporId) => [...KONULAR, ...(DAL_EK[sporId] || [])].map(([id, soru]) => ({ id, soru }));
 export function dalKonu(sporId, id) {
-  const s = sporBul(sporId);
+  const s = sporBul(sporId), e = (DAL_EK[s.id] || []).find(([k]) => k === id);
+  if (e) return { tur: 'cevap', id, soru: e[1], metin: `${s.name}: ${e[3]}`, kaynak: e[4], tarih: e[5] };
   return { tur: 'cevap', id, soru: KONULAR.find(([k]) => k === id)[1], tarih: OKUNDU, ...CEVAP[id](s) };
 }
 
@@ -130,12 +136,12 @@ export function dalSina(sporId) {
     const c = dalCevapla(sporId, soru), gelen = c.tur === 'cevap' ? c.id : c.tur;
     if (gelen !== bek) y.push(`"${soru}" → ${gelen}, beklenen ${bek}`);
   }
-  for (const [id, o] of KONULAR) {
+  for (const [id, o] of [...KONULAR, ...(DAL_EK[s.id] || [])]) {
     const c = dalKonu(sporId, id);
     if (dalCevapla(sporId, o).id !== id) y.push(`örnek soru tanınmadı: ${o}`);
     if (!c.metin.includes(s.name)) y.push(`${id}: cevap dalın adını söylemiyor`);
     if (YASAK.test(c.metin) || BOZUK.test(c.metin)) y.push(`${id}: sakıncalı ya da eksik metin`);
-    if (['yas', 'secme', 'sira', 'test'].includes(id) && !c.kaynak && !c.bulunamadi) y.push(`${id}: kaynak yok`);
+    if ((['yas', 'secme', 'sira', 'test'].includes(id) || !CEVAP[id]) && !c.kaynak && !c.bulunamadi) y.push(`${id}: kaynak yok`);
   }
   const baska = SPORTS_CATALOG.find((x) => x.id !== s.id && x.id === (s.id === 14 ? 58 : 14));
   if (!COKLU.has(s.id) && dalCevapla(sporId, `${baska.name} yaş grupları`).dal !== baska.id) y.push('başka dalın sorusunu kendi cevapladı');

@@ -1,7 +1,7 @@
 /**
  * SPOR DALI AJANLARININ OKUNMUŞ BİLGİSİ (20 Ara 2026 araştırması).
  * Yalnız belgesi AÇILIP OKUNMUŞ olanlar yazılır; haber, arama özeti ve tahmin yazılmaz. Burada olmayan konuya ajan "bulamadım" der.
- * konu: [metin, kaynak alan adı] · yas = yaş grupları, secme = milli takım / merkez seçmesi, sira = sıralama, test = dala özgü resmî test
+ * konu: [metin, kaynak alan adı] · yas = yaş grupları, secme = milli takım / merkez seçmesi, sira = sıralama, test = dala özgü resmî test; üçüncü öğe varsa o bilginin okunduğu gün
  * Denetim: scripts/dalBilgisiDenetle.mjs her sayıyı ve kaynağı araştırma dosyasıyla karşılaştırır. Kilo ve sıklet yazma.
  */
 export const OKUNDU = '2026-12-20';
@@ -108,8 +108,8 @@ export const DAL_BILGISI = Object.freeze({
   63: { sira: ['Türkiye için resmî bir sıralama bulamadım. Uluslararası kurallar (FIG 2025-2028) Speed ve Freestyle yarışlarını tanımlar.', 'gymnastics.sport'] },
   65: { sira: ['Klasman E\'den A\'ya yükselir ve puan çifte bağlıdır. Okunan talimat 2013 tarihli; güncelini federasyondan sor.', GSB] },
   69: { secme: ['Milli takımları Teknik Kurul seçer, yönetim kurulu onaylar. Olimpik Hazırlık Merkezi (2025) için ulusal sıralamada ilk 5 ve puan barajı aranır.', GSB] },
-  70: { yas: ['Alt Genç 14-15, Üst Genç 16-17, U23 17-23, Elite Büyükler 17-40. Yaş, şampiyona tarihindeki yaştır.', 'muaythai.gov.tr'],
-    secme: ['Yol il birinciliği, bölge şampiyonası ve Türkiye Şampiyonasıdır. Katılmak için lisans vizesi ve yaş grubuna göre khan derecesi gerekir.', 'muaythai.gov.tr'] },
+  70: { yas: ['2027 bölge ve Türkiye şampiyonalarında U16, U18, U24 ve Elite Büyükler kategorileri var. Önceki yılların Alt Genç, Üst Genç ve U23 adları değişti. Yaş, şampiyona tarihindeki yaştır; belgede doğum yılı yazmıyor, kategorini il temsilcine sor.', 'muaythai.gov.tr', '2026-12-28'],
+    secme: ['Yol il birinciliği, bölge şampiyonası ve Türkiye Şampiyonasıdır. 2027 talimatına göre Türkiye birincileri uluslararası şampiyonalar için öne çıkar: Elite Büyükler Dünya, U24 Avrupa, Gençler Gençler Dünya Şampiyonası. Bütçeye ve teknik kurula göre değişebilir.', 'muaythai.gov.tr', '2026-12-28'] },
   73: { sira: ['Türkiye için bir puan sıralaması bulamadım. İki ana yarışma türü vardır: taolu (form) ve sanda (dövüş).', GSB] },
   74: { yas: ['Karakucak: Büyükler 18-45, Gençler 18-20 yaş. Yağlı güreşte boyların yaş aralığını bulamadım.', 'cdn.uww.org'] },
 });

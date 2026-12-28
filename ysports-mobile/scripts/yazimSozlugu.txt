@@ -84,6 +84,7 @@ adınız
 adıyaman
 adla
 adlandırılır
+adları
 adli
 adres
 adrese
@@ -311,6 +312,7 @@ antrenörün
 antrenörüne
 antrenörünle
 antrenörüyle
+aparkat
 apı
 apk
 apple
@@ -327,6 +329,7 @@ araç
 arada
 aradığı
 aradığını
+aralar
 araların
 aralığı
 aralığını
@@ -346,6 +349,7 @@ aranmadı
 arar
 ararım
 arası
+arasıdır
 arasında
 arasındaki
 arasından
@@ -427,6 +431,7 @@ atletizm
 atletizmdeki
 atlı
 atma
+atmak
 atmalarda
 atmalı
 avantajı
@@ -472,6 +477,7 @@ aykırı
 aykırılığından
 aykırılık
 ayki
+aylarında
 aylık
 aynen
 aynı
@@ -482,6 +488,7 @@ ayni
 ayrı
 ayrıca
 ayrıdır
+ayrıl
 ayrılan
 ayrılış
 ayrılıştan
@@ -563,6 +570,7 @@ balık
 balıkçılığı
 balıkesir
 bana
+bandaj
 bandı
 bandına
 banka
@@ -588,7 +596,9 @@ bas
 basit
 basketbol
 basketbolla
+bastırmak
 baş
+başa
 başarı
 başarılarını
 başarılı
@@ -624,6 +634,7 @@ başlatılamaz
 başlatılır
 başlatır
 başlayalım
+başlıca
 başlığı
 başlık
 başlıkları
@@ -666,6 +677,7 @@ bekle
 bekleme
 beklendiği
 beklenen
+beklenir
 bekleniyor
 beklenmeyen
 beklenmez
@@ -730,6 +742,7 @@ beyanname
 beyannamede
 beyannamesi
 beyannamesinin
+beyaz
 bırak
 bırakabilirsin
 bırakın
@@ -817,6 +830,7 @@ biniş
 bir
 biraz
 birazdan
+birbirinden
 birbirine
 birbirinin
 birçok
@@ -869,6 +883,7 @@ bitmedi
 bitmemiş
 bitmiş
 bitti
+bittikten
 biyografisine
 biyolojik
 biz
@@ -878,6 +893,7 @@ bizim
 bloğu
 blok
 boğma
+boğmak
 boks
 bolu
 borcu
@@ -897,11 +913,13 @@ boyalı
 boyların
 boyu
 boyunca
+bozmayan
 bozuk
 bozulur
 bozuyor
 böl
 bölge
+bölgenin
 bölgenizdeki
 bölgesel
 bölgesi
@@ -995,6 +1013,7 @@ bünyesinde
 bünyesindeki
 bürünme
 bütçesi
+bütçeye
 bütün
 bütünlüğüne
 bütünlüğünün
@@ -1078,6 +1097,7 @@ cümleyle
 çatısı
 çatışması
 çek
+çekil
 çekilmişse
 çekim
 çekimdir
@@ -1093,6 +1113,7 @@ cümleyle
 çelişiyordu
 çelişki
 çelişkili
+çelme
 çember
 çenene
 çerçevesidir
@@ -1186,6 +1207,7 @@ daireleri
 dairesi
 dakika
 dakikada
+dakikadır
 dakikalık
 dakikası
 dakikayı
@@ -1213,6 +1235,7 @@ danış
 danışmanımızın
 danışmanlık
 dans
+danstır
 dar
 dart
 dava
@@ -1249,6 +1272,7 @@ değerlendirmesi
 değerler
 değerleri
 değerli
+değerse
 değil
 değildir
 değiliz
@@ -1283,6 +1307,7 @@ değiştiremez
 değiştiremezsin
 değiştirilemedi
 değiştirilemez
+değiştiririm
 değiştirirsen
 değiştiriyorsun
 değiştirme
@@ -1304,6 +1329,7 @@ dene
 deneme
 denemek
 denemesi
+denen
 denetçi
 denetçiler
 denetçilerin
@@ -1321,6 +1347,7 @@ denge
 dengede
 dengelendi
 dengelenmiştir
+dengeyi
 deniyordu
 denizli
 depomuzda
@@ -1330,6 +1357,7 @@ dereceler
 dereceleri
 derecesi
 derecesini
+dereceye
 derhal
 derine
 derinlik
@@ -1390,11 +1418,14 @@ dinlenme
 dipte
 direkt
 dirsek
+dirseklik
 disiplin
 disiplindir
 disiplini
 disk
 diskalifiye
+diskalifiyedir
+dişlik
 diyarbakır
 diye
 diyen
@@ -1543,6 +1574,7 @@ durmalı
 dursun
 durum
 durumda
+durumlar
 durumları
 durumu
 durumum
@@ -1723,6 +1755,8 @@ eksiksiz
 el
 elazığ
 elde
+eldiven
+eldivene
 elektronik
 eleme
 element
@@ -1759,6 +1793,7 @@ engellendi
 engellenecek
 engellenemedi
 engellenir
+engellenmeden
 engeller
 engellerim
 engelleyebilirsin
@@ -1892,6 +1927,7 @@ faiz
 faizi
 faktörü
 fark
+farka
 farkı
 farklar
 farklı
@@ -1912,6 +1948,9 @@ faturasız
 faturayı
 faturayla
 faul
+faulde
+fauldür
+fauller
 faydasıdır
 fazla
 fazlası
@@ -2091,9 +2130,11 @@ gençlere
 gençleri
 gençlik
 genel
+genelde
 geneli
 geniş
 genişliği
+genişliğinde
 gerçeğe
 gerçek
 gerçekleşen
@@ -2121,6 +2162,7 @@ geri
 geride
 geriye
 getir
+getireceğin
 getirildi
 getirilir
 getirilmez
@@ -2345,6 +2387,7 @@ gövden
 gövdeni
 gövdenin
 göz
+göze
 gözetilir
 gözetiminde
 gözle
@@ -2436,7 +2479,9 @@ haiz
 hak
 hakaret
 hakem
+hakemin
 hakemindir
+hakemler
 hakemli
 hâkim
 hakkari
@@ -2485,6 +2530,7 @@ hareketin
 hareketini
 hareketler
 hareketleri
+hareketlerin
 hareketlerini
 hareketsiz
 harf
@@ -2643,6 +2689,7 @@ hükümsüzdür
 ırt
 ısı
 ısınmadan
+ısırmak
 ıso
 ısparta
 ısrarlı
@@ -2836,6 +2883,7 @@ internet
 interneti
 internetini
 internette
+ipi
 iptal
 iptali
 ipuçları
@@ -2877,6 +2925,7 @@ istemiyorum
 istenir
 istenmeyen
 istenmez
+ister
 isterim
 isterse
 istersen
@@ -3040,7 +3089,11 @@ kadroları
 kadronda
 kadrosu
 kadroya
+kafa
+kafaya
+kafile
 kahramanmaraş
+kahverengi
 kal
 kalamadı
 kalan
@@ -3224,7 +3277,10 @@ kartları
 kartlarını
 kartta
 kas
+kasığa
+kasık
 kasım
+kask
 kast
 kastamonu
 kasten
@@ -3234,8 +3290,10 @@ kategori
 kategoride
 kategorileri
 kategorilerini
+kategorini
 kategorisinde
 kategorisine
+kategoriye
 katı
 katılanlar
 katılanlardan
@@ -3246,6 +3304,7 @@ katılımı
 katılımını
 katılıp
 katılır
+katılma
 katılmak
 katılmış
 katkılar
@@ -3253,6 +3312,7 @@ katkısı
 katma
 katsayılar
 katsayısı
+kaval
 kavrama
 kay
 kayak
@@ -3316,6 +3376,7 @@ kayıttan
 kayıyor
 kaykay
 kayması
+kaynağa
 kaynağı
 kaynağıyla
 kaynak
@@ -3339,6 +3400,7 @@ kdv'si
 kdv'yi
 kelebek
 kelimeyle
+kemiğine
 kenarında
 kenarından
 kenarlı
@@ -3379,10 +3441,12 @@ kılıç
 kılıyor
 kırıkkale
 kırklareli
+kırmızı
 kırpıp
 kırşehir
 kısa
 kısaca
+kısıt
 kısıtla
 kısıtlanır
 kısıtlı
@@ -3395,6 +3459,7 @@ kızak
 kızdır
 kilis
 kilit
+kilitlemek
 kilo
 kilon
 kim
@@ -3464,6 +3529,8 @@ kombinasyon
 kombinasyonu
 kombine
 komisyon
+komut
+komutları
 konaklama
 kondisyon
 kondisyonumu
@@ -3634,6 +3701,7 @@ kuralını
 kuralınızı
 kurallar
 kurallara
+kurallarda
 kuralları
 kurallarına
 kurallarını
@@ -3657,6 +3725,7 @@ kuru
 kurucu
 kurul
 kurul'a
+kurula
 kurulabilir
 kurulamaz
 kurulan
@@ -3757,7 +3826,9 @@ maçında
 maçını
 maçları
 maçlarının
+maçta
 maçtaki
+maçtan
 madde
 maddede
 maddedeki
@@ -3775,6 +3846,7 @@ malatya
 mali
 malî
 malzeme
+malzemeler
 malzemeleri
 malzemesi
 manevra
@@ -3791,12 +3863,14 @@ markasını
 markasının
 market
 mart
+marta
 masa
 masanın
 masraf
 masrafı
 materyali
 matrah
+mavi
 mayıs
 mb
 mecralarından
@@ -3918,6 +3992,7 @@ mü
 mücadele
 mücbir
 müdahale
+müdürlüğü
 müdürlüğüne
 mükellefi
 mükerrer
@@ -4264,6 +4339,7 @@ oyunu
 ödenmesi
 öder
 ödevleri
+öğren
 öğrenci
 öğrendi
 öğrendikleri
@@ -4368,6 +4444,7 @@ oyunu
 öngörü
 öngörülen
 öngörüsü
+önkola
 önlem
 önleme
 önlemler
@@ -4576,12 +4653,15 @@ radarla
 rahatsa
 rahatsız
 raket
+rakibe
 rakip
 rakiplerin
 ralli
 rapor
 raporu
 raporunu
+raundu
+raunt
 reaktif
 reddedildi
 reddedilen
@@ -4719,6 +4799,8 @@ saniye
 saniyede
 saniyedeki
 saniyeye
+santim
+sarı
 sarkma
 satıcı
 satıcılara
@@ -4760,6 +4842,7 @@ sayfasını
 sayfaya
 sayfayı
 saygılarımızla
+saygıyı
 sayı
 sayıda
 sayılabilir
@@ -4832,6 +4915,7 @@ sekmesinde
 sekmesindeki
 sektirme
 sektörde
+selamlaşma
 sen
 senden
 seni
@@ -4864,6 +4948,7 @@ seviyesindeki
 seyahat
 sezon
 sezona
+sezonda
 sezonun
 sezonunundur
 sgd
@@ -4887,6 +4972,7 @@ sınanır
 sınav
 sınavda
 sınavı
+sınavını
 sınıf
 sınıfı
 sınıfına
@@ -4979,6 +5065,7 @@ sistemin
 sistemlerle
 sitesi
 sitesinden
+sitesine
 sitesini
 sivas
 siyasi
@@ -4996,6 +5083,7 @@ slalomda
 smaç
 smaçör
 sohbet
+sok
 sokmak
 sol
 sola
@@ -5029,6 +5117,7 @@ sonuçlarına
 sonuçlarını
 sonuna
 sonunda
+sonundan
 sonunu
 sopa
 sor
@@ -5112,6 +5201,7 @@ sözleşmesini
 sözleşmesinin
 sözleşmeyi
 sözleşmeyle
+sözlüğünden
 sözü
 sponsor
 sponsora
@@ -5215,6 +5305,7 @@ sürerken
 sürerse
 süresi
 süresince
+süresinde
 süresinden
 süresiyle
 süresizdir
@@ -5233,6 +5324,8 @@ süzebilir
 şamandıra
 şampiyon
 şampiyona
+şampiyonalar
+şampiyonaları
 şampiyonalarında
 şampiyonası
 şampiyonasıdır
@@ -5328,6 +5421,7 @@ tahsilatını
 tahta
 takılan
 takıldığın
+takılır
 takım
 takıma
 takımdan
@@ -5343,8 +5437,10 @@ takip
 takipçi
 takipte
 taklidi
+takmak
 takvim
 takvimi
+takviminde
 takvimini
 takviye
 takviyeyi
@@ -5361,7 +5457,9 @@ talepleri
 taleplerini
 talimat
 talimatı
+talimatına
 talimatında
+talimatını
 talimatta
 tam
 tamam
@@ -5443,11 +5541,13 @@ tasarrufun
 taslağı
 taslağın
 taslak
+taslaktır
 taş
 taşıdığını
 taşınmasıyla
 taşıyor
 taşıyordu
+tayca
 taze
 tazminat
 tazminatı
@@ -5522,6 +5622,8 @@ temsilciliği
 temsilcilik
 temsilcilikleri
 temsilcin
+temsilcinden
+temsilcine
 temsilcinin
 temsilcisi
 temsilcisinden
@@ -5590,6 +5692,7 @@ topu
 topuğa
 topuk
 topun
+törensel
 tpssf
 tr
 trabzon
@@ -5624,6 +5727,7 @@ tutarlar
 tutarları
 tutarlılığı
 tutma
+tutmak
 tutmaz
 tutmuyor
 tuttu
@@ -5644,6 +5748,7 @@ türk
 türkçe
 türkiye
 türkiye'de
+türkiye'deki
 türkiye'nin
 türü
 türümüz
@@ -5674,6 +5779,7 @@ unutma
 unuttum
 unvan
 unvanı
+ustaya
 usul
 usulünce
 uşak
@@ -5720,6 +5826,7 @@ uygun
 uygunluğu
 uygunluğundan
 uyku
+uymamak
 uymayan
 uymuyor
 uyum
@@ -5738,6 +5845,7 @@ uzan
 uzanma
 uzmanına
 uzun
+uzunluğunda
 ücret
 ücrete
 ücreti
@@ -5931,10 +6039,13 @@ videoyu
 virgül
 virgülle
 virgülü
-vizesi
+vize
+vizeli
 voleybol
 vuk
+vurmak
 vuruş
+vuruşlar
 vuruştan
 vuruşu
 vuruşun
@@ -6104,6 +6215,7 @@ yaş
 yaşa
 yaşar
 yaşı
+yaşıma
 yaşın
 yaşına
 yaşındaki
@@ -6115,6 +6227,7 @@ yaşıtlarının
 yaşıtlarınla
 yaşıtlarıyla
 yaşla
+yaşlarda
 yaşlarını
 yaşta
 yaştaki
@@ -6186,6 +6299,7 @@ yazılıdır
 yazılım
 yazılımcıya
 yazılır
+yazılışlar
 yazılıyor
 yazılmadan
 yazılmadı
@@ -6305,6 +6419,7 @@ yılından
 yılının
 yıllar
 yılları
+yılların
 yıllık
 yine
 yoğun
