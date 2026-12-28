@@ -2,20 +2,15 @@
 import { useEffect, useMemo, useState } from 'react';
 import { collection, collectionGroup, getDocsFromServer, limit, orderBy, query } from 'firebase/firestore';
 import { db } from '../services/FirebaseConfig';
-import { denetle } from '../services/denetimAjani';
-import { VAKALAR as MUHASEBE_VAKA } from '../services/denetimVakalari';
 import { hukukDenetle } from '../services/hukukAjani';
-import { VAKALAR as HUKUK_VAKA } from '../services/hukukVakalari';
 import { ajanDenetle } from '../services/ajanDenetimi';
-import { dalSinavlari } from '../services/dalAjani';
 import { buyumeDenetle } from '../services/buyumeAjani';
-import { BOLUMLER, basDenetle, bolumDenetle, denetciSina } from '../services/bolumDenetimi';
-import { VAKALAR as BOLUM_VAKA } from '../services/bolumVakalari';
-import { VAKALAR as TEMSILCI_VAKA, sinavIcin } from '../services/temsilciDenetimi';
-import { VAKALAR as EKIP_VAKA, ekipDenetle } from '../services/sponsorEkibi';
-import { VAKALAR as FED_VAKA, federasyonDenetle } from '../services/federasyonIliskileri';
-import { VAKALAR as DESTEK_VAKA, destekDenetle, sinavIcin as destekSinav } from '../services/temsilciDestek';
-import { VAKALAR as YAZIM_VAKA, yazimDenetle } from '../services/yazimAjani';
+import { BOLUMLER, basDenetle, bolumDenetle } from '../services/bolumDenetimi';
+import { ekipDenetle } from '../services/sponsorEkibi';
+import { federasyonDenetle } from '../services/federasyonIliskileri';
+import { destekDenetle } from '../services/temsilciDestek';
+import { yazimDenetle } from '../services/yazimAjani';
+import { sinavlar } from '../services/sinavlar';
 import { useFederasyonlar, useTemsilciDestek } from './DestekParca';
 import { useSponsorEkibi } from './SponsorEkibiParca';
 import { useAjanlar } from './AjanParca';
@@ -24,20 +19,6 @@ import { bugun, useKoleksiyonlar, useMuhasebe } from './MuhasebeParca';
 import { EK, useAcikSporcular, useHukuk } from './HukukParca';
 
 const ms = (t) => t?.toMillis?.() || Date.parse(t) || Date.now();
-let sinav = null;
-/** Denetçilerin kendi sınavı; kod değişmedikçe sonuç değişmez, bir kez çalışır. */
-const sinavlar = () => (sinav ||= [
-  { ad: 'Muhasebe', soru: MUHASEBE_VAKA.length, yanlis: denetciSina(denetle, MUHASEBE_VAKA, { bugun: '2026-12-15' }) },
-  { ad: 'Hukuk', soru: HUKUK_VAKA.length, yanlis: denetciSina(hukukDenetle, HUKUK_VAKA, { bugun: '2026-12-15' }) },
-  { ad: 'Bölümler', soru: BOLUM_VAKA.length, yanlis: denetciSina(bolumDenetle, BOLUM_VAKA) },
-  { ad: 'İl temsilcileri', soru: TEMSILCI_VAKA.length, yanlis: denetciSina(sinavIcin, TEMSILCI_VAKA) },
-  { ad: 'Sponsor bulma', soru: EKIP_VAKA.length, yanlis: denetciSina(ekipDenetle, EKIP_VAKA, { gun: '2026-12-15' }) },
-  { ad: 'Federasyon ilişkileri', soru: FED_VAKA.length, yanlis: denetciSina(federasyonDenetle, FED_VAKA, { gun: '2026-12-15' }) },
-  { ad: 'İl temsilcisi desteği', soru: DESTEK_VAKA.length, yanlis: denetciSina(destekSinav, DESTEK_VAKA) },
-  { ad: 'Yazım', soru: YAZIM_VAKA.length, yanlis: denetciSina(yazimDenetle, YAZIM_VAKA) },
-  { ad: 'Spor dalı ajanları', soru: dalSinavlari().length, yanlis: dalSinavlari().filter((d) => d.yanlis.length).map((d) => d.ad) },
-]);
-
 /** Gizli videolar da denetlenir; o yüzden koleksiyon grubunun tamamı okunur. ponytail: binlerce videoda sayfalamaya geçilir. */
 function useIcerik() {
   const [d, setD] = useState({ v: null, hata: false });

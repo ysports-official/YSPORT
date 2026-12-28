@@ -24,7 +24,7 @@ export default function DalAjaniScreen({ route, navigation }) {
       <PanelBaslik baslik={`${s.name} ajanı`} navigation={navigation} />
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <ScrollView ref={kaydir} keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 16, gap: 12 }} onContentSizeChange={() => sohbet.length && kaydir.current?.scrollToEnd({ animated: true })}>
-          {!sohbet.length && <View style={{ gap: 8 }}><Text style={st.baslik}>Ne öğrenmek istiyorsun?</Text><Secenek l={ornekSorular()} /></View>}
+          {!sohbet.length && <View style={{ gap: 8 }}><Text style={st.baslik}>Ne öğrenmek istiyorsun?</Text><Secenek l={ornekSorular(sporId)} /></View>}
           {sohbet.map((x) => (
             <View key={x.no} style={{ gap: 8 }}>
               <View style={st.benim}><Text style={st.metin}>{x.soru}</Text></View>
@@ -34,7 +34,7 @@ export default function DalAjaniScreen({ route, navigation }) {
                 {!!x.c.secenek && <Secenek l={x.c.secenek} />}
                 {!!x.c.git && role !== 'sponsor' && <TouchableOpacity style={st.btn} onPress={() => navigation.navigate(x.c.git.ekran, x.c.git.params)}><Text style={st.btnYazi}>{x.c.git.yazi}</Text></TouchableOpacity>}
                 {!!x.c.dal && <TouchableOpacity style={st.btn} onPress={() => navigation.push('DalAjani', { sporId: x.c.dal, role })}><Text style={st.btnYazi}>{`${sporBul(x.c.dal).name} ajanını aç`}</Text></TouchableOpacity>}
-                {x.c.tur === 'cevap' && x.no === sohbet.length - 1 && <TouchableOpacity hitSlop={8} onPress={() => ekle('Bunu sormadım', { tur: 'secenek', metin: 'Hangisini soruyorsun?', secenek: ornekSorular().filter((o) => o.id !== x.c.id) })}><Text style={[st.solgun, { textDecorationLine: 'underline' }]}>Bunu sormadım</Text></TouchableOpacity>}
+                {x.c.tur === 'cevap' && x.no === sohbet.length - 1 && <TouchableOpacity hitSlop={8} onPress={() => ekle('Bunu sormadım', { tur: 'secenek', metin: 'Hangisini soruyorsun?', secenek: ornekSorular(sporId).filter((o) => o.id !== x.c.id) })}><Text style={[st.solgun, { textDecorationLine: 'underline' }]}>Bunu sormadım</Text></TouchableOpacity>}
                 {(x.c.tur === 'acil' || x.c.tur === 'yonetici') && <TouchableOpacity style={st.btn} onPress={() => navigation.navigate('Destek', { role })}><Text style={st.btnYazi}>Yardımcını aç</Text></TouchableOpacity>}
               </View>
             </View>

@@ -14,7 +14,7 @@ export const BILGI = Object.freeze([
   // ─── Herkes ───
   { id: 'sifre', r: ['*'], soru: 'Şifremi unuttum, ne yapacağım?', k: ['sifre|parola'],
     c: 'Çıkış yap, giriş ekranında "Şifremi unuttum"a dokun. E-postana sıfırlama bağlantısı gelir. Şifreni kimseye söyleme; Y SPORTS senden şifre istemez.' },
-  { id: 'hesap_sil', r: ['*'], soru: 'Hesabımı nasıl silerim?', k: ['hesab|hesap|uyelig', 'sil|kapat'], acik: true,
+  { id: 'hesap_sil', r: ['*'], soru: 'Hesabımı nasıl silerim?', k: ['hesab|hesap|uyelig|profilimi sil|profilimi kapat', 'sil|kapat'], acik: true,
     c: 'Hesabımı Sil sayfasını aç, neyin silineceğini oku ve onayla. Silinen hesap geri gelmez. Yasal olarak saklanması gereken kayıtlar aynı sayfada yazar.', git: { yazi: 'Hesabımı Sil', ekran: 'HesapSil' } },
   { id: 'izinler', r: ['*'], soru: 'Veri izinlerimi nasıl kapatırım?', k: ['izin|izn|riza|gizlilik', 'kapat|degis|nasil|nere|ayar'], acik: true,
     c: 'Profil ve ayarlar sayfasında "Veri İzinlerim" bölümüne in. İzni istediğin zaman kapatabilirsin; değişiklik hemen kaydedilir.', git: ayar },
@@ -24,7 +24,7 @@ export const BILGI = Object.freeze([
     c: 'Hayır. Y SPORTS sporcudan hiçbir ad altında ücret istemez; para isteyen her talep sahtedir. Para gönderme, yazışmayı sakla ve "Yöneticiye sor" ile bize bildir.' },
   { id: 'imza', r: ['sporcu', 'sponsor', ...KURUM], soru: 'Sözleşmeyi nereden imzalarım?', k: ['sozlesme|belge', 'imza|nere|nasil|bul|oku|yazdir|pdf'], acik: true,
     c: 'Bana Özel sekmesinde sağ üstteki menüyü aç, "Sözleşmeler" bölümünden belgeyi seç. Önce metni oku, sonra adını yazıp imzala. Aynı yerden PDF alabilirsin. Anlamadığın maddeyi imzalamadan sor.', git: { yazi: 'Menüyü aç', sekme: 'BanaOzel', ekran: 'BanaOzelMenu' } },
-  { id: 'hata', r: ['*'], soru: 'Uygulama hata veriyor, nasıl bildiririm?', k: ['hata|bozuk|calismiyor|acilmiyor|donuyor|kapaniyor|cokuyor'],
+  { id: 'hata', r: ['*'], soru: 'Uygulama hata veriyor, nasıl bildiririm?', k: ['hata|bozuk|calismiyor|acilmiyor|donuyor|kapaniyor|cokuyor|uygulamada sorun|uygulamada bir sorun|uygulamada problem'],
     c: 'Önce internetini kontrol et, uygulamayı kapatıp iki kez yeniden aç. Düzelmezse Bana Özel menüsündeki "Hata bildir"e dokun; telefon ve sürüm bilgin kendiliğinden eklenir.', git: { yazi: 'Menüyü aç', sekme: 'BanaOzel', ekran: 'BanaOzelMenu' } },
 
   // ─── Sporcu ───
@@ -84,13 +84,13 @@ export const BILGI = Object.freeze([
   // ─── Sponsor ───
   { id: 'sp_bul', r: ['sponsor'], soru: 'Bana uygun sporcuyu nasıl bulurum?', k: ['sporcu', 'bul|sec|uygun|ara|oner|filtre'],
     c: '"Tercihlerim"e branş ve il yaz. Uyan sporcular Piyasa sekmesinde "Sana uygun" altında çıkar. Branşa göre süzebilir, beğendiğini kaydedebilirsin.', git: { yazi: 'Tercihlerim', ekran: 'SponsorTercih' } },
-  { id: 'sp_paket', r: ['sponsor'], soru: 'Sponsorluk paketleri ne kadar?', k: ['paket|fiyat|kac para|ne kadar|butce'], acik: true,
+  { id: 'sp_paket', r: ['sponsor'], soru: 'Sponsorluk paketleri ne kadar?', k: ['paket|fiyat|kac para|sponsorluk ne kadar|sponsorlugu ne kadar|sponsor olmak ne kadar|butce|sponsorluk secenek'], acik: true,
     c: 'Paketler ve tahmini fiyat aralıkları Bana Özel sekmesindeki "Sponsorluk paketleri" sayfasında yazar. Son tutarı sporcuyla (18 yaş altındaysa velisiyle) birlikte belirlersin.', git: { yazi: 'Menüyü aç', sekme: 'BanaOzel', ekran: 'BanaOzelMenu' } },
-  { id: 'sp_bilgi', r: ['sponsor'], soru: 'Sporcunun ölçümlerini görebilir miyim?', k: ['olcum|performans|kilo|saglik|telefon|yas', 'gor|ver|paylas|ogren|goster'],
+  { id: 'sp_bilgi', r: ['sponsor'], soru: 'Sporcunun ölçümlerini görebilir miyim?', k: ['olcum|performans|kilo|saglik|telefon|yas|veri kayit', 'gor|ver|paylas|ogren|goster|eris|incele|bilgi al'],
     c: 'Hayır. Sponsor adı, branşı, ili, yaş grubunu ve kart içeriğini görür. Ölçüm, sağlık, kilo, telefon ve doğum tarihi paylaşılmaz.' },
   { id: 'sp_cocuk', r: ['sponsor'], soru: '18 yaş altı sporcuya sponsor olabilir miyim?', k: ['18|cocu|kucuk|veli|resit'], acik: true,
     c: 'Veli onayı olan 18 yaş altı sporculara olabilirsin. Bütün görüşme veliyle yürür; çocuğa doğrudan yazma. "İçerik" paketi 18 yaş altına önerilmez.' },
-  { id: 'sp_garanti', r: ['sponsor'], soru: 'Sponsorluğun geri dönüşü garanti mi?', k: ['garanti|donus|kazanc|getiri'], acik: true,
+  { id: 'sp_garanti', r: ['sponsor'], soru: 'Sponsorluğun geri dönüşü garanti mi?', k: ['garanti|donus|kazanc|getiri|kar elde|karsiligini gor|bize fayda'], acik: true,
     c: 'Hayır, hiçbir sonuç garanti edilmez. Karşılığında ne alacağın pakette yazar; örneğin ayda kaç içerik ya da formada logo.' },
 
   // ─── İl temsilcisi ───
