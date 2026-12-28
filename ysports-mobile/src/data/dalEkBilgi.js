@@ -25,6 +25,40 @@ const ATLETIZM = [
     'Evet. 35 yaşını dolduran, vizeli lisansla master yarışlarına katılabilir. Engel ve alet ölçüleri genel kategoriden farklı olabilir. Her yarış master sporculara açık değildir; yarışmanın statüsüne bak.', GT, G2],
 ];
 export const DAL_EK = Object.freeze({
+  // Dağ Bisikleti — YSPORTS_EGITIM/FEDERASYONLAR/36_BISIKLET.md
+  45: [
+    ['db_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      'Lisans 8 yaşından itibaren alınır. Sağlık raporu, fotoğraf ve 18 yaş altında veli izni gerekir; kulüp lisansında kulübün belgesi de istenir. E-Devlet\'ten ya da il veya ilçe müdürlüğünden başvurulur. Her sezon vize yaptırılır. Bazı yarışlar ayrıca uluslararası lisans (UCI) ister.', 'bisiklet.org.tr', '2026-12-29'],
+    ['db_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
+      'Sezonda bir transfer yapılır. Kulübün izin verirse ve o sezon onun adına resmî yarışa çıkmadıysan geçebilirsin; millî yarış ve seçmeler sayılmaz. İzin yoksa bir yıl bekleme ve istisnalar vardır; il müdürlüğüne sor.', 'bisiklet.org.tr', '2026-12-29'],
+    ['db_kask', 'Hangi kask gerekir?', /\b(kask\w*|dizlik\w*|dirseklik\w*|koruyucu\w*|downhill\w*)\b/,
+      'Her binişte kask tak. İniş (downhill) yarışında yüzü tam kapatan, siperli kask zorunludur; dizlik, dirseklik, sırt ve göğüs koruması da kuvvetle önerilir. Diğer yarışlar için yarışın kurallarına bak.', 'bisiklet.org.tr', '2026-12-29'],
+    ['db_kucuk', '9-12 yaş yarışabilir mi?', /\b((9|10|11|12) yas\w* .*(yaris|katil|gir)\w*|u ?1[13] .*(yaris|katil|gir)\w*|cocu[kg]\w* .*yaris\w*)\b/,
+      '2026\'da bazı etaplarda U11 ve U13 normal kategoriydi. İlk ulusal etapta ise yalnız hazırlık amacıyla katıldılar; puan ve sonuç listesi yoktu. 2027 için o yarışın kurallarına bak.', 'bisiklet.org.tr', '2026-12-29'],
+    ['db_itiraz', 'Cezaya nasıl itiraz edilir?', ITIRAZ,
+      'Disiplin Kurulu kararına 10 gün içinde Tahkim Kurulu\'nda itiraz edilir; itiraz cezayı kendiliğinden durdurmaz. Yarış sonucuna itiraz süresini bulamadım; süre kısa olabilir, hemen antrenörüne söyle ve yarışın kurallarına bak.', 'bisiklet.org.tr', '2026-12-29'],
+    ['db_takvim', '2027 yarışları ne zaman?', TAKVIM,
+      '29 Aralık 2026\'da federasyon 2027 takvimini henüz yayımlamamıştı. Güncel tarihler için federasyonun sitesindeki takvim sayfasına bak.', 'bisiklet.org.tr', '2026-12-29'],
+  ],
+  // Bisiklet — YSPORTS_EGITIM/FEDERASYONLAR/36_BISIKLET.md
+  8: [
+    ['bs_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      'Lisans 8 yaşından itibaren alınır. Sağlık raporu, fotoğraf ve 18 yaş altında veli izni gerekir; kulüp lisansında kulübün belgesi de istenir. E-Devlet\'ten ya da il veya ilçe müdürlüğünden başvurulur. Her sezon vize yaptırılır. Bazı yarışlar ayrıca uluslararası lisans (UCI) ister.', 'bisiklet.org.tr', '2026-12-29'],
+    ['bs_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
+      'Sezonda bir transfer yapılır. Kulübün izin verirse ve o sezon onun adına resmî yarışa çıkmadıysan geçebilirsin; millî yarış ve seçmeler sayılmaz. İzin yoksa bir yıl bekleme ve istisnalar vardır; il müdürlüğüne sor.', 'bisiklet.org.tr', '2026-12-29'],
+    ['bs_kask', 'Kask ve kilitli ayakkabı zorunlu mu?', /\b(kask\w*|ayakkabi\w*|kilitli\w*|pedal\w*)\b/,
+      'Yolda ve pistte kask zorunludur; kasksız yarışa başlanmaz. Yolda kilitli pedal ayakkabısı da kural olarak zorunludur; Yıldızlar Ligi\'nin bölge yarışlarında U11 ve U13 için zorunlu değildir. Diğer istisnalar için yarışın kurallarına bak.', 'bisiklet.org.tr', '2026-12-29'],
+    ['bs_disli', 'Dişli ve jant sınırı ne?', /\b(disli\w*|vites\w*|jant\w*|gidon\w*)\b/,
+      'Yolda U11, U13 ve U15, pedalın bir turunda en çok 6,67 metre gidebilir. Pistte 2027 sınırı: U13 6,30, U15 6,96, U17 7,14 metre. Pistte karbon profil jant U13\'te yasaktır. Yolda U17 için yarışın kurallarına bak.', 'bisiklet.org.tr', '2026-12-29'],
+    ['bs_mesafe', 'Yol yarışı kaç kilometre?', /\b(kac (km|kilometre)\w*|mesafe\w*|ne kadar uzun\w*)\b/,
+      'Yolda en uzun mesafeler: U11 ve U13 30, U15 kızlar 50, U15 erkekler ve U17 kızlar 60, U17 erkekler 80, genç kızlar 100, genç erkekler 140 kilometre. Zamana karşı yarış daha kısadır. Kesin mesafe yarışın kurallarında yazar.', 'bisiklet.org.tr', '2026-12-29'],
+    ['bs_itiraz', 'Sonuca ya da cezaya nasıl itiraz edilir?', ITIRAZ,
+      'Yol yarışında itiraz, yazılı dilekçe ve itiraz bedeliyle yapılır; sözlü itiraz olmaz. Süre çok kısadır: Yıldızlar Ligi\'nde bitişten sonra 1 saat, 2026 Türkiye Şampiyonası\'nda 2 saatti. Hemen antrenörüne söyle. Disiplin cezasında süre farklıdır; velin ve kulübünle konuş.', 'bisiklet.org.tr', '2026-12-29'],
+    ['bs_yildiz', 'Yıldızlar Ligi nedir?', /\byildizlar lig\w*\b/,
+      'U11-U17 yaşları için en az 3 komşu ilin birlikte yaptığı ligdir. Yarışlar 15 Mart ile 15 Eylül arasındadır. Puan alanlar, en az 3 yarış tamamlanmışsa Türkiye Şampiyonası\'na katılabilir. Kayıt için antrenörünle konuş.', 'bisiklet.org.tr', '2026-12-29'],
+    ['bs_takvim', '2027 yarışları ne zaman?', TAKVIM,
+      '29 Aralık 2026\'da federasyon 2027 takvimini henüz yayımlamamıştı. Güncel tarihler için federasyonun sitesindeki takvim sayfasına bak.', 'bisiklet.org.tr', '2026-12-29'],
+  ],
   // Binicilik — YSPORTS_EGITIM/FEDERASYONLAR/35_BINICILIK.md
   21: [
     ['bn_belge', 'Yarışmak için lisans yeter mi?', /\b(kategori belge\w*|binis belge\w*|sinav\w*|lisans\w* .*(yeter|yarisabilir)\w*|yarisabilir mi\w*)\b/,

@@ -52,6 +52,8 @@ export const DAL_BILGISI = Object.freeze({
     sira: ['Turnuvalara katılım lig ortalamasına ve yıllık puana göre belirlenir. Okunan talimat 2006 tarihli.', GSB] },
   20: { secme: ['Türkiye Golf Turu önemli bir ölçüttür ama tek başına belirleyici değildir. 2026 turuna 18 erkek ve 18 kadın katılır.', 'tgf.org.tr'],
     sira: ['Tur klasmanı 6 ayaktan en iyi 4 ayağın puanıyla oluşur; en az 4 ayağa katılmak gerekir.', 'tgf.org.tr'] },
+  8: { yas: ['2027 için yıl farkıyla hesapladım, federasyon tablo yayımlamadı: U11 2017-2018, U13 2015-2016, U15 2013-2014, U17 2011-2012, Genç 2009-2010, U23 2005-2008 doğumlular. Yarışın kurallarından doğrula.', 'bisiklet.org.tr', '2026-12-29'],
+    secme: ['Puanla seçilir. Yolda en ağırlıklısı Türkiye Kupası genel sıralamasıdır; pistte Türkiye Pist Şampiyonası ve uluslararası puan sayılır. Kamp ve antrenör puanı da eklenir.', 'bisiklet.org.tr', '2026-12-29'] },
   21: { yas: ['Uluslararası gruplar (FEI): Children 12-14, Pony Riders 12-16, Juniors 14-18, Young Riders 16-21. Türkiye\'de engel atlamada: Yıldız 12-14, Genç 15-18, Genç Yetişkin 16-21 yaş; yaş takvim yılıyla sayılır. Diğer dallarda farklı olabilir.', 'binicilik.org.tr', '2026-12-29'],
     secme: ['Ölçütleri her yıl federasyon yönetimi belirler ve sitesinde yayımlar. Yurt dışında yarışmak için önce federasyondan izin alınır.', 'binicilik.org.tr', '2026-12-29'] },
   22: { yas: ['2024-2025 alp disiplini: U12 2013-2014, U14 2011-2012, U16 2009-2010, U18 2007-2008, Büyükler 2006 ve öncesi doğumlular. Yıllar her sezon kayar.', 'tkf.org.tr'],

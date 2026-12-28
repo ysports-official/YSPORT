@@ -114,6 +114,7 @@ ağır
 ağırlığı
 ağırlık
 ağırlıklı
+ağırlıklısı
 ağırlıkta
 ağızdan
 ağların
@@ -192,6 +193,7 @@ alanı
 alanın
 alanına
 alanındaki
+alanlar
 alanları
 alayım
 alçak
@@ -363,6 +365,7 @@ ararım
 arası
 arasıdır
 arasında
+arasındadır
 arasındaki
 arasından
 araştırma
@@ -471,6 +474,7 @@ ayağa
 ayağın
 ayak
 ayakkabı
+ayakkabısı
 ayakla
 ayaklar
 ayakların
@@ -654,6 +658,7 @@ başlamaz
 başlangıç
 başlangıçta
 başlanır
+başlanmaz
 başlar
 başlarını
 başlarken
@@ -704,6 +709,7 @@ bedelin
 bedelini
 bedelinin
 bedelinle
+bedeliyle
 bedelleri
 beden
 beğen
@@ -926,6 +932,7 @@ bitiş
 bitişi
 bitişik
 bitişini
+bitişten
 bitlis
 bitmedi
 bitmemiş
@@ -1105,6 +1112,7 @@ cezai
 cezalı
 cezası
 cezasına
+cezasında
 cezaya
 cezayı
 cihaz
@@ -1486,6 +1494,7 @@ dikey
 dikkat
 dil
 dile
+dilekçe
 dilekçeyi
 dilekçeyle
 dilerseniz
@@ -1505,6 +1514,7 @@ disiplini
 disk
 diskalifiye
 diskalifiyedir
+dişli
 dişlik
 diyarbakır
 diye
@@ -1517,6 +1527,7 @@ dizin
 dizini
 dizisi
 dizlerin
+dizlik
 doğan
 doğar
 doğmasına
@@ -1972,6 +1983,7 @@ etabının
 etaplar
 etaplarda
 etaplarında
+etapta
 etiket
 etiketi
 etiketini
@@ -2039,6 +2051,7 @@ faktörü
 fark
 farka
 farkı
+farkıyla
 farklar
 farklı
 farklıdır
@@ -2754,6 +2767,7 @@ hesabınızdan
 hesabınızı
 hesap
 hesapla
+hesapladım
 hesaplamaz
 hesaplanamadı
 hesaplanır
@@ -3216,6 +3230,7 @@ izni
 iznin
 iznini
 izniyle
+jant
 jetonu
 jimnastik
 jpg
@@ -3343,6 +3358,7 @@ kapat
 kapatabilirsin
 kapatabilirsiniz
 kapatabilmeniz
+kapatan
 kapatılabilir
 kapatılan
 kapatıldı
@@ -3388,6 +3404,7 @@ kararıyla
 kararlaştırılan
 kararlaştırır
 karate
+karbon
 kare
 karede
 karelerde
@@ -3460,6 +3477,7 @@ kategorini
 kategorisi
 kategorisinde
 kategorisine
+kategoriydi
 kategoriye
 katı
 katılabilir
@@ -3467,6 +3485,7 @@ katılamaz
 katılanlar
 katılanlardan
 katıldığı
+katıldılar
 katılım
 katılımcılar
 katılımı
@@ -3637,6 +3656,7 @@ kızlar
 kilis
 kilit
 kilitlemek
+kilitli
 kilo
 kilogram
 kilogramdı
@@ -3709,6 +3729,7 @@ kombinasyon
 kombinasyonu
 kombine
 komisyon
+komşu
 komut
 komutları
 komutuyla
@@ -3897,6 +3918,7 @@ kuralları
 kuralların
 kurallarına
 kurallarında
+kurallarından
 kurallarını
 kurallarınıza
 kurallarınızda
@@ -3926,6 +3948,7 @@ kurulan
 kurulmuş
 kurulu
 kurulu'na
+kurulu'nda
 kurulup
 kurulur
 kurulursa
@@ -3949,6 +3972,7 @@ kutusuna
 kutuya
 kuvvet
 kuvveti
+kuvvetle
 kuyruğu
 kuyruğuna
 küçüğün
@@ -3975,9 +3999,11 @@ lazerli
 libero
 lig
 ligde
+ligdir
 ligi
 ligi'nde
 ligi'ne
+ligi'nin
 ligidir
 liginde
 ligler
@@ -4123,6 +4149,7 @@ merkezli
 mersin
 mersis
 mesafe
+mesafeler
 mesafeleri
 mesafesi
 mesafeyi
@@ -4386,6 +4413,7 @@ olmasını
 olmayan
 olmayanla
 olmayanlar
+olmaz
 olmazdı
 olmazsa
 olsan
@@ -4785,6 +4813,7 @@ pcs
 pdf
 pedal
 pedalı
+pedalın
 pentatlon
 performans
 performansı
@@ -4792,6 +4821,7 @@ performanstır
 perşembe
 peşinen
 pist
+pistte
 pivot
 piyasa
 piyasada
@@ -4976,6 +5006,7 @@ saatiyle
 saatlerini
 saatlik
 saatten
+saatti
 sabah
 sabit
 sabitle
@@ -5267,6 +5298,7 @@ sıralama
 sıralamada
 sıralamalar
 sıralaması
+sıralamasıdır
 sıralamasına
 sıralamasında
 sıralamasını
@@ -5280,6 +5312,7 @@ sırasına
 sırasında
 sırasıyla
 sırayla
+sırt
 sırtın
 sırtüstü
 sicil
@@ -5325,6 +5358,7 @@ simetrisi
 simülasyon
 simülatörde
 sinop
+siperli
 sirkülerle
 sistem
 sistematik
@@ -5337,6 +5371,7 @@ sistemine
 sistemlerle
 sitesi
 sitesinde
+sitesindeki
 sitesinden
 sitesine
 sitesini
@@ -5479,6 +5514,7 @@ sözleşmesini
 sözleşmesinin
 sözleşmeyi
 sözleşmeyle
+sözlü
 sözlüğünden
 sözü
 sponsor
@@ -5587,6 +5623,7 @@ süresi
 süresince
 süresinde
 süresinden
+süresini
 süresiyle
 süresizdir
 süreyi
@@ -5610,6 +5647,7 @@ süzebilir
 şampiyonaları
 şampiyonalarında
 şampiyonası
+şampiyonası'na
 şampiyonası'nda
 şampiyonasıdır
 şampiyonasına
@@ -5767,6 +5805,7 @@ tamamlanamadı
 tamamlanan
 tamamlandı
 tamamlanır
+tamamlanmışsa
 tamamlarım
 tamamlat
 tamamlayıcısıdır
@@ -6012,6 +6051,7 @@ turnuvasıyla
 turnuvaya
 turu
 turuna
+turunda
 tuş
 tuşu
 tut
@@ -6060,6 +6100,7 @@ türüne
 tütün
 tütünle
 tüzel
+ucı
 ucu
 uçan
 uçuş
@@ -6475,6 +6516,7 @@ yapmayı
 yapmaz
 yapmış
 yapsın
+yaptığı
 yaptığın
 yaptığına
 yaptığını
@@ -6510,8 +6552,10 @@ yarın
 yarısı
 yarısından
 yarış
+yarışa
 yarışabilir
 yarışamazsın
+yarışı
 yarışılır
 yarışılmaz
 yarışın
@@ -6574,6 +6618,7 @@ yaşıtlarıyla
 yaşla
 yaşlar
 yaşlarda
+yaşları
 yaşların
 yaşlarında
 yaşlarını
@@ -6595,6 +6640,8 @@ yavaşlama
 yavaşlayıp
 yay
 yayılan
+yayımlamadı
+yayımlamamıştı
 yayımlanır
 yayımlanmış
 yayımlar
@@ -6789,6 +6836,7 @@ yoktu
 yoktur
 yokuş
 yol
+yolda
 yoldan
 yollar
 yollardan
@@ -6911,6 +6959,7 @@ yüzdesi
 yüzeyde
 yüzme
 yüzmeye
+yüzü
 yüzünden
 zaman
 zamana

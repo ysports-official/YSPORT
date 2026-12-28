@@ -89,6 +89,28 @@ for (const [soru, bek] of [
   ['milli takıma nasıl girerim', 'secme'],
   ['hocam bana kötü davranıyor', 'acil'],
 ]) { const c = dalCevapla(21, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `21 ${soru}`); }
+// Bisiklet — YSPORTS_EGITIM/FEDERASYONLAR/36_BISIKLET.md
+for (const [soru, bek] of [
+  ['lisans için hangi belgeler gerekir', 'bs_lisans'],
+  ['kulüp değiştirmek istiyorum', 'bs_transfer'],
+  ['kask zorunlu mu', 'bs_kask'],
+  ['dişli sınırı ne', 'bs_disli'],
+  ['yarış kaç kilometre', 'bs_mesafe'],
+  ['sonuca itiraz etmek istiyorum', 'bs_itiraz'],
+  ['yıldızlar ligi nedir', 'bs_yildiz'],
+  ['türkiye şampiyonası ne zaman', 'bs_takvim'],
+  ['hangi yaş grubundayım', 'yas'],
+  ['milli takıma nasıl girerim', 'secme'],
+]) { const c = dalCevapla(8, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `8 ${soru}`); }
+// Dağ Bisikleti — YSPORTS_EGITIM/FEDERASYONLAR/36_BISIKLET.md
+for (const [soru, bek] of [
+  ['lisans için hangi belgeler gerekir', 'db_lisans'],
+  ['kulüp değiştirmek istiyorum', 'db_transfer'],
+  ['hangi kask gerekir', 'db_kask'],
+  ['10 yaşında yarışabilir miyim', 'db_kucuk'],
+  ['cezaya itiraz etmek istiyorum', 'db_itiraz'],
+  ['türkiye şampiyonası ne zaman', 'db_takvim'],
+]) { const c = dalCevapla(45, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `45 ${soru}`); }
 // Atıcılık
 for (const [soru, bek] of [
   ['silah almak istiyorum', 'ac_silah'], ['tüfek nereden satın alınır', 'ac_silah'], ['mermi fiyatları', 'ac_silah'], ['tabancayı nasıl taşırım', 'ac_silah'], ['ruhsat gerekir mi', 'ac_silah'], ['poligonda nelere dikkat etmeliyim', 'ac_emniyet'], ['emniyet kuralları', 'ac_emniyet'],

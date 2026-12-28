@@ -240,3 +240,8 @@ pool
 pool'da
 mahmuz
 mikroçipli
+downhill
+jant
+karbon
+kasksız
+dirseklik
