@@ -1,6 +1,6 @@
 /** Bütün denetçilerin ortak sonucu: yönetici paneli ve Denetim ekranı kullanır. Panel açılınca kendiliğinden çalışır. */
 import { useEffect, useMemo, useState } from 'react';
-import { collectionGroup, getDocsFromServer } from 'firebase/firestore';
+import { collection, collectionGroup, getDocsFromServer, limit, orderBy, query } from 'firebase/firestore';
 import { db } from '../services/FirebaseConfig';
 import { denetle } from '../services/denetimAjani';
 import { VAKALAR as MUHASEBE_VAKA } from '../services/denetimVakalari';
@@ -15,6 +15,7 @@ import { VAKALAR as TEMSILCI_VAKA, sinavIcin } from '../services/temsilciDenetim
 import { VAKALAR as EKIP_VAKA, ekipDenetle } from '../services/sponsorEkibi';
 import { VAKALAR as FED_VAKA, federasyonDenetle } from '../services/federasyonIliskileri';
 import { VAKALAR as DESTEK_VAKA, destekDenetle, sinavIcin as destekSinav } from '../services/temsilciDestek';
+import { VAKALAR as YAZIM_VAKA, yazimDenetle } from '../services/yazimAjani';
 import { useFederasyonlar, useTemsilciDestek } from './DestekParca';
 import { useSponsorEkibi } from './SponsorEkibiParca';
 import { useAjanlar } from './AjanParca';
@@ -33,6 +34,7 @@ const sinavlar = () => (sinav ||= [
   { ad: 'Sponsor bulma', soru: EKIP_VAKA.length, yanlis: denetciSina(ekipDenetle, EKIP_VAKA, { gun: '2026-12-15' }) },
   { ad: 'Federasyon ilişkileri', soru: FED_VAKA.length, yanlis: denetciSina(federasyonDenetle, FED_VAKA, { gun: '2026-12-15' }) },
   { ad: 'İl temsilcisi desteği', soru: DESTEK_VAKA.length, yanlis: denetciSina(destekSinav, DESTEK_VAKA) },
+  { ad: 'Yazım', soru: YAZIM_VAKA.length, yanlis: denetciSina(yazimDenetle, YAZIM_VAKA) },
   { ad: 'Spor dalı ajanları', soru: dalSinavlari().length, yanlis: dalSinavlari().filter((d) => d.yanlis.length).map((d) => d.ad) },
 ]);
 
@@ -60,8 +62,16 @@ function useBolumler() {
   return { veri, hata: hata || h2 || h3 };
 }
 
+/** Yazım ajanı: yayındaki duyurular ve ajana öğretilen cevaplar. Uygulamanın kendi yazılarına her gün scripts/yazimDenetle.mjs bakar. */
+function useYazim(bilgiler) {
+  const [d, setD] = useState({ l: null, hata: false });
+  useEffect(() => { getDocsFromServer(query(collection(db, 'duyurular'), orderBy('createdAt', 'desc'), limit(100))).then((s) => setD({ l: s.docs.map((x) => ({ yer: 'Duyuru', metin: [x.data().baslik, x.data().metin || x.data().text].filter(Boolean).join('\n') })), hata: false }), () => setD({ l: null, hata: true })); }, []);
+  const bulgular = useMemo(() => d.l && bilgiler && yazimDenetle({ yazilar: [...d.l, ...bilgiler.filter((b) => b.durum === 'acik').flatMap((b) => [{ yer: `Öğretilen soru, ${b.soru}`, metin: b.soru }, { yer: `Öğretilen cevap, ${b.soru}`, metin: b.cevap }])] }), [d.l, bilgiler]);
+  return { bulgular, hata: d.hata };
+}
+
 export function useBasDenetim() {
-  const m = useMuhasebe(), h = useHukuk(), a = useAjanlar(), b = useBuyume(), k = useBolumler(), e = useSponsorEkibi(), f = useFederasyonlar(), t = useTemsilciDestek();
+  const m = useMuhasebe(), h = useHukuk(), a = useAjanlar(), b = useBuyume(), k = useBolumler(), e = useSponsorEkibi(), f = useFederasyonlar(), t = useTemsilciDestek(), y = useYazim(a.veri?.bilgiler);
   const fl = useMemo(() => f.veri && federasyonDenetle({ ...f.veri, gun: bugun() }), [f.veri]);
   const tl = useMemo(() => t.veri && destekDenetle(t.veri), [t.veri]);
   const el = useMemo(() => e.veri && ekipDenetle({ ...e.veri, gun: bugun() }), [e.veri]);
@@ -78,6 +88,7 @@ export function useBasDenetim() {
     { ad: 'Sponsor bulma', ikon: 'magnify', ekran: 'SponsorEkibi', bulgular: el, okunamadi: e.hata },
     { ad: 'Federasyon ilişkileri', ikon: 'bank-outline', ekran: 'FederasyonIliski', bulgular: fl, okunamadi: f.hata },
     { ad: 'İl temsilcisi desteği', ikon: 'account-heart-outline', ekran: 'TemsilciDestek', bulgular: tl, okunamadi: t.hata },
+    { ad: 'Yazım', ikon: 'spellcheck', bulgular: y.bulgular, okunamadi: y.hata || a.hata },
     ...Object.entries(BOLUMLER).map(([id, [ad, ikon]]) => ({ ad, ikon, bulgular: kl && kl.filter((x) => x.bolum === id), okunamadi: k.hata })),
-  ], sinavlar()) }), [ml, hl, al, bl, kl, el, fl, tl, f.hata, t.hata, m.hata, h.hata, a.hata, b.hata, k.hata, e.hata]);
+  ], sinavlar()) }), [ml, hl, al, bl, kl, el, fl, tl, y.bulgular, y.hata, f.hata, t.hata, m.hata, h.hata, a.hata, b.hata, k.hata, e.hata]);
 }

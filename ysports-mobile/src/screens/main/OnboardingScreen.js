@@ -37,7 +37,7 @@ const SPORT_FIELDS = {
   Jimnastik: [{ id: 'tur', label: 'Tür (Artistik / Ritmik / Trampolin)' }, { id: 'seviye', label: 'Seviye (Ülke / Bölge / Kulüp)' }],
   Atletizm:  [{ id: 'dal', label: 'Dal (100m / Uzun Atlama / Disk / Maraton...)' }, { id: 'kisselRecord', label: 'Kişisel Rekor' }],
   Boks:      [{ id: 'sinif', label: 'Ağırlık Sınıfı' }, { id: 'stil', label: 'Stil (Ortodoks / Southpaw)' }, { id: 'record', label: 'Maç Rekoru (G-B-B)' }],
-  Voleybol:  [{ id: 'pozisyon', label: 'Pozisyon (Pasör / Smörör / Libero / Ortaoyuncu)' }, { id: 'boy', label: 'Boy (cm)' }],
+  Voleybol:  [{ id: 'pozisyon', label: 'Pozisyon (Pasör / Smaçör / Libero / Ortaoyuncu)' }, { id: 'boy', label: 'Boy (cm)' }],
 };
 
 export default function OnboardingScreen({ navigation, route }) {

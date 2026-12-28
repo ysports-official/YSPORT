@@ -342,7 +342,7 @@ export const SPORTS_CATALOG = [
       },
       {
         "key": "ribaund",
-        "label": "Ribaund",
+        "label": "Ribaunt",
         "birim": "adet",
         "yon": "bilgi",
         "kaynak": "oneri"
