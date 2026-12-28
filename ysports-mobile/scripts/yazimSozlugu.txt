@@ -145,6 +145,7 @@ ajanlar
 ajanları
 akacak
 akademi
+akar
 akdeder
 akdedilebilir
 akıllı
@@ -230,6 +231,7 @@ alınmış
 alıp
 alır
 alırım
+alırsam
 alırsanız
 alışkanlık
 alışkanlıklardan
@@ -322,6 +324,7 @@ antrenmanların
 antrenör
 antrenörden
 antrenörle
+antrenörler
 antrenörsüz
 antrenörü
 antrenörüm
@@ -712,6 +715,7 @@ baz
 bazı
 bazında
 bazlı
+becerisine
 bedel
 bedele
 bedeli
@@ -737,6 +741,7 @@ bekleniyor
 beklenmeyen
 beklenmez
 beklentinizi
+bekler
 bekleyen
 bekleyenler
 bekliyor
@@ -751,6 +756,7 @@ belgeler
 belgelerde
 belgeleri
 belgelerin
+belgelerinde
 belgelerinden
 belgelerini
 belgelersen
@@ -984,6 +990,7 @@ boyalı
 boyların
 boyu
 boyunca
+boyunluk
 bozmayan
 bozuk
 bozulur
@@ -1125,6 +1132,8 @@ cevaplayınca
 cevapsız
 cevapta
 ceza
+cezadan
+cezadır
 cezai
 cezalı
 cezası
@@ -1343,6 +1352,7 @@ dava
 davetine
 davetini
 davranış
+davranışa
 davranışı
 davranmanın
 daya
@@ -1706,6 +1716,7 @@ durdurulan
 durduruldu
 durdurulur
 durduruluyor
+durmadan
 durmalı
 dursun
 durum
@@ -2069,6 +2080,7 @@ ettiklerini
 ettim
 ettin
 ettir
+ettirmeden
 ettirmelisin
 eurofıt
 ev
@@ -2918,6 +2930,7 @@ hükümsüzdür
 ırkçılık
 ırt
 ısı
+ısınmada
 ısınmadan
 ısırmak
 ıslak
@@ -2991,6 +3004,7 @@ ikili
 ikilide
 ikinci
 ikisi
+ikisinde
 ikisine
 ikisinin
 il
@@ -3875,6 +3889,7 @@ korumak
 koruması
 korunması
 korunur
+koruyan
 koruyucu
 koruyucuları
 koş
@@ -4092,6 +4107,7 @@ libero
 lig
 ligde
 ligdir
+lige
 ligi
 ligi'nde
 ligi'ne
@@ -4101,6 +4117,7 @@ liginde
 ligler
 liglerde
 ligleri
+liglerinde
 link
 linkini
 lisans
@@ -4661,6 +4678,7 @@ oturumunuz
 oturuş
 oturuşta
 oynadıysan
+oynamadıysan
 oynaması
 oynamış
 oynanabiliyordu
@@ -4675,6 +4693,7 @@ oynatmıyor
 oynayabilir
 oynayabilirim
 oynayabilirsin
+oynayamazsın
 oynayanlar
 oynuyor
 oysa
@@ -4934,6 +4953,7 @@ pentatlon
 performans
 performansı
 performanstır
+periyot
 perşembe
 peşinen
 pist
@@ -5029,6 +5049,7 @@ puanları
 puanların
 puanlarından
 puanlarının
+puanlı
 puansız
 pubg
 pusulası
@@ -5046,6 +5067,7 @@ rakip
 rakiplerin
 ralli
 rapor
+raporlara
 raporu
 raporunu
 raundu
@@ -5202,6 +5224,7 @@ saniye
 saniyede
 saniyedeki
 saniyeye
+sanma
 santim
 sarı
 sarkma
@@ -5399,6 +5422,7 @@ sınıflandırıp
 sınıflandırması
 sınıfları
 sınır
+sınırdaysa
 sınırı
 sınırıdır
 sınırını
@@ -5491,6 +5515,7 @@ sistemine
 sistemlerle
 sitesi
 sitesinde
+sitesindedir
 sitesindeki
 sitesinden
 sitesine
@@ -5526,6 +5551,7 @@ sonraki
 sonrası
 sonrasına
 sonrasında
+sonraya
 sonu
 sonuca
 sonucu
@@ -5778,6 +5804,7 @@ süzebilir
 şanlıurfa
 şans
 şansa
+şarjı
 şart
 şartı
 şartıdır
@@ -5869,6 +5896,7 @@ tahta
 tahtanın
 tahtaya
 tak
+takar
 takılan
 takıldığın
 takılır
@@ -6225,6 +6253,7 @@ türkçe
 türkiye
 türkiye'de
 türkiye'deki
+türlü
 türü
 türümüz
 türümüze
@@ -6304,6 +6333,7 @@ uygulanacak
 uygulandığını
 uygulanır
 uygulanmaz
+uygulanmıyor
 uygulanmıyordu
 uygun
 uygunluğu
@@ -6314,12 +6344,14 @@ uymayan
 uymuyor
 uyum
 uyumludur
+uyumuna
 uyuşmaması
 uyuşmazlık
 uyuşmazlıklarda
 uyuşmazlıkta
 uyuşmuyor
 uyuşturucu
+uyuyorsa
 uzak
 uzaklaş
 uzaklığı
@@ -6944,6 +6976,7 @@ yetişkinler
 yetişkinlerden
 yetişkinlerin
 yetişkinlerle
+yetiyor
 yetki
 yetkilendirdiği
 yetkili

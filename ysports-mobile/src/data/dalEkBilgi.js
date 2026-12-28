@@ -25,6 +25,25 @@ const ATLETIZM = [
     'Evet. 35 yaşını dolduran, vizeli lisansla master yarışlarına katılabilir. Engel ve alet ölçüleri genel kategoriden farklı olabilir. Her yarış master sporculara açık değildir; yarışmanın statüsüne bak.', GT, G2],
 ];
 export const DAL_EK = Object.freeze({
+  // Buz Hokeyi — YSPORTS_EGITIM/FEDERASYONLAR/40_BUZ_HOKEYI.md
+  26: [
+    ['bh_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      'Sağlık raporu, fotoğraf ve 18 yaş altında veli izniyle il ya da ilçe spor müdürlüğüne başvurulur. Kulüp lisansında kulübün belgesi de istenir. Lisansını o sezon için vize ettirmeden oynayamazsın.', 'tbhf.org.tr', '2026-12-29'],
+    ['bh_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
+      'Kulübün izin verirse ve o sezon onun adına resmî maç oynamadıysan geçebilirsin; millî maçlar ve seçmeler sayılmaz. İzin yoksa 17 yaş altı üç, 17 ve üstü iki sezon bekler; istisnalar vardır. 2026-27 liglerinde sezon içinde ara transfer uygulanmıyor.', 'tbhf.org.tr', '2026-12-29'],
+    ['bh_ust', 'Üst yaş grubunda oynayabilir miyim?', /\b(ust (yas|kategori|grup)\w*|(buyuk|abi|abla)\w* .*(oyna|takim|lig)\w*|(iki|2) kategori\w*|terfi\w*)\b/,
+      'Yaşın iki kategoriye uyuyorsa ikisinde de oynayabilirsin. 2026-27 sezonunda U12, U14 ve U16 liglerinde üst yaşa çıkma yok. Yaşın yetiyor ama 18\'den küçüksen büyükler ligi için veli izin yazısı gerekir.', 'tbhf.org.tr', '2026-12-29'],
+    ['bh_koruyucu', 'Kask, boyunluk ve dişlik zorunlu mu?', /\b(kask\w*|kafes\w*|vizor\w*|boyunluk\w*|dislik\w*|koruyucu\w*|maske\w*)\b/,
+      '18 yaş altında yüzü tam koruyan kask ve boyunluk zorunludur; kadınlar her yaşta yüzü tam koruyan kask takar. 18 yaş üstü erkekler yarım vizör kullanabilir; 20 yaş altındaysa dişlik de zorunludur. Isınmada da takılır. Yaşın sınırdaysa kulübüne sor.', 'tbhf.org.tr', '2026-12-29'],
+    ['bh_sarj', 'Vücut teması (check) serbest mi?', /\b(check\w*|sarj\w*|(vucut|beden)\w* .*(temas|sarj|carp)\w*|temas\w*)\b/,
+      '2026-27 sezonunda U12 ve altındaki liglerde her türlü vücut şarjı cezadır. Daha büyük yaşların kuralını federasyonun belgelerinde açık bulamadım. Serbest sanma; önce antrenörüne sor.', 'tbhf.org.tr', '2026-12-29'],
+    ['bh_sure', 'Maç kaç dakika sürer?', /\b(kac dakika\w*|(mac|periyot|devre)\w* .*(sure|surer|suruyor|dakika)\w*|kac periyot\w*|periyot\w*)\b/,
+      'U14, U16 ve üstünde 20 dakikalık üç periyot oynanır. U12\'de periyot 15, U10\'da 12 dakikadır ve saat durmadan akar. U8 ve U6 için yarışmanın kurallarına bak.', 'tbhf.org.tr', '2026-12-29'],
+    ['bh_itiraz', 'Maça nasıl itiraz edilir?', ITIRAZ,
+      'İtirazı sporcu değil, kulübün antrenörü ya da yöneticisi yazılı yapar. Bir sorun görürsen maç bitmeden antrenörüne söyle, sonraya bırakma. Süre lige göre değişebilir.', 'tbhf.org.tr', '2026-12-29'],
+    ['bh_ceza', 'Maç cezası alırsam ne olur?', /\b((mac|oyun)\w* ceza\w*|ceza\w* .*(alirsam|aldim|kac mac|sonraki)\w*|atilirsam|ihrac\w*)\b/,
+      'Bir sonraki maçta oynayamazsın. Disiplin kurulu ayrıca ceza verebilir ve o ilk maç bu cezadan sayılmaz. İtiraz cezayı durdurmaz. Hemen antrenörün ve velinle konuş.', 'tbhf.org.tr', '2026-12-29'],
+  ],
   // Briç — YSPORTS_EGITIM/FEDERASYONLAR/39_BRIC.md
   59: [
     ['br_lisans', 'Lisans ve vize için ne gerekir?', LISANS,

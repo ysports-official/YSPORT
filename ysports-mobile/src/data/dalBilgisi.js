@@ -62,6 +62,8 @@ export const DAL_BILGISI = Object.freeze({
   23: { yas: ['2024-25 alp snowboard: U11 2014-2015, U13 2012-2013, U15 2010-2011 doğumlular; 15 yaş üstü ayrı gruptur. Yıllar her sezon kayar.', 'tkf.org.tr'],
     secme: ['Slalom ve büyük slalomda 3 iniş yapılır, en iyi iniş sayılır. Türkiye Şampiyonasına katılmış olmak gerekir; Olimpik Takım için FIS puanı 150\'nin altında olmalıdır.', 'tkf.org.tr'],
     sira: ['İl birinciliği, etaplar ve final sonunda kombine puanla sıralanır. FIS puanında düşük olan daha iyidir.', 'tkf.org.tr'] },
+  26: { yas: ['2026-27: U6 2021-2022, U8 2019-2020, U10 2017-2018, U12 2015-2016, U14 2013-2014, U16 erkek 2011-2013, U18 kadın 2009-2013, U20 erkek 2007-2012, U20 kadın 2007-2013 doğumlular. Büyüklerde erkekler 2011, kadınlar 2013 ve öncesi.', 'tbhf.org.tr', '2026-12-29'],
+    secme: ['Puanlı bir baraj yazmıyor. Antrenörler ve Teknik Kurul oyun becerisine, raporlara, davranışa ve takım uyumuna bakar. Seçme duyuruları federasyonun sitesindedir.', 'tbhf.org.tr', '2026-12-29'] },
   25: { yas: ['Short track grupları: Junior E 9-10, Junior D 11-12, Junior C 13-14, Junior B 15-16, Junior A 17-18, Senior 19 ve üstü. Belge 2022-23 sezonunundur; yıllar kayar.', 'buzpateni.org.tr'],
     secme: ['Short track 2025-2026: aday milli takım için 500, 1000 ve 1500 metrede yaş grubuna göre süre barajı vardır. Uzun kulvar için belge bulamadım.', 'buzpateni.org.tr'] },
   76: { secme: ['2025-2026 tekler: sezon içinde en az bir kez aday milli takım baraj puanını geçmek gerekir. Baraj, kısa ve serbest programın teknik puan toplamıdır.', 'buzpateni.org.tr'],

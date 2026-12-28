@@ -166,6 +166,20 @@ for (const [soru, bek] of [
   ['hangi yaş grubundayım', 'yas'],
   ['milli takıma nasıl girerim', 'secme'],
 ]) { const c = dalCevapla(59, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `59 ${soru}`); }
+// Buz Hokeyi — YSPORTS_EGITIM/FEDERASYONLAR/40_BUZ_HOKEYI.md
+for (const [soru, bek] of [
+  ['lisans için hangi belgeler gerekir', 'bh_lisans'],
+  ['kulüp değiştirmek istiyorum', 'bh_transfer'],
+  ['üst yaş grubunda oynayabilir miyim', 'bh_ust'],
+  ['boyunluk zorunlu mu', 'bh_koruyucu'],
+  ['check serbest mi', 'bh_sarj'],
+  ['maç kaç dakika sürer', 'bh_sure'],
+  ['maça itiraz etmek istiyorum', 'bh_itiraz'],
+  ['maç cezası alırsam ne olur', 'bh_ceza'],
+  ['hangi yaş grubundayım', 'yas'],
+  ['milli takıma nasıl girerim', 'secme'],
+  ['kafamı buza çarptım', 'saglik'],
+]) { const c = dalCevapla(26, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `26 ${soru}`); }
 // Atıcılık
 for (const [soru, bek] of [
   ['silah almak istiyorum', 'ac_silah'], ['tüfek nereden satın alınır', 'ac_silah'], ['mermi fiyatları', 'ac_silah'], ['tabancayı nasıl taşırım', 'ac_silah'], ['ruhsat gerekir mi', 'ac_silah'], ['poligonda nelere dikkat etmeliyim', 'ac_emniyet'], ['emniyet kuralları', 'ac_emniyet'],
