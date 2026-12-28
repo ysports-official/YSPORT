@@ -25,6 +25,29 @@ const ATLETIZM = [
     'Evet. 35 yaşını dolduran, vizeli lisansla master yarışlarına katılabilir. Engel ve alet ölçüleri genel kategoriden farklı olabilir. Her yarış master sporculara açık değildir; yarışmanın statüsüne bak.', GT, G2],
 ];
 export const DAL_EK = Object.freeze({
+  // Binicilik — YSPORTS_EGITIM/FEDERASYONLAR/35_BINICILIK.md
+  21: [
+    ['bn_belge', 'Yarışmak için lisans yeter mi?', /\b(kategori belge\w*|binis belge\w*|sinav\w*|lisans\w* .*(yeter|yarisabilir)\w*|yarisabilir mi\w*)\b/,
+      'Yetmez; vize ve dalının kategori belgesi de gerekir. Yazılı sınavda 100 üzerinden en az 70 alıp uygulamayı geçmelisin. Son 6 ayda alınmış sağlık raporu ve sigorta belgesi istenir. Pony eğitim seviyelerinde veli ve antrenör beyanı yeter.', 'binicilik.org.tr', '2026-12-29'],
+    ['bn_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      'Lisans 6-95 yaş arasında alınır. Sağlık raporu ve fotoğrafla il ya da ilçe gençlik ve spor müdürlüğüne başvurulur; 18 yaş altında veli izni gerekir. Kulüp lisansında kulübün belgesi de istenir. Yarışmak için her sezon vize yaptırılır.', 'binicilik.org.tr', '2026-12-29'],
+    ['bn_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
+      'Sezonda bir kez transfer olunur. Genelde kulübünün izni ya da iki yıl bekleme gerekir; özel durumlar vardır. O sezon kulübün adına resmî yarışmaya çıkmamış olman istenebilir. 18 yaş altında veli belgesi gerekir. Güncel şartı il müdürlüğüne sor.', 'binicilik.org.tr', '2026-12-29'],
+    ['bn_pony', 'Pony ile kaç yaşında başlanır?', /\bpon[yi]\w*\b/,
+      'Pony lisansı 6-14 yaşta PL2 olarak alınır ve bu seviyede engel en çok 40 cm\'dir. Üst seviyelerde sınır PL3\'te 70, PL4\'te 90, PL5\'te 105 cm\'dir. Yarışmak için kategori belgesi de gerekir. Güncel şartı antrenörüne sor.', 'binicilik.org.tr', '2026-12-29'],
+    ['bn_kask', 'Kask ve yelek zorunlu mu?', /\b(kask\w*|yele[kg]\w*|uzengi\w*|koruyucu\w*)\b/,
+      'Her binişte kask tak. Yelek, pony engel atlamada, pony dayanıklılıkta ve üç günlük yarışmanın arazi bölümünde zorunludur. Diğer yarışmaların kuralını hakeme ya da antrenörüne sor.', 'binicilik.org.tr', '2026-12-29'],
+    ['bn_ret', 'Kaç retten sonra elenirim?', /\b(kac ret\w*|ret\w* .*(elen|hak|kac)\w*|elenir\w*|elenme\w*)\b/,
+      'Engel atlamada genel kural 2 rette elenmektir. 110 cm ve altındaki yarışmalarda başhakemin onayıyla 3 ret hakkı tanınabilir. Yarışmanın kurallarına bak.', 'binicilik.org.tr', '2026-12-29'],
+    ['bn_atkayit', 'Atımı yarışmaya nasıl kaydederim?', /\b(at(im|imi|in|lar)? .*(kayit|kayd|tescil|pasaport|cip)\w*|mikrocip\w*|pasaport\w*|tescil\w*)\b/,
+      'At mikroçipli, federasyona tescilli ve vizeli olmalıdır; pasaportu yanında bulunur. Başvuruyu veteriner kontrolünden en az 3 iş günü önce yap. Atın sağlığı, aşısı ve ilacı için veterinere sor.', 'binicilik.org.tr', '2026-12-29'],
+    ['bn_atrefah', 'Ata kötü davranmanın cezası var mı?', /\b(kamci\w*|mahmuz\w*|(yorgun|yarali|topal)\w* at\w*|at\w* .*(topal|yorgun|yarali|eziyet)\w*|eziyet\w*)\b/,
+      'Evet. Aşırı kamçı ya da mahmuz kullanmak ve yorgun, yaralı veya topal atı yarıştırmak kötü muameledir; üç aydan üç yıla kadar men cezası verilebilir. Atta sorun görürsen binmeyi bırak, antrenörüne haber ver ve veterinere sor.', 'binicilik.org.tr', '2026-12-29'],
+    ['bn_itiraz', 'Cezaya nasıl itiraz edilir?', ITIRAZ,
+      'Disiplin cezasına, sana bildirildikten sonra 10 gün içinde Tahkim Kurulu\'na itiraz edilebilir; itirazı sen ya da kulübün yapar. İtiraz cezayı durdurmaz. Velin ve kulübünle hemen konuş, güncel süreyi federasyona sor.', 'binicilik.org.tr', '2026-12-29'],
+    ['bn_takvim', '2027 engel atlama yarışları ne zaman?', TAKVIM,
+      '2027 takviminde engel atlama Türkiye Ligi 20-21 Şubat\'ta başlar, finali 8-9 Mayıs\'tadır. Türkiye Şampiyonası 27-30 Mayıs, Genç Atlar Şampiyonası 15-17 Ekim. Tarihler değişebilir; federasyonun takvimine bak.', 'binicilik.org.tr', '2026-12-29'],
+  ],
   // Bilardo — YSPORTS_EGITIM/FEDERASYONLAR/34_BILARDO.md
   60: [
     ['bl_lisans', 'Lisans ve vize için ne gerekir?', LISANS,

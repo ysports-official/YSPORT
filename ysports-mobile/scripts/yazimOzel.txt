@@ -238,3 +238,5 @@ kavallık
 master
 pool
 pool'da
+mahmuz
+mikroçipli

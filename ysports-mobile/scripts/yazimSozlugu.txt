@@ -372,6 +372,7 @@ arayabilirsin
 arayan
 arayıp
 arayüz
+arazi
 arazide
 arda
 ardahan
@@ -417,8 +418,10 @@ aşan
 aşarsa
 aşıldığında
 aşırı
+aşısı
 aşıyor
 at
+ata
 atabilirsin
 atağı
 atak
@@ -426,11 +429,13 @@ atalım
 atan
 atarken
 ateşli
+atı
 atıcılık
 atılan
 atılır
 atılma
 atılması
+atımı
 atın
 atıp
 atış
@@ -439,6 +444,8 @@ atışın
 atışları
 atışlarında
 atlama
+atlamada
+atlar
 atlayış
 atletik
 atletizm
@@ -448,6 +455,7 @@ atma
 atmak
 atmalarda
 atmalı
+atta
 avantajı
 averaja
 avı
@@ -622,6 +630,7 @@ başarılı
 başarısı
 başarısız
 başhakeme
+başhakemin
 başı
 başın
 başına
@@ -644,6 +653,7 @@ başlamalı
 başlamaz
 başlangıç
 başlangıçta
+başlanır
 başlar
 başlarını
 başlarken
@@ -860,6 +870,8 @@ binicilik
 binicinin
 biniciye
 biniş
+binişte
+binmeyi
 bir
 biraz
 birazdan
@@ -1092,6 +1104,7 @@ ceza
 cezai
 cezalı
 cezası
+cezasına
 cezaya
 cezayı
 cihaz
@@ -1102,6 +1115,7 @@ cinsinden
 cinsiyet
 cirit
 cm
+cm'dir
 cmj
 console
 csv
@@ -1193,6 +1207,7 @@ cümleyle
 çıkmadıysan
 çıkmak
 çıkmalı
+çıkmamış
 çıkmayan
 çıkmaz
 çıkmıyor
@@ -1297,6 +1312,7 @@ dava
 davetini
 davranış
 davranışı
+davranmanın
 daya
 dayalıdır
 dayanağı
@@ -1307,6 +1323,7 @@ dayanan
 dayandığı
 dayanıklılığı
 dayanıklılık
+dayanıklılıkta
 dayanmıyor
 de
 defans
@@ -1638,6 +1655,7 @@ durdu
 durdur
 durdurabilirsiniz
 durdurmadığı
+durdurmaz
 durdurulan
 durduruldu
 durdurulur
@@ -1742,6 +1760,7 @@ ederse
 edersem
 edildi
 edildiği
+edilebilir
 edilecek
 edilemedi
 edilemez
@@ -1840,6 +1859,8 @@ elektronik
 eleme
 element
 elemeye
+elenirim
+elenmektir
 eleyici
 elimdeki
 elindeki
@@ -2084,6 +2105,7 @@ file
 filtrele
 filtresi
 final
+finali
 finansal
 firma
 firmada
@@ -2162,6 +2184,7 @@ geçişte
 geçmedi
 geçmek
 geçmelidir
+geçmelisin
 geçmemiştir
 geçmesi
 geçmez
@@ -2594,6 +2617,7 @@ hak
 hakaret
 hakarette
 hakem
+hakeme
 hakemin
 hakemindir
 hakemler
@@ -2881,6 +2905,7 @@ ikisi
 ikisine
 ikisinin
 il
+ilacı
 ilçe
 ilde
 ile
@@ -3049,6 +3074,7 @@ istemezseniz
 istemiyor
 istemiyorum
 istendi
+istenebilir
 istenir
 istenmeyen
 istenmez
@@ -3274,6 +3300,7 @@ kalktığını
 kalma
 kalmış
 kalori
+kamçı
 kamera
 kameradan
 kameralı
@@ -3468,6 +3495,7 @@ kaydedebileceğin
 kaydedebilir
 kaydedebilirsin
 kaydedelim
+kaydederim
 kaydedersen
 kaydedeyim
 kaydedildi
@@ -3695,6 +3723,7 @@ kontenjanı
 kontrol
 kontrollü
 kontrolü
+kontrolünden
 konu
 konuda
 konular
@@ -3821,6 +3850,7 @@ kullanır
 kullanırken
 kullanıyor
 kullanma
+kullanmak
 kullanmasını
 kullanmasının
 kullanmaz
@@ -4015,6 +4045,7 @@ mağazası
 mağlubiyet
 mahkeme
 mahkemeleridir
+mahmuz
 main
 makul
 malatya
@@ -4050,6 +4081,7 @@ materyali
 matrah
 mavi
 mayıs
+mayıs'tadır
 mazeretini
 mb
 mecralarından
@@ -4159,6 +4191,7 @@ molası
 moral
 motorla
 mu
+muameledir
 muğla
 muhasebe
 muhasebede
@@ -4713,6 +4746,7 @@ parmak
 partnerli
 partnersiz
 pas
+pasaportu
 pası
 pasif
 pasör
@@ -4895,6 +4929,8 @@ resmi
 resmî
 reşit
 ret
+rette
+retten
 revize
 reyting
 reytinginle
@@ -4961,6 +4997,7 @@ sağlayıcıdır
 sağlayıcısı
 sağlayıcısına
 sağlığa
+sağlığı
 sağlığın
 sağlığını
 sağlık
@@ -5172,6 +5209,8 @@ setler
 sette
 seviye
 seviyede
+seviyelerde
+seviyelerinde
 seviyesi
 seviyesindeki
 seyahat
@@ -5218,7 +5257,6 @@ sınırlaması
 sınırlamayı
 sınırlanamayan
 sınırlandırıldı
-sınırlarını
 sınırlı
 sınırlıdır
 sıra
@@ -5298,6 +5336,7 @@ sistemin
 sistemine
 sistemlerle
 sitesi
+sitesinde
 sitesinden
 sitesine
 sitesini
@@ -5624,6 +5663,7 @@ süzebilir
 şöhreti
 şu
 şubat
+şubat'ta
 şunlar
 şunları
 şunu
@@ -5665,6 +5705,7 @@ tahsilat
 tahsilatı
 tahsilatını
 tahta
+tak
 takılan
 takıldığın
 takılır
@@ -5689,6 +5730,7 @@ takmak
 takvim
 takvimi
 takviminde
+takvimine
 takvimini
 takviye
 takviyeyi
@@ -5739,6 +5781,7 @@ tanımıyorum
 tanımlar
 tanımlı
 tanımsız
+tanınabilir
 tanınmadı
 tanınmayan
 tanış
@@ -5898,6 +5941,7 @@ ters
 tersi
 tes
 tescil
+tescilli
 tespit
 test
 testi
@@ -5924,6 +5968,7 @@ tmk
 tohm
 tokat
 top
+topal
 topla
 topladığı
 toplam
@@ -6008,7 +6053,6 @@ türkçe
 türkiye
 türkiye'de
 türkiye'deki
-türkiye'nin
 türü
 türümüz
 türümüze
@@ -6285,6 +6329,8 @@ vermiyor
 vermiyorum
 versin
 vesayet
+veteriner
+veterinere
 veya
 video
 videoda
@@ -6445,6 +6491,7 @@ yaptırımla
 yaptırımlar
 yaptıysan
 yaradı
+yaralı
 yaramadı
 yaramaz
 yararı
@@ -6485,13 +6532,16 @@ yarışmadan
 yarışmadıysan
 yarışmak
 yarışmalar
+yarışmalarda
 yarışmalardan
 yarışmaları
+yarışmaların
 yarışmalarında
 yarışmanın
 yarışması
 yarışmaya
 yarıştan
+yarıştırmak
 yas
 yasağı
 yasağın
@@ -6547,6 +6597,7 @@ yay
 yayılan
 yayımlanır
 yayımlanmış
+yayımlar
 yayın
 yayına
 yayında
@@ -6719,6 +6770,7 @@ yılı
 yılın
 yılından
 yılının
+yılıyla
 yıllar
 yılları
 yılların
@@ -6748,6 +6800,7 @@ yolunda
 yolunu
 yolunun
 yoluyla
+yorgun
 yorulana
 yoruluyor
 yorumlanır
