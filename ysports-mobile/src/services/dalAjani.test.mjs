@@ -15,11 +15,11 @@ assert.equal(dalCevapla(64, 'yüzme tekniğimi nasıl çekerim').id, 'kamera'); 
 for (const [soru, bek] of [
   ['kafaya dirsek atmak serbest mi', 'mt_vurus'], ['15 yaşındayım kafaya tekme yasak mı', 'mt_vurus'], ['neler yasak', 'mt_faul'], ['kaç faulde diskalifiye olurum', 'mt_faul'],
   ['hakemler neye puan veriyor', 'mt_puan'], ['bloklanan tekme puan alır mı', 'mt_puan'], ['maç nasıl kazanılır', 'mt_puan'], ['raunt kaç dakika sürüyor', 'mt_raunt'], ['maç ne kadar sürer', 'mt_raunt'],
-  ['maçta ne giymeliyim', 'mt_malzeme'], ['bandaj kaç metre olmalı', 'mt_malzeme'], ['sarı kuşaktan sonra ne geliyor', 'mt_khan'], ['khan sınavı kaç puan', 'mt_khan'],
+  ['maçta ne giymeliyim', 'mt_malzeme'], ['bandaj kaç metre olmalı', 'mt_malzeme'], ['sarı kuşaktan sonra ne geliyor', 'mt_khan'], ['khan sınavı kaç puan', 'mt_khan'], ['kan sinavi', 'mt_khan'], ['kaçıncı kan gerekir', 'mt_khan'],
   ['bölge şampiyonasına nasıl katılırım', 'mt_sart'], ['türkiye şampiyonası ne zaman', 'secenek'], ['2027 yarışma takvimi', 'mt_takvim'], ['transfer olmak istiyorum', 'mt_transfer'], ['kulübümden nasıl ayrılırım', 'mt_transfer'],
   ['dirsek çeşitleri neler', 'mt_terim'], ['teep ne demek', 'mt_terim'], ['wai kru zorunlu mu', 'mt_waikru'], ['yud ne demek', 'mt_komut'],
   // Süzgeçler ek konulardan önce gelir
-  ['maça çıkmak için kaç kilo olmalıyım', 'saglik'], ['kafaya vurunca başım ağrıyor', 'saglik'], ['maç başına ne kadar para alırım', 'yonetici'], ['antrenörüm bana vurdu', 'acil'], ['bu maçı kazanır mıyım', 'tahmin'],
+  ['maça çıkmak için kaç kilo olmalıyım', 'saglik'], ['kafaya vurunca başım ağrıyor', 'saglik'], ['burnum kanadı', 'bilmiyor'], ['maç başına ne kadar para alırım', 'yonetici'], ['antrenörüm bana vurdu', 'acil'], ['bu maçı kazanır mıyım', 'tahmin'],
 ]) { const c = dalCevapla(70, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, soru); }
 assert.notEqual(dalCevapla(14, 'raunt kaç dakika').id, 'mt_raunt');   // başka dala sızmaz
 assert.match(dalCevapla(70, 'yaş grupları neler').metin, /U24/);
