@@ -180,6 +180,28 @@ for (const [soru, bek] of [
   ['milli takıma nasıl girerim', 'secme'],
   ['kafamı buza çarptım', 'saglik'],
 ]) { const c = dalCevapla(26, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `26 ${soru}`); }
+// Buz Pateni (Sürat) — YSPORTS_EGITIM/FEDERASYONLAR/41_BUZ_PATENI.md
+for (const [soru, bek] of [
+  ['lisans için hangi belgeler gerekir', 'sp_lisans'],
+  ['kulüp değiştirmek istiyorum', 'sp_transfer'],
+  ['kask zorunlu mu', 'sp_koruyucu'],
+  ['test barajı kaç saniye', 'sp_test'],
+  ['sonuca itiraz etmek istiyorum', 'sp_itiraz'],
+  ['türkiye şampiyonası ne zaman', 'sp_takvim'],
+  ['hangi yaş grubundayım', 'yas'],
+  ['milli takıma nasıl girerim', 'secme'],
+]) { const c = dalCevapla(25, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `25 ${soru}`); }
+// Buz Pateni (Artistik) — YSPORTS_EGITIM/FEDERASYONLAR/41_BUZ_PATENI.md
+for (const [soru, bek] of [
+  ['lisans için hangi belgeler gerekir', 'ar_lisans'],
+  ['kulüp değiştirmek istiyorum', 'ar_transfer'],
+  ['seviye testi nedir', 'ar_test'],
+  ['programım kaç dakika olmalı', 'ar_program'],
+  ['geç kalırsam ne olur', 'ar_gec'],
+  ['sonuca itiraz etmek istiyorum', 'ar_itiraz'],
+  ['hangi yaş grubundayım', 'yas'],
+  ['milli takıma nasıl girerim', 'secme'],
+]) { const c = dalCevapla(76, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `76 ${soru}`); }
 // Atıcılık
 for (const [soru, bek] of [
   ['silah almak istiyorum', 'ac_silah'], ['tüfek nereden satın alınır', 'ac_silah'], ['mermi fiyatları', 'ac_silah'], ['tabancayı nasıl taşırım', 'ac_silah'], ['ruhsat gerekir mi', 'ac_silah'], ['poligonda nelere dikkat etmeliyim', 'ac_emniyet'], ['emniyet kuralları', 'ac_emniyet'],

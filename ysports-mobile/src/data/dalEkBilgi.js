@@ -25,6 +25,36 @@ const ATLETIZM = [
     'Evet. 35 yaşını dolduran, vizeli lisansla master yarışlarına katılabilir. Engel ve alet ölçüleri genel kategoriden farklı olabilir. Her yarış master sporculara açık değildir; yarışmanın statüsüne bak.', GT, G2],
 ];
 export const DAL_EK = Object.freeze({
+  // Buz Pateni (Artistik) — YSPORTS_EGITIM/FEDERASYONLAR/41_BUZ_PATENI.md
+  76: [
+    ['ar_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      'Lisans 5 yaşından itibaren il ya da ilçe spor müdürlüğünden alınır. Sağlık raporu, fotoğraf ve 18 yaş altında veli izni gerekir; kulüp lisansında kulübün belgesi de istenir. Yarışmak için her sezon (1 Temmuz-30 Haziran) vize yaptırılır.', 'buzpateni.org.tr', '2026-12-29'],
+    ['ar_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
+      'Sezonda en çok iki transfer yapılır. Normalde kulübünün izni ve o sezon onun adına yarışmamış olman aranır. 1 Aralık-31 Ocak arasındaki ara transferin şartları farklıdır. 5-7 yaş, okul ve taşınma için özel kurallar vardır; il müdürlüğüne sor.', 'buzpateni.org.tr', '2026-12-29'],
+    ['ar_test', 'Yarışmak için hangi testler gerekir?', /\b(seviye test\w*|test\w* .*(gir|gec|gerek|basvur|sinav)\w*|yarisabilir mi\w*|kayis hareket\w*)\b/,
+      'Vizeli lisans, yaşına uyan kategori ve o kategorinin kayış hareketleri ile serbest kayış testi gerekir. Testler sırayla geçilir. Başvuru en geç bir hafta önce, duyurudaki son güne kadar yapılır; antrenörünle planla.', 'buzpateni.org.tr', '2026-12-29'],
+    ['ar_program', 'Programım kaç dakika olmalı?', /\b(kac dakika\w*|(program|seri|muzik)\w* .*(sure|dakika|uzun|teslim|usb)\w*|muzi[kg]\w*)\b/,
+      'Teklerde kısa ve serbest program: Senior 2:40 ve 4:00, Junior 2:40 ve 3:30, Advanced Novice 2:20 ve 3:00. Küçüklerde yalnız serbest program vardır, 2:00-2:30. Müziğin yedeğini hazırla; teslim şeklini yarışmanın talimatından öğren.', 'buzpateni.org.tr', '2026-12-29'],
+    ['ar_gec', 'Anons edilince ne kadar sürem var?', /\b(gec kal\w*|gecik\w*|anons\w*)\b/,
+      'Adın okunduktan sonra 30 saniye içinde yerini almazsan ceza alırsın; 60 saniyede gelmezsen yarışmadan çekilmiş sayılırsın.', 'buzpateni.org.tr', '2026-12-29'],
+    ['ar_itiraz', 'Sonuca nasıl itiraz edilir?', ITIRAZ,
+      'İtirazı sporcu ya da veli değil, antrenör veya kulüp yöneticisi yazılı olarak Kategori Başhakemine yapar. Sonuca itiraz yalnız hesap hataları içindir. Süresini bulamadım; hemen antrenörüne söyle.', 'buzpateni.org.tr', '2026-12-29'],
+  ],
+  // Buz Pateni (Sürat) — YSPORTS_EGITIM/FEDERASYONLAR/41_BUZ_PATENI.md
+  25: [
+    ['sp_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      'Lisans 5 yaşından itibaren il ya da ilçe spor müdürlüğünden alınır. Sağlık raporu, fotoğraf ve 18 yaş altında veli izni gerekir; kulüp lisansında kulübün belgesi de istenir. Yarışmak için her sezon (1 Temmuz-30 Haziran) vize yaptırılır.', 'buzpateni.org.tr', '2026-12-29'],
+    ['sp_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
+      'Sezonda en çok iki transfer yapılır. Normalde kulübünün izni ve o sezon onun adına yarışmamış olman aranır. 1 Aralık-31 Ocak arasındaki ara transferin şartları farklıdır. 5-7 yaş, okul ve taşınma için özel kurallar vardır; il müdürlüğüne sor.', 'buzpateni.org.tr', '2026-12-29'],
+    ['sp_koruyucu', 'Hangi koruyucular gerekli?', /\b(kask\w*|gozluk\w*|eldiven\w*|boyunluk\w*|dizlik\w*|tekmelik\w*|tulum\w*|koruyucu\w*|ne giy\w*|kiyafet\w*)\b/,
+      'Kask, gözlük, eldiven, kesilmeye dayanıklı boyunluk, dizlik ve tekmelik, uzun kollu ve paçalı tulum gerekir; bıçakların uçları yuvarlatılmış olmalı. Kesilmeye dayanıklı eldiven seç; yün ve kayak eldiveni olmaz. Eksiği olan yarışamaz.', 'buzpateni.org.tr', '2026-12-29'],
+    ['sp_test', 'Yarışmak için test derecesi kaç?', /\b(test (baraj|derece)\w*|(test|yaris)\w* .*(kac saniye|derece)\w*)\b/,
+      'Erkek/kadın: G 333 metre 1:15/1:18, F 500 metre 1:15/1:18, E 777 metre 1:40/1:45. 500 metrede D 58,47/1:05,47, C 56,50/1:03,21, büyükler 54,48/58,70. Federasyon güncelleyebilir; antrenörüne sor.', 'buzpateni.org.tr', '2026-12-29'],
+    ['sp_itiraz', 'Yarışta nasıl itiraz edilir?', ITIRAZ,
+      'İtirazı sporcu ya da veli değil, antrenör veya kulüp yöneticisi yapar. Federasyon Kupası 3. etapta süre, yarış bittikten sonra 30 dakikadır. Sonuca itiraz yalnız hesap hataları içindir. Hemen antrenörüne söyle.', 'buzpateni.org.tr', '2026-12-29'],
+    ['sp_takvim', '2027 yarışları ne zaman?', TAKVIM,
+      'Federasyon Kupası 3 (E, F, G) 8-10 Ocak\'ta Kocaeli\'de, Kupa 4 24-28 Mart\'ta Kars\'ta, Türkiye Şampiyonası 21-25 Nisan\'da Erzurum\'da. Şampiyonaya kupa puanıyla girilir. Tarihler değişebilir; duyurulara bak.', 'buzpateni.org.tr', '2026-12-29'],
+  ],
   // Buz Hokeyi — YSPORTS_EGITIM/FEDERASYONLAR/40_BUZ_HOKEYI.md
   26: [
     ['bh_lisans', 'Lisans ve vize için ne gerekir?', LISANS,

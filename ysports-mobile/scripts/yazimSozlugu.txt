@@ -106,6 +106,7 @@ adresiyle
 adresle
 adresler
 adresten
+advanced
 aerodinamik
 afyonkarahisar
 agent
@@ -233,6 +234,7 @@ alır
 alırım
 alırsam
 alırsanız
+alırsın
 alışkanlık
 alışkanlıklardan
 ali
@@ -249,6 +251,7 @@ alması
 almasını
 almayan
 almaz
+almazsan
 alp
 alt
 alternatif
@@ -315,6 +318,7 @@ anlık
 anne
 anonim
 anonimleştirilmiş
+anons
 antalya
 antalya'da
 antrenman
@@ -634,6 +638,7 @@ barındırma
 bartın
 bas
 basarak
+basic
 basit
 basketbol
 basketbolla
@@ -647,6 +652,7 @@ başarısı
 başarısız
 başhakeme
 başhakemin
+başhakemine
 başı
 başın
 başına
@@ -808,6 +814,7 @@ beyannamesi
 beyannamesinin
 beyaz
 bgl
+bıçakların
 bırak
 bırakabilirsin
 bırakın
@@ -836,6 +843,7 @@ bildirimleri
 bildirir
 bildiririm
 bildirisindendir
+bildirisine
 bildirmesi
 bildirmezsen
 bildirmişsin
@@ -1198,6 +1206,7 @@ cümleyle
 çatışması
 çek
 çekil
+çekilmiş
 çekilmişse
 çekim
 çekimdir
@@ -1363,6 +1372,7 @@ dayanak
 dayanakları
 dayanan
 dayandığı
+dayanıklı
 dayanıklılığı
 dayanıklılık
 dayanıklılıkta
@@ -1742,9 +1752,11 @@ duvarın
 duyur
 duyurma
 duyuru
+duyurudaki
 duyurulacak
 duyurulan
 duyurular
+duyurulara
 duyuruları
 duyurularına
 duyuruldu
@@ -1826,6 +1838,7 @@ edilemedi
 edilemez
 edilen
 edilerek
+edilince
 edilir
 edilirse
 ediliyor
@@ -1914,6 +1927,7 @@ elazığ
 elde
 eldiven
 eldivene
+eldiveni
 eldivenim
 eldivenle
 elektronik
@@ -1985,6 +1999,7 @@ erkense
 ermesinden
 erzincan
 erzurum
+erzurum'da
 esas
 esaslarını
 esastır
@@ -2093,6 +2108,7 @@ expo
 eyl
 eylül
 ezici
+f
 faaliyet
 faaliyete
 faaliyeti
@@ -2218,6 +2234,7 @@ fsek
 futbol
 futbolcu
 futbolda
+g
 galeri
 galibiyet
 galibiyeti
@@ -2616,6 +2633,7 @@ gözle
 gözlemci
 gözlemcinin
 gözlemin
+gözlük
 gözünde
 gps
 grekoromen
@@ -2656,6 +2674,7 @@ güncellenir
 güncellenirse
 güncellenme
 güncellenmesi
+güncelleyebilir
 güncelleyip
 günde
 günden
@@ -2776,6 +2795,7 @@ haritası
 hastalık
 hat
 hata
+hataları
 hatalarla
 hatalı
 hatası
@@ -3355,6 +3375,7 @@ kadroları
 kadronda
 kadrosu
 kadroya
+kadroyu
 kafa
 kafaya
 kafile
@@ -3517,6 +3538,7 @@ karine
 karma
 karnesi
 kars
+kars'ta
 karşı
 karşılama
 karşılanır
@@ -3571,6 +3593,7 @@ kategorileri
 kategorilerini
 kategorinde
 kategorini
+kategorinin
 kategorisi
 kategorisinde
 kategorisine
@@ -3714,6 +3737,7 @@ kesilir
 kesilmediyse
 kesilmeli
 kesilmesin
+kesilmeye
 kesilmez
 kesilmişse
 kesin
@@ -3825,6 +3849,7 @@ kolayı
 kolaylaştırır
 kolaylaştırması
 kollar
+kollu
 kolu
 kolun
 kombinasyon
@@ -3891,6 +3916,7 @@ korunması
 korunur
 koruyan
 koruyucu
+koruyucular
 koruyucuları
 koş
 koşar
@@ -4008,6 +4034,7 @@ kulüpten
 kulvar
 kumar
 kumaş
+kupa
 kupalarından
 kupası
 kupasında
@@ -4208,6 +4235,7 @@ markasını
 markasının
 market
 mart
+mart'ta
 marta
 masa
 masada
@@ -4375,6 +4403,7 @@ müştereken
 müzakere
 müzakeresi
 müziğe
+müziğin
 müzik
 müzikle
 nabız
@@ -4426,6 +4455,7 @@ noktası
 noktaya
 norm
 normal
+normalde
 normu
 normuna
 not
@@ -4464,6 +4494,7 @@ okunamadı
 okunamaz
 okunan
 okundu
+okunduktan
 okunmalı
 okunmaz
 okunup
@@ -4870,6 +4901,7 @@ oyunu
 özür
 p
 paça
+paçalı
 pak
 paket
 pakete
@@ -4970,6 +5002,7 @@ planına
 planında
 planındaki
 planını
+planla
 planlanıyor
 platform
 platforma
@@ -5018,7 +5051,7 @@ profilleri
 profillerini
 program
 programı
-programın
+programım
 programına
 programında
 programını
@@ -5282,6 +5315,7 @@ sayılı
 sayılık
 sayılıktır
 sayılır
+sayılırsın
 sayılmalıdır
 sayılması
 sayılmasına
@@ -5393,7 +5427,6 @@ sezonda
 sezonu
 sezonun
 sezonunda
-sezonunundur
 sgd
 sgk
 sıçra
@@ -5800,6 +5833,7 @@ süzebilir
 şampiyonasına
 şampiyonasında
 şampiyonasındaki
+şampiyonaya
 şampiyonluk
 şanlıurfa
 şans
@@ -5823,6 +5857,7 @@ süzebilir
 şekil
 şekilde
 şekle
+şeklini
 şey
 şeye
 şeyi
@@ -6034,6 +6069,7 @@ taslaktır
 taş
 taşıdığını
 taşıma
+taşınma
 taşınmasıyla
 taşıyor
 taşıyordu
@@ -6053,6 +6089,7 @@ tehlikeyi
 tek
 tekirdağ
 tekler
+teklerde
 teklif
 teklife
 teklifi
@@ -6063,6 +6100,7 @@ teklifler
 teklifleri
 tekme
 tekmeler
+tekmelik
 tekmesi
 tekne
 tekniği
@@ -6101,6 +6139,7 @@ temiz
 temizle
 temkinli
 temmuz
+temmuz'dan
 tempo
 temposu
 temsil
@@ -6138,6 +6177,7 @@ tersi
 tes
 tescil
 tescilli
+teslim
 tespit
 test
 testi
@@ -6194,7 +6234,9 @@ tpssf
 tr
 trabzon
 transfer
+transferin
 trapez
+tulum
 tunceli
 tunus'ta
 tur
@@ -6264,6 +6306,7 @@ tüzel
 ucı
 ucu
 uçan
+uçları
 uçuş
 uçuşu
 uğramanız
@@ -6734,6 +6777,7 @@ yarısından
 yarış
 yarışa
 yarışabilir
+yarışamaz
 yarışamazsın
 yarışı
 yarışılır
@@ -6761,9 +6805,11 @@ yarışmalardan
 yarışmaları
 yarışmaların
 yarışmalarında
+yarışmamış
 yarışmanın
 yarışması
 yarışmaya
+yarışta
 yarıştan
 yarıştırmak
 yas
@@ -6918,6 +6964,7 @@ yazmaz
 yazmazsa
 yazmıştım
 yazmıyor
+yedeğini
 yedek
 yedili
 yedim
@@ -7080,6 +7127,7 @@ yumruk
 yumruklar
 yumuşak
 yurt
+yuvarlatılmış
 yükle
 yüklediğin
 yüklediğiniz
@@ -7119,6 +7167,7 @@ yükümlülük
 yükümlülükleri
 yükümlülüklerinden
 yükümlülüklerini
+yün
 yürümedi
 yürümediğini
 yürür
