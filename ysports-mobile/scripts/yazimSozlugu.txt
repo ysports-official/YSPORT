@@ -107,6 +107,7 @@ adresle
 adresler
 adresten
 advanced
+aerobikte
 aerodinamik
 afyonkarahisar
 agent
@@ -228,6 +229,7 @@ alınması
 alınmasını
 alınmayabilirsin
 alınmaz
+alınmazsın
 alınmış
 alıp
 alır
@@ -254,6 +256,7 @@ almaz
 almazsan
 alp
 alt
+alta
 alternatif
 altı
 altıdır
@@ -409,6 +412,7 @@ artırır
 artışı
 artıyorsa
 artistik
+artistikte
 artmadı
 arttıkça
 artvin
@@ -656,6 +660,7 @@ başhakemine
 başı
 başın
 başına
+başında
 başından
 başını
 başka
@@ -716,6 +721,7 @@ bataryası
 batman
 bayburt
 bayılma
+bayraklı
 bayrakta
 baz
 bazı
@@ -832,6 +838,7 @@ bildirildikten
 bildirilen
 bildirilip
 bildirilir
+bildirilmeli
 bildirilmesini
 bildirim
 bildirimi
@@ -857,6 +864,7 @@ bilerek
 bileşen
 bileşeni
 bileşenleri
+bilezik
 bilgi
 bilgilendirileceğim
 bilgilendirilir
@@ -1236,6 +1244,7 @@ cümleyle
 çeyrektir
 çık
 çıkabilir
+çıkabilirsin
 çıkan
 çıkar
 çıkarılarak
@@ -1245,6 +1254,7 @@ cümleyle
 çıkarımı
 çıkarıp
 çıkarır
+çıkarmak
 çıkarsa
 çıkılamamasında
 çıkış
@@ -1611,7 +1621,6 @@ doğrular
 doğrularım
 doğrulayabiliriz
 doğrulayacak
-doğrulayamadım
 doğrulayamaz
 doğrulayamazsın
 doğrulayın
@@ -1686,6 +1695,7 @@ döndürülemez
 döneceğine
 dönelim
 dönem
+dönemezsin
 dönemi
 dönemin
 dönemine
@@ -1695,6 +1705,7 @@ döner
 dönerek
 dönersen
 dönme
+dönmek
 dönsün
 dönük
 dönün
@@ -1777,6 +1788,7 @@ düşmek
 düşük
 düşükleri
 düşülerek
+düşülür
 düşünceyi
 düşürme
 düşüş
@@ -1872,6 +1884,7 @@ eki
 ekibi
 ekibin
 ekim
+ekim'dedir
 ekip
 ekipman
 ekle
@@ -2258,6 +2271,7 @@ geçer
 geçerli
 geçerlidir
 geçerliliği
+geçersen
 geçersiz
 geçersizdir
 geçersizliği
@@ -2298,6 +2312,7 @@ geldiyse
 geleceğin
 geleceğini
 gelecek
+gelemeyecekse
 gelen
 gelene
 geleneksel
@@ -2454,7 +2469,9 @@ gitmezsen
 gitmiş
 gitti
 giyer
+giyerim
 giyilir
+giyilmez
 giyim
 giyme
 giymeliyim
@@ -2595,6 +2612,7 @@ görüşmesini
 görüşmeye
 görüşü
 görüşülüyor
+görüşüne
 görüşüp
 görüşür
 görüşüyle
@@ -2645,7 +2663,6 @@ grup
 gruplar
 gruplarda
 grupları
-grupların
 gruplarını
 gruptayım
 gruptur
@@ -3169,6 +3186,7 @@ isimsiz
 ispatı
 ispatlayamazsak
 istanbul
+istanbul'da
 istatistiği
 istatistik
 istatistikleri
@@ -3303,6 +3321,7 @@ itişler
 iyi
 iyidir
 iyin
+iyisidir
 iyisindir
 iys
 izin
@@ -3852,6 +3871,7 @@ kollar
 kollu
 kolu
 kolun
+kolye
 kombinasyon
 kombinasyonu
 kombine
@@ -4040,6 +4060,7 @@ kupası
 kupasında
 kur
 kural
+kuralda
 kuralı
 kuralını
 kuralınızı
@@ -4081,6 +4102,7 @@ kurulmuş
 kurulu
 kurulu'na
 kurulu'nda
+kurulun
 kuruluna
 kurulup
 kurulur
@@ -4124,6 +4146,7 @@ küçülttü
 küçülttük
 küçülttüm
 küfür
+küpe
 kürek
 küresel
 kütahya
@@ -4249,6 +4272,7 @@ mavi
 mayıs
 mayıs'ta
 mayıs'tadır
+mazereti
 mazeretin
 mazeretini
 mb
@@ -4287,6 +4311,7 @@ merkezi'nde
 merkezine
 merkezler
 merkezlere
+merkezleri
 merkezli
 mersin
 mersin'de
@@ -4343,7 +4368,7 @@ mikrofonuyla
 miktarı
 milli
 millî
-mini
+minder
 minik
 minikler
 misin
@@ -4460,9 +4485,12 @@ normu
 normuna
 not
 notlar
+notları
 notlarını
 notu
 notun
+notuna
+notunu
 numara
 numaraları
 numaralarında
@@ -4552,6 +4580,7 @@ olmadığının
 olmak
 olmalı
 olmalıdır
+olmalısın
 olmalıyım
 olmamız
 olman
@@ -5050,6 +5079,7 @@ profiller
 profilleri
 profillerini
 program
+programda
 programı
 programım
 programına
@@ -5068,6 +5098,7 @@ puandır
 puanı
 puanıdır
 puanım
+puanıma
 puanın
 puanına
 puanında
@@ -5155,6 +5186,7 @@ riskini
 ritim
 ritmi
 ritmik
+ritmikte
 rize
 rol
 rollerdeki
@@ -5256,6 +5288,7 @@ sanıyor
 saniye
 saniyede
 saniyedeki
+saniyedir
 saniyeye
 sanma
 santim
@@ -5401,6 +5434,7 @@ seri
 seriler
 serilerde
 serileri
+serim
 serinin
 sertifika
 sertifikaya
@@ -5786,6 +5820,7 @@ süpürme
 sürat
 sürdür
 süre
+sürebilir
 sürece
 sürecini
 sürede
@@ -5808,6 +5843,7 @@ süresiyle
 süresizdir
 süreyi
 süreyle
+sürmeli
 sürüm
 sürümden
 sürümlenir
@@ -5909,6 +5945,7 @@ tablo
 tabloda
 tablodur
 tablosu
+tablosundan
 tablosunu
 tabloya
 tabloyu
@@ -5931,7 +5968,9 @@ tahta
 tahtanın
 tahtaya
 tak
+takabilir
 takar
+takı
 takılan
 takıldığın
 takılır
@@ -5947,6 +5986,7 @@ takımlar
 takımları
 takımlarından
 takımlarının
+takını
 takibi
 takibinden
 takip
@@ -6458,6 +6498,7 @@ uzunluğunda
 üstündedir
 üstündür
 üstüne
+üstünü
 üye
 üyeleri
 üyeliği
@@ -6777,12 +6818,14 @@ yarısından
 yarış
 yarışa
 yarışabilir
+yarışacağın
 yarışamaz
 yarışamazsın
 yarışı
 yarışılır
 yarışılmaz
 yarışın
+yarışınca
 yarışında
 yarışını
 yarışır
@@ -6791,6 +6834,7 @@ yarışlar
 yarışlara
 yarışlarda
 yarışları
+yarışların
 yarışlarına
 yarışlarında
 yarışlarını
@@ -6836,6 +6880,7 @@ yaşındaki
 yaşındakilerden
 yaşından
 yaşındasın
+yaşındaysan
 yaşını
 yaşının
 yaşıtlarının

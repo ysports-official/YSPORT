@@ -25,6 +25,27 @@ const ATLETIZM = [
     'Evet. 35 yaşını dolduran, vizeli lisansla master yarışlarına katılabilir. Engel ve alet ölçüleri genel kategoriden farklı olabilir. Her yarış master sporculara açık değildir; yarışmanın statüsüne bak.', GT, G2],
 ];
 export const DAL_EK = Object.freeze({
+  // Cimnastik — YSPORTS_EGITIM/FEDERASYONLAR/42_CIMNASTIK.md
+  10: [
+    ['cm_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      'Sağlık raporu, fotoğraf ve 18 yaş altında veli izniyle il ya da ilçe spor müdürlüğüne başvurulur. Her sezon vize yaptırılır. Lisansın yarışacağın cimnastik dalında olmalı.', 'tcf.gov.tr', '2026-12-29'],
+    ['cm_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
+      'Kulübünün izni gerekir ve bu sezon onun adına resmî yarışmaya çıkmamış olmalısın; millî yarışma ve seçmeler sayılmaz. Sezonda bir kez olur. İzin yoksa iki yıl beklenir, istisnalar vardır. Ferdî lisansa geçersen kulübe dönmek üç yıl sürebilir; önce velinle il müdürlüğüne sor.', 'tcf.gov.tr', '2026-12-29'],
+    ['cm_ust', 'Üst kategoride ya da iki dalda yarışabilir miyim?', /\b(ust (yas|kategori|grup)\w*|(iki|2) (dal|kategori|brans)\w*|kac (dal|kategori)\w*)\b/,
+      'Kendi kategorinin son yaşındaysan bir üste çıkabilirsin; ama üstte yarışınca alta dönemezsin. İki ayrı cimnastik dalında yarışmak yalnız minik ve küçüklerde serbesttir, yıldız ve üstünde yasaktır.', 'tcf.gov.tr', '2026-12-29'],
+    ['cm_seri', 'Serim ne kadar sürmeli?', /\b(seri\w* .*(sure|sur|dakika|saniye|uzun)\w*|kac (dakika|saniye)\w*)\b/,
+      'Artistikte kadınlarda denge ve yer en çok 1 dakika 30 saniye, erkeklerde yer en çok 70 saniyedir. Ritmikte bireysel 1:15-1:30, grup 2:15-2:30. Serbest parkur 20-45 saniyedir. Küçük yaşlarda farklı olabilir; antrenörüne sor.', 'tcf.gov.tr', '2026-12-29'],
+    ['cm_taki', 'Takı takabilir miyim, ne giyerim?', /\b(taki|takilar\w*|kupe\w*|kolye\w*|bilezik\w*|toka\w*|mayo\w*|kiyafet\w*|ne giy\w*|giyil\w*)\b/,
+      'Güvenlik için takını çıkarmak en iyisidir. Artistikte kadınlar yalnız çok küçük, sabit küpe takabilir; kolye ve bilezik olmaz. Aerobikte takı yoktur. Millî takım ya da bayraklı kıyafet ulusal yarışta giyilmez.', 'tcf.gov.tr', '2026-12-29'],
+    ['cm_puan', 'Puan nasıl hesaplanır?', /\b(puan\w* .*hesap\w*|zorluk\w*|uygulama not\w*|kesinti\w*)\b/,
+      'Artistikte zorluk notu ile 10 üzerinden verilen uygulama notu toplanır, kesintiler düşülür. Ritmikte zorluk, artistik ve uygulama notları vardır. Zorunlu serilerde hesap farklı olabilir.', 'tcf.gov.tr', '2026-12-29'],
+    ['cm_antrenor', 'Antrenörsüz yarışabilir miyim?', /\b(antrenorsuz\w*|hocasiz\w*|(antrenor|hoca)\w* .*(gelemez|gelmez|yoksa|olmadan)\w*|minder\w*)\b/,
+      'Antrenörün başında yoksa yarışmaya alınmazsın. Gelemeyecekse mazereti ve yerine gelecek antrenör dilekçeyle önceden bildirilmeli. Zor hareketleri antrenörün ve minder olmadan tek başına deneme.', 'tcf.gov.tr', '2026-12-29'],
+    ['cm_itiraz', 'Puanıma nasıl itiraz edilir?', ITIRAZ,
+      'İtirazı sporcu değil, antrenörü yazılı olarak yapar. Uluslararası kuralda yalnız zorluk notuna ve çok kısa sürede, genelde iki dakika içinde yapılır. Notunu görür görmez antrenörüne söyle.', 'tcf.gov.tr', '2026-12-29'],
+    ['cm_takvim', '2027 yarışları ne zaman?', TAKVIM,
+      'Yurt içi yarışların tarihleri taslak programda henüz belli değil. Avrupa Oyunları 16-27 Haziran 2027\'de İstanbul\'da, Artistik Dünya Şampiyonası 29 Eylül-8 Ekim\'dedir. Tarihler değişebilir; federasyonun sitesine bak.', 'tcf.gov.tr', '2026-12-29'],
+  ],
   // Buz Pateni (Artistik) — YSPORTS_EGITIM/FEDERASYONLAR/41_BUZ_PATENI.md
   76: [
     ['ar_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
