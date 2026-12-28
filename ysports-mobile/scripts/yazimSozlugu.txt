@@ -17,6 +17,7 @@ açarsan
 açıdan
 açık
 açıkça
+açıkladığı
 açıklama
 açıklamasına
 açıklamasıyla
@@ -218,6 +219,7 @@ alınmadı
 alınmalı
 alınması
 alınmasını
+alınmayabilirsin
 alınmaz
 alınmış
 alıp
@@ -319,6 +321,7 @@ antrenörüm
 antrenörün
 antrenörüne
 antrenörünle
+antrenörünün
 antrenörüyle
 aparkat
 apı
@@ -421,6 +424,7 @@ atak
 atalım
 atan
 atarken
+ateşli
 atıcılık
 atılan
 atılır
@@ -501,6 +505,7 @@ ayrıl
 ayrılan
 ayrılış
 ayrılıştan
+ayrılmadan
 ayrılmaz
 ayrım
 ayrımcılık
@@ -556,6 +561,7 @@ bakılır
 bakılıyor
 bakılmalı
 bakılmamış
+bakım
 bakımından
 bakın
 bakıp
@@ -644,11 +650,13 @@ başlatılamaz
 başlatılır
 başlatır
 başlayalım
+başlayanlara
 başlıca
 başlığı
 başlık
 başlıkları
 başlıyor
+başlıyorum
 başlıyoruz
 baştan
 başvurabilir
@@ -661,6 +669,7 @@ başvuruların
 başvurularınızı
 başvurulur
 başvurunun
+başvururum
 başvurusu
 başvuruyu
 bataryası
@@ -686,6 +695,7 @@ beğendiğini
 beğenilmeyen
 bekle
 bekleme
+beklemeden
 beklendiği
 beklenen
 beklenir
@@ -782,6 +792,7 @@ bildirir
 bildiririm
 bildirisindendir
 bildirmesi
+bildirmezsen
 bildirmişsin
 bildirsin
 bile
@@ -886,6 +897,7 @@ bitirir
 bitiriş
 bitirişi
 bitiriyorsun
+bitirmiş
 bitiş
 bitişi
 bitişik
@@ -997,6 +1009,7 @@ bulunması
 bulunmaz
 bulunmuyor
 bulunur
+bulunursan
 bulur
 bulurum
 buluşturan
@@ -1137,6 +1150,7 @@ cümleyle
 çevir
 çevirme
 çevresinde
+çevrilmez
 çevrimi
 çık
 çıkan
@@ -1155,6 +1169,7 @@ cümleyle
 çıkıyor
 çıkma
 çıkmadı
+çıkmadıysan
 çıkmak
 çıkmalı
 çıkmayan
@@ -1242,6 +1257,7 @@ dalını
 dalının
 dalış
 dallar
+dallarda
 dalları
 dalların
 dallarına
@@ -1369,6 +1385,7 @@ dengede
 dengelendi
 dengelenmiştir
 dengeyi
+denince
 deniyordu
 denizli
 depomuzda
@@ -1513,6 +1530,7 @@ dokunabilirsin
 dokunarak
 dokunduğun
 dokundun
+dokunma
 dokunulamaz
 dokunun
 dokununca
@@ -1534,6 +1552,7 @@ doldurmasını
 doldurmuş
 doldurulmadan
 doldurulmaz
+doldurulur
 doldurur
 dolmalı
 dolmuş
@@ -1709,6 +1728,7 @@ edilmiş
 edilsin
 edimlerinden
 edimlerini
+edinme
 edip
 edirne
 ediyordu
@@ -1800,6 +1820,7 @@ ellerin
 elo
 emeğini
 emin
+emniyet
 emredici
 emsal
 en
@@ -1937,6 +1958,7 @@ ettikleri
 ettiklerini
 ettim
 ettin
+ettir
 eurofıt
 ev
 evet
@@ -2059,6 +2081,7 @@ fotoğraf
 fotoğrafı
 fotoğrafın
 fotoğrafını
+fotoğrafla
 freestyle
 frekansı
 fren
@@ -2166,6 +2189,7 @@ gençleri
 gençlik
 genel
 genelde
+genelgesinde
 geneli
 geniş
 genişliği
@@ -2212,6 +2236,8 @@ gezgin
 gezgini
 gıda
 gibi
+gidemeyeceksen
+gidemezsem
 giden
 gider
 giderilmesini
@@ -2339,7 +2365,10 @@ görevini
 görevlendirilir
 görevler
 görevlerin
+görevlilerin
+görevlinin
 görevlisi
+görevliye
 görme
 görmediği
 görmediğin
@@ -2478,6 +2507,7 @@ gündüzlü
 güne
 güneşi
 günkü
+günlük
 günü
 günün
 günündeki
@@ -2595,6 +2625,7 @@ hatırlatma
 hatırlatması
 hatırlatmaya
 hatırlatmayı
+hattında
 hava
 havada
 havalı
@@ -2770,6 +2801,7 @@ içinden
 içindir
 içme
 idare
+idarecin
 idari
 iddia
 iddiası
@@ -2876,6 +2908,7 @@ imzalandı
 imzalanır
 imzalanmadan
 imzalanmış
+imzalar
 imzalarım
 imzalat
 imzalatma
@@ -3026,6 +3059,7 @@ işlemiyle
 işlemler
 işlemleri
 işlemlerin
+işlemlerini
 işlemlerinin
 işlendiğinde
 işlenen
@@ -3267,6 +3301,7 @@ karanlıkta
 karar
 kararı
 kararın
+kararına
 kararıyla
 kararlaştırılan
 kararlaştırır
@@ -3587,6 +3622,7 @@ kombine
 komisyon
 komut
 komutları
+komutuyla
 konaklama
 kondisyon
 kondisyonumu
@@ -3765,6 +3801,7 @@ kurallara
 kurallarda
 kuralları
 kurallarına
+kurallarında
 kurallarını
 kurallarınıza
 kurallarınızda
@@ -3779,6 +3816,7 @@ kurmadığını
 kurması
 kurmaz
 kurs
+kursu
 kurtarılamaz
 kurtarış
 kurtarma
@@ -3850,6 +3888,7 @@ link
 linkini
 lisans
 lisansı
+lisansın
 lisansında
 lisansını
 lisansının
@@ -3940,6 +3979,7 @@ materyali
 matrah
 mavi
 mayıs
+mazeretini
 mb
 mecralarından
 medeni
@@ -4063,6 +4103,7 @@ mücbir
 müdahale
 müdürlüğü
 müdürlüğüne
+mühimmat
 mükellefi
 mükerrer
 mülkiyet
@@ -4230,6 +4271,7 @@ olmalı
 olmalıdır
 olmalıyım
 olmamız
+olman
 olması
 olmasına
 olmasından
@@ -4660,6 +4702,7 @@ platformunu
 play
 png
 poligon
+poligonda
 politika
 politikanın
 politikası
@@ -4839,6 +4882,7 @@ sağlık
 saha
 sahada
 sahanın
+sahasına
 sahasında
 sahaya
 sahayı
@@ -4980,6 +5024,7 @@ seçiniz
 seçip
 seçme
 seçmede
+seçmeler
 seçmelere
 seçmelisin
 seçmesi
@@ -5111,6 +5156,9 @@ sigorta
 siirt
 sil
 silah
+silaha
+silahın
+silahla
 sildir
 sildirebilir
 sildirmeye
@@ -5214,10 +5262,12 @@ sopa
 sor
 sorabilirsin
 soran
+sorarım
 sorgu
 sorgulama
 sorgusu
 sormadım
+sormalı
 sormasını
 sormaz
 soru
@@ -5639,6 +5689,7 @@ taslak
 taslaktır
 taş
 taşıdığını
+taşıma
 taşınmasıyla
 taşıyor
 taşıyordu
@@ -5654,6 +5705,7 @@ tedbirleri
 tehdit
 tehlikedeysen
 tehlikeye
+tehlikeyi
 tek
 tekirdağ
 tekler
@@ -5880,6 +5932,7 @@ usul
 usulünce
 uşak
 uww
+uy
 uyan
 uyandıran
 uyar
@@ -5947,6 +6000,7 @@ uzunluğunda
 ücreti
 ücretinde
 ücretli
+ücretlidir
 ücretsiz
 ücretsizdir
 üç
@@ -6113,6 +6167,7 @@ vermez
 vermezse
 vermezseniz
 vermiyor
+vermiyorum
 versin
 vesayet
 veya
@@ -6292,9 +6347,12 @@ yarısından
 yarış
 yarışabilir
 yarışamazsın
+yarışılır
+yarışılmaz
 yarışın
 yarışında
 yarışını
+yarışır
 yarışırım
 yarışlar
 yarışlara
@@ -6311,6 +6369,7 @@ yarışmalardan
 yarışmaları
 yarışmalarında
 yarışmanın
+yarışmaya
 yarıştan
 yas
 yasağı
@@ -6331,6 +6390,7 @@ yaşım
 yaşıma
 yaşın
 yaşına
+yaşında
 yaşındaki
 yaşından
 yaşındasın
@@ -6340,6 +6400,7 @@ yaşıtlarının
 yaşıtlarınla
 yaşıtlarıyla
 yaşla
+yaşlar
 yaşlarda
 yaşlarını
 yaşta
@@ -6549,6 +6610,7 @@ yoktu
 yoktur
 yokuş
 yol
+yoldan
 yollardan
 yolu
 yolum

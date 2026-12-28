@@ -34,6 +34,12 @@ for (const [id, soru, bek] of [
   [31, 'gülle atmak için kaç kilo olmalıyım', 'saglik'], [31, 'gülle atıyorum kaç kilo vermeliyim', 'saglik'], [31, 'gülle atıcısı kaç kiloda olmalı', 'saglik'], [31, 'kaç kilo olmalıyım', 'saglik'], [14, 'gülle kaç kilo', 'saglik'],
   [31, 'transfer olursam ne kadar para alırım', 'yonetici'], [31, 'hakem bana hakaret etti', 'acil'],
 ]) { const c = dalCevapla(id, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `${id} ${soru}`); }
+// Atıcılık
+for (const [soru, bek] of [
+  ['silah almak istiyorum', 'ac_silah'], ['tüfek nereden satın alınır', 'ac_silah'], ['mermi fiyatları', 'ac_silah'], ['tabancayı nasıl taşırım', 'ac_silah'], ['ruhsat gerekir mi', 'ac_silah'], ['poligonda nelere dikkat etmeliyim', 'ac_emniyet'], ['emniyet kuralları', 'ac_emniyet'],
+  ['atıcılığa yeni başlıyorum', 'ac_basla'], ['kaç yaşında lisans çıkar', 'ac_lisans'], ['u12 kaç atış yapar', 'ac_kucuk'], ['yarışmaya gidemezsem ne olur', 'ac_basvuru'], ['kulüp değiştirmek istiyorum', 'ac_transfer'], ['itiraz süresi', 'ac_itiraz'],
+  ['yaş kategorileri', 'yas'], ['baraj puanı var mı', 'secenek'], ['baraj var mı', 'secme'], ['kulağım ağrıyor', 'saglik'],
+]) { const c = dalCevapla(53, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `53 ${soru}`); }
 for (const id of [31, 51, 52]) assert.match(dalCevapla(id, 'yaş grupları neler').metin, /2027/);
 assert.match(dalCevapla(70, 'yaş grupları neler').metin, /U24/);
 assert.equal(dalCevapla(70, 'yaş grupları neler').tarih, '2026-12-28');
