@@ -14,7 +14,7 @@
     "olculen": "Mesafe/ağırlık, YÜKSEK olan iyi. Objektif, tek ölçümle kaydedilir.",
     "hakem": "Hakem puanı. Zorluk (D) ve uygulama (E) AYRI kaydedilmeli — toplanmış puan gelişimi gizler.",
     "isabet": "Hedef skoru. Objektif ama ekipman ve mesafe standardı şart.",
-    "musabaka": "Dövüş müsabakası. Sonuç + SIKLET birlikte kaydedilmezse anlamsız.",
+    "musabaka": "Dövüş müsabakası. Her sonucu turnuvasıyla birlikte kaydet.",
     "takim": "Takım maçı. Bireysel istatistik takım gücünden ayrıştırılamaz — en zayıf karşılaştırma tabanı.",
     "raket": "Raket sporu. Bireysel sonuç net, sıralama puanı resmî.",
     "reyting": "Reyting sistemi. Zaten kendi içinde normalize, dönüştürme gerekmez.",
@@ -173,6 +173,8 @@
   "yasak_alanlar": [
     "kosu_hizi_kmh",
     "mesafe_m_video",
+    "siklet_kg",
+    "vucut_agirligi_kg",
     "vurus_kuvveti_n",
     "yetenek_tahmini",
     "yumruk_hizi_ms"
@@ -489,7 +491,7 @@
       "name": "Boks",
       "cat": "Dövüş",
       "aile": "musabaka",
-      "aile_aciklama": "Dövüş müsabakası. Sonuç + SIKLET birlikte kaydedilmezse anlamsız.",
+      "aile_aciklama": "Dövüş müsabakası. Her sonucu turnuvasıyla birlikte kaydet.",
       "veri_sirasi": [
         {
           "katman": 1,
@@ -506,13 +508,6 @@
               "label": "Mağlubiyet",
               "birim": "adet",
               "yon": "bilgi"
-            },
-            {
-              "key": "siklet_kg",
-              "label": "Sıklet",
-              "birim": "kg",
-              "yon": "bilgi",
-              "uyari": "18 yaş altında kilo takibi yalnız antrenör/sağlık personeli ve veli bilgisiyle yapılır; kilo verme hedefi konmaz."
             },
             {
               "key": "musabaka_sayisi",
@@ -563,7 +558,7 @@
       "name": "Güreş",
       "cat": "Dövüş",
       "aile": "musabaka",
-      "aile_aciklama": "Dövüş müsabakası. Sonuç + SIKLET birlikte kaydedilmezse anlamsız.",
+      "aile_aciklama": "Dövüş müsabakası. Her sonucu turnuvasıyla birlikte kaydet.",
       "veri_sirasi": [
         {
           "katman": 1,
@@ -580,13 +575,6 @@
               "label": "Mağlubiyet",
               "birim": "adet",
               "yon": "bilgi"
-            },
-            {
-              "key": "siklet_kg",
-              "label": "Sıklet",
-              "birim": "kg",
-              "yon": "bilgi",
-              "uyari": "18 yaş altında kilo takibi yalnız antrenör/sağlık personeli ve veli bilgisiyle yapılır; kilo verme hedefi konmaz."
             },
             {
               "key": "musabaka_sayisi",
@@ -810,14 +798,6 @@
               "birim": "kg",
               "yon": "yuksek",
               "kaynak": "federasyon"
-            },
-            {
-              "key": "vucut_agirligi_kg",
-              "label": "Vücut ağırlığı",
-              "birim": "kg",
-              "yon": "bilgi",
-              "kaynak": "federasyon",
-              "uyari": "18 yaş altında kilo takibi yalnız antrenör/sağlık personeli ve veli bilgisiyle yapılır; kilo verme hedefi konmaz."
             }
           ],
           "dogrulama": "federasyon/yarışma kaydı veya lisans belgesi",
@@ -826,7 +806,7 @@
       ],
       "resmi_puan_sistemi": {
         "ad": "Sinclair katsayısı",
-        "not": "Farklı sıkletleri karşılaştırmak için kullanılır. Güncel katsayılar doğrulanmadığı için uygulama HESAPLAMAZ; puanı resmî belgeden gir.",
+        "not": "Güncel katsayılar doğrulanmadığı için uygulama HESAPLAMAZ; puanı resmî belgeden gir.",
         "kaynak": null
       },
       "uyari": null,
@@ -1082,7 +1062,7 @@
       "name": "Judo",
       "cat": "Dövüş",
       "aile": "musabaka",
-      "aile_aciklama": "Dövüş müsabakası. Sonuç + SIKLET birlikte kaydedilmezse anlamsız.",
+      "aile_aciklama": "Dövüş müsabakası. Her sonucu turnuvasıyla birlikte kaydet.",
       "veri_sirasi": [
         {
           "katman": 1,
@@ -1099,13 +1079,6 @@
               "label": "Mağlubiyet",
               "birim": "adet",
               "yon": "bilgi"
-            },
-            {
-              "key": "siklet_kg",
-              "label": "Sıklet",
-              "birim": "kg",
-              "yon": "bilgi",
-              "uyari": "18 yaş altında kilo takibi yalnız antrenör/sağlık personeli ve veli bilgisiyle yapılır; kilo verme hedefi konmaz."
             },
             {
               "key": "musabaka_sayisi",
@@ -1153,7 +1126,7 @@
       "name": "Taekwondo",
       "cat": "Dövüş",
       "aile": "musabaka",
-      "aile_aciklama": "Dövüş müsabakası. Sonuç + SIKLET birlikte kaydedilmezse anlamsız.",
+      "aile_aciklama": "Dövüş müsabakası. Her sonucu turnuvasıyla birlikte kaydet.",
       "veri_sirasi": [
         {
           "katman": 1,
@@ -1170,13 +1143,6 @@
               "label": "Mağlubiyet",
               "birim": "adet",
               "yon": "bilgi"
-            },
-            {
-              "key": "siklet_kg",
-              "label": "Sıklet",
-              "birim": "kg",
-              "yon": "bilgi",
-              "uyari": "18 yaş altında kilo takibi yalnız antrenör/sağlık personeli ve veli bilgisiyle yapılır; kilo verme hedefi konmaz."
             },
             {
               "key": "musabaka_sayisi",
@@ -1224,7 +1190,7 @@
       "name": "Karate",
       "cat": "Dövüş",
       "aile": "musabaka",
-      "aile_aciklama": "Dövüş müsabakası. Sonuç + SIKLET birlikte kaydedilmezse anlamsız.",
+      "aile_aciklama": "Dövüş müsabakası. Her sonucu turnuvasıyla birlikte kaydet.",
       "veri_sirasi": [
         {
           "katman": 1,
@@ -1241,13 +1207,6 @@
               "label": "Mağlubiyet",
               "birim": "adet",
               "yon": "bilgi"
-            },
-            {
-              "key": "siklet_kg",
-              "label": "Sıklet",
-              "birim": "kg",
-              "yon": "bilgi",
-              "uyari": "18 yaş altında kilo takibi yalnız antrenör/sağlık personeli ve veli bilgisiyle yapılır; kilo verme hedefi konmaz."
             },
             {
               "key": "musabaka_sayisi",
@@ -1370,7 +1329,7 @@
       "name": "Eskrim",
       "cat": "Dövüş",
       "aile": "musabaka",
-      "aile_aciklama": "Dövüş müsabakası. Sonuç + SIKLET birlikte kaydedilmezse anlamsız.",
+      "aile_aciklama": "Dövüş müsabakası. Her sonucu turnuvasıyla birlikte kaydet.",
       "veri_sirasi": [
         {
           "katman": 1,
@@ -1953,14 +1912,6 @@
               "birim": "watt/kg",
               "yon": "yuksek",
               "kaynak": "federasyon"
-            },
-            {
-              "key": "vucut_agirligi_kg",
-              "label": "Vücut ağırlığı",
-              "birim": "kg",
-              "yon": "bilgi",
-              "kaynak": "federasyon",
-              "uyari": "18 yaş altında kilo takibi yalnız antrenör/sağlık personeli ve veli bilgisiyle yapılır; kilo verme hedefi konmaz."
             }
           ],
           "dogrulama": "federasyon/yarışma kaydı veya lisans belgesi",
@@ -2681,7 +2632,7 @@
       "name": "Serbest Güreş",
       "cat": "Dövüş",
       "aile": "musabaka",
-      "aile_aciklama": "Dövüş müsabakası. Sonuç + SIKLET birlikte kaydedilmezse anlamsız.",
+      "aile_aciklama": "Dövüş müsabakası. Her sonucu turnuvasıyla birlikte kaydet.",
       "veri_sirasi": [
         {
           "katman": 1,
@@ -2698,13 +2649,6 @@
               "label": "Mağlubiyet",
               "birim": "adet",
               "yon": "bilgi"
-            },
-            {
-              "key": "siklet_kg",
-              "label": "Sıklet",
-              "birim": "kg",
-              "yon": "bilgi",
-              "uyari": "18 yaş altında kilo takibi yalnız antrenör/sağlık personeli ve veli bilgisiyle yapılır; kilo verme hedefi konmaz."
             },
             {
               "key": "musabaka_sayisi",
@@ -2755,7 +2699,7 @@
       "name": "Grekoromen Güreş",
       "cat": "Dövüş",
       "aile": "musabaka",
-      "aile_aciklama": "Dövüş müsabakası. Sonuç + SIKLET birlikte kaydedilmezse anlamsız.",
+      "aile_aciklama": "Dövüş müsabakası. Her sonucu turnuvasıyla birlikte kaydet.",
       "veri_sirasi": [
         {
           "katman": 1,
@@ -2772,13 +2716,6 @@
               "label": "Mağlubiyet",
               "birim": "adet",
               "yon": "bilgi"
-            },
-            {
-              "key": "siklet_kg",
-              "label": "Sıklet",
-              "birim": "kg",
-              "yon": "bilgi",
-              "uyari": "18 yaş altında kilo takibi yalnız antrenör/sağlık personeli ve veli bilgisiyle yapılır; kilo verme hedefi konmaz."
             },
             {
               "key": "musabaka_sayisi",
@@ -2829,7 +2766,7 @@
       "name": "Kickboks",
       "cat": "Dövüş",
       "aile": "musabaka",
-      "aile_aciklama": "Dövüş müsabakası. Sonuç + SIKLET birlikte kaydedilmezse anlamsız.",
+      "aile_aciklama": "Dövüş müsabakası. Her sonucu turnuvasıyla birlikte kaydet.",
       "veri_sirasi": [
         {
           "katman": 1,
@@ -2846,13 +2783,6 @@
               "label": "Mağlubiyet",
               "birim": "adet",
               "yon": "bilgi"
-            },
-            {
-              "key": "siklet_kg",
-              "label": "Sıklet",
-              "birim": "kg",
-              "yon": "bilgi",
-              "uyari": "18 yaş altında kilo takibi yalnız antrenör/sağlık personeli ve veli bilgisiyle yapılır; kilo verme hedefi konmaz."
             },
             {
               "key": "musabaka_sayisi",
@@ -2903,7 +2833,7 @@
       "name": "MMA",
       "cat": "Dövüş",
       "aile": "musabaka",
-      "aile_aciklama": "Dövüş müsabakası. Sonuç + SIKLET birlikte kaydedilmezse anlamsız.",
+      "aile_aciklama": "Dövüş müsabakası. Her sonucu turnuvasıyla birlikte kaydet.",
       "veri_sirasi": [
         {
           "katman": 1,
@@ -2920,13 +2850,6 @@
               "label": "Mağlubiyet",
               "birim": "adet",
               "yon": "bilgi"
-            },
-            {
-              "key": "siklet_kg",
-              "label": "Sıklet",
-              "birim": "kg",
-              "yon": "bilgi",
-              "uyari": "18 yaş altında kilo takibi yalnız antrenör/sağlık personeli ve veli bilgisiyle yapılır; kilo verme hedefi konmaz."
             },
             {
               "key": "musabaka_sayisi",
@@ -3922,14 +3845,6 @@
               "birim": "metin",
               "yon": "bilgi",
               "kaynak": "federasyon"
-            },
-            {
-              "key": "vucut_agirligi_kg",
-              "label": "Vücut ağırlığı",
-              "birim": "kg",
-              "yon": "bilgi",
-              "kaynak": "federasyon",
-              "uyari": "18 yaş altında kilo takibi yalnız antrenör/sağlık personeli ve veli bilgisiyle yapılır; kilo verme hedefi konmaz."
             }
           ],
           "dogrulama": "federasyon/yarışma kaydı veya lisans belgesi",
@@ -3938,7 +3853,7 @@
       ],
       "resmi_puan_sistemi": {
         "ad": "IPF GL puanı",
-        "not": "Ağırlık normalizasyonu. Güncel katsayılar doğrulanmadığı için uygulama HESAPLAMAZ; puanı resmî belgeden gir.",
+        "not": "Güncel katsayılar doğrulanmadığı için uygulama HESAPLAMAZ; puanı resmî belgeden gir.",
         "kaynak": null
       },
       "uyari": null,
@@ -4292,9 +4207,9 @@
       "id": 70,
       "icon": "🥊",
       "name": "Muay Thai",
-      "cat": "Bireysel",
+      "cat": "Dövüş",
       "aile": "musabaka",
-      "aile_aciklama": "Dövüş müsabakası. Sonuç + SIKLET birlikte kaydedilmezse anlamsız.",
+      "aile_aciklama": "Dövüş müsabakası. Her sonucu turnuvasıyla birlikte kaydet.",
       "veri_sirasi": [
         {
           "katman": 1,
@@ -4311,13 +4226,6 @@
               "label": "Mağlubiyet",
               "birim": "adet",
               "yon": "bilgi"
-            },
-            {
-              "key": "siklet_kg",
-              "label": "Sıklet",
-              "birim": "kg",
-              "yon": "bilgi",
-              "uyari": "18 yaş altında kilo takibi yalnız antrenör/sağlık personeli ve veli bilgisiyle yapılır; kilo verme hedefi konmaz."
             },
             {
               "key": "musabaka_sayisi",
@@ -4446,7 +4354,7 @@
       "id": 73,
       "icon": "🐉",
       "name": "Wushu KungFu",
-      "cat": "Bireysel",
+      "cat": "Dövüş",
       "aile": "hakem",
       "aile_aciklama": "Hakem puanı. Zorluk (D) ve uygulama (E) AYRI kaydedilmeli — toplanmış puan gelişimi gizler.",
       "veri_sirasi": [
@@ -4492,9 +4400,9 @@
       "id": 74,
       "icon": "🤼",
       "name": "Geleneksel Güreşler",
-      "cat": "Bireysel",
+      "cat": "Dövüş",
       "aile": "musabaka",
-      "aile_aciklama": "Dövüş müsabakası. Sonuç + SIKLET birlikte kaydedilmezse anlamsız.",
+      "aile_aciklama": "Dövüş müsabakası. Her sonucu turnuvasıyla birlikte kaydet.",
       "veri_sirasi": [
         {
           "katman": 1,
@@ -4513,16 +4421,17 @@
               "yon": "bilgi"
             },
             {
-              "key": "kategori",
-              "label": "Kategori (sıklet/boy)",
-              "birim": "metin",
-              "yon": "bilgi"
-            },
-            {
               "key": "musabaka_sayisi",
               "label": "Müsabaka sayısı",
               "birim": "adet",
               "yon": "yuksek"
+            },
+            {
+              "key": "kategori",
+              "label": "Kategori (boy)",
+              "birim": "metin",
+              "yon": "bilgi",
+              "kaynak": "federasyon"
             }
           ],
           "dogrulama": "federasyon/yarışma kaydı veya lisans belgesi",

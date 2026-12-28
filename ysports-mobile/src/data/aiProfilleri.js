@@ -86,7 +86,7 @@ export const AILE_HALKA = {
   raket: 2,     // bireysel sonuç net, sıralama puanı resmî
   reyting: 2,   // zaten normalize edilmiş resmî reyting (kamera TAMAMEN anlamsız)
   takim: 3,     // bireysel istatistik takım gücünden ayrıştırılamaz
-  musabaka: 3,  // sonuç + siklet birlikte anlamlı; kuvvet ölçümü YASAK
+  musabaka: 3,  // kuvvet ölçümü YASAK
   hakem: 3,     // puan öznel; zorluk (D) ve uygulama (E) ayrı kaydedilmeli
   katilim: 3,   // yarışma verisi standart değil — sıralama YAPILMAZ
 };
