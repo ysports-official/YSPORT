@@ -14,17 +14,17 @@ export const BILGI = Object.freeze([
   // ─── Herkes ───
   { id: 'sifre', r: ['*'], soru: 'Şifremi unuttum, ne yapacağım?', k: ['sifre|parola'],
     c: 'Çıkış yap, giriş ekranında "Şifremi unuttum"a dokun. E-postana sıfırlama bağlantısı gelir. Şifreni kimseye söyleme; Y SPORTS senden şifre istemez.' },
-  { id: 'hesap_sil', r: ['*'], soru: 'Hesabımı nasıl silerim?', k: ['hesab|hesap|uyelig|profilimi sil|profilimi kapat', 'sil|kapat'], acik: true,
+  { id: 'hesap_sil', r: ['*'], soru: 'Hesabımı nasıl silerim?', k: ['hesab|hesap|uyelig|profilimi sil|profilimi kapat', 'sil|kapat|hesabimi kaldir|hesabimi nasil kaldir|hesabimi tamamen'], acik: true,
     c: 'Hesabımı Sil sayfasını aç, neyin silineceğini oku ve onayla. Silinen hesap geri gelmez. Yasal olarak saklanması gereken kayıtlar aynı sayfada yazar.', git: { yazi: 'Hesabımı Sil', ekran: 'HesapSil' } },
-  { id: 'izinler', r: ['*'], soru: 'Veri izinlerimi nasıl kapatırım?', k: ['izin|izn|riza|gizlilik', 'kapat|degis|nasil|nere|ayar'], acik: true,
+  { id: 'izinler', r: ['*'], soru: 'Veri izinlerimi nasıl kapatırım?', k: ['izin|izn|riza|gizlilik|veri eris|veri topla|veri payla', 'kapat|degis|nasil|nere|ayar'], acik: true,
     c: 'Profil ve ayarlar sayfasında "Veri İzinlerim" bölümüne in. İzni istediğin zaman kapatabilirsin; değişiklik hemen kaydedilir.', git: ayar },
   { id: 'engelle', r: ['*'], soru: 'Birini nasıl engellerim?', k: ['engel'],
     c: 'Keşfet ya da Yetenek Avı akışında içeriğin yanındaki menüden engelleyebilirsin. Engelini Profil ve ayarlar sayfasındaki "Engellediklerim" bölümünden kaldırırsın.', git: ayar },
-  { id: 'para_isteyen', r: ['*'], soru: 'Biri benden para istedi, normal mi?', k: ['para|ucret|kapora|havale', 'istedi|istiyor|isteyen|talep|sahte|dolandir'], acik: true,
+  { id: 'para_isteyen', r: ['*'], soru: 'Biri benden para istedi, normal mi?', k: ['para|ucret|kapora|havale', 'istedi|istiyor|isteyen|istemes|istemek|istemis|isterse|talep|sahte|dolandir'], acik: true,
     c: 'Hayır. Y SPORTS sporcudan hiçbir ad altında ücret istemez; para isteyen her talep sahtedir. Para gönderme, yazışmayı sakla ve "Yöneticiye sor" ile bize bildir.' },
   { id: 'imza', r: ['sporcu', 'sponsor', ...KURUM], soru: 'Sözleşmeyi nereden imzalarım?', k: ['sozlesme|belge', 'imza|nere|nasil|bul|oku|yazdir|pdf'], acik: true,
     c: 'Bana Özel sekmesinde sağ üstteki menüyü aç, "Sözleşmeler" bölümünden belgeyi seç. Önce metni oku, sonra adını yazıp imzala. Aynı yerden PDF alabilirsin. Anlamadığın maddeyi imzalamadan sor.', git: { yazi: 'Menüyü aç', sekme: 'BanaOzel', ekran: 'BanaOzelMenu' } },
-  { id: 'hata', r: ['*'], soru: 'Uygulama hata veriyor, nasıl bildiririm?', k: ['hata|bozuk|calismiyor|acilmiyor|donuyor|kapaniyor|cokuyor|uygulamada sorun|uygulamada bir sorun|uygulamada problem'],
+  { id: 'hata', r: ['*'], soru: 'Uygulama hata veriyor, nasıl bildiririm?', k: ['hata|bozuk|ariza|calismiyor|acilmiyor|donuyor|uygulama kapan|surekli kapan|kendine kapan|kendiliginden kapan|acilip kapan|cokuyor|uygulamada sorun|uygulamada bir sorun|uygulamada problem'],
     c: 'Önce internetini kontrol et, uygulamayı kapatıp iki kez yeniden aç. Düzelmezse Bana Özel menüsündeki "Hata bildir"e dokun; telefon ve sürüm bilgin kendiliğinden eklenir.', git: { yazi: 'Menüyü aç', sekme: 'BanaOzel', ekran: 'BanaOzelMenu' } },
 
   // ─── Sporcu ───
@@ -54,7 +54,7 @@ export const BILGI = Object.freeze([
     c: 'Hesabını Kartım sayfasındaki "Sosyal medya" bölümüne yaz. İl temsilcin onaylayınca yanında "doğrulandı" yazar ve sponsor görür.', git: { yazi: 'Kartım', ekran: 'SporcuKart' } },
   { id: 's_kulup', r: ['sporcu'], soru: 'Kulübümü nasıl eklerim?', k: ['kulub|kulup', 'ekle|degis|yaz|nasil|sec'],
     c: 'Profil ve ayarlar sayfasındaki "Kulüp" alanına kulübünün adını yaz ve kaydet. Ad, kulübün kendi yazdığıyla aynı olmalı; yoksa kulüp seni listesinde görmez.', git: ayar },
-  { id: 'odeme_yolu', r: ['sporcu', 'sponsor'], soru: 'Sponsorluk parası kime ödenir?', k: ['para|odeme|ucret', 'kime|nereye|nasil|kim'], acik: true,
+  { id: 'odeme_yolu', r: ['sporcu', 'sponsor'], soru: 'Sponsorluk parası kime ödenir?', k: ['para|odeme|ucret|sponsorluk geliri|sponsor geliri', 'kime|nereye|nasil|kim'], acik: true,
     c: 'Sponsor ödemeyi doğrudan sporcuya yapar. Y SPORTS parayı kendi hesabında tutmaz. Tutar ve paylarla ilgili sorunu yöneticiye ilet.' },
 
   // ─── Kurumlar ───
@@ -64,7 +64,7 @@ export const BILGI = Object.freeze([
     c: 'Hayır. Y SPORTS transfer aracılığı ve menajerlik yapmaz. Bizim adımıza transfer sözü veren olursa "Yöneticiye sor" ile bildir.' },
   { id: 'kl_sporcu', r: ['kulup'], soru: 'Kulübüme sporcu nasıl eklerim?', k: ['sporcu', 'ekle|kaydet|kayit|gir'],
     c: 'Kulüp Paneli\'nde "Sporcu Ekle"ye dokun; ad, soyad ve spor dalını yaz. Kayıt ilinin temsilcisine onaya gider. Sporcu kendi hesabını açınca kartı oluşur. Önce Kulüp Ayarları\'nda ilini kaydet.', git: { yazi: 'Kulüp Paneli', ekran: 'KulupPanel' } },
-  { id: 'kl_yok', r: ['kulup'], soru: 'Sporcum listemde neden görünmüyor?', k: ['sporcu|liste|kadro', 'gorunm|yok|cikmi|goremi|gelmi'],
+  { id: 'kl_yok', r: ['kulup'], soru: 'Sporcum listemde neden görünmüyor?', k: ['sporcu|liste|kadro', 'gorunm|yok|yer alm|cikmi|goremi|gelmi'],
     c: 'Liste kulüp adına göre çalışır. Sporcunun profilindeki kulüp adı, senin panelindeki adla harfi harfine aynı olmalı. Hesabının yönetici onayı da gerekir.', git: { yazi: 'Kulüp Paneli', ekran: 'KulupPanel' } },
   { id: 'kl_sonuc', r: ['kulup'], soru: 'Takımın test sonuçlarını nasıl girerim?', k: ['sonuc|olcum|test', 'gir|takim|toplu|nasil|kaydet|excel'],
     c: 'Kulüp Paneli\'nde "Takım sonuçlarını gir"e dokun. Sporcunun adını ve sonucunu yaz ya da mikrofonla söyle, tabloyu kontrol edip kaydet. Aynı sayfadan Excel alabilirsin.', git: { yazi: 'Kulüp Paneli', ekran: 'KulupPanel' } },
@@ -90,7 +90,7 @@ export const BILGI = Object.freeze([
     c: 'Hayır. Sponsor adı, branşı, ili, yaş grubunu ve kart içeriğini görür. Ölçüm, sağlık, kilo, telefon ve doğum tarihi paylaşılmaz.' },
   { id: 'sp_cocuk', r: ['sponsor'], soru: '18 yaş altı sporcuya sponsor olabilir miyim?', k: ['18|cocu|kucuk|veli|resit'], acik: true,
     c: 'Veli onayı olan 18 yaş altı sporculara olabilirsin. Bütün görüşme veliyle yürür; çocuğa doğrudan yazma. "İçerik" paketi 18 yaş altına önerilmez.' },
-  { id: 'sp_garanti', r: ['sponsor'], soru: 'Sponsorluğun geri dönüşü garanti mi?', k: ['garanti|donus|kazanc|getiri|kar elde|karsiligini gor|bize fayda'], acik: true,
+  { id: 'sp_garanti', r: ['sponsor'], soru: 'Sponsorluğun geri dönüşü garanti mi?', k: ['garanti|donus|kazanc|getirisi ne|getirisi var|getirisi ol|kar elde|karsiligini gor|bize fayda'], acik: true,
     c: 'Hayır, hiçbir sonuç garanti edilmez. Karşılığında ne alacağın pakette yazar; örneğin ayda kaç içerik ya da formada logo.' },
 
   // ─── İl temsilcisi ───
@@ -107,7 +107,7 @@ export const BILGI = Object.freeze([
     c: 'İl Temsilcisi Paneli\'nde onay bekleyen adaylar durur; bunları kulüpler ekler. Onaylamadan önce kulübü arayıp sporcunun gerçekten orada olduğunu doğrula.', git: { yazi: 'Panelim', ekran: 'IlTemsilcisiPanel' } },
   { id: 't_dogrula', r: ['temsilci'], soru: 'Ölçümü nasıl doğrularım?', k: ['olcum|puan|sgd|test', 'dogrula|onayla|nasil|gir|yap'],
     c: 'Panelinde sporcunun altındaki "Ölçümleri doğrula"ya dokun. Puan için en az 4 ölçüm gerekir; eksikse önce "Test sonuçlarını gir". Görmediğin ya da inanmadığın sonucu doğrulama.', git: { yazi: 'Panelim', ekran: 'IlTemsilcisiPanel' } },
-  { id: 't_yildiz', r: ['temsilci'], soru: 'Antrenör puanını nasıl veririm?', k: ['yildiz|antrenor|degerlendir', 'puan|yildiz|ver|nasil|degerlendir'],
+  { id: 't_yildiz', r: ['temsilci'], soru: 'Antrenör puanını nasıl veririm?', k: ['yildiz|antrenor|degerlendir|puan ver', 'puan|yildiz|ver|nasil|degerlendir'],
     c: 'Sporcuyu sahada izledikten sonra panelinde 1 ile 5 arasında yıldız ver. Aynı günkü bütün sporculara aynı ölçüyle bak; tanıdığın diye yüksek puan verme.', git: { yazi: 'Panelim', ekran: 'IlTemsilcisiPanel' } },
   { id: 't_kulup', r: ['temsilci'], soru: 'Kulüplerle nasıl konuşurum?', k: ['kulub|kulup', 'konus|git|ikna|anlat|tanit|ne de|nasil|gorus|ara'],
     c: 'Kısa tut: 1) Antrenörden 10 dakika iste. 2) Kendi telefonunda bir sporcu kartı göster. 3) "Takımın test sonuçlarını burada tutabilirsiniz" de. 4) Kulüp hesabını birlikte açın. 5) İlk 3 sporcuyu yanında ekletin. Sponsor sözü verme, kayıt için zorlama.' },

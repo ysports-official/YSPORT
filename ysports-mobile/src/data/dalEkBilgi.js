@@ -1118,7 +1118,7 @@ export const DAL_EK = Object.freeze({
       'Antrenörün yanında olmadan deneme; önce ona sor. Hip hopta mini ve küçük çocuklarda baş üstünde durmak ve akrobasi yasaktır. Salsa çiftlerinde B, C ve D sınıflarında yüksek kaldırma ve akrobasi yasaktır. Diğer dallar için yarışmanın kurallarına bak.', 'tdsf.org.tr', '2026-12-29'],
     ['da_sinif', 'Sınıf nasıl atlanır, eş değişirse ne olur?', /\b(sinif\w*|es(im|imi|ini)? (degis\w*|ayril\w*)|partner\w*)\b/,
       'Latin ve standartta çift puan topladıkça E\'den A\'ya yükselir; yeni eşle puan sıfırdan başlar. Salsada sezonda iki etapta ilk ikiye giren üst sınıfa çıkar; eş değiştirmek için teknik kurul onayı gerekir.', 'tdsf.org.tr', '2026-12-29'],
-    ['da_muzik', 'Müzik ve süre ne kadar?', /\b(muzi[kg]\w*|kac dakika\w*|kac saniye\w*|dans\w* .*(sure|dakika)\w*)\b/,
+    ['da_muzik', 'Müzik ve süre ne kadar?', /\b(muzi[kg]\w*|kac dakika\w*|kac saniye\w*|dans\w* (?!.*\b(lisans|vize|rapor)).*(sure|dakika)\w*)\b/,
       'Latin ve standartta her dans 1,5-2 dakikadır. Hip hop solo ve ikilide 1 dakikadır, müziği organizasyon çalar; takımlar kendi müziğiyle 2-5 dakika dans eder. Salsada 1-2,5 dakikadır. Breakingde eleme çıkışı en çok 90 saniyedir.', 'tdsf.org.tr', '2026-12-29'],
     ['da_kiyafet', 'Çocuklarda makyaj ve kıyafet sınırı ne?', /\b(makyaj\w*|kiyafet\w*|kostum\w*|topuk\w*|topug\w*|ne giy\w*|giyil\w*|oje\w*|sim|tas(li)?)\b/,
       'Latin ve standartta minikler ve Yıldızlar 1\'de makyaj ve ışıltılı süs yasaktır. Topuk miniklerde en çok 3,5 cm, Yıldızlar 1\'de 5 cm olur. Salsada minik ve çocuklarda yüzde taş ve sim yasaktır. Kıyafetini yarışmadan önce antrenörüne göster.', 'tdsf.org.tr', '2026-12-29'],
