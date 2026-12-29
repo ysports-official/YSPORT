@@ -1,4 +1,5 @@
 import { auth } from '../../services/FirebaseConfig';
+import { olcumeGit } from '../../services/sporcuDali';
 import { renk } from '../../theme';
 import { sporcuYasi } from '../../services/yasKurallari';
 import Ikon from '../../theme/Ikon';
@@ -225,7 +226,7 @@ export default function SporcuDashboardScreen({ navigation }) {
           ) : (
             <Text style={s.emptyText}>Henüz ölçümün yok. İlk ölçümünü gir, gelişim çizgin burada başlasın.</Text>
           )}
-          <TouchableOpacity style={[s.solidBtn, { marginTop: 16 }]} onPress={() => navigation.navigate('Sports')}>
+          <TouchableOpacity style={[s.solidBtn, { marginTop: 16 }]} onPress={() => olcumeGit(navigation, uid)}>
             <Text style={s.solidBtnText}>Ölçüm gir</Text>
           </TouchableOpacity>
         </View>

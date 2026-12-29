@@ -705,7 +705,8 @@ service cloud.firestore {
                     && request.resource.data.cevap is string && request.resource.data.cevap.size() > 0
                     && request.resource.data.cevap.size() <= 2000 && request.resource.data.cevaplandi == true
                     && request.resource.data.cevapTarihi == request.time;
-      allow delete: if false;
+      // Hesabını silen kişi sorularını da siler (KVKK m.7).
+      allow delete: if isAuth() && resource.data.uid == request.auth.uid;
     }
 
     // Cevap ajanına yöneticinin öğrettikleri. Bütün üyeler okur: kişisel veri yazılmaz (cevapAjani.js → ogretimDenetle).

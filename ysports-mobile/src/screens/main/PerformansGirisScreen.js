@@ -10,7 +10,7 @@ import { renk } from '../../theme';
 import Ikon from '../../theme/Ikon';
 import { sporIkonu } from '../../theme/sporIkonu';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
-import { db } from '../../services/FirebaseConfig';
+import { auth, db } from '../../services/FirebaseConfig';
 import { sporBul, formAlanlari, AILE_ACIKLAMA } from '../../data/sportsCatalog';
 import { collection as coll, getDocs, doc as fdoc, getDoc } from 'firebase/firestore';
 
@@ -31,7 +31,7 @@ const GUVEN_ETIKET = {
 };
 
 export default function PerformansGirisScreen({ navigation, route }) {
-  const uid    = route?.params?.uid || '';
+  const uid    = route?.params?.uid || auth.currentUser?.uid || '';
   const sporId = route?.params?.sporId;
   const spor   = sporBul(sporId);
   const gruplar = formAlanlari(sporId);
@@ -62,6 +62,10 @@ export default function PerformansGirisScreen({ navigation, route }) {
           const n = Number(raw.replace(',', '.'));
           if (!Number.isFinite(n) || n < 0) {
             Alert.alert('Geçersiz değer', `"${a.label}" sayı olmalı (girilen: ${raw})`);
+            return;
+          }
+          if (['adet', 'sıra'].includes(a.birim) && !Number.isInteger(n)) {
+            Alert.alert('Geçersiz değer', `"${a.label}" tam sayı olmalı (girilen: ${raw})`);
             return;
           }
           kayit[a.key] = n;

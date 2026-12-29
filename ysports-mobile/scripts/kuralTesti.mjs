@@ -555,6 +555,8 @@ for (const u of ['z', 'kA', 'tS']) {
 }
 
 await dene('yönetici soruyu silemez', false, () => deleteDoc(D('ad', 'destekSorulari/q1')));
+await dene('başkası soruyu silemez', false, () => deleteDoc(D('n1', 'destekSorulari/q1')));
+await dene('üye kendi sorusunu siler (hesap silme)', true, () => deleteDoc(D('z', 'destekSorulari/q1')));
 await dene('tanımsız koleksiyon kapalı', false, () => setDoc(D('z', 'baska/x'), { x: 1 }));
 // ─── HUKUK KAPISI ve DİJİTAL İMZA (28 Ara 2026) ───
 {
