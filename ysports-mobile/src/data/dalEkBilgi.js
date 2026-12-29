@@ -25,6 +25,46 @@ const ATLETIZM = [
     'Evet. 35 yaşını dolduran, vizeli lisansla master yarışlarına katılabilir. Engel ve alet ölçüleri genel kategoriden farklı olabilir. Her yarış master sporculara açık değildir; yarışmanın statüsüne bak.', GT, G2],
 ];
 export const DAL_EK = Object.freeze({
+  // Olta Balıkçılığı — YSPORTS_EGITIM/FEDERASYONLAR/17_SUALTI.md
+  47: [
+    ['ob_guvenlik', 'Oltaya giderken neye dikkat etmeliyim?', /\b(dikkat\w*|guvenli\w*|tek basi\w*|yalniz\w*|can yele\w*|suya (dus|gir)\w*|firtina\w*|dalga\w*|kayalik\w*|tekne\w*)\b/,
+      'Kıyıya, kayalığa ya da göle yalnız gitme; yanında bir yetişkin olsun. Teknede ve kaygan kıyıda can yeleği giy. Dalgalı havada ve fırtınada gitme. Takılan olta ya da balık için suya girme. Biri suya düşerse arkasından atlama; yetişkin çağır, 112 aransın.', 'tarimorman.gov.tr', '2026-12-29'],
+    ['ob_federasyon', 'Hangi federasyona bağlı, lisans var mı?', LISANS,
+      'Olta, Sualtı Sporları Federasyonunda yok; orada yalnız zıpkınla avcılık var. Haberlerde Amatör ve Sportif Olta Balıkçılığı Federasyonu adı geçiyor, ama Bakanlığa bağlı olduğunu doğrulayamadım. Olta için resmî sporcu lisansı ya da vize kuralı da bulamadım. Yarışmaya katılmak için düzenleyen derneğe sor.', 'tarimorman.gov.tr', '2026-12-29'],
+    ['ob_transfer', 'Kulüp değiştirme kuralı var mı?', TRANSFER,
+      'Olta balıkçılığı için resmî bir transfer kuralı bulamadım. Üye olduğun derneğe ve katılmak istediğin yarışmayı düzenleyene sor.', 'tarimorman.gov.tr', '2026-12-29'],
+    ['ob_belge', 'Balık tutmak için belge gerekir mi?', /\b(belge\w*|izin (gerek|lazim|al)\w*|ruhsat\w*)\b/,
+      'Olta için Amatör Balıkçı Belgesi zorunlu değil. İstersen Tarım ve Orman il ya da ilçe müdürlüğünden alınır, beş yıl geçerlidir; 15 yaşını doldurduysan velinin yazılı onayıyla verilebilir. Belgen olmasa da av kurallarına uyarsın. Kural değişebilir, müdürlüğe sor.', 'tarimorman.gov.tr', '2026-12-29'],
+    ['ob_yasak', 'Balık yasağını ve boy sınırını kim koyar?', /\b(yasa[kg]\w*|boy sinir\w*|kac santim\w*|kucuk balik\w*|limit\w*|gunluk\w*|hangi balik\w*)\b/,
+      'Tarım ve Orman Bakanlığı koyar. Küçük balığı ve günlük sınırı aşanı suya bırakırsın. Bazı türler hep, bazıları belli aylarda yasaktır. Liste Eylül 2026 ayında değişti; ava çıkmadan Bakanlığın güncel çizelgesine bak ya da ilçe tarım müdürlüğüne sor.', 'tarimorman.gov.tr', '2026-12-29'],
+    ['ob_takim', 'Kaç olta ve iğne kullanabilirim?', /\b(kac (olta|igne|kamis)\w*|igne\w*|capari\w*|olta takim\w*|malzeme\w*)\b/,
+      'Denizde en çok 4 olta takımı, her birinde 6 iğne; çapari bir tane, en çok 15 iğneli. Göl ve ırmakta en çok 4 olta, her birinde 3 iğne; alabalıkta 2 olta, 2 iğne. Işıkla av yasaktır. Tuttuğun balığı satamazsın. Yarışmada yarışmanın talimatına bak.', 'tarimorman.gov.tr', '2026-12-29'],
+    ['ob_itiraz', 'Nasıl itiraz edilir?', ITIRAZ,
+      'Olta için tek bir Türkiye kuralı bulamadım; itiraz yolunu yarışmayı düzenleyen belirler. Yarışmadan önce talimatını oku. Sorun olursa takım sorumlunla hemen hakeme git.', 'tarimorman.gov.tr', '2026-12-29'],
+    ['ob_takvim', '2027 yarışmaları ne zaman?', TAKVIM,
+      'Olta için resmî bir 2027 takvimi bulamadım; Sualtı Sporları Federasyonunun takviminde de yok. Yarışmaları dernekler ve belediyeler düzenleyebiliyor. Katılmadan önce Bakanlık izni olup olmadığını ve yarışmanın talimatını sor.', 'tarimorman.gov.tr', '2026-12-29'],
+  ],
+  // Dalış — YSPORTS_EGITIM/FEDERASYONLAR/17_SUALTI.md
+  29: [
+    ['dl_nefes', 'Tek başıma dalabilir, nefes tutma çalışabilir miyim?', /\b(nefes\w*|tek basi\w*|yalniz (basima|dal|calis)\w*|kuvet\w*|evde (dal|calis)\w*|egitmensiz\w*|gozetimsiz\w*)\b/,
+      'Hayır. Havuzda, küvette ya da denizde tek başına veya gözetimsiz nefes tutma; arkadaşınla yarış da yapma. Bayılıp boğulabilirsin. Kural açık: yalnız dalınmaz, her dalıcının eşi olur. Eğitmen olmadan suya girme. Bu çalışmayı yalnız antrenörün, yanında durarak yaptırır.', 'tssf.gov.tr', '2026-12-29'],
+    ['dl_kotu', 'Daldıktan sonra kötü hissediyorum, ne yapayım?', /\b(kotu (hisse|oldu|yim)\w*|kendimi kotu\w*|vurgun\w*|(dal|dalis)\w* sonra(si)?|usudum\w*|uyusu\w*|panik\w*)\b/,
+      'Hemen eğitmenine ya da yanındaki yetişkine söyle, 112 aransın. Belirti saatler sonra evde başlasa da aynısını yap ve daldığını söyle. Bekleme, yalnız kalma, tekrar suya girme. Dalarken kötü hissedersen dalışı hemen bırak, eğitmenine işaret ver.', 'tssf.gov.tr', '2026-12-29'],
+    ['dl_belge', 'Dalış belgesi nasıl alırım, basamaklar ne?', /^(?!.*\b(lisans|kac metre|derin)).*\b(brove\w*|(dalis|dalgic)\w* belge\w*|belge\w* (nasil |basamak|al)\w*|sertifika\w*|(bir|iki|uc|1|2|3) yildiz\w*|genc dalici\w*|tuple\w*|tuplu\w*)\b/,
+      'Federasyondan yetkili bir dalış merkezinde ders ve su eğitimi alırsın. Sıra: bir yıldız, iki yıldız (en az 20 onaylı dalış daha), üç yıldız (en az 50 dalış ve uzmanlıklar). Dalışlarını deftere yazdır. 18 yaşından küçüksen velin onay verir. Eğitmen olmadan suya girme.', 'tssf.gov.tr', '2026-12-29'],
+    ['dl_derinlik', 'Belgemle kaç metreye inebilirim?', /\b(kac metre\w*|derin\w*|ne kadar in\w*)\b/,
+      'Bunlar hedef değil, aşılmaz sınırdır: tanıtım dalışı 5, genç dalıcı 7, bir yıldız 18, 18 yaşından küçük iki yıldız 24 metre. Yanında eğitmen ya da kuralın istediği üst belgeli dalıcı olmalı. Genç dalıcı ve bir yıldız gece dalamaz. Eğitmenin daha düşük sınır koyarsa ona uy.', 'tssf.gov.tr', '2026-12-29'],
+    ['dl_serbest', 'Serbest dalış dalları neler?', /\b(serbest dal\w*|statik\w*|dinamik\w*|sabit agirlik\w*|paletli\w*|apnea\w*)\b/,
+      'Statik: suda hareketsiz nefes tutma süresi. Dinamik: havuzda yatay mesafe; paletli, çift paletli, paletsiz. Hız: 50 metrelik tekrarlar. Sabit ağırlık: denizde ip boyunca iniş ve çıkış. Hepsi yalnız antrenör, eş ve güvenlik ekibiyle yapılır; tek başına ve gözetimsiz deneme.', 'tssf.gov.tr', '2026-12-29'],
+    ['dl_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      '9 yaşını dolduran, il ya da ilçe spor müdürlüğüne başvurur; fotoğraf, veli izni ve yüzme bildiğine dair beyan verir. Vize her sezon yenilenir; sezon 1 Ekim-30 Eylül arasıdır. Sporcu lisansı dalış belgesi değildir; tüplü dalış için ayrıca eğitim alıp belge almak gerekir.', 'tssf.gov.tr', '2026-12-29'],
+    ['dl_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
+      'Kulüp sezonda bir kez, eski kulübün izniyle değişir. O sezon eski kulübünle resmî yarışa çıktıysan aynı sezon geçemezsin. İzin yoksa genelde iki yıl beklenir. Özel durumların için il spor müdürlüğüne sor.', 'tssf.gov.tr', '2026-12-29'],
+    ['dl_itiraz', 'Nasıl itiraz edilir?', ITIRAZ,
+      'İtirazı kulüp yetkilin ya da antrenörün yapar: 15 dakika içinde sözlü, 1 saat içinde yazılı. Hemen antrenörüne söyle. Bu süreler serbest dalış kuralındandır; başka dallarda yarışmanın talimatına bak.', 'tssf.gov.tr', '2026-12-29'],
+    ['dl_takvim', '2027 yarışmaları ne zaman?', TAKVIM,
+      'Serbest dalış havuz şampiyonası 2027 nisan ayında, deniz şampiyonası ağustos ayında Kaş\'tadır; denizde yalnız büyükler ve masterlar yarışır. İkisi de milli takım seçmesidir. Kesin günler henüz açıklanmadı. Federasyonun takvimine bak.', 'tssf.gov.tr', '2026-12-29'],
+  ],
   // Su Topu — YSPORTS_EGITIM/FEDERASYONLAR/18_SUTOPU.md
   11: [
     ['st_lisans', 'Lisans ve vize için ne gerekir?', LISANS,

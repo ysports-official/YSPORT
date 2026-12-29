@@ -842,6 +842,36 @@ for (const [soru, bek] of [
   ['milli takıma nasıl girerim', 'secme'],
   ['arkadaşım bayıldı', 'saglik'],
 ]) { const c = dalCevapla(11, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `11 ${soru}`); }
+// Dalış — YSPORTS_EGITIM/FEDERASYONLAR/17_SUALTI.md
+for (const [soru, bek] of [
+  ['evde nefes tutma çalışabilir miyim', 'dl_nefes'],
+  ['tek başıma dalabilir miyim', 'dl_nefes'],
+  ['daldıktan sonra kendimi kötü hissediyorum', 'dl_kotu'],
+  ['bröve nasıl alınır', 'dl_belge'],
+  ['kaç metreye dalabilirim', 'dl_derinlik'],
+  ['serbest dalış nedir', 'dl_serbest'],
+  ['lisans için hangi belgeler gerekir', 'dl_lisans'],
+  ['kulüp değiştirmek istiyorum', 'dl_transfer'],
+  ['karara itiraz etmek istiyorum', 'dl_itiraz'],
+  ['türkiye şampiyonası ne zaman', 'dl_takvim'],
+  ['hangi yaş grubundayım', 'yas'],
+  ['milli takıma nasıl girerim', 'secme'],
+  ['suda bayıldım', 'saglik'],
+]) { const c = dalCevapla(29, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `29 ${soru}`); }
+// Olta Balıkçılığı — YSPORTS_EGITIM/FEDERASYONLAR/17_SUALTI.md
+for (const [soru, bek] of [
+  ['oltaya giderken neye dikkat etmeliyim', 'ob_guvenlik'],
+  ['tek başıma göle gidebilir miyim', 'ob_guvenlik'],
+  ['lisans almam gerekir mi', 'ob_federasyon'],
+  ['balık tutmak için belge gerekir mi', 'ob_belge'],
+  ['balık yasağı ne zaman', 'ob_yasak'],
+  ['kaç iğne kullanabilirim', 'ob_takim'],
+  ['karara itiraz etmek istiyorum', 'ob_itiraz'],
+  ['yarışmalar ne zaman', 'ob_takvim'],
+  ['milli takıma nasıl girerim', 'secme'],
+  ['puanlar nasıl veriliyor', 'sira'],
+  ['kaç yaşında katılırım', 'yas'],
+]) { const c = dalCevapla(47, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `47 ${soru}`); }
 // Atıcılık
 for (const [soru, bek] of [
   ['silah almak istiyorum', 'ac_silah'], ['tüfek nereden satın alınır', 'ac_silah'], ['mermi fiyatları', 'ac_silah'], ['tabancayı nasıl taşırım', 'ac_silah'], ['ruhsat gerekir mi', 'ac_silah'], ['poligonda nelere dikkat etmeliyim', 'ac_emniyet'], ['emniyet kuralları', 'ac_emniyet'],

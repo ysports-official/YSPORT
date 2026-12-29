@@ -438,3 +438,5 @@ kukkiwon
 poomsae
 pum
 mevkiye
+masterlar
+paletsiz
