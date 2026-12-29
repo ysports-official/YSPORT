@@ -76,7 +76,7 @@ const NIYET = [
 /** [{ id, soru, puan, sira }] — en benzeyen önce. puan ≥ ESIK ise konu soruyu karşılıyor sayılır. */
 export function ara(konular, soru, dalAdi = '') {
   // Dalın kendi adı her konuda geçer, ayırt etmez.
-  const ad = sade(dalAdi).split(' ').filter((w) => w.length > 2).map((w) => w.replace(/k$/, '')), s0 = sade(soru), h = ham(soru).filter((w) => !ad.some((a) => w.startsWith(a)));
+  const ad = sade(dalAdi).split(' ').filter((w) => w.length > 2).map((w) => w.replace(/k$|(?<=paten)i$/, '')), s0 = sade(soru), h = ham(soru).filter((w) => !ad.some((a) => w.startsWith(a)));
   const q = [...new Set(h.map(kok))], fiil = new Set(h.filter((w) => FIIL.test(w)).map(kok)), { l, deger, enCok } = dizin(konular);
   const hep = (k) => h.every((w) => k.test(w));
   const ozel = /\bilk (ay|hafta|gun|ders)/.test(s0) && hep(/^(ilk|ay\w*|hafta\w*|gun\w*|ders\w*|ogren\w*|yap\w*)$/) ? '_baslangic' : /\bders/.test(s0) && hep(/^(ders\w*|gec\w*|isle\w*)$/) ? '_antrenman' : '';

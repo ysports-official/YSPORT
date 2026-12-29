@@ -36,6 +36,12 @@
 | 13 Masa Tenisi | 18 | ilk deneme 40 / 5 / 9, sonra 49 / 1 / 4 (54 soru) | 0 |
 | 12 Badminton | 17 | ilk deneme 43 / 7 / 1, sonra 46 / 4 / 1 (51 soru) | 0 |
 | 18 Eskrim | 16 | ilk deneme 38 / 7 / 3, sonra 44 / 1 / 3 (48 soru) | 0 |
+| 8 Bisiklet | 16 | ilk deneme 44 / 3 / 1, sonra 44 / 3 / 1 (48 soru) | 0 |
+| 11 Su Topu | 15 | ilk deneme 41 / 3 / 1, sonra 41 / 3 / 1 (45 soru) | 0 |
+| 22 Kayak | 16 | ilk deneme 44 / 2 / 2, sonra 46 / 1 / 1 (48 soru) | 0 |
+| 23 Snowboard | 15 | ilk deneme 41 / 3 / 1, sonra 44 / 0 / 1 (45 soru) | 0 |
+| 25 Buz Pateni (Sürat) | 14 | ilk deneme 33 / 7 / 2, sonra 40 / 1 / 1 (42 soru) | 0 |
+| 76 Buz Pateni (Artistik) | 16 | ilk deneme 43 / 4 / 1, sonra 47 / 0 / 1 (48 soru) | 0 |
 
 Pilot maliyeti (30.12.2026): 18 dakika, 5 saatlik %7 → %20, haftalık %56 → %58; arama motorunun yazılması dahil. Metin dosyası 21 KB.
 Bilinen sınır: süzgeçler ve eski kurallar önce geldiği için "saenchai şampiyonlukları" tahmin, "eldivenli dövüş ne zaman çıktı" malzeme cevabı alır.
