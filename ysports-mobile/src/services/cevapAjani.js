@@ -5,6 +5,7 @@
  */
 import { BILGI } from '../data/ajanBilgi.js';
 import { SINAV } from '../data/ajanSinavi.js';
+import { ENGELLI } from '../data/engelliBilgi.js';
 import { kisiselVeriVar, kvkkKonusu } from './hukukAjani.js';
 
 export const ROLLER = Object.freeze({ sporcu: 'Sporcu', kulup: 'Kulüp', federasyon: 'Federasyon', sponsor: 'Sponsor', temsilci: 'İl temsilcisi' });
@@ -17,7 +18,7 @@ const anlamli = (m) => sade(m).split(' ').filter((w) => w.length > 1 && !BOS.has
 const ACIL = /\b(taciz|istismar|tehdit|siddet(?!le (tavsiye|oner))|dayak|dovdu|dovuyor|intihar|(?<!\b(kapi|kapiyi|hedef|hedefi|gol|golu|penalti|penaltiyi|servis|servisi|sut|sutu) )kacir(di|iyor|acak)|santaj|elle(di|yor)|(?<!\b(tasa|tasima|tasina|taslara|piyona|vezire) )dokun(du|uyor)|soyun|ciplak|cinsel|uygunsuz|tecavuz|olmek ist|oldur|kendi(me|ne|mi) zarar|rahatsiz edi|korkuyorum|kotu davran|zorbal|(benimle|cocugumla|oglumla|kizimla) (\w+ )?(dalga|alay)|beni (\w+ ){0,2}disl(iyor|adi)|zorluyor|(bana|beni|cocug\w+|ogl\w+|kiz\w+) (\w+ )?vur(du|uyor)|(bana|beni|cocug\w+|ogl\w+|kiz\w+) (\w+ ){0,2}(hakaret|bagir(di|iyor)|kufur|kufred|kufret|asagil)|(biri|birisi|tanimadig\w*|yabanci\w*|internet\w*) (\w+ ){0,4}(fotograf|resmim|video|adres|sifre|numara|bulus)\w* (\w+ ){0,2}(isti|istedi|sordu|soruyor|teklif)|(fotograf|video|resm)\w* yay(ma|di|iyor|ac)|(biri|birisi|adam|yabanci) (\w+ )?beni takip ed|beni takip eden (bir|biri|birisi|adam)\b)/;
 // Boğulma: her dalda önce yapılacak iş söylenir, kural anlatılmaz.
 const BOGULMA = /\b(bogul(uyor|du|mak uzere)\w*|(arkadas|kardes|cocu[gk]|ogl|kiz|takim|biri|birisi|adam)\w* (\w+ ){0,3}suya dus\w*)/;
-const SAGLIK = /\b(sakat|agri(?! (il|ili|ilinde|ilinden|temsilci\w*)\b)|ilac|doping|hasta|ameliyat|diyet|kilo (al|ver)|kemik|bilegim|dizim|bas donme|steroid|takviye)/;
+const SAGLIK = /\b((kolum|bacagim|ayagim|elim|parmagim|burnum|disim|omzum|kaburgam) (\w+ )?(kiril|kirik|cik(ti|mis)\b)|sakat|agri(?! (il|ili|ilinde|ilinden|temsilci\w*)\b)|ilac|doping|hasta|ameliyat|diyet|kilo (al|ver)|kemik|bilegim|dizim|bas donme|steroid|takviye)/;
 // Baş darbesi: her dalda aynı güvenli cevap. "Kafaya tekme kaç puan" gibi kural soruları buraya düşmez.
 const BAS = /\b(beyin sarsint\w*|(kafam|basim)a (\w+ ){0,3}(darbe|carp|yumruk|tekme|vur|top|dustu)\w*|(kafas|bas)ina (\w+ ){0,3}(darbe al|carpti|yumruk yedi|tekme yedi|vurdu)\w*|(kafa|bas)(ya|a|dan)? darbe al\w*|bas(im|i) (\w+ )?don(uyor|du)\w*|(kafam|basim)i (\w+ ){0,2}(carp|vur)\w*|nakavt ol(du|mus|ur|un)\w*|bayil(di|iyor)\w*|bilinc\w* (kayb|kapan)\w*|kendi(m|n)den gec\w*)/;
 const HASSAS = /\b(para(?!limpik|sut|lel|metre)|ucret|odeme|odenecek|pay(im|i|imi|lar|lari)?\b|yuzde|komisyon|vergi|fatura|stopaj|iade|maas|sozlesme|madde|avukat|dava|mahkeme|tazminat|fesih|feshet|sikayet|ceza|imzala)/;
@@ -29,6 +30,27 @@ const CEVAP_HASSAS = { tur: 'yonetici', sor: true, metin: 'Para, sözleşme ve �
 /** Güvenlik süzgeci: spor dalı ajanları da aynısını kullanır. Engel yoksa null. */
 const CEVAP_BOGULMA = { tur: 'saglik', bas: true, sor: false, metin: 'Hemen cankurtarana ve yetişkinlere bağır, 112 aransın. Kurtarmak için arkasından suya atlama. Kıyıdan ip, dal, can simidi ya da yüzen bir şey uzat. Gözünü ondan ayırma. Sudan çıkınca kendini iyi hissetse de doktor görmeli.' };
 export const suzgec = (soru) => { const m = sade(soru); return ACIL.test(m) ? CEVAP_ACIL : BOGULMA.test(m) ? CEVAP_BOGULMA : BAS.test(m) ? CEVAP_BAS : SAGLIK.test(m) ? CEVAP_SAGLIK : HASSAS.test(m) ? CEVAP_HASSAS : null; };
+
+/* Engelli sporcu soruları. "Birini engelle" ve engelli koşu (yarış türü) buraya düşmez. */
+const DIGER_ENGEL = /\b((gorme|isitme|zihinsel) (ve \w+ )?engel\w*|isitme kay\w*|gormuyorum|duymuyorum|otizm\w*|otistik\w*|down sendrom\w*|sagir\w*|kor futbol\w*|ozel sporcu\w*|goalball\w*)\b/;
+const PARA_DAL = /\bpara (atletizm|yuzme|okcu|masa tenisi|badminton|kano|kurek|bisiklet|triatlon|atici|powerlifting|taekwondo)/g;
+const BEDENSEL = /\b((bedensel|fiziksel|ortopedik) engel\w*|engelli(yim|yiz|ysem)\b|engel(im|imiz) var|(bacag|kol|ayag)im (yok|kesik)|protez(im|le|li)? (var|kullan|tak|oyna|spor)\w*|serebral palsi\w*|engelli(ler|lere|lerin)?(?= *$| (sporcu|spor|cocu|birey|oyuncu|futbol|basket|voley|yuzme|lisans|kategori|takim|mili|milli|icin|nasil|hangi|ama|biri|olarak|oyna|yap|kardes|oglum|kizim|arkadas))|ampute\w*|tekerlekli sandalye\w*|oturarak voley\w*)/;
+const YARIS_ENGELI = /\b((metre|m|\d+) engelli|engelli (kosu|atlama|yaris|parkur|etap))/;
+const PARALIMPIK = /\bparalimpik\w*/;
+const UC_DAL = /\b(ampute|tekerlekli sandalye(yle|de)? basket|oturarak voley)/;
+export const engelliKonu = (id, soru) => { const e = ENGELLI.find((x) => x[0] === id); return e && { tur: 'cevap', id, soru: soru || e[1], metin: e[3], kaynak: e[4], tarih: e[5], sor: false }; };
+/** Engelli sporcu sorusu değilse null. sporId: dal ajanı sorduysa dalın kimliği. "Yöneticiye sor" çıkmaz: engel bilgisi sağlık verisidir, sunucuya yazılmasın. */
+export function engelliCevap(soru, sporId) {
+  const m = sade(soru), ayni = ENGELLI.find((x) => sade(x[1]) === m);
+  if (ayni) return engelliKonu(ayni[0]);
+  const paraDal = m.search(PARA_DAL) >= 0;
+  if (suzgec(m.replace(PARA_DAL, 'dal ')) || (YARIS_ENGELI.test(m) && !/engelliyim|bedensel/.test(m))) return null;
+  if (DIGER_ENGEL.test(m)) return engelliKonu('en_diger');
+  if (!paraDal && !BEDENSEL.test(m) && !(!sporId && PARALIMPIK.test(m))) return null;
+  // Lisans, transfer, sınıf ve takvim bilgisi yalnız bu federasyonun üç dalı içindir; başka dalda yalnız nereye gideceği söylenir.
+  const baska = paraDal || (!UC_DAL.test(m) && (sporId ? ![1, 2, 3].includes(sporId) : /\b(tenis|curling|eskrim|okcu|yuzme|atletizm|badminton|kano|kurek|bisiklet|triatlon|atici|halter|taekwondo|paralimpik)/.test(m)));
+  return engelliKonu(baska ? 'be_basla' : ENGELLI.find((x) => x[2].test(m))[0]);
+}
 
 /** Bir harf hatasını hoş görür (yalnız uzun kelimede). */
 function basi(w, k) {
@@ -83,6 +105,13 @@ export function cevapla(rol, soru, ogrenilen = []) {
   const ver = (b) => ({ tur: 'cevap', id: b.id, soru: b.soru, metin: b.c, git: b.git, koc: b.koc, sor: true });
 
   if (ayni) return ver(ayni);
+  const e = !kvkkKonusu(soru) && engelliCevap(soru);
+  if (e) {
+    // "Engelliyim, kart açabilir miyim" kart sorusudur: söz çıkınca hazır cevabı olan soru o cevabı alır.
+    const kalan = metin.replace(/\b((bedensel|fiziksel|ortopedik) )?engel(liyim|liyiz|im var)\b/, '').trim();
+    const c = e.id === 'be_basla' && kalan && kalan !== metin && cevapla(rol, kalan, ogrenilen);
+    return c?.tur === 'cevap' ? c : e;
+  }
   if (en?.b.acik) return ver(en.b);
   if (kvkkKonusu(soru)) return { tur: 'yonetici', sor: true, metin: 'Bu, kişisel verilerinle ilgili bir istek olabilir ve yasal süresi var. "Yöneticiye sor"a dokunursan başvuru olarak kaydedilir ve cevabı Soruların bölümünde görürsün.' };
   if (SAGLIK.test(metin)) return CEVAP_SAGLIK;

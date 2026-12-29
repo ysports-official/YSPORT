@@ -459,3 +459,6 @@ techno
 iqfoil
 yarışım
 neopren
+ampute
+ortez
+sınıflandırmacılar

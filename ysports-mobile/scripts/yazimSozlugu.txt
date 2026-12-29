@@ -157,6 +157,7 @@ ailenden
 ailene
 ailenin
 ailenle
+ailesi
 ailesiyle
 ait
 aittir
@@ -395,6 +396,7 @@ antrenör
 antrenörden
 antrenörle
 antrenörler
+antrenörleri
 antrenörsüz
 antrenörü
 antrenörüm
@@ -646,6 +648,7 @@ ayak
 ayakkabı
 ayakkabısı
 ayakkabısına
+ayakkabısız
 ayakla
 ayaklar
 ayakların
@@ -693,6 +696,7 @@ ayrıca
 ayrıcalık
 ayrıdır
 ayrıl
+ayrılabilirsin
 ayrılan
 ayrılır
 ayrılırsan
@@ -701,6 +705,7 @@ ayrılıştan
 ayrılma
 ayrılmadan
 ayrılmak
+ayrılmama
 ayrılmaz
 ayrım
 ayrımcılık
@@ -836,6 +841,7 @@ basarsan
 basic
 basit
 basketbol
+basketbolda
 basketbolla
 basma
 basmadan
@@ -877,6 +883,7 @@ başkasının
 başkasıyla
 başla
 başladı
+başladığı
 başladığında
 başladıktan
 başlama
@@ -972,11 +979,13 @@ bedellidir
 beden
 bedende
 bedenle
+bedensel
 beğen
 beğendiğini
 beğenilirsen
 beğenilmeyen
 bekle
+bekledikten
 bekleme
 beklemeden
 beklemek
@@ -1016,6 +1025,7 @@ belgelerinden
 belgelerini
 belgelerle
 belgelersen
+belgeleyerek
 belgeli
 belgemle
 belgen
@@ -1930,6 +1940,7 @@ değerlendirme
 değerlendirmek
 değerlendirmesi
 değerlendirmesine
+değerlendirmeyi
 değerler
 değerleri
 değerli
@@ -1994,6 +2005,7 @@ değmeden
 değmek
 değmesi
 değmez
+değneği
 değnekle
 deklarasyon
 deklare
@@ -2095,6 +2107,7 @@ devredilen
 devredilmez
 devredir
 devreler
+devresi
 devreye
 devri
 devrilirse
@@ -2408,6 +2421,7 @@ durumları
 durumların
 durumu
 durumum
+durumun
 durumuna
 durumunu
 durunca
@@ -2746,6 +2760,8 @@ engelleyebilirsin
 engelleyemezsin
 engelleyerek
 engelli
+engelliler
+engelliyim
 enseye
 entegrasyonu
 epe
@@ -2965,9 +2981,11 @@ federasyonla
 federasyonlar
 federasyonları
 federasyonların
+federasyonlarındadır
 federasyonlarla
 federasyonu
 federasyonu'na
+federasyonu'nda
 federasyonu'nun
 federasyonudur
 federasyonun
@@ -3019,6 +3037,7 @@ finale
 finali
 finalinde
 finalinden
+finaller
 finallerinin
 finansal
 firma
@@ -3077,7 +3096,9 @@ fsek
 full
 futbol
 futbolcu
+futbolcular
 futbolda
+futbolun
 futbolunda
 g
 galeri
@@ -3162,6 +3183,7 @@ geldiğinden
 geldiğini
 geldin
 geldiyse
+geldiysen
 gelebileceğini
 geleceğin
 geleceğini
@@ -3352,6 +3374,7 @@ girsin
 git
 gitme
 gitmeden
+gitmeliyim
 gitmemek
 gitmez
 gitmezsen
@@ -3864,6 +3887,7 @@ hazırlarım
 hazırlık
 haziran
 haziran'da
+hazirana
 haziranda
 hedef
 hedefe
@@ -4376,6 +4400,7 @@ işinde
 işine
 işini
 işinize
+işitme
 işle
 işlem
 işlemde
@@ -4466,6 +4491,7 @@ izlediysen
 izleme
 izlemediklerini
 izlemek
+izlenerek
 izlenimi
 izlenir
 izlenmez
@@ -4593,6 +4619,7 @@ kaleci
 kalecidir
 kalecilerin
 kaleciye
+kaleciyle
 kalem
 kalemi
 kalemleri
@@ -4646,11 +4673,13 @@ kampı
 kampına
 kamplara
 kamptaki
+kamptan
 kamu
 kamuflaj
 kamusal
 kamuya
 kanada
+kanadiyenle
 kanalında
 kanalından
 kanat
@@ -4840,6 +4869,7 @@ kategorine
 kategorini
 kategorinin
 kategorisi
+kategorisinde
 kategorisindedir
 kategorisine
 kategorisinin
@@ -4874,6 +4904,7 @@ katılman
 katılmayan
 katılmayı
 katılmaz
+katılmıyorsa
 katkı
 katkılar
 katkısı
@@ -5198,6 +5229,7 @@ kollar
 kolların
 kollu
 kolsuz
+koltuk
 kolu
 kolumu
 kolun
@@ -5209,6 +5241,7 @@ kombinasyonu
 kombine
 kombinesinde
 komisyon
+komisyonu
 komite
 komitesine
 komiteye
@@ -5423,6 +5456,7 @@ kulübüme
 kulübümü
 kulübümüzün
 kulübün
+kulübünde
 kulübünden
 kulübüne
 kulübünle
@@ -5595,6 +5629,7 @@ libero
 lider
 lideri
 lig
+lig'de
 ligde
 ligdeki
 ligdir
@@ -5634,6 +5669,7 @@ lisanslı
 lisanslılar
 lisanssız
 lisansta
+lise
 liste
 listede
 listedekiler
@@ -5748,6 +5784,8 @@ mavi
 mayıs
 mayıs'ta
 mayıs'tadır
+mayısa
+mayısta
 mayo
 mayodan
 mayonun
@@ -6257,6 +6295,7 @@ onaysız
 ondan
 onlara
 onları
+onların
 onlarla
 onluk
 ons
@@ -6280,6 +6319,7 @@ oranları
 oranlarla
 oranlı
 orantılı
+oraya
 ordu
 organizasyon
 organizasyonda
@@ -6322,6 +6362,7 @@ oturuş
 oturuşta
 oynadı
 oynadığım
+oynadığın
 oynadıysan
 oynama
 oynamadıysan
@@ -6331,6 +6372,7 @@ oynaman
 oynaması
 oynamaz
 oynamış
+oynanabilir
 oynanabiliyordu
 oynanamaz
 oynanan
@@ -6338,6 +6380,7 @@ oynanır
 oynanırken
 oynanmaz
 oynar
+oynarım
 oynarken
 oynarsın
 oynat
@@ -6411,6 +6454,7 @@ oyununda
 öğrenilmedi
 öğrenilmiş
 öğrenme
+öğrenmedim
 öğrenmek
 öğret
 öğretilemez
@@ -6774,6 +6818,7 @@ programını
 programının
 propaganda
 protesto
+protez
 protokol
 protokolle
 protokolü
@@ -7026,6 +7071,7 @@ sanayi
 sancak
 sanda
 sandalye
+sandalyesi
 sanıyor
 saniye
 saniyede
@@ -7151,10 +7197,12 @@ seçenekleri
 seçer
 seçersin
 seçildi
+seçileceğin
 seçilecek
 seçilemiyor
 seçilen
 seçilir
+seçilirim
 seçilme
 seçilmeden
 seçilmedi
@@ -7310,7 +7358,9 @@ sınıfa
 sınıfı
 sınıfına
 sınıfında
+sınıfını
 sınıflandırıp
+sınıflandırma
 sınıflandırması
 sınıfları
 sınıfların
@@ -7591,6 +7641,7 @@ söylenmemiş
 söylenmez
 söyler
 söylersin
+söyleyemem
 söyleyin
 söylüyor
 söylüyoruz
@@ -7671,6 +7722,7 @@ sporcuya
 sporcuyla
 sporcuysan
 sporcuyu
+sporcuyum
 sporda
 sporla
 sporlar
@@ -7736,6 +7788,7 @@ süre
 sürebilir
 sürece
 sürecini
+süreç
 sürede
 süreden
 süredir
@@ -8094,6 +8147,7 @@ taşıma
 taşımalısın
 taşıman
 taşıması
+taşınan
 taşınma
 taşınması
 taşınmasıyla
@@ -8335,6 +8389,7 @@ topuk
 topuksuz
 topun
 tozkoparan
+tozluk
 törene
 töreni
 törensel
@@ -8345,6 +8400,7 @@ trafiğe
 trafikte
 transfer
 transferin
+transferle
 trapez
 tulum
 tulumu
@@ -8568,6 +8624,7 @@ uygun
 uygundur
 uygunluğu
 uygunluğundan
+uygunluğunu
 uygunsuz
 uyku
 uyluğa
@@ -8637,6 +8694,7 @@ uzunsa
 ümit
 ümitler
 ümitlerde
+üniversite
 ünlü
 üretilen
 üretilir
@@ -8820,6 +8878,7 @@ vermiyor
 vermiyorum
 versin
 vesayet
+vesikalık
 veteriner
 veterinere
 veya
@@ -8904,6 +8963,7 @@ yakalayıp
 yakalı
 yakın
 yakında
+yakındaki
 yakınında
 yakınlarına
 yakınlaştıkça
@@ -9121,6 +9181,7 @@ yarışmadır
 yarışmadıysan
 yarışmak
 yarışmalar
+yarışmalara
 yarışmalarda
 yarışmalardan
 yarışmaları
@@ -9426,6 +9487,7 @@ yıla
 yılbaşından
 yılda
 yıldaki
+yıldan
 yıldır
 yıldırım
 yıldız

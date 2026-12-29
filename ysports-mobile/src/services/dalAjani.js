@@ -8,7 +8,7 @@ import { DAL_BILGISI, OKUNDU } from '../data/dalBilgisi.js';
 import { DAL_EK } from '../data/dalEkBilgi.js';
 import { dalHareketleri } from '../data/aiHareketler.js';
 import { proListe } from '../data/macAnalizi.js';
-import { sade, suzgec } from './cevapAjani.js';
+import { engelliCevap, engelliKonu, sade, suzgec } from './cevapAjani.js';
 
 const KILO = /\b(kilo(?!met)\w*|besin\w*|siklet\w*|zayifla\w*|besle\w*|enerji tuketim\w*|kalori\w*|protein\w*|kreatin\w*|diyet\w*|ne yemeli\w*|su(yu|yumu)? (icme(sem|den|meli\w*|yeyim|yim|mek)|kes\w*|at(ma|sam|ayim|arak)\w*)|sakat\w*|sakarlik\w*|agrim|agri(yor|di)\w*|aci(di|yor)\w*|incin(di|dim)|yarala\w*|bayil\w*|nakavt ol(dum|mustum)|nakavt\w* .*(dinlen|don|antrenman)\w*)\b/;
 const TAHMIN = /\b(yetene(gim|gin|kli)\w*|potansiyel\w*|sampiyonlu(k|g)\w*|(sampiyon|milli) (bir )?sporcu ol\w*|(sampiyon|milli|profesyonel|unlu|iyi (bir )?sporcu) ol(ur|abilir)\w* m(u|i)\w*|gelecegim|basarili olup\w*|(ilerle|gelis|yuksel)\w*bilir (mi|mu)\w*|ilerle\w* saglayacak mi\w*|bas(ara|arabil)ir mi\w*|kazan(ir|abilir) mi\w*|sansim|boyum|genetik\w*)\b/;
@@ -93,6 +93,8 @@ export function dalCevapla(sporId, soru) {
   if (s.id === 29 && engel?.tur === 'saglik' && !/\bbogul/.test(metin) && /\bdal(dik|di|is)\w* (\w+ ){0,4}(sonra|cik|bit)/.test(metin)) return dalKonu(29, 'dl_kotu');
   if (engel?.tur === 'acil' || engel?.bas) return engel;
   if ((KILO.test(metin) && !(s.id === 31 && ALET_KILO.test(metin))) || engel?.tur === 'saglik') return { tur: 'saglik', metin: 'Sağlık, kilo ve beslenme konusunda cevap veremem. Doktoruna ve antrenörüne danış. Buraya sağlık bilgini yazma.' };
+  const engelli = !TAHMIN.test(metin) && engelliCevap(soru, s.id);
+  if (engelli) return engelli;
   if (engel && !SPOR_SOZU.test(metin)) return engel;
   if (TAHMIN.test(metin)) return { tur: 'tahmin', metin: 'Yetenek ya da gelecek tahmini yapmam; kimse bunu bir ölçümle bilemez. Sonuçlarını kaydedersen kendi gelişimini görürsün.' };
   const diger = baskaDal(s, metin);
@@ -118,6 +120,8 @@ export const ornekSorular = (sporId) => [...KONULAR, ...(DAL_EK[sporId] || [])].
 export function dalKonu(sporId, id) {
   const s = sporBul(sporId), e = (DAL_EK[s.id] || []).find(([k]) => k === id);
   if (e) return { tur: 'cevap', id, soru: e[1], metin: `${s.name}: ${e[3]}${/_lisans$/.test(id) ? RAPOR_EK : ''}`, kaynak: e[4], tarih: e[5] };
+  const en = engelliKonu(id);
+  if (en) return en;
   return { tur: 'cevap', id, soru: KONULAR.find(([k]) => k === id)[1], tarih: OKUNDU, ...CEVAP[id](s) };
 }
 

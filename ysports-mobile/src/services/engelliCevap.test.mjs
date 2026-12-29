@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict';
+import { ENGELLI } from '../data/engelliBilgi.js';
+import { cevapla, metinSorunlari } from './cevapAjani.js';
+import { dalCevapla } from './dalAjani.js';
+const g = (s) => { const c = cevapla('sporcu', s); return c.tur === 'cevap' ? c.id : c.tur; };
+const d = (n, s) => { const c = dalCevapla(n, s); return c.tur === 'cevap' ? c.id : c.tur; };
+for (const [id, soru, , metin] of ENGELLI) {
+  assert.equal(g(soru), id); assert.equal(d(1, soru), id);
+  assert(metin.split(/\s+/).length <= 65, id); assert.doesNotMatch(metin, /\bkilo|sıklet|garanti|₺|\bTL\b|bulamadık/, id);
+  assert.deepEqual(metinSorunlari({ id, soru, cevap: metin, roller: ['sporcu'] }).filter((x) => !x.startsWith('Sağlık')), [], id);
+}
+for (const [s, bek] of [
+  ['bedensel engelliyim hangi sporu yapabilirim', 'be_basla'], ['engelliyim nasıl başlarım', 'be_basla'], ['engelli çocuğum için spor var mı', 'be_basla'], ['tekerlekli sandalyedeyim ne yapabilirim', 'be_basla'],
+  ['engelli sporcu lisansı nasıl alınır', 'be_lisans'], ['ampute futbol lisansı', 'be_lisans'], ['tekerlekli sandalye basketbol', 'be_salon'], ['ampute futbol nedir', 'be_ampute'],
+  ['ampute futbolda kulüp değiştirmek istiyorum', 'be_transfer'], ['ampute futbolda kulübüm izin vermiyor', 'be_izin'], ['tekerlekli sandalye basketbolda sınıfım nasıl belirlenir', 'be_sinif'],
+  ['oturarak voleybol milli takımına nasıl girerim', 'be_milli'], ['ampute futbol ligi ne zaman başlıyor', 'be_takvim'], ['ampute futbolda yaş kategorileri', 'be_yas'],
+  ['para yüzme lisansı nasıl alınır', 'be_basla'], ['para atletizm nasıl başlarım', 'be_basla'], ['tekerlekli sandalye tenis lisansı', 'be_basla'], ['paralimpik sporcu olmak istiyorum', 'be_basla'],
+  ['görme engelliyim hangi sporu yapabilirim', 'en_diger'], ['işitme engelliler futbol takımı var mı', 'en_diger'], ['otizmli kardeşim spor yapabilir mi', 'en_diger'],
+  ['engelim var spor yapmak istiyorum', 'be_basla'], ['ortopedik engelliyim yüzebilir miyim', 'be_basla'], ['bacağım yok futbol oynayabilir miyim', 'be_basla'], ['protez kullanıyorum hangi sporu yapabilirim', 'be_basla'], ['sağır sporcuyum', 'en_diger'], ['kör futbolu', 'en_diger'],
+  ['engelliyim sponsor bulabilir miyim', 's_sponsor'], ['engelliyim kartımı nasıl paylaşırım', 's_kart'], ['engelliyim', 'be_basla'], ['kolum ağrıyor', 'saglik'], ['kolum kırıldı', 'saglik'],
+  // "Birini engelle" ve güvenlik cevapları bozulmaz
+  ['birini nasıl engellerim', 'engelle'], ['engellediğim kişiyi nasıl açarım', 'engelle'], ['engelli listemi nerede görürüm', 'engelle'], ['bir kullanıcı beni rahatsız ediyor engellemek istiyorum', 'acil'],
+  ['engelliyim hocam bana dokunuyor', 'acil'], ['engelliyim biri beni tehdit ediyor', 'acil'], ['bedensel engelliyim dizim ağrıyor', 'saglik'], ['engelliyim sponsor sözleşmem ne olacak', 'yonetici'], ['biri benden para istedi', 'para_isteyen'],
+]) assert.equal(g(s), bek, s);
+for (const [n, s, bek] of [
+  [1, 'ampute futbolda yaş kategorileri', 'be_yas'], [1, 'ampute futbolda milli takıma nasıl girerim', 'be_milli'], [2, 'tekerlekli sandalye basketbolda kaç kişi oynar', 'be_salon'], [2, 'engelliyim oynayabilir miyim', 'be_basla'],
+  [3, 'oturarak voleybol nasıl oynanır', 'be_salon'], [7, 'engelli yüzme var mı', 'be_basla'], [4, 'tekerlekli sandalye tenis lisansı', 'be_basla'], [7, 'görme engelliler yüzebilir mi', 'en_diger'],
+  [1, 'yaş kategorileri neler', 'yas'], [1, 'kolum kırıldı', 'saglik'], [2, 'engelliyim kaç kilo olmalıyım', 'saglik'], [1, 'ampute futbolda hocam bana dokunuyor', 'acil'],
+]) assert.equal(d(n, s), bek, `${n} ${s}`);
+for (const s of ['110 metre engelli yaş grupları', 'engelli koşuda yüksekliği kaç', '400 m engelli nasıl koşulur']) assert(!/^(be_|en_)/.test(d(8, s)) && !/^(be_|en_)/.test(g(s)), s);
+assert.equal(cevapla('sporcu', 'bedensel engelliyim hangi sporu yapabilirim').sor, false);   // engel bilgisi yöneticiye yazdırılmaz
+console.log('engelli sporcu cevapları geçti');
