@@ -49,11 +49,13 @@ açılan
 açıldı
 açıldığı
 açılınca
+açılıp
 açılır
 açılırsa
 açılış
 açılışta
 açılmadı
+açılmadığını
 açılmalı
 açılmaması
 açılmış
@@ -85,6 +87,7 @@ aday
 adayı
 adaylar
 adaylığı
+adaylık
 adet
 adı
 adım
@@ -259,6 +262,7 @@ algılanmadı
 alıcı
 alıcıya
 alınabilir
+alınabilirsin
 alınamadı
 alınamaz
 alınamazsa
@@ -354,6 +358,7 @@ anayasa
 ancak
 anda
 andaki
+andı
 anında
 ankara
 ankara'da
@@ -850,8 +855,11 @@ barındırılmaktadır
 barındırma
 bartın
 bas
+basamağa
+basamağıdır
 basamak
 basamaklar
+basamakları
 basamaklarıdır
 basarak
 basarsan
@@ -928,6 +936,7 @@ başlatılamaz
 başlatılır
 başlatılmaz
 başlatır
+başlayabileceğini
 başlayabilirsin
 başlayalım
 başlayanlara
@@ -1121,6 +1130,7 @@ bırakabilir
 bırakabilirsin
 bırakamazsın
 bırakana
+bırakılamazsın
 bırakılır
 bırakın
 bırakıp
@@ -1204,6 +1214,7 @@ bilgisiyle
 bilgiyi
 bilimleri
 bilimsel
+bilinç
 bilinçli
 bilinçlidir
 bilinen
@@ -1302,6 +1313,7 @@ bitiremedi
 bitiremeyen
 bitirilebilir
 bitirince
+bitirip
 bitirir
 bitirirsen
 bitiriş
@@ -1479,6 +1491,7 @@ bulunursa
 bulunursan
 bulur
 bulurum
+buluşmasıdır
 buluşturan
 buluşturur
 bulut
@@ -1603,6 +1616,7 @@ cumhuriyeti
 cümlesi
 cümleyle
 çabuk
+çadırda
 çağır
 çağırabilir
 çağırın
@@ -1650,6 +1664,7 @@ cümleyle
 çalışmayı
 çalışmaz
 çalıştığımız
+çalıştırabilirsin
 çalıştırılamaz
 çalıştırın
 çalıştırman
@@ -1967,6 +1982,7 @@ defter
 defterde
 defterdeki
 deftere
+defterindeki
 defterlerini
 değdiği
 değdiğin
@@ -2003,6 +2019,7 @@ değilsin
 değince
 değip
 değişebilir
+değişebilirsin
 değişen
 değişikliği
 değişikliğinde
@@ -2372,6 +2389,7 @@ dolmasını
 dolmuş
 dolu
 dolunca
+doluysa
 dominant
 donanım
 dondurulmuş
@@ -2457,6 +2475,7 @@ durdur
 durdurabilir
 durdurabilirsiniz
 durdurmadığı
+durdurmayabilir
 durdurmaz
 durdurulan
 durduruldu
@@ -2703,6 +2722,7 @@ ekim'de
 ekim'dedir
 ekimde
 ekip
+ekipler
 ekipman
 ekipmanını
 ekipmanla
@@ -2851,6 +2871,7 @@ erdirebilir
 erdirme
 ererse
 ergenlik
+ergin
 erişilemedi
 erişim
 erişimi
@@ -2860,6 +2881,7 @@ eriştiği
 erkek
 erkekler
 erkeklerde
+erkeklerin
 erkekte
 erkektir
 erken
@@ -3185,6 +3207,9 @@ freestyle
 frekansı
 fren
 fsek
+fular
+fuları
+fularını
 full
 futbol
 futbolcu
@@ -3204,6 +3229,7 @@ gazete
 gaziantep
 gdpr
 gece
+geceli
 geciken
 gecikmede
 gecikmeksizin
@@ -3429,6 +3455,7 @@ girebileceğin
 girebilir
 girebilirim
 girebilirsin
+gireceğini
 giremez
 giremezsin
 giren
@@ -3565,6 +3592,7 @@ göndermeniz
 göndermesi
 göndermesini
 göndermesinler
+göndermesiyle
 göndermiştik
 göndersin
 gör
@@ -3585,7 +3613,9 @@ görev
 göreve
 görevlendirilir
 görevler
+görevleri
 görevlerin
+görevlerini
 görevli
 görevliden
 görevliler
@@ -3722,6 +3752,7 @@ gps
 gramdır
 grekoromen
 grekoromende
+gri
 gruba
 grubu
 grubuna
@@ -4169,6 +4200,7 @@ iç
 içe
 içecek
 içecekler
+içen
 içeren
 içeri
 içeride
@@ -4184,7 +4216,9 @@ içerikleri
 içeriklerimin
 içeriklerinde
 içerikten
+içersin
 içi
+içilir
 için
 içinde
 içindeki
@@ -4594,6 +4628,12 @@ iyin
 iyisidir
 iyisindir
 iys
+izci
+izcilerinin
+izciliğe
+izcilik
+izcilikte
+izciyle
 izi
 izin
 izindir
@@ -4776,6 +4816,7 @@ kalktığını
 kalma
 kalmak
 kalmalı
+kalmamalıdır
 kalması
 kalmış
 kalori
@@ -4798,12 +4839,16 @@ kampanyada
 kampanyalarda
 kampanyaya
 kampı
+kampın
 kampına
 kampındaki
 kampıyla
+kamplar
 kamplara
+kamplarda
 kamptaki
 kamptan
+kamptır
 kamu
 kamuflaj
 kamusal
@@ -4889,6 +4934,7 @@ karaman
 karanlıkta
 karar
 karara
+kararda
 karardan
 kararı
 kararın
@@ -4986,6 +5032,7 @@ kast
 kastamonu
 kasten
 kaş'tadır
+kâşif
 kat
 kata
 katanın
@@ -5277,6 +5324,7 @@ kızak
 kızakta
 kızlar
 kızlarda
+kızların
 kilidi
 kilis
 kilit
@@ -5683,7 +5731,9 @@ kurması
 kurmaz
 kurs
 kursiyeri
+kurslarını
 kursu
+kursu'na
 kurtarılamaz
 kurtarış
 kurtarma
@@ -5763,6 +5813,7 @@ küçülttük
 küçülttüm
 küfür
 kültür
+küme
 küpe
 küreği
 küreğinde
@@ -5774,6 +5825,7 @@ kütüphanesi
 küvette
 kvkk
 l
+lacivert
 lastiğe
 lastiğim
 lastik
@@ -5784,6 +5836,9 @@ lens
 libero
 lider
 lideri
+liderine
+liderinin
+liderlik
 lig
 lig'de
 ligde
@@ -6168,6 +6223,7 @@ nakdî
 nakit
 namlu
 nasıl
+nasıldır
 naylon
 ne
 neden
@@ -6245,7 +6301,10 @@ numarasıyla
 numarayı
 numarayla
 o
+obabaşı
+obalar
 objektif
+ocağı
 ocak
 ocak'ta
 odası
@@ -6266,6 +6325,7 @@ okuduğum
 okuduğunu
 okudum
 okul
+okulunda
 okum
 okuma
 okumak
@@ -6534,6 +6594,7 @@ oturumunuz
 oturup
 oturuş
 oturuşta
+oymağı
 oynadı
 oynadığım
 oynadığın
@@ -6632,6 +6693,7 @@ oyununda
 öğrenilen
 öğrenilmedi
 öğrenilmiş
+öğrenirsin
 öğrenme
 öğrenmek
 öğret
@@ -6642,6 +6704,7 @@ oyununda
 öğretmedin
 öğretmem
 öğretmeni
+öğretmenine
 ölç
 ölçebileceğin
 ölçebilir
@@ -6832,6 +6895,7 @@ param
 parametreler
 paramotor
 paramotorda
+paran
 paranın
 parası
 parasını
@@ -7305,6 +7369,7 @@ savaşı
 savunma
 savunmacı
 savunmada
+savunman
 savunmanı
 savunması
 savunulabilir
@@ -8135,6 +8200,7 @@ süzebilir
 şubat
 şubat'ta
 şubatta
+şubesi
 şunlar
 şunları
 şunu
@@ -8623,6 +8689,7 @@ tozkoparan
 tozluk
 törene
 töreni
+törenle
 törensel
 tpssf
 tr
@@ -8726,6 +8793,7 @@ tümü
 tüp
 tüplü
 tür
+türeyi
 türk
 türkçe
 türkiye
@@ -8768,6 +8836,7 @@ uçuş
 uçuşu
 uğra
 uğramanız
+uğraşısı
 uğraşma
 ukd
 ulaş
@@ -8866,6 +8935,7 @@ uyluğa
 uymamak
 uymayan
 uymuyor
+uyulmuyorsa
 uyum
 uyumludur
 uyumu
@@ -8878,6 +8948,7 @@ uyuşmazlıklarda
 uyuşmazlıkta
 uyuşmuyor
 uyuşturucu
+uyuyor
 uyuyorsa
 uyuyorsan
 uzak
@@ -8930,6 +9001,11 @@ uzunsa
 ümit
 ümitler
 ümitlerde
+üniformada
+üniformayı
+ünite
+ünitesi
+ünitesinin
 üniversite
 üniversitede
 üniversiteler
@@ -9525,6 +9601,7 @@ yavaş
 yavaşla
 yavaşlama
 yavaşlayıp
+yavrukurt
 yay
 yayda
 yayı

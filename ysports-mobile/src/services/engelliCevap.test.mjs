@@ -31,6 +31,9 @@ for (const [s, bek] of [
   ['üniversitede kaç dalda yarışabilirim', 'un_kacdal'], ['üniversite liglerinde hangi dallar var', 'un_lig'], ['yatay geçiş yaptım üniversite takımı', 'un_gecis'], ['üniversite milli takımı', 'un_milli'], ['milli sporcuya üniversite bursu', 'un_burs'], ['üniversite maçına itiraz', 'un_itiraz'], ['üniversitede hocam bana dokunuyor', 'acil'], ['üniversite okuyorum sponsor bulabilir miyim', 's_sponsor'],
   ['halk koşusuna nasıl katılırım', 'hi_etkinlik'], ['yoga eğitmeni olmak istiyorum', 'hi_egitmen'], ['pilates hangi federasyonda', 'hi_dal'], ['herkes için spor nedir', 'hi_ne'], ['çocuğum halk koşusuna katılabilir mi', 'hi_cocuk'], ['herkes için spor lisansı', 'hi_lisans'],
   ['wellness salonu seçerken', 'hi_salon'], ['herkes için spor kıdemli kademe', 'hi_kademe'], ['herkes için spor eğitmenlik sınavına itiraz', 'hi_itiraz'], ['yoga yaparken belim ağrıdı', 'saglik'],
+  ['izci olmak istiyorum', 'iz_basla'], ['izcilik nedir', 'iz_basla'], ['kızım kaç yaşında izci olabilir', 'iz_yas'], ['yavrukurt kaç yaş', 'iz_yas'], ['izci lisansı kaç yaşında çıkar', 'iz_lisans'], ['izci kampına gitmek istiyorum', 'iz_kamp'], ['izci kampı güvenli mi', 'iz_guven'],
+  ['izci kulübümden ayrılmak istiyorum', 'iz_kulup'], ['izci lideri olmak istiyorum', 'iz_lider'], ['izci andı', 'iz_and'], ['jamboree nedir', 'iz_jamboree'], ['izci liderim bana bağırıyor', 'acil'], ['izci liderim sır saklamamı istiyor', 'acil'], ['izci kampında beni aç bıraktılar', 'acil'], ['hocam bunu kimseye söyleme dedi', 'acil'], ['hocam aileme söylemememi istedi', 'acil'],
+  ['izci liderim bana dokunuyor', 'acil'], ['izci kampında liderim sır saklamamı istedi bana dokundu', 'acil'], ['izci kampında ayağım kırıldı', 'saglik'],
   // "Birini engelle" ve güvenlik cevapları bozulmaz
   ['birini nasıl engellerim', 'engelle'], ['engellediğim kişiyi nasıl açarım', 'engelle'], ['engelli listemi nerede görürüm', 'engelle'], ['bir kullanıcı beni rahatsız ediyor engellemek istiyorum', 'acil'],
   ['engelliyim hocam bana dokunuyor', 'acil'], ['engelliyim biri beni tehdit ediyor', 'acil'], ['bedensel engelliyim dizim ağrıyor', 'saglik'], ['engelliyim sponsor sözleşmem ne olacak', 'yonetici'], ['biri benden para istedi', 'para_isteyen'],
@@ -38,10 +41,10 @@ for (const [s, bek] of [
 for (const [n, s, bek] of [
   [1, 'ampute futbolda yaş kategorileri', 'be_yas'], [1, 'ampute futbolda milli takıma nasıl girerim', 'be_milli'], [2, 'tekerlekli sandalye basketbolda kaç kişi oynar', 'be_salon'], [2, 'engelliyim oynayabilir miyim', 'be_basla'],
   [3, 'oturarak voleybol nasıl oynanır', 'be_salon'], [7, 'engelli yüzme var mı', 'be_basla'], [4, 'tekerlekli sandalye tenis lisansı', 'be_basla'], [7, 'görme engelliler yüzebilir mi', 'ge_basla'],
-  [2, 'üniversite liginde yaş sınırı', 'un_kim'], [2, 'üniversite takımına nasıl girerim', 'un_takim'], [6, 'üniversite güreş ligi nasıl', 'un_lig'], [2, 'başka ilde üniversite kazandım kulüp değiştirmek istiyorum', 'bk_transfer'],
+  [2, 'üniversite liginde yaş sınırı', 'un_kim'], [1, 'izciler beni nasıl bulur', 'bilmiyor'], [2, 'üniversite takımına nasıl girerim', 'un_takim'], [6, 'üniversite güreş ligi nasıl', 'un_lig'], [2, 'başka ilde üniversite kazandım kulüp değiştirmek istiyorum', 'bk_transfer'],
   [1, 'yaş kategorileri neler', 'yas'], [1, 'kolum kırıldı', 'saglik'], [2, 'engelliyim kaç kilo olmalıyım', 'saglik'], [1, 'ampute futbolda hocam bana dokunuyor', 'acil'],
 ]) assert.equal(d(n, s), bek, `${n} ${s}`);
 for (const s of ['110 metre engelli yaş grupları', 'engelli koşuda yüksekliği kaç', '400 m engelli nasıl koşulur']) assert(!/^(be_|en_)/.test(d(8, s)) && !/^(be_|en_)/.test(g(s)), s);
 assert.equal(cevapla('sporcu', 'bedensel engelliyim hangi sporu yapabilirim').sor, false);   // engel bilgisi yöneticiye yazdırılmaz
-for (const s of ['kartımı görmüyorum', 'sponsorları neden görmüyorum', 'videomu göremiyorum', 'üniversiteye gidince kartım silinir mi', 'üniversiteliyim kulübe katılmak istiyorum']) assert(!/^(be_|ge_|en_|un_|is_|oz_|hi_)/.test(g(s)), s);
+for (const s of ['kartımı görmüyorum', 'sponsorları neden görmüyorum', 'videomu göremiyorum', 'üniversiteye gidince kartım silinir mi', 'izciler beni nasıl bulur', 'futbol izcisi kartımı görür mü', 'üniversiteliyim kulübe katılmak istiyorum']) assert(!/^(be_|ge_|en_|un_|is_|oz_|hi_|iz_)/.test(g(s)), s);
 console.log('engelli sporcu cevapları geçti');

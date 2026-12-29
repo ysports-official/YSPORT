@@ -1,6 +1,6 @@
 /**
- * KENDİ DALI OLMAYAN FEDERASYONLAR — engelli sporcular, üniversite, herkes için spor. Genel ajan ve 76 dal ajanı aynı yerden okur.
- * Kaynak: YSPORTS_EGITIM/FEDERASYONLAR/ 32_BEDENSEL (be_), 51_GORME (ge_), 14_OZEL (oz_), 59_ISITME (is_), 22_UNIVERSITE (un_), 57_HERKES_ICIN_SPOR (hi_); hepsi denetlendi, 29.12.2026.
+ * KENDİ DALI OLMAYAN FEDERASYONLAR — engelli sporcular, üniversite, herkes için spor, izcilik. Genel ajan ve 76 dal ajanı aynı yerden okur.
+ * Kaynak: YSPORTS_EGITIM/FEDERASYONLAR/ 32_BEDENSEL (be_), 51_GORME (ge_), 14_OZEL (oz_), 59_ISITME (is_), 22_UNIVERSITE (un_), 57_HERKES_ICIN_SPOR (hi_), 60_IZCILIK (iz_); hepsi denetlendi, 29.12.2026.
  * [kimlik, soru, kural, cevap, kaynak, tarih]; kurallar sırayla denenir, ilk tutan cevap olur. Sınıf ya da engel hakkında tahmin yazma.
  */
 const T = 'tbesf.org.tr', GT = 'gesf.org.tr', G = '2026-12-29';
@@ -135,6 +135,27 @@ export const ENGELLI = Object.freeze([
     'Federasyonun sitesinde 2 dal görüyorum: wellness ve yoga. Şunlar başka federasyonlarda: pilates, crossfit ve parkur Cimnastik; padel ve pickleball Tenis; halat çekme Geleneksel Spor Dalları; ayak tenisi Gelişmekte Olan Spor Branşları. Frizbi için bağlı bir federasyon bulamadım. Bağlılık değişebilir; başvurmadan önce gençlik ve spor il müdürlüğüne sor.', 'his.gov.tr', G],
   ['hi_ne', 'Herkes İçin Spor Federasyonu ne yapar?', /\bherkes icin spor|\b(yoga|wellness) ne(dir)?\b/,
     'Her yaştan insanı düzenli spora çekmeye çalışır. Eğlence amaçlı turnuva, festival ve şenlik düzenler. Wellness ve yoga eğitmeni yetiştirir, bu alandaki özel salonların şartlarını belirler ve denetler. Belli bir dalda lig ya da şampiyona arıyorsan o dalın kendi federasyonuna bak; hangi sporu yaptığını yazarsan yardımcı olurum.', 'his.gov.tr', G],
+  // "Biri bana kötü davranıyor" burada yok: süzgeçteki ACİL cevabı önce gelir.
+  ['iz_ceza', 'İzci olarak ceza alırsam ne olur, nasıl itiraz ederim?', /\b(ceza\w*|itiraz\w*|disiplin\w*)\b/,
+    'Disiplin Kurulu uyarı ya da faaliyetten men gibi cezalar verebilir. Önce yazılı savunman istenir; beklemeden ver. Karara karşı Bakanlığın Tahkim Kurulu\'na itiraz edebilirsin. Bulduğum talimat 2008 tarihli, süre değişmiş olabilir; kararda yazan son günü kontrol et, hemen federasyona sor. İtiraz cezayı kendiliğinden durdurmayabilir. 18 yaşından küçüksen bunu ailenle yap.', 'tif.org.tr', G],
+  ['iz_jamboree', 'İzcilikte yarışma ya da milli takım var mı, izci jamboreesine nasıl gidilir?', /\b(jambore\w*|milli takim\w*|yarisma\w*|yurt ?disi\w*|uluslararasi)\b/,
+    'İzcilikte milli takım seçmesi bulamadım. Kamplarda obalar ve ekipler puanla yarışabilir. Jamboree, dünya izcilerinin büyük buluşmasıdır. Uluslararası kamplar için en az 24 aylık lisanslı ve kesintisiz izcilik, arazi uğraşısı, 1 millî kamp ve 1 millî bilinç kampı istenir. Yaş ve başvuru şartı her etkinlikte değişebilir; federasyonun duyurusuna bak, liderine sor.', 'tif.org.tr', G],
+  ['iz_lider', 'İzci lideri nasıl olunur, kaç yaşında izci lideri olunur?', /\b(lider(i|ligi)? (nasil|ol|icin|kac|kurs)\w*|lider olmak|liderlik\w*|obabasi\w*|ekipbasi\w*)\b/,
+    '18 yaşını bitirmiş ve lise mezunu olmalısın. Bir izci kulübünden lisans çıkarır, eğitim defterindeki görevleri yapar, kulübünün göndermesiyle Liderlik Temel Kursu\'na katılırsın. Kendi kurslarını da bitirince kural olarak oymağı 21, küme ve ocağı 24 yaşından sonra çalıştırabilirsin. Daha küçüksen adaylığı bitirince obabaşı ya da ekipbaşı kursu açılıp açılmadığını liderine sor.', 'tif.org.tr', G],
+  ['iz_guven', 'İzci kampı güvenli mi, izci çocukların başında kim durur?', /\b(guven\w*|basinda kim|tehlike\w*|gozetim\w*|cadir\w*|kiz\w* .*erkek\w*)\b/,
+    'Kurallara göre en az 3 yetişkin bulunur; kızların başında kadın, erkeklerin başında erkek lider olur. Çadırda en az 3 izci kalır, kızlar ve erkekler ayrıdır. Bir yetişkin bir izciyle baş başa kalmamalıdır. Gruptan tek başına ayrılma. Bir kurala uyulmuyorsa ailene ya da güvendiğin bir yetişkine söyle. Tehlikede 112\'yi ara.', 'tif.org.tr', G],
+  ['iz_kulup', 'İzci kulübümü nasıl değiştiririm?', /\b(kulu(p|b)\w* .*(degis|ayril|birak|izin)\w*|transfer\w*)\b/,
+    'Kulübünden izin belgesi alır, taahhütname verir, yeni kulübünle sözleşme yaparsın; 18 yaşından küçüksen veli izni de gerekir. Bir sezonda 1 kez değişebilirsin. Kulübün izin vermezse kural olarak 1 yıl beklenir. Kulübün 2 sezon üst üste faaliyete katılmadıysa ya da okul için il değiştirdiysen ayrı yol var. Gençlik ve spor il müdürlüğüne sor.', 'tif.org.tr', G],
+  ['iz_kamp', 'İzci kampına nasıl katılırım, kimin izni gerekir?', /\bkamp\w*\b/,
+    'Lisansın vizeli olmalı, adın kampın onaylı listesinde yazmalı. Geceli kampı federasyon onaylar. Ailenin izni gerekir; izin belgesini her faaliyetten önce liderine sor. Genelde sıra ünite ya da kulüp kampı, il kampı, sonra millî kamptır. Paran olmadığı için faaliyetten geri bırakılamazsın. Kampın şartları için duyurusuna bak.', 'tif.org.tr', G],
+  ['iz_lisans', 'İzci lisansı nasıl çıkar, hangi belgeler gerekir, her yıl yenilenir mi?', /\b(lisans\w*|vize\w*|belge\w*|evrak\w*|rapor\w*)\b/,
+    'Gençlik ve spor il ya da ilçe müdürlüğüne başvurursun. Sağlık durum belgesi, 2 vesikalık, 18 yaş altında veli izni, kulüp lisansında kulüp belgesi istenir. Sağlık durum belgesi e-Devlet üzerinden e-Nabız\'dan alınır; 1 Ocak 2027\'den itibaren elden verilen sağlık raporu kabul edilmez. Lisans her yıl vize edilir, sezon 1 Ocak\'ta başlar. Ailen ve kulübün yardımcı olur.', 'tif.org.tr', G],
+  ['iz_and', 'İzci andı ne zaman içilir, izci kıyafeti ve fuları nasıldır?', /\b(and|andi\w*|yemin\w*|kiyafet\w*|uniforma\w*|fular\w*|arma\w*)\b/,
+    'Önce aday olursun; andı, türeyi ve temel bilgileri öğrenirsin. Yaklaşık 3 ay sonra, adaylık görevlerini bitirip liderinin onayını alınca törenle and içersin. Üniformada açık gri gömlek, koyu lacivert pantolon, başlık ve fular vardır. Aday izci pembe fular, and içen izci ünitesinin fularını takar. Üniformayı almadan önce liderine sor.', 'tif.org.tr', G],
+  ['iz_yas', 'Kaç yaşında izci olunur, izci basamakları neler?', /\b(yas\w*|basamak\w*|yavrukurt\w*)\b/,
+    'Yavrukurt 7-11, izci 11-15, ergin izci 15-18, kâşif izci 18-25 yaş basamağıdır. Lisans 6 yaşını bitirince çıkarılabilir ama basamaklar 7 yaşında başlar. 6 yaşındaysan kulübe ne zaman başlayabileceğini ailenle birlikte sor. 11 ve 15 yaş iki basamağa da uyuyor; hangisine gireceğini liderine sor.', 'tif.org.tr', G],
+  ['iz_basla', 'Nasıl izci olurum, izciliğe nereden başlarım?', /\b(nasil|nereye|nereden|nerede|nedir|ne|olmak|basla\w*|katil\w*|kulu(p|b)\w*|yazil\w*|kayit\w*|istiyor\w*)\b/,
+    'Yakınındaki izci kulübüne ya da izcilik şubesi olan spor kulübüne başvurursun. Bulamazsan federasyonun sitesindeki izcilik il temsilcisi seni yönlendirir. Okulunda izci ünitesi olup olmadığını da öğretmenine sorabilirsin. 18 yaşından küçüksen ailenle birlikte başvur. Engelli çocuk ve gençler de izci olabilir. Ünite doluysa yedek listeye alınabilirsin.', 'tif.org.tr', G],
   ['en_diger', 'Birden çok engelim var, hangi federasyona gitmeliyim?', /(?!)/,
     'Bedensel, görme ve işitme engelliler ile özel sporcular için ayrı federasyonlar var. Hangisinin sana uygun olduğunu ben söyleyemem. Gençlik ve spor il ya da ilçe müdürlüğüne git; sana uygun federasyonu ve yakındaki kulüpleri sor.', 'shgm.gsb.gov.tr', G],
 ]);
