@@ -25,6 +25,25 @@ const ATLETIZM = [
     'Evet. 35 yaşını dolduran, vizeli lisansla master yarışlarına katılabilir. Engel ve alet ölçüleri genel kategoriden farklı olabilir. Her yarış master sporculara açık değildir; yarışmanın statüsüne bak.', GT, G2],
 ];
 export const DAL_EK = Object.freeze({
+  // Sörf — YSPORTS_EGITIM/FEDERASYONLAR/26_YELKEN.md (rüzgâr, uçurtma, kanat sörfü Yelken Federasyonunda)
+  28: [
+    ['sf_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      'Rüzgâr, uçurtma ve kanat sörfü Yelken Federasyonu\'na bağlıdır; onun lisans kuralı geçer. 7 yaşını tamamlamış olman ve yüzme bilmen gerekir. İl ya da ilçe spor müdürlüğüne başvurursun; 18 yaş altında veli izni gerekir. Her sezon vize gerekir. Dalga sörfü için lisans kuralı bulamadım.', 'Yelken Federasyonu talimatları ve 2025-2028 Yelken Yarış Kuralları', '2026-12-29'],
+    ['sf_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
+      'Yelken Federasyonu kuralı: sezonda en çok bir kez, kulübünün yazılı izniyle geçebilirsin; o sezon onun adına resmî yarışta yarışmamış olmalısın. İzin yoksa kural olarak iki yıl beklenir. Okul ya da aile nedeniyle il değiştirdiysen il müdürlüğüne sor. Dalga sörfü için kural bulamadım.', 'Yelken Federasyonu talimatları ve 2025-2028 Yelken Yarış Kuralları', '2026-12-29'],
+    ['sf_tur', 'Hangi sörf türleri var?', /\b((sorf\w*|tahta\w*) (tur|cesit|sinif)\w*|techno\w*|iqfoil\w*|ucurtma\w*|kite\w*|kanat\w*|wing\w*|ruzgar sorf\w*|windsurf\w*|dalga sorf\w*)\b(?!.*\b(yas\w*|dogum\w*|ne zaman|ceza\w*|start\w*|yalniz|tek bas\w*|lisans\w*|federasyon\w*))/,
+      'Rüzgâr sörfünde yelken tahtaya bağlıdır: Techno 293 ve sudan yükselen kanatlı iQFOiL bu gruptadır. Uçurtma sörfünde seni uçurtma çeker; kanat sörfü ayrı kategoridir. Bu üçü Yelken Federasyonu\'na bağlıdır. Dalga sörfünün hangi federasyona bağlı olduğunu bulamadım. Başlangıç için kulübüne sor.', 'Yelken Federasyonu talimatları ve 2025-2028 Yelken Yarış Kuralları', '2026-12-29'],
+    ['sf_guvenlik', 'Tek başıma çıkabilir miyim, can yeleği gerekir mi?', /\b(yele(k|g)\w*|tek basi\w*|yalniz\w*|kotu hava\w*|firtina\w*|yuzme bil\w*|guvenli\w*|suruklen\w*|(suya|denize|tahtadan) dus\w*)\b(?!.*\blisans)/,
+      'Tavsiye: tek başına, antrenörsüz ve kötü havada çıkma; iyi yüzsen de yeleğini giy. Suya düşer ya da sürüklenirsen tahtanın yanından ayrılma, ona tutun, kıyıya yüzmeye kalkma, el sallayıp seslenerek yardım iste. Kural: yelkenli sörf yarışında Y bayrağı çekilince herkes yelek giyer.', 'Yelken Federasyonu talimatları ve 2025-2028 Yelken Yarış Kuralları', '2026-12-29'],
+    ['sf_start', 'Start nasıl verilir?', /\b(start\w*|erken cik\w*|hatali cikis\w*)\b/,
+      'Yelkenli sörfte U ya da siyah bayrak varken son dakikada yasak alana girersen diskalifiye olursun. Rüzgâr sörfünde son dakikada yelkenin sudan çıkmış ve normal durumda olmalı. Uçurtma sörfünde start 3 dakikalıktır. Düzen yarışa göre değişebilir; yarış talimatını antrenörünle oku.', 'Yelken Federasyonu talimatları ve 2025-2028 Yelken Yarış Kuralları', '2026-12-29'],
+    ['sf_ceza', 'Ceza dönüşü nasıl yapılır, neler yasak?', /\b(ceza\w*|samandira\w*|yasak\w*|diskalifiye\w*|pompala\w*)\b(?!.*\b(puan|disiplin))/,
+      'Rüzgâr ve uçurtma sörfünde ceza tek tam dönüştür; ötekilerden uzaklaşıp hemen dönersin. Rüzgâr sörfünde şamandıraya değmek ve yelken pompalamak serbest; şamandıraya tutunmak, elle kürek çekmek, yüzmek ve yürümek yasaktır. Yarış ilanı farklı ceza koyabilir.', 'Yelken Federasyonu talimatları ve 2025-2028 Yelken Yarış Kuralları', '2026-12-29'],
+    ['sf_itiraz', 'Protesto nasıl edilir?', /\b(protesto\w*|itiraz\w*|juri\w*|hakem\w* .*(yanlis|hata|haksiz)\w*)\b/,
+      'Yelkenli sörfte olayı görünce hemen "Protesto" diye seslen, sonra yazılı formu yarış ofisine ver. Genel süre, son yarışmacı bitirdikten sonra iki saattir; yarış talimatı bunu değiştirebilir. Karaya çıkınca hemen antrenörüne söyle. Dalga sörfü için itiraz kuralı bulamadım.', 'Yelken Federasyonu talimatları ve 2025-2028 Yelken Yarış Kuralları', '2026-12-29'],
+    ['sf_takvim', '2027 yarışmaları ne zaman?', TAKVIM,
+      '2027 yarış takvimini doğrulayamadım, bu yüzden tarih veremem. Rüzgâr, uçurtma ve kanat sörfü için Yelken Federasyonu\'nun faaliyet programına ve yarış ilanına bak, antrenörüne sor. Dalga sörfü için resmî takvim bulamadım.', 'Yelken Federasyonu talimatları ve 2025-2028 Yelken Yarış Kuralları', '2026-12-29'],
+  ],
   // Açık Su Yüzme — YSPORTS_EGITIM/FEDERASYONLAR/27_YUZME.md
   48: [
     ['as_lisans', 'Lisans ve vize için ne gerekir?', LISANS,

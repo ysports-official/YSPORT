@@ -147,7 +147,7 @@ SPOR_FED = {
     76: ("buzpateni", None),
     26: ("buzhokeyi", None),
     27: ("kurek", None),
-    28: (None, "Resmî federasyon listesinde ayrı bir sörf federasyonu yok (3 Eyl 2026 kontrolü); rüzgâr sörfü Yelken Federasyonu bünyesinde olabilir — teyit edilmedi"),
+    28: (None, "Resmî federasyon listesinde ayrı bir sörf federasyonu yok (3 Eyl 2026 kontrolü); ama rüzgâr, uçurtma ve kanat sörfü Türkiye Yelken Federasyonu bünyesindedir (29 Ara 2026, federasyon talimatı madde 4). Dalga sörfünün bağlı olduğu yeri bulamadım"),
     29: ("sualti", "Yarışma dalı değil; sertifika seviyesi kaydedilir"),
     30: ("yelken", None),
     31: ("atletizm", None),

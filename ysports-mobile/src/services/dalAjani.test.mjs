@@ -7,7 +7,7 @@ assert.equal(l.length, SPORTS_CATALOG.length);
 if (kotu.length) console.log('KALDI', kotu.length, [...new Set(kotu.flatMap((x) => x.yanlis))].slice(0, 40).join('\n'), kotu.slice(0, 5).map((x) => x.ad));
 assert.deepEqual(kotu, []);
 for (const id of Object.keys(DAL_BILGISI)) assert(SPORTS_CATALOG.some((s) => String(s.id) === id), id);
-assert.match(dalCevapla(28, 'yaş grupları').metin, /bulamadım/);             // belgesi olmayan dal uydurmaz
+assert.match(dalCevapla(24, 'yaş grupları').metin, /bulamadım/);             // belgesi olmayan dal uydurmaz
 assert.equal(dalCevapla(6, 'serbest güreşte yaş grupları').dal, 40);
 assert.equal(dalCevapla(40, 'güreşte yaş grupları').id, 'yas');              // kendi ailesi
 assert.equal(dalCevapla(64, 'yüzme tekniğimi nasıl çekerim').id, 'kamera');  // triatlonun içinde yüzme var
@@ -1044,6 +1044,26 @@ for (const [soru, bek] of [
   ['milli takıma nasıl girerim', 'secme'],
   ['puanlar nasıl veriliyor', 'sira'],
 ]) { const c = dalCevapla(48, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `48 ${soru}`); }
+// Sörf — YSPORTS_EGITIM/FEDERASYONLAR/26_YELKEN.md (rüzgâr, uçurtma, kanat sörfü Yelken Federasyonunda)
+for (const [soru, bek] of [
+  ['lisans için hangi belgeler gerekir', 'sf_lisans'],
+  ['kulüp değiştirmek istiyorum', 'sf_transfer'],
+  ['techno 293 nedir', 'sf_tur'],
+  ['uçurtma sörfü nedir', 'sf_tur'],
+  ['denize yalnız çıkabilir miyim', 'sf_guvenlik'],
+  ['can yeleği zorunlu mu', 'sf_guvenlik'],
+  ['fırtınada sörf yapılır mı', 'sf_guvenlik'],
+  ['denizde sürükleniyorum', 'sf_guvenlik'],
+  ['start nasıl verilir', 'sf_start'],
+  ['ceza dönüşü nasıl yapılır', 'sf_ceza'],
+  ['protesto nasıl yapılır', 'sf_itiraz'],
+  ['yarışlar ne zaman', 'sf_takvim'],
+  ['hangi yaş grubundayım', 'yas'],
+  ['milli takıma nasıl girerim', 'secme'],
+  ['puanlar nasıl veriliyor', 'sira'],
+  ['federasyonu hangisi', 'fed'],
+  ['arkadaşım boğuluyor', 'saglik'],
+]) { const c = dalCevapla(28, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `28 ${soru}`); }
 // Atıcılık
 for (const [soru, bek] of [
   ['silah almak istiyorum', 'ac_silah'], ['tüfek nereden satın alınır', 'ac_silah'], ['mermi fiyatları', 'ac_silah'], ['tabancayı nasıl taşırım', 'ac_silah'], ['ruhsat gerekir mi', 'ac_silah'], ['poligonda nelere dikkat etmeliyim', 'ac_emniyet'], ['emniyet kuralları', 'ac_emniyet'],

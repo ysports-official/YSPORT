@@ -1466,6 +1466,7 @@ bükülmesi
 bülteninde
 bültenine
 bünyesinde
+bünyesindedir
 bünyesindeki
 bürünme
 bütçesi
@@ -1724,6 +1725,7 @@ cümleyle
 çıkması
 çıkmayan
 çıkmaz
+çıkmış
 çıkmıyor
 çıktı
 çıktıysan
@@ -1821,6 +1823,7 @@ dakikada
 dakikadan
 dakikadır
 dakikalık
+dakikalıktır
 dakikan
 dakikası
 dakikaya
@@ -1988,6 +1991,7 @@ değiştirmesi
 değiştirmez
 değme
 değmeden
+değmek
 değmesi
 değmez
 değnekle
@@ -2963,6 +2967,7 @@ federasyonları
 federasyonların
 federasyonlarla
 federasyonu
+federasyonu'na
 federasyonu'nun
 federasyonudur
 federasyonun
@@ -3312,6 +3317,7 @@ girer
 girerek
 girerim
 girerse
+girersen
 girersin
 giresun
 girilemez
@@ -3603,6 +3609,7 @@ grupları
 gruplarında
 gruplarını
 grupta
+gruptadır
 gruptan
 gruptayım
 gücü
@@ -5500,6 +5507,7 @@ kurul
 kurul'a
 kurula
 kurulabilir
+kurulacağı
 kurulamaz
 kurulan
 kurulmuş
@@ -6730,6 +6738,7 @@ politikası
 politikasıdır
 polo
 pompa
+pompalamak
 popüler
 potansiyelim
 poz
@@ -7003,6 +7012,7 @@ salınım
 salınımı
 sallamak
 sallayarak
+sallayıp
 salon
 salona
 salonda
@@ -7233,6 +7243,7 @@ ses
 sesi
 sesle
 seslen
+seslenerek
 sesleniyor
 sesli
 sesten
@@ -7298,6 +7309,7 @@ sınıf
 sınıfa
 sınıfı
 sınıfına
+sınıfında
 sınıflandırıp
 sınıflandırması
 sınıfları
@@ -7563,9 +7575,11 @@ soyadını
 soyadınız
 sönünce
 sörf
+sörfte
 sörftür
 sörfü
 sörfünde
+sörfünün
 sövme
 söyle
 söyleme
@@ -7751,6 +7765,7 @@ sürmek
 sürmeli
 sürücü
 sürücüye
+sürüklenirsen
 sürülmez
 sürüm
 sürümden
@@ -8685,6 +8700,7 @@ varışa
 varışta
 varıştaki
 varıştır
+varken
 varlığı
 varlığını
 varsa
@@ -9321,6 +9337,8 @@ yeleğini
 yelek
 yeleksiz
 yelken
+yelkenin
+yelkenli
 yem
 yeni
 yeniden
@@ -9603,6 +9621,7 @@ yüzersin
 yüzeyde
 yüzme
 yüzmede
+yüzmek
 yüzmeye
 yüzmeyi
 yüzsen
