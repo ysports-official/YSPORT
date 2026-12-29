@@ -25,6 +25,29 @@ const ATLETIZM = [
     'Evet. 35 yaşını dolduran, vizeli lisansla master yarışlarına katılabilir. Engel ve alet ölçüleri genel kategoriden farklı olabilir. Her yarış master sporculara açık değildir; yarışmanın statüsüne bak.', GT, G2],
 ];
 export const DAL_EK = Object.freeze({
+  // Masa Tenisi — YSPORTS_EGITIM/FEDERASYONLAR/68_MASA_TENISI.md
+  13: [
+    ['mt_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      '6 yaşını dolduran, e-Devlet\'ten ya da il veya ilçe spor müdürlüğünden başvurur. Fotoğraf, 18 yaş altında veli izni, kulüp lisansında kulüp belgesi istenir. Sezon 1 Temmuz\'da başlar; lisans her sezon vize ettirilir, vizesiz yarışamazsın.', 'tmtf.gov.tr', '2026-12-29'],
+    ['mt_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
+      'Sezonda bir kez transfer olunur. Kulübün yazılı izin verirse ve o sezon onun adına resmî yarışmada oynamadıysan geçebilirsin; millî yarışlar ve seçmeler sayılmaz. İzin yoksa bir yıl beklenir. Ara transfer günlerini federasyon duyurur. Okul nedeniyle il değiştirdiysen il müdürlüğüne sor.', 'tmtf.gov.tr', '2026-12-29'],
+    ['mt_set', 'Set kaç sayı, maç kaç set?', /\b(kac set\w*|set\w* kac\w*|kac sayi\w*|kac kac\w*|servis\w* (degis|sira)\w*)\b/,
+      'Set 11 sayıdır; 10-10 olursa iki fark gerekir. Servis iki sayıda bir, 10-10\'dan sonra her sayıda değişir. Türkiye\'de tekler genelde 5 set üzerinden oynanır, 3 alan kazanır. Türkiye Şampiyonası teklerinde son 8\'den itibaren 7 set üzerindendir, 4 alan kazanır.', 'tmtf.gov.tr', '2026-12-29'],
+    ['mt_servis', 'Servisim neden hatalı sayıldı?', /^(?!.*\bservis\w* (degis|sira)).*\b(servis\w*)\b/,
+      'Topu açık avuçtan, falso vermeden, dike yakın ve en az 16 cm yukarı atıp düşerken vurmalısın. Top masa seviyesinin üstünde ve uç çizgisinin gerisinde olmalı; vücudunla ya da kolunla saklama. Hakem emin olamazsa maçta bir kez uyarabilir. Açık hatada sayı rakibe gider.', 'tmtf.gov.tr', '2026-12-29'],
+    ['mt_raket', 'Raketim ve lastiğim uygun mu?', /\b(raket\w*|lasti[kg]\w*|yapistirici\w*|kaucuk\w*)\b/,
+      'Bir yüz siyah, öteki kırmızı, pembe, mor, yeşil ya da mavi olmalı. İki lastik de uluslararası federasyonun (ITTF) güncel onay listesinde olmalı. Uçucu çözücülü yapıştırıcı ve lastiğe katkı yasaktır; yarışmada test yapılır. Kalınlık sınırını antrenörüne ya da başhakeme sor.', 'tmtf.gov.tr', '2026-12-29'],
+    ['mt_kiyafet', 'Ne giymeliyim?', /\b(ne giy\w*|kiyafet\w*|forma\w*|sort\w*|etek\w*|beyaz\w*)\b/,
+      'Federasyon yarışmalarında beyaz forma ve şort yasaktır, çünkü top beyazdır. Kısa kollu ya da kolsuz üst, şort veya etek giy. Takım aynı kıyafetle çıkar. Ligde sırtta kulüp ve sporcu adı bulunur. Millî forma kulüp ve ferdî yarışmada giyilmez.', 'tmtf.gov.tr', '2026-12-29'],
+    ['mt_mola', 'Mola ve maçta taktik almak nasıl?', /\b(mola\w*|kocluk\w*|taktik\w*|time ?out\w*)\b/,
+      'Her maçta bir kez, en çok bir dakika mola isteyebilirsin; sayılar arasında iki elinle T işareti yap. Antrenörün top oyundayken taktik veremez, sayılar arasında oyunu geciktirmeden verebilir. Ferdî maçta tek kişi seçip maçtan önce hakeme bildirirsin.', 'tmtf.gov.tr', '2026-12-29'],
+    ['mt_kart', 'Sarı ve kırmızı kart ne demek?', /\b(kart(i|lar|in|ta)?|ceza\w*|diskalifiye\w*|ihtar\w*)\b/,
+      'Hafif kötü davranışta ilk uyarı sarı karttır. Tekrarında iki kart birlikte gösterilir ve rakibe önce bir, sonra iki sayı verilir. Sürerse başhakem çağrılır. Ağır davranışta başhakem seni doğrudan maçtan ya da yarışmadan çıkarabilir.', 'tmtf.gov.tr', '2026-12-29'],
+    ['mt_itiraz', 'Nasıl itiraz edilir?', ITIRAZ,
+      'Ferdî maçta itirazı sen, takım maçında kaptanın yapar; hemen başhakeme söyleyin. Kuralın yanlış uygulanmasına itiraz edilir, hakemin gördüğü olaya edilmez. Takım maçında kulüp yetkilisi maç bitince 10 dakika içinde yazılı doğrular. Antrenörüne hemen haber ver.', 'tmtf.gov.tr', '2026-12-29'],
+    ['mt_takvim', '2027 yarışmaları ne zaman?', TAKVIM,
+      '2027 Türkiye şampiyonaları: yıldızlar 20-23 Şubat Aydın, büyükler ferdî 19-21 Mart İstanbul, gençler 1-4 Nisan Samsun, küçükler 17-20 Nisan Konya, minikler 10-13 Haziran Sinop. Türkiye Kupası 1-2 Mayıs İstanbul. Tarihler değişebilir; federasyonun takvimine bak.', 'tmtf.gov.tr', '2026-12-29'],
+  ],
   // Kürek — YSPORTS_EGITIM/FEDERASYONLAR/67_KUREK.md
   27: [
     ['ku_lisans', 'Lisans ve vize için ne gerekir?', LISANS,

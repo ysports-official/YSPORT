@@ -550,6 +550,7 @@ averaja
 avı
 avrupa
 avrupa'da
+avuçtan
 avukat
 avukata
 avukatın
@@ -744,6 +745,7 @@ başarılarını
 başarılı
 başarısı
 başarısız
+başhakem
 başhakeme
 başhakemin
 başhakemine
@@ -933,6 +935,7 @@ beyannamede
 beyannamesi
 beyannamesinin
 beyaz
+beyazdır
 bgl
 bıçakların
 bıçaklı
@@ -973,6 +976,7 @@ bildirimlerde
 bildirimleri
 bildirir
 bildiririm
+bildirirsin
 bildirisindendir
 bildirisine
 bildirmesi
@@ -1072,6 +1076,7 @@ birinciliğinde
 birinciliğinden
 birinciliğine
 birincisi
+birinciye
 birinde
 birine
 birini
@@ -1500,6 +1505,7 @@ cümleyle
 çizgisinden
 çizgisine
 çizgisini
+çizgisinin
 çizgiye
 çizim
 çocuğa
@@ -1530,9 +1536,11 @@ cümleyle
 çöz
 çözelim
 çözmeye
+çözücülü
 çözülemezse
 çözüm
 çubuğu
+çünkü
 d
 da
 dağ
@@ -1602,6 +1610,7 @@ davranış
 davranışa
 davranışı
 davranışlar
+davranışta
 davranmanın
 daya
 dayalıdır
@@ -1676,6 +1685,7 @@ değişmiş
 değişti
 değiştiğinde
 değiştir
+değiştirdiysen
 değiştirebilir
 değiştirebilirsin
 değiştirelim
@@ -1812,6 +1822,7 @@ diğerlerini
 diğerlerinin
 dijital
 dik
+dike
 dikey
 dikkat
 dikkate
@@ -2107,6 +2118,7 @@ dürtülür
 düşen
 düşene
 düşer
+düşerken
 düşerse
 düşersem
 düşme
@@ -2315,6 +2327,7 @@ elimdeki
 elindeki
 eline
 elini
+elinle
 elit
 elite
 elle
@@ -2521,6 +2534,7 @@ faaliyetten
 faiz
 faizi
 faktörü
+falso
 fark
 farka
 farkı
@@ -2675,6 +2689,7 @@ gecikmeksizin
 gecikmeye
 gecikti
 geciktiren
+geciktirmeden
 geç
 geçebilir
 geçebilirsin
@@ -2887,7 +2902,6 @@ giriyoruz
 girme
 girmeden
 girmedi
-girmek
 girmektir
 girmeli
 girmelisin
@@ -3124,6 +3138,7 @@ grup
 gruplar
 gruplarda
 grupları
+gruplarında
 gruplarını
 grupta
 gruptan
@@ -3167,6 +3182,7 @@ güneşi
 günkü
 günler
 günlerde
+günlerini
 günlük
 günü
 günün
@@ -3565,7 +3581,6 @@ ikinciye
 ikiniz
 ikisi
 ikisinde
-ikisine
 ikisinin
 ikiye
 il
@@ -3770,6 +3785,7 @@ isterseniz
 istersin
 isteyebilir
 isteyebiliriz
+isteyebilirsin
 isteyemezsin
 isteyen
 istikrarın
@@ -3871,6 +3887,7 @@ itişler
 itmek
 iyi
 iyidir
+iyiler
 iyin
 iyisidir
 iyisindir
@@ -4011,6 +4028,7 @@ kalem
 kalemi
 kalemleri
 kalıcı
+kalınlık
 kalır
 kalırım
 kalırsa
@@ -4073,6 +4091,7 @@ kanunun
 kapalı
 kapalıdır
 kapalıysa
+kapandı
 kapandığında
 kapanır
 kapanış
@@ -4245,7 +4264,6 @@ katılım
 katılımcılar
 katılımı
 katılımını
-katılıp
 katılır
 katılırım
 katılırsın
@@ -4255,6 +4273,7 @@ katılmaması
 katılman
 katılmayan
 katılmaz
+katkı
 katkılar
 katkısı
 katma
@@ -4543,8 +4562,10 @@ kolaylaştırması
 kollar
 kolların
 kollu
+kolsuz
 kolu
 kolun
+kolunla
 kolye
 kombinasyon
 kombinasyonu
@@ -4881,6 +4902,9 @@ küresel
 kütahya
 kütüphanesi
 kvkk
+lastiğe
+lastiğim
+lastik
 latin
 lazerli
 libero
@@ -5066,6 +5090,7 @@ merkezden
 merkeze
 merkezi
 merkezi'nde
+merkezin
 merkezinde
 merkezine
 merkezinin
@@ -5160,6 +5185,7 @@ modern
 modül
 mola
 molası
+mor
 moral
 motorla
 mu
@@ -5338,6 +5364,7 @@ olacak
 olağanüstü
 olamadım
 olamaz
+olamazsa
 olamazsak
 olan
 olana
@@ -5349,6 +5376,7 @@ olarak
 olası
 olasılığını
 olay
+olaya
 olayda
 olayın
 olayları
@@ -5526,7 +5554,7 @@ ortalama
 ortalamaları
 ortalaması
 ortalamasına
-ortalamasıyla
+ortalamasında
 ortalamaya
 ortamda
 ortaya
@@ -5543,6 +5571,7 @@ oturmuş
 oturum
 oturumun
 oturumunuz
+oturup
 oturuş
 oturuşta
 oynadı
@@ -5584,6 +5613,7 @@ oyuncusuna
 oyuncusuysan
 oyuncuya
 oyuncuyla
+oyundayken
 oyunlar
 oyunları
 oyunların
@@ -5866,6 +5896,7 @@ pdf
 pedal
 pedalı
 pedalın
+pembe
 penaltı
 pentatlon
 performans
@@ -5997,6 +6028,7 @@ rahatsız
 rahvan
 rahvanda
 raket
+raketim
 rakibe
 rakibi
 rakibimi
@@ -6369,6 +6401,7 @@ sertifikası
 sertifikasını
 sertifikaya
 servis
+servisim
 servislerin
 ses
 sesi
@@ -6387,6 +6420,7 @@ seviyelerinde
 seviyene
 seviyesi
 seviyesindeki
+seviyesinin
 seyahat
 sezon
 sezona
@@ -6441,6 +6475,7 @@ sınırlaması
 sınırlamayı
 sınırlanamayan
 sınırlandırıldı
+sınırlar
 sınırlı
 sınırlıdır
 sıra
@@ -6474,6 +6509,7 @@ sırayla
 sırt
 sırta
 sırtın
+sırtta
 sırtüstü
 sicil
 sigara
@@ -6678,6 +6714,7 @@ söylenmemiş
 söylenmez
 söyler
 söylersin
+söyleyin
 söylüyor
 söylüyoruz
 söz
@@ -6931,6 +6968,7 @@ süzebilir
 şüpheli
 şüphesi
 şüphesinde
+t
 taahhüdü
 taahhüdüdür
 taahhüdün
@@ -7001,6 +7039,7 @@ taklidi
 takma
 takmak
 takmaz
+taktik
 takvim
 takvimde
 takvime
@@ -7165,6 +7204,7 @@ tekerlekli
 tekirdağ
 tekler
 teklerde
+teklerinde
 tekli
 teklide
 teklif
@@ -7228,6 +7268,7 @@ temizle
 temizliği
 temkinli
 temmuz
+temmuz'da
 temmuz'dan
 tempo
 temposu
@@ -7318,7 +7359,9 @@ toplamıdır
 toplamına
 toplamında
 toplamından
+toplanıp
 toplanır
+toplanmadığı
 toplanmasıydı
 toplanmış
 toplantıda
@@ -7439,6 +7482,7 @@ tüzel
 ucı
 ucu
 ucun
+uç
 uçabilir
 uçabilirim
 uçabilirsin
@@ -7449,6 +7493,7 @@ uçayım
 uçları
 uçma
 uçmadan
+uçucu
 uçulmaz
 uçulur
 uçuş
@@ -7486,6 +7531,7 @@ uy
 uyan
 uyandıran
 uyar
+uyarabilir
 uyarak
 uyarı
 uyarıda
@@ -7527,6 +7573,7 @@ uygulandığını
 uygulandıysa
 uygulanır
 uygulanması
+uygulanmasına
 uygulanmaz
 uygulanmıyor
 uygulanmıyordu
@@ -7802,6 +7849,7 @@ vurduysa
 vurma
 vurmadan
 vurmak
+vurmalısın
 vurucuyken
 vurulmaz
 vurulur
@@ -7815,6 +7863,7 @@ vuruşun
 vuruşunda
 vücuda
 vücudun
+vücudunla
 vücut
 wada
 web
@@ -7919,6 +7968,7 @@ yapın
 yapınca
 yapıp
 yapıştır
+yapıştırıcı
 yapıştırın
 yapıyor
 yapma
@@ -8385,6 +8435,7 @@ yönünden
 yönüne
 yöre
 yörenin
+yukarı
 yukarıda
 yukarıdadır
 yukarıdaki
