@@ -728,6 +728,31 @@ for (const [soru, bek] of [
   ['milli takıma nasıl girerim', 'secme'],
   ['puanım nasıl hesaplanır', 'sira'],
 ]) { const c = dalCevapla(71, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `71 ${soru}`); }
+// Otomobil Sporları ve karting — YSPORTS_EGITIM/FEDERASYONLAR/13_OTOMOBIL.md
+for (const [soru, bek] of [
+  ['lisans için hangi belgeler gerekir', 'om_lisans'],
+  ['kulüp değiştirmek istiyorum', 'om_transfer'],
+  ['mavi bayrak ne demek', 'om_bayrak'],
+  ['bayraklar ne anlama gelir', 'om_bayrak'],
+  ['kask zorunlu mu', 'om_malzeme'],
+  ['ne giymeliyim', 'om_malzeme'],
+  ['brifing nedir', 'om_haftasonu'],
+  ['hatalı start cezası', 'om_start'],
+  ['zikzak yasak mı', 'om_ceza'],
+  ['neden ceza alırım', 'om_ceza'],
+  ['kaza yaptım', 'om_kaza'],
+  ['kartım durursa ne yapayım', 'om_kaza'],
+  ['sonuca itiraz etmek istiyorum', 'om_itiraz'],
+  ['ralliye ne zaman geçebilirim', 'om_dallar'],
+  ['ehliyet gerekir mi', 'om_dallar'],
+  ['sokakta yarış yapabilir miyim', 'om_izinsiz'],
+  ['sokakta drift atabilir miyim', 'om_izinsiz'],
+  ['ehliyetsiz trafikte araba kullanabilir miyim', 'om_izinsiz'],
+  ['yarışlar ne zaman', 'om_takvim'],
+  ['hangi yaş grubundayım', 'yas'],
+  ['milli takıma nasıl girerim', 'secme'],
+  ['şampiyona puanı nasıl hesaplanır', 'sira'],
+]) { const c = dalCevapla(72, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `72 ${soru}`); }
 // Atıcılık
 for (const [soru, bek] of [
   ['silah almak istiyorum', 'ac_silah'], ['tüfek nereden satın alınır', 'ac_silah'], ['mermi fiyatları', 'ac_silah'], ['tabancayı nasıl taşırım', 'ac_silah'], ['ruhsat gerekir mi', 'ac_silah'], ['poligonda nelere dikkat etmeliyim', 'ac_emniyet'], ['emniyet kuralları', 'ac_emniyet'],

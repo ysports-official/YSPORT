@@ -25,6 +25,33 @@ const ATLETIZM = [
     'Evet. 35 yaşını dolduran, vizeli lisansla master yarışlarına katılabilir. Engel ve alet ölçüleri genel kategoriden farklı olabilir. Her yarış master sporculara açık değildir; yarışmanın statüsüne bak.', GT, G2],
 ];
 export const DAL_EK = Object.freeze({
+  // Otomobil Sporları ve karting — YSPORTS_EGITIM/FEDERASYONLAR/13_OTOMOBIL.md
+  72: [
+    ['om_lisans', 'Kaç yaşında lisans alabilirim, ne gerekir?', LISANS,
+      '6 yaşını doldurunca lisans alabilirsin. Önce il ya da ilçe spor müdürlüğünden veya e-Devlet\'ten sporcu lisansı çıkarılır; sağlık raporu ve yazılı veli izni gerekir. Sonra federasyonun internet sisteminden sportif sürücü ve yarışmacı belgesi alınır; 18 yaşından küçükler için bu belge veli adına çıkar. Lisans her yıl vize edilir.', 'tosfed.org.tr', '2026-12-29'],
+    ['om_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
+      'Sezonda bir kez, kulübünün izni ve yeni kulüple sözleşmeyle geçebilirsin. O sezon eski kulübün adına resmî yarışa çıkmamış olmalısın; milli yarışlar ve seçmeler sayılmaz. İzin yoksa iki yıl beklemek gerekir; lisansın iki sezon vizesiz kaldıysa izin aranmaz. Okul nedeniyle il değiştirene istisna vardır; il müdürlüğüne sor.', 'tosfed.org.tr', '2026-12-29'],
+    ['om_bayrak', 'Yarış bayrakları ne anlama gelir?', /\b((sari|yesil|kirmizi|mavi|siyah|beyaz|damali|turuncu)\w* .*(bayra|ne demek|anlam)\w*|bayra(k|g)\w*)\b(?!.*\b(cezas\w*|kaza\w*))/,
+      'Kartingde sarı: tehlike, yavaşla, geçme. Yeşil: pist açık. Kırmızı: yarış durdu, yavaşla, geçme. Mavi: hızlı sürücüye yol ver. Sarı-kırmızı: zemin kaygan. Beyaz: ileride yavaş araç var. Siyah-beyaz çapraz: uyarı. Turuncu daireli siyah: arıza, pite gir. Siyah: ihraç, pite gir. Mavi-kırmızı çapraz: tur yedin, pistten çık. Damalı: bitti, pite gir.', 'tosfed.org.tr', '2026-12-29'],
+    ['om_malzeme', 'Kartingde ne giymek zorundayım?', /\b(ne giy\w*|kiyafet\w*|malzeme\w*|kask\w*|tulum\w*|eldiven\w*|bot(lar|u|um)?|boyunluk\w*|ayakkabi\w*|ekipman\w*)\b/,
+      'Onaylı ve vizörlü kask, tüm vücudunu örten karting tulumu, ellerini tam örten eldiven ve bileğini örten bot zorunludur. Boyunluğun da karting standardında olmalı. Saçın kaskın dışına taşmamalı; atkı, eşarp ve kolye takılmaz. Eksik ekipmanla piste çıkarsan ceza alabilirsin. Almadan önce onay etiketini yarışmanın kurallarıyla karşılaştır.', 'tosfed.org.tr', '2026-12-29'],
+    ['om_haftasonu', 'Karting yarış hafta sonu nasıl geçer?', /\b(hafta sonu\w*|brifing\w*|eleme\w*|yari final\w*|final(de|e)?|siralama tur\w*|yaris (nasil (gec|isle)|gunu|program)\w*|kayit ne zaman\w*)\b/,
+      'Belge ve teknik kontrol, brifing ve antrenman yapılır. Sıralama turları ilk yarışlardaki yerini belirler. Ardından en az iki eleme, yarı final ve final koşulur; finalde en çok 36 sürücü yarışır. 2026\'da kayıt, yarıştan önceki pazartesi 15.00\'te kapanıyordu. Brifingi kaçırma, ceza alabilirsin. Program için yarışmanın statüsüne bak.', 'tosfed.org.tr', '2026-12-29'],
+    ['om_start', 'Start nasıl verilir, hatalı start cezası ne?', /\b(start\w*|formasyon\w*|kirmizi isik\w*|erken (cik|kalk|basla)\w*)\b/,
+      'Kartlar iki sıra halinde, hızlanmadan yaklaşır; kırmızı ışıklar sönünce ya da yeşil bayrakla yarış başlar. İşaretten önce hızlanırsan 10 saniye ceza alırsın. Start koridorundan iki tekerle taşmak 3, dört tekerle taşmak 10 saniyedir. Formasyon turunda yerini korumak senin sorumluluğundur. Cezalar değişebilir; yarışmanın statüsüne bak.', 'tosfed.org.tr', '2026-12-29'],
+    ['om_ceza', 'Hangi sürüş hareketleri ceza getirir?', /^(?!.*\b(start|kaza|puan)).*\b(cez(a|alar|asi|alari)|ceza (al|ye|getir)\w*|zikzak\w*|pisti kes\w*|carp(ar|mak|ti|sam)\w*|ihrac\w*|diskalifiye\w*)\b/,
+      'Rakibe çarpmak, pisti keserek avantaj sağlamak, savunurken zikzak yapmak ve sarı bayrakta geçmek ceza nedenidir. Yarışta saniye cezası ya da ihraç, sıralamada tur silinmesi uygulanabilir. Pistten çıkarsan yalnız güvenliyse ve avantaj sağlamadan dön. Yarış yönünün tersine gitme. Aynı hafta sonu ceza tekrarlanırsa ihraca kadar ağırlaşabilir.', 'tosfed.org.tr', '2026-12-29'],
+    ['om_kaza', 'Kaza olursa ya da kartım durursa ne yapmalıyım?', /\b(kaza\w*|(kart|arac|araba|motor)\w* (.* )?(dur(du|ur|sa)|bozul|ariza|stop)\w*|takla\w*|yol(da|un ortasinda) kal\w*)\b/,
+      'Kırmızı bayrakta hemen yavaşla, kimseyi geçme. Kartın tehlikeli bir yerde durduysa çalıştırmaya uğraşma; görevlinin talimatıyla güvenli yere geç, ters yöne gitme. Kazaya karıştıysan yarış bitince 30 dakika izinsiz pistten ayrılma. Karttan ne zaman inileceğini kural kitabı açık yazmaz; brifingde mutlaka sor. Yaralanan varsa hemen görevliyi çağır.', 'tosfed.org.tr', '2026-12-29'],
+    ['om_itiraz', 'Yarış sonucuna nasıl itiraz edilir?', ITIRAZ,
+      'Kartingde süre çok kısadır: geçici sonuç açıklandıktan sonra 15 dakika. Mini ve Junior\'da itirazı sen değil, velin ya da vekilin yapar; anne baban dışındaki vekil kayıt formunda yazılı olmalıdır. Takımla yarışıyorsan takım temsilcisi yapar. İtiraz bedellidir. Reddedilirse temyiz isteği bir saat içinde yazılı bildirilir. Hemen velinle konuş.', 'tosfed.org.tr', '2026-12-29'],
+    ['om_dallar', 'Ralli, pist, drift gibi dallara ne zaman geçebilirim?', /^(?!.*\b(sokak|trafik|cadde|izinsiz)).*\b(ralli\w*|rallikros\w*|otokros\w*|drift\w*|drag\w*|tirmanma\w*|off ?road\w*|pist yaris\w*|ehliyet\w*)\b/,
+      'Ralli, tırmanma, offroad, drag ve mahalli drift için ehliyet gerekir. Pistte o sezon 16, rallikros ve otokrosta 17 yaşından gün alanlar, federasyon izni ve veli başvurusuyla yarışabilir. Bu izin yalnız trafiğe kapalı yarış alanı içindir; ehliyetin yoksa trafikte araç kullanamazsın. Sporcu lisansı ve sportif belge de şarttır.', 'tosfed.org.tr', '2026-12-29'],
+    ['om_izinsiz', 'İzinsiz yarışa ya da sokakta yarışa katılabilir miyim?', /\b(izinsiz\w*|izni olmayan\w*|sokak\w*|trafik\w*|cadde\w*|otoyol\w*|bos (arazi|yol|otopark)\w*|kac(la|a kadar) (basar|gider|hiz)\w*|hiz deneme\w*)\b/,
+      'Hayır. Trafiğe açık yolda ya da boş arazide yarış ve hız denemesi yapma; test sürüşü bile kapalı alan, ambulans ve federasyon izni ister. İzinsiz yarışa katılmak yarıştan men ya da hak mahrumiyeti getirebilir. Resmî karting yarışı ambulans ve doktor olmadan başlamaz. Yarışın resmî olup olmadığına velinle federasyon takviminden bak.', 'tosfed.org.tr', '2026-12-29'],
+    ['om_takvim', '2027 yarışları ne zaman?', TAKVIM,
+      '2027 takvimi ve kuralları 29 Aralık 2026\'da yayımlanmamıştı; tarih uydurmam. Federasyonun sitesindeki takvim sayfasına bak.', 'tosfed.org.tr', '2026-12-29'],
+  ],
   // Oryantiring — YSPORTS_EGITIM/FEDERASYONLAR/12_ORYANTIRING.md
   71: [
     ['or_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
