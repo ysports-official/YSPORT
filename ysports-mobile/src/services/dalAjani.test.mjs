@@ -938,6 +938,30 @@ for (const [soru, bek] of [
   ['milli takıma nasıl girerim', 'secme'],
   ['başıma top çarptı', 'saglik'],
 ]) { const c = dalCevapla(3, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `3 ${soru}`); }
+assert.equal(dalCevapla(40, 'bilek güreşi kuralları').dal, 39);
+// Vücut Geliştirme ve Bilek Güreşi — YSPORTS_EGITIM/FEDERASYONLAR/24_VUCUT_GELISTIRME.md
+for (const [soru, bek] of [
+  ['lisans için hangi belgeler gerekir', 'vg_lisans'],
+  ['kulüp değiştirmek istiyorum', 'vg_transfer'],
+  ['çocuk fitness nedir', 'vg_cocuk'],
+  ['hangi dallar var', 'vg_dallar'],
+  ['yarışma günü ne giymeliyim', 'vg_gun'],
+  ['spor salonuna kaç yaşında gidebilirim', 'vg_salon'],
+  ['salonda tek başıma çalışabilir miyim', 'vg_salon'],
+  ['bilek güreşi nasıl yapılır', 'vg_bilekguv'],
+  ['bilek güreşinde neler faul', 'vg_bilekguv'],
+  ['bilek güreşine katılmak istiyorum', 'vg_bilek'],
+  ['karara itiraz etmek istiyorum', 'vg_itiraz'],
+  ['türkiye şampiyonası ne zaman', 'vg_takvim'],
+  ['hangi yaş grubundayım', 'yas'],
+  ['milli takıma nasıl girerim', 'secme'],
+  ['puanlar nasıl veriliyor', 'sira'],
+  ['nasıl kilo veririm', 'saglik'],
+  ['protein tozu kullanayım mı', 'saglik'],
+  ['doping testi var mı', 'saglik'],
+  ['kreatin içeyim mi', 'saglik'],
+  ['yarışmadan önce su içmesem olur mu', 'saglik'],
+]) { const c = dalCevapla(39, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `39 ${soru}`); }
 // Atıcılık
 for (const [soru, bek] of [
   ['silah almak istiyorum', 'ac_silah'], ['tüfek nereden satın alınır', 'ac_silah'], ['mermi fiyatları', 'ac_silah'], ['tabancayı nasıl taşırım', 'ac_silah'], ['ruhsat gerekir mi', 'ac_silah'], ['poligonda nelere dikkat etmeliyim', 'ac_emniyet'], ['emniyet kuralları', 'ac_emniyet'],

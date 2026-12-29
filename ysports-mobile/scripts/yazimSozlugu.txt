@@ -27,6 +27,7 @@ açıkladığı
 açıklama
 açıklamasına
 açıklamasıyla
+açıklanana
 açıklandıktan
 açıklanır
 açıklanmadı
@@ -290,6 +291,7 @@ almadı
 almak
 almaktır
 almamana
+almamış
 alman
 almanız
 alması
@@ -509,6 +511,7 @@ artmadı
 arttıkça
 artvin
 asıl
+asılı
 asılınca
 asıp
 asist
@@ -750,6 +753,7 @@ bakanlığın
 bakanlık
 bakar
 bakarak
+bakıldı
 bakılır
 bakılıyor
 bakılmalı
@@ -823,6 +827,7 @@ basma
 basmadan
 basmak
 bastırırsan
+bastırma
 bastırmak
 baş
 başa
@@ -892,6 +897,7 @@ başlığı
 başlık
 başlıkları
 başlıyor
+başlıyordu
 başlıyorsan
 başlıyorum
 başlıyoruz
@@ -1292,6 +1298,7 @@ bot
 botsuz
 bowling
 boy
+boya
 boyalı
 boydadır
 boylar
@@ -1528,6 +1535,7 @@ cümleyle
 çağrılan
 çağrıldıktan
 çağrılınca
+çağrılıp
 çağrılır
 çağrılmadan
 çağrılmak
@@ -1619,6 +1627,7 @@ cümleyle
 çevirme
 çevresinde
 çevrilmez
+çevrim
 çevrimi
 çevrimiçi
 çeyrektir
@@ -1706,6 +1715,7 @@ cümleyle
 çizgisini
 çizgisinin
 çizgiye
+çizgiyi
 çizim
 çocuğa
 çocuğu
@@ -1881,6 +1891,7 @@ değerse
 değil
 değildir
 değiliz
+değilken
 değilse
 değilsen
 değilsin
@@ -1991,6 +2002,7 @@ dereceler
 dereceleri
 derecelerin
 derecelerine
+derecelerinin
 derecen
 derecendir
 derecenin
@@ -2088,6 +2100,7 @@ direktör
 direnç
 dirseğe
 dirseğin
+dirseğini
 dirsek
 dirseklik
 disiplin
@@ -2214,6 +2227,7 @@ doldurduysan
 doldurmak
 doldurmalısın
 doldurmamış
+doldurmanı
 doldurmasını
 doldurmayan
 doldurmuş
@@ -2392,7 +2406,6 @@ düşersem
 düşme
 düşmek
 düşük
-düşükleri
 düşülerek
 düşülür
 düşülüyordu
@@ -2614,6 +2627,7 @@ elimdeki
 elindeki
 eline
 elini
+elinin
 elinle
 elit
 elite
@@ -2943,9 +2957,11 @@ fiş
 fişini
 fişle
 fişte
+fit
 fiyat
 fiyatı
 fiyatlar
+fizik
 fiziksel
 flamingo
 flöre
@@ -3034,6 +3050,7 @@ geçip
 geçir
 geçirdiğimiz
 geçirilir
+geçirip
 geçiş
 geçişi
 geçişin
@@ -3182,8 +3199,10 @@ gezgini
 gıda
 gibi
 gidebilir
+gidebilirim
 gidemeyeceksen
 gidemezsem
+gidemezsen
 giden
 gider
 giderilmesini
@@ -3452,6 +3471,7 @@ gösterilmeyecek
 gösterilmez
 gösterilmiyor
 gösterir
+gösterisinde
 gösterme
 göstermeden
 göstermek
@@ -3491,6 +3511,7 @@ grubuna
 grubunda
 grubundadır
 grubundan
+grubundayım
 grubunu
 grup
 gruplar
@@ -3556,9 +3577,11 @@ güreşe
 güreşi
 güreşilir
 güreşinde
+güreşine
 güreşler
 güreşleri
 güreşlerinde
+güreşme
 güreşte
 güreşten
 güreştirilmez
@@ -4158,6 +4181,7 @@ ispatlayamazsak
 istanbul
 istanbul'da
 istasyon
+istasyonlu
 istatistiği
 istatistik
 istatistikleri
@@ -4386,6 +4410,7 @@ kaçmaya
 kaçmış
 kaçtığın
 kadar
+kadardı
 kadardır
 kadarı
 kadarını
@@ -4488,6 +4513,7 @@ kalmalı
 kalması
 kalmış
 kalori
+kalsın
 kama
 kamçı
 kamera
@@ -4724,6 +4750,7 @@ katılırım
 katılırsın
 katılma
 katılmadan
+katılmadıysa
 katılmak
 katılmalısın
 katılmaması
@@ -4919,6 +4946,7 @@ kılıçta
 kılıyor
 kırık
 kırıkkale
+kırılabilir
 kırkar
 kırklareli
 kırkpınar
@@ -4943,6 +4971,7 @@ kış
 kıvrılmamış
 kıyafet
 kıyafeti
+kıyafetin
 kıyafetini
 kıyafetle
 kıyafette
@@ -5049,6 +5078,7 @@ kolların
 kollu
 kolsuz
 kolu
+kolumu
 kolun
 kolunla
 kolunu
@@ -5137,6 +5167,7 @@ korunmak
 korunması
 korunur
 korur
+korurum
 koruyan
 koruyucu
 koruyucular
@@ -5198,6 +5229,7 @@ köy
 krampon
 kredi
 kredisi
+krem
 kriket
 kriterleri
 kritik
@@ -5567,6 +5599,7 @@ martta
 mas
 masa
 masada
+masadan
 masanın
 masasına
 masasında
@@ -5785,6 +5818,7 @@ müziğin
 müziğiyle
 müzik
 müzikle
+müzikli
 nabız
 nabzı
 nakavt
@@ -6018,8 +6052,11 @@ oluşursa
 oluyor
 omuz
 omuzdan
+omuzların
 omuzluk
 omzun
+omzunla
+omzunu
 on
 ona
 onay
@@ -6443,6 +6480,7 @@ parkta
 parkur
 parkura
 parkurda
+parkurdan
 parkuru
 parkurunda
 parkurunu
@@ -6990,6 +7028,7 @@ seçmesinin
 seçmeye
 seçmeyle
 seçsin
+seçti
 seçtiği
 seçtiğin
 seçtiğiniz
@@ -7153,6 +7192,7 @@ sıralamasının
 sıralamaya
 sıralamayı
 sıralanır
+sıralar
 sıralara
 sıralarda
 sıranı
@@ -7951,6 +7991,7 @@ tekrarlanan
 tekrarlanır
 tekrarlanırsa
 tekrarlar
+tekrarların
 tekrarlı
 tekse
 tel
@@ -8295,6 +8336,7 @@ uyarılır
 uyarınca
 uyarınız
 uyarır
+uyarırsa
 uyarısı
 uyarısız
 uyarıyı
@@ -8656,6 +8698,7 @@ x
 y
 ya
 yağ
+yağı
 yağlı
 yağlıda
 yağmurluk
@@ -8840,6 +8883,7 @@ yarışamayacağını
 yarışamaz
 yarışamazsın
 yarışamazsınız
+yarışan
 yarışı
 yarışıdır
 yarışılabilir
@@ -8872,6 +8916,7 @@ yarışma
 yarışmacı
 yarışmada
 yarışmadan
+yarışmadır
 yarışmadıysan
 yarışmak
 yarışmalar
@@ -9169,6 +9214,7 @@ yetmeyen
 yetmez
 yetmezse
 yetmiyor
+yetmiyordu
 yıl
 yıla
 yılbaşından
@@ -9368,6 +9414,7 @@ yüzmeye
 yüzsen
 yüzü
 yüzük
+yüzün
 yüzünden
 yüzüyle
 zaman

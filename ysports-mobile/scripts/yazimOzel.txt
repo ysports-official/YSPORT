@@ -443,3 +443,6 @@ paletsiz
 triatlonu
 portalından
 wetsuit
+challenge
+katılınabiliyordu
+pedden

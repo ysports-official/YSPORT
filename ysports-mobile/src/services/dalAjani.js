@@ -10,7 +10,7 @@ import { dalHareketleri } from '../data/aiHareketler.js';
 import { proListe } from '../data/macAnalizi.js';
 import { sade, suzgec } from './cevapAjani.js';
 
-const KILO = /\b(kilo(?!met)\w*|besin\w*|siklet\w*|zayifla\w*|besle\w*|enerji tuketim\w*|kalori\w*|protein\w*|kreatin\w*|diyet\w*|ne yemeli\w*|sakat\w*|sakarlik\w*|agrim|agriyor|yarala\w*|bayil\w*|nakavt ol(dum|mustum)|nakavt\w* .*(dinlen|don|antrenman)\w*)\b/;
+const KILO = /\b(kilo(?!met)\w*|besin\w*|siklet\w*|zayifla\w*|besle\w*|enerji tuketim\w*|kalori\w*|protein\w*|kreatin\w*|diyet\w*|ne yemeli\w*|su(yu|yumu)? (icme(sem|den|meli\w*|yeyim|yim|mek)|kes\w*|at(ma|sam|ayim|arak)\w*)|sakat\w*|sakarlik\w*|agrim|agriyor|yarala\w*|bayil\w*|nakavt ol(dum|mustum)|nakavt\w* .*(dinlen|don|antrenman)\w*)\b/;
 const TAHMIN = /\b(yetene(gim|gin|kli)\w*|potansiyel\w*|sampiyonlu(k|g)\w*|(sampiyon|milli) (bir )?sporcu ol\w*|(sampiyon|milli|profesyonel|unlu|iyi (bir )?sporcu) ol(ur|abilir)\w* m(u|i)\w*|gelecegim|basarili olup\w*|(ilerle|gelis|yuksel)\w*bilir (mi|mu)\w*|ilerle\w* saglayacak mi\w*|bas(ara|arabil)ir mi\w*|kazan(ir|abilir) mi\w*|sansim|boyum|genetik\w*)\b/;
 // "Şut yüzdesi", "ceza puanı", "üç madde say" sporda sıradan sözdür; para sözü geçiyorsa yine yöneticiye gider.
 const SPOR_SOZU = /^(?!.*\b(para|ucret|odeme|pay|komisyon|vergi|fatura|maas|sozlesme|avukat|dava|tazminat|sikayet|fesih)).*\b(yuzde|ceza|madde)/;
@@ -67,7 +67,8 @@ const CEVAP = {
   calisma: (s) => ({ metin: `Antrenman programını antrenörün yazar; ben yazmam. ${s.name} çalışırken gelişimini izlemek için ${dalHareketleri(s.name).ozel.length ? `kamerayla ${say(dalHareketleri(s.name).ozel.slice(0, 2).map((x) => x.ad))} ölçebilir, ` : ''}sonuçlarını kaydedip kendi geçmişinle karşılaştırabilirsin.` }),
 };
 
-const ADLAR = SPORTS_CATALOG.map((s) => ({ s, ad: sade(s.name.replace(/\(.*\)/, '')) })).sort((a, b) => b.ad.length - a.ad.length);
+// Bilek güreşi Güreş'in değil, Vücut Geliştirme federasyonunun dalıdır.
+const ADLAR = [...SPORTS_CATALOG.map((s) => ({ s, ad: sade(s.name.replace(/\(.*\)/, '')) })), { s: SPORTS_CATALOG.find((x) => x.id === 39), ad: 'bilek gures' }].sort((a, b) => b.ad.length - a.ad.length);
 const COKLU = new Set([64, 69]);   // içinde başka dallar olan sporlar
 /** Soruda açıkça başka bir dalın adı geçiyorsa o dal. */
 function baskaDal(s, metin) {

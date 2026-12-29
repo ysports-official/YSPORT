@@ -25,6 +25,29 @@ const ATLETIZM = [
     'Evet. 35 yaşını dolduran, vizeli lisansla master yarışlarına katılabilir. Engel ve alet ölçüleri genel kategoriden farklı olabilir. Her yarış master sporculara açık değildir; yarışmanın statüsüne bak.', GT, G2],
 ];
 export const DAL_EK = Object.freeze({
+  // Vücut Geliştirme ve Bilek Güreşi — YSPORTS_EGITIM/FEDERASYONLAR/24_VUCUT_GELISTIRME.md
+  39: [
+    ['vg_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      '5 yaşını dolduran, il ya da ilçe spor müdürlüğüne başvurur; 18 yaş altında velinin yazılı izni gerekir. Lisans almak her yarışmaya girebileceğin anlamına gelmez, yarışmaların kendi yaş grupları vardır. Sezon 1 Ocak\'ta başlar, 31 Aralık\'ta biter; lisans her sezon vize ettirilir.', 'tvgfbf.gov.tr', '2026-12-29'],
+    ['vg_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
+      'Sezonda bir kez, kulübünden izin belgesi alarak geçebilirsin; o sezon onun adına resmî yarışmaya çıkmamış olmalısın. 18 yaş altında veli izni de gerekir. İzin yoksa iki yıllık bekleme vardır. Kulübün iki sezon faaliyete katılmadıysa ya da okul için il değiştirdiysen il müdürlüğüne sor.', 'tvgfbf.gov.tr', '2026-12-29'],
+    ['vg_cocuk', 'Çocuk fitness nedir?', /\b(cocuk fitness\w*|cocuk\w* (yaris|icin)\w*|parkur\w*|istasyon\w*)\b(?!.*\b(kac yas|yas grub|puan))/,
+      'Çocuklara özel yarışmadır: müzikli gösteri ya da 6 istasyonlu parkur vardır. 2026\'da gruplar 15 yaşına kadardı, parkur 6 yaşında başlıyordu. 11 yaşından gün almamış çocuklar için milli takım seçmesi yapılmaz, yalnız Türkiye Şampiyonası olur. Yarışmanın talimatını velinle birlikte oku.', 'tvgfbf.gov.tr', '2026-12-29'],
+    ['vg_dallar', 'Hangi yarışma dalları var?', /^(?!.*\b(yas|kac yas|ne zaman)).*\b(hangi (dal|yarisma|kategori|brans)\w*|yarisma dal\w*|klasik\w*|fizik (yaris|dal|nedir)\w*|challenge\w*|body\w*|wellness\w*)\b(?!.*\b(yas\w*|ne zaman))/,
+      '2026\'da vücut geliştirme, klasik vücut geliştirme, klasik fizik, erkek fizik, fitness, fit model ve 6 istasyonlu parkurdan oluşan fitness challenge gibi dallar vardı. Tekerlekli sandalye grubu ve çocuklar için ayrı çocuk fitness yarışması da var. Dalını antrenörün ve velinle birlikte seç.', 'tvgfbf.gov.tr', '2026-12-29'],
+    ['vg_gun', 'Yarışma günü nelere dikkat etmeliyim?', /\b(yarisma gunu\w*|ne giy\w*|kiyafet\w*|mayo\w*|boya\w*|krem\w*|sahne\w*|anons\w*|on kayit\w*|kayit\w*|yanimda ne\w*)\b/,
+      'Kafile listesi ve çevrim içi ön kayıt önceden yapılmalı. Vizeli lisansını ve kimliğini götür. Kıyafetin kurala uygun olsun; krem boya yasaktır. Büyük ve genç yarışmalarında üçüncü anonsta hazır değilsen diskalifiye olursun. Çocuk fitness yarışmasında takı, gözlük, saat ve vücut yağı yasaktır.', 'tvgfbf.gov.tr', '2026-12-29'],
+    ['vg_salon', 'Spor salonuna kaç yaşında gidebilirim?', /\b(salon\w*|gym\w*|agirli[kg]\w* (kaldir|calis)\w*|tek basi\w*|yalniz\w*|gozetim\w*|antrenorsuz\w*)\b/,
+      'Kural: yönetmelik en küçük spor yaşını doldurmanı ister ama sayı yazmaz; salona ve il spor müdürlüğüne sor. 18 yaşından küçüksen velinin yazılı izni gerekir. Salonda yeterlilik belgesi ve antrenörün belgesi asılı olmalı. Tavsiye: antrenör yanında değilken ağırlık kaldırma.', 'tvgfbf.gov.tr', '2026-12-29'],
+    ['vg_bilekguv', 'Bilek güreşinde kolumu nasıl korurum, neler faul?', /\bbilek gures\w*.*\b(kol(u|um|umu|un)?|omuz\w*|faul\w*|kural\w*|guvenli\w*|durus\w*|koru\w*|dirsek\w*|kiril\w*|nasil (yap|gures|oyna|tut)\w*)\b|\b(dirse[kg]\w*|omzu\w*|faul\w*)\b/,
+      'Yanlış duruşta kolun kırılabilir. Omuzların masaya paralel, yüzün yarışan eline dönük olsun; el, kol ve omuz aynı çizgide kalsın. Omzunu elinin önüne geçirip bastırma. Hakem uyarırsa hemen düzelt. Dirseğini pedden kaldırmak ve omzunla orta çizgiyi geçmek fauldür. Hakem ya da antrenör yokken güreşme.', 'tvgfbf.gov.tr', '2026-12-29'],
+    ['vg_bilek', 'Bilek güreşine nasıl katılırım, hangi yaş grubundayım?', /\bbilek gures\w*\b(?!.*\b(kol(u|um|umu|un)?|omuz|faul|kural|guvenli|durus|koru|dirsek|kiril|nasil (yap|gures|oyna|tut)|itiraz|ne zaman|lisans|milli))/,
+      '2027 için hesabım: U15 2012-2013, U18 2009-2011, U23 2004-2008, büyükler 2003 ve öncesi doğumlular. 2014 doğumlular için belgeler çelişiyor; yarışmanın talimatını bekle. 2026\'da bireysel lisansla da katılınabiliyordu; vize, il müdürlüğü onaylı liste ve ön kayıt gerekiyordu. Sağ ve sol kol ayrı yarışılır.', 'tvgfbf.gov.tr', '2026-12-29'],
+    ['vg_itiraz', 'Nasıl itiraz edilir?', ITIRAZ,
+      'Antrenörün ya da kulüp idarecin hemen Merkez Hakem Kuruluna dilekçe verir ve karar açıklanana kadar masadan ayrılmaz; sonradan yapılan itiraz kabul edilmez. İkisi de salonda yoksa sen, çocuk fitness yarışmasında velin de verebilir. Bilek güreşinde itirazı antrenörün hemen yapar.', 'tvgfbf.gov.tr', '2026-12-29'],
+    ['vg_takvim', '2027 yarışmaları ne zaman?', TAKVIM,
+      'Federasyonun sitesinde 2027 takvimini 29 Aralık 2026 günü bulamadım, bu yüzden tarih veremem. Tarih, yaş grupları ve son kayıt günü her yarışmanın talimatında duyurulur. Federasyonun duyurular sayfasını izle.', 'tvgfbf.gov.tr', '2026-12-29'],
+  ],
   // Voleybol — YSPORTS_EGITIM/FEDERASYONLAR/23_VOLEYBOL.md
   3: [
     ['vb_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
