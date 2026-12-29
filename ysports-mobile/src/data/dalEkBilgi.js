@@ -7,7 +7,7 @@ const MT = 'muaythai.gov.tr', G = '2026-12-28';
 const SEMINER = 'muaythai.gov.tr (seminer videoları, 2021)', G2 = '2026-12-29';   // otomatik altyazıdan; yalnız açıkça anlaşılan
 const TBAD = 'badminton.org.tr', TAT = 'taf.gov.tr (Atıcılık Federasyonu)', TAF = 'taf.org.tr', GT = 'Atletizm Federasyonu talimatları (Spor Hizmetleri Genel Müdürlüğü)';
 // Federasyonların ortak sorularının tanıma kuralları
-const TAKVIM = /\b(takvim\w*|(sampiyona|yaris|musabaka|lig)\w* .*ne zaman|hangi tarih\w*|tarihleri\w*|2027 .*(yaris|sampiyona)\w*)\b/;
+const TAKVIM = /\b(takvim\w*|(sampiyona|yaris|musabaka|lig|maclar)\w* .*ne zaman|hangi tarih\w*|tarihleri\w*|2027 .*(yaris|sampiyona)\w*)\b/;
 const LISANS = /\b(lisans\w* .*(belge|evrak|kac yas|yenile|gerek|iste)\w*|kac yas\w* .*lisans\w*|vize\w*)\b/;
 const TRANSFER = /\b(takim\w* degis\w*|transfer\w*|kulu(p|b)\w* .*(degis|ayril|gec|birak)\w*|muvafakat\w*|ilisiksiz\w*)\b/;
 const ITIRAZ = /\b(itiraz\w*|juri\w*|hakem\w* .*(yanlis|hata|haksiz)\w*)\b/;
@@ -25,6 +25,31 @@ const ATLETIZM = [
     'Evet. 35 yaşını dolduran, vizeli lisansla master yarışlarına katılabilir. Engel ve alet ölçüleri genel kategoriden farklı olabilir. Her yarış master sporculara açık değildir; yarışmanın statüsüne bak.', GT, G2],
 ];
 export const DAL_EK = Object.freeze({
+  // Ragbi — YSPORTS_EGITIM/FEDERASYONLAR/33_RAGBI.md
+  36: [
+    ['rg_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      'Gençlik ve spor il ya da ilçe müdürlüğüne başvurursun. Sağlık raporu, fotoğraf ve 18 yaşından küçüksen veli izni gerekir; izin e-Devlet\'ten de verilebilir. Kulüp lisansı için kulüp belgesi de istenir. Beş yaşını tamamlamış olman gerekir. Lisansını her sezon vize ettir.', 'trf.gov.tr', '2026-12-29'],
+    ['rg_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
+      'Genelde eski kulübünün izni, yeni kulüple sözleşme ve 18 yaşından küçüksen veli izni gerekir. O sezon eski kulübünle resmî maça çıktıysan geçişin engellenebilir. Okul için il değiştirenlere ayrı kural var. Federasyonun belgeleri birbirinden farklı olduğundan önce il müdürlüğüne sor.', 'trf.gov.tr', '2026-12-29'],
+    ['rg_bicim', '7\'li ile 15\'li ragbi arasında ne fark var?', /\b((7|15|yedi|on bes)( ?l[iu]\w*| kisi\w*).*|kac (kisi|oyuncu|dakika)\w*|mac\w* (sure|kac)\w*|devre\w*)\b/,
+      '7\'lide sahada yedi, 15\'lide on beş oyuncu olur. Uluslararası kurala göre 7\'li maç yedişer dakikalık iki yarıdır; 15\'li yetişkin maçında yarılar kırkar dakikadır. Saha aynı boydadır, bu yüzden 7\'lide daha çok boş alan ve koşu vardır. Genç kategorilerde süre kısalabilir. Yarışmanın statüsüne bak.', 'trf.gov.tr', '2026-12-29'],
+    ['rg_sayi', 'Ragbide nasıl sayı kazanılır?', /\b(sayi (kazan|yap|at|nasil|kac)\w*|nasil sayi\w*|try\w*|conversion\w*|drop\w*|kac sayi\w*|sayilar\w*)\b/,
+      'Topu rakibin sayı alanında yere bastırırsan try olur: 5 sayı. Ardından kaleye vuruş yaparsınız; girerse 2 sayı daha. Penaltı vuruşu ve top yere sektirilip yapılan drop vuruşu 3\'er sayıdır. Rakip, büyük olasılıkla olacak bir try\'ı faulle önlerse hakem doğrudan 7 sayı verir.', 'trf.gov.tr', '2026-12-29'],
+    ['rg_pas', 'Topu öne atarsam ne olur, ofsayt nedir?', /\b(one (at|pas|dusur|vur)\w*|pas(i|lar|im|ta)?|ofsayt\w*|top\w* (elimden )?dus\w*)\b/,
+      'Top elle yalnız yana ya da geriye atılır. Yanlışlıkla öne atar ya da düşürürsen oyun genelde rakibin scrumıyla başlar; bilerek yaparsan penaltı olur. Ayakla öne vurabilirsin. Topla oynayan arkadaşının önündeysen ofsayttasın: oyuna karışma, geri dön.', 'trf.gov.tr', '2026-12-29'],
+    ['rg_scrum', 'Scrum ve line-out nedir?', /\b(scrum\w*|skram\w*|line ?out\w*|tac(a|tan|ta)?)\b/,
+      'Scrum, küçük bir hatadan sonra iki takımın kenetlenip top için itiştiği başlangıçtır. Line-out, top taca çıkınca iki sıranın arasına topun atılmasıdır. Scrumı çökertmek yasaktır. Genç kategorilerde itme mesafesi sınırlıdır. İkisini de yalnız antrenörünün gözetiminde öğren; arkadaşlarınla kendi başınıza denemeyin.', 'trf.gov.tr', '2026-12-29'],
+    ['rg_tackle', 'Hangi tackle yasak?', /\b(tackle\w*|takil\w*|tekil\w*|yasak\w*|rakibi (tut|dusur|indir)\w*|(tut|dusur)mek (serbest|yasak)\w*)\b/,
+      'Başa ve boyna temas, havadaki ya da topsuz oyuncuya tackle, tutmadan çarpma, kaldırıp baş üstüne düşürme yasaktır; penaltı olur, kart çıkabilir. İzin verilen yükseklik amatör ragbide daha aşağıdır; antrenörüne sor. Tackle\'ı yalnız antrenör gözetiminde öğren, kendi başına deneme.', 'trf.gov.tr', '2026-12-29'],
+    ['rg_kart', 'Sarı ve kırmızı kart görürsem ne olur?', /\b(kart(i|lar|lari|ta)?|kirmizi\w*|sari\w*|oyundan (at|cik)\w*)\b/,
+      'Sarı kartta 15\'lide on, 7\'lide iki dakika dışarıda beklersin; takımın eksik oynar. İkinci sarı da oyundan çıkarır. Kırmızıda o maça dönemezsin ve sonraki maçta da oynayamazsın. Ağır olaylarda ceza uzayabilir. Yarışmanın statüsüne bak.', 'trf.gov.tr', '2026-12-29'],
+    ['rg_malzeme', 'Ne giymeliyim, dişlik zorunlu mu?', /\b(ne giy\w*|kiyafet\w*|malzeme\w*|dislik\w*|ayakkabi\w*|krampon\w*|baslik\w*|omuzluk\w*|eldiven\w*|forma\w*)\b/,
+      'Forma, şort, çorap ve zemine uygun ayakkabı gerekir. Uluslararası kural dişliği önerir, zorunlu demez; federasyonun U16 kuralı onu ekipman örneği olarak sayar, yanında bulundur. Yumuşak başlık ve omuzluk serbesttir. Takı, sert parça ve parmaklı eldiven yasaktır. Yarışmanın statüsüne bak.', 'trf.gov.tr', '2026-12-29'],
+    ['rg_itiraz', 'Maç sonucuna nasıl itiraz edilir?', ITIRAZ,
+      'İtirazı sen değil, kulübün yapar: maç bittikten sonra 1 saat içinde, yazılı, gerekçeli ve bedeli yatırılarak. Hemen antrenörüne söyle. Hakemin oyun içindeki teknik kararı kesindir; itiraz cezalı oyuncu, sahte lisans ya da yaşı uymayan oyuncu gibi konularda yapılır.', 'trf.gov.tr', '2026-12-29'],
+    ['rg_takvim', '2027 maçları ne zaman?', TAKVIM,
+      '2027 faaliyet takvimi 29 Aralık 2026\'da yayımlanmamıştı. Bulduğum tek tarih 7\'li olimpik seçmeler: kadınlar 6-8 Ocak, erkekler 9-11 Ocak, Kemer; yalnız ilan edilen listedekiler katılır. Ötekiler için federasyonun sitesine bak.', 'trf.gov.tr', '2026-12-29'],
+  ],
   // Otomobil Sporları ve karting — YSPORTS_EGITIM/FEDERASYONLAR/13_OTOMOBIL.md
   72: [
     ['om_lisans', 'Kaç yaşında lisans alabilirim, ne gerekir?', LISANS,

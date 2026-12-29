@@ -424,3 +424,8 @@ otokros
 pite
 rallikros
 vizörlü
+scrum
+scrumı
+scrumıyla
+tackle'ı
+try'ı
