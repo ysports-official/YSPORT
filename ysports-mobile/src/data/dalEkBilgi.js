@@ -25,6 +25,33 @@ const ATLETIZM = [
     'Evet. 35 yaşını dolduran, vizeli lisansla master yarışlarına katılabilir. Engel ve alet ölçüleri genel kategoriden farklı olabilir. Her yarış master sporculara açık değildir; yarışmanın statüsüne bak.', GT, G2],
 ];
 export const DAL_EK = Object.freeze({
+  // Voleybol — YSPORTS_EGITIM/FEDERASYONLAR/23_VOLEYBOL.md
+  3: [
+    ['vb_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      '8 yaşını dolduran, e-Devlet\'ten ya da il veya ilçe spor müdürlüğünden başvurur. 18 yaş altında veli izni, kulüp lisansında kulüp belgesi gerekir. Sezon 1 Temmuz\'da başlar, 30 Haziran\'da biter; lisans her sezon vize ettirilir, vizesiz resmî maça çıkamazsın. Plaj voleybolunda bireysel lisans gerekir.', 'tvf.org.tr', '2026-12-29'],
+    ['vb_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
+      'Genelde sezonda bir transfer yapılır. 14. yaş gününe gelmediysen kulüp izni gerekmez; veli izni ve yeni kulüple sözleşme yeter. Daha büyüksen genelde kulübünün yazılı izni ve o sezon eski kulübünle resmî maça çıkmamış olman gerekir. Durumunu il spor müdürlüğüne sor.', 'tvf.org.tr', '2026-12-29'],
+    ['vb_file', 'File yüksekliği ve top yaşa göre nasıl?', /\b(file\w* (kac|yuksek|boy|ne kadar)\w*|filenin\w*|kac metre\w*|top\w* (kac|agir|boy|gram|numara)\w*)\b/,
+      'Midi kızlarda file 2,15, erkeklerde 2,24 metredir; midi erkek finali için yarışmanın talimatına bak. Küçük, yıldız ve gençte kızlar 2,24, erkekler 2,43 metre oynar. 2025-26 mini kitabında file 2,15 metredir. Top 260-280 gramdır, minide daha hafiftir.', 'tvf.org.tr', '2026-12-29'],
+    ['vb_set', 'Set ve maç nasıl kazanılır?', /\b(kac set\w*|set\w* kac\w*|set(i|ler)? (nasil|al|kazan)\w*|mac\w* (nasil )?(kazan|kac)\w*|kac sayi\w*|tie ?break\w*|besinci set\w*)\b/,
+      '25 sayıya en az 2 farkla ulaşan seti alır. Üç set alan maçı kazanır; 2-2 olursa beşinci set 15 sayıdır, yine 2 fark gerekir. 2025-26 mini kitabında iki set yeter, üçüncü set 15 sayıdır.', 'tvf.org.tr', '2026-12-29'],
+    ['vb_mini', 'Mini ve midi voleybolun farkı ne?', /\b(mini|midi|minik|minide|midide)\b(?!.*\b(yas|dogum|file|lisans|kac set))/,
+      '2025-26 kitaplarına göre minide sahada 4 kişi oynar, saha küçüktür, servis alttan atılır, top tam üç vuruşla geçirilir. Midide 6 kişi oynar, servis sıçramadan atılır. İkisinde de üst üste iki servis sayısından sonra servisi atan değişir. Yeni sezon kitabını antrenörüne sor.', 'tvf.org.tr', '2026-12-29'],
+    ['vb_rotasyon', 'Rotasyon nedir, pozisyon hatası ne zaman olur?', /\b(rotasyon\w*|pozisyon hata\w*|yer (don|degis)\w*|donus sira\w*|kac kisi\w*)\b/,
+      'Sahada altı kişi vardır. Rakipten servis hakkını alınca takımın saat yönünde bir yer döner. Servise vurulduğu anda karşılayan takım sırasındaki yerde olmalıdır, yoksa rakibe sayı ve servis gider. Dünya kuralında servis atan takım istediği yerde durabilir; midide iki takım da sırada durur.', 'tvf.org.tr', '2026-12-29'],
+    ['vb_libero', 'Libero ne yapabilir, ne yapamaz?', /\b(libero\w*)\b/,
+      'Farklı renk forma giyer, yalnız arka hatta oynar. Servis atamaz, blok yapamaz, tamamen file üstündeki topa hücum edemez. Ön bölgeden parmak pası verirse arkadaşı o topa file üstünden vuramaz. Değişimi oyuncu değişikliği sayılmaz, arada bir ralli gerekir. Midi için yarışmanın talimatına bak.', 'tvf.org.tr', '2026-12-29'],
+    ['vb_hata', 'Serviste ve filede hangi hatalar yapılır?', /^(?!.*\blibero).*\b(servis\w*|filey\w* (deg|dokun|carp)\w*|dort vurus\w*|(uc|dort|kac) (vurus|kez|kere)\w*|top\w* tut\w*|ayakla\w*|hangi hata\w*|blok\w*)\b(?!.*\blibero)/,
+      'Düdükten sonra 8 saniye içinde servis at; vururken ya da sıçrarken çizgiye basma. Topla oynarken antenler arasındaki fileye değme. Takım en çok üç kez vurur, dördüncü vuruş hatadır; blok sayılmaz. Topu tutma, ayağının tamamıyla rakip alana geçme.', 'tvf.org.tr', '2026-12-29'],
+    ['vb_mola', 'Mola, değişiklik ve kartlar nasıl işler?', /\b(mola\w*|oyuncu degis\w*|degisiklik\w*|sari kart\w*|kirmizi kart\w*|kart\w*)\b/,
+      'Her sette 30 saniyelik 2 mola ve 6 değişiklik vardır. Çıkan ilk altı oyuncusu o sette bir kez, kendi yerine döner. Sarı kart uyarıdır; kırmızı rakibe sayı ve servis verir. İki kart aynı elde setten, ayrı ellerde maçtan çıkarır. Mini ve midide kural farklıdır.', 'tvf.org.tr', '2026-12-29'],
+    ['vb_forma', 'Formam nasıl olmalı, takı takabilir miyim?', /\b(forma\w*|ne giy\w*|kiyafet\w*|kupe\w*|kolye\w*|taki(lar\w*|yla|si|yi)?|gozluk\w*|dizlik\w*)\b/,
+      'Takımın forması tek tip ve numaralı olur; numara göğüste ve sırtta bulunur. Libero farklı renk giyer. Seni ya da başkasını sakatlayabilecek eşya takılmaz. Gözlük ve lens kendi sorumluluğundadır. Numara aralığı kategoriye göre değişir; yarışmanın talimatına bak.', 'tvf.org.tr', '2026-12-29'],
+    ['vb_itiraz', 'Nasıl itiraz edilir?', ITIRAZ,
+      'Sen tartışma, kaptanına ya da antrenörüne söyle. Kural itirazı top oyun dışı olunca hemen sözlü yapılır. Türkiye talimatı yazılı itirazı maç bitmeden ister, dünya kuralı maç sonunda cetvele yazdırır; güvenli yol ikisini de yapmaktır. Yaş ve lisans itirazı, hakemler cetveli imzalamadan yazılı yapılır.', 'tvf.org.tr', '2026-12-29'],
+    ['vb_takvim', '2027 yarışmaları ne zaman?', TAKVIM,
+      'Türkiye Şampiyonasına takımınla, ilindeki ligde gereken dereceyi yaparak gidersin. Genç, yıldız, küçük ve midide yapılır, minikte yoktur. İl sonuçları federasyona en geç 5 Mart 2027 günü bildirilir. Şampiyonaların gün ve yerleri programda yazmıyor; federasyonun duyurusuna bak.', 'tvf.org.tr', '2026-12-29'],
+  ],
   // Triatlon — YSPORTS_EGITIM/FEDERASYONLAR/21_TRIATLON.md
   64: [
     ['tr_guvenlik', 'Yüzerken yorulursam ne yaparım, tek başıma yüzebilir miyim?', /\b(yoruldu\w*|yorulur\w*|zorlan\w*|kramp\w*|tek basi\w*|yalniz\w*|acik su\w*|samandira\w*|tekneye tut\w*|panik\w*|guvenli\w*)\b/,

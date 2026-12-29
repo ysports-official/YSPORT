@@ -223,6 +223,7 @@ alamaz
 alamazsa
 alamazsın
 alan
+alana
 alanda
 alandaki
 alandan
@@ -315,6 +316,7 @@ altındaysan
 altının
 altışar
 altıysan
+alttan
 altyapı
 altyapıda
 altyapısı
@@ -379,6 +381,7 @@ anonsa
 anonsta
 antalya
 antalya'da
+antenler
 antrenman
 antrenmana
 antrenmanda
@@ -479,6 +482,7 @@ arızada
 arızi
 arka
 arkadan
+arkadaşı
 arkadaşıma
 arkadaşının
 arkadaşınla
@@ -525,9 +529,7 @@ aşağıdan
 aşağıdır
 aşağısını
 aşağıya
-aşamada
 aşamalardan
-aşamalı
 aşamasında
 aşan
 aşanı
@@ -547,6 +549,7 @@ atağı
 atak
 atalım
 atama
+atamaz
 atan
 atar
 atarım
@@ -623,6 +626,7 @@ ay
 aya
 ayağa
 ayağın
+ayağının
 ayağınla
 ayak
 ayakkabı
@@ -815,6 +819,7 @@ basic
 basit
 basketbol
 basketbolla
+basma
 basmadan
 basmak
 bastırırsan
@@ -1306,6 +1311,7 @@ bozulursa
 bozuyor
 böl
 bölge
+bölgeden
 bölgeleri
 bölgenin
 bölgenizdeki
@@ -1450,6 +1456,8 @@ canlı
 ceket
 cepli
 cetvel
+cetvele
+cetveli
 cevabı
 cevabın
 cevabını
@@ -1618,6 +1626,7 @@ cümleyle
 çıkabilir
 çıkabilirsin
 çıkamaz
+çıkamazsın
 çıkan
 çıkar
 çıkarabilir
@@ -1989,6 +1998,7 @@ derecesi
 derecesidir
 derecesini
 dereceye
+dereceyi
 derhal
 deri
 derin
@@ -2609,6 +2619,7 @@ elit
 elite
 elle
 eller
+ellerde
 ellerin
 ellerini
 ellik
@@ -2905,6 +2916,7 @@ fikir
 fikri
 fikrî
 file
+filede
 fileye
 filtrele
 filtresi
@@ -2945,6 +2957,7 @@ form
 forma
 formada
 formalı
+formam
 forman
 forması
 formasında
@@ -3020,6 +3033,7 @@ geçince
 geçip
 geçir
 geçirdiğimiz
+geçirilir
 geçiş
 geçişi
 geçişin
@@ -3092,6 +3106,7 @@ geliyorsa
 gelmeden
 gelmediğini
 gelmediyse
+gelmediysen
 gelmelisin
 gelmemek
 gelmeyen
@@ -3105,6 +3120,7 @@ gençlerde
 gençlere
 gençleri
 gençlik
+gençte
 genel
 genelde
 genelgesinde
@@ -3176,6 +3192,7 @@ giderin
 gideriz
 giderken
 giderlerde
+gidersin
 gidilir
 gidip
 gidişatını
@@ -3269,6 +3286,7 @@ google
 göbeğin
 göğsün
 göğüs
+göğüste
 göğüsten
 gökyüzünü
 göl
@@ -3360,6 +3378,7 @@ görmesi
 görmez
 görsel
 görülen
+görülenler
 görülme
 görülmedi
 görülmez
@@ -3463,6 +3482,7 @@ gözlük
 gözünde
 gözünü
 gps
+gramdır
 grekoromen
 grekoromende
 gruba
@@ -3563,6 +3583,7 @@ haberlerde
 haberleşebilirsin
 hafif
 hafifletelim
+hafiftir
 hafta
 haftada
 haftadaki
@@ -3677,6 +3698,7 @@ hat
 hata
 hatada
 hatadan
+hatadır
 hatalar
 hataları
 hatalarla
@@ -4622,6 +4644,7 @@ karşılaştırıp
 karşılaştırma
 karşılaştırmak
 karşılaştırması
+karşılayan
 karşılığında
 karşılık
 karşılıklı
@@ -4986,9 +5009,12 @@ kişiyi
 kişiyle
 kişiyse
 kitabı
+kitabında
+kitabını
 kitapçığa
 kitapçığı
 kitapçığındadır
+kitaplarına
 kktc'liler
 klasik
 klasikte
@@ -5379,6 +5405,7 @@ küçükse
 küçüksen
 küçüksün
 küçükte
+küçüktür
 küçülttü
 küçülttük
 küçülttüm
@@ -5399,6 +5426,7 @@ lastik
 latin
 lazer
 lazerli
+lens
 libero
 lider
 lideri
@@ -5485,7 +5513,6 @@ maçlarını
 maçlarının
 maçlık
 maçta
-maçtaki
 maçtan
 madde
 maddede
@@ -5666,6 +5693,7 @@ mıyım
 mi
 micro
 midi
+midide
 mikroçipi
 mikrofonla
 mikrofonuyla
@@ -5679,6 +5707,7 @@ minder
 minderden
 mindere
 mini
+minide
 minik
 minikler
 miniklerde
@@ -6135,6 +6164,7 @@ oynanır
 oynanırken
 oynanmaz
 oynar
+oynarken
 oynarsın
 oynat
 oynatıcı
@@ -6158,6 +6188,7 @@ oyuncu
 oyuncular
 oyuncuların
 oyuncunun
+oyuncusu
 oyuncusuna
 oyuncusuysan
 oyuncuya
@@ -6471,7 +6502,6 @@ performans
 performansı
 performansın
 performansına
-performanstır
 periyot
 perşembe
 peşinen
@@ -6489,6 +6519,7 @@ piyasa
 piyasada
 piyasası
 piyon
+plaj
 plak
 plan
 planı
@@ -6767,6 +6798,7 @@ sahtedir
 sakarya
 sakat
 sakatlar
+sakatlayabilecek
 sakatlayan
 sakatlığı
 sakatlık
@@ -6809,6 +6841,7 @@ saniyede
 saniyedeki
 saniyeden
 saniyedir
+saniyelik
 saniyenin
 saniyeniz
 saniyeye
@@ -6901,6 +6934,8 @@ sayısal
 sayısı
 sayısına
 sayısında
+sayısından
+sayıya
 sayıydı
 sayıyı
 sayma
@@ -7005,8 +7040,11 @@ sertifikası
 sertifikasını
 sertifikaya
 servis
+servise
+servisi
 servisim
 servislerin
+serviste
 ses
 sesi
 sesle
@@ -7021,6 +7059,7 @@ setle
 setler
 setlik
 sette
+setten
 seviye
 seviyede
 seviyelerde
@@ -7044,8 +7083,10 @@ shgm
 sıcaklığına
 sıçra
 sıçrama
+sıçramadan
 sıçramanın
 sıçraması
+sıçrarken
 sıçrayarak
 sıçrayınca
 sıçrayış
@@ -7303,6 +7344,7 @@ sorumlu
 sorumludur
 sorumluluğu
 sorumluluğun
+sorumluluğundadır
 sorumluluğundur
 sorumluluk
 sorumlun
@@ -7467,8 +7509,6 @@ sunucu
 sunucuya
 sunulur
 sunuma
-sunumudur
-sunumunda
 sureti
 sutopu
 suya
@@ -7534,6 +7574,7 @@ süzebilir
 şampiyonada
 şampiyonalar
 şampiyonaları
+şampiyonaların
 şampiyonalarında
 şampiyonası
 şampiyonası'na
@@ -7675,6 +7716,8 @@ takımı
 takımımı
 takımın
 takımına
+takımındır
+takımınla
 takımla
 takımlar
 takımlarından
@@ -7731,6 +7774,7 @@ tamamen
 tamamı
 tamamını
 tamamının
+tamamıyla
 tamamla
 tamamladın
 tamamlama
@@ -7791,6 +7835,7 @@ taraflarla
 taraflı
 taraftan
 tarama
+taramalarda
 tarayıcı
 tarayıcıda
 tarım
@@ -7890,6 +7935,7 @@ tekneler
 tekneleri
 teknenin
 tekneye
+tekniğe
 tekniği
 tekniğimi
 teknik
@@ -8388,6 +8434,7 @@ uzunluğunda
 üstüdür
 üstünde
 üstündedir
+üstündeki
 üstünden
 üstündür
 üstüne
@@ -8568,9 +8615,13 @@ vizeni
 vizesi
 vizesiz
 voleybol
+voleybolda
+voleybolun
+voleybolunda
 vp
 vuk
 vurabilirsin
+vuramaz
 vurana
 vurduysa
 vurma
@@ -8578,11 +8629,13 @@ vurmadan
 vurmak
 vurmalısın
 vurucuyken
+vurulduğu
 vurulmaz
 vurulur
 vurur
 vururken
 vuruş
+vuruşla
 vuruşlar
 vuruştan
 vuruşu
@@ -8669,6 +8722,7 @@ yapamaz
 yapamıyorsanız
 yapan
 yapar
+yaparak
 yaparım
 yaparsa
 yaparsam
@@ -8713,6 +8767,7 @@ yapmadın
 yapmadıysanız
 yapmak
 yapmakta
+yapmaktır
 yapmalı
 yapmalıyım
 yapmam
@@ -8990,6 +9045,7 @@ yazın
 yazının
 yazıp
 yazısı
+yazısından
 yazışabileceğimiz
 yazışma
 yazışmayı
@@ -9069,6 +9125,7 @@ yerini
 yerle
 yerler
 yerlerden
+yerleri
 yerlerini
 yerleşik
 yerleşim
@@ -9216,6 +9273,7 @@ yönteminin
 yöntemle
 yöntemleri
 yönü
+yönünde
 yönünden
 yönüne
 yönünün
