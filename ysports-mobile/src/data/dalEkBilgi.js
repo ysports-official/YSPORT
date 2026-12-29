@@ -25,6 +25,31 @@ const ATLETIZM = [
     'Evet. 35 yaşını dolduran, vizeli lisansla master yarışlarına katılabilir. Engel ve alet ölçüleri genel kategoriden farklı olabilir. Her yarış master sporculara açık değildir; yarışmanın statüsüne bak.', GT, G2],
 ];
 export const DAL_EK = Object.freeze({
+  // Okçuluk — YSPORTS_EGITIM/FEDERASYONLAR/06_OKCULUK.md
+  17: [
+    ['oc_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      '8 yaşını dolduran, il ya da ilçe spor müdürlüğüne başvurur; 18 yaş altında veli izni gerekir. Lisans ferdî ya da kulüp adına çıkar. Yarış kategorileri 9 yaşta başlar. Vize her yıl yenilenir, sezon 1 Ocak-31 Aralık arasıdır; vizesiz yarışamazsın. İstenen belgeleri müdürlüğe sor.', 'okculuk.org.tr', '2026-12-29'],
+    ['oc_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
+      'Sezonda bir kez, kulübünün yazılı izni ve yeni kulüple sözleşmeyle geçebilirsin. O sezon eski kulübün adına resmî yarışa çıkmamış olmalısın; seçmeler sayılmaz. İzin yoksa genelde lisansın iki sezon üst üste vizesiz kalması gerekir, o sürede yarışamazsın. Okul ya da aile nedeniyle il değiştirdiysen müdürlüğe sor.', 'okculuk.org.tr', '2026-12-29'],
+    ['oc_yay', 'Klasik yay ile makaralı yay farkı ne?', /^(?!.*\b(bozul|kiril|ariza)).*\b(klasik\w*|makarali\w*|nisangah\w*|yay (cesit|tur|fark)\w*|hangi yay\w*)\b(?!.*\b(kac metre|mesafe))/,
+      'Klasik yayda kiriş iki esnek kanada bağlıdır; nişangahta büyüteç ve su terazisi yasaktır. Makaralı yayda hareketli makaralar vardır; büyüteçli ve su terazili nişangah kullanılabilir. Klasikte eleme setle, makaralıda toplam puanla yapılır. İkisinde de elektronik alet yasaktır. U11 grubunda yalnız klasik yay vardır.', 'okculuk.org.tr', '2026-12-29'],
+    ['oc_mesafe', 'Yaşıma göre mesafe ve hedef kâğıdı ne?', /\b(mesafe\w*|kac metre\w*|hedef kagi\w*|hedef boy\w*|salonda kac\w*)\b/,
+      '2026 kuralında açık hava klasik yay: U11 20, U13 30, U15 40, U18 60, U21 ve Büyükler 70 metre. Makaralı: U13 30, U15 40, U18 ve üstü 50 metre. Salonda herkes 18 metreden atar. Hedef kâğıdı kategoriye göre değişir. 2027 için yarışmanın talimatına bak.', 'okculuk.org.tr', '2026-12-29'],
+    ['oc_eleme', 'Kaç ok atarım, eleme nasıl yapılır?', /\b(kac ok\w*|kac atis\w*|ok sayisi\w*|eleme\w*|set(i|ler|te|le)?|kac saniye\w*|sure(m|si)?)\b/,
+      'U15 ve üstü açık havada 72, salonda 60 ok; U11 ve U13 açık havada 36, salonda 30 ok atar. Üç oka 90, altı oka 180 saniye verilir. Klasik elemede seti kazanan 2, berabere kalan 1 puan alır; 6 puana ulaşan kazanır. Makaralıda 15 okun toplamına bakılır.', 'okculuk.org.tr', '2026-12-29'],
+    ['oc_guvenlik', 'Atış alanında güvenlik ve ışık kuralları ne?', /\b(guvenli\w*|isik\w*|yesil\w*|kirmizi\w*|duduk\w*|ses(i|ler|te)?|ok(lari|lar|u|umu|larimi)? (.* )?(topla|al(mak|abil|ay|ir))\w*|atis cizgi\w*)\b/,
+      'Yayı yalnız atış çizgisinde, başlama işaretinden sonra kendi hedefine doğru ger. Yeşil ışık ve tek ses: atış başlar. Kırmızı ve iki ses: dur, bekleme çizgisinin arkasına geç. Üç sesten önce ok toplamaya gitme. Beş ya da daha çok ses: hemen dur, yeni işareti bekle. Hedeflerin arkasına geçme.', 'okculuk.org.tr', '2026-12-29'],
+    ['oc_ariza', 'Yayım bozulursa, okum sekerse ya da geç atarsam?', /\b(yay\w* (bozul|kiril|kop)\w*|kiris\w* kop\w*|ariza\w*|sek(er|ti|en|erse)\w*|gec (at|kal|gel)\w*|karavana\w*|ok\w* dus\w*)\b/,
+      'Arızada çizgiden çekil, hakeme haber ver; ek süreye güvenme, süreyi hakem söyler. Okun hedeften sekerse atışı durdur, çizgide kal, hakemi çağır. Süre dışında atılan ok, o serideki en yüksek okunu sildirir. Yarışa geç gelirsen kaçırdığın oklar karavana sayılır.', 'okculuk.org.tr', '2026-12-29'],
+    ['oc_kiyafet', 'Yarışta ne giymeliyim?', /\b(ne giy\w*|kiyafet\w*|forma\w*|sort\w*|tayt\w*|kot\w*|ayakkabi\w*|kamuflaj\w*)\b/,
+      'Spor ayakkabı ve kulübünün aynı renk, aynı tasarım spor kıyafetini giy. Ferdî sporcu tamamen beyaz giyer. Kot, tayt, kargo cepli alt, kamuflaj, bot ve terlik yasaktır. Şort ya da etek, kolların yanındayken parmak ucundan kısa olamaz. Kötü havada yağmurluk ve bere serbesttir.', 'okculuk.org.tr', '2026-12-29'],
+    ['oc_itiraz', 'Nasıl itiraz edilir?', ITIRAZ,
+      'İtirazı sen değil, takım yöneticin yapar. Olaydan sonra 5 dakika içinde en yakın hakeme sözlü, 15 dakika içinde yazılı formla başvurulur; teknik jürinin kararı kesindir. Hakemin ok puanı kararına itiraz edilemez; bu yüzden puan yazılmadan oka dokunma, anlaşmazlıkta hakemi çağır.', 'okculuk.org.tr', '2026-12-29'],
+    ['oc_lig', 'Okçuluk ligine nasıl katılırım?', /\b(lig(i|e|de|ler|lerine|ine)?)\b/,
+      'U15 ve U18 liglerine yalnız kulübünle katılırsın. Kulüp her kategoride en çok 8 sporcu yazar, her hafta 3 sporcu seçer. Salonda 18 metreden 60 ok atılır. Bu iki ligin 2026-2027 kaydı bitti. Büyükler ve U21 için Kış Ligi vardır; ferdî sporcu orada yalnız sıralama atışına girer.', 'okculuk.org.tr', '2026-12-29'],
+    ['oc_takvim', '2027 yarışmaları ne zaman?', TAKVIM,
+      '2027: Salon Federasyon Kupası 20-24 Ocak Samsun; Türkiye Kupası 5-9 Nisan Antalya; U13, U15, U18 ve U21 Türkiye Şampiyonası 16-22 Ağustos Bolu; Açık Hava Türkiye Şampiyonası 18-22 Ekim Antalya; Salon Türkiye Şampiyonası 6-10 Aralık Samsun. Tarihler değişebilir; federasyonun faaliyet programına bak.', 'okculuk.org.tr', '2026-12-29'],
+  ],
   // Modern Pentatlon — YSPORTS_EGITIM/FEDERASYONLAR/69_MODERN_PENTATLON.md
   69: [
     ['pn_lisans', 'Lisans ve vize için ne gerekir?', LISANS,

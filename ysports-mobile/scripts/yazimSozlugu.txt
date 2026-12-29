@@ -345,6 +345,7 @@ anlaşmalı
 anlaşması
 anlaşmaya
 anlaşmazlıklarında
+anlaşmazlıkta
 anlat
 anlatayım
 anlatılır
@@ -442,11 +443,13 @@ arazide
 arda
 ardahan
 arıyor
+arızada
 arızi
 arka
 arkadan
 arkadaşıma
 arkana
+arkasına
 arkasından
 arkaya
 arşiv
@@ -503,6 +506,7 @@ atan
 atar
 atarım
 atarken
+atarsam
 ateşli
 atı
 atıcılık
@@ -521,6 +525,7 @@ atış
 atışa
 atışı
 atışın
+atışına
 atışları
 atışlarında
 atıştan
@@ -922,8 +927,10 @@ beni
 benimsediği
 benzeri
 benzerleri
+berabere
 beraberlik
 beraberlikte
+bere
 beslenme
 beş
 beşer
@@ -1158,6 +1165,7 @@ boşluk
 boşlukları
 boşsa
 boştu
+bot
 botsuz
 bowling
 boy
@@ -1172,6 +1180,7 @@ bozarsa
 bozmayan
 bozuk
 bozulur
+bozulursa
 bozuyor
 böl
 bölge
@@ -1298,12 +1307,15 @@ büyükşehir
 büyükte
 büyüme
 büyümeden
+büyüteç
+büyüteçli
 bwf
 c
 can
 canlandırmak
 canlı
 ceket
+cepli
 cetvel
 cevabı
 cevabın
@@ -1506,6 +1518,7 @@ cümleyle
 çivili
 çiz
 çizgi
+çizgide
 çizgiden
 çizgilerini
 çizgin
@@ -2668,6 +2681,7 @@ forması
 formasında
 formayı
 formda
+formla
 formu
 formunu
 forvet
@@ -2735,6 +2749,7 @@ geçirdiğimiz
 geçiş
 geçişi
 geçişte
+geçme
 geçmedi
 geçmek
 geçmelidir
@@ -2778,6 +2793,7 @@ geliri
 gelirinden
 gelirleri
 gelirse
+gelirsen
 geliş
 gelişen
 gelişim
@@ -2818,6 +2834,7 @@ genellikle
 geniş
 genişliği
 genişliğinde
+ger
 gerçeğe
 gerçek
 gerçekleşen
@@ -2928,6 +2945,7 @@ girmiş
 girmiyor
 girsin
 git
+gitme
 gitmeden
 gitmez
 gitmezsen
@@ -3324,6 +3342,7 @@ hareketler
 hareketleri
 hareketlerin
 hareketlerini
+hareketli
 hareketsiz
 harekette
 harf
@@ -3386,6 +3405,7 @@ hedefe
 hedefi
 hedefimi
 hedefin
+hedefine
 hedefini
 hedefler
 hedefleri
@@ -3393,6 +3413,7 @@ hedeflerin
 hedeflerini
 hedefli
 hedefte
+hedeften
 hediye
 hem
 hemen
@@ -3823,6 +3844,7 @@ istiyorsunuz
 istiyorum
 iş
 işareti
+işaretinden
 işaretine
 işaretle
 işaretlemediğiniz
@@ -3958,6 +3980,7 @@ jimnastik
 jpg
 judo
 jüri
+jürinin
 jürisi
 jürisine
 jüriye
@@ -3969,6 +3992,7 @@ kaç
 kaçan
 kaçılmasını
 kaçıran
+kaçırdığın
 kaçırdıkların
 kaçırdıysan
 kaçırırsa
@@ -4006,6 +4030,7 @@ kadroyu
 kafa
 kafaya
 kafile
+kâğıdı
 kahramanmaraş
 kahverengi
 kahverengide
@@ -4072,6 +4097,7 @@ kalktığında
 kalktığını
 kalma
 kalmak
+kalması
 kalmış
 kalori
 kama
@@ -4096,8 +4122,10 @@ kampına
 kamplara
 kamptaki
 kamu
+kamuflaj
 kamusal
 kamuya
+kanada
 kanalında
 kanalından
 kanat
@@ -4184,6 +4212,7 @@ kararları
 kararlaştırılan
 kararlaştırır
 karate
+karavana
 karbon
 kare
 karede
@@ -4193,6 +4222,7 @@ karelerin
 karesinde
 karesini
 kareyi
+kargo
 karın
 karışık
 karıştırır
@@ -4271,7 +4301,6 @@ kategorine
 kategorini
 kategorinin
 kategorisi
-kategorisinde
 kategorisine
 kategorisinin
 kategoriydi
@@ -4283,6 +4312,7 @@ katılamaz
 katılan
 katılanlar
 katılanlardan
+katıldı
 katıldığı
 katıldılar
 katılım
@@ -4453,6 +4483,7 @@ kesilmeye
 kesilmez
 kesilmişse
 kesin
+kesindir
 kesinlikle
 kesinti
 kesintiler
@@ -4539,6 +4570,7 @@ kimsenin
 kimseye
 kimseyi
 kimseyle
+kiriş
 kispet
 kişi
 kişide
@@ -4560,6 +4592,7 @@ kişiyse
 kitabı
 kitapçığındadır
 klasik
+klasikte
 klasman
 klasmana
 klasmanda
@@ -4952,12 +4985,14 @@ ligi'nin
 ligidir
 ligin
 liginde
+ligine
 liginin
 ligler
 liglerde
 ligleri
 liglerin
 liglerinde
+liglerine
 liglerinin
 link
 linkini
@@ -5033,6 +5068,9 @@ mahkeme
 mahkemeleridir
 mahmuz
 main
+makaralar
+makaralı
+makaralıda
 makul
 makyaj
 malatya
@@ -5064,6 +5102,7 @@ market
 mart
 mart'ta
 marta
+martta
 mas
 masa
 masada
@@ -5314,6 +5353,8 @@ nisan
 nisan'da
 nişan
 nişandaki
+nişangah
+nişangahta
 nitelendirilmesi
 niteliği
 nitelik
@@ -5362,18 +5403,22 @@ odası
 odur
 of
 ok
+oka
 okçuluk
 okçulukta
 okçuluktan
+oklar
 okluk
 oku
 okuduğum
 okuduğunu
 okudum
 okul
+okum
 okuma
 okumak
 okumalısın
+okun
 okunamadı
 okunamaz
 okunan
@@ -5381,6 +5426,7 @@ okundu
 okunduktan
 okunmalı
 okunmaz
+okunu
 okununca
 okunup
 okunuyor
@@ -5414,6 +5460,7 @@ olasılığını
 olay
 olaya
 olayda
+olaydan
 olayın
 olayları
 oldu
@@ -5819,6 +5866,7 @@ oyununda
 örneğini
 örnek
 öteki
+ötekiler
 ötesine
 öyle
 öyledir
@@ -6112,6 +6160,7 @@ rekoru
 rekoruna
 rengi
 rengine
+renk
 renkli
 resim
 resmi
@@ -6366,6 +6415,7 @@ seçenek
 seçenekleri
 seçer
 seçildi
+seçilecek
 seçilemiyor
 seçilen
 seçilir
@@ -6382,13 +6432,13 @@ seçin
 seçiniz
 seçip
 seçme
-seçmede
 seçmeler
 seçmelerde
 seçmelere
 seçmelisin
 seçmesi
 seçmesinde
+seçmesine
 seçmesini
 seçmesinin
 seçmeye
@@ -6404,6 +6454,7 @@ seferinde
 seferle
 sehpada
 sehpaya
+sekerse
 sekiz
 sekmesinde
 sekmesindeki
@@ -6427,6 +6478,7 @@ serbestte
 serbesttir
 seri
 seride
+serideki
 seriler
 serilerde
 serileri
@@ -6447,9 +6499,11 @@ sesi
 sesle
 sesleniyor
 sesli
+sesten
 set
 seti
 setiyle
+setle
 setler
 sette
 seviye
@@ -6531,6 +6585,7 @@ sıralamasıdır
 sıralamasına
 sıralamasında
 sıralamasını
+sıralamasının
 sıralamaya
 sıralamayı
 sıralamayla
@@ -7200,6 +7255,7 @@ tarihte
 tartışma
 tartışmalı
 tartışmasız
+tasarım
 tasarrufta
 tasarrufun
 taslağı
@@ -7225,6 +7281,7 @@ tavsiye
 tavsiyem
 tavsiyesidir
 tayca
+tayt
 taytla
 taze
 tazminat
@@ -7342,11 +7399,14 @@ tenisi
 tepeden
 tepelerden
 tepki
+terazili
+terazisi
 tercih
 tercihine
 tercihini
 tercihlerim
 tercihlerini
+terlik
 ters
 tersi
 tes
@@ -7395,6 +7455,7 @@ topladığı
 topladıkça
 toplam
 toplama
+toplamaya
 toplamaz
 toplamı
 toplamıdır
@@ -7525,6 +7586,7 @@ tüzel
 ucı
 ucu
 ucun
+ucundan
 uç
 uçabilir
 uçabilirim
@@ -7543,6 +7605,7 @@ uçuş
 uçuşu
 uğramanız
 ulaş
+ulaşan
 ulaşılan
 ulaşılır
 ulaşım
@@ -7919,6 +7982,7 @@ ya
 yağ
 yağlı
 yağlıda
+yağmurluk
 yağsız
 yaka
 yakalama
@@ -7954,6 +8018,7 @@ yanına
 yanında
 yanındaki
 yanından
+yanındayken
 yanıtı
 yanıtlamak
 yanıtlanır
@@ -8186,7 +8251,10 @@ yavaş
 yavaşlama
 yavaşlayıp
 yay
+yayda
+yayı
 yayılan
+yayım
 yayımladı
 yayımlamadı
 yayımlamamıştı
@@ -8452,6 +8520,7 @@ yöneltilir
 yönergesine
 yönet
 yönetici
+yöneticin
 yöneticinden
 yöneticinin
 yöneticinindir
