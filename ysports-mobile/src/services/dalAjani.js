@@ -68,7 +68,7 @@ const CEVAP = {
 };
 
 // Bilek güreşi Güreş'in değil, Vücut Geliştirme federasyonunun dalıdır.
-const ADLAR = [...SPORTS_CATALOG.map((s) => ({ s, ad: sade(s.name.replace(/\(.*\)/, '')) })), { s: SPORTS_CATALOG.find((x) => x.id === 39), ad: 'bilek gures' }].sort((a, b) => b.ad.length - a.ad.length);
+const ADLAR = [...SPORTS_CATALOG.map((s) => ({ s, ad: sade(s.name.replace(/\(.*\)/, '')) })), { s: SPORTS_CATALOG.find((x) => x.id === 39), ad: 'bilek gures' }, { s: SPORTS_CATALOG.find((x) => x.id === 48), ad: 'acik su' }].sort((a, b) => b.ad.length - a.ad.length);
 const COKLU = new Set([64, 69]);   // içinde başka dallar olan sporlar
 /** Soruda açıkça başka bir dalın adı geçiyorsa o dal. */
 function baskaDal(s, metin) {
