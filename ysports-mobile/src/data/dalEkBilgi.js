@@ -25,6 +25,29 @@ const ATLETIZM = [
     'Evet. 35 yaşını dolduran, vizeli lisansla master yarışlarına katılabilir. Engel ve alet ölçüleri genel kategoriden farklı olabilir. Her yarış master sporculara açık değildir; yarışmanın statüsüne bak.', GT, G2],
 ];
 export const DAL_EK = Object.freeze({
+  // Dans Sporları — YSPORTS_EGITIM/FEDERASYONLAR/44_DANS_SPORLARI.md
+  65: [
+    ['da_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      'Lisans 4 yaşından itibaren alınır. Sağlık raporu, fotoğraf ve 18 yaş altında veli izniyle il ya da ilçe spor müdürlüğüne başvurulur; kulüp lisansında kulübün belgesi de gerekir. Her sezon vize yaptırılır.', 'tdsf.org.tr', '2026-12-29'],
+    ['da_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
+      'Sezonda bir kez transfer olunur. Kulübün izin verirse ve bu sezon onun adına resmî yarışmaya çıkmadıysan geçebilirsin; millî yarışma ve seçmeler sayılmaz. İzin yoksa genellikle bir yıl beklenir, istisnalar vardır. 18 yaş altında veli izni gerekir.', 'tdsf.org.tr', '2026-12-29'],
+    ['da_kaldirma', 'Eşimi havaya kaldırabilir miyim?', /\b(kaldir\w*|lift\w*|akrobasi\w*|akrobatik\w*|takla\w*)\b/,
+      'Antrenörün yanında olmadan deneme; önce ona sor. Hip hopta mini ve küçük çocuklarda baş üstünde durmak ve akrobasi yasaktır. Salsa çiftlerinde B, C ve D sınıflarında yüksek kaldırma ve akrobasi yasaktır. Diğer dallar için yarışmanın kurallarına bak.', 'tdsf.org.tr', '2026-12-29'],
+    ['da_sinif', 'Sınıf nasıl atlanır, eş değişirse ne olur?', /\b(sinif\w*|es(im|imi|ini)? (degis\w*|ayril\w*)|partner\w*)\b/,
+      'Latin ve standartta çift puan topladıkça E\'den A\'ya yükselir; yeni eşle puan sıfırdan başlar. Salsada sezonda iki etapta ilk ikiye giren üst sınıfa çıkar; eş değiştirmek için teknik kurul onayı gerekir.', 'tdsf.org.tr', '2026-12-29'],
+    ['da_muzik', 'Müzik ve süre ne kadar?', /\b(muzi[kg]\w*|kac dakika\w*|kac saniye\w*|dans\w* .*(sure|dakika)\w*)\b/,
+      'Latin ve standartta her dans 1,5-2 dakikadır. Hip hop solo ve ikilide 1 dakikadır, müziği organizasyon çalar; takımlar kendi müziğiyle 2-5 dakika dans eder. Salsada 1-2,5 dakikadır. Breakingde eleme çıkışı en çok 90 saniyedir.', 'tdsf.org.tr', '2026-12-29'],
+    ['da_kiyafet', 'Çocuklarda makyaj ve kıyafet sınırı ne?', /\b(makyaj\w*|kiyafet\w*|kostum\w*|topuk\w*|topug\w*|ne giy\w*|giyil\w*|oje\w*|sim|tas(li)?)\b/,
+      'Latin ve standartta minikler ve Yıldızlar 1\'de makyaj ve ışıltılı süs yasaktır. Topuk miniklerde en çok 3,5 cm, Yıldızlar 1\'de 5 cm olur. Salsada minik ve çocuklarda yüzde taş ve sim yasaktır. Kıyafetini yarışmadan önce antrenörüne göster.', 'tdsf.org.tr', '2026-12-29'],
+    ['da_breaking', 'Breaking karşılaşması nasıl işler?', /\b(breaking\w*|battle\w*|break ?dans\w*|duello\w*)\b/,
+      'Önce eleme yapılır, başarılı olanlar ilk 16, 8 ya da 4 karşılaşmasına çıkar. İlk 16\'da iki tur dans edilir, 1-1 olursa üçüncüsü yapılır. Hakemler teknik, çeşitlilik, performans, müzik uyumu, yaratıcılık ve kişiliğe bakar.', 'tdsf.org.tr', '2026-12-29'],
+    ['da_gec', 'Geç kalırsam ne olur?', /\b(gec kal\w*|gecik\w*|anons\w*)\b/,
+      'Latin ve standartta kayıt saatinde iki eş de salonda değilse yarışamazsınız. Breakingde üç anonsta gelmeyenin rakibi üst tura çıkar. Salsada en az 120 dakika önce gel; grubunu kaçıran değerlendirilmez.', 'tdsf.org.tr', '2026-12-29'],
+    ['da_itiraz', 'Nasıl itiraz edilir?', ITIRAZ,
+      'Beklemeden, yarışma sürerken yapılır; hemen antrenörüne söyle. Breakingde yarışma bitince itiraz kabul edilmez. Salsada sonraki tur başlamadan yapılmalı. Hip hopta baş hakem karar verir.', 'tdsf.org.tr', '2026-12-29'],
+    ['da_takvim', '2027 yarışmaları ne zaman?', TAKVIM,
+      'Latin ve standart: 19-21 Şubat İzmir, 27-28 Mart Antalya, 28-30 Mayıs Ankara. Salsa ve bachata: 15-17 Ocak Bursa, 26-28 Şubat İzmir, 2-4 Nisan Adana, 7-9 Mayıs Antalya. Hip hop solo ve ikili: 20-21 Nisan İstanbul. Breaking tarihi henüz yok. Tarihler değişebilir.', 'tdsf.org.tr', '2026-12-29'],
+  ],
   // Tırmanma — YSPORTS_EGITIM/FEDERASYONLAR/43_DAGCILIK.md
   44: [
     ['ti_dag', 'Kendi başıma dağa ya da kayaya çıkabilir miyim?', /\b((dag|daga|dagda|kaya\w*|zirve\w*|buzul\w*) .*\b(cik|git|tirman|yap|gir|faaliyet)\w*|(tek|kendi) bas\w* .*\b(tirman|cik|git)\w*|faaliyet izn\w*|dugum\w*|buzul\w*|hangi ip\w*)\b/,

@@ -162,6 +162,7 @@ akışta
 akıştan
 aklında
 akredite
+akrobasi
 aksaray
 aksi
 aktar
@@ -323,6 +324,7 @@ anne
 anonim
 anonimleştirilmiş
 anons
+anonsta
 antalya
 antalya'da
 antrenman
@@ -470,6 +472,7 @@ atışları
 atışlarında
 atlama
 atlamada
+atlanır
 atlar
 atlayış
 atletik
@@ -1196,6 +1199,7 @@ cümleyle
 çağrılır
 çağrılmak
 çağrıştıran
+çalar
 çaldıktan
 çalım
 çalışabilir
@@ -1249,6 +1253,7 @@ cümleyle
 çenene
 çerçevesidir
 çerçevesinde
+çeşitlilik
 çeviklik
 çevir
 çevirme
@@ -1291,6 +1296,7 @@ cümleyle
 çifti
 çiftler
 çiftlerde
+çiftlerinde
 çiz
 çizgi
 çizgiden
@@ -1315,6 +1321,7 @@ cümleyle
 çocuk
 çocukla
 çocuklar
+çocuklarda
 çocukların
 çocuktur
 çoğaltma
@@ -1422,6 +1429,7 @@ değerleme
 değerlendireceğiz
 değerlendirilebilir
 değerlendirilir
+değerlendirilmez
 değerlendirip
 değerlendirir
 değerlendirme
@@ -1761,6 +1769,7 @@ durduruldu
 durdurulur
 durduruluyor
 durmadan
+durmak
 durmalı
 dursun
 durum
@@ -1968,6 +1977,7 @@ eksiksiz
 el
 elazığ
 elde
+elden
 eldiven
 eldivene
 eldiveni
@@ -2060,9 +2070,11 @@ esnafsan
 esnafta
 esneklik
 estetik
+eş
 eşdeğer
 eşik
 eşikleri
+eşimi
 eşit
 eşitleme
 eşitlendi
@@ -2071,6 +2083,7 @@ eşitlik
 eşitlikte
 eşitse
 eşittir
+eşle
 eşleme
 eşlenmişti
 eşleş
@@ -2337,6 +2350,7 @@ geçmişteki
 geçti
 geçtiği
 geçtikten
+gel
 geldi
 geldiği
 geldiğin
@@ -2396,6 +2410,7 @@ genel
 genelde
 genelgesinde
 geneli
+genellikle
 geniş
 genişliği
 genişliğinde
@@ -2424,6 +2439,7 @@ gerekmediğini
 gerekmez
 gerekmiyor
 gerektiğinde
+gerektiğini
 gerektirir
 geri
 geride
@@ -2695,6 +2711,7 @@ grekoromen
 grubu
 grubuna
 grubunda
+grubundadır
 grubunu
 grup
 gruplar
@@ -2870,6 +2887,7 @@ hattında
 hava
 havada
 havalı
+havaya
 havlu
 havuz
 havuzundan
@@ -2974,6 +2992,7 @@ hmk
 hokey
 hokeyi
 home
+hop
 hoş
 hukuk
 hukuka
@@ -3018,6 +3037,7 @@ hükümsüzdür
 ısu
 ışığı
 ışık
+ışıltılı
 ıttf
 i
 iade
@@ -3083,6 +3103,7 @@ ikisi
 ikisinde
 ikisine
 ikisinin
+ikiye
 il
 ilacı
 ilçe
@@ -3411,6 +3432,7 @@ kabul
 kaç
 kaçan
 kaçılmasını
+kaçıran
 kaçırdıkların
 kaçırırsa
 kaçış
@@ -3451,6 +3473,7 @@ kalanlar
 kalça
 kaldı
 kaldır
+kaldırabilir
 kaldırabilirsin
 kaldırılacak
 kaldırılamadı
@@ -3606,6 +3629,8 @@ karşılama
 karşılanır
 karşılaşma
 karşılaşmalar
+karşılaşması
+karşılaşmasına
 karşılaştır
 karşılaştırabilirsin
 karşılaştırılabilir
@@ -3839,6 +3864,7 @@ kısmen
 kısmı
 kış
 kıyafet
+kıyafetini
 kıyaslanmaz
 kız
 kızak
@@ -3881,6 +3907,7 @@ kişidir
 kişileri
 kişilerin
 kişilerle
+kişiliğe
 kişiliğini
 kişilik
 kişiliktir
@@ -4202,6 +4229,7 @@ küresel
 kütahya
 kütüphanesi
 kvkk
+latin
 lazerli
 libero
 lider
@@ -4284,6 +4312,7 @@ mahkemeleridir
 mahmuz
 main
 makul
+makyaj
 malatya
 mali
 malî
@@ -4419,8 +4448,10 @@ miktarı
 milli
 millî
 minder
+mini
 minik
 minikler
+miniklerde
 misin
 misiniz
 miyim
@@ -4478,7 +4509,9 @@ müştereken
 müzakere
 müzakeresi
 müziğe
+müziği
 müziğin
+müziğiyle
 müzik
 müzikle
 nabız
@@ -4757,6 +4790,7 @@ oranlarla
 oranlı
 orantılı
 ordu
+organizasyon
 organizasyonlar
 organize
 orta
@@ -5190,7 +5224,9 @@ rakiplerin
 ralli
 rapor
 raporlara
+raporları
 raporu
+raporum
 raporunu
 raundu
 raunt
@@ -5240,6 +5276,7 @@ ribaunt
 rica
 ringde
 ringe
+risk
 riski
 riskini
 riskli
@@ -5265,6 +5302,7 @@ rüzgâr
 s
 saat
 saati
+saatinde
 saatini
 saatiyle
 saatlerini
@@ -5291,6 +5329,7 @@ sağlayıcı
 sağlayıcıdır
 sağlayıcısı
 sağlayıcısına
+sağlayıp
 sağlığa
 sağlığı
 sağlığın
@@ -5338,6 +5377,7 @@ salon
 salona
 salonda
 salonuna
+salsa
 samsun
 samsun'da
 sana
@@ -5537,6 +5577,7 @@ sıçrayınca
 sıçrayış
 sıfatıyla
 sıfır
+sıfırdan
 sıfırlama
 sıfırları
 sık
@@ -5548,11 +5589,13 @@ sınavda
 sınavı
 sınavını
 sınıf
+sınıfa
 sınıfı
 sınıfına
 sınıflandırıp
 sınıflandırması
 sınıfları
+sınıflarında
 sınır
 sınırdaysa
 sınırı
@@ -5629,6 +5672,7 @@ silme
 silmek
 silmişseniz
 silmiyoruz
+sim
 simetrisi
 simülasyon
 simülatörde
@@ -5674,6 +5718,7 @@ sokmak
 sol
 sola
 sollama
+solo
 somut
 son
 sona
@@ -5856,6 +5901,7 @@ sporu
 sprint
 standardı
 standart
+standartta
 stant
 statü
 statüsü
@@ -5920,6 +5966,7 @@ sürümüyle
 sürüş
 sürüyor
 sürüyorsa
+süs
 süz
 süzebilir
 şamandıra
@@ -5949,6 +5996,7 @@ süzebilir
 şartla
 şartlar
 şartları
+şartlarını
 şarttı
 şarttır
 şeffaflığı
@@ -6314,6 +6362,7 @@ top
 topal
 topla
 topladığı
+topladıkça
 toplam
 toplamaz
 toplamı
@@ -6500,6 +6549,7 @@ uymayan
 uymuyor
 uyum
 uyumludur
+uyumu
 uyumuna
 uyuşmaması
 uyuşmazlık
@@ -6532,6 +6582,7 @@ uzunluğunda
 üçlü
 üçten
 üçüncü
+üçüncüsü
 üçünde
 ülke
 ülkeden
@@ -6824,6 +6875,7 @@ yapılır
 yapılıyor
 yapılmadan
 yapılmadı
+yapılmalı
 yapılmaması
 yapılmasını
 yapılmaz
@@ -6878,6 +6930,7 @@ yararı
 yararına
 yararlanmanızı
 yararlanmayı
+yaratıcılık
 yaratıyorsun
 yardım
 yardımcı
@@ -6896,6 +6949,7 @@ yarışabilir
 yarışacağın
 yarışamaz
 yarışamazsın
+yarışamazsınız
 yarışı
 yarışılır
 yarışılmaz
