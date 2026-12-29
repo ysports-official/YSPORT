@@ -25,6 +25,27 @@ const ATLETIZM = [
     'Evet. 35 yaşını dolduran, vizeli lisansla master yarışlarına katılabilir. Engel ve alet ölçüleri genel kategoriden farklı olabilir. Her yarış master sporculara açık değildir; yarışmanın statüsüne bak.', GT, G2],
 ];
 export const DAL_EK = Object.freeze({
+  // Geleneksel Atlı Sporlar — YSPORTS_EGITIM/FEDERASYONLAR/97_GELENEKSEL_ATLI.md
+  75: [
+    ['ga_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      '7 yaşını doldurmuş olmalısın. Sağlık raporu, fotoğraf ve 18 yaş altında veli izniyle e-Devlet\'ten ya da il veya ilçe spor müdürlüğünden başvurulur. Her dal için ayrı lisans alınır, her sezon vize yaptırılır.', 'tgasdf.gov.tr', '2026-12-29'],
+    ['ga_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
+      'Sezonda her dalda bir kez transfer olunur ve yeni kulüple sözleşme gerekir. Kulübün izin verirse ve o sezon onun adına resmî yarışmaya çıkmadıysan geçebilirsin. İzin vermezse iki sezon beklenir. 18 yaş altında veli izni gerekir; öğrenciler için özel durumlar vardır.', 'tgasdf.gov.tr', '2026-12-29'],
+    ['ga_kask', 'Kask zorunlu mu?', /\b(kask\w*|migfer\w*|yelek\w*|yeleg\w*|koruyucu\w*|guvenli\w*|tek basima\w*)\b/,
+      'Cirit, atlı okçuluk ve rahvan yarışlarında kask zorunludur; oyun sırasında da çıkarılmaz. Kökbörü ve atlı kızak için açık bir kask kuralı bulamadım. Önerim: hangi dal olursa olsun kasksız ve antrenörsüz ata binme.', 'tgasdf.gov.tr', '2026-12-29'],
+    ['ga_cirit', 'Cirit maçı nasıl oynanır?', /\b(ciri[td]\w* (\w+ ){0,2}(oyna|kural|puan|sure|kac dakika|kac kisi|nedir|devre)\w*)\b/,
+      'Takımda 7 asıl, 1-4 yedek oyuncu olur. Maç 40 dakikalık iki devredir. İsabet 4, yakalayıp bağışlama 5, havada tutma 3 puan kazandırır; ihlaller eksi puan yazdırır. Beraberlikte 10 dakikalık ek devre oynanır.', 'tgasdf.gov.tr', '2026-12-29'],
+    ['ga_gec', 'Geç kalırsam ne olur?', /\b(gec kal\w*|gecik\w*|yetisemez\w*|kacta gel\w*)\b/,
+      'Ciritte takım, maç saatinden 30 dakika önce en az 7 atlıyla hazır olmalı; yoksa hükmen yenik sayılır. Okçuluk, rahvan ve kökbörüde son çağrıya kadar gelmeyen hükmen yenik sayılır. Antrenörünle erken git.', 'tgasdf.gov.tr', '2026-12-29'],
+    ['ga_at', 'Ata kötü davranmanın cezası ne?', /\b((at|ata|ati|atim|atimi|atin)\b.*(kotu|eziyet|dov|vur|kirbac|hasta|topal|yoruldu)\w*|kirbac\w*|mahmuz\w*|hayvan\w*)\b/,
+      'Ciritte attan indirme, sarı ya da kırmızı kart verilir. Atlı okçulukta ihtar ve 3 ceza puanı, tekrarında yarışmadan çıkarma vardır. Rahvanda atı döven ya da eziyet eden yarıştan atılır; hasta, topallayan ya da sakat at yarışamaz. Atın iyi değilse antrenörüne ve veterinere söyle.', 'tgasdf.gov.tr', '2026-12-29'],
+    ['ga_belge', 'Atım için hangi belgeler gerekir?', /\b(at(im|imin|in|lar)?\b.*(belge|pasaport|tescil|cip|kayit)\w*|pasaport\w*|mikrocip\w*|tescil\w*)\b/,
+      'At federasyona tescil edilir ve her sezon vizesi yapılır. Mikroçipi olmayan at tescil edilmez. Pasaportu veteriner doldurur; teknik toplantıda gösterilir ve yarış boyunca atın yanında bulunur. Başvuruyu son güne bırakma.', 'tgasdf.gov.tr', '2026-12-29'],
+    ['ga_itiraz', 'Nasıl itiraz edilir?', ITIRAZ,
+      'Yazılı yapılır; hemen antrenörüne söyle. Cirit ve atlı okçulukta süre yarış bittikten sonra 30 dakikadır; ciritte itirazı kulüp başkanı ya da antrenör yapar. Kökbörüde sonuca itiraz 7 gün içinde federasyona yapılır. Rahvan için yarışmanın statüsüne bak.', 'tgasdf.gov.tr', '2026-12-29'],
+    ['ga_takvim', '2027 yarışmaları ne zaman?', TAKVIM,
+      'Federasyonun sitesinde 2027 takvimini bulamadım. Yalnız 9 Ocak 2027 için Ankara\'da, Ankara sporcularına açık bir atlı okçuluk kupası duyurulmuş; son kayıt 5 Ocak. Federasyonun duyurularını izle.', 'tgasdf.gov.tr', '2026-12-29'],
+  ],
   // E-Spor — YSPORTS_EGITIM/FEDERASYONLAR/81_ESPOR.md
   57: [
     ['ep_lisans', 'Lisans ve vize için ne gerekir?', LISANS,

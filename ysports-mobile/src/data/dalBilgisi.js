@@ -125,5 +125,7 @@ export const DAL_BILGISI = Object.freeze({
   70: { yas: ['2027 bölge ve Türkiye şampiyonalarında U16, U18, U24 ve Elite Büyükler kategorileri var. Önceki yılların Alt Genç, Üst Genç ve U23 adları değişti. Yaş, şampiyona tarihindeki yaştır; belgede doğum yılı yazmıyor, kategorini il temsilcine sor.', 'muaythai.gov.tr', '2026-12-28'],
     secme: ['Yol il birinciliği, bölge şampiyonası ve Türkiye Şampiyonasıdır. 2027 talimatına göre Türkiye birincileri uluslararası şampiyonalar için öne çıkar: Elite Büyükler Dünya, U24 Avrupa, Gençler Gençler Dünya Şampiyonası. Bütçeye ve teknik kurula göre değişebilir.', 'muaythai.gov.tr', '2026-12-28'] },
   73: { sira: ['Türkiye için bir puan sıralaması bulamadım. İki ana yarışma türü vardır: taolu (form) ve sanda (dövüş).', GSB] },
+  75: { yas: ['Resmî cirit maçı için 13 yaşından gün almış olmak gerekir. Atlı okçulukta minikler 8-12, yıldızlar 13-15, gençler 16-17, yetişkinler 18 ve üstüdür. Rahvan ve kökbörü için yaş kategorisi bulamadım; yarışmanın statüsüne bak.', 'tgasdf.gov.tr', '2026-12-29'],
+    secme: ['Atlı okçulukta genel klasmana göre seçme kampına çağrılır. Toplam puanın dörtte biri Türkiye Şampiyonası finalinden, dörtte üçü kamptaki yarışlardan gelir. Diğer dalların ölçütünü bulamadım.', 'tgasdf.gov.tr', '2026-12-29'] },
   74: { yas: ['Karakucak: Büyükler 18-45, Gençler 18-20 yaş. Yağlı güreşte boyların yaş aralığını bulamadım.', 'cdn.uww.org'] },
 });

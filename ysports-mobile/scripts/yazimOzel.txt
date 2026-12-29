@@ -305,3 +305,5 @@ League
 league
 Legends
 legends
+kökbörü
+kökbörüde

@@ -257,6 +257,7 @@ almasını
 almayan
 almaz
 almazsan
+almış
 alp
 alt
 alta
@@ -299,6 +300,7 @@ anda
 andaki
 anında
 ankara
+ankara'da
 ankara'dadır
 ankara'dır
 anladım
@@ -463,6 +465,7 @@ atılan
 atılır
 atılma
 atılması
+atım
 atımı
 atın
 atıp
@@ -481,11 +484,13 @@ atletik
 atletizm
 atletizmdeki
 atlı
+atlıyla
 atma
 atmak
 atmalarda
 atmalı
 atta
+attan
 avantajı
 averaja
 avı
@@ -575,6 +580,7 @@ bağımlı
 bağımlılık
 bağımsız
 bağımsızdır
+bağışlama
 bağlamak
 bağlaman
 bağlamından
@@ -930,6 +936,7 @@ binicinin
 biniciye
 biniş
 binişte
+binme
 binmeyi
 bir
 biraz
@@ -1189,6 +1196,7 @@ cinsel
 cinsinden
 cinsiyet
 cirit
+ciritte
 cm
 cm'dir
 cmj
@@ -1208,6 +1216,7 @@ cümleyle
 çağrılır
 çağrılmak
 çağrıştıran
+çağrıya
 çalar
 çaldıktan
 çalım
@@ -1279,6 +1288,7 @@ cümleyle
 çıkarıldı
 çıkarıldığı
 çıkarılır
+çıkarılmaz
 çıkarımı
 çıkarıp
 çıkarır
@@ -1564,10 +1574,12 @@ destekten
 devam
 devlet
 devleti
+devre
 devreden
 devredilemez
 devredilen
 devredilmez
+devredir
 devreye
 devri
 dış
@@ -1770,6 +1782,8 @@ dönüşümlü
 dönüşür
 dördüncü
 dört
+dörtte
+döven
 dövüş
 dripling
 dur
@@ -1822,6 +1836,7 @@ duyuruları
 duyurularına
 duyurularını
 duyuruldu
+duyurulmuş
 duyurulsun
 duyurulur
 duyurusunun
@@ -1989,6 +2004,7 @@ ekranından
 ekranını
 ekranıyla
 ekranların
+eksi
 eksiği
 eksiğini
 eksik
@@ -2195,6 +2211,7 @@ expo
 eyl
 eylül
 ezici
+eziyet
 f
 faaliyet
 faaliyete
@@ -2279,6 +2296,7 @@ filtrele
 filtresi
 final
 finali
+finalinden
 finansal
 firma
 firmada
@@ -2713,6 +2731,7 @@ gösteren
 gösteri
 gösterildikten
 gösterilecek
+gösterilir
 gösterilmesine
 gösterilmeyecek
 gösterilmez
@@ -2898,6 +2917,7 @@ hariç
 harita
 haritada
 haritası
+hasta
 hastalık
 hat
 hata
@@ -3126,8 +3146,10 @@ ihlali
 ihlalidir
 ihlalinde
 ihlalini
+ihlaller
 ihmal
 ihmalden
+ihtar
 ihtiyacın
 ii
 iki
@@ -3574,6 +3596,7 @@ kampanyalarda
 kampanyaya
 kampı
 kampına
+kamptaki
 kamu
 kamusal
 kamuya
@@ -3839,6 +3862,7 @@ kazanabilirsin
 kazanan
 kazanç
 kazandıran
+kazandırır
 kazanılan
 kazanır
 kazanırım
@@ -3965,6 +3989,7 @@ kişiyse
 kitapçığındadır
 klasik
 klasman
+klasmana
 klasmanda
 klasmanı
 klasmanının
@@ -4499,6 +4524,7 @@ mevzuatta
 mı
 mi
 midi
+mikroçipi
 mikrofonla
 mikrofonuyla
 miktarı
@@ -4653,6 +4679,7 @@ odur
 of
 ok
 okçuluk
+okçulukta
 okçuluktan
 okluk
 oku
@@ -5015,6 +5042,7 @@ oyunun
 ölçüttür
 ölçütü
 ölçütün
+ölçütünü
 ölçüyle
 öldürme
 ölüm
@@ -5281,6 +5309,8 @@ püskürtmek
 radarla
 rahatsa
 rahatsız
+rahvan
+rahvanda
 raket
 rakibe
 rakibi
@@ -5372,6 +5402,7 @@ s
 saat
 saati
 saatinde
+saatinden
 saatini
 saatiyle
 saatlerini
@@ -5419,6 +5450,7 @@ sahne
 sahte
 sahtedir
 sakarya
+sakat
 sakatlar
 sakatlığı
 sakatlık
@@ -6441,6 +6473,7 @@ tokat
 tonu
 top
 topal
+topallayan
 topla
 topladığı
 topladıkça
@@ -6453,6 +6486,7 @@ toplamında
 toplamından
 toplanır
 toplanmış
+toplantıda
 toplantısına
 toplar
 toplayıp
@@ -6664,6 +6698,7 @@ uzunluğunda
 üçe
 üçlü
 üçten
+üçü
 üçüncü
 üçüncüsü
 üçünde
@@ -6701,6 +6736,7 @@ uzunluğunda
 üstteki
 üsttekinden
 üstü
+üstüdür
 üstünde
 üstündedir
 üstündür
@@ -6892,6 +6928,7 @@ yağlı
 yaka
 yakalama
 yakalanabilir
+yakalayıp
 yakalı
 yakın
 yakında
@@ -7050,6 +7087,7 @@ yarışırım
 yarışlar
 yarışlara
 yarışlarda
+yarışlardan
 yarışları
 yarışların
 yarışlarına
@@ -7176,6 +7214,7 @@ yazdığını
 yazdığınız
 yazdığıyla
 yazdır
+yazdırır
 yazı
 yazıcıya
 yazılamadı

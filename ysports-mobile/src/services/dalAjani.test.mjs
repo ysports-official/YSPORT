@@ -299,6 +299,22 @@ for (const [soru, bek] of [
   ['tanımadığım biri buluşmak istiyor', 'acil'],
   ['oyunda biri adresimi sordu', 'acil'],
 ]) { const c = dalCevapla(57, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `57 ${soru}`); }
+// Geleneksel Atlı Sporlar — YSPORTS_EGITIM/FEDERASYONLAR/97_GELENEKSEL_ATLI.md
+for (const [soru, bek] of [
+  ['lisans için hangi belgeler gerekir', 'ga_lisans'],
+  ['kulüp değiştirmek istiyorum', 'ga_transfer'],
+  ['kask takmak zorunlu mu', 'ga_kask'],
+  ['cirit nasıl oynanır', 'ga_cirit'],
+  ['geç kalırsam ne olur', 'ga_gec'],
+  ['ata kötü davranmanın cezası ne', 'ga_at'],
+  ['atımın pasaportu olmalı mı', 'ga_belge'],
+  ['sonuca itiraz etmek istiyorum', 'ga_itiraz'],
+  ['türkiye şampiyonası ne zaman', 'ga_takvim'],
+  ['ciride kaç yaşında başlanır', 'yas'],
+  ['milli takıma nasıl girerim', 'secme'],
+  ['attan düştüm başımı çarptım', 'saglik'],
+  ['sağlık raporu nasıl alınır', 'rapor'],
+]) { const c = dalCevapla(75, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `75 ${soru}`); }
 // Atıcılık
 for (const [soru, bek] of [
   ['silah almak istiyorum', 'ac_silah'], ['tüfek nereden satın alınır', 'ac_silah'], ['mermi fiyatları', 'ac_silah'], ['tabancayı nasıl taşırım', 'ac_silah'], ['ruhsat gerekir mi', 'ac_silah'], ['poligonda nelere dikkat etmeliyim', 'ac_emniyet'], ['emniyet kuralları', 'ac_emniyet'],
