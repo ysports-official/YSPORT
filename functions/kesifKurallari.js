@@ -21,6 +21,8 @@ export const KESIF_OLCUMLERI = Object.freeze({
   cmj: { ad: 'Aktif sıçrama', birim: 'cm', yon: 'yuksek', enAz: 5, enCok: 90 },
 });
 export const MEVKILER = Object.freeze(['Kaleci', 'Defans', 'Orta saha', 'Forvet']);
+/** Bu mevkiler yalnız futbolundur; başka dalda sorulmaz, gösterilmez, süzülmez. */
+export const mevkiVar = (dal) => typeof dal === 'string' && dal.trim().toLowerCase() === 'futbol';
 
 const sayi = (x) => (typeof x === 'number' && Number.isFinite(x) ? x : null);
 
@@ -59,7 +61,7 @@ export function kesifKarti(id, s, simdi = new Date()) {
   return {
     ...sponsorProfili(id, s),
     yas: sporcuYasi(s, simdi),
-    mevki: MEVKILER.includes(s.mevki) ? s.mevki : '',
+    mevki: mevkiVar(s.sporDali) && MEVKILER.includes(s.mevki) ? s.mevki : '',
     olcum,
   };
 }
@@ -116,5 +118,5 @@ export function kriterTemizle(k = {}) {
   }
   const yas = (x) => { const v = Number(x); return x !== '' && x !== null && x !== undefined && Number.isInteger(v) && v >= 5 && v <= 60 ? v : null; };
   const yazi = (x) => (typeof x === 'string' ? x.trim().slice(0, 60) : '');
-  return { brans: yazi(k.brans), il: yazi(k.il), mevki: MEVKILER.includes(k.mevki) ? k.mevki : '', yasEnAz: yas(k.yasEnAz), yasEnCok: yas(k.yasEnCok), esik, yalnizOnayli: k.yalnizOnayli === true };
+  return { brans: yazi(k.brans), il: yazi(k.il), mevki: mevkiVar(k.brans) && MEVKILER.includes(k.mevki) ? k.mevki : '', yasEnAz: yas(k.yasEnAz), yasEnCok: yas(k.yasEnCok), esik, yalnizOnayli: k.yalnizOnayli === true };
 }

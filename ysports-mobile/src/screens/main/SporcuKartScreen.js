@@ -19,7 +19,7 @@ import { watchVideos } from '../../services/VideoService';
 import { fotografSec, fotografYukle } from '../../services/FotografService';
 import { SOSYAL_AGLAR, kullaniciAdiTemizle, dogrulamaKodu, kartTamamlanma } from '../../services/kartKurallari';
 import { kartMesaji } from '../../services/odemeKurallari';
-import { MEVKILER } from '../../services/kesifKurallari';
+import { MEVKILER, mevkiVar } from '../../services/kesifKurallari';
 import { renk } from '../../theme';
 import Ikon from '../../theme/Ikon';
 
@@ -135,7 +135,7 @@ export default function SporcuKartScreen({ route, navigation }) {
           </TouchableOpacity>
         )}
 
-        <Text style={st.bolum}>Mevki (futbol)</Text>
+        {mevkiVar(kk.sporDali) && <><Text style={st.bolum}>Mevki</Text>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 12 }}>
           {MEVKILER.map((m) => (
             <TouchableOpacity key={m} onPress={() => mevkiSec(m)}
@@ -143,7 +143,7 @@ export default function SporcuKartScreen({ route, navigation }) {
               <Text style={{ color: renk.metin }}>{m}</Text>
             </TouchableOpacity>
           ))}
-        </View>
+        </View></>}
 
         <View style={st.satir}>
           <Text style={st.bolum}>Sponsorlara notun</Text>
