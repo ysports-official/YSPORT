@@ -60,6 +60,10 @@
 | 28 Sörf | 13 | ilk deneme 34 / 4 / 1, sonra 38 / 0 / 1 (39 soru) | 0 |
 | 20 Golf | 14 | ilk deneme 39 / 2 / 1, sonra 42 / 0 / 0 (42 soru) | 1 (forex → fore; arama kuralı düzeltildi) |
 | 21 Binicilik | 14 | ilk deneme 38 / 3 / 1, sonra 41 / 1 / 0 (42 soru) | 0 |
+| 40 Serbest Güreş | 14 | ilk deneme 34 / 5 / 3, sonra 41 / 0 / 1 (42 soru) | 0 |
+| 41 Grekoromen Güreş | 14 | ilk deneme 38 / 4 / 0, sonra 42 / 0 / 0 (42 soru) | 2 (türk bayrağı → Mithat Bayrak, kafa dinlemek → kafakol; söyleyişler düzeltildi) |
+| 29 Dalış | 13 | ilk deneme 35 / 2 / 2, sonra 37 / 0 / 2 (39 soru) | 0 |
+| 53 Atıcılık | 13 | ilk deneme 35 / 3 / 1, sonra 38 / 1 / 0 (39 soru) | 1 (plakçalar → plak; bilinmeyenlere eklendi) |
 
 Pilot maliyeti (30.12.2026): 18 dakika, 5 saatlik %7 → %20, haftalık %56 → %58; arama motorunun yazılması dahil. Metin dosyası 21 KB.
 Bilinen sınır: süzgeçler ve eski kurallar önce geldiği için "saenchai şampiyonlukları" tahmin, "eldivenli dövüş ne zaman çıktı" malzeme cevabı alır.
