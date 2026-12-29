@@ -25,6 +25,29 @@ const ATLETIZM = [
     'Evet. 35 yaşını dolduran, vizeli lisansla master yarışlarına katılabilir. Engel ve alet ölçüleri genel kategoriden farklı olabilir. Her yarış master sporculara açık değildir; yarışmanın statüsüne bak.', GT, G2],
 ];
 export const DAL_EK = Object.freeze({
+  // Kaykay — YSPORTS_EGITIM/FEDERASYONLAR/79_KAYKAY.md
+  68: [
+    ['kk_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      '8 yaşını dolduran, il ya da ilçe spor müdürlüğüne başvurur. Fotoğraf, 18 yaş altında veli izni, kulüp lisansında kulüp belgesi istenir. Kulübün yoksa ferdî lisans alabilirsin. Yarışmak için lisansını her yıl vize ettir.', 'kaykay.org.tr', '2026-12-29'],
+    ['kk_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
+      'Sezonda bir kez transfer olunur. Kulübün izin verirse ve o sezon onun adına resmî yarışmaya çıkmadıysan geçebilirsin; millî yarışlar ve seçmeler sayılmaz. İzin yoksa kural olarak iki yıl beklenir. Okul ya da ailenin taşınması gibi istisnaları il müdürlüğüne sor.', 'kaykay.org.tr', '2026-12-29'],
+    ['kk_fark', 'Park ile sokak (street) arasında ne fark var?', /\b(street\w*|park (ile|ve|mi|nedir|ne)|sokak (ile|ve|mi|nedir|disiplin\w*)|disiplinler\w*)\b/,
+      'Sokakta merdiven, korkuluk, bank gibi engellerde numara yaparsın. Parkta kavisli, derin çanakta hız, akış ve yükseklik öne çıkar. 2026\'da sokak finalinde turlara ek olarak tek numara denemeleri vardı; parkta yalnız turlar yapıldı ve en iyi tur sayıldı.', 'kaykay.org.tr', '2026-12-29'],
+    ['kk_tur', 'Kaç tur atarım, süre ne kadar?', /\b(kac tur\w*|tur\w* (sure|say)\w*|kac dakika\w*|kac saniye\w*|ne kadar sur\w*|numara denem\w*|kac numara\w*)\b/,
+      '2026 Türkiye Şampiyonasında sokak elemesinde 2, parkta 3 tur vardı; en iyi turun sayıldı. Sokakta tur 45 saniye ile 1 dakika arasıydı, finalde 3 numara denemesi eklendi. Toplama kaç numaranın girdiği belgelerde çelişkili; yarışmanın talimatına bak, teknik toplantıda sor.', 'kaykay.org.tr', '2026-12-29'],
+    ['kk_puan', 'Hakemler neye puan verir, düşersem ne olur?', /\b(hakem\w* .*(puan|bak|degerlendir)\w*|dus(ersem|unce|mek|tum|uyorum)\w*|kac puan\w*|ayni numara\w*)\b/,
+      'Her tura 0-100 arası tek puan verilir; numara denemesi de ayrıca 0-100 puan alır. Zorluk, çeşitlilik, temiz iniş, parkuru kullanma ve akış birlikte değerlendirilir. Düşmek ve aynı numarayı tekrarlamak puanını düşürür. Bazı yarışmalarda tur düşünce biter; teknik toplantıda sor.', 'kaykay.org.tr', '2026-12-29'],
+    ['kk_kask', 'Kask ve koruyucu takmak zorunda mıyım?', /\b(kask\w*|koruyucu\w*|dizli[kg]\w*|dirsekli[kg]\w*|ne giy\w*)\b/,
+      '2026 Türkiye Şampiyonasında sokakta 18 yaş altına kask, parkta her yaşa kask, dizlik ve dirseklik zorunluydu; antrenman turları da dâhildi. Özel yarışmalarda kask her yaşta zorunludur. Tavsiyem: her zaman üçünü birden tak ve kaskının çene kayışını bağla.', 'kaykay.org.tr', '2026-12-29'],
+    ['kk_guvenlik', 'Güvenli kaymak için ne yapmalıyım?', /\b(guvenli\w*|sokakta (kay|sur)\w*|yolda\w*|trafik\w*|islak\w*|yagmur\w*|kulaklik\w*|nerede kay\w*|tek basima\w*)\b/,
+      'Kaykay parkında ya da trafiğe kapalı alanda kay, yola çıkma. Kask, dizlik ve dirseklik tak. Önce zemini kontrol et, kulaklık takma, sıranı bekle, ıslak zeminde kayma. Başını çarparsan hemen dur, bir büyüğüne söyle ve doktora görünmeden yeniden kayma.', 'kaykay.org.tr', '2026-12-29'],
+    ['kk_basvuru', 'Yarışmaya nasıl başvururum?', /\b((yaris|sampiyona)\w* .*(basvur|kayit|katil|gir)\w*|mobil uygulama\w*|on kayit\w*)\b/,
+      'Vizeli lisansınla, federasyonun mobil uygulamasından ve ilan edilen günlerde başvurursun. 2026 Türkiye Şampiyonasında il müdürlüğünün onayladığı kafile listesi, 18 yaş altında imzalı veli izni de istendi. Belgeler yarışmaya göre değişir; talimatına bak ve teknik toplantıyı kaçırma.', 'kaykay.org.tr', '2026-12-29'],
+    ['kk_itiraz', 'Nasıl itiraz edilir?', ITIRAZ,
+      'Hemen antrenörüne söyle; itiraz yazılı yapılır. 2018 tarihli eski talimat yarışma bitince 1 saat süre veriyor, 2026 yarışma talimatlarında süre yazmıyor. Geçerli süreyi teknik toplantıda sor. Dünya yarışlarında ilan edilen puana itiraz edilmez, yalnız açıklama istenir.', 'kaykay.org.tr', '2026-12-29'],
+    ['kk_takvim', '2027 yarışmaları ne zaman?', TAKVIM,
+      'Yalnız taslak program var: okul sporları Nisan, sokak etapları Mayıs ve Haziran, sokak finali Ağustos, park yarışmaları Temmuz ve Ekim. Gün ve şehir yazmıyor, aylar değişebilir. Kesin tarih için federasyonun duyurularını izle.', 'kaykay.org.tr', '2026-12-29'],
+  ],
   // Biatlon — YSPORTS_EGITIM/FEDERASYONLAR/64_KAYAK.md
   38: [
     ['bi_lisans', 'Lisans ve vize için ne gerekir?', LISANS,

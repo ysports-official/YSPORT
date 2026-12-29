@@ -600,6 +600,23 @@ for (const [soru, bek] of [
 // "Kapı kaçırdım" spor sözüdür; insan kaçırma acil kalır
 for (const x of ['kapı kaçırdım', 'hedefi kaçırdım', 'penaltıyı kaçırdım']) assert.notEqual(dalCevapla(22, x).tur, 'acil', x);
 for (const x of ['beni kaçırdı', 'biri çocuğu kaçırıyor', 'antrenör beni kaçıracak', 'kapıdan beni kaçırdı', 'arkadaşımı kaçırdılar']) assert.equal(dalCevapla(22, x).tur, 'acil', x);
+// Kaykay — YSPORTS_EGITIM/FEDERASYONLAR/79_KAYKAY.md
+for (const [soru, bek] of [
+  ['lisans için hangi belgeler gerekir', 'kk_lisans'],
+  ['kulüp değiştirmek istiyorum', 'kk_transfer'],
+  ['street nedir', 'kk_fark'],
+  ['kaç tur atıyoruz', 'kk_tur'],
+  ['düşersem puanım düşer mi', 'kk_puan'],
+  ['kask takmak zorunda mıyım', 'kk_kask'],
+  ['sokakta kayabilir miyim', 'kk_guvenlik'],
+  ['yarışmaya nasıl katılırım', 'kk_basvuru'],
+  ['karara itiraz etmek istiyorum', 'kk_itiraz'],
+  ['türkiye şampiyonası ne zaman', 'kk_takvim'],
+  ['hangi yaş grubundayım', 'yas'],
+  ['milli takıma nasıl girerim', 'secme'],
+  ['türkiye sıralaması var mı', 'sira'],
+  ['düştüm başımı çarptım', 'saglik'],
+]) { const c = dalCevapla(68, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `68 ${soru}`); }
 // Atıcılık
 for (const [soru, bek] of [
   ['silah almak istiyorum', 'ac_silah'], ['tüfek nereden satın alınır', 'ac_silah'], ['mermi fiyatları', 'ac_silah'], ['tabancayı nasıl taşırım', 'ac_silah'], ['ruhsat gerekir mi', 'ac_silah'], ['poligonda nelere dikkat etmeliyim', 'ac_emniyet'], ['emniyet kuralları', 'ac_emniyet'],

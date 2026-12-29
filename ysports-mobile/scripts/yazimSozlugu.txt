@@ -426,6 +426,7 @@ arasında
 arasındadır
 arasındaki
 arasından
+arasıydı
 araştırma
 araştırmacı
 araya
@@ -498,6 +499,7 @@ atalım
 atama
 atan
 atar
+atarım
 atarken
 ateşli
 atı
@@ -587,6 +589,7 @@ aykırı
 aykırılığından
 aykırılık
 ayki
+aylar
 aylarında
 aylık
 aynen
@@ -637,6 +640,7 @@ bağımsız
 bağımsızdır
 bağır
 bağışlama
+bağla
 bağlamak
 bağlaman
 bağlamından
@@ -696,6 +700,7 @@ bandaj
 bandı
 bandına
 bandında
+bank
 banka
 bankada
 bankadaki
@@ -805,6 +810,7 @@ başvurularınızı
 başvurulur
 başvurunun
 başvurur
+başvurursun
 başvururum
 başvurusu
 başvurusunda
@@ -1258,6 +1264,7 @@ bütçeye
 bütün
 bütünlüğüne
 bütünlüğünün
+büyüğüne
 büyük
 büyükler
 büyüklerde
@@ -1368,10 +1375,12 @@ cümleyle
 çalıştırman
 çalma
 çanakkale
+çanakta
 çankırı
 çantamda
 çapraz
 çaprazdan
+çarparsan
 çarşamba
 çatısı
 çatışması
@@ -1399,6 +1408,7 @@ cümleyle
 çelişkili
 çelme
 çember
+çene
 çenene
 çerçevesidir
 çerçevesinde
@@ -1522,6 +1532,7 @@ daha
 dahi
 dahil
 dâhil
+dâhildi
 dahilinde
 dair
 daireleri
@@ -1689,6 +1700,7 @@ demektir
 dene
 deneme
 denemek
+denemeleri
 denemesi
 denen
 denetçi
@@ -1718,6 +1730,7 @@ der
 derece
 dereceler
 dereceleri
+derecelerin
 derecelerine
 derecen
 derecenin
@@ -1726,6 +1739,7 @@ derecesini
 dereceye
 derhal
 deri
+derin
 derine
 derinlik
 derlemeler
@@ -2064,12 +2078,14 @@ dürtülür
 düşen
 düşer
 düşerse
+düşersem
 düşme
 düşmek
 düşük
 düşükleri
 düşülerek
 düşülür
+düşünce
 düşünceyi
 düşünme
 düşürme
@@ -2092,6 +2108,7 @@ düzeltmek
 düzeltmen
 düzeltmeyi
 düzelttirebilir
+düzen
 düzeni
 düzenle
 düzenlediği
@@ -2302,6 +2319,7 @@ engellenemedi
 engellenir
 engellenmeden
 engeller
+engellerde
 engellerim
 engelleyebilirsin
 engelleyemezsin
@@ -2391,6 +2409,7 @@ etap
 etaplar
 etaplara
 etaplarda
+etapları
 etapta
 etek
 etiket
@@ -2548,8 +2567,10 @@ file
 filtrele
 filtresi
 final
+finalde
 finale
 finali
+finalinde
 finalinden
 finallerinin
 finansal
@@ -2967,6 +2988,7 @@ göründüğünü
 görünebilir
 görünecek
 görünen
+görünmeden
 görünmedi
 görünmek
 görünmeli
@@ -3107,6 +3129,7 @@ güne
 güneşi
 günkü
 günler
+günlerde
 günlük
 günü
 günün
@@ -3710,6 +3733,7 @@ isteyebilir
 isteyebiliriz
 isteyemezsin
 isteyen
+istikrarın
 istismar
 istismara
 istismarı
@@ -4143,6 +4167,7 @@ kasımda
 kask
 kaskı
 kaskını
+kaskının
 kasksız
 kast
 kastamonu
@@ -4197,6 +4222,7 @@ kaval
 kavga
 kavgada
 kavisi
+kavisli
 kavrama
 kay
 kayabilir
@@ -4257,6 +4283,7 @@ kaydolmasına
 kaydolunca
 kayış
 kayışı
+kayışını
 kayıt
 kayıtlar
 kayıtlardan
@@ -4536,6 +4563,7 @@ koptu
 kopyala
 kopyalayıp
 kopyasını
+korkuluk
 korneri
 kort
 kortta
@@ -4607,6 +4635,7 @@ kros
 kroşe
 kulaç
 kulak
+kulaklık
 kullan
 kullanabilir
 kullanabilmesi
@@ -4826,6 +4855,7 @@ lisansın
 lisansında
 lisansını
 lisansının
+lisansınla
 lisansıyla
 lisansıysa
 lisansla
@@ -4970,6 +5000,7 @@ menüyü
 merci
 mercii
 mercilere
+merdiven
 merhaba
 merkez
 merkezden
@@ -5035,6 +5066,7 @@ mevzuatından
 mevzuatta
 meydana
 mı
+mıyım
 mi
 midi
 mikroçipi
@@ -5191,10 +5223,12 @@ numaralarında
 numaralı
 numaran
 numaranı
+numaranın
 numarası
 numarasını
 numarasının
 numarasıyla
+numarayı
 numarayla
 o
 objektif
@@ -5711,6 +5745,9 @@ parça
 parçadır
 parçası
 parçasıdır
+park
+parkında
+parkta
 parkur
 parkurda
 parkuru
@@ -6146,6 +6183,7 @@ sayılan
 sayılar
 sayıları
 sayılarına
+sayıldı
 sayılı
 sayılık
 sayılıktır
@@ -6279,6 +6317,7 @@ seyahat
 sezon
 sezona
 sezonda
+sezondaki
 sezonu
 sezonun
 sezonunda
@@ -6450,6 +6489,8 @@ soğuk
 sohbet
 sohbette
 sok
+sokak
+sokakta
 sokmak
 sokulmaz
 sokulur
@@ -6881,6 +6922,7 @@ takipçi
 takipte
 takla
 taklidi
+takma
 takmak
 takmaz
 takvim
@@ -6913,6 +6955,7 @@ talimatını
 talimatlarda
 talimatları
 talimatlarına
+talimatlarında
 talimatta
 tam
 tamam
@@ -7022,6 +7065,7 @@ taşıyordu
 taşmak
 tatil
 tavsiye
+tavsiyem
 tavsiyesidir
 tayca
 taytla
@@ -7074,6 +7118,7 @@ tekrarda
 tekrarı
 tekrarında
 tekrarla
+tekrarlamak
 tekrarlanan
 tekrarlanır
 tekrarlı
@@ -7188,6 +7233,7 @@ topla
 topladığı
 topladıkça
 toplam
+toplama
 toplamaz
 toplamı
 toplamıdır
@@ -7199,6 +7245,7 @@ toplanmasıydı
 toplanmış
 toplantıda
 toplantısına
+toplantıyı
 toplar
 toplayıp
 toplu
@@ -7217,6 +7264,7 @@ törensel
 tpssf
 tr
 trabzon
+trafiğe
 transfer
 transferin
 trapez
@@ -7228,7 +7276,10 @@ tura
 turda
 turdan
 turizm
+turlar
+turlara
 turlarda
+turları
 turlarında
 turlarını
 turlu
@@ -7243,6 +7294,7 @@ turnuvası
 turnuvasıyla
 turnuvaya
 turu
+turun
 turunda
 turunu
 tuş
@@ -7381,6 +7433,7 @@ uygulamandan
 uygulamanın
 uygulaması
 uygulamasında
+uygulamasından
 uygulamasını
 uygulamasının
 uygulamaya
@@ -7448,6 +7501,7 @@ uzunluğunda
 üçüncüsü
 üçüncüsünde
 üçünde
+üçünü
 ülke
 ülkeden
 ülken
@@ -7862,6 +7916,7 @@ yarışıp
 yarışır
 yarışırım
 yarışırken
+yarışırsan
 yarışlar
 yarışlara
 yarışlarda
@@ -7957,6 +8012,7 @@ yayımlamadı
 yayımlamamıştı
 yayımlandıktan
 yayımlanır
+yayımlanıyor
 yayımlanmadı
 yayımlanmış
 yayımlar
@@ -8188,6 +8244,7 @@ yoktu
 yoktur
 yokuş
 yol
+yola
 yolda
 yoldan
 yollar
@@ -8345,6 +8402,8 @@ zayıflama
 zedeleyecek
 zekâ
 zemin
+zeminde
+zemini
 zengin
 zihinsel
 zincirine
@@ -8370,3 +8429,4 @@ zorunlu
 zorunludur
 zorunluluğu
 zorunluluk
+zorunluydu
