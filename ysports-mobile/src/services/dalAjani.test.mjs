@@ -346,6 +346,44 @@ for (const [soru, bek] of [
   ['hangi yaş grubundayım', 'yas'],
   ['milli takıma nasıl girerim', 'secme'],
 ]) { const c = dalCevapla(54, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `54 ${soru}`); }
+// Kriket — YSPORTS_EGITIM/FEDERASYONLAR/49_GELISMEKTE_OLAN.md
+for (const [soru, bek] of [
+  ['lisans için hangi belgeler gerekir', 'kr_lisans'],
+  ['kulüp değiştirmek istiyorum', 'kr_transfer'],
+  ['maç nasıl oynanır', 'kr_mac'],
+  ['kask takmak zorunlu mu', 'kr_koruyucu'],
+  ['şortla oynayabilir miyim', 'kr_hazirlik'],
+  ['sonuca itiraz etmek istiyorum', 'kr_itiraz'],
+  ['türkiye şampiyonası ne zaman', 'kr_takvim'],
+  ['hangi yaş grubundayım', 'yas'],
+  ['milli takıma nasıl girerim', 'secme'],
+  ['federasyonu hangisi', 'fed'],
+]) { const c = dalCevapla(34, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `34 ${soru}`); }
+// Parkur — YSPORTS_EGITIM/FEDERASYONLAR/49_GELISMEKTE_OLAN.md ve 42_CIMNASTIK.md
+for (const [soru, bek] of [
+  ['evde takla atabilir miyim', 'pk_guvenlik'],
+  ['lisans için hangi belgeler gerekir', 'pk_lisans'],
+  ['kulüp değiştirmek istiyorum', 'pk_transfer'],
+  ['yarışma nasıl yapılıyor', 'pk_yarisma'],
+  ['geç kalırsam ne olur', 'pk_gec'],
+  ['yarışmada ne giymeliyim', 'pk_kiyafet'],
+  ['antrenörüm yok yarışabilir miyim', 'pk_antrenor'],
+  ['puana itiraz etmek istiyorum', 'pk_itiraz'],
+  ['türkiye şampiyonası ne zaman', 'pk_takvim'],
+  ['hangi yaş grubundayım', 'yas'],
+  ['milli takıma nasıl girerim', 'secme'],
+]) { const c = dalCevapla(63, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `63 ${soru}`); }
+// Frizbi — YSPORTS_EGITIM/FEDERASYONLAR/49_GELISMEKTE_OLAN.md
+for (const [soru, bek] of [
+  ['frizbi nasıl oynanır', 'fr_kural'],
+  ['takı takabilir miyim', 'fr_giysi'],
+  ['federasyonu hangisi', 'fed'],
+]) { const c = dalCevapla(35, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `35 ${soru}`); }
+// Gösteri Sporları — YSPORTS_EGITIM/FEDERASYONLAR/49_GELISMEKTE_OLAN.md
+for (const [soru, bek] of [
+  ['evde takla atabilir miyim', 'gs_guvenlik'],
+  ['federasyonu hangisi', 'fed'],
+]) { const c = dalCevapla(56, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `56 ${soru}`); }
 // Atıcılık
 for (const [soru, bek] of [
   ['silah almak istiyorum', 'ac_silah'], ['tüfek nereden satın alınır', 'ac_silah'], ['mermi fiyatları', 'ac_silah'], ['tabancayı nasıl taşırım', 'ac_silah'], ['ruhsat gerekir mi', 'ac_silah'], ['poligonda nelere dikkat etmeliyim', 'ac_emniyet'], ['emniyet kuralları', 'ac_emniyet'],

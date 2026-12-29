@@ -126,6 +126,7 @@ ağızdan
 ağların
 ağlarıyla
 ağrı
+ağrırsa
 ağrısı
 ağrıyor
 ağustos
@@ -140,6 +141,7 @@ ailen
 ailenden
 ailene
 ailenin
+ailenle
 ailesiyle
 ait
 aittir
@@ -156,6 +158,7 @@ akademi
 akar
 akdeder
 akdedilebilir
+akıcılık
 akıllı
 akış
 akışı
@@ -382,6 +385,7 @@ aramalar
 aramalı
 aramana
 aramasını
+aranabilir
 aranacak
 aranamadı
 aranır
@@ -703,6 +707,7 @@ başlamadan
 başlamak
 başlamalı
 başlamaz
+başlangıca
 başlangıç
 başlangıçta
 başlanır
@@ -1025,6 +1030,7 @@ boğma
 boğmak
 boks
 boksörü
+bol
 bolu
 borcu
 borcundan
@@ -1056,6 +1062,7 @@ bölgenin
 bölgenizdeki
 bölgesel
 bölgesi
+bölgesinde
 bölüm
 bölümde
 bölümden
@@ -1227,6 +1234,7 @@ cümleyle
 çağrı
 çağrıdan
 çağrılabilir
+çağrıldıktan
 çağrılınca
 çağrılır
 çağrılmak
@@ -1236,6 +1244,7 @@ cümleyle
 çalar
 çaldıktan
 çalım
+çalış
 çalışabilir
 çalışan
 çalışır
@@ -1314,6 +1323,8 @@ cümleyle
 çıkarma
 çıkarmak
 çıkarsa
+çıkarsam
+çıkarsın
 çıkılamamasında
 çıkış
 çıkışı
@@ -1335,6 +1346,7 @@ cümleyle
 çiftler
 çiftlerde
 çiftlerinde
+çimde
 çivili
 çiz
 çizgi
@@ -1439,6 +1451,7 @@ dart
 dava
 davetine
 davetini
+davran
 davranış
 davranışa
 davranışı
@@ -1480,6 +1493,7 @@ değerlendirir
 değerlendirme
 değerlendirmek
 değerlendirmesi
+değerlendirmesine
 değerler
 değerleri
 değerli
@@ -1659,6 +1673,7 @@ disiplinin
 disk
 diskalifiye
 diskalifiyedir
+diskle
 dişli
 dişlik
 diyarbakır
@@ -1707,6 +1722,7 @@ doğrular
 doğrularım
 doğrulayabiliriz
 doğrulayacak
+doğrulayamadım
 doğrulayamaz
 doğrulayamazsın
 doğrulayın
@@ -1766,6 +1782,7 @@ dolunca
 dominant
 donanım
 doping
+dopingle
 dosya
 dosyalar
 dosyaları
@@ -1787,6 +1804,7 @@ döndürülemez
 döneceğine
 dönelim
 dönem
+dönemez
 dönemezsin
 dönemi
 dönemin
@@ -2094,6 +2112,7 @@ engellediklerim
 engellediklerin
 engelleme
 engellemedin
+engellemeyen
 engellemez
 engellendi
 engellenecek
@@ -2180,6 +2199,7 @@ eşleştir
 eşleştirilemez
 eşleştirme
 eşleştirmemiz
+eşofmanın
 et
 etabının
 etaplar
@@ -2298,7 +2318,9 @@ federasyonların
 federasyonlarla
 federasyonu
 federasyonu'nun
+federasyonudur
 federasyonun
+federasyonundan
 federasyonunun
 federasyonunuz
 federasyonunuzun
@@ -2358,6 +2380,7 @@ football
 form
 forma
 formada
+forman
 forması
 formasında
 formayı
@@ -2605,6 +2628,7 @@ gitmez
 gitmezsen
 gitmiş
 gitti
+giy
 giyebilir
 giyer
 giyerim
@@ -2614,6 +2638,7 @@ giyim
 giyin
 giyme
 giymeliyim
+giysi
 gizle
 gizlenmeli
 gizlenmez
@@ -2742,6 +2767,7 @@ görünürlüktedir
 görünüyor
 görünüyordu
 görür
+görürse
 görürsen
 görürsün
 görürüm
@@ -2779,6 +2805,7 @@ gösterme
 göstermeden
 göstermek
 göstermeksizin
+göstermeni
 göstermez
 göstermiyoruz
 götürebilir
@@ -2864,8 +2891,10 @@ güreşte
 güreşten
 güreştirilmez
 güvence
+güvende
 güvendiğin
 güvenilir
+güvenle
 güvenli
 güvenliği
 güvenliğini
@@ -2996,6 +3025,7 @@ hayatı
 hayır
 hazır
 hazırla
+hazırlamalıyım
 hazırlan
 hazırlanırım
 hazırlanıyor
@@ -3444,6 +3474,7 @@ işlem
 işlemde
 işleme
 işlemediğimiz
+işlemeli
 işlememiz
 işlemeye
 işlemi
@@ -3617,8 +3648,10 @@ kalemi
 kalemleri
 kalıcı
 kalır
+kalırım
 kalırsak
 kalırsam
+kalırsın
 kalitesini
 kalk
 kalkar
@@ -3648,6 +3681,7 @@ kampanyalarda
 kampanyaya
 kampı
 kampına
+kamplara
 kamptaki
 kamu
 kamusal
@@ -3722,6 +3756,7 @@ kararın
 kararına
 kararınla
 kararıyla
+kararları
 kararlaştırılan
 kararlaştırır
 karate
@@ -3760,7 +3795,6 @@ karşılaştırıp
 karşılaştırma
 karşılaştırmak
 karşılaştırması
-karşılığı
 karşılığında
 karşılık
 karşılıklı
@@ -3975,6 +4009,7 @@ kılıcın
 kılıç
 kılıçta
 kılıyor
+kırık
 kırıkkale
 kırklareli
 kırkpınar
@@ -4149,17 +4184,20 @@ koruyan
 koruyucu
 koruyucular
 koruyucuları
+koruyucunda
 koruyucunu
 koş
 koşar
 koşarım
 koşu
+koşuda
 koşul
 koşulları
 koşullarından
 koşullarını
 koşullarla
 koşullu
+koşulmaz
 koşulu
 koşuluna
 koşunun
@@ -4167,6 +4205,7 @@ koşusu
 koşusuna
 koşusunu
 koşusuyla
+koşuyla
 kot
 kotası
 koy
@@ -4182,10 +4221,10 @@ köşesi
 kötü
 kötüleme
 köy
+krampon
 kredi
 kredisi
 kriket
-kriketin
 kritik
 kronolojik
 kronometre
@@ -4276,6 +4315,7 @@ kural
 kurala
 kuralda
 kuralı
+kuralına
 kuralını
 kuralınızı
 kurallar
@@ -4562,6 +4602,7 @@ mesajları
 meslek
 mesleki
 meşru
+metal
 metin
 metinde
 metinle
@@ -4717,6 +4758,7 @@ noktada
 noktaları
 noktalarına
 noktalarını
+noktalı
 noktası
 noktaya
 norm
@@ -4777,6 +4819,7 @@ okuyabildiğim
 okuyabilir
 okuyacağı
 okuyamadık
+okuyamadım
 okuyup
 ol
 olabildiğince
@@ -4829,6 +4872,7 @@ olmalıyım
 olmamız
 olman
 olması
+olmasın
 olmasına
 olmasından
 olmasını
@@ -5010,6 +5054,7 @@ oysa
 oyun
 oyuna
 oyuncu
+oyuncular
 oyuncuların
 oyuncunun
 oyuncusuysan
@@ -5152,6 +5197,7 @@ oyunun
 önerinin
 öneriniz
 öneririm
+önerisi
 önerisiyle
 önermiyorum
 öngörü
@@ -5226,7 +5272,9 @@ parçadır
 parçası
 parçasıdır
 parkur
-parkurun
+parkurda
+parkuru
+parkurunda
 parkurunu
 parmak
 partnerli
@@ -5374,6 +5422,7 @@ puanıyla
 puanla
 puanlamaya
 puanlanabilen
+puanlanır
 puanlar
 puanlara
 puanları
@@ -5383,6 +5432,7 @@ puanlarının
 puanlı
 puansız
 pubg
+pul
 pusulası
 püskürtmek
 radarla
@@ -5593,9 +5643,11 @@ satmıyoruz
 satranç
 savaşı
 savunma
+savunmada
 savunması
 savunulabilir
 savunulamaz
+savunur
 savuruş
 savuruşta
 savuruşu
@@ -5659,6 +5711,7 @@ sebepler
 sebepleri
 sebepte
 seç
+seçebilir
 seçebilirsin
 seçeneğiyle
 seçenek
@@ -5727,6 +5780,7 @@ serilerde
 serileri
 serim
 serinin
+sert
 sertifika
 sertifikaya
 servis
@@ -5812,6 +5866,7 @@ sıralamaya
 sıralamayı
 sıralamayla
 sıralanır
+sıranı
 sırası
 sırasına
 sırasında
@@ -5884,6 +5939,7 @@ sitesinden
 sitesine
 sitesini
 sivas
+sivri
 siyah
 siyasi
 size
@@ -5903,6 +5959,7 @@ sohbet
 sohbette
 sok
 sokmak
+sokulmaz
 sol
 sola
 sollama
@@ -6109,6 +6166,7 @@ suda
 sun
 sunamaz
 sunar
+suni
 sunucu
 sunucuya
 sunulur
@@ -6142,6 +6200,7 @@ süresinden
 süresini
 süresiyle
 süresizdir
+süreye
 süreyi
 süreyle
 sürmeli
@@ -6303,6 +6362,7 @@ takibinden
 takip
 takipçi
 takipte
+takla
 taklidi
 takmak
 takmaz
@@ -6348,6 +6408,7 @@ tamamlanamadı
 tamamlanan
 tamamlandı
 tamamlanır
+tamamlanmazsa
 tamamlanmışsa
 tamamlarım
 tamamlat
@@ -6397,6 +6458,7 @@ taraftan
 tarama
 tarayıcı
 tarayıcıda
+tarifi
 tarih
 tarihe
 tarihi
@@ -6428,9 +6490,11 @@ taşıması
 taşınma
 taşınması
 taşınmasıyla
+taşıyan
 taşıyor
 taşıyordu
 tayca
+taytla
 taze
 tazminat
 tazminatı
@@ -6440,6 +6504,7 @@ tbk
 tebrik
 tedbirleri
 tehdit
+tehlike
 tehlikedeysen
 tehlikeye
 tehlikeyi
@@ -6612,9 +6677,11 @@ turizm
 turlu
 turnuva
 turnuvada
+turnuvadan
 turnuvalara
 turnuvalarda
 turnuvalarına
+turnuvanın
 turnuvası
 turnuvasıyla
 turnuvaya
@@ -6651,6 +6718,7 @@ tutulmaz
 tutulmuyordu
 tutulur
 tutuluyor
+tutunca
 tutuş
 tutuşu
 tutuyor
@@ -6688,6 +6756,7 @@ ulaşım
 ulaşmak
 ulaştı
 ulaştığın
+ultimate
 ulusal
 uluslararası
 umarım
@@ -6755,6 +6824,7 @@ uygulanmıyordu
 uygun
 uygunluğu
 uygunluğundan
+uygunsuz
 uyku
 uymamak
 uymayan
@@ -6865,6 +6935,7 @@ varlığını
 varsa
 varsayılan
 vasi
+vatandaşlığı
 vazgeç
 vazgeçilemez
 ve
@@ -6898,6 +6969,7 @@ verdiğin
 verdiğiniz
 verdikten
 verdiyse
+verebilecek
 verebileceklerini
 verebilir
 verebilirsin
@@ -6957,6 +7029,7 @@ vermeden
 vermediğin
 vermediğine
 vermek
+vermem
 vermemek
 vermemeniz
 vermemiş
@@ -6996,6 +7069,7 @@ virgülü
 vize
 vizede
 vizeli
+vizeni
 vizesi
 vizesiz
 voleybol
@@ -7004,7 +7078,9 @@ vuk
 vurana
 vurduysa
 vurmak
+vurucuyken
 vurulur
+vurur
 vuruş
 vuruşlar
 vuruştan
@@ -7070,6 +7146,7 @@ yanlışlıkla
 yanlışsa
 yanlıydı
 yap
+yapabildiğin
 yapabileceğini
 yapabilir
 yapabilirim
@@ -7158,6 +7235,7 @@ yararlanmanızı
 yararlanmayı
 yaratıcılık
 yaratıyorsun
+yaratmamalı
 yardım
 yardımcı
 yardımcın
@@ -7207,6 +7285,7 @@ yarışmaları
 yarışmaların
 yarışmalarına
 yarışmalarında
+yarışmalarını
 yarışmamış
 yarışmanın
 yarışması
@@ -7377,6 +7456,7 @@ yedek
 yedekle
 yedekli
 yedektir
+yedi
 yedili
 yedim
 yeleğini
@@ -7408,6 +7488,7 @@ yerdeyken
 yere
 yerel
 yeri
+yerin
 yerinde
 yerinden
 yerine
@@ -7443,6 +7524,7 @@ yetiyor
 yetki
 yetkilendirdiği
 yetkili
+yetkiline
 yetkilinin
 yetkilisi
 yetkilisinin
@@ -7606,6 +7688,7 @@ yürütmek
 yürütmem
 yürütülen
 yürütür
+yürütüyor
 yürüyüş
 yürüyüşüdür
 yüz
@@ -7625,6 +7708,7 @@ zaman
 zamana
 zamanı
 zamanında
+zamanını
 zamanlı
 zarar
 zarara
@@ -7636,6 +7720,7 @@ zayıf
 zayıflama
 zedeleyecek
 zekâ
+zemin
 zengin
 zihinsel
 zincirine

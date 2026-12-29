@@ -2093,10 +2093,10 @@ export const SPORTS_CATALOG = [
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
-      "ad": "Türkiye Gelişmekte Olan Spor Branşları Federasyonu",
-      "web": "gosbf.org.tr",
+      "ad": "Türkiye Ragbi Federasyonu",
+      "web": "trf.gov.tr",
       "webDogrulandi": true,
-      "not": "Kriketin Türkiye'de ayrı federasyonu yok"
+      "not": "Kriket yarışmalarını Ragbi Federasyonu yürütüyor"
     }
   },
   {
@@ -2136,7 +2136,7 @@ export const SPORTS_CATALOG = [
       "ad": "Türkiye Gelişmekte Olan Spor Branşları Federasyonu",
       "web": "gosbf.org.tr",
       "webDogrulandi": true,
-      "not": "Frizbinin Türkiye'de ayrı federasyonu yok"
+      "not": "Frizbinin bu federasyona bağlı olduğunu doğrulayamadım"
     }
   },
   {
@@ -2216,7 +2216,7 @@ export const SPORTS_CATALOG = [
     "testler": [],
     "federasyon": {
       "ad": "Türkiye Ragbi Federasyonu",
-      "web": "ragbi.gov.tr",
+      "web": "trf.gov.tr",
       "webDogrulandi": true,
       "not": null
     }
@@ -3117,7 +3117,7 @@ export const SPORTS_CATALOG = [
       "ad": "Türkiye Gelişmekte Olan Spor Branşları Federasyonu",
       "web": "gosbf.org.tr",
       "webDogrulandi": true,
-      "not": "Gösteri sporlarının federasyon karşılığı belirsiz"
+      "not": "Gösteri sporlarının bu federasyona bağlı olduğunu doğrulayamadım"
     }
   },
   {
@@ -3500,10 +3500,10 @@ export const SPORTS_CATALOG = [
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
-      "ad": "Türkiye Gelişmekte Olan Spor Branşları Federasyonu",
-      "web": "gosbf.org.tr",
+      "ad": "Türkiye Cimnastik Federasyonu",
+      "web": "tcf.gov.tr",
       "webDogrulandi": true,
-      "not": "Parkurun federasyon karşılığı belirsiz"
+      "not": null
     }
   },
   {

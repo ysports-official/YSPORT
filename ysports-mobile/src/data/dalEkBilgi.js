@@ -25,6 +25,56 @@ const ATLETIZM = [
     'Evet. 35 yaşını dolduran, vizeli lisansla master yarışlarına katılabilir. Engel ve alet ölçüleri genel kategoriden farklı olabilir. Her yarış master sporculara açık değildir; yarışmanın statüsüne bak.', GT, G2],
 ];
 export const DAL_EK = Object.freeze({
+  // Gösteri Sporları — YSPORTS_EGITIM/FEDERASYONLAR/49_GELISMEKTE_OLAN.md
+  56: [
+    ['gs_guvenlik', 'Takla ve kaldırış çalışırken nasıl güvende kalırım?', /\b(takla\w*|kaldiri\w*|akrobasi\w*|yuksek\w*|tek basim\w*|guvenli\w*|guvende|tehlike\w*|evde)\b/,
+      'Bu bizim önerimiz, federasyon kuralı değil: yüksekte ya da tek başına deneme yapma. Antrenör ve uygun zemin olmadan yeni hareket çalışma. Bir yerin ağrırsa dur ve bir yetişkine söyle.', 'Y SPORTS güvenlik önerisi', '2026-12-29'],
+  ],
+  // Frizbi — YSPORTS_EGITIM/FEDERASYONLAR/49_GELISMEKTE_OLAN.md
+  35: [
+    ['fr_kural', 'Ultimate frizbi nasıl oynanır?', /\b(nasil oynan\w*|kural\w*|kac kisi\w*|kac oyuncu\w*|hakem\w*|ultimate\w*)\b/,
+      'Sahada her takımdan en çok yedi, en az beş oyuncu olur. Rakip bitiş bölgesinde pası tutunca sayı alınır; diskle koşulmaz. Pas tamamlanmazsa disk rakibe geçer. Temas yoktur. Hakem yoktur; kararları oyuncular saygıyla kendileri verir.', 'rules.wfdf.sport', '2026-12-29'],
+    ['fr_giysi', 'Koruyucu ya da takı takabilir miyim?', /\b(taki(lar)?|koruyucu\w*|ne giy\w*|kiyafet\w*|krampon\w*|eldiven\w*)\b/,
+      'Sana ya da başkasına zarar verebilecek giysi ve malzeme kullanılamaz. Önerim: takını çıkar, koruyucunda sert ya da sivri parça olmasın. Turnuvanın kuralına da bak.', 'rules.wfdf.sport', '2026-12-29'],
+  ],
+  // Parkur — YSPORTS_EGITIM/FEDERASYONLAR/49_GELISMEKTE_OLAN.md ve 42_CIMNASTIK.md
+  63: [
+    ['pk_guvenlik', 'Parkuru tek başıma çalışabilir miyim?', /\b(tek basim\w*|yuksek\w*|cati\w*|sokak\w*|duvar\w*|guvenli\w*|tehlike\w*|takla\w*|evde)\b/,
+      'Önerim: hayır. Yüksekte ya da tek başına deneme. Yeni hareketi antrenörünle, uygun salonda çalış. Yarışma kuralı da yalnız güvenle yapabildiğin hareketleri göstermeni ister. Ben hareket tarifi vermem.', 'tcf.gov.tr', '2026-12-29'],
+    ['pk_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      'Parkur dalında lisans gerekir; başvuru il spor müdürlüğünden yürür ve 18 yaş altında işlemi ailenle yaparsın. Her sezon vizeni kontrol et. Bağlı federasyon Cimnastik Federasyonudur.', 'tcf.gov.tr', '2026-12-29'],
+    ['pk_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
+      'Sezonda bir kez transfer olunur. Kulübünün izni ve yeni kulüple sözleşme gibi şartlar aranabilir; il spor müdürlüğüne sor.', 'tcf.gov.tr', '2026-12-29'],
+    ['pk_yarisma', 'Yarışma nasıl yapılır?', /\b(yarisma\w* nasil|nasil (puan|yaris)\w*|kurallar\w*|hiz parkur\w*|serbest (stil|parkur)\w*|freestyle|speed)\b/,
+      'Hız parkurunda süreye bakılır; serbest parkurda güvenlik, akıcılık ve zorluk puanlanır. Minikler kontrol noktalı hız koşusu yapar, küçükler hız ve zorunlu serbest yarışır, yıldızlar dal seçebilir.', 'tcf.gov.tr', '2026-12-29'],
+    ['pk_gec', 'Geç kalırsam ya da hatalı çıkarsam ne olur?', /\b(gec kal\w*|gecik\w*|hatali cik\w*|cikis\w*)\b/,
+      'Çağrıldıktan sonra 30 saniye içinde başlangıca gelmezsen o koşuda yarış dışı kalırsın. Hız parkurunda iki kez hatalı çıkış da aynı sonucu verir. Sıranı izle.', 'tcf.gov.tr', '2026-12-29'],
+    ['pk_kiyafet', 'Yarışmada ne giyerim?', /\b(ne giy\w*|kiyafet\w*|ayakkabi\w*|taki(lar)?)\b/,
+      'Hareketini engellemeyen, çok bol olmayan kıyafet ve uygun spor ayakkabısı giy. Takı tehlike yaratmamalı. Pul işlemeli ve sakıncalı yazı taşıyan kıyafet yasaktır; ihlalde süre ya da puan cezası verilir.', 'tcf.gov.tr', '2026-12-29'],
+    ['pk_antrenor', 'Antrenörsüz yarışabilir miyim?', /\b(antrenorsuz\w*|antrenorum (yok|gel)\w*)\b/,
+      'Antrenörün başında yoksa yarışmaya alınmazsın. Gelemeyecekse mazereti ve yerine gelecek antrenör dilekçeyle bildirilir; yönetim izin verebilir.', 'tcf.gov.tr', '2026-12-29'],
+    ['pk_itiraz', 'Nasıl itiraz edilir?', ITIRAZ,
+      'Yarışma sırasında yalnız antrenörün yazılı başvurabilir; ona hemen söyle. Süre ve yöntem yarışmaya göre değişebilir.', 'tcf.gov.tr', '2026-12-29'],
+    ['pk_takvim', '2027 yarışmaları ne zaman?', TAKVIM,
+      '2027 programı taslaktır, yurt içi tarihler henüz belli değil. Avrupa Oyunları 16-27 Haziran 2027\'de İstanbul\'da yapılacak. Cimnastik Federasyonunun duyurularını izle.', 'tcf.gov.tr', '2026-12-29'],
+  ],
+  // Kriket — YSPORTS_EGITIM/FEDERASYONLAR/49_GELISMEKTE_OLAN.md
+  34: [
+    ['kr_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      'Kriket dalında lisans gerekir; başvuru il spor müdürlüğünden yürür ve 18 yaş altında işlemi ailenle yaparsın. Her sezon vizeni kontrol et. Gereken belgelerin listesini okuyamadım; il müdürlüğüne sor.', 'trf.gov.tr', '2026-12-29'],
+    ['kr_transfer', 'Takımımı nasıl değiştiririm?', TRANSFER,
+      'Ligde yalnız bir takım adına lisansın olur ve onun adına maça çıkarsın. Transfer zamanını ve şartlarını okuyamadım; il spor müdürlüğünden ya da Ragbi Federasyonundan öğren.', 'trf.gov.tr', '2026-12-29'],
+    ['kr_mac', 'Maç nasıl oynanır?', /\b(nasil oynan\w*|kurallar\w*|kac puan\w*|galibiyet\w*|berabere\w*|super atis\w*)\b/,
+      'Takımlar sırayla vurur ve savunur; iki devre oynanır, sayı koşuyla alınır. Galibiyet 2 puandır; beraberlikte Süper Atış seti oynanır. Küçük yaşlarda süre ve oyuncu sayısı değişebilir.', 'trf.gov.tr', '2026-12-29'],
+    ['kr_koruyucu', 'Hangi koruyucular zorunlu?', /\b(kask\w*|koruyucu\w*|tekmelik\w*|eldiven\w*|krampon\w*|malzeme\w*|guvenli\w*)\b/,
+      'Vurucuyken kask, eldiven ve tekmelik zorunludur; yakın savunmada da istenir. Kırık ya da uygunsuz malzeme kullanılamaz. Suni çimde metal dişli krampon yasaktır.', 'trf.gov.tr', '2026-12-29'],
+    ['kr_hazirlik', 'Turnuvadan önce ne hazırlamalıyım?', /\b(turnuva\w* .*(once|hazir|gerek)\w*|hazirla\w*|doping\w*|ne giy\w*|forma\w*|sort\w*)\b/,
+      'Lisansını kontrol et ve dopingle mücadele e-eğitimini tamamla. Forman ve eşofmanın hazır olsun; şort ve taytla oyuna alınmazsın. Sahaya telefon sokulmaz.', 'trf.gov.tr', '2026-12-29'],
+    ['kr_itiraz', 'Nasıl itiraz edilir?', ITIRAZ,
+      'Hemen antrenörüne ya da kulüp yetkiline söyle; itiraz yazılı yapılır. Süreyi iki belge farklı yazıyor, o yüzden beklemeden davran ve maçtan önce yarışmanın kurallarını sor.', 'trf.gov.tr', '2026-12-29'],
+    ['kr_takvim', '2027 yarışmaları ne zaman?', TAKVIM,
+      '2027 Türkiye takvimini bulamadım. Tarih için Ragbi Federasyonunun duyurularını izle; kriket yarışmalarını o yürütüyor.', 'trf.gov.tr', '2026-12-29'],
+  ],
   // Köy Oyunları (halat çekme, mas güreşi, mangala, onikitaş, eğir, kızak) — YSPORTS_EGITIM/FEDERASYONLAR/48_GELENEKSEL_SPOR_DALLARI.md
   54: [
     ['ko_oyunlar', 'Hangi oyunlar var?', /\b(hangi (oyun|dal|spor)\w*|oyunlar neler|neler var)\b/,
