@@ -1,5 +1,6 @@
 import { auth } from '../../services/FirebaseConfig';
 import { renk } from '../../theme';
+import Yuklenemedi from '../../components/Baglanti';
 import { MaterialCommunityIcons as I } from '@expo/vector-icons';
 import React, { useEffect, useState, useCallback, useRef } from 'react';
 import {
@@ -50,6 +51,7 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
   const [duyuruText, setDuyuruText] = useState('');
   const [ilceInput, setIlceInput]   = useState('');
   const [loading, setLoading]       = useState(true);
+  const [yuklenemedi, setYuklenemedi] = useState(false);
   const [gorevler, setGorevler]     = useState([]);   // yöneticinin onayladığı ajan görevleri
   const [saving, setSaving]         = useState(false);
   const [saved, setSaved]           = useState(false);
@@ -86,7 +88,7 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
           fetchDuyurular(il),
           fetchSporcularim(il),
         ]);
-      } catch (e) { console.warn('IlTemsilcisi init:', e); }
+      } catch (e) { console.warn('IlTemsilcisi init:', e); setYuklenemedi(true); }
       finally { setLoading(false); }
     })();
   }, []);
@@ -232,6 +234,7 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
     finally { setSaving(false); }
   };
 
+  if (yuklenemedi) return <Yuklenemedi baslik="İl Temsilcisi Paneli" navigation={navigation} route={route} />;
   if (loading) {
     return (
       <SafeAreaView style={s.root}>

@@ -17,6 +17,7 @@ import { RIZALAR, SOZLESMELER } from '../../data/legalTexts';
 import { engellenenleriOku, engelKaldir } from '../../services/ModerasyonService';
 import { fotografSec, fotografYukle, fotografKaldir } from '../../services/FotografService';
 import { renk } from '../../theme';
+import Yuklenemedi from '../../components/Baglanti';
 import Ikon from '../../theme/Ikon';
 import { MaterialCommunityIcons as I } from '@expo/vector-icons';
 
@@ -26,6 +27,7 @@ export default function ProfileSettingsScreen({ navigation, route }) {
   const role = route?.params?.role || 'sporcu';
 
   const [loading,  setLoading]  = useState(true);
+  const [yuklenemedi, setYuklenemedi] = useState(false);
   const [saving,   setSaving]   = useState(false);
 
   // Açık rıza kalemleri — KVKK'da rıza HER ZAMAN geri alınabilir olmalı.
@@ -88,6 +90,7 @@ export default function ProfileSettingsScreen({ navigation, route }) {
         }
       } catch (e) {
         console.warn('ProfileSettings load:', e.message);
+        setYuklenemedi(true);
       } finally {
         setLoading(false);
       }
@@ -184,6 +187,7 @@ export default function ProfileSettingsScreen({ navigation, route }) {
     }
   };
 
+  if (yuklenemedi) return <Yuklenemedi baslik="Ayarlar" navigation={navigation} route={route} />;
   if (loading) {
     return (
       <SafeAreaView style={s.safe}>

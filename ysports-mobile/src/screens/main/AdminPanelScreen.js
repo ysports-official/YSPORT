@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { renk } from '../../theme';
+import Yuklenemedi from '../../components/Baglanti';
 import { MaterialCommunityIcons as I } from '@expo/vector-icons';
 import {
   View, Text, ScrollView, TouchableOpacity, StyleSheet,
@@ -36,11 +37,12 @@ const fmtDate = ts => {
   return d ? d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
 };
 
-export default function AdminPanelScreen({ navigation }) {
+export default function AdminPanelScreen({ navigation, route }) {
   const [yetkili, setYetkili] = useState(null);   // null = kontrol ediliyor
   const [videolar, setVideolar] = useState([]);
   const [gonderiler, setGonderiler] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [yuklenemedi, setYuklenemedi] = useState(false);
   // KURUM ONAYI — kulüp/federasyon/il temsilcisi hesapları kendini yetkilendiremez.
   const [kurumlar, setKurumlar] = useState([]);
   const [yatirimlar, setYatirimlar] = useState([]);
@@ -55,9 +57,9 @@ export default function AdminPanelScreen({ navigation }) {
         const snap = await getDoc(doc(db, 'admins', uid));
         setYetkili(snap.exists());
         if (!snap.exists()) setLoading(false);
-      } catch {
-        setYetkili(false);
-        setLoading(false);
+      } catch (e) {
+        console.warn('AdminPanel yetki:', e.message);
+        setYuklenemedi(true);
       }
     })();
   }, [uid]);
@@ -115,6 +117,7 @@ export default function AdminPanelScreen({ navigation }) {
     }
   };
 
+  if (yuklenemedi) return <Yuklenemedi baslik="Yönetim paneli" navigation={navigation} route={route} />;
   if (yetkili === null) {
     return <SafeAreaView style={s.safe}><View style={s.center}><ActivityIndicator color={C.accent} size="large" /></View></SafeAreaView>;
   }
