@@ -202,6 +202,8 @@ export default function MainScreen({ route }) {
     <>
     <Tab.Navigator
       initialRouteName={sekmeler[0]}
+      // Varsayılan 'firstRoute', geri tuşunda sporcuyu gizli Home sekmesine düşürüyordu.
+      backBehavior="history"
       // Gizli sekmeler KAYITLI kalır (Ana Sayfa'daki kartlar onlara gider),
       // yalnızca alt menüde düğmeleri görünmez.
       screenOptions={({ route: r }) => ({
