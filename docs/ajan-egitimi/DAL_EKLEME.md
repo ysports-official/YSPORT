@@ -32,6 +32,10 @@
 | 4 Tenis | 21 | ilk deneme 48 / 10 / 5, sonra 57 / 4 / 2 (63 soru) | 0 |
 | 17 Okçuluk | 18 | ilk deneme 39 / 9 / 6, sonra 53 / 0 / 1 (54 soru) | 0 |
 | 58 Satranç | 21 | ilk deneme 50 / 9 / 4, sonra 59 / 2 / 2 (63 soru) | 0 |
+| 32 Hentbol | 18 | ilk deneme 44 / 3 / 7, sonra 49 / 3 / 2 (54 soru) | 0 |
+| 13 Masa Tenisi | 18 | ilk deneme 40 / 5 / 9, sonra 49 / 1 / 4 (54 soru) | 0 |
+| 12 Badminton | 17 | ilk deneme 43 / 7 / 1, sonra 46 / 4 / 1 (51 soru) | 0 |
+| 18 Eskrim | 16 | ilk deneme 38 / 7 / 3, sonra 44 / 1 / 3 (48 soru) | 0 |
 
 Pilot maliyeti (30.12.2026): 18 dakika, 5 saatlik %7 → %20, haftalık %56 → %58; arama motorunun yazılması dahil. Metin dosyası 21 KB.
 Bilinen sınır: süzgeçler ve eski kurallar önce geldiği için "saenchai şampiyonlukları" tahmin, "eldivenli dövüş ne zaman çıktı" malzeme cevabı alır.
