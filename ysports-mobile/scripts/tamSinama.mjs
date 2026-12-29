@@ -147,6 +147,9 @@ B = 'Sponsor erişimi';
   await olarak(d.a, () => izin('eski kaydın il ve branş yazımı düzelir', () => kaydiDuzelt(d.a)));
   const son = (await getDoc(r)).data();
   ok('düzelen kayıt eski hâliyle aynı', son.sehir === once.sehir && son.sporDali === once.sporDali);
+  await setDoc(r, { sporDali: null, sehir: null }, { merge: true });
+  await olarak(d.a, () => izin('branşı ve ili null olan kayıtta da sponsor kartı yazılır', () => kartiYansit(d.a)));
+  await setDoc(r, { sporDali: once.sporDali, sehir: once.sehir }, { merge: true });
 }
 for (const d of DAL) await olarak(d.a, () => izin(`${d.s.name} sponsor kartı oluşur`, () => kartiYansit(d.a)));
 for (const d of DAL) await olarak(d.c, async () => { await kartiYansit(d.c).catch(() => {}); });
