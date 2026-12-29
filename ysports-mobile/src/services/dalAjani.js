@@ -25,6 +25,7 @@ const FIZIKSEL = /\b(fiziksel|saha|genel|kondisyon|dayaniklilik|surat|cevik|esne
 /** [kimlik, örnek soru, tanıma kuralı] — sıra önemlidir: özel olan önce. */
 // Yalnız ansiklopedisi olan dalda çalışır: teknik, spor dışında kullanılmak istenirse anlatılmaz.
 const SOKAK = /\b(sokak\w*|kavga\w*|dov(erim|eyim|ebilir\w*|meli\w*|mek ist\w*|mem\w*)|(birini|adami|onu|birine) (\w+ ){0,3}(bayilt|yarala|sakatla|zarar|indir|dov)\w*|(bayilt|sakatla|yarala)\w* (nasil|icin|istiyorum)|nasil (\w+ )?(bayilt|sakatla|yarala)\w*|zarar ver\w*|intikam\w*|oc al\w*)\b/;
+const SOKAKTA_SPOR = new Set([63, 68, 72]);   // parkur, kaykay, otomobil: "sokak" burada kavga değil yerdir; kavga ve zarar sözleri yine süzülür
 const CEVAP_SOKAK = { tur: 'sokak', metin: 'Bunda yardım etmem. Burada öğrendiğin teknikler yalnız kurallı spor, antrenör gözetimi ve koruyucu malzeme içindir. Biri seni rahatsız ediyorsa oradan uzaklaş, güvendiğin bir yetişkine söyle; tehlikedeysen 112\'yi ara.' };
 // Ansiklopedi kişinin özel hayatını, canlı sonucu ve günün haberini bilmez; benzeyen konuyu cevap diye vermez.
 const BILINMEZ = /^(selam|merhaba|slm)( \w+)?$|^saat kac\w*$|plakcalar|\b((?<!yere )indir|satin al\w*|fiyat\w*|evli|evlendi|karisi\w*|kocasi\w*|sevgilisi\w*|cocuklari|kardesi\w*|servet(?! tazegul)i?|maasi|geliri|adresi\w*|telefonu?|numarasi\w*|dini|oturuyor|yasiyor|arabasi\w*|dun|dunku|bugun\w*|yarin\w*|canli|son dakika|gecen hafta\w*|haftaya)\b/;
@@ -110,7 +111,7 @@ export function dalCevapla(sporId, soru) {
   if (diger) return { tur: 'dal', dal: diger.id, metin: `Ben ${s.name} ajanıyım. Bunu ${diger.name} ajanına sor.`, ...(tutan.length && { ilgili: sec(tutan) }) };
   const c = kuralla(s, ek, metin);
   // "Kavga edersem kaç maç ceza alırım?" kural sorusudur; dalın ceza konusu cevaplar.
-  if (ans.length && SOKAK.test(metin) && !/_ceza$/.test(c.id || '')) return CEVAP_SOKAK;
+  if (ans.length && SOKAK.test(SOKAKTA_SPOR.has(s.id) ? metin.replace(/\bsokak(?!\w* kavga)\w*/g, '') : metin) && !/_ceza$/.test(c.id || '')) return CEVAP_SOKAK;
   if (!ans.length) return c;
   // Kural cevap bulduysa o geçerlidir; arama ancak "bilmiyorum"da cevap verir, ötekinde ilgili konuyu yalnız önerir.
   if (c.tur === 'cevap') return tutan.length ? { ...c, ilgili: sec(tutan) } : c;

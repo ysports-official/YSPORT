@@ -64,6 +64,15 @@
 | 41 Grekoromen Güreş | 14 | ilk deneme 38 / 4 / 0, sonra 42 / 0 / 0 (42 soru) | 2 (türk bayrağı → Mithat Bayrak, kafa dinlemek → kafakol; söyleyişler düzeltildi) |
 | 29 Dalış | 13 | ilk deneme 35 / 2 / 2, sonra 37 / 0 / 2 (39 soru) | 0 |
 | 53 Atıcılık | 13 | ilk deneme 35 / 3 / 1, sonra 38 / 1 / 0 (39 soru) | 1 (plakçalar → plak; bilinmeyenlere eklendi) |
+| 60 Bilardo | 13 | ilk deneme 35 / 2 / 2, sonra 38 / 0 / 1 (39 soru) | 0 |
+| 61 Dart | 13 | ilk deneme 30 / 4 / 5, sonra 37 / 1 / 1 (39 soru) | 0 |
+| 63 Parkur | 13 | ilk deneme 37 / 2 / 0, sonra 39 / 0 / 0 (39 soru) | 0 |
+| 68 Kaykay | 13 | ilk deneme 36 / 3 / 0, sonra 39 / 0 / 0 (39 soru) | 0 |
+| 71 Oryantiring | 12 | ilk deneme 34 / 1 / 1, sonra 35 / 0 / 1 (36 soru) | 1 (yönetmen → yön; söyleyiş düzeltildi) |
+| 72 Otomobil Sporları | 12 | ilk deneme 34 / 2 / 0, sonra 36 / 0 / 0 (36 soru) | 0 |
+| 73 Wushu KungFu | 12 | ilk deneme 35 / 1 / 0, sonra 36 / 0 / 0 (36 soru) | 0 |
+| 74 Geleneksel Güreşler | 12 | ilk deneme 31 / 5 / 0, sonra 36 / 0 / 0 (36 soru) | 0 |
+| 75 Geleneksel Atlı Sporlar | 12 | ilk deneme 32 / 3 / 1, sonra 36 / 0 / 0 (36 soru) | 0 |
 
 Pilot maliyeti (30.12.2026): 18 dakika, 5 saatlik %7 → %20, haftalık %56 → %58; arama motorunun yazılması dahil. Metin dosyası 21 KB.
 Bilinen sınır: süzgeçler ve eski kurallar önce geldiği için "saenchai şampiyonlukları" tahmin, "eldivenli dövüş ne zaman çıktı" malzeme cevabı alır.
