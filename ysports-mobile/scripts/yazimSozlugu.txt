@@ -130,6 +130,7 @@ agent
 ağ
 ağa
 ağır
+ağırdır
 ağırlaşabilir
 ağırlığı
 ağırlık
@@ -225,6 +226,7 @@ alacak
 alamayan
 alamaz
 alamazsa
+alamazsan
 alamazsın
 alan
 alana
@@ -468,6 +470,7 @@ arasında
 arasındadır
 arasındaki
 arasından
+arasındaydı
 arasıydı
 araştırma
 araştırmacı
@@ -573,6 +576,7 @@ atarsan
 ateşli
 atı
 atıcılık
+atıcılıkta
 atılacağı
 atılamaz
 atılan
@@ -917,6 +921,7 @@ başlatılamaz
 başlatılır
 başlatılmaz
 başlatır
+başlayabilirsin
 başlayalım
 başlayanlara
 başlayıp
@@ -964,6 +969,7 @@ bayrağı
 bayrak
 bayrakla
 bayrakları
+bayraklarını
 bayraklı
 bayrakta
 bayram
@@ -1031,6 +1037,7 @@ belgelerin
 belgelerinde
 belgelerinden
 belgelerini
+belgeleriyle
 belgelerle
 belgelersen
 belgeleyerek
@@ -1605,12 +1612,14 @@ cümleyle
 çağrıyla
 çal
 çalar
+çalarken
 çaldıktan
 çalım
 çalıp
 çalış
 çalışabilir
 çalışan
+çalışılan
 çalışır
 çalışırken
 çalışıyor
@@ -1690,6 +1699,7 @@ cümleyle
 çeşitlilik
 çeviklik
 çevir
+çevirebilirsin
 çevirebilirsiniz
 çevirme
 çevresinde
@@ -2008,6 +2018,7 @@ değiştiremez
 değiştiremezsin
 değiştiren
 değiştirene
+değiştirenler
 değiştirenlere
 değiştirilemedi
 değiştirilemez
@@ -2793,6 +2804,7 @@ engelleyemezsin
 engelleyerek
 engelli
 engelliler
+engellilerin
 engelliyim
 enseye
 entegrasyonu
@@ -2943,6 +2955,7 @@ ettin
 ettir
 ettirebilir
 ettirilir
+ettirirsin
 ettirmeden
 ettirmelisin
 eurofıt
@@ -2965,6 +2978,7 @@ faaliyete
 faaliyeti
 faaliyetinde
 faaliyetini
+faaliyetler
 faaliyetlere
 faaliyetlerinde
 faaliyetlerine
@@ -3027,6 +3041,7 @@ federasyonu'nun
 federasyonudur
 federasyonun
 federasyonunda
+federasyonundadır
 federasyonundan
 federasyonunun
 federasyonunuz
@@ -3406,7 +3421,9 @@ girmek
 girmektir
 girmeli
 girmelisin
+girmen
 girmesini
+girmeye
 girmeyen
 girmez
 girmiş
@@ -3417,6 +3434,7 @@ gitme
 gitmeden
 gitmeliyim
 gitmemek
+gitmemenin
 gitmez
 gitmezsen
 gitmiş
@@ -3731,6 +3749,7 @@ gününü
 güreş
 güreşçiye
 güreşe
+güreşebilir
 güreşi
 güreşilir
 güreşinde
@@ -4424,6 +4443,7 @@ istiyorum
 iş
 işaret
 işareti
+işaretin
 işaretinden
 işaretine
 işaretle
@@ -4449,6 +4469,7 @@ işinde
 işine
 işini
 işinize
+işiten
 işitme
 işle
 işlem
@@ -4722,6 +4743,7 @@ kampanyalarda
 kampanyaya
 kampı
 kampına
+kampındaki
 kampıyla
 kamplara
 kamptaki
@@ -4896,6 +4918,7 @@ kas
 kasığa
 kasık
 kasım
+kasım'da
 kasımda
 kask
 kaskı
@@ -5489,6 +5512,7 @@ kullanılır
 kullanılıyor
 kullanılmadığını
 kullanılması
+kullanılmasıdır
 kullanılmasına
 kullanılmaz
 kullanılmış
@@ -5531,6 +5555,7 @@ kulüplere
 kulüpleri
 kulüplerim
 kulüplerin
+kulüplerini
 kulüplerle
 kulüpsüz
 kulüpte
@@ -5557,6 +5582,7 @@ kurala
 kuralda
 kuraldan
 kuralı
+kuralıdır
 kuralın
 kuralına
 kuralında
@@ -6234,6 +6260,7 @@ olgunluğa
 olgunluk
 olimpik
 olimpiyat
+olimpiyatıdır
 olimpiyatlar
 olmadan
 olmadı
@@ -6953,6 +6980,7 @@ rakipten
 ralli
 randevu
 rapor
+raporlar
 raporlara
 raporları
 raporu
@@ -7795,6 +7823,7 @@ sporcularına
 sporcularından
 sporcularını
 sporcularının
+sporcularınkiyle
 sporcularıyla
 sporcularla
 sporculuğum
@@ -7819,6 +7848,7 @@ sportif
 sportmenliğe
 sports
 sporu
+sporunda
 sprint
 sprintte
 standardı
@@ -8062,6 +8092,7 @@ tahtanın
 tahtaya
 tak
 takabilir
+takan
 takar
 takı
 takılan
@@ -8123,6 +8154,7 @@ talimata
 talimatı
 talimatına
 talimatında
+talimatındaki
 talimatından
 talimatını
 talimatıyla
@@ -8411,11 +8443,13 @@ teslim
 tespit
 test
 testi
+testine
 testini
 testler
 testlere
 testleri
 testlerini
+testte
 teşekkür
 teşekkürler
 teşkil
@@ -8915,6 +8949,7 @@ vergisi
 veri
 verildi
 verildiği
+verildiğini
 verilebilir
 verileceğini
 verilemez
@@ -9007,6 +9042,7 @@ vizesi
 vizesiz
 voleybol
 voleybolda
+voleybolu
 voleybolun
 voleybolunda
 vp
@@ -9061,6 +9097,7 @@ yakın
 yakında
 yakındaki
 yakınında
+yakınındaki
 yakınlarına
 yakınlaştıkça
 yaklaş
@@ -9111,6 +9148,7 @@ yapabilirim
 yapabilirsin
 yapacağı
 yapacağım
+yapacağını
 yapacak
 yapacaksın
 yapalım
