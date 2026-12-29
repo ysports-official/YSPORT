@@ -3,7 +3,8 @@
 //   node scripts/yazimDenetle.mjs --ogren    yeni sözcükleri Windows'un Türkçe sözlüğüne sorup öğren (yalnız Windows)
 // Sözlüğün bilmediği ama doğru olan özel ad ve spor terimi scripts/yazimOzel.txt'ye ELLE eklenir; --ogren onu eklemez.
 import { appendFileSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -41,21 +42,26 @@ export function denetle(yazilar, sozluk) {
 }
 export const sozlukOku = () => new Set([...oku(SOZLUK), ...oku(OZEL).map(kucuk)]);
 
-function windowsaSor(l) {
+/** Sözcükler dört parçada aynı anda sorulur; her sözcük tek başına denetlendiği için sonuç değişmez. */
+async function windowsaSor(l) {
+  const p = await Promise.all([0, 1, 2, 3].map((i) => l.filter((_, j) => j % 4 === i)).filter((x) => x.length).map(parcaSor));
+  return new Map(p.flatMap((m) => [...m]));
+}
+async function parcaSor(l) {
   const k = mkdtempSync(join(tmpdir(), 'yazim-')), g = join(k, 'g.txt'), c = join(k, 'c.txt');
   try {
     writeFileSync(g, l.join('\n'));
-    execFileSync('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', D('./yazimWindows.ps1'), g, c], { stdio: 'inherit' });
+    await promisify(execFile)('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', D('./yazimWindows.ps1'), g, c]);
     return new Map(oku(c).map((x) => { const [w, o] = x.split('\t'); return [w, o]; }));
   } finally { rmSync(k, { recursive: true, force: true }); }
 }
-function ogren(yazilar) {
+async function ogren(yazilar) {
   const l = new Set(yazilar.flatMap((x) => x.metin.match(SOZCUK) || [])), ozel = new Set(oku(OZEL).map(kucuk));
-  const red = windowsaSor([...l]);
+  const red = await windowsaSor([...l]);
   const iyi = [...new Set([...l].filter((w) => !red.has(w)).map(kucuk))].sort((a, b) => a.localeCompare(b, 'tr'));
   const bilinmeyen = [...red].filter(([w]) => !ozel.has(kucuk(w)) && !iyi.includes(kucuk(w)));
   // Uygulamaya giren liste: Türkçe harfi unutulunca Türkçe olmayan bir şeye dönüşen sözcükler.
-  const harfli = iyi.filter((w) => w.length > 3 && sade(w) !== w && /^\p{L}+$/u.test(w)), harfsiz = windowsaSor(harfli.map(sade)), kume = new Set(iyi), cift = new Map();
+  const harfli = iyi.filter((w) => w.length > 3 && sade(w) !== w && /^\p{L}+$/u.test(w)), harfsiz = await windowsaSor(harfli.map(sade)), kume = new Set(iyi), cift = new Map();
   for (const w of harfli) cift.set(sade(w), (cift.get(sade(w)) || 0) + 1);
   const uyg = harfli.filter((w) => harfsiz.has(sade(w)) && !kume.has(sade(w)) && !ozel.has(sade(w)) && cift.get(sade(w)) === 1);
   writeFileSync(SOZLUK, `# scripts/yazimDenetle.mjs --ogren üretir; elle değiştirme.\n${iyi.join('\n')}\n`);
@@ -66,7 +72,7 @@ function ogren(yazilar) {
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1].replaceAll('/', process.platform === 'win32' ? '\\' : '/')) {
   const yazilar = yazilariTopla();
-  if (process.argv.includes('--ogren')) ogren(yazilar);
+  if (process.argv.includes('--ogren')) await ogren(yazilar);
   const l = denetle(yazilar, sozlukOku());
   const ozet = [`${yazilar.length} yazı denetlendi, ${l.length} yazım sorunu bulundu.`, ...l.map((x) => `- ${x.yer} · ${x.ad}: "${x.yanlis}"${x.dogru ? ` → "${x.dogru}"` : ''}`)].join('\n');
   console.log(ozet);

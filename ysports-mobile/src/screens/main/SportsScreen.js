@@ -113,6 +113,7 @@ export default function SportsScreen({ navigation }) {
         <Text style={s.count}>{filtered.length}/{SPORTS.length}</Text>
       </View>
 
+      <View style={s.searchRow}>
       <TextInput
         style={s.search}
         placeholder="Spor dalı ara..."
@@ -122,6 +123,12 @@ export default function SportsScreen({ navigation }) {
         returnKeyType="search"
         onSubmitEditing={() => sonAra.ekle(search)}
       />
+      {!!search && (
+        <TouchableOpacity style={s.sil} onPress={() => setSearch('')} accessibilityRole="button" accessibilityLabel="Aramayı temizle">
+          <MaterialCommunityIcons name="close-circle" size={22} color={renk.metinSolgun} />
+        </TouchableOpacity>
+      )}
+      </View>
       {!search && <SonAramalar arama={sonAra} onSec={setSearch} />}
 
       {/* Kategori scroll */}
@@ -148,6 +155,14 @@ export default function SportsScreen({ navigation }) {
         numColumns={3}
         contentContainerStyle={s.grid}
         columnWrapperStyle={{ gap: 2 }}
+        ListEmptyComponent={
+          <View style={s.bos}>
+            <Text style={s.catText}>Bu aramaya uyan spor dalı yok.</Text>
+            <TouchableOpacity style={s.catBtn} onPress={() => { setSearch(''); setCat('Tümü'); }} accessibilityRole="button">
+              <Text style={s.catText}>Bütün dalları göster</Text>
+            </TouchableOpacity>
+          </View>
+        }
         renderItem={({ item }) => {
           const color = CAT_COLORS[item.cat] || renk.metinSolgun;
           return (
@@ -171,7 +186,10 @@ const s = StyleSheet.create({
   topbar:      { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 20, paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: renk.cizgi },
   title:       { color: renk.metin, fontSize: 22, fontWeight: '800' },
   count:       { color: renk.metinSolgun, fontSize: 13, fontWeight: '700' },
-  search:      { margin: 16, marginBottom: 8, backgroundColor: renk.yuzey, borderRadius: 12, padding: 14, color: renk.metin, fontSize: 14, borderWidth: 1, borderColor: renk.cizgi },
+  searchRow:   { margin: 16, marginBottom: 8, justifyContent: 'center' },
+  sil:         { position: 'absolute', right: 0, width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
+  bos:         { alignItems: 'center', gap: 16, padding: 32 },
+  search:      { paddingRight: 48, backgroundColor: renk.yuzey, borderRadius: 12, paddingLeft: 14, paddingVertical: 14, color: renk.metin, fontSize: 14, borderWidth: 1, borderColor: renk.cizgi },
   catList:     { paddingHorizontal: 16, paddingBottom: 12, gap: 8 },
   catBtn:      { paddingHorizontal: 14, paddingVertical: 7, borderRadius: 20, backgroundColor: renk.yuzey, borderWidth: 1, borderColor: renk.cizgi },
   catText:     { color: renk.metin, fontSize: 13, fontWeight: '700' },

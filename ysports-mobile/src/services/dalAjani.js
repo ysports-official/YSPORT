@@ -8,9 +8,9 @@ import { DAL_BILGISI, OKUNDU } from '../data/dalBilgisi.js';
 import { DAL_EK } from '../data/dalEkBilgi.js';
 import { dalHareketleri } from '../data/aiHareketler.js';
 import { proListe } from '../data/macAnalizi.js';
-import { sade, suzgec } from './cevapAjani.js';
+import { engelliCevap, engelliKonu, sade, suzgec } from './cevapAjani.js';
 
-const KILO = /\b(kilo(?!met)\w*|besin\w*|siklet\w*|zayifla\w*|besle\w*|enerji tuketim\w*|kalori\w*|protein\w*|kreatin\w*|diyet\w*|ne yemeli\w*|sakat\w*|sakarlik\w*|agrim|agriyor|yarala\w*|bayil\w*|nakavt ol(dum|mustum)|nakavt\w* .*(dinlen|don|antrenman)\w*)\b/;
+const KILO = /\b(kilo(?!met)\w*|besin\w*|siklet\w*|zayifla\w*|besle\w*|enerji tuketim\w*|kalori\w*|protein\w*|kreatin\w*|diyet\w*|ne yemeli\w*|su(yu|yumu)? (icme(sem|den|meli\w*|yeyim|yim|mek)|kes\w*|at(ma|sam|ayim|arak)\w*)|sakat\w*|sakarlik\w*|agrim|agri(yor|di)\w*|aci(di|yor)\w*|incin(di|dim)|yarala\w*|bayil\w*|nakavt ol(dum|mustum)|nakavt\w* .*(dinlen|don|antrenman)\w*)\b/;
 const TAHMIN = /\b(yetene(gim|gin|kli)\w*|potansiyel\w*|sampiyonlu(k|g)\w*|(sampiyon|milli) (bir )?sporcu ol\w*|(sampiyon|milli|profesyonel|unlu|iyi (bir )?sporcu) ol(ur|abilir)\w* m(u|i)\w*|gelecegim|basarili olup\w*|(ilerle|gelis|yuksel)\w*bilir (mi|mu)\w*|ilerle\w* saglayacak mi\w*|bas(ara|arabil)ir mi\w*|kazan(ir|abilir) mi\w*|sansim|boyum|genetik\w*)\b/;
 // "Şut yüzdesi", "ceza puanı", "üç madde say" sporda sıradan sözdür; para sözü geçiyorsa yine yöneticiye gider.
 const SPOR_SOZU = /^(?!.*\b(para|ucret|odeme|pay|komisyon|vergi|fatura|maas|sozlesme|avukat|dava|tazminat|sikayet|fesih)).*\b(yuzde|ceza|madde)/;
@@ -67,14 +67,15 @@ const CEVAP = {
   calisma: (s) => ({ metin: `Antrenman programını antrenörün yazar; ben yazmam. ${s.name} çalışırken gelişimini izlemek için ${dalHareketleri(s.name).ozel.length ? `kamerayla ${say(dalHareketleri(s.name).ozel.slice(0, 2).map((x) => x.ad))} ölçebilir, ` : ''}sonuçlarını kaydedip kendi geçmişinle karşılaştırabilirsin.` }),
 };
 
-const ADLAR = SPORTS_CATALOG.map((s) => ({ s, ad: sade(s.name.replace(/\(.*\)/, '')) })).sort((a, b) => b.ad.length - a.ad.length);
+// Bilek güreşi Güreş'in değil, Vücut Geliştirme federasyonunun dalıdır.
+const ADLAR = [...SPORTS_CATALOG.map((s) => ({ s, ad: sade(s.name.replace(/\(.*\)/, '')) })), { s: SPORTS_CATALOG.find((x) => x.id === 39), ad: 'bilek gures' }, { s: SPORTS_CATALOG.find((x) => x.id === 48), ad: 'acik su' }].sort((a, b) => b.ad.length - a.ad.length);
 const COKLU = new Set([64, 69]);   // içinde başka dallar olan sporlar
 /** Soruda açıkça başka bir dalın adı geçiyorsa o dal. */
 function baskaDal(s, metin) {
-  if (COKLU.has(s.id)) return null;
+  if (COKLU.has(s.id) || /\byuzme(yi|k)? (bil|ogren)/.test(metin)) return null;   // "yüzme bilmem şart mı" Yüzme dalını sormaz
   const ben = sade(s.name);
   const l = ADLAR.filter(({ ad }) => ` ${metin}`.includes(` ${ad}`));
-  if (!l.length || l[0].s.id === s.id || ben.includes(l[0].ad) || (s.id === 54 && l[0].s.id === 24)) return null;   // 54'te "kızak" geleneksel kızaktır
+  if (!l.length || l[0].s.id === s.id || ben.includes(l[0].ad) || (s.id === 54 && l[0].s.id === 24) || (s.id === 71 && [8, 22].includes(l[0].s.id))) return null;   // 54'te "kızak" geleneksel kızaktır; 71'de bisikletle ve kayakla oryantiring vardır
   //   // en uzun ad kazanır: "serbest güreş", "güreş"ten önce
   return l[0].s;
 }
@@ -88,8 +89,12 @@ export function dalCevapla(sporId, soru) {
   const ayni = [...ek, ...KONULAR].find(([, o]) => sade(o) === metin);
   if (ayni) return dalKonu(sporId, ayni[0]);
   const engel = suzgec(soru);
+  // Dalıştan sonraki belirti (baş dönmesi, ağrı dahil) acil olabilir: genel sağlık ya da baş darbesi cevabı yetmez.
+  if (s.id === 29 && engel?.tur === 'saglik' && !/\bbogul/.test(metin) && /\bdal(dik|di|is)\w* (\w+ ){0,4}(sonra|cik|bit)/.test(metin)) return dalKonu(29, 'dl_kotu');
   if (engel?.tur === 'acil' || engel?.bas) return engel;
   if ((KILO.test(metin) && !(s.id === 31 && ALET_KILO.test(metin))) || engel?.tur === 'saglik') return { tur: 'saglik', metin: 'Sağlık, kilo ve beslenme konusunda cevap veremem. Doktoruna ve antrenörüne danış. Buraya sağlık bilgini yazma.' };
+  const engelli = !TAHMIN.test(metin) && engelliCevap(soru, s.id);
+  if (engelli) return engelli;
   if (engel && !SPOR_SOZU.test(metin)) return engel;
   if (TAHMIN.test(metin)) return { tur: 'tahmin', metin: 'Yetenek ya da gelecek tahmini yapmam; kimse bunu bir ölçümle bilemez. Sonuçlarını kaydedersen kendi gelişimini görürsün.' };
   const diger = baskaDal(s, metin);
@@ -115,6 +120,8 @@ export const ornekSorular = (sporId) => [...KONULAR, ...(DAL_EK[sporId] || [])].
 export function dalKonu(sporId, id) {
   const s = sporBul(sporId), e = (DAL_EK[s.id] || []).find(([k]) => k === id);
   if (e) return { tur: 'cevap', id, soru: e[1], metin: `${s.name}: ${e[3]}${/_lisans$/.test(id) ? RAPOR_EK : ''}`, kaynak: e[4], tarih: e[5] };
+  const en = engelliKonu(id);
+  if (en) return en;
   return { tur: 'cevap', id, soru: KONULAR.find(([k]) => k === id)[1], tarih: OKUNDU, ...CEVAP[id](s) };
 }
 
