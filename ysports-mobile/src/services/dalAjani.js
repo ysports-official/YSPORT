@@ -74,7 +74,7 @@ function baskaDal(s, metin) {
   if (COKLU.has(s.id) || /\byuzme(yi|k)? (bil|ogren)/.test(metin)) return null;   // "yüzme bilmem şart mı" Yüzme dalını sormaz
   const ben = sade(s.name);
   const l = ADLAR.filter(({ ad }) => ` ${metin}`.includes(` ${ad}`));
-  if (!l.length || l[0].s.id === s.id || ben.includes(l[0].ad) || (s.id === 54 && l[0].s.id === 24)) return null;   // 54'te "kızak" geleneksel kızaktır
+  if (!l.length || l[0].s.id === s.id || ben.includes(l[0].ad) || (s.id === 54 && l[0].s.id === 24) || (s.id === 71 && [8, 22].includes(l[0].s.id))) return null;   // 54'te "kızak" geleneksel kızaktır; 71'de bisikletle ve kayakla oryantiring vardır
   //   // en uzun ad kazanır: "serbest güreş", "güreş"ten önce
   return l[0].s;
 }

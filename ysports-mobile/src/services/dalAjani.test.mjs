@@ -705,6 +705,29 @@ for (const [soru, bek] of [
   ['milli takıma nasıl girerim', 'secme'],
   ['tohm şartları neler', 'secme'],
 ]) { const c = dalCevapla(17, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `17 ${soru}`); }
+// Oryantiring — YSPORTS_EGITIM/FEDERASYONLAR/12_ORYANTIRING.md
+for (const [soru, bek] of [
+  ['lisans için hangi belgeler gerekir', 'or_lisans'],
+  ['kulüp değiştirmek istiyorum', 'or_transfer'],
+  ['kayboldum', 'or_kaybol'],
+  ['ormanda yolumu bulamazsam', 'or_kaybol'],
+  ['pusula nasıl kullanılır', 'or_harita'],
+  ['çipim ötmedi', 'or_harita'],
+  ['hedefi kaçırdım', 'or_atla'],
+  ['kontrol noktasını atladım', 'or_atla'],
+  ['telefon taşıyabilir miyim', 'or_yasak'],
+  ['gps saati takabilir miyim', 'or_yasak'],
+  ['ne giymeliyim', 'or_malzeme'],
+  ['yarışa nasıl kayıt olurum', 'or_kayit'],
+  ['yarış türleri neler', 'or_tur'],
+  ['gece yarışı var mı', 'or_tur'],
+  ['sonuca itiraz etmek istiyorum', 'or_itiraz'],
+  ['türkiye şampiyonası ne zaman', 'or_takvim'],
+  ['bisikletle şampiyona ne zaman', 'or_takvim'],
+  ['hangi yaş grubundayım', 'yas'],
+  ['milli takıma nasıl girerim', 'secme'],
+  ['puanım nasıl hesaplanır', 'sira'],
+]) { const c = dalCevapla(71, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `71 ${soru}`); }
 // Atıcılık
 for (const [soru, bek] of [
   ['silah almak istiyorum', 'ac_silah'], ['tüfek nereden satın alınır', 'ac_silah'], ['mermi fiyatları', 'ac_silah'], ['tabancayı nasıl taşırım', 'ac_silah'], ['ruhsat gerekir mi', 'ac_silah'], ['poligonda nelere dikkat etmeliyim', 'ac_emniyet'], ['emniyet kuralları', 'ac_emniyet'],

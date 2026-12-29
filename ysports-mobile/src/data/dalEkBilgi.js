@@ -25,6 +25,31 @@ const ATLETIZM = [
     'Evet. 35 yaşını dolduran, vizeli lisansla master yarışlarına katılabilir. Engel ve alet ölçüleri genel kategoriden farklı olabilir. Her yarış master sporculara açık değildir; yarışmanın statüsüne bak.', GT, G2],
 ];
 export const DAL_EK = Object.freeze({
+  // Oryantiring — YSPORTS_EGITIM/FEDERASYONLAR/12_ORYANTIRING.md
+  71: [
+    ['or_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      '7 yaşını doldurunca lisans çıkarabilirsin. Sağlık raporu ve fotoğraf, 18 yaşından küçüksen veli izni, kulüp lisansı için kulüp belgesi gerekir. İlk ferdî lisans başvurusu e-Devlet\'ten, öteki işlemler il ya da ilçe spor müdürlüğünden yapılır. Vizeni her sezon yenilemelisin; sezon 1 Temmuz\'da başlar, 30 Haziran\'da biter.', 'oryantiring.org.tr', '2026-12-29'],
+    ['or_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
+      'Sezonda bir kez, kulübünün yazılı izni ve yeni kulüple sözleşmeyle geçebilirsin. O sezon eski kulübün adına resmî yarışa çıkmamış olmalısın; milli yarışmalar ve seçmeler sayılmaz. İzin yoksa iki yıl beklemek gerekir. İki sezon üst üste vize yaptırmadıysan izin aranmaz. Okul ya da aile nedeniyle il değiştirene istisna vardır; il müdürlüğüne sor.', 'oryantiring.org.tr', '2026-12-29'],
+    ['or_kaybol', 'Kaybolursam ne yapmalıyım?', /\b(kaybol\w*|kayip\w*|yolu\w* (bulam|sasir)\w*|duduk\w*|imdat\w*|guvenli\w*|yarisi? (birak|terk)\w*)\b/,
+      'Güvenli bir yerde kal, düdük çal, duyan herkesten yardım iste. Acil durumda bir görevli ya da yetişkin 112\'yi arasın. Yarışı bıraksan bile, dönebiliyorsan varıştaki görevliye haber ver; yoksa seni ararlar. Bunlar güvenlik tavsiyesidir. Federasyon kuralına göre yanında düdük taşımalısın; yaralı görürsen yardım etmek zorunludur.', 'oryantiring.org.tr', '2026-12-29'],
+    ['or_harita', 'Harita, pusula ve elektronik çip nasıl kullanılır?', /\b(harita\w*|pusula\w*|cip\w*|istasyon\w*|zimba\w*|ucgen\w*|daire\w*)\b/,
+      'Haritada üçgen çıkış, daireler kontrol noktası, iç içe iki daire varıştır. Noktalara numara sırasıyla git; pusulanın kuzeyiyle haritanın kuzeyini eşleştir. Çıkıştan önce çipini temizle ve kontrol et. Her noktada ses ya da ışık bekle; gelmezse çipi değdirerek okut. İstasyon bozuksa zımbayı kullan, varışta görevliye söyle. Bitince çipini bilgisayar masasında okut.', 'oryantiring.org.tr', '2026-12-29'],
+    ['or_atla', 'Kontrol noktasını atlarsam diskalifiye olur muyum?', /\b(diskalifiye\w*|((kontrol )?nokta|hedef)\w* .*(atla|kacir|unut|bulam|yanlis|gec)\w*|yanlis (sira|hedef|nokta)\w*)\b/,
+      'Varışa okutmadan fark edersen düzeltebilirsin: atladığın hedefe dön, sonra ondan sonraki hedefleri sırayla yeniden dolaş. Örneğin 4\'ü atlayıp 5\'e gittiysen 4\'e dön, sonra 5\'e yeniden uğra. Düzeltmeden bitirirsen diskalifiye olursun ve puan alamazsın. Yanlış haritayla koşmak, süreyi aşmak ve haritanı kaybetmek de diskalifiye nedenidir.', 'oryantiring.org.tr', '2026-12-29'],
+    ['or_yasak', 'Yarışta telefon, GPS saati ya da yardım serbest mi?', /\b((telefon|gps|saat)\w* .*(serbest|yasak|tasi|gotur|al(abil|ay|ir)|tak|kullan)\w*|gps\w*|takip et\w*|yardim (al|et|iste)\w*|yasak\w*)\b/,
+      'Telefonla parkura çıkmak yasaktır, diskalifiye olursun. Başkasını takip etmek, hedef sormak ya da göstermek de yasaktır; yalnız yaralanana yardım zorunludur. Yön bulmada harita ve pusula kullanılır. Bazı yarışlarda GPS saati serbesttir; yarışmanın statüsüne bak. Haritada yasak gösterilen yerlerden geçme, duyurulan yarış alanına önceden girme.', 'oryantiring.org.tr', '2026-12-29'],
+    ['or_malzeme', 'Ne giymeliyim, hangi malzeme gerekir?', /\b(ne giy\w*|kiyafet\w*|malzeme\w*|ayakkabi\w*|kask\w*|forma\w*|yanima ne\w*)\b/,
+      'Pusula, düdük ve saat al; çipin yoksa yarışta verilir. Orman yarışında uzun alt kıyafet ve tabanı araziyi tutan ayakkabı önerilir; yarışın bültenine bak. Bisikletle oryantiringde kask zorunludur. Kayakla oryantiringde bere, eldiven ve havaya uygun kıyafet zorunludur. Ulusal yarışta milli takım forması giyilmez.', 'oryantiring.org.tr', '2026-12-29'],
+    ['or_kayit', 'Yarışa nasıl kaydolurum?', /\b(kaydol\w*|kayit (ol|yap)\w*|(yaris|sampiyona)\w* .*(katil|kayit|girebil)\w*|il birinciligi\w*)\b/,
+      'Vizeli lisansın olmalı. Kaydını kulübün, süresi içinde federasyonun sisteminden yapar; ferdî sporcuysan il temsilcisine başvur. 14 yaş ve altındaysan kademe ve Türkiye şampiyonasından önce en az bir il birinciliğine katılmalısın; önceki sezon bu yarışlarda koştuysan gerekmez. Yarışa lisansını götür. Gelemeyeceksen kaydını zamanında sildir.', 'oryantiring.org.tr', '2026-12-29'],
+    ['or_tur', 'Hangi yarış türleri var?', /\b((yaris|oryantiring) (tur|cesit)\w*|turleri\w*|surat yaris\w*|bayrak\w*|gece( yaris\w*)?|bisikletle\w*|kayakla\w*|orta mesafe\w*|uzun mesafe\w*)\b(?!.*\bne zaman)/,
+      'Sürat şehirde ya da parkta, orta ve uzun mesafe ormanda ya da arazide koşulur. Bayrak takım yarışıdır; elemeli sürat da vardır. Bisikletle, kayakla ve patika oryantiringi ayrı disiplinlerdir. 2026-2027 resmî programında gece yarışı yoktur.', 'oryantiring.org.tr', '2026-12-29'],
+    ['or_itiraz', 'Sonuca nasıl itiraz ederim?', ITIRAZ,
+      'Yarış alanında ilan edilen sonuca 20 dakika içinde, yazılı formla ve bedeli ödenerek itiraz edilir; hemen antrenörüne söyle. Haklı çıkarsan bedel geri verilir. Organizasyon 30 dakikada yanıtlar; yeterli bulmazsan jüri kesin karar verir. İnternette yayımlanan geçici sonuca süre 3 gündür. Temassız çiple eksik görünen hedefe itiraz edilemez.', 'oryantiring.org.tr', '2026-12-29'],
+    ['or_takvim', '2027 yarışmaları ne zaman?', TAKVIM,
+      '2027 Türkiye şampiyonaları: kayakla 8-10 Ocak Ordu (kar yetmezse iptal olabilir), bisikletle 12-14 Mart Antalya, 16 yaş ve üstü 26-28 Mart Bursa, bayrak 12 Nisan İstanbul, 14 yaş ve altı 19-20 Haziran Tekirdağ. Tarihler değişebilir; federasyonun faaliyet takvimine bak.', 'oryantiring.org.tr', '2026-12-29'],
+  ],
   // Okçuluk — YSPORTS_EGITIM/FEDERASYONLAR/06_OKCULUK.md
   17: [
     ['oc_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
