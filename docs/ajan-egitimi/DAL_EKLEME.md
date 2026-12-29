@@ -47,6 +47,19 @@
 | 38 Biatlon | 15 | ilk deneme 40 / 3 / 2, sonra 43 / 0 / 2 (45 soru) | 0 |
 | 27 Kürek | 13 | ilk deneme 34 / 2 / 3, sonra 36 / 0 / 3 (39 soru) | 0 |
 | 30 Yelken | 15 | ilk deneme 39 / 5 / 1, sonra 44 / 1 / 0 (45 soru) | 0 |
+| 45 Dağ Bisikleti | 14 | ilk deneme 40 / 1 / 1, sonra 41 / 0 / 1 (42 soru) | 0 |
+| 44 Tırmanma | 15 | ilk deneme 41 / 3 / 1, sonra 44 / 0 / 1 (45 soru) | 0 |
+| 46 Kano | 13 | ilk deneme 32 / 4 / 3, sonra 37 / 0 / 2 (39 soru) | 0 |
+| 36 Ragbi | 14 | ilk deneme 37 / 4 / 1, sonra 41 / 1 / 0 (42 soru) | 0 |
+| 33 Hokey | 13 | ilk deneme 33 / 4 / 2, sonra 37 / 0 / 2 (39 soru) | 0 |
+| 34 Kriket | 14 | ilk deneme 37 / 4 / 1, sonra 41 / 0 / 1 (42 soru) | 0 |
+| 35 Frizbi | 14 | ilk deneme 36 / 5 / 1, sonra 39 / 2 / 1 (42 soru) | 0 |
+| 69 Modern Pentatlon | 13 | ilk deneme 35 / 3 / 1, sonra 37 / 1 / 1 (39 soru) | 0 |
+| 64 Triatlon | 13 | ilk deneme 35 / 2 / 2, sonra 36 / 1 / 2 (39 soru) | 0 |
+| 19 Bowling | 13 | ilk deneme 32 / 4 / 3, sonra 36 / 1 / 2 (39 soru) | 0 |
+| 28 Sörf | 13 | ilk deneme 34 / 4 / 1, sonra 38 / 0 / 1 (39 soru) | 0 |
+| 20 Golf | 14 | ilk deneme 39 / 2 / 1, sonra 42 / 0 / 0 (42 soru) | 1 (forex → fore; arama kuralı düzeltildi) |
+| 21 Binicilik | 14 | ilk deneme 38 / 3 / 1, sonra 41 / 1 / 0 (42 soru) | 0 |
 
 Pilot maliyeti (30.12.2026): 18 dakika, 5 saatlik %7 → %20, haftalık %56 → %58; arama motorunun yazılması dahil. Metin dosyası 21 KB.
 Bilinen sınır: süzgeçler ve eski kurallar önce geldiği için "saenchai şampiyonlukları" tahmin, "eldivenli dövüş ne zaman çıktı" malzeme cevabı alır.
