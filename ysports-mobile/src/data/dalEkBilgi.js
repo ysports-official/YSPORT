@@ -25,6 +25,31 @@ const ATLETIZM = [
     'Evet. 35 yaşını dolduran, vizeli lisansla master yarışlarına katılabilir. Engel ve alet ölçüleri genel kategoriden farklı olabilir. Her yarış master sporculara açık değildir; yarışmanın statüsüne bak.', GT, G2],
 ];
 export const DAL_EK = Object.freeze({
+  // Golf — YSPORTS_EGITIM/FEDERASYONLAR/50_GOLF.md
+  20: [
+    ['go_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      'Lisans 7 yaşından alınabilir. Önce bir golf kulübünden handikap edinir, federasyondan o yılın handikap sertifikasını alırsın. Sağlık belgesi, fotoğraf ve 18 yaş altında veli izniyle il ya da ilçe spor müdürlüğüne başvurulur. Her sezon vize ve o sezonun sertifikası gerekir.', 'tgf.org.tr', '2026-12-29'],
+    ['go_handikap', 'Handikap nasıl alınır?', /\b(handikap\w*|handicap\w*|indeks\w*)\b/,
+      'Bir golf kulübüne üye ol ve skorunu turu bitirdiğin gün bildir. Hesap genelde son 20 skorun en iyi 8\'inden yapılır. İndeks en çok 54,0 olur; yarışmalar daha düşük sınır koyabilir. Okunan kural 2020 tarihli; günceli kulübüne sor.', 'tgf.org.tr', '2026-12-29'],
+    ['go_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
+      'Sezonda bir kez transfer olunur; yalnız handikap sertifikanda adı geçen kulübe geçebilirsin. Kulübün izin verirse ve o sezon onun adına resmî yarışmaya çıkmadıysan sözleşmeyle geçersin. İzin yoksa iki yıl beklenir; istisnaları il müdürlüğüne sor.', 'tgf.org.tr', '2026-12-29'],
+    ['go_yildirim', 'Yıldırım ya da fırtınada ne yapmalıyım?', /\b(yildirim\w*|simsek\w*|firtina\w*|yagmur\w*|siren\w*|hava kotu\w*)\b/,
+      'Yıldırım tehlikesi varsa oyunu hemen bırak, siren bekleme. Güvenli bir yere sığın ve ilk fırsatta yarışma komitesine haber ver. Tek uzun siren duyarsan da hemen bırak. Komite izin vermeden sahaya dönme.', 'tgf.org.tr', '2026-12-29'],
+    ['go_guvenlik', 'Sahada güvenlik için ne yapmalıyım?', /\b(guvenli\w*|tehlike\w*|fore|top\w* .*(carp|birine|gidiyor)\w*)\b/,
+      'Vurmadan önce yakınında kimse olmadığına bak; deneme vuruşunda da öyle. Öndeki grup uzaklaşmadan vurma. Topun birine gidiyorsa yüksek sesle "Fore" ya da "Dikkat" diye bağır. Başkası vururken yakınında durma.', 'tgf.org.tr', '2026-12-29'],
+    ['go_sopa', 'Çantamda kaç sopa olabilir?', /\b(sopa\w*|canta\w*)\b/,
+      'En çok 14 sopa olabilir. Vuruş oyununda fazla sopayla oynanan her delik için 2, turda en çok 4 ceza vuruşu eklenir. Çıkmadan önce sopalarını say.', 'tgf.org.tr', '2026-12-29'],
+    ['go_gec', 'Çıkışa geç kalırsam ne olur?', /\b(gec kal\w*|gecik\w*|cikis\w*|erken basla\w*)\b/,
+      'Çıkış saatinde hazır ol. 5 dakikaya kadar geç kalır ya da erken başlarsan ilk delikte 2 ceza vuruşu alırsın; daha fazlasında yarışma dışı kalırsın. Olağanüstü bir durum varsa kararı komite verir.', 'tgf.org.tr', '2026-12-29'],
+    ['go_kart', 'Skor kartında neye dikkat etmeliyim?', /\b(skor kart\w*|kart(im|imi|i)?|marko?r\w*)\b/,
+      'Her deliği kartını tutan kişiyle karşılaştır, ikiniz de imzalayın ve kartı hemen teslim et. Bir deliği gerçekte olduğundan düşük yazmak yarışma dışı bıraktırabilir; yüksek yazılan öyle kalır. Kural sorununu kartı vermeden komiteye söyle.', 'tgf.org.tr', '2026-12-29'],
+    ['go_kiyafet', 'Ne giymeliyim, telefon ve golf arabası serbest mi?', /\b(ne giy\w*|kiyafet\w*|ayakkabi\w*|araba\w*|caddie\w*|telefon\w* .*(serbest|yasak|kullan)\w*)\b/,
+      'Golfe uygun ve düzgün giyin; uygun olmayan kıyafetle tur yarışmasına çıkılamaz. Federasyon turlarında golf arabası ve taşıyıcı yasaktır; telefon yalnız hakem ya da komite izniyle kullanılır. Ayakkabı kuralını tesisten öğren.', 'tgf.org.tr', '2026-12-29'],
+    ['go_itiraz', 'Nasıl itiraz edilir?', ITIRAZ,
+      'Kural sorununu skor kartını teslim etmeden önce komiteye söyle. 2026 yılının 18 yaş altı yarışmasında itiraz da kart teslim edilmeden yazılı yapılıyordu. Yarışmanın kurallarına bak.', 'tgf.org.tr', '2026-12-29'],
+    ['go_takvim', '2027 yarışmaları ne zaman?', TAKVIM,
+      'Golf Turu ve Gelişim Turu Antalya\'da: 8-10 Ocak, 22-24 Ocak, 5-7 Şubat ve 12-14 Şubat. Bu turlarda kadrodaki sporcular oynar. Mart sonrası takvimde henüz yok. Tarihler değişebilir.', 'tgf.org.tr', '2026-12-29'],
+  ],
   // Gösteri Sporları — YSPORTS_EGITIM/FEDERASYONLAR/49_GELISMEKTE_OLAN.md
   56: [
     ['gs_guvenlik', 'Takla ve kaldırış çalışırken nasıl güvende kalırım?', /\b(takla\w*|kaldiri\w*|akrobasi\w*|yuksek\w*|tek basim\w*|guvenli\w*|guvende|tehlike\w*|evde)\b/,

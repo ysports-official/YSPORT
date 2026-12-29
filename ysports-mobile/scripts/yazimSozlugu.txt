@@ -359,6 +359,7 @@ apı
 apk
 apple
 ara
+arabası
 arabulucu
 arabuluculuğa
 arabuluculuk
@@ -589,6 +590,7 @@ bağımlı
 bağımlılık
 bağımsız
 bağımsızdır
+bağır
 bağışlama
 bağlamak
 bağlaman
@@ -716,6 +718,7 @@ başlar
 başlarım
 başlarını
 başlarken
+başlarsan
 başlasın
 başlatılamadı
 başlatılamaz
@@ -866,6 +869,7 @@ bırakın
 bırakış
 bırakıyor
 bırakma
+bıraktırabilir
 biçimde
 bilanço
 bilardo
@@ -998,6 +1002,7 @@ bitiminde
 bitiminden
 bitince
 bitir
+bitirdiğin
 bitirdin
 bitiremedi
 bitirir
@@ -1268,6 +1273,7 @@ cümleyle
 çalma
 çanakkale
 çankırı
+çantamda
 çapraz
 çaprazdan
 çarşamba
@@ -1326,10 +1332,13 @@ cümleyle
 çıkarsam
 çıkarsın
 çıkılamamasında
+çıkılamaz
 çıkış
+çıkışa
 çıkışı
 çıkıyor
 çıkma
+çıkmadan
 çıkmadı
 çıkmadıysan
 çıkmak
@@ -1556,6 +1565,9 @@ dekontları
 dekonttaki
 dekontu
 delegeye
+deliği
+delik
+delikte
 delil
 demek
 demektir
@@ -1736,6 +1748,7 @@ doğumlu
 doğumludur
 doğumlular
 doğumlulardır
+doğumluydu
 doğumluyum
 doğurur
 doktor
@@ -1849,6 +1862,7 @@ durdurulan
 durduruldu
 durdurulur
 durduruluyor
+durma
 durmadan
 durmak
 durmalı
@@ -1860,6 +1874,7 @@ durumlarda
 durumları
 durumu
 durumum
+durumuna
 durumunu
 durur
 dururken
@@ -1873,6 +1888,7 @@ duvar
 duvara
 duvarda
 duvarın
+duyarsan
 duyur
 duyurma
 duyuru
@@ -1986,6 +2002,7 @@ edilmiş
 edilsin
 edimlerinden
 edimlerini
+edinir
 edinme
 edip
 edirne
@@ -2233,6 +2250,7 @@ etmedi
 etmediği
 etmek
 etmektedir
+etmeliyim
 etmeme
 etmen
 etmesi
@@ -2307,6 +2325,7 @@ fauller
 faydasıdır
 fazla
 fazlası
+fazlasında
 fc
 federasyon
 federasyona
@@ -2341,6 +2360,8 @@ fıg
 fıkrası
 fına
 fırsat
+fırsatta
+fırtınada
 fıs
 figür
 fiilen
@@ -2427,6 +2448,7 @@ geçerli
 geçerlidir
 geçerliliği
 geçersen
+geçersin
 geçersiz
 geçersizdir
 geçersizliği
@@ -2579,6 +2601,7 @@ giderlerde
 gidip
 gidişatını
 gidiyor
+gidiyorsa
 gir
 girdiği
 girdiğin
@@ -2851,6 +2874,7 @@ gümüş
 gümüşhane
 gün
 güncel
+günceli
 güncelini
 güncelle
 güncelleme
@@ -3330,6 +3354,7 @@ imzalat
 imzalatma
 imzalayacak
 imzalayamaz
+imzalayın
 imzalı
 imzan
 imzanı
@@ -3350,6 +3375,7 @@ inceler
 incelerim
 inceleyip
 inceliyoruz
+indeks
 indeksi
 indir
 indirilebilir
@@ -3599,6 +3625,7 @@ kadraja
 kadrajda
 kadrajdan
 kadro
+kadrodaki
 kadronda
 kadrosu
 kadrosunda
@@ -4030,6 +4057,7 @@ kış
 kıyafet
 kıyafeti
 kıyafetini
+kıyafetle
 kıyaslanmaz
 kız
 kızak
@@ -4082,6 +4110,7 @@ kişinin
 kişisel
 kişiye
 kişiyi
+kişiyle
 kişiyse
 kitapçığındadır
 klasik
@@ -4118,6 +4147,9 @@ kombinasyon
 kombinasyonu
 kombine
 komisyon
+komite
+komitesine
+komiteye
 komşu
 komut
 komutları
@@ -4209,6 +4241,7 @@ koşuyla
 kot
 kotası
 koy
+koyabilir
 koyan
 koymak
 koymaktadır
@@ -4826,6 +4859,7 @@ olabildiğince
 olabilir
 olabilirsin
 olacak
+olağanüstü
 olamadım
 olamaz
 olamazsak
@@ -5066,6 +5100,7 @@ oyunların
 oyunlarında
 oyunu
 oyunun
+oyununda
 öbürlerini
 ödeme
 ödemede
@@ -5178,6 +5213,7 @@ oyunun
 öncesinde
 önde
 öndedir
+öndeki
 önden
 öne
 önemli
@@ -5221,6 +5257,7 @@ oyunun
 örnek
 öteki
 ötesine
+öyle
 öyledir
 özel
 özellikle
@@ -5782,11 +5819,15 @@ serim
 serinin
 sert
 sertifika
+sertifikanda
+sertifikası
+sertifikasını
 sertifikaya
 servis
 servislerin
 ses
 sesi
+sesle
 sesleniyor
 sesli
 set
@@ -5821,6 +5862,7 @@ sıfır
 sıfırdan
 sıfırlama
 sıfırları
+sığın
 sık
 sıklet
 sıklığı
@@ -5856,6 +5898,7 @@ sıradır
 sıralama
 sıralamada
 sıralamalar
+sıralamana
 sıralaması
 sıralamasıdır
 sıralamasına
@@ -5920,6 +5963,7 @@ simülasyon
 simülatörde
 sinop
 siperli
+siren
 sirkülerle
 sistem
 sistematik
@@ -5950,6 +5994,7 @@ skor
 skorlar
 skoru
 skorun
+skorunu
 skorunuz
 slalom
 slalomda
@@ -5998,6 +6043,8 @@ sonunda
 sonundan
 sonunu
 sopa
+sopalarını
+sopayla
 sor
 sorabilirsin
 soran
@@ -6034,6 +6081,7 @@ sorunlar
 sorunları
 sorunlu
 sorunu
+sorununu
 sorusundan
 sorusunu
 sorusunun
@@ -6367,6 +6415,7 @@ taklidi
 takmak
 takmaz
 takvim
+takvimde
 takvimi
 takviminde
 takvimine
@@ -6491,6 +6540,7 @@ taşınma
 taşınması
 taşınmasıyla
 taşıyan
+taşıyıcı
 taşıyor
 taşıyordu
 tayca
@@ -6506,6 +6556,7 @@ tedbirleri
 tehdit
 tehlike
 tehlikedeysen
+tehlikesi
 tehlikeye
 tehlikeyi
 tek
@@ -6600,6 +6651,7 @@ tersi
 tes
 tescil
 tescilli
+tesisten
 teslim
 tespit
 test
@@ -6672,8 +6724,11 @@ tunceli
 tunus'ta
 tur
 tura
+turda
 turdan
 turizm
+turlarda
+turlarında
 turlu
 turnuva
 turnuvada
@@ -6686,7 +6741,6 @@ turnuvası
 turnuvasıyla
 turnuvaya
 turu
-turuna
 turunda
 tuş
 tuşu
@@ -6694,6 +6748,7 @@ tut
 tutabilirsiniz
 tutamak
 tutamayacağın
+tutan
 tutar
 tutardan
 tutarı
@@ -6843,6 +6898,7 @@ uyuşturucu
 uyuyorsa
 uzak
 uzaklaş
+uzaklaşmadan
 uzaklığı
 uzakta
 uzaktadır
@@ -7077,15 +7133,19 @@ vp
 vuk
 vurana
 vurduysa
+vurma
+vurmadan
 vurmak
 vurucuyken
 vurulur
 vurur
+vururken
 vuruş
 vuruşlar
 vuruştan
 vuruşu
 vuruşun
+vuruşunda
 vücudun
 vücut
 wada
@@ -7108,6 +7168,7 @@ yakalayıp
 yakalı
 yakın
 yakında
+yakınında
 yakınlarına
 yakınlaştıkça
 yaklaş
@@ -7176,6 +7237,7 @@ yapıldığını
 yapılır
 yapılırsa
 yapılıyor
+yapılıyordu
 yapılmadan
 yapılmadı
 yapılmalı
@@ -7290,6 +7352,7 @@ yarışmamış
 yarışmanın
 yarışması
 yarışmasına
+yarışmasında
 yarışmaya
 yarışta
 yarıştan
@@ -7354,6 +7417,7 @@ yayımlamadı
 yayımlamamıştı
 yayımlandıktan
 yayımlanır
+yayımlanmadı
 yayımlanmış
 yayımlar
 yayın
@@ -7435,6 +7499,7 @@ yazıyordu
 yazma
 yazmadan
 yazmadı
+yazmak
 yazmalı
 yazmam
 yazmamış
@@ -7541,12 +7606,14 @@ yıla
 yılbaşından
 yılda
 yıldır
+yıldırım
 yıldız
 yıldızda
 yıldızı
 yıldızlar
 yılı
 yılın
+yılına
 yılından
 yılının
 yılıyla
