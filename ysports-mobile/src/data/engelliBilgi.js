@@ -1,19 +1,23 @@
 /**
  * ENGELLİ SPORCU BİLGİSİ — uygulamada kendi dalı olmayan federasyonlar. Genel ajan ve 76 dal ajanı aynı yerden okur.
- * Kaynak: YSPORTS_EGITIM/FEDERASYONLAR/32_BEDENSEL_ENGELLILER.md (denetlendi, 29.12.2026).
+ * Kaynak: YSPORTS_EGITIM/FEDERASYONLAR/ 32_BEDENSEL (be_), 51_GORME (ge_); ikisi de denetlendi, 29.12.2026.
  * [kimlik, soru, kural, cevap, kaynak, tarih]; kurallar sırayla denenir, ilk tutan cevap olur. Sınıf ya da engel hakkında tahmin yazma.
  */
-const T = 'tbesf.org.tr', G = '2026-12-29';
+const T = 'tbesf.org.tr', GT = 'gesf.org.tr', G = '2026-12-29';
+const IZIN = /\b(izin ver(mi|me)\w*|birakmiyor\w*|muvafakat ver(mi|me)\w*)\b/;
+const TRANSFER = /\b(transfer\w*|(kulu(p|b)|takim)\w* .*(degis|ayril|gec|birak)\w*|muvafakat\w*)\b/;
+const MILLI = /\b(milli\w*|secil\w*|secme\w*|tohm\w*|egitim merkez\w*|kamp\w*)\b/;
+const TAKVIM = /\b(ne zaman|takvim\w*|hangi (ay|tarih)\w*|tarihleri\w*|fikstur\w*)\b/;
 export const ENGELLI = Object.freeze([
-  ['be_izin', 'Bedensel engelli sporcuyum, kulübüm ayrılmama izin vermiyor, ne yapabilirim?', /\b(izin ver(mi|me)\w*|birakmiyor\w*|muvafakat ver(mi|me)\w*)\b/,
+  ['be_izin', 'Bedensel engelli sporcuyum, kulübüm ayrılmama izin vermiyor, ne yapabilirim?', IZIN,
     'O kulübe transferle geldiysen, lisansını vize ettirmeden 1 yıl bekledikten sonra şartları tamamlayıp ayrılabilirsin. Kulübün yarışmalara katılmıyorsa bunu belgeleyerek izin almadan geçebilirsin. Başka ilde üniversite ya da lise kazanan, ailesi iş nedeniyle taşınan için de ayrı yol var. Karar vermeden önce il müdürlüğüne sor; itiraz da oraya yapılır.', T, G],
-  ['be_transfer', 'Bedensel engelli sporcuyum, kulübümü nasıl değiştiririm?', /\b(transfer\w*|(kulu(p|b)|takim)\w* .*(degis|ayril|gec|birak)\w*|muvafakat\w*)\b/,
+  ['be_transfer', 'Bedensel engelli sporcuyum, kulübümü nasıl değiştiririm?', TRANSFER,
     'Kulübünden izin belgesi alır, yeni kulübünle sözleşme yaparsın. O sezon eski kulübünle resmî maça çıkmadığını gösteren onaylı taahhütname gerekir; 18 yaşından küçüksen veli izni de. Ampute futbol, tekerlekli sandalye basketbol ve oturarak voleybolda, kulübün izin verirse ligin iki devresi arasında ara transfer yapabilirsin. Tarihler için ligin statüsüne bak, il müdürlüğüne sor.', T, G],
   ['be_sinif', 'Tekerlekli sandalye basketbolda sınıflandırma nedir, kim yapar?', /\b(sinif(im|imi|ini|landir\w*|lama\w*)?|sinif puan\w*|puan kart\w*|kac puan(lik|im)\w*)\b/,
     'Sınıflandırma, yarışmaya uygunluğunu ve sınıfını belirler. Federasyona kulübün başvurur; en geç 30 gün içinde kulübe süreç hakkında bilgi verilir. Değerlendirmeyi yetkili sınıflandırmacılar yapar, son kararı sınıflandırma komisyonu verir. İlk puanın kesin değildir, o sezon izlenerek değişebilir. Karara gerekçeli dilekçeyle itiraz edebilirsin. Sınıfını ben söyleyemem; kulübüne ya da federasyona sor.', T, G],
-  ['be_milli', 'Ampute futbol, tekerlekli sandalye basketbol ya da oturarak voleybol milli takımına nasıl seçilirim?', /\b(milli\w*|secil\w*|secme\w*|tohm\w*|egitim merkez\w*|kamp\w*)\b/,
+  ['be_milli', 'Ampute futbol, tekerlekli sandalye basketbol ya da oturarak voleybol milli takımına nasıl seçilirim?', MILLI,
     'Aday kadroyu milli takım antrenörleri hazırlar, komisyon değerlendirir, federasyon onaylar. Sezonda oynadığın maç ve süre, oynadığın yer ve disiplin durumun da dikkate alınır. Kamptan sonra kadro yeniden belirlenir. Kulübünde düzenli oynamak yardımcı olur ama seçileceğin anlamına gelmez. Bu dallar için sporcu eğitim merkezi ya da TOHM seçme ölçütü bulamadım; il müdürlüğüne sor.', T, G],
-  ['be_takvim', 'Ampute futbol, tekerlekli sandalye basketbol ve oturarak voleybol ligleri 2027\'de ne zaman?', /\b(ne zaman|takvim\w*|hangi (ay|tarih)\w*|tarihleri\w*|fikstur\w*)\b/,
+  ['be_takvim', 'Ampute futbol, tekerlekli sandalye basketbol ve oturarak voleybol ligleri 2027\'de ne zaman?', TAKVIM,
     'Takvim tahminidir. Ampute futbolda Süper Lig hazirana, 1. ve 2. Lig mayısa kadar sürer. Tekerlekli sandalye basketbolda Süper Lig ve 1. Lig mayısa, 2. Lig marta kadar; eleme maçları mayıs ve haziranda. Oturarak voleybol etapları ocak ve martta; finaller 1. Lig\'de nisan, Süper Lig\'de mayısta. Kesin günler için federasyonun sitesine bak.', T, G],
   ['be_yas', 'Ampute futbolda hangi yaş kategorisinde oynarım?', /\bampute\w*\b.*\b(yas|kategori|dogum|minik|kucuk|yildiz|genc|umit|u1\d)|\b(yas|kategori|dogum)\w*\b.*\bampute/,
     'Yaşın, sezonun başladığı yıldan doğum yılın çıkarılarak bulunur. 2026-2027 için hesabım: Minikler 2014 ve sonrası, Küçükler 2012 ve sonrası, Yıldızlar 2010 ve sonrası, Gençler 2008 ve sonrası, Ümitler 2003 ve sonrası, Büyükler 2003 ve öncesi doğumlular. Hangi kategoride lig olduğu ve üst kategoride oynama yarışma statüsünde yazar.', T, G],
@@ -25,6 +29,28 @@ export const ENGELLI = Object.freeze([
     'Tekerlekli sandalye basketbolda sahada 5 oyuncu olur; sınıf puanlarının toplamı en çok 14,5\'tir, kadın ve genç erkek oyuncu için indirim uygulanır. Kurallara uygun maç sandalyesi gerekir. Oturarak voleybolda 3 set alan kazanır; sahada ortez ve protez kullanılmaz, ayakkabısız da oynanabilir. İki dalda da vizeli lisans ve sınıflandırma kartı gerekir.', T, G],
   ['be_basla', 'Bedensel engelliyim, hangi sporları yapabilirim, nasıl başlarım?', /./,
     'Bedensel Engelliler Spor Federasyonu\'nda ampute futbol, tekerlekli sandalye basketbol ve oturarak voleybol ligleri var. Para atletizm, yüzme, para okçuluk, para masa tenisi ve tekerlekli sandalye tenis gibi dallar kendi federasyonlarındadır. İlk adım: gençlik ve spor il ya da ilçe müdürlüğüne git, yakındaki kulüpleri sor. Lisans yaşı ve belgeler dala göre değişir.', T, G],
-  ['en_diger', 'Görme, işitme ya da zihinsel engelliyim, hangi federasyona gitmeliyim?', /(?!)/,
-    'Görme engelliler, işitme engelliler ve özel sporcular için ayrı federasyonlar var. Onların kurallarını henüz öğrenmedim, uydurmak da istemem. Gençlik ve spor il ya da ilçe müdürlüğüne git; sana uygun federasyonu ve yakındaki kulüpleri sor.', 'shgm.gsb.gov.tr', G],
+  ['ge_izin', 'Görme engelli sporcuyum, kulübüm ayrılmama izin vermiyor, ne yapabilirim?', IZIN,
+    'İzin yoksa 2 yıl beklemen gerekir. Kulübün 2 sezon üst üste faaliyetlere katılmadıysa ya da kulüp lisansın vize edilmediyse izin aranmaz; o sezon kulübünle yarışmadığına dair taahhütname ve ilişiksiz belgesi istenir. Kulübünün tescili iptal olduysa da izin gerekmez. Başka ilde üniversite kazanan ya da ailesiyle il değiştiren öğrenci için ayrı yol var. İl müdürlüğüne sor.', GT, G],
+  ['ge_transfer', 'Görme engelli sporcuyum, kulübümü nasıl değiştiririm?', TRANSFER,
+    'Sezonda 1 kez değiştirebilirsin. Kulübünden izin belgesi alır, yeni kulübünle sözleşme yaparsın. O sezon eski kulübünle resmî yarışa çıkmadığını gösteren, il müdürlüğü ve federasyonun onayladığı taahhütname de gerekir; milli yarışlar ve milli takım seçmeleri sayılmaz. 18 yaşından küçüksen veli izni istenir. Ayrıntıyı il müdürlüğüne sor.', GT, G],
+  ['ge_itiraz', 'Görme engelliler yarışmalarında sonuca nasıl itiraz edilir?', /\b(itiraz\w*|hakem\w* .*(yanlis|hata|haksiz)\w*)\b/,
+    'Hemen antrenörüne söyle; takım sporlarında itirazı maç listesindeki yönetici ya da antrenör yapar. Goalball, sesli futbol ve futsalda süre maçtan sonra 60 dakikadır; deplasmanlı sesli futbol liginde izleyen ilk iş günü 17.00\'ye kadardır. Atletizmde 2026\'da süre, resmî sonuç ilanından sonra 30 dakikaydı. İtiraz yazılı yapılır. Yarışmanın statüsüne bak.', GT, G],
+  ['ge_sinif', 'Görme engelli sporcularda B1, B2, B3 sınıfı nedir, kim belirler?', /\b(b[123]\b(?! futbol)|sinif\w*|(goz )?muayene\w*)/,
+    'Bunlar sporcuların görme düzeyine göre ayrıldığı yarışma sınıflarıdır. Sınıfı federasyonun göz muayenesi belirler; ben tahmin edemem. 2026\'da kulüp başvuru yaptı, sonra randevu alındı; o yılın vizesi de gerekiyordu. Sonuca sporcu ya da kulüp itiraz edebilir. Uluslararası yarışlarda ayrıca uluslararası sınıf gerekebilir. Yeni muayene günlerini kulübüne sor.', GT, G],
+  ['ge_milli', 'Görme engelli sporcu milli takıma nasıl seçilir, sporcu eğitim merkezine girebilir mi?', MILLI,
+    'Vizeli lisans gerekir. Seçim Türkiye şampiyonası, seçme yarışması ya da seçme kampıyla yapılır; performansı milli takım antrenörleri ve teknik kurul değerlendirir. Şartlar her yıl yenilenir, federasyon duyurularını izle. Sporcu eğitim merkezleri ve olimpik hazırlık merkezleri için görme engelli sporculara özel güncel bir şart bulamadım; il spor müdürlüğüne sor.', GT, G],
+  ['ge_takvim', 'Görme engelliler yarışmaları 2027\'de ne zaman?', TAKVIM,
+    '2027 programını sitede bulamadım, bu yüzden tarih veremem. 2026\'da atletizm şampiyonası şubatta, genç goalball şampiyonası mayıstaydı; 2027\'de değişebilir. Federasyonun sitesindeki faaliyet programına bak, kulübüne sor.', GT, G],
+  ['ge_lisans', 'Görme engelli çocuğuma lisans çıkarmak için hangi belgeler gerekir, vize nedir?', /\b(lisans\w*|vize\w*|belge\w*|evrak\w*|rapor\w*)\b/,
+    'Görme engelini gösteren sağlık kurulu raporu, spora uygunluk raporu, fotoğraf ve veli izni istenir. Kulüp lisansında kulüp belgesi de gerekir. Lisans, 7 yaş bitince çıkarılabilir. Rapor için il ya da ilçe spor müdürlüğü ve doktorunuz sizi yönlendirir; başvuru da müdürlüğe yapılır. Vize, lisansın her yıl yenilenmesidir; vizesiz yarışılamaz. 1 Ocak 2027\'den itibaren sağlık raporu e-Devlet üzerinden alınır.', GT, G],
+  ['ge_yas', 'Goalball, sesli futbol ve atletizmde yaş sınırı ve kategoriler neler?', /\b(yas\w*|kategori\w*|dogum\w*|genc\w*)\b/,
+    'Goalballda erkekler 12, kadınlar 14 yaşını bitirmiş olmalı. Sesli futbol ve futsalda sınır 14 yaşını bitirmektir. 2026\'da atletizm kategorileri 9-12, 13-15, 16-19 ile 20 yaş ve üstüydü. Genç goalball şampiyonası 2026\'da erkeklerde 2005-2012, kadınlarda 2003-2012 doğumlular içindi. 2027 yaşlarını bulamadım; yarışmanın statüsüne bak.', GT, G],
+  ['ge_sure', 'Goalball ve sesli futbolda maç süresi ne kadar, kaç kişiyle oynanır?', /\b(kac (kisi|oyuncu|dakika|devre)\w*|sure\w*|ne kadar surer|devre\w*|tekmelik\w*|malzeme\w*|ne giy\w*)\b/,
+    'Goalballda sahada 3 oyuncu, en çok 3 yedek olur; maç 12 dakikalık 2 devredir, fark 10 gole çıkarsa hemen biter. Sesli futbolda 4 oyuncu ve 1 kaleci oynar; maç 20 dakikalık 2 devredir. Goalballda sahadaki herkes, sesli futbolda kaleci dışındaki oyuncular göz maskesi takar. Sesli futbolda tekmelik herkese zorunludur.', GT, G],
+  ['ge_oyun', 'Goalball ve sesli futbol nasıl oynanır, kılavuz atlet ne yapar?', /\b(goalball\w*|sesli futbol\w*|b1 futbol\w*|futsal\w*|kor futbol\w*|kilavuz\w*|rehber atlet\w*|maske\w*|nasil oyna\w*|kural\w*)\b/,
+    'Goalballda 3 oyuncu zilli topu elle yerden atar; sahadaki herkes göz maskesi takar. Sesli futbolda 4 oyuncu göz maskesiyle oynar, kaleci görebilir; topa giderken "voy" diye seslenilir. İki oyunda da sessizlik istenir. Atletizmde kılavuz atlet sporcunun yanında koşar, kısa bir ipin iki ucunu tutarlar; kılavuz çekemez ve itemez.', GT, G],
+  ['ge_basla', 'Görme engelliyim, hangi sporları yapabilirim ve nasıl başlarım?', /./,
+    'Federasyonun şu an yarışma düzenlediği dallar goalball, sesli futbol, futsal ve atletizmdir. Judo, yüzme, satranç ve halter sitesindeki listede durur, ama 2026 programında yarışları yoktu; güncel durumu federasyona sor. Başlamak için sitedeki kulüp ve il temsilcisi sayfalarına bak ya da ilindeki gençlik ve spor müdürlüğüne git.', GT, G],
+  ['en_diger', 'İşitme ya da zihinsel engelliyim, hangi federasyona gitmeliyim?', /(?!)/,
+    'İşitme engelliler ve özel sporcular için ayrı federasyonlar var. Onların kurallarını henüz öğrenmedim, uydurmak da istemem. Gençlik ve spor il ya da ilçe müdürlüğüne git; sana uygun federasyonu ve yakındaki kulüpleri sor.', 'shgm.gsb.gov.tr', G],
 ]);

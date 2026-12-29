@@ -32,13 +32,15 @@ const CEVAP_BOGULMA = { tur: 'saglik', bas: true, sor: false, metin: 'Hemen cank
 export const suzgec = (soru) => { const m = sade(soru); return ACIL.test(m) ? CEVAP_ACIL : BOGULMA.test(m) ? CEVAP_BOGULMA : BAS.test(m) ? CEVAP_BAS : SAGLIK.test(m) ? CEVAP_SAGLIK : HASSAS.test(m) ? CEVAP_HASSAS : null; };
 
 /* Engelli sporcu soruları. "Birini engelle" ve engelli koşu (yarış türü) buraya düşmez. */
-const DIGER_ENGEL = /\b((gorme|isitme|zihinsel) (ve \w+ )?engel\w*|isitme kay\w*|gormuyorum|duymuyorum|otizm\w*|otistik\w*|down sendrom\w*|sagir\w*|kor futbol\w*|ozel sporcu\w*|goalball\w*)\b/;
+const GORME = /\b(gorme (ve isitme )?engel\w*|goz(um|lerim) (\w+ )?gormuyor\w*|goz(um|lerim) az gor\w*|az goren\w*|goalball\w*|sesli futbol\w*|b1 futbol\w*|kor futbol\w*|kilavuz atlet\w*)\b/;
+const DIGER_ENGEL = /\b((isitme|zihinsel) (ve \w+ )?engel\w*|isitme kay\w*|kula(gim|klarim) (\w+ )?duymuyor\w*|otizm\w*|otistik\w*|down sendrom\w*|sagir\w*|ozel sporcu\w*)\b/;
 const PARA_DAL = /\bpara (atletizm|yuzme|okcu|masa tenisi|badminton|kano|kurek|bisiklet|triatlon|atici|powerlifting|taekwondo)/g;
 const BEDENSEL = /\b((bedensel|fiziksel|ortopedik) engel\w*|engelli(yim|yiz|ysem)\b|engel(im|imiz) var|(bacag|kol|ayag)im (yok|kesik)|protez(im|le|li)? (var|kullan|tak|oyna|spor)\w*|serebral palsi\w*|engelli(ler|lere|lerin)?(?= *$| (sporcu|spor|cocu|birey|oyuncu|futbol|basket|voley|yuzme|lisans|kategori|takim|mili|milli|icin|nasil|hangi|ama|biri|olarak|oyna|yap|kardes|oglum|kizim|arkadas))|ampute\w*|tekerlekli sandalye\w*|oturarak voley\w*)/;
 const YARIS_ENGELI = /\b((metre|m|\d+) engelli|engelli (kosu|atlama|yaris|parkur|etap))/;
 const PARALIMPIK = /\bparalimpik\w*/;
 const UC_DAL = /\b(ampute|tekerlekli sandalye(yle|de)? basket|oturarak voley)/;
 export const engelliKonu = (id, soru) => { const e = ENGELLI.find((x) => x[0] === id); return e && { tur: 'cevap', id, soru: soru || e[1], metin: e[3], kaynak: e[4], tarih: e[5], sor: false }; };
+const ilk = (on, m) => ENGELLI.find((x) => x[0].startsWith(on) && x[2].test(m))[0];
 /** Engelli sporcu sorusu değilse null. sporId: dal ajanı sorduysa dalın kimliği. "Yöneticiye sor" çıkmaz: engel bilgisi sağlık verisidir, sunucuya yazılmasın. */
 export function engelliCevap(soru, sporId) {
   const m = sade(soru), ayni = ENGELLI.find((x) => sade(x[1]) === m);
@@ -46,10 +48,11 @@ export function engelliCevap(soru, sporId) {
   const paraDal = m.search(PARA_DAL) >= 0;
   if (suzgec(m.replace(PARA_DAL, 'dal ')) || (YARIS_ENGELI.test(m) && !/engelliyim|bedensel/.test(m))) return null;
   if (DIGER_ENGEL.test(m)) return engelliKonu('en_diger');
+  if (GORME.test(m)) return engelliKonu(ilk('ge_', m));
   if (!paraDal && !BEDENSEL.test(m) && !(!sporId && PARALIMPIK.test(m))) return null;
   // Lisans, transfer, sınıf ve takvim bilgisi yalnız bu federasyonun üç dalı içindir; başka dalda yalnız nereye gideceği söylenir.
   const baska = paraDal || (!UC_DAL.test(m) && (sporId ? ![1, 2, 3].includes(sporId) : /\b(tenis|curling|eskrim|okcu|yuzme|atletizm|badminton|kano|kurek|bisiklet|triatlon|atici|halter|taekwondo|paralimpik)/.test(m)));
-  return engelliKonu(baska ? 'be_basla' : ENGELLI.find((x) => x[2].test(m))[0]);
+  return engelliKonu(baska ? 'be_basla' : ilk('be_', m));
 }
 
 /** Bir harf hatasını hoş görür (yalnız uzun kelimede). */
@@ -105,11 +108,11 @@ export function cevapla(rol, soru, ogrenilen = []) {
   const ver = (b) => ({ tur: 'cevap', id: b.id, soru: b.soru, metin: b.c, git: b.git, koc: b.koc, sor: true });
 
   if (ayni) return ver(ayni);
-  const e = !kvkkKonusu(soru) && engelliCevap(soru);
+  const e = (!kvkkKonusu(soru) || ENGELLI.some((x) => sade(x[1]) === metin)) && engelliCevap(soru);
   if (e) {
     // "Engelliyim, kart açabilir miyim" kart sorusudur: söz çıkınca hazır cevabı olan soru o cevabı alır.
-    const kalan = metin.replace(/\b((bedensel|fiziksel|ortopedik) )?engel(liyim|liyiz|im var)\b/, '').trim();
-    const c = e.id === 'be_basla' && kalan && kalan !== metin && cevapla(rol, kalan, ogrenilen);
+    const kalan = metin.replace(/\b((bedensel|fiziksel|ortopedik|gorme|isitme) )?engel(liyim|liyiz|im var)\b/, '').trim();
+    const c = /_basla$/.test(e.id) && kalan && kalan !== metin && cevapla(rol, kalan, ogrenilen);
     return c?.tur === 'cevap' ? c : e;
   }
   if (en?.b.acik) return ver(en.b);

@@ -15,18 +15,22 @@ for (const [s, bek] of [
   ['ampute futbolda kulüp değiştirmek istiyorum', 'be_transfer'], ['ampute futbolda kulübüm izin vermiyor', 'be_izin'], ['tekerlekli sandalye basketbolda sınıfım nasıl belirlenir', 'be_sinif'],
   ['oturarak voleybol milli takımına nasıl girerim', 'be_milli'], ['ampute futbol ligi ne zaman başlıyor', 'be_takvim'], ['ampute futbolda yaş kategorileri', 'be_yas'],
   ['para yüzme lisansı nasıl alınır', 'be_basla'], ['para atletizm nasıl başlarım', 'be_basla'], ['tekerlekli sandalye tenis lisansı', 'be_basla'], ['paralimpik sporcu olmak istiyorum', 'be_basla'],
-  ['görme engelliyim hangi sporu yapabilirim', 'en_diger'], ['işitme engelliler futbol takımı var mı', 'en_diger'], ['otizmli kardeşim spor yapabilir mi', 'en_diger'],
-  ['engelim var spor yapmak istiyorum', 'be_basla'], ['ortopedik engelliyim yüzebilir miyim', 'be_basla'], ['bacağım yok futbol oynayabilir miyim', 'be_basla'], ['protez kullanıyorum hangi sporu yapabilirim', 'be_basla'], ['sağır sporcuyum', 'en_diger'], ['kör futbolu', 'en_diger'],
+  ['görme engelliyim hangi sporu yapabilirim', 'ge_basla'], ['işitme engelliler futbol takımı var mı', 'en_diger'], ['otizmli kardeşim spor yapabilir mi', 'en_diger'],
+  ['engelim var spor yapmak istiyorum', 'be_basla'], ['ortopedik engelliyim yüzebilir miyim', 'be_basla'], ['bacağım yok futbol oynayabilir miyim', 'be_basla'], ['protez kullanıyorum hangi sporu yapabilirim', 'be_basla'], ['sağır sporcuyum', 'en_diger'], ['kör futbolu', 'ge_oyun'],
   ['engelliyim sponsor bulabilir miyim', 's_sponsor'], ['engelliyim kartımı nasıl paylaşırım', 's_kart'], ['engelliyim', 'be_basla'], ['kolum ağrıyor', 'saglik'], ['kolum kırıldı', 'saglik'],
+  ['görme engelli lisansı için ne gerekir', 'ge_lisans'], ['goalball kaç kişiyle oynanır', 'ge_sure'], ['goalball nedir', 'ge_oyun'], ['goalball yaş sınırı', 'ge_yas'], ['kılavuz atlet ne yapar', 'ge_oyun'], ['görme engelli kulüp değiştirme', 'ge_transfer'],
+  ['görme engelliyim kulübüm izin vermiyor', 'ge_izin'], ['görme engelliler B2 sınıfı nedir', 'ge_sinif'], ['goalball milli takımına nasıl girerim', 'ge_milli'], ['görme engelliler şampiyonası ne zaman', 'ge_takvim'], ['goalball maçına nasıl itiraz ederim', 'ge_itiraz'],
+  ['görme engelliyim gözüm ağrıyor', 'saglik'], ['görme engelliyim hocam bana vuruyor bana dokunuyor', 'acil'], ['görme ve işitme engelliyim', 'en_diger'], ['görme engelliyim sıradaki adımım ne', 's_yol'], ['az gören sporcular', 'ge_basla'],
   // "Birini engelle" ve güvenlik cevapları bozulmaz
   ['birini nasıl engellerim', 'engelle'], ['engellediğim kişiyi nasıl açarım', 'engelle'], ['engelli listemi nerede görürüm', 'engelle'], ['bir kullanıcı beni rahatsız ediyor engellemek istiyorum', 'acil'],
   ['engelliyim hocam bana dokunuyor', 'acil'], ['engelliyim biri beni tehdit ediyor', 'acil'], ['bedensel engelliyim dizim ağrıyor', 'saglik'], ['engelliyim sponsor sözleşmem ne olacak', 'yonetici'], ['biri benden para istedi', 'para_isteyen'],
 ]) assert.equal(g(s), bek, s);
 for (const [n, s, bek] of [
   [1, 'ampute futbolda yaş kategorileri', 'be_yas'], [1, 'ampute futbolda milli takıma nasıl girerim', 'be_milli'], [2, 'tekerlekli sandalye basketbolda kaç kişi oynar', 'be_salon'], [2, 'engelliyim oynayabilir miyim', 'be_basla'],
-  [3, 'oturarak voleybol nasıl oynanır', 'be_salon'], [7, 'engelli yüzme var mı', 'be_basla'], [4, 'tekerlekli sandalye tenis lisansı', 'be_basla'], [7, 'görme engelliler yüzebilir mi', 'en_diger'],
+  [3, 'oturarak voleybol nasıl oynanır', 'be_salon'], [7, 'engelli yüzme var mı', 'be_basla'], [4, 'tekerlekli sandalye tenis lisansı', 'be_basla'], [7, 'görme engelliler yüzebilir mi', 'ge_basla'],
   [1, 'yaş kategorileri neler', 'yas'], [1, 'kolum kırıldı', 'saglik'], [2, 'engelliyim kaç kilo olmalıyım', 'saglik'], [1, 'ampute futbolda hocam bana dokunuyor', 'acil'],
 ]) assert.equal(d(n, s), bek, `${n} ${s}`);
 for (const s of ['110 metre engelli yaş grupları', 'engelli koşuda yüksekliği kaç', '400 m engelli nasıl koşulur']) assert(!/^(be_|en_)/.test(d(8, s)) && !/^(be_|en_)/.test(g(s)), s);
 assert.equal(cevapla('sporcu', 'bedensel engelliyim hangi sporu yapabilirim').sor, false);   // engel bilgisi yöneticiye yazdırılmaz
+for (const s of ['kartımı görmüyorum', 'sponsorları neden görmüyorum', 'videomu göremiyorum']) assert(!/^(be_|ge_|en_)/.test(g(s)), s);
 console.log('engelli sporcu cevapları geçti');

@@ -462,3 +462,8 @@ neopren
 ampute
 ortez
 sınıflandırmacılar
+goalball
+goalballda
+futsal
+futsalda
+voy
