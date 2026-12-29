@@ -25,6 +25,23 @@ const ATLETIZM = [
     'Evet. 35 yaşını dolduran, vizeli lisansla master yarışlarına katılabilir. Engel ve alet ölçüleri genel kategoriden farklı olabilir. Her yarış master sporculara açık değildir; yarışmanın statüsüne bak.', GT, G2],
 ];
 export const DAL_EK = Object.freeze({
+  // Tırmanma — YSPORTS_EGITIM/FEDERASYONLAR/43_DAGCILIK.md
+  44: [
+    ['ti_dag', 'Kendi başıma dağa ya da kayaya çıkabilir miyim?', /\b((dag|daga|dagda|kaya\w*|zirve\w*|buzul\w*) .*\b(cik|git|tirman|yap|gir|faaliyet)\w*|(tek|kendi) bas\w* .*\b(tirman|cik|git)\w*|faaliyet izn\w*|dugum\w*|buzul\w*|hangi ip\w*)\b/,
+      'Eğitimli antrenör ya da rehber olmadan çıkma. Ben düğüm, ip ve buzul tekniği öğretmem; bunu antrenöründen öğren. Hava ve valilik uyarılarına bak, riskli günde ertele. 18 yaş altındaysan ailenden izin al. Acilde 112\'yi ara.', 'Dağcılık Federasyonu talimatları (Spor Hizmetleri Genel Müdürlüğü)', '2026-12-29'],
+    ['ti_kask', 'Kask ve emniyet kemeri gerekli mi?', /\b(kask\w*|kemer\w*|koruyucu\w*|emniyet\w*)\b/,
+      'Kask ve emniyet kemerini antrenörünün ve faaliyet duyurusunun istediği gibi kullan, kendi kararınla çıkarma. Hangi faaliyette hangisinin zorunlu olduğunu belgelerde bulamadım; federasyona sor.', 'Dağcılık Federasyonu talimatları (Spor Hizmetleri Genel Müdürlüğü)', '2026-12-29'],
+    ['ti_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      'Sağlık raporu ve fotoğrafla il ya da ilçe gençlik ve spor müdürlüğüne başvurulur. 18 yaş altında veli izni, kulüp lisansında kulübün belgesi de gerekir. Her sezon vize yaptırılır. Yarışmak için en az 8 yaşında olmalısın.', 'Dağcılık Federasyonu talimatları (Spor Hizmetleri Genel Müdürlüğü)', '2026-12-29'],
+    ['ti_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
+      'Sezonda bir kez transfer olunur. Kulübünün izni gerekir ve o sezon onun adına resmî yarışmaya çıkmamış olmalısın; millî yarışma ve seçmeler sayılmaz. İl değiştiren öğrenciler için istisna vardır. 18 yaş altında veli izni gerekir; il müdürlüğüne sor.', 'Dağcılık Federasyonu talimatları (Spor Hizmetleri Genel Müdürlüğü)', '2026-12-29'],
+    ['ti_egitim', 'Dağcılık eğitimlerine nasıl başlarım?', /\b((dagcilik|yaz|kis|temel|buz)\w* egitim\w*|egitim\w* .*(basla|kac puan|gec|belge|katil)\w*|gelisim egitim\w*)\b/,
+      'Yaz ve kış dağcılık eğitimlerini geçene Temel Eğitim Belgesi verilir; bir üst eğitim için en az 70 puan gerekir. Vizeli lisans ve ilk yardımcı belgesi istenir; 18 yaş altında ilk eğitimde aile izni aranır. Eğitimi federasyondan ya da yazılı izin verdiği yerden al.', 'Dağcılık Federasyonu talimatları (Spor Hizmetleri Genel Müdürlüğü)', '2026-12-29'],
+    ['ti_itiraz', 'Yarışma sonucuna nasıl itiraz edilir?', ITIRAZ,
+      'Talimat, sonuca itiraz süresini yazmıyor; her yarışmanın yönergesine bırakıyor. Süreyi yarışmadan önce öğren. Sorun olursa hemen antrenörüne söyle. Bir sporcunun yarışma hakkına itiraz, yarışmadan önce jüri başkanına yapılır.', 'Dağcılık Federasyonu talimatları (Spor Hizmetleri Genel Müdürlüğü)', '2026-12-29'],
+    ['ti_dallar', 'Hangi yarışma türleri var?', /\b(lider\w*|boulder\w*|hiz tirman\w*|paratirman\w*|yarisma tur\w*)\b/,
+      'Lider, boulder, hız ve paratırmanış yarışmaları vardır. Okul yarışmalarına okul lisansı yeter. Yurt dışında yarışmak için federasyondan izin alınır.', 'Dağcılık Federasyonu talimatları (Spor Hizmetleri Genel Müdürlüğü)', '2026-12-29'],
+  ],
   // Curling — YSPORTS_EGITIM/FEDERASYONLAR/74_CURLING.md
   37: [
     ['cu_lisans', 'Lisans ve vize için ne gerekir?', LISANS,

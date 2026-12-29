@@ -6,6 +6,7 @@ abc
 acentelik
 acentesi
 acın
+acilde
 aç
 açabilir
 açabilirsin
@@ -133,6 +134,7 @@ aile
 aileler
 ailelere
 ailen
+ailenden
 ailene
 ailesiyle
 ait
@@ -335,6 +337,7 @@ antrenörsüz
 antrenörü
 antrenörüm
 antrenörün
+antrenöründen
 antrenörüne
 antrenörünle
 antrenörünün
@@ -659,12 +662,14 @@ başhakeme
 başhakemin
 başhakemine
 başı
+başıma
 başın
 başına
 başında
 başından
 başını
 başka
+başkanına
 başkanının
 başkası
 başkasına
@@ -684,6 +689,7 @@ başlangıçta
 başlanır
 başlanmaz
 başlar
+başlarım
 başlarını
 başlarken
 başlasın
@@ -828,6 +834,7 @@ bırak
 bırakabilirsin
 bırakın
 bırakış
+bırakıyor
 bırakma
 biçimde
 bilanço
@@ -1110,6 +1117,7 @@ burs
 bursa
 buz
 buzda
+buzul
 bükerek
 bükülme
 bünyesinde
@@ -1186,6 +1194,7 @@ cümleyle
 çağrılabilir
 çağrılınca
 çağrılır
+çağrılmak
 çağrıştıran
 çaldıktan
 çalım
@@ -1259,6 +1268,7 @@ cümleyle
 çıkarımı
 çıkarıp
 çıkarır
+çıkarma
 çıkarmak
 çıkarsa
 çıkılamamasında
@@ -1324,6 +1334,7 @@ cümleyle
 d
 da
 dağ
+dağa
 dağcılık
 dağılım
 dağılımı
@@ -1409,6 +1420,7 @@ değer
 değeri
 değerleme
 değerlendireceğiz
+değerlendirilebilir
 değerlendirilir
 değerlendirip
 değerlendirir
@@ -1453,6 +1465,7 @@ değiştirebilirsin
 değiştirelim
 değiştiremez
 değiştiremezsin
+değiştiren
 değiştirilemedi
 değiştirilemez
 değiştirilmez
@@ -1783,11 +1796,13 @@ duyurularına
 duyuruldu
 duyurulsun
 duyurulur
+duyurusunun
 duyuruya
 duyuruyu
 düğme
 düğmesine
 düğmeyle
+düğüm
 dün
 dünya
 dünyasına
@@ -1886,8 +1901,12 @@ eğikliği
 eğilimi
 eğimi
 eğitim
+eğitimde
 eğitimi
 eğitiminde
+eğitimlerine
+eğitimlerini
+eğitimli
 eğitmek
 ehliyet
 ek
@@ -2022,6 +2041,7 @@ erkektir
 erken
 erkense
 ermesinden
+ertele
 erzincan
 erzurum
 erzurum'da
@@ -2140,6 +2160,7 @@ faaliyeti
 faaliyetinde
 faaliyetini
 faaliyetlerinde
+faaliyette
 faaliyetten
 faiz
 faizi
@@ -2281,6 +2302,7 @@ geçebilirsin
 geçemedi
 geçemezsin
 geçen
+geçene
 geçer
 geçerli
 geçerlidir
@@ -2803,6 +2825,7 @@ handikap
 hangi
 hangisi
 hangisini
+hangisinin
 hapları
 harcaması
 harcamasının
@@ -3190,6 +3213,7 @@ internet
 interneti
 internetini
 internette
+ip
 ipi
 iptal
 iptali
@@ -3381,6 +3405,7 @@ jetonu
 jimnastik
 jpg
 judo
+jüri
 jüriye
 kabul
 kaç
@@ -3553,6 +3578,7 @@ karar
 kararı
 kararın
 kararına
+kararınla
 kararıyla
 kararlaştırılan
 kararlaştırır
@@ -3665,6 +3691,7 @@ kavrama
 kay
 kayak
 kayar
+kayaya
 kaybeder
 kaybedersin
 kaybedilir
@@ -3753,6 +3780,8 @@ kdv'si
 kdv'yi
 kelebek
 kelimeyle
+kemeri
+kemerini
 kemiğine
 kenarında
 kenarından
@@ -4175,6 +4204,7 @@ kütüphanesi
 kvkk
 lazerli
 libero
+lider
 lig
 ligde
 ligdir
@@ -4813,6 +4843,7 @@ oyunu
 ödül
 öğren
 öğrenci
+öğrenciler
 öğrencinin
 öğrendi
 öğrendikleri
@@ -4829,6 +4860,7 @@ oyunu
 öğretilen
 öğretilmiş
 öğretmedin
+öğretmem
 öğretmeni
 ölç
 ölçebileceğin
@@ -4881,6 +4913,7 @@ oyunu
 ölçüt
 ölçütlere
 ölçütleri
+ölçütlerine
 ölçüttür
 ölçütü
 ölçütün
@@ -5174,6 +5207,7 @@ reddettin
 reddi
 refakat
 referans
+rehber
 rejimi
 rekabet
 reklam
@@ -5208,6 +5242,7 @@ ringde
 ringe
 riski
 riskini
+riskli
 ritim
 ritmi
 ritmik
@@ -5313,6 +5348,7 @@ sanıyor
 saniye
 saniyede
 saniyedeki
+saniyeden
 saniyedir
 saniyeye
 sanma
@@ -5410,6 +5446,7 @@ seçilir
 seçilme
 seçilmeden
 seçilmedi
+seçilmek
 seçilmiş
 seçilmiştir
 seçim
@@ -6368,6 +6405,7 @@ türkçe
 türkiye
 türkiye'de
 türkiye'deki
+türleri
 türlü
 türü
 türümüz
@@ -6417,6 +6455,7 @@ uyar
 uyarak
 uyarı
 uyarıda
+uyarılarına
 uyarılır
 uyarınca
 uyarınız
@@ -6547,6 +6586,7 @@ uzunluğunda
 vaat
 vade
 vaktin
+valilik
 van
 var
 vardı
@@ -6840,6 +6880,7 @@ yararlanmanızı
 yararlanmayı
 yaratıyorsun
 yardım
+yardımcı
 yardımcın
 yardımcına
 yardımcını
@@ -6882,6 +6923,7 @@ yarışmalarda
 yarışmalardan
 yarışmaları
 yarışmaların
+yarışmalarına
 yarışmalarında
 yarışmamış
 yarışmanın

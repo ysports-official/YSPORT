@@ -286,3 +286,6 @@ end
 curlingi
 curlinginde
 tabanlı
+paratırmanış
+buzul
+kayaya

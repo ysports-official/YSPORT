@@ -96,6 +96,8 @@ export const DAL_BILGISI = Object.freeze({
   42: { yas: ['Türkiye kategorilerini bulamadım. Uluslararası WAKO tatami grupları: 7-9, 10-12, 13-15, 16-18 ve 19-40 yaş.', 'kickboxingeurope.com'],
     secme: ['Federasyon ana statüsü milli takımı seçme görevini federasyona verir; nasıl seçileceğini yazmaz.', 'resmigazete.gov.tr'] },
   43: { yas: ['Uluslararası IMMAF grupları: Youth C 12-13, Youth B 14-15, Youth A 16-17, Junior 18-20, Senior 18 ve üstü. Yaş, yarışmanın ilk günündeki yaştır.', 'immaf.org'] },
+  44: { yas: ['2027 için yaş aralığından hesapladım: Minik 2017-2019, Küçük 2015-2016, Yıldız 2013-2014, Genç B 2011-2012, Genç A 2009-2010, Gençler 2007-2008 doğumlular. 2010 ve öncesi doğanlar büyüklerde de yarışabilir.', GSB, '2026-12-29'],
+    secme: ['2027 ölçütlerine göre boulder, lider ya da hız Türkiye Şampiyonasında, Küçükler ve üstünde ilk üçe girenler aday kampına çağrılır. Hızda erkeklerde 6,50, kadınlarda 10,00 saniyeden iyi derece de değerlendirilebilir. Kampa çağrılmak millî takıma seçilmek değildir.', GSB, '2026-12-29'] },
   49: { secme: ['Olimpik Hazırlık Merkezi (2024): hem bir alet puanı hem toplam puan barajı geçmelidir; tek alet puanıyla başvurulamaz.', GSB] },
   50: { yas: ['Sporcu Eğitim Merkezi 2024-25: Minik 9-10, Küçük 11-12, Yıldız 13-14, Genç 15-16, Büyük 17.', GSB],
     secme: ['Merkezlere giriş için birinci seri, ikinci seri ve toplam puanda yaş grubuna göre baraj vardır.', GSB] },
