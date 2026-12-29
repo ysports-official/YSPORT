@@ -1265,7 +1265,7 @@ export const DAL_EK = Object.freeze({
   // Boks — YSPORTS_EGITIM/FEDERASYONLAR/38_BOKS.md
   5: [
     ['bo_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
-      'Lisans 10-45 yaş arasında alınır. Sağlık raporu, fotoğraf ve 18 yaş altında veli izniyle il ya da ilçe müdürlüğüne başvurulur. Kulüp lisansında kulübün belgesi de istenir. Her sezon vize ve sağlık beyanı gerekir.', 'turkboks.gov.tr', '2026-12-29'],
+      'Lisans 10-45 yaş arasında alınır. Sağlık raporu, fotoğraf ve 18 yaş altında veli izniyle il ya da ilçe müdürlüğüne başvurulur. Kulüp lisansında kulübün belgesi de istenir. Her sezon vize gerekir; vizede istenen sağlık belgesini il müdürlüğüne sor.', 'turkboks.gov.tr', '2026-12-29'],
     ['bo_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
       'Sezonda bir kez transfer olunur. Kulübün izin verirse ve o sezon onun adına resmî maça çıkmadıysan geçebilirsin; millî yarışma ve seçmeler sayılmaz. İzin yoksa genelde iki yıl beklenir; istisnalar vardır. 18 yaş altında veli izni gerekir.', 'turkboks.gov.tr', '2026-12-29'],
     ['bo_raunt', 'Maç kaç raunt, kaç dakika?', /\b(raunt\w*|round\w*|(mac|ara)\w* .*(sure|surer|suruyor|dakika)\w*|kac dakika\w*)\b/,
@@ -1288,7 +1288,7 @@ export const DAL_EK = Object.freeze({
   // Dart — YSPORTS_EGITIM/FEDERASYONLAR/37_BOCCE_BOWLING_DART.md
   61: [
     ['dr_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
-      'Sağlık beyanı ve fotoğrafla il ya da ilçe gençlik ve spor müdürlüğüne başvurulur. 18 yaş altında veli izni, kulüp lisansında kulübün belgesi de istenir. Her sezon vize yaptırılır.', 'tbbdf.org.tr', '2026-12-29'],
+      'Sağlık belgesi ve fotoğrafla il ya da ilçe gençlik ve spor müdürlüğüne başvurulur. 18 yaş altında veli izni, kulüp lisansında kulübün belgesi de istenir. Her sezon vize yaptırılır.', 'tbbdf.org.tr', '2026-12-29'],
     ['dr_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
       'Sezonda bir kez transfer olunur. Genelde kulübünün izni ve o sezon onun adına resmî yarışmaya çıkmamış olman aranır. Öğrencinin il değiştirmesi gibi istisnalar vardır; il müdürlüğüne sor.', 'tbbdf.org.tr', '2026-12-29'],
     ['dr_salon', 'Çocuklar dart salonuna girebilir mi?', /\b(salon\w* .*(gir|cocuk|yas|oyna)\w*|(cocu[kg]|yas)\w* .*salon\w*)\b/,
@@ -1305,7 +1305,7 @@ export const DAL_EK = Object.freeze({
   // Bowling — YSPORTS_EGITIM/FEDERASYONLAR/37_BOCCE_BOWLING_DART.md
   19: [
     ['bw_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
-      'Sağlık beyanı ve fotoğrafla il ya da ilçe gençlik ve spor müdürlüğüne başvurulur. 18 yaş altında veli izni, kulüp lisansında kulübün belgesi de istenir. Her sezon vize yaptırılır.', 'tbbdf.org.tr', '2026-12-29'],
+      'Sağlık belgesi ve fotoğrafla il ya da ilçe gençlik ve spor müdürlüğüne başvurulur. 18 yaş altında veli izni, kulüp lisansında kulübün belgesi de istenir. Her sezon vize yaptırılır.', 'tbbdf.org.tr', '2026-12-29'],
     ['bw_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
       'Sezonda bir kez transfer olunur. Genelde kulübünün izni ve o sezon onun adına resmî yarışmaya çıkmamış olman aranır. Öğrencinin il değiştirmesi gibi istisnalar vardır; il müdürlüğüne sor.', 'tbbdf.org.tr', '2026-12-29'],
     ['bw_salon', 'Çocuklar bowling salonuna girebilir mi?', /\b(salon\w* .*(gir|cocuk|yas|oyna)\w*|(cocu[kg]|yas)\w* .*salon\w*)\b/,

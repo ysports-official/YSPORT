@@ -33,7 +33,9 @@ export const suzgec = (soru) => { const m = sade(soru); return ACIL.test(m) ? CE
 
 /* Engelli sporcu soruları. "Birini engelle" ve engelli koşu (yarış türü) buraya düşmez. */
 const GORME = /\b(gorme (ve isitme )?engel\w*|goz(um|lerim) (\w+ )?gormuyor\w*|goz(um|lerim) az gor\w*|az goren\w*|goalball\w*|sesli futbol\w*|b1 futbol\w*|kor futbol\w*|kilavuz atlet\w*)\b/;
-const DIGER_ENGEL = /\b((isitme|zihinsel) (ve \w+ )?engel\w*|isitme kay\w*|kula(gim|klarim) (\w+ )?duymuyor\w*|otizm\w*|otistik\w*|down sendrom\w*|sagir\w*|ozel sporcu\w*)\b/;
+const ISITME = /\b(isitme (ve \w+ )?engel\w*|isitme kay\w*|kula(gim|klarim) (\w+ )?duymuyor\w*|sagir\w*)\b/;
+const OZEL = /\b(zihinsel (ve \w+ )?engel\w*|otizm\w*|otistik\w*|down sendrom\w*|ozel sporcu\w*|ozel olimpiyat\w*|special olympics)\b/;
+const GRUPLAR = [[GORME, 'ge_'], [ISITME, 'en_diger'], [OZEL, 'oz_']];
 const PARA_DAL = /\bpara (atletizm|yuzme|okcu|masa tenisi|badminton|kano|kurek|bisiklet|triatlon|atici|powerlifting|taekwondo)/g;
 const BEDENSEL = /\b((bedensel|fiziksel|ortopedik) engel\w*|engelli(yim|yiz|ysem)\b|engel(im|imiz) var|(bacag|kol|ayag)im (yok|kesik)|protez(im|le|li)? (var|kullan|tak|oyna|spor)\w*|serebral palsi\w*|engelli(ler|lere|lerin)?(?= *$| (sporcu|spor|cocu|birey|oyuncu|futbol|basket|voley|yuzme|lisans|kategori|takim|mili|milli|icin|nasil|hangi|ama|biri|olarak|oyna|yap|kardes|oglum|kizim|arkadas))|ampute\w*|tekerlekli sandalye\w*|oturarak voley\w*)/;
 const YARIS_ENGELI = /\b((metre|m|\d+) engelli|engelli (kosu|atlama|yaris|parkur|etap))/;
@@ -47,8 +49,8 @@ export function engelliCevap(soru, sporId) {
   if (ayni) return engelliKonu(ayni[0]);
   const paraDal = m.search(PARA_DAL) >= 0;
   if (suzgec(m.replace(PARA_DAL, 'dal ')) || (YARIS_ENGELI.test(m) && !/engelliyim|bedensel/.test(m))) return null;
-  if (DIGER_ENGEL.test(m)) return engelliKonu('en_diger');
-  if (GORME.test(m)) return engelliKonu(ilk('ge_', m));
+  const gr = GRUPLAR.filter(([k]) => k.test(m));
+  if (gr.length) return engelliKonu(gr.length > 1 || gr[0][1] === 'en_diger' ? 'en_diger' : ilk(gr[0][1], m));
   if (!paraDal && !BEDENSEL.test(m) && !(!sporId && PARALIMPIK.test(m))) return null;
   // Lisans, transfer, sınıf ve takvim bilgisi yalnız bu federasyonun üç dalı içindir; başka dalda yalnız nereye gideceği söylenir.
   const baska = paraDal || (!UC_DAL.test(m) && (sporId ? ![1, 2, 3].includes(sporId) : /\b(tenis|curling|eskrim|okcu|yuzme|atletizm|badminton|kano|kurek|bisiklet|triatlon|atici|halter|taekwondo|paralimpik)/.test(m)));

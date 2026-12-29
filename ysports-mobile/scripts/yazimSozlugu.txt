@@ -394,6 +394,7 @@ antrenmanda
 antrenmanların
 antrenör
 antrenörden
+antrenöre
 antrenörle
 antrenörler
 antrenörleri
@@ -831,6 +832,7 @@ bantta
 bar
 baraj
 barajı
+barajlar
 barfiks
 barındırılır
 barındırılmaktadır
@@ -889,6 +891,7 @@ başla
 başladı
 başladığı
 başladığında
+başladığını
 başladıktan
 başlama
 başlamadan
@@ -936,6 +939,7 @@ başvurudan
 başvurulacağı
 başvurulamaz
 başvurular
+başvuruları
 başvuruların
 başvurularınızı
 başvurulur
@@ -1037,7 +1041,10 @@ belgenin
 belgesi
 belgesinde
 belgesinden
+belgesine
 belgesini
+belgesinin
+belgesiyle
 belgeyi
 belgeyle
 belirgin
@@ -1228,6 +1235,7 @@ birden
 birebir
 birer
 bireyin
+bireylere
 bireysel
 biri
 birikimlidir
@@ -1465,6 +1473,7 @@ bunu
 bunun
 bununla
 burada
+buradaki
 buradan
 buraya
 burdur
@@ -1681,6 +1690,7 @@ cümleyle
 çeşitlilik
 çeviklik
 çevir
+çevirebilirsiniz
 çevirme
 çevresinde
 çevrilmez
@@ -1721,6 +1731,7 @@ cümleyle
 çıkılamamasında
 çıkılamaz
 çıkılır
+çıkılmadığını
 çıkılmaz
 çıkınca
 çıkıp
@@ -1779,6 +1790,7 @@ cümleyle
 çizim
 çocuğa
 çocuğu
+çocuğum
 çocuğuma
 çocuğumun
 çocuğun
@@ -1939,6 +1951,7 @@ değerine
 değerini
 değerleme
 değerlendireceğiz
+değerlendirildi
 değerlendirilebilir
 değerlendirilir
 değerlendirilmez
@@ -1999,6 +2012,7 @@ değiştirenlere
 değiştirilemedi
 değiştirilemez
 değiştirilmez
+değiştirir
 değiştiririm
 değiştirirsen
 değiştiriyorsun
@@ -2091,6 +2105,7 @@ derinlik
 derlemeler
 derlemesi
 derneğe
+derneğidir
 dernek
 dernekler
 ders
@@ -2434,6 +2449,7 @@ durumum
 durumun
 durumuna
 durumunu
+durumunuzu
 durunca
 durur
 dururken
@@ -2558,6 +2574,7 @@ e'den
 ea
 ebeveynde
 ebeveyndeyse
+edebildi
 edebilir
 edebiliriz
 edebilirsin
@@ -2667,6 +2684,7 @@ eklerim
 eklersin
 ekletin
 ekletmek
+ekleyebilir
 ekleyebilirsin
 ekleyemezsin
 ekleyince
@@ -2737,6 +2755,7 @@ ellerini
 ellik
 elmalı
 elo
+elverişlilik
 emeğini
 emin
 emniyet
@@ -2749,6 +2768,7 @@ endeksli
 endekstir
 engel
 engeli
+engelim
 engelini
 engelle
 engellediklerim
@@ -2796,6 +2816,7 @@ erkeklerde
 erkekte
 erkektir
 erken
+erkenden
 erkense
 ermesinden
 ertele
@@ -2859,6 +2880,7 @@ eşleştirme
 eşleştirmemiz
 eşli
 eşlik
+eşlikçi
 eşofmanın
 eşya
 et
@@ -2945,6 +2967,7 @@ faaliyetinde
 faaliyetini
 faaliyetlere
 faaliyetlerinde
+faaliyetlerine
 faaliyette
 faaliyetten
 faiz
@@ -2989,6 +3012,7 @@ fc
 federasyon
 federasyona
 federasyonda
+federasyondadır
 federasyondan
 federasyonla
 federasyonlar
@@ -3011,6 +3035,7 @@ feı
 ferdi
 ferdî
 ferdiye
+ferdiyse
 feshedebilir
 feshedildi
 feshedilen
@@ -3143,6 +3168,7 @@ geçemezsen
 geçemezsin
 geçen
 geçene
+geçenler
 geçer
 geçerim
 geçerli
@@ -3288,6 +3314,7 @@ gerekmeden
 gerekmediğini
 gerekmez
 gerekmiyor
+gereksinim
 gerektiğinde
 gerektiğini
 gerektirir
@@ -3330,6 +3357,7 @@ giderken
 giderlerde
 gidersin
 gidilir
+gidin
 gidip
 gidişatını
 gidiyor
@@ -3464,6 +3492,7 @@ gönderilsin
 gönderin
 gönderinde
 gönderinin
+gönderir
 gönderirsin
 gönderisi
 gönderiyi
@@ -3498,6 +3527,7 @@ görevler
 görevlerin
 görevli
 görevliden
+görevliler
 görevlilerden
 görevlileri
 görevlilerin
@@ -4046,6 +4076,7 @@ hükümsüzdür
 ırt
 ısı
 ısınırken
+ısınma
 ısınmada
 ısınmadan
 ısırmak
@@ -4100,6 +4131,7 @@ idare
 idareci
 idarecin
 idarecine
+idarecisi
 idari
 iddia
 iddiası
@@ -4359,6 +4391,7 @@ istemezseniz
 istemiyor
 istemiyorum
 istendi
+istendiğini
 istenebilir
 istenen
 istenir
@@ -4473,6 +4506,7 @@ itirazda
 itirazı
 itirazın
 itirazını
+itirazlar
 itirazlarını
 itiş
 itişi
@@ -4816,6 +4850,7 @@ kars'ta
 karşı
 karşılama
 karşılanır
+karşılanmaz
 karşılaşırsın
 karşılaşma
 karşılaşmalar
@@ -4895,6 +4930,7 @@ kategorisinin
 kategoriydi
 kategoriye
 katı
+katılabildi
 katılabilir
 katılabiliyor
 katılabiliyordu
@@ -5274,6 +5310,7 @@ komutunda
 komutundan
 komutuyla
 konaklama
+konaklaması
 kondisyon
 kondisyonumu
 koni
@@ -5314,6 +5351,7 @@ konuşulanı
 konuşulmadı
 konuşulmamış
 konuşulmuş
+konuşun
 konuşurum
 konuya
 konuyu
@@ -5482,6 +5520,7 @@ kulübüne
 kulübünle
 kulübünü
 kulübünün
+kulübünüzle
 kulübüyle
 kulüp
 kulüple
@@ -5577,8 +5616,10 @@ kurulur
 kurulursa
 kuruluş
 kuruluşları
+kuruluştur
 kuruluşu
 kuruluşunda
+kuruluşunun
 kurum
 kurum'a
 kuruma
@@ -5680,6 +5721,7 @@ lisansına
 lisansında
 lisansını
 lisansının
+lisansınız
 lisansınla
 lisansıyla
 lisansıysa
@@ -5983,6 +6025,7 @@ mücbir
 müdahale
 müdürlüğe
 müdürlüğü
+müdürlüğünde
 müdürlüğünden
 müdürlüğüne
 müdürlüğünün
@@ -6191,6 +6234,7 @@ olgunluğa
 olgunluk
 olimpik
 olimpiyat
+olimpiyatlar
 olmadan
 olmadı
 olmadığı
@@ -6213,6 +6257,7 @@ olmasın
 olmasına
 olmasından
 olmasını
+olmayabilir
 olmayan
 olmayanla
 olmayanlar
@@ -6319,7 +6364,6 @@ onaysız
 ondan
 onlara
 onları
-onların
 onlarla
 onluk
 ons
@@ -6331,6 +6375,7 @@ onurunu
 operasyon
 optimist
 orada
+oradaki
 oradan
 oran
 orana
@@ -6370,6 +6415,8 @@ ortamda
 ortaya
 osmaniye
 otel
+otizm
+otizmli
 otomatik
 otomatiktir
 otomobil
@@ -6479,7 +6526,6 @@ oyununda
 öğrenilmedi
 öğrenilmiş
 öğrenme
-öğrenmedim
 öğrenmek
 öğret
 öğretilemez
@@ -6911,6 +6957,7 @@ raporlara
 raporları
 raporu
 raporum
+raporun
 raporuna
 raporunu
 raporuyla
@@ -6930,6 +6977,8 @@ reddetme
 reddettin
 reddi
 refakat
+refakatçi
+refakatçinin
 referans
 rehber
 rejimi
@@ -7223,6 +7272,7 @@ seçeneğiyle
 seçenek
 seçenekleri
 seçer
+seçerken
 seçersin
 seçildi
 seçileceğin
@@ -7286,6 +7336,7 @@ seminerinde
 sen
 senden
 sendeyken
+sendromlu
 seni
 senin
 seninle
@@ -7708,6 +7759,7 @@ sözlü
 sözlüğünden
 sözü
 sözüne
+special
 sponsor
 sponsora
 sponsordan
@@ -7881,6 +7933,8 @@ süzebilir
 şampiyonaları
 şampiyonaların
 şampiyonalarında
+şampiyonalarını
+şampiyonalarının
 şampiyonası
 şampiyonası'na
 şampiyonası'nda
@@ -8028,6 +8082,7 @@ takımındır
 takımınla
 takımla
 takımlar
+takımları
 takımlarından
 takımlarının
 takını
@@ -8098,6 +8153,7 @@ tamamlanmışsa
 tamamlarım
 tamamlat
 tamamlayan
+tamamlayana
 tamamlayıcısıdır
 tamamlayın
 tamamlayıp
@@ -8320,6 +8376,7 @@ temsilcinin
 temsilcisi
 temsilcisinden
 temsilcisine
+temsilcisini
 temsilcisinin
 temsilcisiz
 temsilciye
@@ -9102,6 +9159,7 @@ yapıştırın
 yapıyor
 yapma
 yapmadan
+yapmadığını
 yapmadın
 yapmadıysanız
 yapmak
@@ -9181,10 +9239,12 @@ yarışamayacağını
 yarışamaz
 yarışamazsın
 yarışamazsınız
+yarışamıyordu
 yarışan
 yarışı
 yarışıdır
 yarışılabilir
+yarışılacağını
 yarışılamaz
 yarışılır
 yarışılmaz
@@ -9244,6 +9304,7 @@ yarışta
 yarıştaki
 yarıştan
 yarıştı
+yarıştığınız
 yarıştırmak
 yarıştıysan
 yas
@@ -9367,6 +9428,7 @@ yazdırır
 yazı
 yazıcıya
 yazılamadı
+yazılamayacağınızı
 yazılamaz
 yazılan
 yazıldı
@@ -9375,6 +9437,7 @@ yazılı
 yazılıdır
 yazılım
 yazılımcıya
+yazılıp
 yazılır
 yazılırım
 yazılırsa
@@ -9500,6 +9563,7 @@ yeterlilik
 yetersiz
 yetiş
 yetişkin
+yetişkinde
 yetişkine
 yetişkinler
 yetişkinlerden
