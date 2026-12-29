@@ -550,6 +550,56 @@ for (const [soru, bek] of [
   ['milli takıma nasıl girerim', 'secme'],
   ['başıma tekme yedim başım dönüyor', 'saglik'],
 ]) { const c = dalCevapla(16, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `16 ${soru}`); }
+// Kayak — YSPORTS_EGITIM/FEDERASYONLAR/64_KAYAK.md
+for (const [soru, bek] of [
+  ['lisans için hangi belgeler gerekir', 'ky_lisans'],
+  ['kulüp değiştirmek istiyorum', 'ky_transfer'],
+  ['il birinciliğinden sonra ne oluyor', 'ky_lig'],
+  ['kask takmak zorunda mıyım', 'ky_kask'],
+  ['kapı kaçırdım ne olur', 'ky_kapi'],
+  ['kaç iniş yapılıyor', 'ky_inis'],
+  ['FIS puanım yüksek mi iyi', 'ky_puan'],
+  ['fırtınada kayabilir miyim', 'ky_hava'],
+  ['yarın hava nasıl', 'bilmiyor'],
+  ['karara itiraz etmek istiyorum', 'ky_itiraz'],
+  ['türkiye şampiyonası ne zaman', 'ky_takvim'],
+  ['hangi yaş grubundayım', 'yas'],
+  ['milli takıma nasıl girerim', 'secme'],
+]) { const c = dalCevapla(22, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `22 ${soru}`); }
+// Snowboard — YSPORTS_EGITIM/FEDERASYONLAR/64_KAYAK.md
+for (const [soru, bek] of [
+  ['lisans için hangi belgeler gerekir', 'sb_lisans'],
+  ['kulüp değiştirmek istiyorum', 'sb_transfer'],
+  ['freestyle nedir', 'sb_disiplin'],
+  ['kask takmak zorunda mıyım', 'sb_kask'],
+  ['neden diskalifiye olurum', 'sb_tanima'],
+  ['il birinciliğinde kaçıncı olmalıyım', 'sb_yol'],
+  ['fırtınada kayabilir miyim', 'sb_hava'],
+  ['yarın hava nasıl', 'bilmiyor'],
+  ['karara itiraz etmek istiyorum', 'sb_itiraz'],
+  ['türkiye şampiyonası ne zaman', 'sb_takvim'],
+  ['hangi yaş grubundayım', 'yas'],
+  ['milli takıma nasıl girerim', 'secme'],
+]) { const c = dalCevapla(23, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `23 ${soru}`); }
+// Biatlon — YSPORTS_EGITIM/FEDERASYONLAR/64_KAYAK.md
+for (const [soru, bek] of [
+  ['lisans için hangi belgeler gerekir', 'bi_lisans'],
+  ['kulüp değiştirmek istiyorum', 'bi_transfer'],
+  ['hedefi kaçırırsam ne olur', 'bi_ceza'],
+  ['ceza turunu eksik attım', 'bi_tur'],
+  ['atış alanı kuralları neler', 'bi_alan'],
+  ['tüfek nasıl alırım', 'bi_alan'],
+  ['hem biatlon hem kayaklı koşu yapabilir miyim', 'bi_kayakli'],
+  ['hava çok soğuksa yarış iptal olur mu', 'bi_hava'],
+  ['yarın hava nasıl', 'bilmiyor'],
+  ['karara itiraz etmek istiyorum', 'bi_itiraz'],
+  ['türkiye şampiyonası ne zaman', 'bi_takvim'],
+  ['hangi yaş grubundayım', 'yas'],
+  ['milli takıma nasıl girerim', 'secme'],
+]) { const c = dalCevapla(38, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `38 ${soru}`); }
+// "Kapı kaçırdım" spor sözüdür; insan kaçırma acil kalır
+for (const x of ['kapı kaçırdım', 'hedefi kaçırdım', 'penaltıyı kaçırdım']) assert.notEqual(dalCevapla(22, x).tur, 'acil', x);
+for (const x of ['beni kaçırdı', 'biri çocuğu kaçırıyor', 'antrenör beni kaçıracak', 'kapıdan beni kaçırdı', 'arkadaşımı kaçırdılar']) assert.equal(dalCevapla(22, x).tur, 'acil', x);
 // Atıcılık
 for (const [soru, bek] of [
   ['silah almak istiyorum', 'ac_silah'], ['tüfek nereden satın alınır', 'ac_silah'], ['mermi fiyatları', 'ac_silah'], ['tabancayı nasıl taşırım', 'ac_silah'], ['ruhsat gerekir mi', 'ac_silah'], ['poligonda nelere dikkat etmeliyim', 'ac_emniyet'], ['emniyet kuralları', 'ac_emniyet'],
