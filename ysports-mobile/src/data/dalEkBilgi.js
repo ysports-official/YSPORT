@@ -25,6 +25,29 @@ const ATLETIZM = [
     'Evet. 35 yaşını dolduran, vizeli lisansla master yarışlarına katılabilir. Engel ve alet ölçüleri genel kategoriden farklı olabilir. Her yarış master sporculara açık değildir; yarışmanın statüsüne bak.', GT, G2],
 ];
 export const DAL_EK = Object.freeze({
+  // Su Topu — YSPORTS_EGITIM/FEDERASYONLAR/18_SUTOPU.md
+  11: [
+    ['st_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      '8 yaşını bitirmiş olmalısın. Başvuru e-Devlet\'ten ya da il veya ilçe spor müdürlüğünden yapılır. Sağlık raporu, fotoğraf, 18 yaş altıysan veli izni, kulüp lisansında kulüp belgesi gerekir. Vize her sezon yenilenir; sezon 15 Eylül\'de başlar.', 'sutopu.org.tr', '2026-12-29'],
+    ['st_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
+      'Eski kulübünden izin belgesi al, yeni kulübünle sözleşme imzala; 18 yaş altıysan veli izni gerekir. O sezon eski kulübün adına resmî maçta oynamamış olmalısın; adının listede olması engel değildir. Sezonda genelde bir transfer yapılır. İzin verilmezse iki yıllık bekleme sonunda geçebilirsin. Okul ya da aile nedeniyle taşınma istisnadır; il müdürlüğüne sor.', 'sutopu.org.tr', '2026-12-29'],
+    ['st_sure', 'Maç kaç kişiyle oynanır, ne kadar sürer?', /\b(kac (kisi|oyuncu|dakika|devre)\w*|devre\w*|mac\w* (sure|kac)\w*|uzatma\w*)\b/,
+      'Suda her takımdan 7 kişi olur, biri kalecidir. Maç listesine en çok 14 sporcu yazılır. Maç 4 devredir, her devre 8 dakikadır. U14\'te ve U16 Bronz grupta devre 6 dakikadır. Aralar 2, 5 ve 2 dakikadır. Eşitlikte genellikle penaltı atışlarına geçilir; eleme maçları için yarışmanın statüsüne bak.', 'sutopu.org.tr', '2026-12-29'],
+    ['st_hucum', 'Hücum süresi kaç saniye?', /\b(hucum\w*|kac saniye\w*|atak sure\w*|(28|18|25|30) saniye\w*)\b/,
+      'Takımın topu aldıktan sonra 28 saniye içinde şut atmalı; süre kadınlarda ve erkeklerde aynıdır. Şutunuzdan dönen topu yeniden alırsanız ya da korner kullanırsanız en çok 18 saniyeniz olur. Süre dolarsa rakip serbest atış kullanır. Eski kaynaklarda 25 ya da 30 saniye yazabilir.', 'sutopu.org.tr', '2026-12-29'],
+    ['st_faul', 'Hangi hareket faul, hangisi atılma?', /^(?!.*\b(kac|uc|3) faul)(?!.*penalti).*\b(faul\w*|atilma\w*|oyundan at\w*|iki el\w*|(topu|rakibi) (tut|batir)\w*|yasak\w*|taban\w* bas\w*)\b(?!.*\bpenalti)/,
+      'Topa aynı anda iki elle dokunmak, rakip müdahale ederken topu suya batırmak ve ayağınla havuz tabanına basmak basit fauldür; rakip serbest atış kullanır. Kaleciye kendi alanında ayrıcalık vardır. Topu tutmayan rakibi tutmak, batırmak ya da geri çekmek atılmadır; en çok 18 saniye dışarıda kalırsın. Şiddet uygularsan maça dönemezsin.', 'sutopu.org.tr', '2026-12-29'],
+    ['st_penalti', 'Ne zaman penaltı olur?', /\b(penalti\w*|kac faul\w*|(3|uc) faul\w*)\b/,
+      'Kendi kalenin önündeki 6 metre alanında gol olabilecek bir durumu faulle önlersen ya da şut atan rakibi arkadan engellersen penaltı verilir. Atış 5 metreden kullanılır. Atılma ve penaltı faullerinin üçüncüsünde maçın kalanında oynayamazsın. Uluslararası kuralda penaltı alanı Kasım 2026\'da daraltıldı; Türkiye\'de hangisinin uygulandığını antrenörüne sor.', 'sutopu.org.tr', '2026-12-29'],
+    ['st_malzeme', 'Maçta ne giyerim, top ve havuz nasıl olur?', /\b(ne giy\w*|kiyafet\w*|malzeme\w*|mayo\w*|bone\w*|baslik\w*|gozluk\w*|top\w* (numara|kac|boy)\w*|kac numara\w*|havuz\w* (kac|boy|olcu|derin|nasil)\w*)\b/,
+      'Takımın tek tip mayosu ve kulak koruyuculu başlığı zorunludur. Başlık çene altından bağlanır; kaleci kırmızı takar. Takı takma, tırnaklarını kes, vücuduna yağ sürme. Erkekler 5, kadınlar 4 numara topla oynar; U14 erkekte 4 ya da 5 olabilir. Oyun alanı 25 x 20 metre, su en az 2 metre derindir.', 'sutopu.org.tr', '2026-12-29'],
+    ['st_guvenlik', 'Yüzme bilmem gerekir mi, tek başıma çalışabilir miyim?', /\b(yuzme(yi|k)? (bil|ogren)\w*|tek basi\w*|yalniz (basima|calis)\w*|nefes\w*|guvenli\w*|bogul\w*|cankurtaran\w*)\b/,
+      'Belgelerde yazılı yüzme koşulu bulamadım; ama su derin ve tabana basmak faul, önce iyi yüzme öğren. Tek başına ya da gözetimsiz havuza girme; cankurtaran ve antrenör olsun. Nefes tutma yarışı yapma; uyarı vermeden bayılıp boğulabilirsin. Biri tepkisizse cankurtarana bağır, 112\'yi arat; kurtarmak için kendin atlama.', 'sutopu.org.tr', '2026-12-29'],
+    ['st_itiraz', 'Maç sonucuna nasıl itiraz edilir?', ITIRAZ,
+      'İtirazı sen değil, takım yetkilin ya da kaptanın yazılı yapar. Oyun kuralı ihlali için maç sırasında ya da bittikten sonra 30 dakika içinde verilir. Yaş gibi oynama hakkı konularına maçtan sonra da itiraz edilebilir. İtiraz ücretlidir. Son kararı federasyon yönetim kurulu verir. Hemen antrenörüne haber ver.', 'sutopu.org.tr', '2026-12-29'],
+    ['st_takvim', '2027 maçları ne zaman?', TAKVIM,
+      '2027 programı: U18 erkek finali 5-7 Şubat, U20 erkek 19-21 Mart, U20 kadın 26-28 Mart, U16 kadın 2-4 Nisan, U16 erkek 16-18 Nisan, U18 kadın 29-31 Mayıs, U14 kadın 30 Temmuz-1 Ağustos, U14 erkek 13-15 Ağustos. Tarihler değişebilir; federasyonun güncel faaliyet programına bak.', 'sutopu.org.tr', '2026-12-29'],
+  ],
   // Taekwondo — YSPORTS_EGITIM/FEDERASYONLAR/19_TAEKWONDO.md
   15: [
     ['tk_lisans', 'Lisans ve vize için ne gerekir?', LISANS,

@@ -97,6 +97,7 @@ adımların
 adın
 adına
 adını
+adının
 adınız
 adıyaman
 adla
@@ -275,6 +276,7 @@ alırsanız
 alırsın
 alışkanlık
 alışkanlıklardan
+alıyor
 ali
 alkol
 alkollü
@@ -304,10 +306,12 @@ altın
 altına
 altında
 altındaki
+altından
 altındaysa
 altındaysan
 altının
 altışar
+altıysan
 altyapı
 altyapıda
 altyapısı
@@ -448,6 +452,7 @@ arasından
 arasıydı
 araştırma
 araştırmacı
+arat
 araya
 arayabilirsin
 arayan
@@ -539,6 +544,7 @@ atılan
 atılır
 atılırsın
 atılma
+atılmadır
 atılması
 atılmasıdır
 atılmayan
@@ -553,6 +559,7 @@ atışı
 atışın
 atışına
 atışları
+atışlarına
 atışlarında
 atıştan
 atkı
@@ -596,6 +603,7 @@ ay
 aya
 ayağa
 ayağın
+ayağınla
 ayak
 ayakkabı
 ayakkabısı
@@ -641,6 +649,7 @@ aynıysa
 ayni
 ayrı
 ayrıca
+ayrıcalık
 ayrıdır
 ayrıl
 ayrılan
@@ -778,6 +787,7 @@ basit
 basketbol
 basketbolla
 basmadan
+basmak
 bastırırsan
 bastırmak
 baş
@@ -872,9 +882,11 @@ başvurusunu
 başvurusuyla
 başvuruyu
 bataryası
+batırmak
 batman
 bay
 bayburt
+bayılıp
 bayılma
 bayrak
 bayrakla
@@ -904,6 +916,7 @@ bedende
 bedenle
 beğen
 beğendiğini
+beğenilirsen
 beğenilmeyen
 bekle
 bekleme
@@ -1209,6 +1222,7 @@ boğaza
 boğazdan
 boğma
 boğmak
+boğulabilirsin
 boks
 boksörü
 bol
@@ -1385,6 +1399,8 @@ büyüteçli
 bwf
 c
 can
+cankurtaran
+cankurtarana
 canlandırmak
 canlı
 ceket
@@ -1451,6 +1467,7 @@ cümleyle
 çağrıda
 çağrıdan
 çağrılabilir
+çağrılabilirsin
 çağrılacağın
 çağrılan
 çağrıldıktan
@@ -1724,6 +1741,7 @@ danışmanlık
 dans
 danstır
 dar
+daraltıldı
 darbe
 darbeyle
 dart
@@ -1902,6 +1920,7 @@ dereceye
 derhal
 deri
 derin
+derindir
 derine
 derinlik
 derlemeler
@@ -2155,6 +2174,7 @@ dönemin
 döneminde
 dönemine
 dönemlerinde
+dönen
 dönenler
 döner
 dönerek
@@ -2346,6 +2366,7 @@ eden
 eder
 ederim
 ederiz
+ederken
 ederse
 edersem
 edersen
@@ -2556,6 +2577,7 @@ eriştiği
 erkek
 erkekler
 erkeklerde
+erkekte
 erkektir
 erken
 erkense
@@ -2734,6 +2756,7 @@ faulde
 fauldür
 faulle
 fauller
+faullerinin
 faydasıdır
 fazla
 fazlası
@@ -3323,6 +3346,7 @@ göz
 göze
 gözetilir
 gözetiminde
+gözetimsiz
 gözle
 gözlemci
 gözlemcinin
@@ -3569,6 +3593,7 @@ havalı
 havaya
 havlu
 havuz
+havuza
 havuzundan
 hayatı
 hayır
@@ -4277,10 +4302,13 @@ kaldırmak
 kaldırmıştır
 kaldıysa
 kaleci
+kalecidir
 kalecilerin
+kaleciye
 kalem
 kalemi
 kalemleri
+kalenin
 kaleye
 kalıcı
 kalınlık
@@ -4645,6 +4673,7 @@ kaynağı
 kaynağıyla
 kaynak
 kaynaklar
+kaynaklarda
 kaynaklı
 kaynaksız
 kaynakta
@@ -4892,6 +4921,7 @@ konuda
 konular
 konularda
 konuları
+konularına
 konularında
 konulmamıştır
 konum
@@ -4926,6 +4956,7 @@ kopyalayıp
 kopyasını
 koridorundan
 korkuluk
+korner
 korneri
 kort
 kortta
@@ -4942,6 +4973,7 @@ koruyan
 koruyucu
 koruyucular
 koruyucuları
+koruyuculu
 koruyucunda
 koruyucunu
 koruyucusu
@@ -5043,6 +5075,7 @@ kullanımına
 kullanımlık
 kullanır
 kullanırken
+kullanırsanız
 kullanıyor
 kullanma
 kullanmak
@@ -5131,6 +5164,7 @@ kursu
 kurtarılamaz
 kurtarış
 kurtarma
+kurtarmak
 kuru
 kurucu
 kurul
@@ -5274,6 +5308,7 @@ listesi
 listesinde
 listesindeki
 listesinden
+listesine
 listesini
 listeye
 listeyi
@@ -5700,6 +5735,7 @@ okuyamadım
 okuyup
 ol
 olabildiğince
+olabilecek
 olabilir
 olabilirsin
 olacak
@@ -5931,6 +5967,7 @@ oynadıysan
 oynama
 oynamadıysan
 oynamak
+oynamamış
 oynaman
 oynaması
 oynamaz
@@ -5954,7 +5991,6 @@ oynayabilirsin
 oynayamaz
 oynayamazsın
 oynayan
-oynayanlar
 oynayıp
 oynuyor
 oysa
@@ -6088,6 +6124,7 @@ oyununda
 önceki
 önceliğe
 önceliğimiz
+öncelik
 öncelikle
 öncelikli
 önceliklidir
@@ -6132,10 +6169,12 @@ oyununda
 önlemler
 önlerim
 önlerse
+önlersen
 önlüğünün
 önümüzdeki
 önün
 önünde
+önündeki
 önünden
 önündeysen
 önüne
@@ -6607,6 +6646,7 @@ saniyedeki
 saniyeden
 saniyedir
 saniyenin
+saniyeniz
 saniyeye
 sanma
 santim
@@ -7286,6 +7326,7 @@ süresizdir
 süreye
 süreyi
 süreyle
+sürme
 sürmeli
 sürücü
 sürücüye
@@ -7388,6 +7429,7 @@ süzebilir
 şunu
 şununla
 şut
+şutunuzdan
 şüphe
 şüpheli
 şüphesi
@@ -7399,9 +7441,11 @@ taahhüdün
 taahhüdünde
 taahhüt
 taahhütname
+tabana
 tabanca
 tabancayı
 tabanı
+tabanına
 tabanlı
 tabi
 tabidir
@@ -7741,6 +7785,7 @@ tenisi
 tepeden
 tepelerden
 tepki
+tepkisizse
 terazili
 terazisi
 tercih
@@ -7762,6 +7807,7 @@ test
 testi
 testini
 testler
+testlere
 testleri
 testlerini
 teşekkür
@@ -7778,8 +7824,10 @@ tırmanış
 tırmanma
 tırnak
 tırnaklar
+tırnaklarını
 ticaret
 ticari
+tip
 tişört
 tkf
 tl
@@ -8039,6 +8087,7 @@ uygulanmasına
 uygulanmaz
 uygulanmıyor
 uygulanmıyordu
+uygularsan
 uygun
 uygundur
 uygunluğu
@@ -8264,6 +8313,7 @@ verisi
 verisini
 veriyi
 veriyor
+veriyordu
 veriyorum
 verme
 vermeden
@@ -8336,6 +8386,7 @@ vuruşun
 vuruşunda
 vücuda
 vücudun
+vücuduna
 vücudunla
 vücudunu
 vücut
@@ -8678,6 +8729,7 @@ yayınlayamazsın
 yayma
 yaymak
 yaz
+yazabilir
 yazabilirsin
 yazabilirsiniz
 yazan
@@ -8830,6 +8882,7 @@ yetiyor
 yetki
 yetkilendirdiği
 yetkili
+yetkilin
 yetkiline
 yetkilinin
 yetkilisi

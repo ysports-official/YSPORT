@@ -437,3 +437,4 @@ dobok
 kukkiwon
 poomsae
 pum
+mevkiye
