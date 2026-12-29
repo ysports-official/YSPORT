@@ -25,6 +25,35 @@ const ATLETIZM = [
     'Evet. 35 yaşını dolduran, vizeli lisansla master yarışlarına katılabilir. Engel ve alet ölçüleri genel kategoriden farklı olabilir. Her yarış master sporculara açık değildir; yarışmanın statüsüne bak.', GT, G2],
 ];
 export const DAL_EK = Object.freeze({
+  // Satranç — YSPORTS_EGITIM/FEDERASYONLAR/15_SATRANC.md
+  58: [
+    ['sc_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      'Beş yaşını dolduran lisans alabilir. Başvuru e-Devlet\'ten ya da il veya ilçe spor müdürlüğünden yapılır. Sağlık durum belgesi, fotoğraf ve 18 yaşından küçükler için veli izni gerekir; kulüp lisansında kulüp belgesi de istenir. Lisansı her sezon vize ettirmelisin. Sezon 16 Eylül\'de başlar.', 'tsf.org.tr', '2026-12-29'],
+    ['sc_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
+      'Sezonda bir kez, kulübünün izni ve yeni kulüple sözleşmeyle geçebilirsin. O sezon eski kulübün adına resmî lig ya da takım yarışına çıkmamış olmalısın; milli yarışmalar ve seçmeler sayılmaz. Okul ya da aile nedeniyle il değiştirene istisna vardır. Ayrıntıyı il müdürlüğüne sor.', 'tsf.org.tr', '2026-12-29'],
+    ['sc_sampiyona', 'Türkiye Küçükler ve Yıldızlar Şampiyonası\'na nasıl katılırım?', /\b((sampiyona|turnuva|yaris)\w* .*(katil|basvur|kayit|kaydol|gir(erim|ebil|mek))\w*|il birinciligi\w*|basvuru\w*|kaydol\w*)\b(?!.*\btelefon)/,
+      '2027 şampiyonası 23-30 Ocak\'ta Antalya\'da. Vizeli lisansla, şampiyona sitesinden 18 Ocak 2027 saat 20.00\'ye kadar başvurulur. FIDE\'de Türkiye adına kayıtlı görünmek gerekir; KKTC\'liler de katılabilir. Yönergede il birinciliği şartı yazmıyor; yine de il temsilcine sor. Kayıt kontrole kimliğinle git. Tarihler değişebilir.', 'tsf.org.tr', '2026-12-29'],
+    ['sc_ukd', 'UKD nedir, nasıl alınır?', /\b(ukd\w*|kuvvet derece\w*)\b/,
+      'UKD, Türkiye\'deki kuvvet derecendir. Vizeli lisansla UKD\'ye sayılan turnuvalarda en az beş oyun oynayıp en az yarım puan alınca listeye girebilirsin. Beklenenden çok puan alırsan yükselir, az alırsan düşer. Liste her ay başında yenilenir. Hükmen biten maçlar sayılmaz. Hata görürsen liste askıdayken itiraz et.', 'tsf.org.tr', '2026-12-29'],
+    ['sc_elo', 'FIDE ELO puanı nasıl alınır?', /\b(elo(m|su|yu|ya|nun)?|reyting\w*|rating\w*|fide puan\w*)\b/,
+      'ELO, uluslararası kuvvet derecesidir. ELO\'ya sayılan turnuvalarda, puanlı rakiplere karşı en az beş oyun oynaman ve hesabının en az 1400 çıkması gerekir. Oyunlar 26 ay içinde birden çok turnuvadan toplanabilir. Liste her ayın birinde yenilenir. Turnuvanın ELO\'ya sayılıp sayılmadığını statüsünden öğren.', 'tsf.org.tr', '2026-12-29'],
+    ['sc_unvan', 'FM, IM ve GM unvanı nasıl alınır?', /\b(unvan\w*|fm|im|gm|buyukusta\w*|(buyuk|uluslararasi|fide|ulusal) usta\w*|norm(u|lar)?|usta ol\w*)\b/,
+      'FIDE Ustası (FM) için en az 30 puanlı oyun oynamış olman ve puanının 2300\'e ulaşması gerekir. Uluslararası Usta (IM) için 2400, Büyükusta (GM) için 2500 puan yetmez; güçlü turnuvalarda norm denen başarılar da istenir. Kadınlara ayrı unvanlar vardır. Türkiye\'de ayrıca Ulusal Usta unvanı vardır.', 'tsf.org.tr', '2026-12-29'],
+    ['sc_dokunma', 'Taşa dokunursam ya da kural dışı hamle yaparsam ne olur?', /\b((tas|piyon|vezir)\w* dokun\w*|dokunulan tas\w*|dokunma kural\w*|duzeltiyorum\w*|(kural disi|yanlis|gecersiz|hatali) hamle\w*|tas\w* (birak|geri al|degis)\w*|hamle\w* geri\w*)\b/,
+      'Sıra sendeyken bilerek dokunduğun taşı, kurala uygun hamlesi varsa oynarsın. Düzelteceksen önce "düzeltiyorum" de. Kural dışı hamle yapıp saate basarsan konum geri alınır, rakibe ek süre verilir; ikincisinde genellikle kaybedersin. Rakibin kural dışı hamle yaparsa kendi hamleni yapmadan saati durdur, hakemi çağır.', 'tsf.org.tr', '2026-12-29'],
+    ['sc_berabere', 'Beraberlik kuralları neler?', /\b(berabere\w*|beraberlik\w*|pat|uc (kez |kere )?tekrar\w*|(50|elli) hamle\w*)\b/,
+      'Hamleni yap, saate basmadan önce teklif et; teklif geri alınmaz. Aynı konum üç kez oluşursa ya da iki taraf da 50 hamle boyunca piyon oynamaz ve taş almazsa, sıra sendeyken taşa dokunmadan hakemden beraberlik isteyebilirsin. Haksız istekte rakibe süre eklenir. Bazı yarışmalarda erken beraberlik anlaşması yasaktır; statüsüne bak.', 'tsf.org.tr', '2026-12-29'],
+    ['sc_telefon', 'Turnuvaya telefonla girebilir miyim, hilenin cezası ne?', /\b(telefon\w* .*(gir|yasak|serbest|tasi|gotur|al(abil|ay)|cal)\w*|akilli saat\w*|hile\w*|kopya\w*|motor yardim\w*)\b/,
+      'Telefonunu, akıllı saatini oyun alanına götürme; velinde ya da dışarıda bırak. Kapalı bile olsa üzerinde bulunursa oyunu kaybedebilirsin. Çantada kapalı durmasına ancak yarışmanın statüsü izin verirse güven. Hakem arama isteyebilir. Cihazdan yardım almak hiledir: sıralamadan çıkarılırsın ve çocuklara da en az bir yıl men cezası verilebilir.', 'tsf.org.tr', '2026-12-29'],
+    ['sc_gec', 'Maça geç kalırsam ya da bay geçersem ne olur?', /\b(gec kal\w*|gec gel\w*|hukmen\w*|bay (gec|nedir|ne|al)\w*)\b/,
+      'Statüde yazan süreyi aşarsan maçı hükmen kaybedersin. Süre 2027 Küçükler ve Yıldızlar\'da 30 dakika; başka yarışmada 15 dakika, hatta sıfır olabilir. Oyuncu sayısı tekse bir kişi o turda rakipsiz kalır; buna bay denir ve genellikle galibiyet puanı verilir. Aynı oyuncuya ikinci kez bay verilmez.', 'tsf.org.tr', '2026-12-29'],
+    ['sc_itiraz', 'Hakem kararına nasıl itiraz ederim?', ITIRAZ,
+      'Karar sana yanlış geliyorsa hemen hakeme ya da başhakeme söyle. 2027 Küçükler ve Yıldızlar Şampiyonası\'nda yazılı itiraz, tur bittikten sonra 15 dakika içinde başhakeme yapılır; güvence bedeli istenir. Başka yarışmada itiraz kurulu yoksa başhakemin kararı kesindir; yarışmanın statüsüne bak.', 'tsf.org.tr', '2026-12-29'],
+    ['sc_internet', 'İnternette oynadığım oyunlar sayılır mı?', /\b(internet(te|ten|teki)\w*|cevrimici\w*|online\w*|chess\w*|lichess\w*)\b/,
+      'İnternet sitelerindeki sıradan oyunlar resmî sayılmaz. Yalnız federasyonun onayladığı, hakemli çevrimiçi yarışlar resmîdir. Katılmadan önce duyurunun federasyonun sitesinde olup olmadığına velinle bak.', 'tsf.org.tr', '2026-12-29'],
+    ['sc_takvim', '2027 turnuvaları ne zaman?', /^(?!.*\b(liste|elo|ukd)).*(\b(takvim\w*|(sampiyona|yaris|musabaka|lig|maclar|turnuva)\w* .*ne zaman|hangi tarih\w*|tarihleri\w*|2027 .*(yaris|sampiyona|turnuva)\w*)\b)/,
+      'Türkiye Küçükler ve Yıldızlar Şampiyonası 23-30 Ocak 2027\'de Antalya\'da; başvuru 18 Ocak saat 20.00\'de biter. Öteki turnuvalar ve olası değişiklikler için federasyonun faaliyet takvimine bak.', 'tsf.org.tr', '2026-12-29'],
+  ],
   // Ragbi — YSPORTS_EGITIM/FEDERASYONLAR/33_RAGBI.md
   36: [
     ['rg_lisans', 'Lisans ve vize için ne gerekir?', LISANS,

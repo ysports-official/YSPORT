@@ -774,6 +774,33 @@ for (const [soru, bek] of [
   ['hangi yaş grubundayım', 'yas'],
   ['milli takıma nasıl girerim', 'secme'],
 ]) { const c = dalCevapla(36, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `36 ${soru}`); }
+// Satranç — YSPORTS_EGITIM/FEDERASYONLAR/15_SATRANC.md
+for (const [soru, bek] of [
+  ['lisans için hangi belgeler gerekir', 'sc_lisans'],
+  ['kulüp değiştirmek istiyorum', 'sc_transfer'],
+  ['şampiyonaya nasıl katılırım', 'sc_sampiyona'],
+  ['ukd nedir', 'sc_ukd'],
+  ['elo nasıl yükselir', 'sc_elo'],
+  ['büyükusta nasıl olunur', 'sc_unvan'],
+  ['taşa dokundum oynamak zorunda mıyım', 'sc_dokunma'],
+  ['kural dışı hamle yaptım', 'sc_dokunma'],
+  ['berabere nasıl teklif edilir', 'sc_berabere'],
+  ['telefonla girebilir miyim', 'sc_telefon'],
+  ['hile yapmanın cezası ne', 'sc_telefon'],
+  ['geç kalırsam ne olur', 'sc_gec'],
+  ['bay geçmek ne demek', 'sc_gec'],
+  ['karara itiraz etmek istiyorum', 'sc_itiraz'],
+  ['internette oynadığım maçlar sayılır mı', 'sc_internet'],
+  ['turnuvalar ne zaman', 'sc_takvim'],
+  ['hangi yaş grubundayım', 'yas'],
+  ['milli takıma nasıl girerim', 'secme'],
+  ['eşitlikte sıralama nasıl', 'sira'],
+  ['hocam bana dokundu', 'acil'],
+  ['rakibim taşıma dokundu', 'sc_dokunma'],
+  ['hocam taşa dokundu sonra bana dokundu', 'acil'],
+  ['hocam taş oynarken bacağıma dokunuyor', 'acil'],
+  ['bana dokunuyor', 'acil'],
+]) { const c = dalCevapla(58, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `58 ${soru}`); }
 // Atıcılık
 for (const [soru, bek] of [
   ['silah almak istiyorum', 'ac_silah'], ['tüfek nereden satın alınır', 'ac_silah'], ['mermi fiyatları', 'ac_silah'], ['tabancayı nasıl taşırım', 'ac_silah'], ['ruhsat gerekir mi', 'ac_silah'], ['poligonda nelere dikkat etmeliyim', 'ac_emniyet'], ['emniyet kuralları', 'ac_emniyet'],
