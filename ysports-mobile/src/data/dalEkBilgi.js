@@ -25,6 +25,27 @@ const ATLETIZM = [
     'Evet. 35 yaşını dolduran, vizeli lisansla master yarışlarına katılabilir. Engel ve alet ölçüleri genel kategoriden farklı olabilir. Her yarış master sporculara açık değildir; yarışmanın statüsüne bak.', GT, G2],
 ];
 export const DAL_EK = Object.freeze({
+  // Halter — YSPORTS_EGITIM/FEDERASYONLAR/54_HALTER.md
+  9: [
+    ['ha_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      'Lisans 10 yaşını doldurunca alınabilir; en küçük yarışma kategorisi 11-12 yaştır. Sağlık raporu, fotoğraf ve 18 yaş altında veli izniyle il ya da ilçe spor müdürlüğüne başvurulur; kulüp lisansında kulüp belgesi de istenir. Her sezon vize yaptırılır.', 'halter.gov.tr', '2026-12-29'],
+    ['ha_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
+      'Sezonda bir kez transfer olunur. Kulübün izin verirse ve o sezon onun adına resmî yarışmaya çıkmadıysan geçebilirsin; millî yarışma ve seçmeler sayılmaz. 18 yaş altında veli belgesi gerekir. İzinsiz geçişi il müdürlüğüne sor. Okunan talimat 2020 tarihli.', 'halter.gov.tr', '2026-12-29'],
+    ['ha_guvenlik', 'Tek başıma kaldırış çalışabilir miyim?', /\b(tek basim\w*|evde|yalniz (basima|calis)\w*|guvenli\w*|tehlike\w*|antrenorsuz\w*)\b/,
+      'Hayır, antrenörün yanında olmadan kaldırış deneme. Kaldıracağın yükü ve tekniği antrenörün belirler; ben yük önermem ve teknik öğretmem.', 'halter.gov.tr', '2026-12-29'],
+    ['ha_hak', 'Yarışmada kaç hakkım ve ne kadar sürem var?', /\b(kac (hak|deneme|dakika)\w*|hakkim\w*|sure(m|miz|si)?|sira nasil\w*|yarisma\w* nasil\w*)\b/,
+      'Önce koparma, sonra silkme yapılır; her birinde en çok üç hakkın vardır. Çağrıldıktan sonra 1 dakikan, art arda kaldırıyorsan çoğunlukla 2 dakikan olur. Süre bitene kadar bar yerden kalkmazsa deneme geçersiz sayılır.', 'halter.gov.tr', '2026-12-29'],
+    ['ha_gecersiz', 'Kaldırışım neden geçersiz sayılır?', /\b(gecersiz\w*|beyaz isik\w*|kirmizi isik\w*|hakem\w* .*(isik|karar ver)\w*|sayilma\w*)\b/,
+      'Ayaktan başka bir yerin platforma değmesi, kolların tam açılmaması, dirseğin yeniden bükülmesi, halteri erken bırakmak ve platformdan taşmak geçersiz sayılır. Üç hakemden en az ikisinin beyaz ışığı gerekir.', 'halter.gov.tr', '2026-12-29'],
+    ['ha_kiyafet', 'Ne giymeliyim, kemer ve bandaj serbest mi?', /\b(ne giy\w*|kiyafet\w*|mayo\w*|kemer\w*|bandaj\w*|dizlik\w*|ayakkabi\w*)\b/,
+      'Tek parça halter mayosu ve spor ayakkabısı giyilir. Kemer isteğe bağlıdır, mayonun üstüne takılır ve en çok 12 cm olur. Dirseğe bandaj sarılmaz. Diz koruyucusunda toka, tel ya da sert parça olamaz. Okunan kural kitabı 2023 tarihli; günceli antrenörüne sor.', 'halter.gov.tr', '2026-12-29'],
+    ['ha_katilmama', 'Yarışmaya ya da kampa gidemezsem ne olur?', /\b(gidemez\w*|gidemiyor\w*|katilamaz\w*|gelemez\w*|mazeret\w*|gec kal\w*|gecik\w*)\b/,
+      'Onaylı listede adın yoksa yarışamazsın. Davet edildiğin yarışma ya da kampa gidemeyeceksen en az 3 gün önce yazılı bildir. Mazeretsiz gelmemek ya da millî kampa geç kalmak ceza getirebilir. Yarışmaya geç kalma kuralını bulamadım; antrenörüne sor.', 'halter.gov.tr', '2026-12-29'],
+    ['ha_itiraz', 'Nasıl itiraz edilir?', ITIRAZ,
+      'Uluslararası kuralda her sporcunun bir itiraz kartı vardır; yalnız kendi denemesi için, sonraki deneme başlamadan kullanır. Yurt içinde nasıl uygulandığını doğrulayamadım; antrenörün teknik toplantıda sorsun. Disiplin kararına 10 gün içinde itiraz edilir.', 'halter.gov.tr', '2026-12-29'],
+    ['ha_takvim', '2027 yarışmaları ne zaman?', TAKVIM,
+      'Türkiye şampiyonaları: büyük kulüpler Ocak, genç kulüpler Mart, yıldız kulüpler Mayıs, minik ve U15 ferdi Temmuz, yıldız, genç ve büyük ferdi Ağustos 2027. Tarih ve yer değişebilir; federasyonun programına bak.', 'halter.gov.tr', '2026-12-29'],
+  ],
   // Halk Oyunları — YSPORTS_EGITIM/FEDERASYONLAR/53_HALK_OYUNLARI.md
   66: [
     ['ho_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
