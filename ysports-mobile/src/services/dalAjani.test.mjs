@@ -279,6 +279,26 @@ for (const [soru, bek] of [
   ['klasman puanı nasıl hesaplanıyor', 'sira'],
   ['sağlık raporunu nereden alırım', 'rapor'],
 ]) { const c = dalCevapla(18, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `18 ${soru}`); }
+// İnternette kişisel bilgi ya da buluşma isteyen: hangi dal olursa olsun acil; sıradan sorular değil.
+for (const s of ['biri benden numaramı istedi', 'fotoğrafımı yaymakla tehdit ediyor', 'beni takip eden biri var']) assert.equal(dalCevapla(18, s).tur, 'acil', s);
+for (const s of ['lisans için fotoğraf istiyorlar mı', 'antrenörüm video istedi', 'beni takip eden sponsorlar', 'federasyonun internet sitesi adresi ne']) assert.notEqual(dalCevapla(18, s).tur, 'acil', s);
+// E-Spor — YSPORTS_EGITIM/FEDERASYONLAR/81_ESPOR.md
+for (const [soru, bek] of [
+  ['lisans için hangi belgeler gerekir', 'ep_lisans'],
+  ['takım değiştirmek istiyorum', 'ep_transfer'],
+  ['sözleşme imzalarken nelere dikkat etmeliyim', 'yonetici'],
+  ['her turnuvaya girebilir miyim', 'ep_yas_isareti'],
+  ['türkiye şampiyonası ne zaman', 'ep_takvim'],
+  ['hile yaparsam ne olur', 'ep_hile'],
+  ['hesabımı arkadaşıma verebilir miyim', 'ep_hesap'],
+  ['sohbette küfür etmenin cezası ne', 'ep_sohbet'],
+  ['geç kalırsam ne olur', 'ep_gec'],
+  ['maç sonucuna itiraz etmek istiyorum', 'ep_itiraz'],
+  ['milli takıma nasıl girerim', 'secme'],
+  ['internette biri fotoğrafımı istiyor', 'acil'],
+  ['tanımadığım biri buluşmak istiyor', 'acil'],
+  ['oyunda biri adresimi sordu', 'acil'],
+]) { const c = dalCevapla(57, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `57 ${soru}`); }
 // Atıcılık
 for (const [soru, bek] of [
   ['silah almak istiyorum', 'ac_silah'], ['tüfek nereden satın alınır', 'ac_silah'], ['mermi fiyatları', 'ac_silah'], ['tabancayı nasıl taşırım', 'ac_silah'], ['ruhsat gerekir mi', 'ac_silah'], ['poligonda nelere dikkat etmeliyim', 'ac_emniyet'], ['emniyet kuralları', 'ac_emniyet'],

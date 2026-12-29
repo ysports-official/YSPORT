@@ -9,7 +9,7 @@ const TBAD = 'badminton.org.tr', TAT = 'taf.gov.tr (Atıcılık Federasyonu)', T
 // Federasyonların ortak sorularının tanıma kuralları
 const TAKVIM = /\b(takvim\w*|(sampiyona|yaris|musabaka|lig)\w* .*ne zaman|hangi tarih\w*|tarihleri\w*|2027 .*(yaris|sampiyona)\w*)\b/;
 const LISANS = /\b(lisans\w* .*(belge|evrak|kac yas|yenile|gerek|iste)\w*|kac yas\w* .*lisans\w*|vize\w*)\b/;
-const TRANSFER = /\b(transfer\w*|kulu(p|b)\w* .*(degis|ayril|gec|birak)\w*|muvafakat\w*|ilisiksiz\w*)\b/;
+const TRANSFER = /\b(takim\w* degis\w*|transfer\w*|kulu(p|b)\w* .*(degis|ayril|gec|birak)\w*|muvafakat\w*|ilisiksiz\w*)\b/;
 const ITIRAZ = /\b(itiraz\w*|juri\w*|hakem\w* .*(yanlis|hata|haksiz)\w*)\b/;
 /** Atletizm, yürüyüş ve kros aynı federasyona bağlıdır. Ayrıntı ve denetim: YSPORTS_EGITIM/FEDERASYONLAR/29_ATLETIZM.md */
 const ATLETIZM = [
@@ -25,6 +25,27 @@ const ATLETIZM = [
     'Evet. 35 yaşını dolduran, vizeli lisansla master yarışlarına katılabilir. Engel ve alet ölçüleri genel kategoriden farklı olabilir. Her yarış master sporculara açık değildir; yarışmanın statüsüne bak.', GT, G2],
 ];
 export const DAL_EK = Object.freeze({
+  // E-Spor — YSPORTS_EGITIM/FEDERASYONLAR/81_ESPOR.md
+  57: [
+    ['ep_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      '6 yaşını tamamlayan lisans alabilir. Fotoğraf ve sağlık belgesi, 18 yaş altında velinin yazılı izni gerekir; e-Devlet başvurusunu veli yapar. Yarışmak için lisans her sezon vize edilir. Sezon 1 Ocak ile 31 Aralık arasıdır.', 'tesfed.org.tr', '2026-12-29'],
+    ['ep_transfer', 'Takımımı nasıl değiştiririm?', TRANSFER,
+      'Sezonda bir kez transfer olunur. Kulübün izin verirse ve o sezon onun adına resmî yarışmaya çıkmadıysan geçebilirsin; millî yarışma ve seçmeler sayılmaz. İzin yoksa 2 yıllık bekleme süresi vardır. Okul ya da il değişikliği gibi istisnaları il müdürlüğüne sor.', 'tesfed.org.tr', '2026-12-29'],
+    ['ep_yas_isareti', 'Her oyunu oynayabilir miyim?', /\b(yas sinir\w*|yas isaret\w*|pegi|her oyun\w*|her turnuva\w*|hangi oyun\w* oynay\w*)\b/,
+      'Lisans almak her turnuvaya girebileceğin anlamına gelmez; yaş şartı yarışmanın statüsünde yazar. Oyunların yaş işareti için federasyon kuralı bulamadım. Önerim: oyunun yaş işaretine bak ve velinle birlikte karar ver.', 'tesfed.org.tr', '2026-12-29'],
+    ['ep_takvim', 'Hangi oyunlar var, yarışmalar ne zaman?', /\b((turnuva|yarisma|sampiyona|kupa|lig)\w* (\w+ )?ne zaman|takvim\w*|hangi oyun\w*|turnuvalar\w*)\b/,
+      '2026 Türkiye Kupası VALORANT, PUBG MOBILE, eFootball, EA FC 27, League of Legends ve Mobile Legends oyunlarında yapıldı. 2027 takvimini bulamadım. Oyunlar ve tarihler değişebilir; federasyonun duyurularını izle.', 'tesfed.org.tr', '2026-12-29'],
+    ['ep_hile', 'Hile ya da şike yapılırsa ne olur?', /\b(hile\w*|sike\w*|bahis\w*|makro\w*)\b/,
+      'Hile, şike ve doping yasaktır. Şikenin cezası 1-3 yıl yarışmadan mendir, sporcu yaparsa artar; teklif etmek de cezalandırılır. Hilenin süresini ve genel bir bahis yasağını belgede bulamadım. Teklif gelirse kabul etme, velinle ve antrenörünle konuş.', 'tesfed.org.tr', '2026-12-29'],
+    ['ep_hesap', 'Hesabımı arkadaşıma verebilir miyim?', /\b(hesab(im|imi|ini|i)\w*|hesap (paylas|ver)\w*|sifre\w*|internette (nasil )?korun\w*)\b/,
+      'Verme. Yarışmada başkasının lisansıyla oynamak yasaktır; hesap paylaşımı için ayrı bir federasyon kuralı bulamadım. Güvenlik önerim: şifreni, adresini ve fotoğrafını tanımadığın kimseye verme. Biri isterse hemen velinle konuş.', 'tesfed.org.tr', '2026-12-29'],
+    ['ep_sohbet', 'Sohbette kaba konuşmanın cezası var mı?', /\b(sohbet\w*|kufur\w*|kaba soz\w*|chat\w*)\b/,
+      'Resmî yarışmada kaba söz 3 aya kadar, sövme ya da tehdit 1 aydan 1 yıla kadar yarışmadan men getirebilir. Sana yapılırsa karşılık verme; ekran görüntüsü al, velinle ya da antrenörünle paylaş.', 'tesfed.org.tr', '2026-12-29'],
+    ['ep_gec', 'Geç kalırsam ya da takım eksikse ne olur?', /\b(gec kal\w*|gecik\w*|eksik\w*|hukmen\w*)\b/,
+      'Başlangıç saatinde oyuncu sayısı yetmezse ya da maçta sayının altına düşerse takım hükmen yenik sayılır. Lisanssız oyuncuyla oynamak da öyledir. Kaç dakika bekleneceğini bulamadım; yarışmanın statüsüne bak.', 'tesfed.org.tr', '2026-12-29'],
+    ['ep_itiraz', 'Nasıl itiraz edilir?', ITIRAZ,
+      'Maçla ilgili itirazı sen ya da kaptanın, maç sırasında ya da konuya göre bitişten sonra 24 saat içinde hakeme ya da gözlemciye yazılı yapar. İlan edilen sonuca 7 gün, disiplin cezasına 10 gün içinde itiraz edilir.', 'tesfed.org.tr', '2026-12-29'],
+  ],
   // Eskrim — YSPORTS_EGITIM/FEDERASYONLAR/46_ESKRIM.md
   18: [
     ['ek_lisans', 'Lisans ve vize için ne gerekir?', LISANS,

@@ -3170,7 +3170,7 @@ export const SPORTS_CATALOG = [
     "testler": [],
     "federasyon": {
       "ad": "Türkiye Espor Federasyonu",
-      "web": "tesfed.gov.tr",
+      "web": "tesfed.org.tr",
       "webDogrulandi": true,
       "not": null
     }

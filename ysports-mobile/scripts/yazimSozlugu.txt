@@ -303,6 +303,7 @@ ankara'dadır
 ankara'dır
 anladım
 anlamadığın
+anlamına
 anlamlı
 anlamsız
 anlaşma
@@ -403,6 +404,7 @@ arıyor
 arızi
 arka
 arkadan
+arkadaşıma
 arkana
 arkasından
 arkaya
@@ -436,7 +438,6 @@ aşağıdan
 aşağıya
 aşamada
 aşamalı
-aşaması
 aşamasında
 aşan
 aşarsa
@@ -673,6 +674,7 @@ başında
 başından
 başını
 başka
+başkanı
 başkanına
 başkanının
 başkası
@@ -728,6 +730,7 @@ başvurulur
 başvurunun
 başvururum
 başvurusu
+başvurusunu
 başvuruyu
 bataryası
 batman
@@ -759,6 +762,7 @@ bekleme
 beklemeden
 beklemen
 beklendiği
+bekleneceğini
 beklenen
 beklenir
 bekleniyor
@@ -1170,6 +1174,7 @@ ceza
 cezadan
 cezadır
 cezai
+cezalandırılır
 cezalı
 cezası
 cezasına
@@ -1609,6 +1614,7 @@ dirseklik
 disiplin
 disiplindir
 disiplini
+disiplinin
 disk
 diskalifiye
 diskalifiyedir
@@ -1814,6 +1820,7 @@ duyurular
 duyurulara
 duyuruları
 duyurularına
+duyurularını
 duyuruldu
 duyurulsun
 duyurulur
@@ -1830,6 +1837,7 @@ dünyasına
 dürtülür
 düşen
 düşer
+düşerse
 düşme
 düşmek
 düşük
@@ -1874,6 +1882,7 @@ düzeyinde
 düzgün
 e
 e'den
+ea
 ebeveynde
 ebeveyndeyse
 edebilir
@@ -2227,6 +2236,7 @@ fauller
 faydasıdır
 fazla
 fazlası
+fc
 federasyon
 federasyona
 federasyondan
@@ -2499,6 +2509,7 @@ girdiği
 girdiğin
 girdin
 girdiysen
+girebileceğin
 girebilir
 giremez
 giren
@@ -2725,6 +2736,7 @@ gözetiminde
 gözle
 gözlemci
 gözlemcinin
+gözlemciye
 gözlemin
 gözlük
 gözünde
@@ -2998,6 +3010,7 @@ hiçbiri
 hiçbirini
 hile
 hiledir
+hilenin
 hilesi
 hissetsen
 hit
@@ -3130,6 +3143,7 @@ ikisinin
 ikiye
 il
 ilacı
+ilan
 ilçe
 ilde
 ile
@@ -3328,6 +3342,8 @@ istiyorsun
 istiyorsunuz
 istiyorum
 iş
+işareti
+işaretine
 işaretle
 işaretlemediğiniz
 işaretlenecek
@@ -3453,6 +3469,7 @@ jpg
 judo
 jüri
 jüriye
+kaba
 kablosu
 kabul
 kaç
@@ -3479,7 +3496,6 @@ kadraja
 kadrajda
 kadrajdan
 kadro
-kadroları
 kadronda
 kadrosu
 kadroya
@@ -3729,6 +3745,7 @@ katılıp
 katılır
 katılma
 katılmak
+katılman
 katılmış
 katkılar
 katkısı
@@ -3957,7 +3974,6 @@ klasörüne
 klavyenin
 kocaeli
 koç
-koçları
 koçun
 koçuna
 koçunun
@@ -4012,6 +4028,7 @@ konusunda
 konusunu
 konuş
 konuşalım
+konuşmanın
 konuştuğundan
 konuştukların
 konuşulanı
@@ -4165,7 +4182,6 @@ kupa
 kupalardaki
 kupalarından
 kupası
-kupasında
 kur
 kural
 kurala
@@ -4289,6 +4305,7 @@ lisansın
 lisansında
 lisansını
 lisansının
+lisansıyla
 lisansıysa
 lisansla
 lisanslı
@@ -4325,6 +4342,7 @@ maça
 maçı
 maçında
 maçını
+maçla
 maçlar
 maçları
 maçlarında
@@ -4409,6 +4427,7 @@ menajeri
 menajerle
 menajerlerle
 menajerlik
+mendir
 menfaat
 menü
 menüde
@@ -4495,7 +4514,9 @@ misiniz
 miyim
 miyiz
 mma
+mobıle
 mobil
+mobile
 modeli
 modelinin
 modellerini
@@ -4629,6 +4650,7 @@ ocak
 ocak'ta
 odası
 odur
+of
 ok
 okçuluk
 okçuluktan
@@ -4890,10 +4912,13 @@ oyuncuların
 oyuncunun
 oyuncusuysan
 oyuncuya
+oyuncuyla
+oyunlar
 oyunları
 oyunların
 oyunlarında
 oyunu
+oyunun
 öbürlerini
 ödeme
 ödemede
@@ -5019,6 +5044,7 @@ oyunu
 önerilerine
 önerilir
 önerilmez
+önerim
 önerimiz
 önerinin
 öneriniz
@@ -5046,6 +5072,7 @@ oyunu
 örnek
 öteki
 ötesine
+öyledir
 özel
 özellikle
 özelliklerini
@@ -5145,6 +5172,7 @@ pedalın
 pentatlon
 performans
 performansı
+performansın
 performanstır
 periyot
 perşembe
@@ -5502,6 +5530,7 @@ sayılmaz
 sayım
 sayımı
 sayın
+sayının
 sayısal
 sayısı
 sayıydı
@@ -5550,7 +5579,6 @@ seçmesini
 seçmeye
 seçmeyle
 seçsin
-seçti
 seçtiğin
 seçtiğiniz
 sefer
@@ -5757,6 +5785,7 @@ slalomda
 smaç
 smaçör
 sohbet
+sohbette
 sok
 sokmak
 sol
@@ -5846,6 +5875,7 @@ soyadını
 soyadınız
 sörf
 sörfü
+sövme
 söyle
 söyleme
 söylemez
@@ -6072,6 +6102,8 @@ süzebilir
 şikâyetin
 şikâyetini
 şikâyetleri
+şike
+şikenin
 şimdi
 şimdilik
 şirket
@@ -6138,6 +6170,7 @@ takıma
 takımda
 takımdan
 takımı
+takımımı
 takımın
 takımına
 takımlar
@@ -6198,6 +6231,7 @@ tamamlanır
 tamamlanmışsa
 tamamlarım
 tamamlat
+tamamlayan
 tamamlayıcısıdır
 tamamlayın
 tamamlayıp
@@ -6205,6 +6239,7 @@ tane
 tanesi
 tanıdığın
 tanıma
+tanımadığın
 tanımı
 tanımıyorum
 tanımlar
@@ -6267,6 +6302,7 @@ taslaktır
 taş
 taşıdığını
 taşıma
+taşıman
 taşınma
 taşınmasıyla
 taşıyor
@@ -6523,7 +6559,6 @@ ulaşmak
 ulaştı
 ulaştığın
 ulusal
-uluslar
 uluslararası
 umarım
 umuma
@@ -6597,6 +6632,7 @@ uymuyor
 uyum
 uyumludur
 uyumu
+uyumun
 uyumuna
 uyuşmaması
 uyuşmazlık
@@ -6685,6 +6721,7 @@ vaat
 vade
 vaktin
 valilik
+valorant
 van
 var
 vardı
@@ -6907,6 +6944,7 @@ yapamaz
 yapamıyorsanız
 yapan
 yapar
+yaparsa
 yaparsın
 yapay
 yapayım
@@ -6921,6 +6959,7 @@ yapılan
 yapıldı
 yapıldığını
 yapılır
+yapılırsa
 yapılıyor
 yapılmadan
 yapılmadı
@@ -7031,6 +7070,7 @@ yarışmalarında
 yarışmamış
 yarışmanın
 yarışması
+yarışmasına
 yarışmaya
 yarışta
 yarıştan
@@ -7038,6 +7078,7 @@ yarıştırmak
 yas
 yasağı
 yasağın
+yasağını
 yasağıyla
 yasak
 yasaklar
@@ -7202,6 +7243,7 @@ yelken
 yem
 yeni
 yeniden
+yenik
 yenile
 yenileme
 yenilemeyi
@@ -7264,6 +7306,7 @@ yetkisi
 yetkisindeki
 yetmeyen
 yetmez
+yetmezse
 yetmiyor
 yıl
 yıla
