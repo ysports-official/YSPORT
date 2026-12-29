@@ -135,7 +135,7 @@ export default function SozlesmeImzaScreen({ route, navigation }) {
               <WebView ref={pad} source={{ html: PAD }} originWhitelist={['*']} scrollEnabled={false}
                 onMessage={(e) => setImza(e.nativeEvent.data)} style={{ backgroundColor: renk.metin }} />
             </View>
-            <TouchableOpacity style={st.onaySatir} onPress={() => setOnay(!onay)}>
+            <TouchableOpacity style={st.onaySatir} accessibilityRole="checkbox" accessibilityState={{ checked: onay }} onPress={() => setOnay(!onay)}>
               <View style={[st.kare, onay && st.kareDolu]} />
               <Text style={[st.alt, { flex: 1 }]}>Metni okudum, anladım ve onaylıyorum.</Text>
             </TouchableOpacity>

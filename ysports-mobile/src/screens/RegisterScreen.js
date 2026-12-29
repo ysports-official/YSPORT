@@ -202,7 +202,7 @@ export default function RegisterScreen({ navigation }) {
                 {!kulupYok && (
                   <TextInput style={styles.inp} placeholder="Kulüp adı" placeholderTextColor={renk.metinSolgun} value={kulup} onChangeText={setKulup} />
                 )}
-                <TouchableOpacity style={styles.checkRow} onPress={() => setKulupYok(!kulupYok)}>
+                <TouchableOpacity style={styles.checkRow} accessibilityRole="checkbox" accessibilityState={{ checked: kulupYok }} onPress={() => setKulupYok(!kulupYok)}>
                   <View style={[styles.checkbox, kulupYok && styles.checkboxOn]}>{kulupYok && <I name="check" size={13} color={renk.metin} />}</View>
                   <Text style={styles.checkLabel}>Kulübüm yok</Text>
                 </TouchableOpacity>
@@ -222,11 +222,11 @@ export default function RegisterScreen({ navigation }) {
                   : <Text style={styles.label}>+ Fotoğraf seç (sonra da ekleyebilirsin)</Text>}
               </TouchableOpacity>
               <Text style={styles.minorText}>Sosyal medya hesaplarını ve tanıtım videonu kayıttan sonra "Sporcu Kartım" ekranından eklersin.</Text>
-              <TouchableOpacity style={styles.checkRow} onPress={() => setKvkkOnay(!kvkkOnay)}>
+              <TouchableOpacity style={styles.checkRow} accessibilityRole="checkbox" accessibilityState={{ checked: kvkkOnay }} onPress={() => setKvkkOnay(!kvkkOnay)}>
                 <View style={[styles.checkbox, kvkkOnay && styles.checkboxOn]}>{kvkkOnay && <I name="check" size={13} color={renk.metin} />}</View>
                 <Text style={styles.checkLabel}><Text style={styles.belgeLink} onPress={() => setBelge(BELGELER.aydinlatma)}>KVKK Aydınlatma Metni</Text>'ni okudum, kabul ediyorum.</Text>
               </TouchableOpacity>
-              <TouchableOpacity style={styles.checkRow} onPress={() => setKosullarOnay(!kosullarOnay)}>
+              <TouchableOpacity style={styles.checkRow} accessibilityRole="checkbox" accessibilityState={{ checked: kosullarOnay }} onPress={() => setKosullarOnay(!kosullarOnay)}>
                 <View style={[styles.checkbox, kosullarOnay && styles.checkboxOn]}>{kosullarOnay && <I name="check" size={13} color={renk.metin} />}</View>
                 <Text style={styles.checkLabel}><Text style={styles.belgeLink} onPress={() => setBelge(SOZLESMELER.sporcu)}>Sporcu Sözleşmesi</Text>'ni kabul ediyorum.</Text>
               </TouchableOpacity>
