@@ -10,7 +10,7 @@ export const konular = {
   jd_senyurt: ['hülya şenyurt', 'ilk madalyalı kadın sporcumuz', 'barselona bronz', 'barselona maçı'],
   jd_vedat: ['vedat albayrak', 'kayra özdemir', 'albayrak kim', 'hava durumu'],
   jd_riner: ['teddy riner', 'fransız judocu', 'riner kim', 'teddy ayı'],
-  jd_japonlar: ['yamashita', 'nomura', 'ryoko tani', 'japon balığı'],
+  jd_japonlar: ['yamashita', 'nomura', 'ryoko tamura', 'japon balığı'],
   jd_geesink: ['geesink', 'hollandalı judocu', 'japonya dışından ilk şampiyon', 'japonya gezisi'],
   jd_dusme: ['ukemi', 'düşmeyi öğrenmek', 'düşmekten korkmak', 'düşen uçak'],
   jd_atis: ['seoi nage', 'atış çeşitleri', 'uchi mata', 'atışma türküsü'],

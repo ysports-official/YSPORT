@@ -28,6 +28,7 @@
 | 31 Atletizm | 21 | ilk deneme 54 / 6 / 3, sonra 60 / 0 / 3 (63 soru) | 0 (ilk denemede 2) |
 | 14 Judo | 22 | ilk deneme 60 / 6 / 0, sonra 64 / 2 / 0 (66 soru) | 0 |
 | 9 Halter | 18 | ilk deneme 44 / 4 / 6, sonra 50 / 0 / 4 (54 soru) | 0 (ilk denemede 1) |
+| 10 Cimnastik | 18 | ilk deneme 48 / 5 / 1, sonra 52 / 1 / 1 (54 soru) | 0 (ilk denemede 1) |
 
 Pilot maliyeti (30.12.2026): 18 dakika, 5 saatlik %7 → %20, haftalık %56 → %58; arama motorunun yazılması dahil. Metin dosyası 21 KB.
 Bilinen sınır: süzgeçler ve eski kurallar önce geldiği için "saenchai şampiyonlukları" tahmin, "eldivenli dövüş ne zaman çıktı" malzeme cevabı alır.
