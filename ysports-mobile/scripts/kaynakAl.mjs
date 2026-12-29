@@ -9,7 +9,8 @@ for (const x of l) {
     try {
       const r = await fetch(u, { headers: { 'User-Agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(30000) });
       if (r.status === 429) { await new Promise((z) => setTimeout(z, 15000)); continue; }
-      const t = await r.text(), m = wp ? Object.values(JSON.parse(t).query.pages).map((p) => p.title + '\n' + (p.extract || 'YOK')).join('') : coz(t);
+      const ham = Buffer.from(await r.arrayBuffer()), bas = (r.headers.get('content-type') || '') + ham.subarray(0, 2000).toString('latin1');
+      const t = new TextDecoder(/8859-9|1254/i.test(bas) ? 'windows-1254' : 'utf-8').decode(ham), m = wp ? Object.values(JSON.parse(t).query.pages).map((p) => p.title + '\n' + (p.extract || 'YOK')).join('') : coz(t);
       writeFileSync(`${k}/${ad}.txt`, m); console.log(ad, r.status, m.length); break;
     } catch (e) { console.log(ad, 'HATA', e.message); }
   }

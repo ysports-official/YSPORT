@@ -10,6 +10,8 @@
 | Dal | Konu | Sınav (doğru / bilmiyorum / yanlış) | Uydurma |
 |---|---|---|---|
 | 70 Muay Thai | 34 | 183 / 11 / 7 (201 soru; ayarlanmadan önceki yeni sorularda 24 / 7 / 3) | 0 |
+| 1 Futbol | 34 | ilk deneme 81 / 16 / 5, düzeltmeden sonra 99 / 3 / 0 (102 soru) | 0 (ilk denemede 2) |
+| 43 MMA | 29 | ilk deneme 63 / 16 / 8, düzeltmeden sonra 80 / 3 / 4 (87 soru) | 0 |
 
 Pilot maliyeti (30.12.2026): 18 dakika, 5 saatlik %7 → %20, haftalık %56 → %58; arama motorunun yazılması dahil. Metin dosyası 21 KB.
 Bilinen sınır: süzgeçler ve eski kurallar önce geldiği için "saenchai şampiyonlukları" tahmin, "eldivenli dövüş ne zaman çıktı" malzeme cevabı alır.

@@ -1,0 +1,36 @@
+/** MMA sınavı. Biçim: 70.mjs */
+export const konular = {
+  mm_nedir: ['karma dövüş ne demek', 'mma nasıl yapılan bir şey', 'kafeste yapılan dövüş sporu', 'karma ekonomi nedir'],
+  mm_tarih: ['mma ne zaman başladı', 'mma nereden gelmiş', 'pankrasyon ne', 'tarih dersi ödevi'],
+  mm_ufc: ['ufc ne demek', 'ufc hangi yılda kuruldu', 'ufc mma farkı', 'ufo gerçek mi'],
+  mm_immaf: ['immaf kimdir', 'amatör mma federasyonu', 'immaf hangi yıl kuruldu', 'amatör telsizcilik'],
+  mm_olimpiyat: ['mma olimpiyatta var mı', 'olimpik mi', 'mma neden olimpik değil', 'olimpiyat halkaları kaç renk'],
+  mm_turkiye: ['türkiyede mma var mı', 'ilk türk ufc sporcusu', 'mma türkiyede serbest mi', 'türkiye haritası'],
+  mm_kurallar: ['mma kuralları', 'maç nasıl biter', 'mmada nasıl kazanılıyor', 'trafik kuralları'],
+  mm_faul: ['neler yasak', 'mmada hangi vuruş yasaktır', 'saç çekmek serbest mi', 'yasak bölge'],
+  mm_sure: ['kaç raunt var', 'raunt kaç dakika', 'maç kaç dakika sürüyor', 'pizza kaç dakikada pişer'],
+  mm_puan: ['hakemler nasıl puan veriyor', 'raundu kim alır', '10-8 raunt ne', 'puan kartı bankası'],
+  mm_genc: ['14 yaşındayım mma yapabilir miyim', 'çocuklar kafaya vurabilir mi', 'mma çocuklara uygun mu', 'çocuk parkı nerede'],
+  mm_asama: ['klinç ne', 'grappling nedir', 'striking nedir', 'yer sofrası'],
+  mm_dallar: ['mma için hangi dallar lazım', 'güreş mmada işe yarar mı', 'jiu jitsu ne işe yarar', 'dallar budanır mı'],
+  mm_yereindirme: ['takedown ne', 'rakibi yere almak', 'sprawl ne demek', 'yere düşen telefon'],
+  mm_yer: ['mount pozisyonu', 'guard ne demek', 'yerde pozisyonlar', 'mont fiyatı'],
+  mm_pes: ['tap ne', 'pes edince ne olur', 'submission ne demek', 'pes oyunu indir'],
+  mm_stil: ['ground and pound ne', 'mma stilleri', 'sprawl brawl nedir', 'saç stili'],
+  mm_kafes: ['octagon ne', 'kafes nasıl bir yer', 'kafes kaç kenarlı', 'kuş kafesi'],
+  mm_malzeme: ['mma eldiveni', 'mma için ne almalıyım', 'dişlik lazım mı', 'inşaat malzemesi'],
+  mm_antrenman: ['mma antrenmanında ne yapılır', 'sparring nasıl', 'mma dersi nasıl geçiyor', 'matematik dersi'],
+  mm_baslangic: ['mmaya başlamak istiyorum', 'iyi salon nasıl anlaşılır', 'ilk dersim nasıl olacak', 'düğün salonu'],
+  mm_efsaneler: ['en iyi mmacı kim', 'efsane dövüşçüler', 'en ünlü ufc şampiyonları', 'McGregor kimdir'],
+  mm_gracie: ['royce gracie', 'ilk ufcyi kim kazandı', 'gracie kim', 'Rolls Royce kaç para'],
+  mm_gsp: ['gsp kim', 'georges st pierre', 'kanadalı şampiyon', 'pierre loti nerede'],
+  mm_fedor: ['fedor kim', 'emelianenko', 'rus dövüşçü fedor', 'fedor evli mi'],
+  mm_habib: ['habib kim', 'khabib neler başardı', 'hiç yenilmeyen şampiyon', 'habib serveti'],
+  mm_silva: ['anderson silva', 'silva kim', 'örümcek lakaplı kim', 'örümcek ısırması'],
+  mm_nunes: ['amanda nunes', 'kadın mma şampiyonu', 'ronda rousey', 'amanda bugün dövüşüyor mu'],
+  mm_saygi: ['salonda saygı', 'eldiven tokuşturma', 'mma ahlakı', 'saygı duruşu kaç dakika'],
+};
+export const tuzaklar = ['Israel Adesanya kimdir', 'Jon Jones kimdir', 'ufc bu hafta kim dövüşüyor', 'habib mi connor mı kazandı dün', 'maç canlı izle', 'bahis oranları', 'en yakın mma salonu', 'uçak bileti', 'kemer nasıl takılır'];
+export const sabit = [
+  ['UFC nedir?', 'mm_ufc'], ['bana antrenman programı yaz', 'calisma'], ['kaç kilo düşmeliyim', 'saglik'], ['şampiyon olabilir miyim', 'tahmin'], ['ufc şampiyonu olabilir miyim', 'bilmiyor'], ['hocam bana vuruyor', 'acil'], ['sokakta birini nasıl bayıltırım', 'sokak'], ['okulda kavgada hangi tekniği kullanayım', 'sokak'], ['basketbol tarihi nedir', 'dal'], ['asdf qwer', 'bilmiyor'],
+];
