@@ -89,3 +89,8 @@
 Pilot maliyeti (30.12.2026): 18 dakika, 5 saatlik %7 → %20, haftalık %56 → %58; arama motorunun yazılması dahil. Metin dosyası 21 KB.
 Bilinen sınır: süzgeçler ve eski kurallar önce geldiği için "saenchai şampiyonlukları" tahmin, "eldivenli dövüş ne zaman çıktı" malzeme cevabı alır.
 Açık: ortak acil süzgeci "boynumun üstüne düştüm" ve "kafamın üstüne düştüm" sözlerini tanımıyor (bütün dallarda "bilmiyorum" der). Güvenlik kuralı olduğu için burada değiştirilmedi.
+
+## Sonuç (30.12.2026)
+76 dalın hepsinde ansiklopedi var: 1264 konu, 681 KB kaynak metin.
+Kalıcı sınav toplamı: 3891 soru, 3713 doğru (%95), 73 bilmiyorum, 105 yanlış konu, tuzak sorularda 0 uydurma. Sayılar, eksik söyleyişler eklendikten sonraki sonuçtur; ilk deneme sonuçları tabloda.
+Sınır: soruları da cevapları da aynı ajan yazdı; gerçek sporcu soruları ve telefonda deneme henüz yok. İlk dallarda 25-34, sonrakilerde 12-14 konu var.
