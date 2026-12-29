@@ -201,9 +201,11 @@ alacağı
 alacağın
 alacak
 alamayan
+alamazsa
 alamazsın
 alan
 alandaki
+alandan
 alanı
 alanın
 alanına
@@ -439,6 +441,7 @@ asist
 askı
 askıda
 askısı
+askısını
 askıya
 asla
 asli
@@ -446,6 +449,7 @@ aşağıda
 aşağıdaki
 aşağıdakiler
 aşağıdan
+aşağısını
 aşağıya
 aşamada
 aşamalı
@@ -584,6 +588,7 @@ baba
 babanın
 bacak
 bacakla
+bacaklar
 badminton
 bağıl
 bağımlı
@@ -1031,6 +1036,7 @@ bizim
 bloğu
 blok
 bloktan
+boğazdan
 boğma
 boğmak
 boks
@@ -1237,6 +1243,7 @@ cümleyle
 çağır
 çağırmak
 çağrı
+çağrıda
 çağrıdan
 çağrılabilir
 çağrıldıktan
@@ -1491,6 +1498,7 @@ değdiği
 değdiğin
 değer
 değeri
+değerine
 değerini
 değerleme
 değerlendireceğiz
@@ -1530,6 +1538,7 @@ değişirse
 değişiyor
 değişmeden
 değişmeyen
+değişmez
 değişmezlik
 değişmezse
 değişmiş
@@ -1782,6 +1791,7 @@ doldurdu
 doldurduğunda
 doldurmamış
 doldurmasını
+doldurmayan
 doldurmuş
 doldurulmadan
 doldurulmaz
@@ -1983,6 +1993,7 @@ edersen
 edildi
 edildiği
 edilebilir
+edileceğini
 edilecek
 edilemedi
 edilemez
@@ -2440,6 +2451,7 @@ geciktiren
 geç
 geçebilirsin
 geçemedi
+geçemez
 geçemezsin
 geçen
 geçene
@@ -2849,6 +2861,7 @@ gözlük
 gözünde
 gps
 grekoromen
+grekoromende
 grubu
 grubuna
 grubunda
@@ -2904,6 +2917,7 @@ günündeki
 gününe
 gününü
 güreş
+güreşçiye
 güreşe
 güreşi
 güreşilir
@@ -2945,6 +2959,7 @@ haftanın
 haiz
 hak
 hakaret
+hakarete
 hakarette
 hakem
 hakeme
@@ -3252,6 +3267,7 @@ ihlaller
 ihmal
 ihmalden
 ihtar
+ihtara
 ihtarı
 ihtiyacın
 ii
@@ -3387,6 +3403,7 @@ indirin
 indirip
 indirir
 indirme
+indirmeye
 indirsin
 iniş
 inişi
@@ -3557,6 +3574,7 @@ iyisindir
 iys
 izin
 izindir
+izinle
 izinler
 izinlere
 izinleri
@@ -3608,6 +3626,7 @@ kaçıran
 kaçırdıkların
 kaçırırsa
 kaçış
+kaçmak
 kaçmış
 kadar
 kadardır
@@ -4250,6 +4269,7 @@ koyu
 köken
 köşede
 köşedekilerin
+köşenin
 köşesi
 kötü
 kötüleme
@@ -4576,6 +4596,8 @@ mavi
 mayıs
 mayıs'ta
 mayıs'tadır
+mayo
+mayodan
 mazereti
 mazeretin
 mazeretini
@@ -4677,6 +4699,8 @@ miktarı
 milli
 millî
 minder
+minderden
+mindere
 mini
 minik
 minikler
@@ -4944,6 +4968,7 @@ oluşur
 oluyor
 omuz
 omuzdan
+omzun
 on
 ona
 onay
@@ -4996,6 +5021,7 @@ onaylayabilir
 onaylayabilirsiniz
 onaylayacağım
 onaylayacağınız
+onaylayacak
 onaylayan
 onaylayana
 onaylayın
@@ -5252,7 +5278,6 @@ oyununda
 önyargı
 ör
 örneğin
-örneğinde
 örneğini
 örnek
 öteki
@@ -5321,6 +5346,7 @@ pasaportu
 pası
 pasif
 pasiflik
+pasiflikte
 pasör
 paten
 pateni
@@ -5383,6 +5409,7 @@ planında
 planındaki
 planını
 planla
+planlanan
 planlanıyor
 platform
 platforma
@@ -5520,6 +5547,7 @@ rekor
 rekoru
 rekoruna
 rengi
+rengine
 resim
 resmi
 resmî
@@ -5621,6 +5649,7 @@ sahtedir
 sakarya
 sakat
 sakatlar
+sakatlayan
 sakatlığı
 sakatlık
 sakatlıktan
@@ -5736,6 +5765,7 @@ sayın
 sayının
 sayısal
 sayısı
+sayısına
 sayıydı
 sayma
 saymaya
@@ -5810,6 +5840,7 @@ senkron
 senkronu
 senyörler
 serbest
+serbestte
 serbesttir
 seri
 seriler
@@ -6015,6 +6046,7 @@ sona
 sonra
 sonradan
 sonraki
+sonrakilerde
 sonrası
 sonrasına
 sonrasında
@@ -6252,6 +6284,7 @@ süreye
 süreyi
 süreyle
 sürmeli
+sürülmez
 sürüm
 sürümden
 sürümlenir
@@ -6441,6 +6474,7 @@ talimatında
 talimatından
 talimatını
 talimatları
+talimatlarına
 talimatta
 tam
 tamam
@@ -6673,6 +6707,7 @@ tıbbi
 tırmanış
 tırmanma
 tırnak
+tırnaklar
 ticaret
 ticari
 tişört
@@ -6743,6 +6778,7 @@ turnuvaya
 turu
 turunda
 tuş
+tuştur
 tuşu
 tut
 tutabilirsiniz
@@ -6775,6 +6811,7 @@ tutulur
 tutuluyor
 tutunca
 tutuş
+tutuştan
 tutuşu
 tutuyor
 tüfek
@@ -7146,6 +7183,7 @@ vuruştan
 vuruşu
 vuruşun
 vuruşunda
+vücuda
 vücudun
 vücut
 wada
@@ -7391,6 +7429,7 @@ yaşıtlarıyla
 yaşla
 yaşlar
 yaşlarda
+yaşlardan
 yaşları
 yaşların
 yaşlarında

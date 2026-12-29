@@ -400,6 +400,24 @@ for (const [soru, bek] of [
   ['hangi yaş grubundayım', 'yas'],
   ['milli takıma nasıl girerim', 'secme'],
 ]) { const c = dalCevapla(20, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `20 ${soru}`); }
+// Güreş, Serbest, Grekoromen — YSPORTS_EGITIM/FEDERASYONLAR/52_GURES.md
+for (const [soru, bek] of [
+  ['lisans için hangi belgeler gerekir', 'gu_lisans'],
+  ['kulüp değiştirmek istiyorum', 'gu_transfer'],
+  ['maç kaç dakika', 'gu_sure'],
+  ['teknik üstünlük nedir', 'gu_puan'],
+  ['tuş nedir', 'gu_tus'],
+  ['pasiflik ne demek', 'gu_pasif'],
+  ['serbest ile grekoromen farkı ne', 'gu_fark'],
+  ['kırmızı kart ne zaman çıkar', 'gu_ihtar'],
+  ['ne giymeliyim', 'gu_kiyafet'],
+  ['geç kalırsam ne olur', 'gu_gec'],
+  ['karara itiraz etmek istiyorum', 'gu_itiraz'],
+  ['türkiye şampiyonası ne zaman', 'gu_takvim'],
+  ['hangi yaş grubundayım', 'yas'],
+  ['milli takıma nasıl girerim', 'secme'],
+  ['kaç kilo vermeliyim', 'saglik'],
+]) { const c = dalCevapla(6, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `6 ${soru}`); }
 // Atıcılık
 for (const [soru, bek] of [
   ['silah almak istiyorum', 'ac_silah'], ['tüfek nereden satın alınır', 'ac_silah'], ['mermi fiyatları', 'ac_silah'], ['tabancayı nasıl taşırım', 'ac_silah'], ['ruhsat gerekir mi', 'ac_silah'], ['poligonda nelere dikkat etmeliyim', 'ac_emniyet'], ['emniyet kuralları', 'ac_emniyet'],
