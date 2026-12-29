@@ -21,6 +21,7 @@ import { kaydedilenler } from '../../services/sponsorKaydet';
 import { rolBelgeleri } from '../../services/imzaBelgeleri';
 import { DESTEK_EPOSTA } from '../../data/iletisim';
 import { destegeYaz } from '../../services/destegeYaz';
+import { sade } from '../../services/cevapAjani';
 import { kartMesaji } from '../../services/odemeKurallari';
 import Ikon from '../../theme/Ikon';
 import { renk } from '../../theme';
@@ -234,8 +235,8 @@ export default function BanaOzelScreen({ navigation, route }) {
           placeholderTextColor={renk.metinSolgun} accessibilityLabel="Menüde ara" />}
 
         {gruplar.filter((g) => !tekBolum || g.baslik === tekBolum).map((g) => {
-          const q = ara.trim().toLocaleLowerCase('tr-TR');
-          const satirlar = q ? g.satirlar.filter((r) => `${r.baslik} ${r.alt || ''}`.toLocaleLowerCase('tr-TR').includes(q)) : g.satirlar;
+          const q = sade(ara);   // "yardim" yazan da "Yardımcına sor"u bulur
+          const satirlar = q ? g.satirlar.filter((r) => sade(`${g.baslik} ${r.baslik} ${r.alt || ''}`).includes(q)) : g.satirlar;
           if (!satirlar.length) return null;
           return (
             <View key={g.baslik}>
