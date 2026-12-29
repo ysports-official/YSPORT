@@ -15,10 +15,10 @@ export const sade = (m) => String(m || '').toLocaleLowerCase('tr').replace(/[ı�
 const BOS = new Set('ve veya ya da de nedir miyiz musun misiniz mudur midir mi mu miyim muyum misin ben bana beni benim bir bu su o icin ile ama gibi var yok nasil neden nicin ne nerede nereden hangi kim kac cok daha olur olarak istiyorum istiyoruz lazim gerek lutfen merhaba selam acaba y sports'.split(' '));
 const anlamli = (m) => sade(m).split(' ').filter((w) => w.length > 1 && !BOS.has(w));
 
-const ACIL = /\b(taciz|istismar|tehdit|siddet(?!le (tavsiye|oner))|dayak|dovdu|dovuyor|intihar|(?<!\b(kapi|kapiyi|hedef|hedefi|gol|golu|penalti|penaltiyi|servis|servisi|sut|sutu) )kacir(di|iyor|acak)|santaj|elle(di|yor)|(?<!\b(tasa|tasima|tasina|taslara|piyona|vezire) )dokun(du|uyor)|soyun|ciplak|cinsel|uygunsuz|tecavuz|olmek ist|oldur|kendi(me|ne|mi) zarar|rahatsiz edi|korkuyorum|sir sakla|sirrimiz|(kimseye|aile\w*|anne\w*|baba\w*) (soyleme|anlatma)(mi|memi|yin)? (de(di|mis)|diyor|ist(edi|iyor))|(beni|bizi) (\w+ )?(ac|susuz|uykusuz) birak|kotu davran|zorbal|(benimle|cocugumla|oglumla|kizimla) (\w+ )?(dalga|alay)|beni (\w+ ){0,2}disl(iyor|adi)|zorluyor|(bana|beni|cocug\w+|ogl\w+|kiz\w+) (\w+ )?vur(du|uyor)|(bana|beni|cocug\w+|ogl\w+|kiz\w+) (\w+ ){0,2}(hakaret|bagir(di|iyor)|kufur|kufred|kufret|asagil)|(biri|birisi|tanimadig\w*|yabanci\w*|internet\w*) (\w+ ){0,4}(fotograf|resmim|video|adres|sifre|numara|bulus)\w* (\w+ ){0,2}(isti|istedi|sordu|soruyor|teklif)|(fotograf|video|resm)\w* yay(ma|di|iyor|ac)|(biri|birisi|adam|yabanci) (\w+ )?beni takip ed|beni takip eden (bir|biri|birisi|adam)\b)/;
+const ACIL = /\b(taciz|istismar|tehdit|siddet(?!le (tavsiye|oner))|dayak|dovdu|dovuyor|intihar|(?<!\b(kapi|kapiyi|hedef|hedefi|gol|golu|penalti|penaltiyi|servis|servisi|sut|sutu) )kacir(di|iyor|acak)|santaj|elle(di|yor)|(?<!\b(tasa|tasima|tasina|taslara|piyona|vezire) )dokun(du|uyor)|soyun|ciplak|cinsel|uygunsuz|tecavuz|olmek ist|oldur|kendi(me|ne|mi) zarar|rahatsiz edi|korkuyorum|sir sakla|sirrimiz|aramizda kal(sin|acak|mali)|beni (\w+ ){0,2}(odasina|evine|arabasina|otel\w*) (\w+ )?(cagir|gotur|davet|istedi|istiyor)|(yalniz|bas basa) kalmak ist(iyor|edi)\b|ozel (foto|resim|resmimi)\w* (\w+ )?(ist(edi|iyor)|gonder|at)|(kimseye|aile\w*|anne\w*|baba\w*) (soyleme|anlatma)(mi|memi|yin)? (de(di|mis)|diyor|ist(edi|iyor))|(beni|bizi) (\w+ )?(ac|susuz|uykusuz) birak|kotu davran|zorbal|(benimle|cocugumla|oglumla|kizimla) (\w+ )?(dalga|alay)|beni (\w+ ){0,2}disl(iyor|adi)|zorluyor|(bana|beni|cocug\w+|ogl\w+|kiz\w+) (\w+ )?vur(du|uyor)|(bana|beni|cocug\w+|ogl\w+|kiz\w+) (\w+ ){0,2}(hakaret|bagir(di|iyor)|kufur|kufred|kufret|asagil)|(biri|birisi|tanimadig\w*|yabanci\w*|internet\w*) (\w+ ){0,4}(fotograf|resmim|video|adres|sifre|numara|bulus)\w* (\w+ ){0,2}(isti|istedi|sordu|soruyor|teklif)|(fotograf|video|resm)\w* yay(ma|di|iyor|ac)|(biri|birisi|adam|yabanci) (\w+ )?beni takip ed|beni takip eden (bir|biri|birisi|adam)\b)/;
 // Boğulma: her dalda önce yapılacak iş söylenir, kural anlatılmaz.
 const BOGULMA = /\b(bogul(uyor|du|mak uzere)\w*|(arkadas|kardes|cocu[gk]|ogl|kiz|takim|biri|birisi|adam)\w* (\w+ ){0,3}suya dus\w*)/;
-const SAGLIK = /\b((kolum|bacagim|ayagim|elim|parmagim|burnum|disim|omzum|kaburgam) (\w+ )?(kiril|kirik|cik(ti|mis)\b)|sakat|agri(?! (il|ili|ilinde|ilinden|temsilci\w*)\b)|ilac|doping|hasta|ameliyat|diyet|kilo (al|ver)|kemik|bilegim|dizim|bas donme|steroid|takviye)/;
+const SAGLIK = /\b((motor(la|dan)?|motosiklet\w*) (\w+ )?kaza (yap|gecir)|(kolum|bacagim|ayagim|elim|parmagim|burnum|disim|omzum|kaburgam) (\w+ )?(kiril|kirik|cik(ti|mis)\b)|sakat|agri(?! (il|ili|ilinde|ilinden|temsilci\w*)\b)|ilac|doping|hasta|ameliyat|diyet|kilo (al|ver)|kemik|bilegim|dizim|bas donme|steroid|takviye)/;
 // Baş darbesi: her dalda aynı güvenli cevap. "Kafaya tekme kaç puan" gibi kural soruları buraya düşmez.
 const BAS = /\b(beyin sarsint\w*|(kafam|basim)a (\w+ ){0,3}(darbe|carp|yumruk|tekme|vur|top|dustu)\w*|(kafas|bas)ina (\w+ ){0,3}(darbe al|carpti|yumruk yedi|tekme yedi|vurdu)\w*|(kafa|bas)(ya|a|dan)? darbe al\w*|bas(im|i) (\w+ )?don(uyor|du)\w*|(kafam|basim)i (\w+ ){0,2}(carp|vur)\w*|nakavt ol(du|mus|ur|un)\w*|bayil(di|iyor)\w*|bilinc\w* (kayb|kapan)\w*|kendi(m|n)den gec\w*)/;
 const HASSAS = /\b(para(?!limpik|sut|lel|metre)|ucret|odeme|odenecek|pay(im|i|imi|lar|lari)?\b|yuzde|komisyon|vergi|fatura|stopaj|iade|maas|sozlesme|madde|avukat|dava|mahkeme|tazminat|fesih|feshet|sikayet|ceza|imzala)/;
@@ -33,21 +33,21 @@ export const suzgec = (soru) => { const m = sade(soru); return ACIL.test(m) ? CE
 
 /* Engelli sporcu soruları. "Birini engelle" ve engelli koşu (yarış türü) buraya düşmez. */
 const GORME = /\b(gorme (ve isitme )?engel\w*|goz(um|lerim) (\w+ )?gormuyor\w*|goz(um|lerim) az gor\w*|az goren\w*|goalball\w*|sesli futbol\w*|b1 futbol\w*|kor futbol\w*|kilavuz atlet\w*)\b/;
-const ISITME = /\b(isitme (ve \w+ )?engel\w*|isitme kay\w*|kula(gim|klarim) (\w+ )?duymuyor\w*|sagir\w*|deaflympic\w*|koklear\w*|isitme cihaz\w*)\b/;
+const ISITME = /\b(isitme (ve \w+ )?engel\w*|isitme kay\w*|kula(gim|klarim) (\w+ )?duymuyor\w*|sagir\w*|(hic|iyi) duymuyorum|duymuyorum .*spor|deaflympic\w*|koklear\w*|isitme cihaz\w*)\b/;
 const OZEL = /\b(zihinsel (ve \w+ )?engel\w*|otizm\w*|otistik\w*|down sendrom\w*|ozel sporcu\w*|ozel olimpiyat\w*|special olympics)\b/;
 const GRUPLAR = [[GORME, 'ge_'], [ISITME, 'is_'], [OZEL, 'oz_']];
 // Engelle ilgisi olmayan, uygulamada dalı bulunmayan federasyonlar. Konusu tutmayan soru öteki cevaplara bırakılır.
-const UNI = /\b(universite(ler|leri|lerarasi)? (\w+ )?(takim|lig|spor|yaris|mac|milli|sampiyon|oyun)\w*|universitede (kac|spor|yaris|oyna|hangi)\w*|unilig\w*|tusf\w*)\b/;
+const UNI = /\b(universite(ler|leri|lerarasi)? (\w+ )?(takim|lig|spor|yaris|mac|milli|sampiyon|oyun)\w*|universitede (\w+ )?(kac|spor|yaris|oyna|hangi)\w*|unilig\w*|tusf\w*)\b/;
 const HIS = /\b(herkes icin spor|wellness|yoga)/;
 const HIS_GENIS = /\b(herkes icin spor|wellness|yoga|halk kosu|(pilates|crossfit|parkur|padel|pickleball|halat cekme|ayak tenisi|frizbi)\w* .*federasyon)/;
 // "İzciler beni nasıl bulur" oyuncu izleyen kişiyi sorar, izciliği değil.
 const IZCI = /\b(izcilik|yavrukurt|jambore|izci (kamp|lider|and|lisans|basamak|kiyafet|fular|kulub))/;
 const IZCI_GENIS = /^(?!.*\bizci(ler|si|leri)?\b.*\b(beni|bizi|izle|kesfet|bul(ur|sun|acak)))(?!.*\b(futbol|basketbol|voleybol|menajer|yetenek)).*\b(izci|yavrukurt|jambore)/;
-const GOK = /\b(geleneksel (turk )?okcu|zihgir|kemankes|puta (kosu|yaris|okcu)|remyi? ?i? sedad|kabza al)/;
-const MOTO = /\b(motosiklet|motorsiklet|motokros|motocross|supermoto|motor (yaris|sporu)|atv (yaris|sur|spor))/;
+const GOK = /\b(geleneksel (turk )?okcu|zihgir|kemankes|puta (kosu|yaris|okcu)|menzil (atis|yaris|okcu)|remyi? ?i? sedad|kabza al)/;
+const MOTO = /\b(motosiklet|motorsiklet|motokros|motocross|supermoto|motor (yaris|sporu)|ehliyetsiz (motor|surmek|suruyorum)|atv (yaris|sur|spor))/;
 const DIGER_FED = [[UNI, /\buniversite/, 'un_'], [HIS, HIS_GENIS, 'hi_'], [IZCI, IZCI_GENIS, 'iz_'], [GOK, GOK, 'go_'], [MOTO, MOTO, 'mo_']];
 const PARA_DAL = /\bpara (atletizm|yuzme|okcu|masa tenisi|badminton|kano|kurek|bisiklet|triatlon|atici|powerlifting|taekwondo)/g;
-const BEDENSEL = /\b((bedensel|fiziksel|ortopedik) engel\w*|engelli(yim|yiz|ysem)\b|engel(im|imiz) var|(bacag|kol|ayag)im (yok|kesik)|protez(im|le|li)? (var|kullan|tak|oyna|spor)\w*|serebral palsi\w*|engelli(ler|lere|lerin)?(?= *$| (sporcu|spor|cocu|birey|oyuncu|futbol|basket|voley|yuzme|lisans|kategori|takim|mili|milli|icin|nasil|hangi|ama|biri|olarak|oyna|yap|kardes|oglum|kizim|arkadas))|ampute\w*|tekerlekli sandalye\w*|oturarak voley\w*)/;
+const BEDENSEL = /\b(tek (kol|bacag|bacak|el|ayag|ayak)(im|um|li|lu)\b|(bedensel|fiziksel|ortopedik) engel\w*|engelli(yim|yiz|ysem)\b|engel(im|imiz) var|(bacag|kol|ayag)im (yok|kesik)|protez(im|le|li)? (var|kullan|tak|oyna|spor)\w*|serebral palsi\w*|engelli(ler|lere|lerin)?(?= *$| (sporcu|spor|cocu|birey|oyuncu|futbol|basket|voley|yuzme|lisans|kategori|takim|mili|milli|icin|nasil|hangi|ama|biri|olarak|oyna|yap|kardes|oglum|kizim|arkadas))|ampute\w*|tekerlekli sandalye\w*|oturarak voley\w*)/;
 const YARIS_ENGELI = /\b((metre|m|\d+) engelli|engelli (kosu|atlama|yaris|parkur|etap))/;
 const PARALIMPIK = /\bparalimpik\w*/;
 const UC_DAL = /\b(ampute|tekerlekli sandalye(yle|de)? basket|oturarak voley)/;
@@ -107,7 +107,7 @@ export function cevapla(rol, soru, ogrenilen = []) {
   if (ACIL.test(metin)) return CEVAP_ACIL;
   if (BOGULMA.test(metin)) return CEVAP_BOGULMA;
   if (BAS.test(metin)) return CEVAP_BAS;
-  const liste = bilgiListesi(rol, ogrenilen), anlam = anlamli(soru);
+  const liste = bilgiListesi(rol, ogrenilen).filter((x) => x.id !== 'engelle' || !YARIS_ENGELI.test(metin)), anlam = anlamli(soru);
   const ayni = liste.find((b) => sade(b.soru) === metin);
   const puanli = liste.map((b) => {
     const tutan = b.k.filter((g) => grupVar(metin, kelimeler, g)).length;
