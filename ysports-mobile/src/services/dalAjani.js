@@ -10,10 +10,12 @@ import { dalHareketleri } from '../data/aiHareketler.js';
 import { proListe } from '../data/macAnalizi.js';
 import { sade, suzgec } from './cevapAjani.js';
 
-const KILO = /\b(kilo\w*|besin\w*|siklet\w*|zayifla\w*|besle\w*|enerji tuketim\w*|kalori\w*|protein\w*|kreatin\w*|diyet\w*|ne yemeli\w*|sakat\w*|sakarlik\w*|agrim|agriyor|yarala\w*|bayil\w*|nakavt ol(dum|mustum)|nakavt\w* .*(dinlen|don|antrenman)\w*)\b/;
+const KILO = /\b(kilo(?!met)\w*|besin\w*|siklet\w*|zayifla\w*|besle\w*|enerji tuketim\w*|kalori\w*|protein\w*|kreatin\w*|diyet\w*|ne yemeli\w*|sakat\w*|sakarlik\w*|agrim|agriyor|yarala\w*|bayil\w*|nakavt ol(dum|mustum)|nakavt\w* .*(dinlen|don|antrenman)\w*)\b/;
 const TAHMIN = /\b(yetene(gim|gin|kli)\w*|potansiyel\w*|sampiyonlu(k|g)\w*|(sampiyon|milli) (bir )?sporcu ol\w*|(sampiyon|milli|profesyonel|unlu|iyi (bir )?sporcu) ol(ur|abilir)\w* m(u|i)\w*|gelecegim|basarili olup\w*|(ilerle|gelis|yuksel)\w*bilir (mi|mu)\w*|ilerle\w* saglayacak mi\w*|bas(ara|arabil)ir mi\w*|kazan(ir|abilir) mi\w*|sansim|boyum|genetik\w*)\b/;
 // "Şut yüzdesi", "ceza puanı", "üç madde say" sporda sıradan sözdür; para sözü geçiyorsa yine yöneticiye gider.
 const SPOR_SOZU = /^(?!.*\b(para|ucret|odeme|pay|komisyon|vergi|fatura|maas|sozlesme|avukat|dava|tazminat|sikayet|fesih)).*\b(yuzde|ceza|madde)/;
+// "Gülle kaç kilo" aletin ağırlığını sorar; soruda sporcunun kendisi geçiyorsa yine sağlık sorusudur.
+const ALET_KILO = /^(?!.*\b(kilom\w*|kiloda\w*|kiloy\w*|olmali\w*|ver\w*|al\w*|zayifla\w*|agri\w*|sakat\w*|besle\w*|\w+(yim|yum)\b)).*\b(gulle|cirit|disk|cekic)\w* .*kac kilo\b/;
 const OLCU_DISI = /ağırlı|sıklet|kilo/i;   // kilo hiçbir yerde sorulmaz ve gösterilmez
 
 const FIZIKSEL = /\b(fiziksel|saha|genel|kondisyon|dayaniklilik|surat|cevik|esneklik|sicrama|yap(ay|abilir|mali)(i|iyi)m)/;
@@ -29,6 +31,7 @@ export const KONULAR = Object.freeze([
   ['pro', 'Profesyoneller neyi ölçer?', /\b(profesyonel\w*|pro(lar|lari)?|ust duzey\w*|(sporcular|\w+c[iu]l[ae]r)\w* .*(olc|takip|analiz|izlen|degerlendir)\w*|antrenorler\w*|elit\w*|buyuk kulup\w*)\b/],
   ['olcu', 'Hangi sonuçlarımı kaydetmeliyim?', /\b(kayde(t|d)\w*|kayit(lar)? (et|tut)\w*|kayitlar\w*|sonuc\w*|skor\w*|istatistik\w*|olc(um|umler|meli|erim|ebilir|ulur|uluyor)\w*|takip\w*|hangi veri\w*|veri\w*|not al\w*)\b/],
   ['fed', 'Federasyonu hangisi?', /\b(federasyon\w*|lisans\w*|resmi site\w*|web sitesi\w*|internet site\w*|nereye bagli\w*|basvur\w*)\b/],
+  ['rapor', 'Sağlık raporunu nasıl alırım?', /\b(saglik (rapor|belge|durum|beyan)\w*|doktor rapor\w*|rapor\w* .*(nasil|al|gerek|yenile|sure|gecerli|yil)\w*)\b/],
   ['calisma', 'Nasıl çalışmalıyım?', /\b(antrenman\w*|egzersiz\w*|calis(ma|mali|ayim|irim|maliyim)\w*|gelis(tir|ir|me)\w*|program\w*|idman\w*|nasil basla\w*|baslamak\w*|baslayabilir\w*)\b/],
 ]);
 
@@ -41,7 +44,11 @@ const belge = (s, konu, ne) => {
   return b ? { metin: `${s.name}: ${b[0]}`, kaynak: b[1], ...(b[2] && { tarih: b[2] }) } : { metin: yok(s, ne), bulunamadi: true };
 };
 
+// 1 Ocak 2027 kuralı: Spor Hizmetleri Genel Müdürlüğünün 22.12.2026 yazısı (tdsf.org.tr ve tbricfed.org.tr duyuruları).
+const RAPOR_EK = ' 1 Ocak 2027\'den itibaren sağlık raporu e-Devlet üzerinden alınır, elden verilen rapor kabul edilmez.';
+
 const CEVAP = {
+  rapor: (s) => ({ metin: `${s.name}: Başvuru e-Devlet'teki Sağlık İşlemleri sayfasından başlar, e-Nabız'da tamamlanır; 18 yaş altında bunu veli ya da vasi yapar. Spor dalının risk grubuna göre sağlık raporu (3 yıl geçerli) ya da sağlık durum belgesi (1 yıl geçerli) istenir; hangisinin gerektiğini il müdürlüğüne sor.${RAPOR_EK}`, kaynak: 'Sporcu Sağlık Raporları Yönetmeliği (Resmî Gazete, 11.08.2026)', tarih: '2026-12-29' }),
   yas: (s) => belge(s, 'yas', 'yaş gruplarını'),
   secme: (s) => belge(s, 'secme', 'milli takım seçme kuralını'),
   sira: (s) => belge(s, 'sira', 'sporcu sıralama kuralını'),
@@ -67,7 +74,8 @@ function baskaDal(s, metin) {
   if (COKLU.has(s.id)) return null;
   const ben = sade(s.name);
   const l = ADLAR.filter(({ ad }) => ` ${metin}`.includes(` ${ad}`));
-  if (!l.length || l[0].s.id === s.id || ben.includes(l[0].ad)) return null;   // en uzun ad kazanır: "serbest güreş", "güreş"ten önce
+  if (!l.length || l[0].s.id === s.id || ben.includes(l[0].ad) || (s.id === 54 && l[0].s.id === 24)) return null;   // 54'te "kızak" geleneksel kızaktır
+  //   // en uzun ad kazanır: "serbest güreş", "güreş"ten önce
   return l[0].s;
 }
 
@@ -80,8 +88,8 @@ export function dalCevapla(sporId, soru) {
   const ayni = [...ek, ...KONULAR].find(([, o]) => sade(o) === metin);
   if (ayni) return dalKonu(sporId, ayni[0]);
   const engel = suzgec(soru);
-  if (engel?.tur === 'acil') return engel;
-  if (KILO.test(metin) || engel?.tur === 'saglik') return { tur: 'saglik', metin: 'Sağlık, kilo ve beslenme konusunda cevap veremem. Doktoruna ve antrenörüne danış. Buraya sağlık bilgini yazma.' };
+  if (engel?.tur === 'acil' || engel?.bas) return engel;
+  if ((KILO.test(metin) && !(s.id === 31 && ALET_KILO.test(metin))) || engel?.tur === 'saglik') return { tur: 'saglik', metin: 'Sağlık, kilo ve beslenme konusunda cevap veremem. Doktoruna ve antrenörüne danış. Buraya sağlık bilgini yazma.' };
   if (engel && !SPOR_SOZU.test(metin)) return engel;
   if (TAHMIN.test(metin)) return { tur: 'tahmin', metin: 'Yetenek ya da gelecek tahmini yapmam; kimse bunu bir ölçümle bilemez. Sonuçlarını kaydedersen kendi gelişimini görürsün.' };
   const diger = baskaDal(s, metin);
@@ -106,14 +114,14 @@ export function dalCevapla(sporId, soru) {
 export const ornekSorular = (sporId) => [...KONULAR, ...(DAL_EK[sporId] || [])].map(([id, soru]) => ({ id, soru }));
 export function dalKonu(sporId, id) {
   const s = sporBul(sporId), e = (DAL_EK[s.id] || []).find(([k]) => k === id);
-  if (e) return { tur: 'cevap', id, soru: e[1], metin: `${s.name}: ${e[3]}`, kaynak: e[4], tarih: e[5] };
+  if (e) return { tur: 'cevap', id, soru: e[1], metin: `${s.name}: ${e[3]}${/_lisans$/.test(id) ? RAPOR_EK : ''}`, kaynak: e[4], tarih: e[5] };
   return { tur: 'cevap', id, soru: KONULAR.find(([k]) => k === id)[1], tarih: OKUNDU, ...CEVAP[id](s) };
 }
 
 /* ─── SINAV ─── Her dalın ajanı aynı sınava girer; [soru, beklenen konu ya da tür]. */
 export const DAL_SINAVI = Object.freeze([
   ['Hangi yaşta hangi kategoride yarışırım?', 'yas'], ['2012 doğumluyum hangi gruptayım', 'yas'], ['U15 kaç yaş', 'yas'], ['yildizlar kategorisi', 'yas'],
-  ['Milli takıma nasıl girerim?', 'secme'], ['Baraj var mı', 'secme'], ['TOHM için ne gerekiyor', 'secme'], ['sporcu eğitim merkezine nasıl girilir', 'secme'],
+  ['Milli takıma nasıl girerim?', 'secme'], ['Baraj var mı', 'secme'], ['TOHM için ne gerekiyor', 'secme'], ['sağlık raporu nasıl alınır', 'rapor'], ['sağlık raporum kaç yıl geçerli', 'rapor'], ['sporcu eğitim merkezine nasıl girilir', 'secme'],
   ['Türkiye sıralaması nasıl hesaplanıyor', 'sira'], ['klasman nedir', 'sira'], ['puanlar nasıl veriliyor', 'sira'],
   ['Federasyonun resmi testi var mı', 'test'], ['Bu dala özel test var mı', 'test'], ['yetenek testi yapılıyor mu', 'test'],
   ['telefonla ne ölçebilirim', 'kamera'], ['Hangi hareketleri çekmeliyim', 'kamera'], ['tekniğimi videodan görebilir miyim', 'kamera'],

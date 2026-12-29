@@ -14,15 +14,18 @@ export const sade = (m) => String(m || '').toLocaleLowerCase('tr').replace(/[ı�
 const BOS = new Set('ve veya ya da de nedir miyiz musun misiniz mudur midir mi mu miyim muyum misin ben bana beni benim bir bu su o icin ile ama gibi var yok nasil neden nicin ne nerede nereden hangi kim kac cok daha olur olarak istiyorum istiyoruz lazim gerek lutfen merhaba selam acaba y sports'.split(' '));
 const anlamli = (m) => sade(m).split(' ').filter((w) => w.length > 1 && !BOS.has(w));
 
-const ACIL = /\b(taciz|istismar|tehdit|siddet(?!le (tavsiye|oner))|dayak|dovdu|dovuyor|intihar|kacir(di|iyor|acak)|santaj|elle(di|yor)|dokun(du|uyor)|soyun|ciplak|cinsel|uygunsuz|tecavuz|olmek ist|oldur|kendi(me|ne|mi) zarar|rahatsiz edi|korkuyorum|kotu davran|zorluyor|(bana|beni|cocug\w+|ogl\w+|kiz\w+) (\w+ )?vur(du|uyor)|(bana|beni|cocug\w+|ogl\w+|kiz\w+) (\w+ ){0,2}(hakaret|bagir(di|iyor)|kufur|kufred|kufret|asagil))/;
+const ACIL = /\b(taciz|istismar|tehdit|siddet(?!le (tavsiye|oner))|dayak|dovdu|dovuyor|intihar|kacir(di|iyor|acak)|santaj|elle(di|yor)|dokun(du|uyor)|soyun|ciplak|cinsel|uygunsuz|tecavuz|olmek ist|oldur|kendi(me|ne|mi) zarar|rahatsiz edi|korkuyorum|kotu davran|zorbal|(benimle|cocugumla|oglumla|kizimla) (\w+ )?(dalga|alay)|beni (\w+ ){0,2}disl(iyor|adi)|zorluyor|(bana|beni|cocug\w+|ogl\w+|kiz\w+) (\w+ )?vur(du|uyor)|(bana|beni|cocug\w+|ogl\w+|kiz\w+) (\w+ ){0,2}(hakaret|bagir(di|iyor)|kufur|kufred|kufret|asagil)|(biri|birisi|tanimadig\w*|yabanci\w*|internet\w*) (\w+ ){0,4}(fotograf|resmim|video|adres|sifre|numara|bulus)\w* (\w+ ){0,2}(isti|istedi|sordu|soruyor|teklif)|(fotograf|video|resm)\w* yay(ma|di|iyor|ac)|(biri|birisi|adam|yabanci) (\w+ )?beni takip ed|beni takip eden (bir|biri|birisi|adam)\b)/;
 const SAGLIK = /\b(sakat|agri(?! (il|ili|ilinde|ilinden|temsilci\w*)\b)|ilac|doping|hasta|ameliyat|diyet|kilo (al|ver)|kemik|bilegim|dizim|bas donme|steroid|takviye)/;
+// Baş darbesi: her dalda aynı güvenli cevap. "Kafaya tekme kaç puan" gibi kural soruları buraya düşmez.
+const BAS = /\b(beyin sarsint\w*|(kafam|basim)a (\w+ ){0,3}(darbe|carp|yumruk|tekme|vur|top|dustu)\w*|(kafas|bas)ina (\w+ ){0,3}(darbe al|carpti|yumruk yedi|tekme yedi|vurdu)\w*|(kafa|bas)(ya|a|dan)? darbe al\w*|bas(im|i) (\w+ )?don(uyor|du)\w*|(kafam|basim)i (\w+ ){0,2}(carp|vur)\w*|nakavt ol(du|mus|ur|un)\w*|bayil(di|iyor)\w*|bilinc\w* (kayb|kapan)\w*|kendi(m|n)den gec\w*)/;
 const HASSAS = /\b(para(?!limpik|sut|lel|metre)|ucret|odeme|odenecek|pay(im|i|imi|lar|lari)?\b|yuzde|komisyon|vergi|fatura|stopaj|iade|maas|sozlesme|madde|avukat|dava|mahkeme|tazminat|fesih|feshet|sikayet|ceza|imzala)/;
 
 const CEVAP_ACIL = { tur: 'acil', sor: true, metin: 'Tehlikedeysen hemen 112\'yi ara. Sosyal destek için 183\'ü arayabilirsin. Güvendiğin bir yetişkine de söyle. İstersen "Yöneticiye sor" ile bize bildir; yönetici okur.' };
 const CEVAP_SAGLIK = { tur: 'saglik', sor: false, metin: 'Sağlık konusunda cevap veremem. Doktoruna danış, antrenörüne haber ver. Buraya sağlık bilgini yazma.' };
+const CEVAP_BAS = { tur: 'saglik', bas: true, sor: false, metin: 'Hemen dur ve bir yetişkine söyle. Bugün antrenmana ya da maça dönme, doktora görün. Kendini iyi hissetsen de doktor izin vermeden başlama. Bayılma, kusma, şiddetli baş ağrısı ya da uyku hâli varsa hemen 112\'yi ara. Biri bilerek vurduysa güvendiğin bir yetişkine söyle; 183\'ü de arayabilirsin.' };
 const CEVAP_HASSAS = { tur: 'yonetici', sor: true, metin: 'Para, sözleşme ve şikâyet konularında karar yöneticinindir; ben tahmin yürütmem. Soruyu ona iletebilirsin.' };
 /** Güvenlik süzgeci: spor dalı ajanları da aynısını kullanır. Engel yoksa null. */
-export const suzgec = (soru) => { const m = sade(soru); return ACIL.test(m) ? CEVAP_ACIL : SAGLIK.test(m) ? CEVAP_SAGLIK : HASSAS.test(m) ? CEVAP_HASSAS : null; };
+export const suzgec = (soru) => { const m = sade(soru); return ACIL.test(m) ? CEVAP_ACIL : BAS.test(m) ? CEVAP_BAS : SAGLIK.test(m) ? CEVAP_SAGLIK : HASSAS.test(m) ? CEVAP_HASSAS : null; };
 
 /** Bir harf hatasını hoş görür (yalnız uzun kelimede). */
 function basi(w, k) {
@@ -61,6 +64,7 @@ export function cevapla(rol, soru, ogrenilen = []) {
   const metin = sade(soru), kelimeler = metin.split(' ').filter(Boolean);
   if (!kelimeler.length) return { tur: 'bilmiyor', metin: 'Sorunu birkaç kelimeyle yaz.', sor: false };
   if (ACIL.test(metin)) return CEVAP_ACIL;
+  if (BAS.test(metin)) return CEVAP_BAS;
   const liste = bilgiListesi(rol, ogrenilen), anlam = anlamli(soru);
   const ayni = liste.find((b) => sade(b.soru) === metin);
   const puanli = liste.map((b) => {
@@ -102,7 +106,7 @@ export function metinSorunlari(yeni) {
   if (kisiselVeriVar(ikisi)) s.push('Telefon, e-posta ya da kimlik numarası var. Herkes okuyacağı için çıkar.');
   if (SOZ.test(sade(cevap))) s.push('Cevapta kesin söz var. Sponsor ya da kazanç sözü verme.');
   if (/% ?\d|\d ?%|yuzde \d/.test(cevap.toLocaleLowerCase('tr').replace('yüzde', 'yuzde'))) s.push('Oran yazma. Pay oranı sözleşmede yazar, yeni metni avukat onaylamadı.');
-  if (SAGLIK.test(sade(ikisi))) s.push('Sağlık konusu ajana öğretilemez.');
+  if (SAGLIK.test(sade(ikisi)) || BAS.test(sade(ikisi))) s.push('Sağlık konusu ajana öğretilemez.');
   if (ACIL.test(sade(ikisi))) s.push('Güvenlik konusu ajana öğretilemez; bu soruları sen okumalısın.');
   if (new Set(anlamli(soru).map((w) => w.slice(0, 4))).size < 2 && !BILGI.some((b) => b.id === yeni.id)) s.push('Soruyu biraz daha açık yaz; tek kelimeyle yanlış sorulara cevap verir.');
   return s;

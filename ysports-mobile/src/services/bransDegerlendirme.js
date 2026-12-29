@@ -50,7 +50,7 @@ export const AILE_PROFILI = Object.freeze({
     katman: { brans: 0.5, standart: 0.3, video: 0.2 },
     test: { el_kavrama: 0.25, gidis_gelis_kosu_10x5: 0.25, sinav_60sn: 0.2, karin_mekik_30sn: 0.15, dikey_sicrama: 0.15 },
     video: { eklem_hizi: 0.35, yon_degistirme: 0.3, aktif_kare_orani: 0.2, tekrar_sayisi: 0.15 },
-    neden: 'Galibiyet sikletle birlikte okunur; hız ve çeviklik belirleyici.',
+    neden: 'Hız ve çeviklik belirleyici.',
   },
   takim: {
     katman: { brans: 0.3, standart: 0.4, video: 0.3 },

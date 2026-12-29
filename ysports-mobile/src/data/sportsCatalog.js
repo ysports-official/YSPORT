@@ -7,7 +7,7 @@ export const AILE_ACIKLAMA = {
   "olculen": "Mesafe/ağırlık, YÜKSEK olan iyi. Objektif, tek ölçümle kaydedilir.",
   "hakem": "Hakem puanı. Zorluk (D) ve uygulama (E) AYRI kaydedilmeli — toplanmış puan gelişimi gizler.",
   "isabet": "Hedef skoru. Objektif ama ekipman ve mesafe standardı şart.",
-  "musabaka": "Dövüş müsabakası. Sonuç + SIKLET birlikte kaydedilmezse anlamsız.",
+  "musabaka": "Dövüş müsabakası. Her sonucu turnuvasıyla birlikte kaydet.",
   "takim": "Takım maçı. Bireysel istatistik takım gücünden ayrıştırılamaz — en zayıf karşılaştırma tabanı.",
   "raket": "Raket sporu. Bireysel sonuç net, sıralama puanı resmî.",
   "reyting": "Reyting sistemi. Zaten kendi içinde normalize, dönüştürme gerekmez.",
@@ -518,13 +518,6 @@ export const SPORTS_CATALOG = [
         "yon": "bilgi"
       },
       {
-        "key": "siklet_kg",
-        "label": "Sıklet",
-        "birim": "kg",
-        "yon": "bilgi",
-        "uyari": "18 yaş altında kilo takibi yalnız antrenör/sağlık personeli ve veli bilgisiyle yapılır; kilo verme hedefi konmaz."
-      },
-      {
         "key": "musabaka_sayisi",
         "label": "Müsabaka sayısı",
         "birim": "adet",
@@ -584,13 +577,6 @@ export const SPORTS_CATALOG = [
         "label": "Mağlubiyet",
         "birim": "adet",
         "yon": "bilgi"
-      },
-      {
-        "key": "siklet_kg",
-        "label": "Sıklet",
-        "birim": "kg",
-        "yon": "bilgi",
-        "uyari": "18 yaş altında kilo takibi yalnız antrenör/sağlık personeli ve veli bilgisiyle yapılır; kilo verme hedefi konmaz."
       },
       {
         "key": "musabaka_sayisi",
@@ -792,18 +778,10 @@ export const SPORTS_CATALOG = [
         "birim": "kg",
         "yon": "yuksek",
         "kaynak": "federasyon"
-      },
-      {
-        "key": "vucut_agirligi_kg",
-        "label": "Vücut ağırlığı",
-        "birim": "kg",
-        "yon": "bilgi",
-        "kaynak": "federasyon",
-        "uyari": "18 yaş altında kilo takibi yalnız antrenör/sağlık personeli ve veli bilgisiyle yapılır; kilo verme hedefi konmaz."
       }
     ],
     "puanSistemi": "Sinclair katsayısı",
-    "puanNotu": "Farklı sıkletleri karşılaştırmak için kullanılır. Güncel katsayılar doğrulanmadığı için uygulama HESAPLAMAZ; puanı resmî belgeden gir.",
+    "puanNotu": "Güncel katsayılar doğrulanmadığı için uygulama HESAPLAMAZ; puanı resmî belgeden gir.",
     "uyari": null,
     "aileAciklama": null,
     "standartTest": "tam",
@@ -1041,13 +1019,6 @@ export const SPORTS_CATALOG = [
         "yon": "bilgi"
       },
       {
-        "key": "siklet_kg",
-        "label": "Sıklet",
-        "birim": "kg",
-        "yon": "bilgi",
-        "uyari": "18 yaş altında kilo takibi yalnız antrenör/sağlık personeli ve veli bilgisiyle yapılır; kilo verme hedefi konmaz."
-      },
-      {
         "key": "musabaka_sayisi",
         "label": "Müsabaka sayısı",
         "birim": "adet",
@@ -1102,13 +1073,6 @@ export const SPORTS_CATALOG = [
         "yon": "bilgi"
       },
       {
-        "key": "siklet_kg",
-        "label": "Sıklet",
-        "birim": "kg",
-        "yon": "bilgi",
-        "uyari": "18 yaş altında kilo takibi yalnız antrenör/sağlık personeli ve veli bilgisiyle yapılır; kilo verme hedefi konmaz."
-      },
-      {
         "key": "musabaka_sayisi",
         "label": "Müsabaka sayısı",
         "birim": "adet",
@@ -1161,13 +1125,6 @@ export const SPORTS_CATALOG = [
         "label": "Mağlubiyet",
         "birim": "adet",
         "yon": "bilgi"
-      },
-      {
-        "key": "siklet_kg",
-        "label": "Sıklet",
-        "birim": "kg",
-        "yon": "bilgi",
-        "uyari": "18 yaş altında kilo takibi yalnız antrenör/sağlık personeli ve veli bilgisiyle yapılır; kilo verme hedefi konmaz."
       },
       {
         "key": "musabaka_sayisi",
@@ -1795,14 +1752,6 @@ export const SPORTS_CATALOG = [
         "birim": "watt/kg",
         "yon": "yuksek",
         "kaynak": "federasyon"
-      },
-      {
-        "key": "vucut_agirligi_kg",
-        "label": "Vücut ağırlığı",
-        "birim": "kg",
-        "yon": "bilgi",
-        "kaynak": "federasyon",
-        "uyari": "18 yaş altında kilo takibi yalnız antrenör/sağlık personeli ve veli bilgisiyle yapılır; kilo verme hedefi konmaz."
       }
     ],
     "puanSistemi": null,
@@ -2144,10 +2093,10 @@ export const SPORTS_CATALOG = [
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
-      "ad": "Türkiye Gelişmekte Olan Spor Branşları Federasyonu",
-      "web": "gosbf.org.tr",
+      "ad": "Türkiye Ragbi Federasyonu",
+      "web": "trf.gov.tr",
       "webDogrulandi": true,
-      "not": "Kriketin Türkiye'de ayrı federasyonu yok"
+      "not": "Kriket yarışmalarını Ragbi Federasyonu yürütüyor"
     }
   },
   {
@@ -2187,7 +2136,7 @@ export const SPORTS_CATALOG = [
       "ad": "Türkiye Gelişmekte Olan Spor Branşları Federasyonu",
       "web": "gosbf.org.tr",
       "webDogrulandi": true,
-      "not": "Frizbinin Türkiye'de ayrı federasyonu yok"
+      "not": "Frizbinin bu federasyona bağlı olduğunu doğrulayamadım"
     }
   },
   {
@@ -2267,7 +2216,7 @@ export const SPORTS_CATALOG = [
     "testler": [],
     "federasyon": {
       "ad": "Türkiye Ragbi Federasyonu",
-      "web": "ragbi.gov.tr",
+      "web": "trf.gov.tr",
       "webDogrulandi": true,
       "not": null
     }
@@ -2456,13 +2405,6 @@ export const SPORTS_CATALOG = [
         "yon": "bilgi"
       },
       {
-        "key": "siklet_kg",
-        "label": "Sıklet",
-        "birim": "kg",
-        "yon": "bilgi",
-        "uyari": "18 yaş altında kilo takibi yalnız antrenör/sağlık personeli ve veli bilgisiyle yapılır; kilo verme hedefi konmaz."
-      },
-      {
         "key": "musabaka_sayisi",
         "label": "Müsabaka sayısı",
         "birim": "adet",
@@ -2522,13 +2464,6 @@ export const SPORTS_CATALOG = [
         "label": "Mağlubiyet",
         "birim": "adet",
         "yon": "bilgi"
-      },
-      {
-        "key": "siklet_kg",
-        "label": "Sıklet",
-        "birim": "kg",
-        "yon": "bilgi",
-        "uyari": "18 yaş altında kilo takibi yalnız antrenör/sağlık personeli ve veli bilgisiyle yapılır; kilo verme hedefi konmaz."
       },
       {
         "key": "musabaka_sayisi",
@@ -2592,13 +2527,6 @@ export const SPORTS_CATALOG = [
         "yon": "bilgi"
       },
       {
-        "key": "siklet_kg",
-        "label": "Sıklet",
-        "birim": "kg",
-        "yon": "bilgi",
-        "uyari": "18 yaş altında kilo takibi yalnız antrenör/sağlık personeli ve veli bilgisiyle yapılır; kilo verme hedefi konmaz."
-      },
-      {
         "key": "musabaka_sayisi",
         "label": "Müsabaka sayısı",
         "birim": "adet",
@@ -2658,13 +2586,6 @@ export const SPORTS_CATALOG = [
         "label": "Mağlubiyet",
         "birim": "adet",
         "yon": "bilgi"
-      },
-      {
-        "key": "siklet_kg",
-        "label": "Sıklet",
-        "birim": "kg",
-        "yon": "bilgi",
-        "uyari": "18 yaş altında kilo takibi yalnız antrenör/sağlık personeli ve veli bilgisiyle yapılır; kilo verme hedefi konmaz."
       },
       {
         "key": "musabaka_sayisi",
@@ -3114,7 +3035,7 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": null,
     "puanNotu": null,
-    "uyari": "Köy oyunları (yağlı güreş, cirit) yerel kurallı. Federasyon kaydı varsa geçerli sayılır.",
+    "uyari": "Köy oyunları (halat çekme, mangala, mas güreşi) yerel kurallı olabilir. Federasyon kaydı varsa geçerli sayılır.",
     "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],
@@ -3196,7 +3117,7 @@ export const SPORTS_CATALOG = [
       "ad": "Türkiye Gelişmekte Olan Spor Branşları Federasyonu",
       "web": "gosbf.org.tr",
       "webDogrulandi": true,
-      "not": "Gösteri sporlarının federasyon karşılığı belirsiz"
+      "not": "Gösteri sporlarının bu federasyona bağlı olduğunu doğrulayamadım"
     }
   },
   {
@@ -3249,7 +3170,7 @@ export const SPORTS_CATALOG = [
     "testler": [],
     "federasyon": {
       "ad": "Türkiye Espor Federasyonu",
-      "web": "tesfed.gov.tr",
+      "web": "tesfed.org.tr",
       "webDogrulandi": true,
       "not": null
     }
@@ -3530,18 +3451,10 @@ export const SPORTS_CATALOG = [
         "birim": "metin",
         "yon": "bilgi",
         "kaynak": "federasyon"
-      },
-      {
-        "key": "vucut_agirligi_kg",
-        "label": "Vücut ağırlığı",
-        "birim": "kg",
-        "yon": "bilgi",
-        "kaynak": "federasyon",
-        "uyari": "18 yaş altında kilo takibi yalnız antrenör/sağlık personeli ve veli bilgisiyle yapılır; kilo verme hedefi konmaz."
       }
     ],
     "puanSistemi": "IPF GL puanı",
-    "puanNotu": "Ağırlık normalizasyonu. Güncel katsayılar doğrulanmadığı için uygulama HESAPLAMAZ; puanı resmî belgeden gir.",
+    "puanNotu": "Güncel katsayılar doğrulanmadığı için uygulama HESAPLAMAZ; puanı resmî belgeden gir.",
     "uyari": null,
     "aileAciklama": null,
     "standartTest": "tam",
@@ -3587,10 +3500,10 @@ export const SPORTS_CATALOG = [
     "standartTest": "tam",
     "testler": [],
     "federasyon": {
-      "ad": "Türkiye Gelişmekte Olan Spor Branşları Federasyonu",
-      "web": "gosbf.org.tr",
+      "ad": "Türkiye Cimnastik Federasyonu",
+      "web": "tcf.gov.tr",
       "webDogrulandi": true,
-      "not": "Parkurun federasyon karşılığı belirsiz"
+      "not": null
     }
   },
   {
@@ -3848,7 +3761,7 @@ export const SPORTS_CATALOG = [
     "id": 70,
     "icon": "🥊",
     "name": "Muay Thai",
-    "cat": "Bireysel",
+    "cat": "Dövüş",
     "aile": "musabaka",
     "guven": "orta",
     "alanlar": [
@@ -3863,13 +3776,6 @@ export const SPORTS_CATALOG = [
         "label": "Mağlubiyet",
         "birim": "adet",
         "yon": "bilgi"
-      },
-      {
-        "key": "siklet_kg",
-        "label": "Sıklet",
-        "birim": "kg",
-        "yon": "bilgi",
-        "uyari": "18 yaş altında kilo takibi yalnız antrenör/sağlık personeli ve veli bilgisiyle yapılır; kilo verme hedefi konmaz."
       },
       {
         "key": "musabaka_sayisi",
@@ -3984,7 +3890,7 @@ export const SPORTS_CATALOG = [
     "id": 73,
     "icon": "🐉",
     "name": "Wushu KungFu",
-    "cat": "Bireysel",
+    "cat": "Dövüş",
     "aile": "hakem",
     "guven": "orta",
     "alanlar": [
@@ -4024,7 +3930,7 @@ export const SPORTS_CATALOG = [
     "id": 74,
     "icon": "🤼",
     "name": "Geleneksel Güreşler",
-    "cat": "Bireysel",
+    "cat": "Dövüş",
     "aile": "musabaka",
     "guven": "orta",
     "alanlar": [
@@ -4041,16 +3947,17 @@ export const SPORTS_CATALOG = [
         "yon": "bilgi"
       },
       {
-        "key": "kategori",
-        "label": "Kategori (sıklet/boy)",
-        "birim": "metin",
-        "yon": "bilgi"
-      },
-      {
         "key": "musabaka_sayisi",
         "label": "Müsabaka sayısı",
         "birim": "adet",
         "yon": "yuksek"
+      },
+      {
+        "key": "kategori",
+        "label": "Kategori (boy)",
+        "birim": "metin",
+        "yon": "bilgi",
+        "kaynak": "federasyon"
       }
     ],
     "puanSistemi": null,

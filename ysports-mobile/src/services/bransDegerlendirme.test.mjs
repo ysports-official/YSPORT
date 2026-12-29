@@ -140,7 +140,7 @@ test('mekik adları ayrık: karın mekiği ≠ gidiş-geliş koşusu', () => {
   assert.ok(!Object.values(lbl).some((l) => /mekik koşusu/i.test(l)));
 });
 
-test('§4 branş alanları: halter/powerlifting ayrık kaldırışlar, katsayı alanı yok, kilo uyarısı', () => {
+test('§4 branş alanları: halter/powerlifting ayrık kaldırışlar, katsayı alanı yok, kilo sorulmaz', () => {
   const by = (ad) => SPORTS_CATALOG.find((x) => x.name === ad);
   const k = (ad) => by(ad).alanlar.map((a) => a.key);
   for (const x of ['koparma_kg', 'silkme_kg', 'toplam_kg']) assert.ok(k('Halter').includes(x), x);
@@ -148,7 +148,7 @@ test('§4 branş alanları: halter/powerlifting ayrık kaldırışlar, katsayı 
   const hepsi = SPORTS_CATALOG.flatMap((s) => s.alanlar.map((a) => a.key));
   assert.ok(!hepsi.some((x) => /sinclair|wilks|gl_puan|ipf/i.test(x)), 'katsayı alanı kodlanmamalı');
   for (const s of SPORTS_CATALOG) for (const a of s.alanlar) {
-    if (['siklet_kg', 'vucut_agirligi_kg'].includes(a.key)) assert.match(a.uyari || '', /18 yaş/, `${s.name} ${a.key}`);
+    assert.ok(!/s[ıi]klet|vucut|vücut ağırlığı|kilo(?!met)/i.test(`${a.key} ${a.label}`), `${s.name}: kilo sorulmamalı (${a.key})`);
     if (a.kaynak === 'oneri') assert.equal(a.yon, 'bilgi', `${s.name} ${a.key}: öneri puana girmemeli`);
   }
 });

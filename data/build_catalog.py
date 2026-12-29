@@ -69,10 +69,9 @@ FAMILIES = {
         "guven": "yuksek",
     },
     "musabaka": {
-        "aciklama": "Dövüş müsabakası. Sonuç + SIKLET birlikte kaydedilmezse anlamsız.",
+        "aciklama": "Dövüş müsabakası. Her sonucu turnuvasıyla birlikte kaydet.",
         "birincil": [("galibiyet", "Galibiyet", "adet", "yuksek"),
                      ("maglubiyet", "Mağlubiyet", "adet", "bilgi"),
-                     ("siklet_kg", "Sıklet", "kg", "bilgi"),
                      ("musabaka_sayisi", "Müsabaka sayısı", "adet", "yuksek")],
         "guven": "orta",
     },
@@ -151,10 +150,9 @@ STANDART_TEST_SECILI = {
 
 # Aileden gelen alanı dala göre çıkar/değiştir (araştırma: eskrimde ağırlık sınıfı yok;
 # geleneksel güreşte yağlı güreş "boy" kategorisiyle yapılır).
-ALAN_CIKAR = {18: {"siklet_kg"}, 76: {"d_puani", "e_puani"}, 9: {"sonuc"}, 62: {"sonuc"}}
+ALAN_CIKAR = {76: {"d_puani", "e_puani"}, 9: {"sonuc"}, 62: {"sonuc"}}
 ALAN_DEGISTIR = {76: {"toplam": ("toplam", "Toplam segment puanı", "puan", "yuksek")},
-                 69: {"sonuc": ("toplam_puan", "Toplam puan (federasyon)", "puan", "yuksek")},
-                 74: {"siklet_kg": ("kategori", "Kategori (sıklet/boy)", "metin", "bilgi")}}
+                 69: {"sonuc": ("toplam_puan", "Toplam puan (federasyon)", "puan", "yuksek")}}
 
 
 # Dala özel EK alanlar (21 Ara 2026, PLAN_KOD.md §4). Kaynak: YSPORTS_ARASTIRMA/
@@ -165,9 +163,9 @@ ALAN_DEGISTIR = {76: {"toplam": ("toplam", "Toplam segment puanı", "puan", "yuk
 _M = "metin"
 _DERECE = ("derece_sira", "Turnuva/şampiyona derecesi", "sıra", "dusuk")
 _DISIPLIN = ("disiplin", "Disiplin", _M, "bilgi")
-_VA = ("vucut_agirligi_kg", "Vücut ağırlığı", "kg", "bilgi")
 _ONERI = "oneri"
 EK_ALANLAR = {
+    74: [("kategori", "Kategori (boy)", _M, "bilgi")],   # yağlı güreş boyla yapılır
     # --- zaman
     7:  [("kulvar", "Kulvar (25 m / 50 m)", _M, "bilgi"), ("stil", "Stil", _M, "bilgi"),
          ("elektronik_skorbord", "Elektronik skorbord (evet/hayır)", _M, "bilgi"),
@@ -180,7 +178,7 @@ EK_ALANLAR = {
     27: [("tekne_sinifi", "Tekne sınıfı (1x, 2-, 4x…)", _M, "bilgi"),
          ("ergo_2000m_sn", "Ergometre 2000 m", "saniye", "dusuk"),
          ("ort_watt", "Ergometre ortalama güç", "watt", "yuksek"),
-         ("watt_kg", "Güç/ağırlık", "watt/kg", "yuksek"), _VA],
+         ("watt_kg", "Güç/ağırlık", "watt/kg", "yuksek")],
     31: [("brans", "Branş (100 m, uzun atlama…)", _M, "bilgi"),
          ("ruzgar_ms", "Rüzgâr", "m/sn", "bilgi"),
          ("alet_agirligi", "Alet ağırlığı (atmalarda)", "kg", "bilgi"),
@@ -191,10 +189,10 @@ EK_ALANLAR = {
     38: [("atis_isabeti", "Atış isabeti", "%", "yuksek"), ("ceza_turu", "Ceza turu", "adet", "dusuk")],
     # --- olculen
     9:  [("koparma_kg", "Koparma", "kg", "yuksek"), ("silkme_kg", "Silkme", "kg", "yuksek"),
-         ("toplam_kg", "Toplam", "kg", "yuksek"), _VA],
+         ("toplam_kg", "Toplam", "kg", "yuksek")],
     62: [("squat_kg", "Squat", "kg", "yuksek"), ("bench_kg", "Bench press", "kg", "yuksek"),
          ("deadlift_kg", "Deadlift", "kg", "yuksek"), ("toplam_kg", "Toplam", "kg", "yuksek"),
-         ("ekipman", "Classic / Equipped", _M, "bilgi"), _VA],
+         ("ekipman", "Classic / Equipped", _M, "bilgi")],
     69: [("eskrim_galibiyet", "Eskrim galibiyeti", "adet", "yuksek"),
          ("yuzme_sn", "Yüzme süresi", "saniye", "dusuk"), ("engel_sn", "Engel süresi", "saniye", "dusuk"),
          ("laser_run_sira", "Laser-Run bitiş sırası", "sıra", "dusuk"),
@@ -289,11 +287,6 @@ AILE_ACIKLAMA_DAL = {
         "toplanmış puan gelişimi gizler.",
 }
 
-# Kilo bilgisi taşıyan alanlar: çocuk/genç uyarısı (PLAN_KOD.md §6)
-KILO_ALANLARI = {"siklet_kg", "vucut_agirligi_kg"}
-KILO_UYARI = ("18 yaş altında kilo takibi yalnız antrenör/sağlık personeli ve veli bilgisiyle "
-              "yapılır; kilo verme hedefi konmaz.")
-
 # Resmî puan sistemleri — farklı dalları KARŞILAŞTIRILABİLİR kılan tek şey bunlar
 SCORING = {
     31: ("World Athletics Scoring Tables", "1000 puan ≈ güçlü ulusal seviye. Koşu: P=a(B-T)^c, atma/atlama: P=a(M-b)^c",
@@ -307,8 +300,8 @@ SCORING = {
          "https://www.worldaquatics.com/swimming/points"),
     48: ("World Aquatics Points", "Açık suda standart mesafe/koşul yok; puan yalnızca havuz dereceleri için geçerli",
          "https://www.worldaquatics.com/swimming/points"),
-    9:  ("Sinclair katsayısı", "Farklı sıkletleri karşılaştırmak için kullanılır. Güncel katsayılar doğrulanmadığı için uygulama HESAPLAMAZ; puanı resmî belgeden gir.", None),
-    62: ("IPF GL puanı", "Ağırlık normalizasyonu. Güncel katsayılar doğrulanmadığı için uygulama HESAPLAMAZ; puanı resmî belgeden gir.", None),
+    9:  ("Sinclair katsayısı", "Güncel katsayılar doğrulanmadığı için uygulama HESAPLAMAZ; puanı resmî belgeden gir.", None),
+    62: ("IPF GL puanı", "Güncel katsayılar doğrulanmadığı için uygulama HESAPLAMAZ; puanı resmî belgeden gir.", None),
     58: ("FIDE Elo", "Zaten normalize reyting; başka bir puana çevirme", None),
     4:  ("ITF/ATP/WTA sıralama puanı", "Yaş kategorisine göre ayrı tablo", None),
     12: ("BWF sıralama puanı", None, None),
@@ -403,16 +396,18 @@ ORTAK_KATMANLAR = [
 ]
 
 # Hiçbir dalda ÜRETİLMEYECEK alanlar — kod bunları katalogda görürse hata verir
-YASAK_ALANLAR = {"kosu_hizi_kmh", "yumruk_hizi_ms", "mesafe_m_video", "vurus_kuvveti_n", "yetenek_tahmini"}
+# Kilo sorulmaz (kullanıcı kararı, 29 Ara 2026)
+YASAK_ALANLAR = {"siklet_kg", "vucut_agirligi_kg", "kosu_hizi_kmh", "yumruk_hizi_ms", "mesafe_m_video", "vurus_kuvveti_n", "yetenek_tahmini"}
 
 
 def read_sports():
     """SportsScreen.js'ten 64 dalı oku — tek doğruluk kaynağı orası."""
     src = SPORTS_JS.read_text(encoding="utf-8")
     rows = re.findall(
-        r"\{\s*id:\s*(\d+),\s*icon:\s*'([^']*)',\s*name:\s*'([^']+)',\s*cat:\s*'([^']+)'",
+        r"\{\s*id:\s*(\d+),\s*(?:icon:\s*'([^']*)',\s*)?name:\s*'([^']+)',\s*cat:\s*'([^']+)'",
         src)
-    return [{"id": int(i), "icon": ic, "name": n, "cat": c} for i, ic, n, c in rows]
+    eski = {d["id"]: d["icon"] for d in json.loads(OUT.read_text(encoding="utf-8"))["dallar"]} if OUT.exists() else {}
+    return [{"id": int(i), "icon": ic or eski.get(int(i), ""), "name": n, "cat": c} for i, ic, n, c in rows]
 
 
 def alanlar_of(sid, birincil):
@@ -426,9 +421,6 @@ def alanlar_of(sid, birincil):
         k, l, b, y = e[:4]
         a = {"key": k, "label": l, "birim": b, "yon": y, "kaynak": e[4] if len(e) > 4 else "federasyon"}
         out.append(a)
-    for a in out:
-        if a["key"] in KILO_ALANLARI:
-            a["uyari"] = KILO_UYARI
     return out
 
 
