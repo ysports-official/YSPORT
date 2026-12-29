@@ -4,7 +4,7 @@
  */
 import { sade } from './cevapAjani.js';
 
-const BOS = new Set('ve veya ya da de ki mi mu ile icin gibi ama bir bu su o ben bana beni benim sen sana biz bize siz ne neler nedir neydi kim kimdir kimdi kimler nasil nasildir neden nicin niye nerede nereden nereye hangi hangisi hangileri kac kaci var yok olur olarak olan oldu olmus eder edilir yapilir demek denir denen anlat anlatir anlatsana misin musun soyle soyler acikla ogret ogrenmek istiyorum isterim merak ediyorum hakkinda bilgi ver verir bilgin biliyor biliyorsun lutfen acaba en cok daha her sey seyi spor sporu sporun sporda sporunda zaman yapar yapiyor yapilir ise yarar yariyor yaramaz onemli dogru mudur midir say sayar misiniz peki brans bransi dal dali dallar deadline adi isim ismi cesit cesidi sey bekliyor lazim gerekir yeterli gore kadar sonra once gecer gecen gecti kez kere defa yapmak atilir atmak atmayi atarken yaparken dikkat etmeli etmeliyim edilir nelere tavsiye'.split(' '));
+const BOS = new Set('ve veya ya da de ki mi mu ile icin gibi ama bir bu su o ben bana beni benim sen sana biz bize siz ne neler nedir neydi kim kimdir kimdi kimler nasil nasildir neden nicin niye nerede nereden nereye hangi hangisi hangileri kac kaci var yok olur olarak olan oldu olmus eder edilir yapilir demek denir denen anlat anlatir anlatsana misin musun soyle soyler acikla ogret ogrenmek istiyorum isterim merak ediyorum hakkinda bilgi ver verir bilgin biliyor biliyorsun lutfen acaba en cok daha her sey seyi spor sporu sporun sporda sporunda zaman yapar yapiyor yapilir ise yarar yariyor yaramaz onemli dogru mudur midir say sayar misiniz peki brans bransi dal dali dallar deadline adi adlari adini isimleri takimda takimlarda takiminda turleri cesitleri ortaya isim ismi cesit cesidi sey bekliyor lazim gerekir yeterli gore kadar sonra once gecer gecen gecti kez kere defa yapmak atilir atilmali atmak atmayi atarken yaparken dikkat etmeli etmeliyim edilir nelere tavsiye'.split(' '));
 const KISA = new Set(['ip', 'at', 'ok', 'su', 'av']);   // iki harfli ama anlamlı spor sözleri
 const EK = /(?:[iu]yor(?:um|sun|uz|lar)?|mis|mus|di|du|ti|tu|lari|leri|lar|ler|nin|nun|dan|den|tan|ten|yla|yle|dir|dur|tir|tur|si|su|yi|yu|ya|ye|ni|nu|na|ne|da|de|ta|te|la|le|in|un|im|um|i|u|a|e)$/;
 const kok = (w) => {
@@ -12,7 +12,7 @@ const kok = (w) => {
   return w.replace(/b$/, 'p').replace(/d$/, 't').replace(/g$/, 'k');
 };
 /** Çekimli fiil soruda az bilgi taşır: "kim bıraktı", "nerede oturuyor". */
-const FIIL = /^(?!(demir|seker|hamur|bakir|komur|tamir|sehir|ekmek|yemek|cakmak|parmak|irmak)$).*([iu]yor(um|sun|uz|lar)?|\w{4}[dt][iu](m|lar)?|m[iu]s(lar)?|[ae]ca[kg]\w*|[ae]ce[kg]\w*|m[ae]l[iu]\w*|[iu]r[iu]m|(?<!l)[aeiu]r|m[ae](k|y[iu]))$/;
+const FIIL = /^(?!(demir|seker|hamur|bakir|komur|tamir|sehir|ekmek|yemek|cakmak|parmak|irmak|\w*pinar)$).*([iu]yor(um|sun|uz|lar)?|\w{4}[dt][iu](m|lar)?|m[iu]s(lar)?|[ae]ca[kg]\w*|[ae]ce[kg]\w*|m[ae]l[iu]\w*|[iu]r[iu]m|(?<!l)[aeiu]r|m[ae](k|y[iu]))$/;
 const ham = (m) => sade(m).split(' ').filter((w) => (w.length > 2 || KISA.has(w)) && !BOS.has(w));
 const kelimeler = (m) => [...new Set(ham(m).map(kok))];
 
@@ -31,6 +31,7 @@ function fark(a, b) {
 function benzer(a, b) {
   if (a === b) return 1;
   const [k, u] = a.length < b.length ? [a, b] : [b, a];
+  if (k.length === 3 && u === k + 'n') return 0.9;   // oyunu → oyu, oyunlar → oyun
   if (/\d/.test(a + b) || k.length < 4) return 0;   // sayı ve kısa kelime ya aynıdır ya değildir
   if (/^[iu]?[dt]as/.test(u.slice(k.length)) && u.startsWith(k)) return 0;   // mevki / mevkidaş ayrı sözdür
   if (u.startsWith(k) && u.length - k.length <= 5) return 0.9;
@@ -60,7 +61,7 @@ const enIyi = (w, kume) => { let e = 0; for (const x of kume) { const b = benzer
 export const ESIK = 0.62;
 /** Dalın adından başka yalnız niyet sözü kalan sorular ("MMA nereden gelmiş", "maç nasıl biter"): kimliği böyle biten konuya gider. */
 const NIYET = [
-  ['tarih', /^(ilk|basla(di|mis)|cik(ti|mis)|gel(di|mis)|dog(du|mus)|gecmis\w*|tarih\w*|koken\w*|icat|et(ti|mis)|bul(du|mus|undu)|eski\w*)$/],
+  ['tarih', /^(ilk|basla(di|mis|ngici)|cik(ti|mis|isi)|gel(di|mis)|dog(du|mus)|gecmis\w*|tarih\w*|koken\w*|icat|et(ti|mis)|bul(du|mus|undu)|eski\w*)$/],
   ['nedir', /^(yapilan|spor\w*)$/],
   ['kurallar', /^(kural\w*|kazan\w*|bit(er|iyor)|mac\w*|oyna(nir|niyor))$/],
   ['malzeme', /^(malzeme\w*|ekipman\w*|giy\w*|almaliyim|gerekli)$/],
