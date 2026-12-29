@@ -305,6 +305,7 @@ export default function MainScreen({ route }) {
               <Stack.Screen name="MarketList"  component={MarketScreen} initialParams={{ role }} />
               <Stack.Screen name="SporcuDetay" component={SporcuDetayScreen} />
               <Stack.Screen name="Paketler"    component={PaketlerScreen} />
+              <Stack.Screen name="SponsorTercih" getComponent={() => require('./main/SponsorTercihScreen').default} />
             </Stack.Navigator>
           )}
         </Tab.Screen>

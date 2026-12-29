@@ -2564,6 +2564,7 @@ duyuruldu
 duyurulmuş
 duyurulsun
 duyurulur
+duyurunu
 duyurunun
 duyurur
 duyurusuna
@@ -4333,6 +4334,7 @@ ilanındaki
 ilanından
 ilanını
 ilçe
+ilçenin
 ilde
 ilden
 ile

@@ -151,7 +151,7 @@ export default function FederasyonPanelScreen({ navigation, route }) {
 
   // ─── Duyuru yayınla ─────────────────────────────────────────────
   const duyuruYayinla = useCallback(async () => {
-    if (!duyuruText.trim()) return;
+    if (!duyuruText.trim()) { Alert.alert('Duyuru boş', 'Önce duyurunu yaz.'); return; }
     setDuyuruSaving(true);
     try {
       hukukBak('duyuru', { kurumOnayli: onayli, metin: duyuruText });

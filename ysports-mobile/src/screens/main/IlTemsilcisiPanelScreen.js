@@ -187,7 +187,8 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
   };
 
   const handleDuyuru = async () => {
-    if (!duyuruText.trim() || duyuruMesgul.current) return;
+    if (duyuruMesgul.current) return;
+    if (!duyuruText.trim()) { Alert.alert('Duyuru boş', 'Önce duyurunu yaz.'); return; }
     duyuruMesgul.current = true;   // çift dokunuş aynı duyuruyu iki kez yayınlardı
     try {
       hukukBak('duyuru', { kurumOnayli: temsilci.onayli, metin: duyuruText });
@@ -202,7 +203,7 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
   };
 
   const handleIlceEkle = async () => {
-    if (!ilceInput.trim()) return;
+    if (!ilceInput.trim()) { Alert.alert('İlçe boş', 'Önce ilçenin adını yaz.'); return; }
     try {
       // Panel `ilce` dizisini okur; alt koleksiyona yazılan ilçe yeniden açınca kayboluyordu.
       const ilce = [...new Set([...(temsilci.ilce || []), ilceInput.trim()])];
