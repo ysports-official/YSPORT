@@ -43,7 +43,7 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Taahhüt videolarınızı yükleyebilmek için galeriye erişim gerekiyor."
+          "photosPermission": "Profil fotoğrafını ve tanıtım videonu seçebilmen için galeriye erişim gerekiyor."
         }
       ],
       [
