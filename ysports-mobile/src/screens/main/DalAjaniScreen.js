@@ -7,24 +7,28 @@ import { sporBul } from '../../data/sportsCatalog';
 import { dalCevapla, dalKonu, ornekSorular } from '../../services/dalAjani';
 import { renk } from '../../theme';
 
+const ILK = 40;   // daha uzun listenin kalanı düğmeyle açılır
+
 export default function DalAjaniScreen({ route, navigation }) {
   const { sporId, role } = route.params || {};
   const s = sporBul(sporId);
   const [sohbet, setSohbet] = useState([]);
   const [soru, setSoru] = useState('');
+  const [hepsi, setHepsi] = useState(false);
   const kaydir = useRef(null), sonY = useRef(0);
   const ekle = (metin, c) => setSohbet((l) => [...l, { no: l.length, soru: metin, c }]);
   const sor = () => { const m = soru.trim().slice(0, 500); if (m) { ekle(m, dalCevapla(sporId, m)); setSoru(''); } };
   const Secenek = ({ l }) => l.map((o) => (
     <TouchableOpacity key={o.id} style={st.ornek} onPress={() => ekle(o.soru, dalKonu(sporId, o.id))}><Text style={st.metin}>{o.soru}</Text></TouchableOpacity>
   ));
+  const konular = s ? ornekSorular(sporId) : [];
   if (!s) return <SafeAreaView style={st.kap} edges={['top']}><PanelBaslik baslik="Dal ajanı" navigation={navigation} /><Text style={[st.solgun, { padding: 16 }]}>Bu spor dalı bulunamadı.</Text></SafeAreaView>;
   return (
     <SafeAreaView style={st.kap} edges={['top']}>
       <PanelBaslik baslik={`${s.name} ajanı`} navigation={navigation} />
       <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
         <ScrollView ref={kaydir} keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 16, gap: 12 }}>
-          {!sohbet.length && <View style={{ gap: 8 }}><Text style={st.baslik}>Ne öğrenmek istiyorsun?</Text><Secenek l={ornekSorular(sporId)} /></View>}
+          {!sohbet.length && <View style={{ gap: 8 }}><Text style={st.baslik}>Ne öğrenmek istiyorsun?</Text><Secenek l={hepsi ? konular : konular.slice(0, ILK)} />{!hepsi && konular.length > ILK && <TouchableOpacity style={st.btn} onPress={() => setHepsi(true)}><Text style={st.btnYazi}>{`Bütün konular (${konular.length})`}</Text></TouchableOpacity>}</View>}
           {sohbet.map((x) => (
             <View key={x.no} style={{ gap: 8 }} onLayout={(e) => { const { y } = e.nativeEvent.layout; if (x.no === sohbet.length - 1 && y !== sonY.current) { sonY.current = y; kaydir.current?.scrollTo({ y: y - 12, animated: true }); } }}>
               <View style={st.benim}><Text style={st.metin}>{x.soru}</Text></View>
@@ -32,6 +36,7 @@ export default function DalAjaniScreen({ route, navigation }) {
                 <Text style={st.cevap}>{x.c.metin}</Text>
                 {!!x.c.kaynak && <Text style={st.solgun}>{`Kaynak: ${x.c.kaynak}, ${x.c.tarih.split('-').reverse().join('.')} tarihinde okundu. Kurallar her sezon değişebilir.`}</Text>}
                 {!!x.c.secenek && <Secenek l={x.c.secenek} />}
+                {!!x.c.ilgili && <><Text style={st.solgun}>Bunu mu arıyordun?</Text><Secenek l={x.c.ilgili} /></>}
                 {!!x.c.git && role !== 'sponsor' && <TouchableOpacity style={st.btn} onPress={() => navigation.navigate(x.c.git.ekran, x.c.git.params)}><Text style={st.btnYazi}>{x.c.git.yazi}</Text></TouchableOpacity>}
                 {!!x.c.dal && <TouchableOpacity style={st.btn} onPress={() => navigation.push('DalAjani', { sporId: x.c.dal, role })}><Text style={st.btnYazi}>{`${sporBul(x.c.dal).name} ajanını aç`}</Text></TouchableOpacity>}
                 {x.c.tur === 'cevap' && x.no === sohbet.length - 1 && <TouchableOpacity hitSlop={8} onPress={() => ekle('Bunu sormadım', { tur: 'secenek', metin: 'Hangisini soruyorsun?', secenek: ornekSorular(sporId).filter((o) => o.id !== x.c.id) })}><Text style={[st.solgun, { textDecorationLine: 'underline' }]}>Bunu sormadım</Text></TouchableOpacity>}

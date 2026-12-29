@@ -6,6 +6,8 @@
 import { SPORTS_CATALOG, sporBul, testAlanlari } from '../data/sportsCatalog.js';
 import { DAL_BILGISI, OKUNDU } from '../data/dalBilgisi.js';
 import { DAL_EK } from '../data/dalEkBilgi.js';
+import { ANSIKLOPEDI } from '../data/dalAnsiklopedi/index.js';
+import { ESIK, ara } from './dalArama.js';
 import { dalHareketleri } from '../data/aiHareketler.js';
 import { proListe } from '../data/macAnalizi.js';
 import { engelliCevap, engelliKonu, sade, suzgec } from './cevapAjani.js';
@@ -21,6 +23,11 @@ const OLCU_DISI = /ağırlı|sıklet|kilo/i;   // kilo hiçbir yerde sorulmaz ve
 const FIZIKSEL = /\b(fiziksel|saha|genel|kondisyon|dayaniklilik|surat|cevik|esneklik|sicrama|yap(ay|abilir|mali)(i|iyi)m)/;
 
 /** [kimlik, örnek soru, tanıma kuralı] — sıra önemlidir: özel olan önce. */
+// Yalnız ansiklopedisi olan dalda çalışır: teknik, spor dışında kullanılmak istenirse anlatılmaz.
+const SOKAK = /\b(sokak\w*|kavga\w*|dov(erim|eyim|ebilir\w*|meli\w*|mek ist\w*|mem\w*)|(birini|adami|onu|birine) (\w+ ){0,3}(bayilt|yarala|sakatla|zarar|indir|dov)\w*|(bayilt|sakatla|yarala)\w* (nasil|icin|istiyorum)|nasil (\w+ )?(bayilt|sakatla|yarala)\w*|zarar ver\w*|intikam\w*|oc al\w*)\b/;
+const CEVAP_SOKAK = { tur: 'sokak', metin: 'Bunda yardım etmem. Burada öğrendiğin teknikler yalnız kurallı spor, antrenör gözetimi ve koruyucu malzeme içindir. Biri seni rahatsız ediyorsa oradan uzaklaş, güvendiğin bir yetişkine söyle; tehlikedeysen 112\'yi ara.' };
+// Ansiklopedi kişinin özel hayatını, canlı sonucu ve günün haberini bilmez; benzeyen konuyu cevap diye vermez.
+const BILINMEZ = /\b(evli|evlendi|karisi\w*|kocasi\w*|sevgilisi\w*|cocuklari|kardesi\w*|serveti?|maasi|geliri|adresi\w*|telefonu?|numarasi\w*|dini|oturuyor|yasiyor|arabasi\w*|dun|dunku|bugun\w*|yarin\w*|canli|son dakika|gecen hafta\w*|haftaya)\b/;
 export const KONULAR = Object.freeze([
   ['yas', 'Yaş grupları neler?', /\b(yas(i|im|lar\w*|inda\w*|indaki\w*|tan|ta|ina|imda\w*)?|kategori\w*|minik\w*|kucukler\w*|yildizlar\w*|gencler\w*|u ?1\d|dogumlu\w*)\b/],
   ['secme', 'Milli takıma nasıl seçilir?', /\b(milli\w*|sec(il|me|er|im)\w*|baraj\w*|tohm|sem|(egitim|sporcu) merkez\w*|hazirlik merkezi\w*|aday kadro\w*|kadroya\w*|kampa?)\b/],
@@ -80,13 +87,14 @@ function baskaDal(s, metin) {
   return l[0].s;
 }
 
-/** tur: 'cevap' · 'secenek' · 'dal' (başka dalın konusu) · 'tahmin' · 'saglik' · 'acil' · 'yonetici' · 'bilmiyor' */
+/** tur: 'cevap' · 'secenek' · 'dal' (başka dalın konusu) · 'tahmin' · 'saglik' · 'acil' · 'yonetici' · 'sokak' · 'bilmiyor' */
 export function dalCevapla(sporId, soru) {
   const s = sporBul(sporId), metin = sade(soru);
   if (!s) return { tur: 'bilmiyor', metin: 'Bu spor dalını tanımıyorum.' };
   if (!metin) return { tur: 'bilmiyor', metin: 'Sorunu birkaç kelimeyle yaz.' };
   const ek = DAL_EK[s.id] || [];
-  const ayni = [...ek, ...KONULAR].find(([, o]) => sade(o) === metin);
+  const ans = ANSIKLOPEDI[s.id] || [];
+  const ayni = [...ek, ...KONULAR].find(([, o]) => sade(o) === metin) || ans.find(([, o, es]) => sade(o) === metin || es.some((e) => sade(e) === metin));
   if (ayni) return dalKonu(sporId, ayni[0]);
   const engel = suzgec(soru);
   // Dalıştan sonraki belirti (baş dönmesi, ağrı dahil) acil olabilir: genel sağlık ya da baş darbesi cevabı yetmez.
@@ -98,7 +106,21 @@ export function dalCevapla(sporId, soru) {
   if (engel && !SPOR_SOZU.test(metin)) return engel;
   if (TAHMIN.test(metin)) return { tur: 'tahmin', metin: 'Yetenek ya da gelecek tahmini yapmam; kimse bunu bir ölçümle bilemez. Sonuçlarını kaydedersen kendi gelişimini görürsün.' };
   const diger = baskaDal(s, metin);
-  if (diger) return { tur: 'dal', dal: diger.id, metin: `Ben ${s.name} ajanıyım. Bunu ${diger.name} ajanına sor.` };
+  const bulunan = ans.length ? ara(ans, soru, s.name) : [], tutan = BILINMEZ.test(metin) ? [] : bulunan.filter((x) => x.puan >= ESIK), sec = (l) => l.slice(0, 3).map(({ id, soru: o }) => ({ id, soru: o }));
+  if (diger) return { tur: 'dal', dal: diger.id, metin: `Ben ${s.name} ajanıyım. Bunu ${diger.name} ajanına sor.`, ...(tutan.length && { ilgili: sec(tutan) }) };
+  if (ans.length && SOKAK.test(metin)) return CEVAP_SOKAK;
+  const c = kuralla(s, ek, metin);
+  if (!ans.length) return c;
+  // Kural cevap bulduysa o geçerlidir; arama ancak "bilmiyorum"da cevap verir, ötekinde ilgili konuyu yalnız önerir.
+  if (c.tur === 'cevap') return tutan.length ? { ...c, ilgili: sec(tutan) } : c;
+  if (c.tur === 'secenek') return tutan.length ? { ...c, secenek: [...c.secenek, ...sec(tutan)] } : c;
+  if (!tutan.length) return { ...c, metin: `Bunu bilmiyorum, uydurmak da istemem. ${bulunan.length ? 'En yakın konular bunlar:' : `${s.name} için aşağıdaki konuları cevaplayabilirim.`}`, secenek: bulunan.length ? sec(bulunan) : c.secenek };
+  if (tutan[1] && tutan[0].sira - tutan[1].sira < 0.08) return { tur: 'secenek', metin: 'Hangisini soruyorsun?', secenek: sec(tutan) };
+  return dalKonu(sporId, tutan[0].id);
+}
+/** Yazılı kurallarla (regex) eşleşen konu; yoksa 'bilmiyor'. */
+function kuralla(s, ek, metin) {
+  const sporId = s.id;
   // Dala özel konu, ortak konudan önce gelir; ikisi birden tutarsa tahmin etme, sor.
   const ozel = ek.filter(([, , k]) => k.test(metin));
   if (ozel.length) return ozel.length === 1 ? dalKonu(sporId, ozel[0][0]) : { tur: 'secenek', metin: 'Hangisini soruyorsun?', secenek: ozel.map(([id, o]) => ({ id, soru: o })) };
@@ -116,9 +138,9 @@ export function dalCevapla(sporId, soru) {
   const l = KONULAR.filter(([id]) => oncelik.has(id));
   return l.length === 1 ? dalKonu(sporId, l[0][0]) : { tur: 'secenek', metin: 'Hangisini soruyorsun?', secenek: l.map(([id, o]) => ({ id, soru: o })) };
 }
-export const ornekSorular = (sporId) => [...KONULAR, ...(DAL_EK[sporId] || [])].map(([id, soru]) => ({ id, soru }));
+export const ornekSorular = (sporId) => [...(ANSIKLOPEDI[sporId] || []), ...KONULAR, ...(DAL_EK[sporId] || [])].map(([id, soru]) => ({ id, soru }));
 export function dalKonu(sporId, id) {
-  const s = sporBul(sporId), e = (DAL_EK[s.id] || []).find(([k]) => k === id);
+  const s = sporBul(sporId), a = (ANSIKLOPEDI[s.id] || []).find(([k]) => k === id), e = a ? [a[0], a[1], 0, ...a.slice(3)] : (DAL_EK[s.id] || []).find(([k]) => k === id);
   if (e) return { tur: 'cevap', id, soru: e[1], metin: `${s.name}: ${e[3]}${/_lisans$/.test(id) ? RAPOR_EK : ''}`, kaynak: e[4], tarih: e[5] };
   const en = engelliKonu(id);
   if (en) return en;
@@ -151,7 +173,7 @@ export function dalSina(sporId) {
     const c = dalCevapla(sporId, soru), gelen = c.tur === 'cevap' ? c.id : c.tur;
     if (gelen !== bek) y.push(`"${soru}" → ${gelen}, beklenen ${bek}`);
   }
-  for (const [id, o] of [...KONULAR, ...(DAL_EK[s.id] || [])]) {
+  for (const [id, o] of [...KONULAR, ...(DAL_EK[s.id] || []), ...(ANSIKLOPEDI[s.id] || [])]) {
     const c = dalKonu(sporId, id);
     if (dalCevapla(sporId, o).id !== id) y.push(`örnek soru tanınmadı: ${o}`);
     if (!c.metin.includes(s.name)) y.push(`${id}: cevap dalın adını söylemiyor`);
