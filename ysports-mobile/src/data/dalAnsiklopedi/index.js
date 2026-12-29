@@ -5,6 +5,8 @@ import D3 from './3.js';
 import D5 from './5.js';
 import D6 from './6.js';
 import D7 from './7.js';
+import D9 from './9.js';
+import D14 from './14.js';
 import D15 from './15.js';
 import D16 from './16.js';
 import D24 from './24.js';
@@ -17,4 +19,4 @@ import D55 from './55.js';
 import D62 from './62.js';
 import D70 from './70.js';
 
-export const ANSIKLOPEDI = Object.freeze({ 1: D1, 2: D2, 3: D3, 5: D5, 6: D6, 7: D7, 15: D15, 16: D16, 24: D24, 31: D31, 42: D42, 43: D43, 49: D49, 50: D50, 55: D55, 62: D62, 70: D70 });
+export const ANSIKLOPEDI = Object.freeze({ 1: D1, 2: D2, 3: D3, 5: D5, 6: D6, 7: D7, 9: D9, 14: D14, 15: D15, 16: D16, 24: D24, 31: D31, 42: D42, 43: D43, 49: D49, 50: D50, 55: D55, 62: D62, 70: D70 });

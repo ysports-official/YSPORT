@@ -33,7 +33,7 @@ function benzer(a, b) {
   const [k, u] = a.length < b.length ? [a, b] : [b, a];
   if (k.length === 3 && u === k + 'n') return 0.9;   // oyunu → oyu, oyunlar → oyun
   if (/\d/.test(a + b) || k.length < 4) return 0;   // sayı ve kısa kelime ya aynıdır ya değildir
-  if (/^[iu]?[dt]as/.test(u.slice(k.length)) && u.startsWith(k)) return 0;   // mevki / mevkidaş ayrı sözdür
+  if (/^[iu]?([dt]as|l[iu]k$)/.test(u.slice(k.length)) && u.startsWith(k)) return 0;   // mevki / mevkidaş ayrı sözdür
   if (k.length > 6 && u === k + 'l') return 0.5;   // Dağıstan yer, Dağıstanlı kişi adı
   if (u.startsWith(k) && u.length - k.length <= 4) return 0.9;
   let o = 0;
