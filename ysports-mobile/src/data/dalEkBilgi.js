@@ -25,6 +25,33 @@ const ATLETIZM = [
     'Evet. 35 yaşını dolduran, vizeli lisansla master yarışlarına katılabilir. Engel ve alet ölçüleri genel kategoriden farklı olabilir. Her yarış master sporculara açık değildir; yarışmanın statüsüne bak.', GT, G2],
 ];
 export const DAL_EK = Object.freeze({
+  // Kickboks — YSPORTS_EGITIM/FEDERASYONLAR/65_KICK_BOKS.md
+  42: [
+    ['kb_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      '5 yaşını dolduran, il ya da ilçe spor müdürlüğüne başvurur. 18 yaş altında veli izni, kulüp adına çıkarılıyorsa kulüp belgesi gerekir. Sezon 1 Ocak-31 Aralık arasıdır; lisans her sezon vize ettirilir, vizesiz yarışamazsın.', 'shgm.gsb.gov.tr (Kick Boks Federasyonu talimatları)', '2026-12-29'],
+    ['kb_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
+      'Sezonda bir kez transfer olunur. Kulübün izin verirse ve o sezon onun adına resmî yarışmaya çıkmadıysan geçebilirsin; millî yarışlar ve seçmeler sayılmaz. İzin yoksa iki yıl beklenir. Okul nedeniyle il değiştirmek gibi istisnaları il müdürlüğüne sor.', 'shgm.gsb.gov.tr (Kick Boks Federasyonu talimatları)', '2026-12-29'],
+    ['kb_disiplin', 'Tatami ve ring dalları arasında ne fark var?', /^(?!.*(degis|sarilma|tutma|2027|kac yas|kac dakika|kac raunt|yasak)).*\b(point ?f\w*|light contact\w*|kick light\w*|full contact\w*|low kick\w*|k.?1|tatami\w*|ring\w*|disiplinler\w*)\b/,
+      'Point fighting, light contact ve kick light tatamide, kontrollü temasla yapılır. Full contact, low kick ve K-1 ringde, tam güçledir. Full contact dalında bel üstüne vurulur; low kick dalında uyluğa tekme eklenir; K-1\'de bacağa tekme ve diz vuruşu da vardır. Dirsek hepsinde yasaktır.', 'shgm.gsb.gov.tr (Kick Boks Federasyonu talimatları)', '2026-12-29'],
+    ['kb_kacyas', 'Kaç yaşında hangi disiplinde yarışabilirim?', /\b(hangi disiplin\w*|kac yas\w* .*(ring|full|low|k.?1|light|point)\w*|(ring|full|low|k.?1|light|point)\w* .*kac yas\w*)\b/,
+      'Dünya kurallarında 7-12 yaş yalnız point fighting ve formda yarışır; 13 yaşta light contact ve kick light eklenir. Full contact, low kick ve K-1 15 yaşında başlar. Türkiye\'nin 2008 tarihli eski talimatında light contact ve ring dalları 16 yaşında başlar. Yarışmanın talimatına bak, antrenörüne sor.', 'shgm.gsb.gov.tr (Kick Boks Federasyonu talimatları)', '2026-12-29'],
+    ['kb_sure', 'Maç kaç raunt, kaç dakika sürer?', /\b(kac raunt\w*|raunt\w*|kac dakika\w*|mac\w* suresi|ne kadar sur\w*)\b/,
+      'Dünya kurallarında ringde ve 16 yaşından büyüklerin tatami maçlarında 3 raunt, 2\'şer dakikadır. Tatamide 7-9 yaş 2 raunt 1\'er, 10-12 yaş 2 raunt bir buçuk, 13-15 yaş 2 raunt 2\'şer dakika yarışır. Bazı kupalarda süre kısalır; yarışmanın talimatına bak.', 'shgm.gsb.gov.tr (Kick Boks Federasyonu talimatları)', '2026-12-29'],
+    ['kb_puan', 'Hangi vuruş kaç puan?', /\b(kac puan\w*|puan\w* ne demek|vurus\w* .*puan\w*|puan\w* sistemi\w*)\b/,
+      'Dünya kurallarında tatamide yumruk, gövdeye tekme ve ayak süpürme 1 puan; başa tekme ve sıçrayarak gövdeye tekme 2 puan; sıçrayarak başa tekme 3 puandır. Ringde geçerli her vuruş 1 puandır. Vuruş temiz, dengeli ve izinli bölgeye olmalı; bloklanan sayılmaz.', 'shgm.gsb.gov.tr (Kick Boks Federasyonu talimatları)', '2026-12-29'],
+    ['kb_ceza', 'Neler yasak, kaç uyarıda diskalifiye olurum?', /^(?!.*(degis|sarilma)).*\b(yasak\w*|uyari\w*|diskalifiye\w*|ceza\w*|dirsek\w*)\b/,
+      'Boğaza, enseye, sırta, kasığa vurmak; dirsek, kafa atmak, tutmak ve yere düşene vurmak yasaktır. Tatamide aşırı sert vuruş da yasaktır. Diz yalnız K-1\'de vardır. Bacağa tekme kuralı dala göre değişir; antrenörüne sor. Dördüncü resmî uyarı diskalifiyedir; ağır ihlalde uyarısız da olur.', 'shgm.gsb.gov.tr (Kick Boks Federasyonu talimatları)', '2026-12-29'],
+    ['kb_k1', 'K-1\'de 2027\'de ne değişti?', /\b(k.?1 .*(degis|yeni|2027)\w*|sarilma\w*|sarilmak|clinch\w*|yeni kural\w*)\b/,
+      'Dünya kurallarında 1 Ocak 2027\'den itibaren K-1\'de sarılmak, tutmak ve kavramak yasak; diz vurmak için rakibi tutmak da buna girer. Tutmadan atılan dizin sayısında sınır yok. Türkiye\'deki yarışlarda uygulandığını doğrulayamadım; yarışmanın talimatına bak ve antrenörüne sor.', 'shgm.gsb.gov.tr (Kick Boks Federasyonu talimatları)', '2026-12-29'],
+    ['kb_malzeme', 'Maça hangi koruyucu malzemeyle çıkarım?', /\b(koruyucu\w*|malzeme\w*|kask\w*|eldiven\w*|disli[kg]\w*|kaval\w*|bandaj\w*|maske\w*|ne giy\w*)\b/,
+      'Form dışında hepsinde kask, dişlik, kasık ve kaval koruyucu gerekir; kızlarda göğüs koruyucu da kullanılır. Point fighting dalında açık avuçlu eldiven ve dirseklik, 7-12 yaşta yüz maskesi de istenir. Low kick ve K-1 dışında ayak koruyucu da zorunludur. Malzeme onaylı olmalı; yarışmanın talimatına bak.', 'shgm.gsb.gov.tr (Kick Boks Federasyonu talimatları)', '2026-12-29'],
+    ['kb_kusak', 'Kuşak ve siyah kuşak sınavı nasıl olur?', /\b(kusa[kg]\w*|kemer\w*|dan sinav\w*|[1-9] dan)\b/,
+      'Renkli kuşak sınavları mart, haziran, eylül ve aralıkta yapılır. İki sınav arasında en az üç ay olmalı ve lisansın vizeli olmalı. Siyah kuşak için en az 14 yaşında olman, koyu kahverengide üç ay beklemen ve 100 üzerinden 70 alman gerekir. Tarihi federasyon belirler.', 'shgm.gsb.gov.tr (Kick Boks Federasyonu talimatları)', '2026-12-29'],
+    ['kb_itiraz', 'Nasıl itiraz edilir?', ITIRAZ,
+      'Karara antrenörün ya da temsilcin itiraz eder: hemen bildirir ve formu 10 dakika içinde yazılı verir. Bu süre dünya kuralında da Türkiye\'nin eski talimatında da böyle; yarışmanın talimatına bakın. Ringde oturarak protesto etme, takımın diskalifiye olabilir. Hemen antrenörüne söyle.', 'shgm.gsb.gov.tr (Kick Boks Federasyonu talimatları)', '2026-12-29'],
+    ['kb_takvim', '2027 yarışmaları ne zaman?', TAKVIM,
+      'Yurt içi 2027 takvimini bulamadım. Dünya federasyonunun geçici takviminde Antalya\'da Dünya Kupası 4-9 Mayıs, İstanbul\'da Avrupa Oyunları 24-28 Haziran, Antalya\'da Avrupa Gençlik Şampiyonası 24 Eylül-2 Ekim 2027 görünüyor. Tarihler değişebilir; federasyona sor.', 'shgm.gsb.gov.tr (Kick Boks Federasyonu talimatları)', '2026-12-29'],
+  ],
   // Kaykay — YSPORTS_EGITIM/FEDERASYONLAR/79_KAYKAY.md
   68: [
     ['kk_lisans', 'Lisans ve vize için ne gerekir?', LISANS,

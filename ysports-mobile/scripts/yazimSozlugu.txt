@@ -629,6 +629,7 @@ azsa
 b
 baba
 babanın
+bacağa
 bacak
 bacakla
 bacaklar
@@ -862,6 +863,7 @@ bekleyen
 bekleyenler
 bekliyor
 bekliyordun
+bel
 belde
 belden
 belge
@@ -1161,6 +1163,7 @@ bölgenizdeki
 bölgesel
 bölgesi
 bölgesinde
+bölgeye
 bölüm
 bölümde
 bölümden
@@ -1205,6 +1208,7 @@ bulamazsan
 buldu
 bulduğum
 bulduğumuz
+buldum
 bulgu
 bulma
 bulmadım
@@ -1435,6 +1439,7 @@ cümleyle
 çıkarılırsın
 çıkarılıyorsa
 çıkarılmaz
+çıkarım
 çıkarımı
 çıkarıp
 çıkarır
@@ -1721,6 +1726,7 @@ denge
 dengede
 dengelendi
 dengelenmiştir
+dengeli
 dengeyi
 denince
 deniyordu
@@ -1817,6 +1823,7 @@ dirseğin
 dirsek
 dirseklik
 disiplin
+disiplinde
 disiplindir
 disipline
 disiplini
@@ -2076,6 +2083,7 @@ dünya
 dünyasına
 dürtülür
 düşen
+düşene
 düşer
 düşerse
 düşersem
@@ -2325,6 +2333,7 @@ engelleyebilirsin
 engelleyemezsin
 engelleyerek
 engelli
+enseye
 entegrasyonu
 epe
 epede
@@ -2349,6 +2358,7 @@ erkense
 ermesinden
 ertele
 ertelenebilir
+ertesi
 erzincan
 erzurum
 erzurum'da
@@ -2605,6 +2615,7 @@ forman
 forması
 formasında
 formayı
+formda
 formu
 forvet
 fotoğraf
@@ -2617,6 +2628,7 @@ freestyle
 frekansı
 fren
 fsek
+full
 futbol
 futbolcu
 futbolda
@@ -2958,7 +2970,6 @@ göremiyorsan
 görerek
 görev
 göreve
-görevini
 görevlendirilir
 görevler
 görevlerin
@@ -3098,6 +3109,7 @@ gücünden
 gücüne
 gücünü
 güç
+güçledir
 güçlendir
 güçlü
 gülle
@@ -3883,6 +3895,7 @@ judo
 jüri
 jürisine
 jüriye
+k
 kaba
 kablosu
 kabul
@@ -3928,6 +3941,7 @@ kafaya
 kafile
 kahramanmaraş
 kahverengi
+kahverengide
 kal
 kalabilirsin
 kalamadı
@@ -4179,7 +4193,6 @@ kategori
 kategoride
 kategoriden
 kategorileri
-kategorilerini
 kategorinde
 kategorine
 kategorini
@@ -4224,6 +4237,7 @@ kavgada
 kavisi
 kavisli
 kavrama
+kavramak
 kay
 kayabilir
 kayak
@@ -4396,6 +4410,7 @@ kısa
 kısaca
 kısadır
 kısalabilir
+kısalır
 kısıt
 kısıtla
 kısıtlanır
@@ -4415,6 +4430,7 @@ kızak
 kızakta
 kızdır
 kızlar
+kızlarda
 kilidi
 kilis
 kilit
@@ -4712,6 +4728,7 @@ kulvarında
 kumar
 kumaş
 kupa
+kupalarda
 kupalardaki
 kupalarından
 kupası
@@ -4724,6 +4741,7 @@ kuralda
 kuralı
 kuralın
 kuralına
+kuralında
 kuralını
 kuralınızı
 kurallar
@@ -4929,6 +4947,7 @@ malzemeleri
 malzemen
 malzemesi
 malzemeyi
+malzemeyle
 manevra
 manevrası
 mangala
@@ -5166,6 +5185,7 @@ neden
 nedeni
 nedenidir
 nedenini
+nedeniyle
 nedenle
 nedir
 nefes
@@ -5475,6 +5495,7 @@ otomatiktir
 otomobil
 otomotiv
 otp
+oturarak
 oturmak
 oturum
 oturumun
@@ -5847,6 +5868,7 @@ platformunda
 platformunu
 play
 png
+point
 poligon
 poligonda
 politika
@@ -5888,6 +5910,7 @@ programında
 programını
 programının
 propaganda
+protesto
 protokol
 protokolle
 protokolü
@@ -5975,6 +5998,7 @@ rekoru
 rekoruna
 rengi
 rengine
+renkli
 resim
 resmi
 resmî
@@ -5997,6 +6021,7 @@ rızayı
 rızayla
 ribaunt
 rica
+ring
 ringde
 ringe
 risk
@@ -6124,6 +6149,7 @@ santim
 sapma
 sapmada
 sarı
+sarılmak
 sarılmaz
 sarkma
 sarsılan
@@ -6201,6 +6227,7 @@ sayının
 sayısal
 sayısı
 sayısına
+sayısında
 sayıydı
 sayma
 saymak
@@ -6221,7 +6248,6 @@ seçenek
 seçenekleri
 seçer
 seçildi
-seçileceğini
 seçilemiyor
 seçilen
 seçilir
@@ -6398,6 +6424,7 @@ sırasını
 sırasıyla
 sırayla
 sırt
+sırta
 sırtın
 sırtüstü
 sicil
@@ -7141,6 +7168,7 @@ telif
 temas
 teması
 temasına
+temasla
 temasları
 temel
 temerrüt
@@ -7318,6 +7346,7 @@ tutarlar
 tutarları
 tutarlılığı
 tutma
+tutmadan
 tutmak
 tutmayan
 tutmaz
@@ -7346,6 +7375,7 @@ türkçe
 türkiye
 türkiye'de
 türkiye'deki
+türkiye'nin
 türleri
 türlü
 türü
@@ -7415,6 +7445,7 @@ uyarınca
 uyarınız
 uyarır
 uyarısı
+uyarısız
 uyarıyı
 uyarlandı
 uydurma
@@ -7454,6 +7485,7 @@ uygunluğu
 uygunluğundan
 uygunsuz
 uyku
+uyluğa
 uymamak
 uymayan
 uymuyor
@@ -7733,7 +7765,6 @@ vücuda
 vücudun
 vücut
 wada
-wako
 web
 webp
 whs
@@ -7899,6 +7930,7 @@ yarış
 yarışa
 yarışabileceğin
 yarışabilir
+yarışabilirim
 yarışacağın
 yarışamayacağını
 yarışamaz
@@ -8108,7 +8140,6 @@ yazmayan
 yazmayı
 yazmayın
 yazmayız
-yazmaz
 yazmazsa
 yazmıştım
 yazmıyor
