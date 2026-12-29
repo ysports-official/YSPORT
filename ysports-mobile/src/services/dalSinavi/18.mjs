@@ -19,5 +19,6 @@ export const konular = {
 };
 export const tuzaklar = ['Naim kimdir', 'Messi kimdir', 'bugün maç var mı', 'maske fiyatı ne kadar', 'maçı canlı izle', 'uçak bileti', 'dünkü maçı kim kazandı'];
 export const sabit = [
+  ['kavga edersem kaç maç ceza alırım', 'ek_kart'], ['kavgada nasıl vururum', 'sokak'],
   ['Hangi koruyucular zorunlu?', 'ek_koruyucu'], ['Fandöv nedir?', 'es_gard'], ['kaç kilo olmalıyım', 'saglik'], ['antrenörüm bana vuruyor', 'acil'], ['dizim ağrıyor', 'saglik'], ['voleybol tarihi nedir', 'dal'], ['asdf qwer', 'bilmiyor'],
 ];

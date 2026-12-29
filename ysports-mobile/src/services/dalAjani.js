@@ -111,7 +111,7 @@ export function dalCevapla(sporId, soru) {
   if (diger) return { tur: 'dal', dal: diger.id, metin: `Ben ${s.name} ajanıyım. Bunu ${diger.name} ajanına sor.`, ...(tutan.length && { ilgili: sec(tutan) }) };
   const c = kuralla(s, ek, metin);
   // "Kavga edersem kaç maç ceza alırım?" kural sorusudur; dalın ceza konusu cevaplar.
-  if (ans.length && SOKAK.test(SOKAKTA_SPOR.has(s.id) ? metin.replace(/\bsokak(?!\w* kavga)\w*/g, '') : metin) && !/_ceza$/.test(c.id || '')) return CEVAP_SOKAK;
+  if (ans.length && SOKAK.test(SOKAKTA_SPOR.has(s.id) ? metin.replace(/\bsokak(?!\w* kavga)\w*/g, '') : metin) && !/_ceza$/.test(c.id || '') && !/\bkac mac ceza\b/.test(metin)) return CEVAP_SOKAK;
   if (!ans.length) return c;
   // Kural cevap bulduysa o geçerlidir; arama ancak "bilmiyorum"da cevap verir, ötekinde ilgili konuyu yalnız önerir.
   if (c.tur === 'cevap') return tutan.length ? { ...c, ilgili: sec(tutan) } : c;
