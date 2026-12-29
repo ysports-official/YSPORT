@@ -25,6 +25,31 @@ const ATLETIZM = [
     'Evet. 35 yaşını dolduran, vizeli lisansla master yarışlarına katılabilir. Engel ve alet ölçüleri genel kategoriden farklı olabilir. Her yarış master sporculara açık değildir; yarışmanın statüsüne bak.', GT, G2],
 ];
 export const DAL_EK = Object.freeze({
+  // Hava Sporları — YSPORTS_EGITIM/FEDERASYONLAR/78_HAVA_SPORLARI.md
+  67: [
+    ['hv_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      'Her dala ayrı lisans alınır. Sağlık raporu, fotoğraf ve 18 yaş altında veli izni gerekir; kulüp lisansında kulüp belgesi de istenir. Her sezon vize yaptırılır. Sporcu lisansı uçuş yetkisi vermez; uçuş için ayrıca eğitim ve pilot kartı gerekir.', 'thsf.org.tr', '2026-12-29'],
+    ['hv_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
+      'Her dalda sezonda bir kez transfer olunur; yeni kulüple sözleşme ve 18 yaş altında veli izni gerekir. Kulübün izin verirse ve o sezon onun adına resmî yarışmaya çıkmadıysan geçebilirsin. İzin yoksa iki yıl beklenir; okul değişikliği gibi istisnaları il müdürlüğüne sor.', 'thsf.org.tr', '2026-12-29'],
+    ['hv_yalniz', 'Ne zaman tek başıma uçabilirim?', /\b(tek basim\w*|egitmensiz\w*|antrenorsuz\w*|p[2-5]|pm[1-3]|yk[1-3]|pilot (kart|lisans|belge|ol)\w*|tandem\w*|kurs\w*)\b/,
+      'Eğitim almadan ve pilot kartın olmadan uçma. Yamaç paraşütünde P2 kursiyeri yalnız antrenör gözetiminde uçar; P3 kartıyla seviyene uygun, federasyonun tescil ettiği tepelerden uçabilirsin. Paramotorda bu basamak PM2, yelken kanatta YK3\'tür. Kursu tescilli bir eğitim kuruluşunda al.', 'thsf.org.tr', '2026-12-29'],
+    ['hv_donanim', 'Hangi donanım zorunlu?', /\b(donanim\w*|ekipman\w*|malzeme\w*|kask\w*|yedek parasut\w*|can yeleg\w*)\b/,
+      'Yamaç paraşütü eğitiminde kask, sırt korumalı kuşam ve yedek paraşüt gerekir. Paramotor slalomda kask ve yedek paraşüt, su üstünde can yeleği de zorunludur. Ekipmanını antrenörünle seç ve kontrol et; ben ayar tarif etmem.', 'thsf.org.tr', '2026-12-29'],
+    ['hv_hava', 'Hava kötüyse ya da iyi hissetmiyorsam uçayım mı?', /\b(ruzgar\w*|hava (kotu|durumu|supheli)\w*|firtina\w*|yagmur\w*|iyi hissetm\w*|emin degil\w*)\b/,
+      'Uçma; antrenörüne ve saha görevlisine söyle. Şüphe varsa uçulmaz. Hava durumunu ben yorumlamam. Sağlık durumunu antrenöründen gizleme.', 'thsf.org.tr', '2026-12-29'],
+    ['hv_tepe', 'İstediğim tepeden uçabilir miyim?', /\b(tepe\w*|nerede uc\w*|nereden uc\w*|yasak bolge\w*|kalkis\w*)\b/,
+      'Hayır. Yamaç paraşütünde seviyene uygun ve federasyonun tescil ettiği tepeden uçulur. Kısıtlı ve yasak hava bölgeleri vardır. Yeni bir yere gitmeden antrenörüne ve saha yetkilisine sor; 18 yaşından küçüksen velin de bilsin.', 'thsf.org.tr', '2026-12-29'],
+    ['hv_drone', 'Drone için kayıt gerekir mi?', /\b(dro[nm]\w*|iha\w*|model ucak\w*)\b/,
+      'Oyuncak sayılan basit araçlar dışında Sivil Havacılık (SHGM) kaydı ve pilot lisansı gerekir: amatör P0 en az 10, P1 en az 18 yaş. P0 ile gündüz, aracı görerek ve en çok 120 metre yükseklikte uçulur. Yeşil bölge dışı izne bağlıdır. Uçmadan önce güncel kurala bak.', 'thsf.org.tr', '2026-12-29'],
+    ['hv_yarisma', 'Yarışmaya nasıl katılırım?', /\b(yarisma\w* .*(katil|gir|sart)\w*|nasil katil\w*|sigorta\w*)\b/,
+      'Vizeli lisans ve ferdi kaza sigortası gerekir. Yamaç paraşütü hedefte en az P4, paramotor slalomda PM3 kartı ve ikisinde de 16 yaş aranır; 18 yaş altında veli izni şarttır. Yarışmanın statüsüne bak.', 'thsf.org.tr', '2026-12-29'],
+    ['hv_kaza', 'Kaza olursa ne yapmalıyım?', /\b(kaza\w*|dustu|dustum|acil durum\w*)\b/,
+      'Hemen 112\'yi ara, güvenli yerde kal ve antrenörüne, ailene haber ver. Eğitim sırasındaki kazayı eğitim kuruluşu 48 saat içinde federasyona bildirir.', 'thsf.org.tr', '2026-12-29'],
+    ['hv_itiraz', 'Nasıl itiraz edilir?', ITIRAZ,
+      'Yazılı yapılır ve süre kısadır: yamaç paraşütü hedefte geçici sonuçtan sonra bir saat, drone futbolunda maçtan sonra 30 dakika, pilot sınavında 5 iş günü, disiplin kararında 10 gün. 18 yaş altındaysan velin ve antrenörünle hareket et.', 'thsf.org.tr', '2026-12-29'],
+    ['hv_takvim', '2027 yarışmaları ne zaman?', TAKVIM,
+      'Federasyon 2027 takvimini yayımladı; dal çok olduğu için tarihleri tek tek yazmıyorum. Federasyonun sitesindeki takvime bak; tarih ve yer değişebilir.', 'thsf.org.tr', '2026-12-29'],
+  ],
   // Halter — YSPORTS_EGITIM/FEDERASYONLAR/54_HALTER.md
   9: [
     ['ha_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
