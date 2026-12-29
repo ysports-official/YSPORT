@@ -875,6 +875,26 @@ for (const [soru, bek] of [
   ['puanlar nasıl veriliyor', 'sira'],
   ['kaç yaşında katılırım', 'yas'],
 ]) { const c = dalCevapla(47, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `47 ${soru}`); }
+// Tenis — YSPORTS_EGITIM/FEDERASYONLAR/20_TENIS.md
+for (const [soru, bek] of [
+  ['lisans için hangi belgeler gerekir', 'tn_lisans'],
+  ['kulüp değiştirmek istiyorum', 'tn_transfer'],
+  ['turuncu top ne demek', 'tn_top'],
+  ['maç kaç set', 'tn_sayi'],
+  ['tie break nedir', 'tn_sayi'],
+  ['ayak hatası nedir', 'tn_servis'],
+  ['servis çizgiye değerse', 'tn_cizgi'],
+  ['hakemsiz maçta kim karar verir', 'tn_cizgi'],
+  ['raketimi fırlatırsam', 'tn_ceza'],
+  ['maça geç kalırsam', 'tn_ceza'],
+  ['antrenörüm taktik verebilir mi', 'tn_koc'],
+  ['turnuvaya nasıl kayıt olurum', 'tn_turnuva'],
+  ['turnuvadan çekilirsem ceza alır mıyım', 'tn_turnuva'],
+  ['türkiye şampiyonası ne zaman', 'tn_takvim'],
+  ['hangi yaş grubundayım', 'yas'],
+  ['milli takıma nasıl girerim', 'secme'],
+  ['klasman puanı nasıl hesaplanır', 'sira'],
+]) { const c = dalCevapla(4, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `4 ${soru}`); }
 // Atıcılık
 for (const [soru, bek] of [
   ['silah almak istiyorum', 'ac_silah'], ['tüfek nereden satın alınır', 'ac_silah'], ['mermi fiyatları', 'ac_silah'], ['tabancayı nasıl taşırım', 'ac_silah'], ['ruhsat gerekir mi', 'ac_silah'], ['poligonda nelere dikkat etmeliyim', 'ac_emniyet'], ['emniyet kuralları', 'ac_emniyet'],

@@ -234,6 +234,7 @@ alanındaki
 alanından
 alanlar
 alanları
+alarak
 alayım
 alçak
 aldı
@@ -353,6 +354,7 @@ anlamadığın
 anlamına
 anlamlı
 anlamsız
+anlaşamazsanız
 anlaşma
 anlaşmada
 anlaşmadaki
@@ -432,6 +434,7 @@ aramana
 aramasını
 aramaya
 aramayı
+aran
 aranabilir
 aranacak
 aranamadı
@@ -593,6 +596,7 @@ atmak
 atmalarda
 atmalı
 atmalısın
+atmamak
 atta
 attan
 av
@@ -798,6 +802,7 @@ bartın
 bas
 basamak
 basamaklar
+basamaklarıdır
 basarak
 basarsan
 basic
@@ -819,6 +824,7 @@ başarısı
 başarısız
 başhakem
 başhakeme
+başhakemi
 başhakemin
 başhakemine
 başı
@@ -884,7 +890,6 @@ başvurabilirsin
 başvurmadan
 başvuru
 başvurudan
-başvurulabilir
 başvurulacağı
 başvurulamaz
 başvurular
@@ -1168,7 +1173,6 @@ birer
 bireyin
 bireysel
 biri
-biridir
 birikimlidir
 birikse
 biriktikçe
@@ -1459,6 +1463,7 @@ cezaları
 cezalı
 cezanın
 cezası
+cezasıdır
 cezasına
 cezasında
 cezaya
@@ -1487,6 +1492,7 @@ cümleyle
 çabuk
 çağır
 çağırabilir
+çağırın
 çağırmak
 çağırtabilir
 çağrı
@@ -1553,6 +1559,9 @@ cümleyle
 çekersin
 çekici
 çekil
+çekileceksen
+çekilirsem
+çekilmek
 çekilmiş
 çekilmişse
 çekim
@@ -1822,6 +1831,7 @@ defterlerini
 değdiği
 değdiğin
 değdirerek
+değen
 değer
 değeri
 değerine
@@ -1847,6 +1857,7 @@ değiliz
 değilse
 değilsen
 değilsin
+değip
 değişebilir
 değişen
 değişikliği
@@ -2302,6 +2313,7 @@ duvarda
 duvarın
 duyan
 duyarsan
+duyulur
 duyur
 duyurduğu
 duyurma
@@ -2790,6 +2802,7 @@ farka
 farkı
 farkına
 farkıyla
+farkla
 farklar
 farklı
 farklıdır
@@ -2867,6 +2880,7 @@ fikir
 fikri
 fikrî
 file
+fileye
 filtrele
 filtresi
 final
@@ -3179,6 +3193,7 @@ giriyoruz
 girme
 girmeden
 girmedi
+girmek
 girmektir
 girmeli
 girmelisin
@@ -3191,6 +3206,7 @@ girsin
 git
 gitme
 gitmeden
+gitmemek
 gitmez
 gitmezsen
 gitmiş
@@ -3480,8 +3496,10 @@ günleri
 günlerini
 günlük
 günü
+günüdür
 günün
 günündeki
+gününden
 gününe
 gününü
 güreş
@@ -3528,6 +3546,8 @@ haftalık
 haftamız
 haftanda
 haftanın
+haftasında
+haftasının
 haiz
 hak
 hakaret
@@ -3544,6 +3564,7 @@ hakemle
 hakemler
 hakemlerin
 hakemli
+hakemsiz
 hâkim
 hakkari
 hakkı
@@ -3844,6 +3865,9 @@ içe
 içecek
 içecekler
 içeren
+içeri
+içeride
+içeridedir
 içeriğe
 içeriği
 içeriğin
@@ -4237,6 +4261,7 @@ iyin
 iyisidir
 iyisindir
 iys
+izi
 izin
 izindir
 izinle
@@ -4406,6 +4431,7 @@ kalktığında
 kalktığını
 kalma
 kalmak
+kalmalı
 kalması
 kalmış
 kalori
@@ -4497,6 +4523,7 @@ kapsamında
 kapsamındaki
 kapsar
 kapsayan
+kaptan
 kaptanın
 kaptanına
 kar
@@ -5118,6 +5145,7 @@ kroşe
 kulaç
 kulak
 kulaklık
+kule
 kullan
 kullanabilir
 kullanabilirim
@@ -6063,6 +6091,7 @@ oynanabiliyordu
 oynanamaz
 oynanan
 oynanır
+oynanırken
 oynanmaz
 oynar
 oynarsın
@@ -6122,6 +6151,7 @@ oyununda
 öder
 ödevleri
 ödül
+öfkeyle
 öğren
 öğrenci
 öğrenciler
@@ -6512,7 +6542,6 @@ puanlar
 puanlara
 puanları
 puanların
-puanlarından
 puanlarının
 puanlı
 puansız
@@ -6529,6 +6558,7 @@ rahatsız
 rahvan
 rahvanda
 raket
+raketi
 raketim
 rakibe
 rakibi
@@ -6728,6 +6758,7 @@ sana
 sanat
 sanayi
 sanda
+sandalye
 sanıyor
 saniye
 saniyede
@@ -6797,6 +6828,7 @@ saygıyı
 saygıyla
 sayı
 sayıda
+sayıdan
 sayıdır
 sayılabilir
 sayılan
@@ -6826,6 +6858,7 @@ sayısı
 sayısına
 sayısında
 sayıydı
+sayıyı
 sayma
 saymak
 saymaya
@@ -6940,6 +6973,7 @@ seti
 setiyle
 setle
 setler
+setlik
 sette
 seviye
 seviyede
@@ -7030,7 +7064,6 @@ sıralamasını
 sıralamasının
 sıralamaya
 sıralamayı
-sıralamayla
 sıralanır
 sıralara
 sıralarda
@@ -7731,6 +7764,7 @@ tartışmasız
 tasarım
 tasarrufta
 tasarrufun
+taslağa
 taslağı
 taslağın
 taslak
@@ -7881,6 +7915,7 @@ temsilciyle
 temyiz
 tenis
 tenisi
+tenisinde
 tepeden
 tepelerden
 tepki
@@ -7899,6 +7934,7 @@ tersine
 tes
 tescil
 tescilli
+teselli
 tesisten
 teslim
 tespit
@@ -7965,6 +8001,7 @@ toplar
 toplayıp
 toplu
 toplulaştırılmış
+toprak
 topsuz
 topta
 toptancısı
@@ -8010,8 +8047,9 @@ turnuvalara
 turnuvalarda
 turnuvaları
 turnuvalarına
+turnuvalarında
 turnuvanın
-turnuvası
+turnuvasının
 turnuvasıyla
 turnuvaya
 turu
@@ -8062,6 +8100,8 @@ tutuştan
 tutuşu
 tutuyor
 tutuyorsa
+tuvalet
+tuvalete
 tüfek
 tüketici
 tüm
@@ -8655,6 +8695,7 @@ yaramadı
 yaramaz
 yararı
 yararına
+yararınadır
 yararlanmanızı
 yararlanmayı
 yaratıcılık
@@ -8725,6 +8766,7 @@ yarışmaları
 yarışmaların
 yarışmalarına
 yarışmalarında
+yarışmalarından
 yarışmalarını
 yarışmamış
 yarışmana
@@ -8866,7 +8908,9 @@ yazılıdır
 yazılım
 yazılımcıya
 yazılır
+yazılırım
 yazılırsa
+yazılırsın
 yazılışlar
 yazılıydı
 yazılıyor
@@ -9056,7 +9100,6 @@ yola
 yolda
 yoldan
 yollar
-yollardan
 yolu
 yolum
 yolumu
@@ -9168,6 +9211,7 @@ yükümlülüklerini
 yün
 yürümedi
 yürümediğini
+yürümek
 yürür
 yürürken
 yürürlük

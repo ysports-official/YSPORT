@@ -25,6 +25,29 @@ const ATLETIZM = [
     'Evet. 35 yaşını dolduran, vizeli lisansla master yarışlarına katılabilir. Engel ve alet ölçüleri genel kategoriden farklı olabilir. Her yarış master sporculara açık değildir; yarışmanın statüsüne bak.', GT, G2],
 ];
 export const DAL_EK = Object.freeze({
+  // Tenis — YSPORTS_EGITIM/FEDERASYONLAR/20_TENIS.md
+  4: [
+    ['tn_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      '6 yaşını dolduran, e-Devlet\'ten ya da il veya ilçe spor müdürlüğünden başvurur. 18 yaş altında veli izni, kulüp lisansında kulüp belgesi gerekir. Sezon 1 Ocak\'ta başlar, 31 Aralık\'ta biter; lisans her sezon vize ettirilir. Tekerlekli sandalye tenisinde alt yaş 9 yaştır.', 'ttf.org.tr', '2026-12-29'],
+    ['tn_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
+      'Kulübün izin verirse ve o sezon onun adına resmî lig ya da takım maçında oynamadıysan geçebilirsin; yeni kulüple sözleşme gerekir. İzin yoksa lisansın 2 yıl vizesiz kalmalı, o sürede yarışamazsın. Sezonda bir transfer yapılır. Okul nedeniyle il değiştirdiysen il müdürlüğüne sor.', 'ttf.org.tr', '2026-12-29'],
+    ['tn_top', 'Kırmızı, turuncu ve yeşil top ne demek?', /\b(kirmizi (top|kort)\w*|turuncu\w*|yesil\w*|10 yas alti\w*|mini tenis\w*)\b/,
+      '10 yaş altının basamaklarıdır. Kırmızı en küçük kortta, turuncu orta boy kortta, yeşil tam kortta oynanır. 2027 için hesabım: kırmızı 2019-2021, 8 yaş turuncu 2019, 9 yaş turuncu 2018-2019, 10 yaş yeşil 2017-2018 doğumlular. 2027 ilanını görmedim; federasyonun sitesinden kontrol et.', 'ttf.org.tr', '2026-12-29'],
+    ['tn_sayi', 'Sayı, set ve tie-break nasıl işler?', /\b(set(i|ler|te|le)?|kac set\w*|tie\w*|tay ?brek\w*|avantaj\w*|deuce|oyun kac\w*|mac\w* kac\w*|sayi(lar|lari)? nasil\w*)\b(?!.*\barasi)/,
+      'Oyun 15, 30, 40 diye gider. Seti iki farkla 6 oyuna ulaşan alır; 6-6 olunca iki farkla 7 sayılık tie-break oynanır. Ulusal turnuvada tekler ana tablo üç set üzerindendir. Eleme, teselli ve çiftlerde setler 1-1 olursa 10 sayılık maç tie-break oynanır.', 'ttf.org.tr', '2026-12-29'],
+    ['tn_servis', 'Ayak hatası nedir, fileye değen servis tekrar edilir mi?', /^(?!.*\bcizgi\w* deg).*\b(servis\w*|ayak hata\w*|net(e|i)? deg\w*|filey\w* deg\w*|cift hata\w*)\b/,
+      'Topa vurmadan önce arka çizgiye basmak, içeri girmek, yürümek ya da koşmak ayak hatasıdır. Üst üste iki servis hatası sayıyı kaybettirir. Fileye değip doğru kutuya düşen servis büyüklerde ve 10 yaş altında tekrarlanır; ulusal 12-18 yaş turnuvalarında oyun devam eder.', 'ttf.org.tr', '2026-12-29'],
+    ['tn_cizgi', 'Hakemsiz maçta top içeride mi, kim karar verir?', /\b(hakemsiz\w*|cizgi\w*|iceride\w*|disarida\w*|(top|out|aut) (icer|disar|cik)\w*|topun izi\w*)\b(?!.*\bservis)/,
+      'Herkes kendi sahasına düşen topa karar verir. Çağrıyı hemen ve duyulur yap; emin değilsen karar rakibin yararınadır. Çizgiye değen top içeridedir. Toprak kortta izi göster. Servis atan, skoru her sayıdan önce söyler. Anlaşamazsanız başhakemi ya da gözlemci hakemi çağırın.', 'ttf.org.tr', '2026-12-29'],
+    ['tn_ceza', 'Raket atarsam ya da geç kalırsam ne olur?', /\b(raket\w* (at|kir|firlat|vur)\w*|gec kal\w*|gecik\w*|davranis\w*|ihtar\w*|hukmen\w*|diskalifiye\w*|ceza puan\w*|kufr?et\w*)\b(?!.*\bcekil)/,
+      'Raketi öfkeyle atmak ya da vurmak davranış ihlalidir. Sıra uyarı, puan cezası, oyun cezasıdır; ağır durumda başhakem hemen ihraç edebilir. 52 haftada 10 ceza puanı 4 hafta men demektir. Liglerde 15 dakika içinde kortta olmayan maçı kaybeder; bireysel turnuvada süreyi başhakeme sor.', 'ttf.org.tr', '2026-12-29'],
+    ['tn_koc', 'Maçta taktik alabilir, tuvalete gidebilir miyim?', /\b(taktik\w*|kocluk\w*|tuvalet\w*|mola\w*|antrenor\w* (yardim|konus|kort)\w*|set arasi\w*)\b/,
+      'Bireysel ulusal turnuvada kule hakemi yoksa taktik alamazsın. Varsa belirlenen tek kişi kısa yardım edebilir, sayı oynanırken yasaktır. 10 yaş altında ve takım maçında kural farklıdır; önce başhakeme sor. Üç setlik tekler maçında, hakemden izin alarak set arasında bir tuvalet aran vardır.', 'ttf.org.tr', '2026-12-29'],
+    ['tn_turnuva', 'Turnuvaya nasıl yazılırım, çekilirsem ne olur?', /\b(turnuva\w* (nasil |icin )?(yazil|kayit|kaydol|katil|basvur|gir|cekil|git)\w*|cekil\w*|i ?kort\w*|son basvuru\w*)\b/,
+      'I-Kort sisteminden yazılırsın; başvuru genelde turnuva haftasının pazartesi gününden 13 gün önceki salı biter. Çekileceksen 7 gün önceki pazartesi saat 12.00 olmadan çekil. Geç çekilmek ceza puanı getirir; hiç gitmemek ya da imza atmamak 6 puandır. 10 yaş ve hafta sonu turnuvalarında günler farklıdır.', 'ttf.org.tr', '2026-12-29'],
+    ['tn_takvim', '2027 yarışmaları ne zaman?', TAKVIM,
+      '2027 takvimi henüz taslaktır; tarihler turnuva haftasının ilk günüdür. Taslağa göre Açık Kort Türkiye Şampiyonası 24 Mayıs, Kapalı Kort Türkiye Şampiyonası 6 Aralık haftasında. Gelişim Ligi il birinciliği 14 yaşta 12 Nisan, 12 yaşta 26 Nisan haftasında. Kesin takvim için federasyonun sitesine bak.', 'ttf.org.tr', '2026-12-29'],
+  ],
   // Olta Balıkçılığı — YSPORTS_EGITIM/FEDERASYONLAR/17_SUALTI.md
   47: [
     ['ob_guvenlik', 'Oltaya giderken neye dikkat etmeliyim?', /\b(dikkat\w*|guvenli\w*|tek basi\w*|yalniz\w*|can yele\w*|suya (dus|gir)\w*|firtina\w*|dalga\w*|kayalik\w*|tekne\w*)\b/,
