@@ -25,6 +25,31 @@ const ATLETIZM = [
     'Evet. 35 yaşını dolduran, vizeli lisansla master yarışlarına katılabilir. Engel ve alet ölçüleri genel kategoriden farklı olabilir. Her yarış master sporculara açık değildir; yarışmanın statüsüne bak.', GT, G2],
 ];
 export const DAL_EK = Object.freeze({
+  // Kürek — YSPORTS_EGITIM/FEDERASYONLAR/67_KUREK.md
+  27: [
+    ['ku_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      '12 yaşını dolduran, il ya da ilçe spor müdürlüğüne başvurur; 18 yaş altında veli izni gerekir. Lisans her takvim yılı vize ettirilir. Yarışmak için federasyonun yarışma kategori formunu da doldurursun. İstenen belgeleri kulübüne ya da müdürlüğe sor.', 'tkf.gov.tr', '2026-12-29'],
+    ['ku_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
+      'Sezonda bir kez transfer olunur. Kulübün yazılı izin verirse ve o sezon onun adına resmî yarışmaya çıkmadıysan geçebilirsin; millî yarışlar ve seçmeler sayılmaz. İzin yoksa kural olarak iki yıl beklenir. Okul ya da ailenin taşınması gibi istisnaları il müdürlüğüne sor.', 'tkf.gov.tr', '2026-12-29'],
+    ['ku_yelek', 'Yüzme bilmek ve can yeleği zorunlu mu?', /(\byuzme(yi|k)? (bil|ogren|sart|gerek|zorunlu)\w*|\byele[kg]\w*)/,
+      'Kural: Yarışmak için yüzme bilmek şarttır. Deniz küreğinde yelek kürekçinin üzerinde ya da hemen yanında olur, dümenci hep giyer. Durgunsu yarış kuralında yelek zorunluluğu bulamadım. Tavsiye: Bu, yeleksiz güvenli demek değildir; iyi yüzsen de yeleğini tak ve antrenörünün kuralına uy.', 'tkf.gov.tr', '2026-12-29'],
+    ['ku_devril', 'Tekne devrilirse ne yapmalıyım, tek başıma suya çıkabilir miyim?', /\b(devril\w*|alabora\w*|suya dus\w*|tekne\w* bat\w*|tek basima\w*|yalniz (basima|cik)\w*|soguk\w*|firtina\w*|ruzgar\w*|kotu hava\w*|hava\w* (cok )?kotu\w*)\b/,
+      'Sakin ol, tekneye tutun, mümkünse üstüne çık, bağırıp yardım iste; kıyıya yüzmeye kalkma. Tek başına, antrenörsüz ve takip botsuz suya çıkma; kötü havada ve soğuk suda da çıkma. Devrilmeyi önce antrenörünle güvenli yerde çalış. Bunlar güvenlik tavsiyesidir.', 'tkf.gov.tr', '2026-12-29'],
+    ['ku_tekne', 'Hangi tekneler ve mesafeler var?', /^(?!.*\b(devril|alabora|bat(ar|ti))).*\b(tekne\w*|mesafe\w*|kac metre\w*|tek cifte\w*|iki cifte\w*|iki tek\w*|dort (tek|cifte)\w*|sekiz tek\w*)\b/,
+      'Durgunsuda tek çifte, iki çifte, iki tek, dört tek, dört çifte ve sekiz tek vardır; bazıları dümencilidir. U17, U19, U23 ve büyükler 2000 metre, U15 ve master 1000 metre yarışır. Bazı yarışlarda mesafe kısalır. Hangi teknenin yarışacağı yarışmanın bülteninde yazar.', 'tkf.gov.tr', '2026-12-29'],
+    ['ku_cikis', 'Hatalı çıkış yaparsam ya da geç kalırsam?', /^(?!.*ergometre).*\b((hatali|erken|yanlis) cik\w*|cikis\w*|gec kal\w*|gecik\w*|sari kart\w*|diskalifiye\w*)\b/,
+      'Durgunsuda yarıştan 2 dakika önce çıkış çizgisinde hazır ol. Geç kalana sarı kart verilir, çıkış saatinden sonra gelen yarışa alınmaz. Hatalı çıkış da sarı karttır; aynı yarışta iki sarı kart yarış dışı bırakır. Uzun mesafe deniz küreğinde hatalı çıkışa süre cezası verilir.', 'tkf.gov.tr', '2026-12-29'],
+    ['ku_kulvar', 'Kulvarımdan çıkarsam ceza alır mıyım?', /\b(kulvar\w*|kirmizi kart\w*|engelle\w*|carp(is|ma|ti)\w*)\b/,
+      'Durgunsuda kulvarından çıkıp avantaj sağlarsan hakem seni uyarır; dönmezsen kırmızı kartla yarış dışı kalırsın. Rakibini engellersen uyarı, sarı ya da doğrudan kırmızı kart görebilirsin. Hakem "dur" derse hemen dur; çarpışmayı önlemek için söyler.', 'tkf.gov.tr', '2026-12-29'],
+    ['ku_ergo', 'Ergometre yarışı nasıl yapılır?', /\b(ergometre\w*|salon (yaris|sampiyona)\w*)\b/,
+      'Yarıştan 2 dakika önce ergometrede oturmuş ol; geç kalana sarı kart verilir. Direnç ayarını önceden yap, bireysel yarışta sonradan değiştiremezsin. "Çık" komutundan önce çekmek de sarı karttır; iki sarı kart yarış dışı bırakır. 2027 Türkiye Salon Şampiyonasında U15 1000, diğerleri 2000 metre çeker.', 'tkf.gov.tr', '2026-12-29'],
+    ['ku_deniz', 'Deniz küreği ve beach sprint nedir?', /\b(deniz kure\w*|beach\w*|kumsal\w*|duba\w*)\b/,
+      'Uzun mesafe yarışı genelde 6-8 kilometredir; kulvar yoktur, hiçbir dönüş dubası atlanmaz. Beach sprint yarışında ekipten bir koşucu kumsalda tekneye koşar; tekne yaklaşık 250 metre gidip döner, sonra bir sporcu inip varışa koşar. Dubayı yanlış dönmek süre cezası getirir.', 'tkf.gov.tr', '2026-12-29'],
+    ['ku_itiraz', 'Nasıl itiraz edilir?', ITIRAZ,
+      'Durgunsuda tekneden inmeden elini kaldırıp takip hakemine söyle; kulüp sorumlun en geç 30 dakika içinde yazılı başvurur. Deniz küreğinde bitiş alanından ayrılmadan elini kaldır; yazılı itiraz, karar ya da sonuç açıklandıktan sonra en çok bir saat içinde yapılır. Antrenörüne hemen haber ver.', 'tkf.gov.tr', '2026-12-29'],
+    ['ku_takvim', '2027 yarışmaları ne zaman?', TAKVIM,
+      'Türkiye Salon Şampiyonası 17 Ocak 2027, İstanbul; lisans için son gün 13 Ocak. Büyükler Türkiye Kupası 16-18 Nisan, Şampiyonası 28-30 Mayıs. Gençler Türkiye Kupası 2-4 Temmuz, Şampiyonası 27-29 Ağustos. Beach Sprint Türkiye Şampiyonası 3-5 Eylül. Tarihler değişebilir; federasyonun takvimine bak.', 'tkf.gov.tr', '2026-12-29'],
+  ],
   // Kickboks — YSPORTS_EGITIM/FEDERASYONLAR/65_KICK_BOKS.md
   42: [
     ['kb_lisans', 'Lisans ve vize için ne gerekir?', LISANS,

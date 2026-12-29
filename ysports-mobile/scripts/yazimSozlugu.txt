@@ -223,6 +223,7 @@ alanın
 alanına
 alanında
 alanındaki
+alanından
 alanlar
 alanları
 alayım
@@ -526,6 +527,7 @@ atlama
 atlamada
 atlamak
 atlanır
+atlanmaz
 atlar
 atlayış
 atlayışın
@@ -542,6 +544,7 @@ atmalı
 atmalısın
 atta
 attan
+avantaj
 avantajı
 averaja
 avı
@@ -640,6 +643,7 @@ bağımlılık
 bağımsız
 bağımsızdır
 bağır
+bağırıp
 bağışlama
 bağla
 bağlamak
@@ -718,7 +722,6 @@ bantta
 bar
 baraj
 barajı
-barajını
 barfiks
 barındırılır
 barındırılmaktadır
@@ -827,6 +830,7 @@ bayrakta
 bayram
 baz
 bazı
+bazıları
 bazında
 bazlı
 becerisine
@@ -1141,6 +1145,7 @@ boşluk
 boşlukları
 boşsa
 boştu
+botsuz
 bowling
 boy
 boyalı
@@ -1260,6 +1265,7 @@ bükerek
 bükülme
 bükülmesi
 bülteninde
+bültenine
 bünyesinde
 bünyesindeki
 bürünme
@@ -1385,10 +1391,12 @@ cümleyle
 çapraz
 çaprazdan
 çarparsan
+çarpışmayı
 çarşamba
 çatısı
 çatışması
 çek
+çeker
 çekersin
 çekici
 çekil
@@ -1403,6 +1411,7 @@ cümleyle
 çekişi
 çekme
 çekmede
+çekmek
 çekmeliyim
 çektiklerin
 çelişir
@@ -1453,6 +1462,7 @@ cümleyle
 çıkılamamasında
 çıkılamaz
 çıkılmaz
+çıkıp
 çıkış
 çıkışa
 çıkışı
@@ -1730,6 +1740,7 @@ dengeli
 dengeyi
 denince
 deniyordu
+deniz
 denizli
 depomuzda
 der
@@ -1751,6 +1762,7 @@ derinlik
 derlemeler
 derlemesi
 dernek
+derse
 deste
 desteği
 desteğin
@@ -1774,7 +1786,9 @@ devredir
 devreler
 devreye
 devri
+devrilirse
 devrilirsem
+devrilmeyi
 dış
 dışa
 dışarıda
@@ -1818,6 +1832,7 @@ dipte
 direğe
 direği
 direkt
+direnç
 dirseğe
 dirseğin
 dirsek
@@ -1942,6 +1957,7 @@ doldurulmaz
 doldurulur
 doldurunca
 doldurur
+doldurursun
 dolmadan
 dolmalı
 dolmuş
@@ -1986,6 +2002,7 @@ dönerek
 dönersen
 dönme
 dönmek
+dönmezsen
 dönsün
 dönük
 dönün
@@ -2008,6 +2025,8 @@ dörtte
 döven
 dövüş
 dripling
+dubası
+dubayı
 dur
 duraksamadan
 duraksamak
@@ -2052,8 +2071,10 @@ duvarda
 duvarın
 duyarsan
 duyur
+duyurduğu
 duyurma
 duyuru
+duyuruda
 duyurudaki
 duyurulacak
 duyurulan
@@ -2078,6 +2099,7 @@ düğmesine
 düğmeyle
 düğüm
 düğün
+dümenci
 dün
 dünya
 dünyasına
@@ -2214,6 +2236,7 @@ ekip
 ekipman
 ekipmanını
 ekipmanla
+ekipten
 ekle
 ekledi
 eklediği
@@ -2329,6 +2352,7 @@ engellenmeden
 engeller
 engellerde
 engellerim
+engellersen
 engelleyebilirsin
 engelleyemezsin
 engelleyerek
@@ -2617,6 +2641,7 @@ formasında
 formayı
 formda
 formu
+formunu
 forvet
 fotoğraf
 fotoğrafı
@@ -3673,12 +3698,14 @@ indirme
 indirmeye
 indirsin
 inilmez
+inip
 iniş
 inişi
 inişin
 inişini
 inişte
 iniyor
+inmeden
 inmesi
 inmeyi
 insan
@@ -3997,6 +4024,7 @@ kalkar
 kalkınca
 kalkış
 kalkışı
+kalkma
 kalkmazsa
 kalktığında
 kalktığını
@@ -4173,6 +4201,7 @@ kartları
 kartlarını
 kartlarıyla
 kartta
+karttır
 kas
 kasığa
 kasık
@@ -4219,6 +4248,7 @@ katılımını
 katılıp
 katılır
 katılırım
+katılırsın
 katılma
 katılmak
 katılmaması
@@ -4425,6 +4455,7 @@ kıyafetini
 kıyafetle
 kıyafette
 kıyaslanmaz
+kıyıya
 kız
 kızak
 kızakta
@@ -4440,6 +4471,7 @@ kilo
 kilogram
 kilogramdı
 kilometre
+kilometredir
 kilon
 kim
 kime
@@ -4526,6 +4558,7 @@ komple
 komşu
 komut
 komutları
+komutundan
 komutuyla
 konaklama
 kondisyon
@@ -4604,6 +4637,7 @@ koş
 koşar
 koşarım
 koşu
+koşucu
 koşuda
 koşul
 koşulları
@@ -4724,9 +4758,12 @@ kulüpte
 kulüpten
 kulvar
 kulvarda
+kulvarımdan
 kulvarında
+kulvarından
 kumar
 kumaş
+kumsalda
 kupa
 kupalarda
 kupalardaki
@@ -4836,7 +4873,10 @@ küçülttük
 küçülttüm
 küfür
 küpe
+küreği
+küreğinde
 kürek
+kürekçinin
 küresel
 kütahya
 kütüphanesi
@@ -5140,6 +5180,7 @@ mü
 mücadele
 mücbir
 müdahale
+müdürlüğe
 müdürlüğü
 müdürlüğünden
 müdürlüğüne
@@ -5150,6 +5191,7 @@ mükerrer
 mülkiyet
 mümkün
 mümkündür
+mümkünse
 münhasır
 münhasırlık
 müsabaka
@@ -5497,6 +5539,7 @@ otomotiv
 otp
 oturarak
 oturmak
+oturmuş
 oturum
 oturumun
 oturumunuz
@@ -5638,6 +5681,7 @@ oyununda
 ölçüp
 ölçüsünde
 ölçüt
+ölçütler
 ölçütlere
 ölçütleri
 ölçütlerine
@@ -5694,6 +5738,7 @@ oyununda
 önkola
 önlem
 önleme
+önlemek
 önlemler
 önlerim
 önlüğünün
@@ -5958,6 +6003,7 @@ rakibimi
 rakibin
 rakibinden
 rakibine
+rakibini
 rakibinin
 rakibinle
 rakip
@@ -6075,6 +6121,7 @@ sağlama
 sağlamakla
 sağlanır
 sağlar
+sağlarsan
 sağlayamaz
 sağlayıcı
 sağlayıcıdır
@@ -6109,6 +6156,7 @@ sakatlık
 sakatlıktan
 sakıncalı
 sakıncalıdır
+sakin
 sakinleştir
 sakla
 saklama
@@ -6596,6 +6644,7 @@ sorumluluğu
 sorumluluğun
 sorumluluğundur
 sorumluluk
+sorumlun
 sorumluna
 sorumlusu
 sorumlusudur
@@ -7134,6 +7183,7 @@ tekne
 tekneden
 tekneler
 tekneleri
+teknenin
 tekneye
 tekniği
 tekniğimi
@@ -7358,6 +7408,7 @@ tutulmaz
 tutulmuyordu
 tutulur
 tutuluyor
+tutun
 tutunca
 tutuş
 tutuşta
@@ -7600,6 +7651,7 @@ van
 var
 vardı
 vardır
+varışa
 varlığı
 varlığını
 varsa
@@ -7931,6 +7983,7 @@ yarışa
 yarışabileceğin
 yarışabilir
 yarışabilirim
+yarışacağı
 yarışacağın
 yarışamayacağını
 yarışamaz
@@ -8412,6 +8465,7 @@ yüze
 yüzeyde
 yüzme
 yüzmeye
+yüzsen
 yüzü
 yüzük
 yüzünden
