@@ -17,6 +17,15 @@
 | 49 Ritmik Jimnastik | 25 | ilk deneme 62 / 10 / 3, sonra 73 / 0 / 2 (75 soru) | 0 |
 | 50 Trampolin | 23 | ilk deneme 54 / 12 / 3, sonra 65 / 2 / 2 (69 soru) | 0 (ilk denemede 1) |
 | 24 Kızak | 23 | ilk deneme 57 / 9 / 3, sonra 68 / 1 / 0 (69 soru) | 0 |
+| 3 Voleybol | 25 | ilk deneme 63 / 5 / 7, sonra 72 / 0 / 3 (75 soru) | 0 (ilk denemede 1) |
+| 15 Taekwondo | 22 | ilk deneme 44 / 17 / 5, sonra 60 / 0 / 6 (66 soru) | 0 |
+| 2 Basketbol | 29 | ilk deneme 70 / 11 / 6, sonra 81 / 0 / 6 (87 soru) | 0 |
+| 5 Boks | 22 | ilk deneme 56 / 8 / 2, sonra 65 / 0 / 1 (66 soru) | 0 (ilk denemede 2) |
+| 16 Karate | 24 | ilk deneme 58 / 11 / 3, sonra 66 / 3 / 3 (72 soru) | 0 (ilk denemede 1) |
+| 6 Güreş | 23 | ilk deneme 61 / 6 / 2, sonra 64 / 4 / 1 (69 soru) | 0 (ilk denemede 2) |
+| 7 Yüzme | 20 | ilk deneme 53 / 3 / 4, sonra 57 / 0 / 3 (60 soru) | 0 (ilk denemede 1) |
+| 42 Kickboks | 19 | ilk deneme 47 / 10 / 0, sonra 54 / 3 / 0 (57 soru) | 0 (ilk denemede 1) |
+| 31 Atletizm | 21 | ilk deneme 54 / 6 / 3, sonra 60 / 0 / 3 (63 soru) | 0 (ilk denemede 2) |
 
 Pilot maliyeti (30.12.2026): 18 dakika, 5 saatlik %7 → %20, haftalık %56 → %58; arama motorunun yazılması dahil. Metin dosyası 21 KB.
 Bilinen sınır: süzgeçler ve eski kurallar önce geldiği için "saenchai şampiyonlukları" tahmin, "eldivenli dövüş ne zaman çıktı" malzeme cevabı alır.
