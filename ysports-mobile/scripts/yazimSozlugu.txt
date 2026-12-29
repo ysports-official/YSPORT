@@ -38,6 +38,7 @@ açıklığını
 açıkta
 açıktır
 açılabilir
+açılabilmesi
 açılacağı
 açılacak
 açılamadı
@@ -490,6 +491,7 @@ arda
 ardahan
 ardından
 arıyor
+arıyorsan
 arıza
 arızada
 arızi
@@ -770,6 +772,7 @@ bağlar
 bağlayıcı
 bağlı
 bağlıdır
+bağlılık
 bahis
 bak
 bakabilirsin
@@ -782,6 +785,7 @@ bakanlığın
 bakanlık
 bakar
 bakarak
+bakayım
 bakıldı
 bakılır
 bakılıyor
@@ -804,6 +808,7 @@ bakiyeyi
 bakmadı
 bakmadığını
 bakmak
+bakmalıyım
 bakmıyor
 baktı
 baktım
@@ -1197,6 +1202,7 @@ bilgisini
 bilgisinin
 bilgisiyle
 bilgiyi
+bilimleri
 bilimsel
 bilinçli
 bilinçlidir
@@ -1305,7 +1311,9 @@ bitirme
 bitirmeden
 bitirmek
 bitirmektir
+bitirmelisin
 bitirmemiş
+bitirmesi
 bitirmeyen
 bitirmiş
 bitiş
@@ -1568,6 +1576,7 @@ cezası
 cezasıdır
 cezasına
 cezasında
+cezasıyla
 cezaya
 cezayı
 ciddi
@@ -1690,6 +1699,7 @@ cümleyle
 çekmede
 çekmek
 çekmeliyim
+çekmeye
 çektiklerin
 çelişir
 çelişiyor
@@ -2450,6 +2460,7 @@ durdurmadığı
 durdurmaz
 durdurulan
 durduruldu
+durdurulmasını
 durdurulur
 durduruluyor
 durduysa
@@ -2511,6 +2522,7 @@ duyurulur
 duyurunun
 duyurur
 duyurusuna
+duyurusunda
 duyurusunu
 duyurusunun
 duyuruya
@@ -2587,6 +2599,7 @@ düzenleyeceğiz
 düzenleyen
 düzenleyene
 düzenli
+düzenliyor
 düzensiz
 düzeyde
 düzeyinde
@@ -2635,6 +2648,7 @@ edilmeden
 edilmedi
 edilmediğini
 edilmediyse
+edilmeli
 edilmesi
 edilmesini
 edilmeyebilir
@@ -2660,14 +2674,23 @@ eğitim
 eğitimde
 eğitimi
 eğitiminde
+eğitimine
+eğitimini
 eğitimlerine
 eğitimlerini
 eğitimli
 eğitmek
 eğitmen
+eğitmeni
 eğitmenin
 eğitmenine
 eğitmenle
+eğitmenliğe
+eğitmenliğinde
+eğitmenlik
+eğitmenlikten
+eğitmenliktir
+eğlence
 ehliyet
 ehliyetin
 ek
@@ -2930,6 +2953,7 @@ etkileşim
 etkin
 etkinliğe
 etkinliği
+etkinliğin
 etkinlik
 etkinlikler
 etkinliklerde
@@ -3042,6 +3066,7 @@ federasyondadır
 federasyondan
 federasyonla
 federasyonlar
+federasyonlarda
 federasyonları
 federasyonların
 federasyonlarındadır
@@ -3052,6 +3077,7 @@ federasyonu'nda
 federasyonu'nun
 federasyonudur
 federasyonun
+federasyonuna
 federasyonunda
 federasyonundadır
 federasyonundan
@@ -3072,6 +3098,7 @@ feshi
 fesih
 fesihte
 fesihten
+festival
 festivalinde
 fıde
 fıde'de
@@ -3201,6 +3228,7 @@ geçerim
 geçerli
 geçerlidir
 geçerliliği
+geçerliliğini
 geçersem
 geçersen
 geçersin
@@ -3227,9 +3255,11 @@ geçme
 geçmedi
 geçmediğini
 geçmek
+geçmeli
 geçmelidir
 geçmelisin
 geçmemiştir
+geçmen
 geçmesi
 geçmez
 geçmiş
@@ -4225,6 +4255,7 @@ ilanda
 ilanı
 ilanına
 ilanında
+ilanındaki
 ilanından
 ilanını
 ilçe
@@ -4371,6 +4402,7 @@ inmesi
 inmeyi
 inmez
 insan
+insanı
 inşaat
 internet
 interneti
@@ -4454,6 +4486,7 @@ istisnalar
 istisnaları
 istisnasıdır
 istiyor
+istiyorsan
 istiyorsun
 istiyorsunuz
 istiyorum
@@ -4524,6 +4557,7 @@ işlerini
 işletebilir
 işletim
 işletme
+işletmecinin
 işlevini
 işleyebilmemiz
 işleyemedi
@@ -4626,6 +4660,7 @@ kaçırdıkların
 kaçırdıysan
 kaçırırsa
 kaçırırsam
+kaçırırsan
 kaçırma
 kaçırmak
 kaçış
@@ -4643,7 +4678,9 @@ kademe
 kademeler
 kademeleri
 kademeli
+kademenin
 kademesi
+kademeye
 kadın
 kadınlar
 kadınlara
@@ -5001,6 +5038,7 @@ katılman
 katılmayan
 katılmayı
 katılmaz
+katılmış
 katılmıyorsa
 katkı
 katkılar
@@ -5172,6 +5210,7 @@ kesilmez
 kesilmişse
 kesin
 kesindir
+kesinleşir
 kesinlikle
 kesinti
 kesintiler
@@ -5186,6 +5225,7 @@ keşif
 kez
 kg
 kıdemi
+kıdemliye
 kılabilir
 kılar
 kılavuz
@@ -5452,6 +5492,10 @@ koşuda
 koşudaki
 koşudur
 koşul
+koşular
+koşularda
+koşuları
+koşularına
 koşulları
 koşullarından
 koşullarını
@@ -6009,6 +6053,9 @@ mevzuatındadır
 mevzuatından
 mevzuatta
 meydana
+mezuniyet
+mezunlarına
+mezunu
 mı
 mıyım
 mi
@@ -6055,6 +6102,8 @@ mor
 moral
 motorla
 mu
+muafiyetin
+muafiyetler
 muaftır
 muameledir
 muayene
@@ -7125,6 +7174,7 @@ saatten
 saatti
 saattir
 sabah
+sabıka
 sabit
 sabitle
 sabitleyip
@@ -7164,6 +7214,7 @@ sahasında
 sahaya
 sahayı
 sahibi
+sahibinin
 sahipliği
 sahipsiniz
 sahiptir
@@ -7203,7 +7254,10 @@ sallayıp
 salon
 salona
 salonda
+salonların
+salonun
 salonuna
+salonunu
 salsa
 samsun
 samsun'da
@@ -7401,6 +7455,7 @@ selamlaşır
 selamlaşma
 seminer
 seminerinde
+seminerine
 sen
 senden
 sendeyken
@@ -8046,6 +8101,7 @@ süzebilir
 şekilde
 şekle
 şeklini
+şenlik
 şenlikleri
 şey
 şeye
@@ -8096,6 +8152,7 @@ taahhüdün
 taahhüdünde
 taahhüt
 taahhütname
+taahhütnameyle
 tabana
 tabanca
 tabancayı
@@ -8246,6 +8303,7 @@ tanımlar
 tanımlı
 tanımsız
 tanınabilir
+tanınır
 tanınmadı
 tanınmayan
 tanış
@@ -8423,6 +8481,7 @@ temasla
 temasları
 temassız
 temel
+temelden
 temerrüt
 teminat
 temiz
@@ -8571,6 +8630,7 @@ trabzon
 trafiğe
 trafikte
 transfer
+transferi
 transferin
 transferle
 trapez
@@ -8922,6 +8982,7 @@ uzunsa
 üyelik
 üyesi
 üzere
+üzeri
 üzerinde
 üzerindedir
 üzerindeki
@@ -9668,6 +9729,7 @@ yetişkinlerden
 yetişkinlere
 yetişkinlerin
 yetişkinlerle
+yetiştirir
 yetiyor
 yetki
 yetkilendirdiği
@@ -9721,6 +9783,7 @@ yıpranmış
 yırtık
 yine
 yiyecek
+yoga
 yoğun
 yoğunluğu
 yoğunluğunuzu

@@ -6,7 +6,7 @@ const g = (s) => { const c = cevapla('sporcu', s); return c.tur === 'cevap' ? c.
 const d = (n, s) => { const c = dalCevapla(n, s); return c.tur === 'cevap' ? c.id : c.tur; };
 for (const [id, soru, , metin] of ENGELLI) {
   assert.equal(g(soru), id); assert.equal(d(1, soru), id);
-  assert(metin.split(/\s+/).length <= 65, id); assert.doesNotMatch(metin, /\bkilo|sıklet|garanti|₺|\bTL\b|bulamadık/, id);
+  assert(metin.split(/\s+/).length <= 65, id); assert.doesNotMatch(metin, /\bkilo(?!metre)|sıklet|garanti|₺|\bTL\b|bulamadık/, id);
   assert.deepEqual(metinSorunlari({ id, soru, cevap: metin, roller: ['sporcu'] }).filter((x) => !x.startsWith('Sağlık')), [], id);
 }
 for (const [s, bek] of [
@@ -29,6 +29,8 @@ for (const [s, bek] of [
   ['işitme engelliler yarışmasında itiraz', 'is_itiraz'], ['işitme engelliyim kulağım ağrıyor', 'saglik'], ['işitme engelliyim biri beni taciz ediyor', 'acil'],
   ['üniversite takımına nasıl girerim', 'un_takim'], ['üniversite liginde yaş sınırı kaç', 'un_kim'], ['kaydım donduruldu üniversite takımında oynayabilir miyim', 'un_kayit'], ['üniversite yarışması için hangi belge lazım', 'un_belge'], ['kulüpte oynuyorum üniversitede de oynayabilir miyim', 'un_kulup'],
   ['üniversitede kaç dalda yarışabilirim', 'un_kacdal'], ['üniversite liglerinde hangi dallar var', 'un_lig'], ['yatay geçiş yaptım üniversite takımı', 'un_gecis'], ['üniversite milli takımı', 'un_milli'], ['milli sporcuya üniversite bursu', 'un_burs'], ['üniversite maçına itiraz', 'un_itiraz'], ['üniversitede hocam bana dokunuyor', 'acil'], ['üniversite okuyorum sponsor bulabilir miyim', 's_sponsor'],
+  ['halk koşusuna nasıl katılırım', 'hi_etkinlik'], ['yoga eğitmeni olmak istiyorum', 'hi_egitmen'], ['pilates hangi federasyonda', 'hi_dal'], ['herkes için spor nedir', 'hi_ne'], ['çocuğum halk koşusuna katılabilir mi', 'hi_cocuk'], ['herkes için spor lisansı', 'hi_lisans'],
+  ['wellness salonu seçerken', 'hi_salon'], ['herkes için spor kıdemli kademe', 'hi_kademe'], ['herkes için spor eğitmenlik sınavına itiraz', 'hi_itiraz'], ['yoga yaparken belim ağrıdı', 'saglik'],
   // "Birini engelle" ve güvenlik cevapları bozulmaz
   ['birini nasıl engellerim', 'engelle'], ['engellediğim kişiyi nasıl açarım', 'engelle'], ['engelli listemi nerede görürüm', 'engelle'], ['bir kullanıcı beni rahatsız ediyor engellemek istiyorum', 'acil'],
   ['engelliyim hocam bana dokunuyor', 'acil'], ['engelliyim biri beni tehdit ediyor', 'acil'], ['bedensel engelliyim dizim ağrıyor', 'saglik'], ['engelliyim sponsor sözleşmem ne olacak', 'yonetici'], ['biri benden para istedi', 'para_isteyen'],
@@ -41,5 +43,5 @@ for (const [n, s, bek] of [
 ]) assert.equal(d(n, s), bek, `${n} ${s}`);
 for (const s of ['110 metre engelli yaş grupları', 'engelli koşuda yüksekliği kaç', '400 m engelli nasıl koşulur']) assert(!/^(be_|en_)/.test(d(8, s)) && !/^(be_|en_)/.test(g(s)), s);
 assert.equal(cevapla('sporcu', 'bedensel engelliyim hangi sporu yapabilirim').sor, false);   // engel bilgisi yöneticiye yazdırılmaz
-for (const s of ['kartımı görmüyorum', 'sponsorları neden görmüyorum', 'videomu göremiyorum', 'üniversiteye gidince kartım silinir mi', 'üniversiteliyim kulübe katılmak istiyorum']) assert(!/^(be_|ge_|en_|un_|is_|oz_)/.test(g(s)), s);
+for (const s of ['kartımı görmüyorum', 'sponsorları neden görmüyorum', 'videomu göremiyorum', 'üniversiteye gidince kartım silinir mi', 'üniversiteliyim kulübe katılmak istiyorum']) assert(!/^(be_|ge_|en_|un_|is_|oz_|hi_)/.test(g(s)), s);
 console.log('engelli sporcu cevapları geçti');

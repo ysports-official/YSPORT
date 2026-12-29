@@ -38,13 +38,15 @@ const OZEL = /\b(zihinsel (ve \w+ )?engel\w*|otizm\w*|otistik\w*|down sendrom\w*
 const GRUPLAR = [[GORME, 'ge_'], [ISITME, 'is_'], [OZEL, 'oz_']];
 // Engelle ilgisi olmayan, uygulamada dalı bulunmayan federasyonlar. Konusu tutmayan soru öteki cevaplara bırakılır.
 const UNI = /\b(universite(ler|leri|lerarasi)? (\w+ )?(takim|lig|spor|yaris|mac|milli|sampiyon|oyun)\w*|universitede (kac|spor|yaris|oyna|hangi)\w*|unilig\w*|tusf\w*)\b/;
-const DIGER_FED = [[UNI, /\buniversite/, 'un_']];
+const HIS = /\b(herkes icin spor|wellness|yoga)/;
+const HIS_GENIS = /\b(herkes icin spor|wellness|yoga|halk kosu|(pilates|crossfit|parkur|padel|pickleball|halat cekme|ayak tenisi|frizbi)\w* .*federasyon)/;
+const DIGER_FED = [[UNI, /\buniversite/, 'un_'], [HIS, HIS_GENIS, 'hi_']];
 const PARA_DAL = /\bpara (atletizm|yuzme|okcu|masa tenisi|badminton|kano|kurek|bisiklet|triatlon|atici|powerlifting|taekwondo)/g;
 const BEDENSEL = /\b((bedensel|fiziksel|ortopedik) engel\w*|engelli(yim|yiz|ysem)\b|engel(im|imiz) var|(bacag|kol|ayag)im (yok|kesik)|protez(im|le|li)? (var|kullan|tak|oyna|spor)\w*|serebral palsi\w*|engelli(ler|lere|lerin)?(?= *$| (sporcu|spor|cocu|birey|oyuncu|futbol|basket|voley|yuzme|lisans|kategori|takim|mili|milli|icin|nasil|hangi|ama|biri|olarak|oyna|yap|kardes|oglum|kizim|arkadas))|ampute\w*|tekerlekli sandalye\w*|oturarak voley\w*)/;
 const YARIS_ENGELI = /\b((metre|m|\d+) engelli|engelli (kosu|atlama|yaris|parkur|etap))/;
 const PARALIMPIK = /\bparalimpik\w*/;
 const UC_DAL = /\b(ampute|tekerlekli sandalye(yle|de)? basket|oturarak voley)/;
-export const engelliKonu = (id, soru) => { const e = ENGELLI.find((x) => x[0] === id); return e && { tur: 'cevap', id, soru: soru || e[1], metin: e[3], kaynak: e[4], tarih: e[5], sor: /^un_/.test(id) }; };
+export const engelliKonu = (id, soru) => { const e = ENGELLI.find((x) => x[0] === id); return e && { tur: 'cevap', id, soru: soru || e[1], metin: e[3], kaynak: e[4], tarih: e[5], sor: !/^(be|ge|en|is|oz)_/.test(id) }; };
 const ilk = (on, m) => ENGELLI.find((x) => x[0].startsWith(on) && x[2].test(m))?.[0];
 /** Engelli sporcu sorusu değilse null. sporId: dal ajanı sorduysa dalın kimliği. "Yöneticiye sor" çıkmaz: engel bilgisi sağlık verisidir, sunucuya yazılmasın. */
 export function engelliCevap(soru, sporId) {
