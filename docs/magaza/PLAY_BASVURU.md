@@ -84,7 +84,7 @@ Y SPORTS sporcudan ücret istemez, transfer aracılığı yapmaz, sponsor bulma 
 | Ön inceleme | Var, yönetici onaylar |
 | Çocuk güvenliği standartları sayfası | "Sosyal" ve "Tanışma" kategorileri için zorunlu; Spor kategorisi seçilirse istenmiyor. Yine de yazılması önerilir |
 | 12 testçi, 14 gün kesintisiz kapalı test | 13.11.2023 sonrası açılmış KİŞİSEL hesapta zorunlu |
-| AAB paketi | Hazır (29.12.2026): sürüm 1.0.0, sürüm kodu 2, 62 MB, imzalı. Masaüstü `YSPORTS_MAGAZA/ysports-1.0.0-2.aab`. Telefonda denenmedi, mağazaya GÖNDERİLMEDİ. Sonraki derlemede gereksiz görünen SYSTEM_ALERT_WINDOW ve eski depolama izinleri çıkarılabilir mi bakılmalı |
+| AAB paketi | Hazır (29.12.2026): sürüm 1.0.0, sürüm kodu 3, 62 MB, imzalı (171786a). Masaüstü `YSPORTS_MAGAZA/ysports-1.0.0-3.aab`. Telefonda denenmedi, mağazaya GÖNDERİLMEDİ. Sürüm kodu 2 kullanılmasın: yönetici paneli çöküyor |
 | Yayın imza anahtarı | Expo hesabında saklanan anahtar (Build Credentials J0FKInRInJ). Yedeği alınmalı; kaybolursa güncelleme yayınlamak zorlaşır |
 
 ## 7. Sahibinin yapacakları
