@@ -939,6 +939,7 @@ for (const [soru, bek] of [
   ['başıma top çarptı', 'saglik'],
 ]) { const c = dalCevapla(3, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `3 ${soru}`); }
 assert.equal(dalCevapla(40, 'bilek güreşi kuralları').dal, 39);
+for (const s of ['bilek güreşinde kolum acıdı', 'omzum acıyor', 'dizim ağrıdı', 'bileğim incindi']) assert.equal(dalCevapla(39, s).tur, 'saglik', s);
 // Vücut Geliştirme ve Bilek Güreşi — YSPORTS_EGITIM/FEDERASYONLAR/24_VUCUT_GELISTIRME.md
 for (const [soru, bek] of [
   ['lisans için hangi belgeler gerekir', 'vg_lisans'],
@@ -981,6 +982,28 @@ for (const [soru, bek] of [
   ['milli takıma nasıl girerim', 'secme'],
   ['başıma tekme yedim', 'saglik'],
 ]) { const c = dalCevapla(73, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `73 ${soru}`); }
+// Yelken — YSPORTS_EGITIM/FEDERASYONLAR/26_YELKEN.md
+for (const [soru, bek] of [
+  ['lisans için hangi belgeler gerekir', 'ye_lisans'],
+  ['kulüp değiştirmek istiyorum', 'ye_transfer'],
+  ['hangi tekne sınıfları var', 'ye_sinif'],
+  ['can yeleği şart mı', 'ye_yelek'],
+  ['yüzme bilmem gerekiyor mu', 'ye_yelek'],
+  ['tekne devrilirse ne yapayım', 'ye_devril'],
+  ['tek başıma denize çıkabilir miyim', 'ye_devril'],
+  ['erken çıkarsam ne olur', 'ye_start'],
+  ['siyah bayrak ne demek', 'ye_bayrak'],
+  ['yol hakkı kimde', 'ye_yol'],
+  ['ceza dönüşü nasıl yapılır', 'ye_ceza'],
+  ['hocam yarışta taktik verebilir mi', 'ye_yardim'],
+  ['protesto süresi ne kadar', 'ye_itiraz'],
+  ['türkiye şampiyonası ne zaman', 'ye_takvim'],
+  ['hangi yaş grubundayım', 'yas'],
+  ['optimistte yaş sınırı kaç', 'yas'],
+  ['milli takıma nasıl girerim', 'secme'],
+  ['puanlar nasıl veriliyor', 'sira'],
+  ['en kötü yarışım atılır mı', 'ye_atma'], ['denize düştüm', 'ye_devril'],
+]) { const c = dalCevapla(30, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `30 ${soru}`); }
 // Atıcılık
 for (const [soru, bek] of [
   ['silah almak istiyorum', 'ac_silah'], ['tüfek nereden satın alınır', 'ac_silah'], ['mermi fiyatları', 'ac_silah'], ['tabancayı nasıl taşırım', 'ac_silah'], ['ruhsat gerekir mi', 'ac_silah'], ['poligonda nelere dikkat etmeliyim', 'ac_emniyet'], ['emniyet kuralları', 'ac_emniyet'],

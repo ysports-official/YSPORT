@@ -25,6 +25,35 @@ const ATLETIZM = [
     'Evet. 35 yaşını dolduran, vizeli lisansla master yarışlarına katılabilir. Engel ve alet ölçüleri genel kategoriden farklı olabilir. Her yarış master sporculara açık değildir; yarışmanın statüsüne bak.', GT, G2],
 ];
 export const DAL_EK = Object.freeze({
+  // Yelken — YSPORTS_EGITIM/FEDERASYONLAR/26_YELKEN.md
+  30: [
+    ['ye_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      '7 yaşını tamamlamış olman ve yüzme bilmen gerekir; yüzme bildiğini yazılı beyan edersin. İl ya da ilçe spor müdürlüğüne başvurursun; 18 yaş altında veli izni gerekir. Sezon 1 Ocak\'ta başlar, 31 Aralık\'ta biter; yarışmak için her sezon vize gerekir.', 'Yelken Federasyonu talimatları ve 2025-2028 Yelken Yarış Kuralları', '2026-12-29'],
+    ['ye_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
+      'Sezonda en çok bir kez, kulübünün yazılı izniyle geçebilirsin; o sezon onun adına resmî yarışta yarışmamış olmalısın, milli yarışlar ve seçmeler sayılmaz. İzin yoksa kural olarak iki yıl beklenir. Okul ya da aile nedeniyle il değiştirdiysen il müdürlüğüne sor.', 'Yelken Federasyonu talimatları ve 2025-2028 Yelken Yarış Kuralları', '2026-12-29'],
+    ['ye_sinif', 'Hangi tekne sınıfları var?', /\b(tekne (sinif|tur|cesit)\w*|hangi tekne\w*|optimist\w* (nedir|ne)|ilca\w*|laser\w*|420\w*|29er\w*|iqfoil\w*|techno\w*|sorf\w*|ucurtma\w*)\b(?!.*\b(yas\w*|dogum\w*|ne zaman|ceza))/,
+      'Optimist çocuklar için tek kişilik başlangıç teknesidir. ILCA 4, 6 ve 7 de tek kişiliktir; 420 ve 29er iki kişiyle yarışır. Techno 293 rüzgâr sörfü, iQFOiL sudan yükselen kanatlı sörftür. Uçurtma sörfü ayrı kategoridir. Sana uygun sınıfı antrenörüne sor.', 'Yelken Federasyonu talimatları ve 2025-2028 Yelken Yarış Kuralları', '2026-12-29'],
+    ['ye_yelek', 'Can yeleği zorunlu mu?', /\b(yele(k|g)\w*|duduk\w*|dudug\w*|yuzme bil\w*)\b(?!.*\blisans)/,
+      'Kural: yarışta Y bayrağı çekilince herkes yelek giyer; sınıf kuralı ya da yarış ilanı da zorunlu kılabilir. Optimist sınıfı yelek ve ona bağlı düdük ister. Dalış elbisesi yelek yerine geçmez. Tavsiye: iyi yüzsen de, antrenmanda da, suda can yeleğini hep giy.', 'Yelken Federasyonu talimatları ve 2025-2028 Yelken Yarış Kuralları', '2026-12-29'],
+    ['ye_devril', 'Tekne devrilirse ne yapmalıyım, tek başıma çıkabilir miyim?', /\b(devril\w*|alabora\w*|tek basi\w*|yalniz\w*|kotu hava\w*|firtina\w*|botsuz\w*|antrenorsuz\w*|(suya|denize) dus\w*)\b/,
+      'Tavsiye: tek başına, antrenörsüz ve botsuz çıkma; kötü havada da çıkma. Tekne devrilirse sakin ol, tekneye tutun, yanından ayrılma, kıyıya yüzmeye kalkma. Düdük çalıp el sallayarak yardım iste. Doğrultmayı yalnız antrenörünle, sakin suda öğren.', 'Yelken Federasyonu talimatları ve 2025-2028 Yelken Yarış Kuralları', '2026-12-29'],
+    ['ye_start', 'Start nasıl verilir, erken çıkarsam ne olur?', /\b(start\w*|erken cik\w*|hatali cikis\w*)\b(?!.*\bbayra)/,
+      'Genelde 5 dakika kala sınıf, 4 dakika kala hazırlık bayrağı çekilir; 1 dakika kala hazırlık, startta sınıf bayrağı iner. Erken çıkarsan X bayrağı kalkar: ötekilerden kaçınarak tamamen geri dön, yeniden start al. U ya da siyah bayrakta son dakikada yasak alana giren diskalifiye olur.', 'Yelken Federasyonu talimatları ve 2025-2028 Yelken Yarış Kuralları', '2026-12-29'],
+    ['ye_bayrak', 'Yarışta hangi bayrak ne demek?', /\bbayra(k|g)\w*\b(?!.*\b(yele(k|g)))/,
+      'AP start ertelendi, N yarış iptal demektir. Altında H varsa karaya dön, A varsa o gün başka yarış yoktur. Y can yeleğini giy, S rota kısaldı, X erken çıkan var demektir. L karadayken yeni duyuru asıldığını gösterir. Yarıştan önce talimatı antrenörünle oku.', 'Yelken Federasyonu talimatları ve 2025-2028 Yelken Yarış Kuralları', '2026-12-29'],
+    ['ye_yol', 'Yol hakkı kimin?', /\b(yol hakki\w*|yol ver\w*|carpis\w*|sancak\w*|iskele\w*|kontra\w*)\b/,
+      'Rüzgârı sol yanından alan (iskele kontra), sağ yanından alandan (sancak kontra) kaçınır. Aynı kontrada yan yanaysanız rüzgâr üstündeki, arka arkayaysanız arkadaki kaçınır. Yol hakkın olsa bile çarpışmayı önle. Yaralanan ya da tehlikede olan varsa yarışı bırakıp yardım et.', 'Yelken Federasyonu talimatları ve 2025-2028 Yelken Yarış Kuralları', '2026-12-29'],
+    ['ye_ceza', 'Ceza dönüşü nasıl yapılır?', /\b(ceza\w*|samandira\w* (deg|carp)\w*|diskalifiye\w*)\b(?!.*\b(puan|disiplin))/,
+      'Ötekilerden uzaklaşıp hemen dönersin. Başka tekneye karşı ihlalde aynı yöne iki, şamandıraya değince bir tam dönüş yapılır. Rüzgâr ve uçurtma sörfünde ceza tek dönüştür. Yaralanma ya da ciddi hasara yol açtıysan yarışı bırakırsın. Yarış ilanı farklı ceza koyabilir.', 'Yelken Federasyonu talimatları ve 2025-2028 Yelken Yarış Kuralları', '2026-12-29'],
+    ['ye_yardim', 'Antrenörüm yarışta bana yardım edebilir mi?', /\b(disaridan yardim\w*|(antrenor|hoca|koc)\w* .*(yardim|taktik|soyle)\w*|taktik (al|ver)\w*)\b/,
+      'Hayır, yarışırken dışarıdan yardım alamazsın; antrenörün sana özel taktik vermesi de buna girer. İstisna güvenliktir: hasta, yaralı ya da tehlikedeysen yardım iste, hiç çekinme. Antrenör botlarının duracağı yer yarış ilanında yazar.', 'Yelken Federasyonu talimatları ve 2025-2028 Yelken Yarış Kuralları', '2026-12-29'],
+    ['ye_atma', 'En kötü yarışım atılır mı?', /\b(en kotu (yaris|sonuc|derece)\w*|(yaris|sonuc)\w* (atilir|silinir|atiliyor)\w*)\b/,
+      'En kötü yarışının atılması kuralda vardır; kaç yarıştan sonra, kaç tane atılacağı yarış ilanında yazar. Bazı ağır cezalar atılamaz. Bitiremeyen ya da diskalifiye olan, genelde kayıtlı tekne sayısının bir fazlası kadar puan alır. Toplamı en az olan kazanır.', '2026-12-29'],
+    ['ye_itiraz', 'Protesto nasıl edilir?', /\b(protesto\w*|itiraz\w*|juri\w*|hakem\w* .*(yanlis|hata|haksiz)\w*)\b/,
+      'Olayı görünce hemen "Protesto" diye seslen; teknen 6 metreden uzunsa kırmızı bayrak da göster. Sonra yazılı formu yarış ofisine ver. Genel süre, son tekne bitirdikten sonra iki saattir; yarış talimatı bunu değiştirebilir. Karaya çıkınca hemen antrenörüne söyle.', 'Yelken Federasyonu talimatları ve 2025-2028 Yelken Yarış Kuralları', '2026-12-29'],
+    ['ye_takvim', '2027 yarışmaları ne zaman?', TAKVIM,
+      '2027 yarış takvimini doğrulayamadım, bu yüzden tarih veremem. Tarihler ve hangi sınıfların yarışacağı federasyonun faaliyet programında ve her yarışın ilanında yazar. Federasyonun sitesine bak, antrenörüne sor.', 'Yelken Federasyonu talimatları ve 2025-2028 Yelken Yarış Kuralları', '2026-12-29'],
+  ],
   // Wushu Kung Fu — YSPORTS_EGITIM/FEDERASYONLAR/25_WUSHU.md
   73: [
     ['wu_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
