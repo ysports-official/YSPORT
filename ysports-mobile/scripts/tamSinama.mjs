@@ -16,7 +16,7 @@ import { ayOzeti, hizmetFaturasi, kaydet, odemePlani, tahsilat } from '../src/se
 import { denetle } from '../src/services/denetimAjani.js';
 import { hukukKontrol } from '../src/services/hukukKapisi.js';
 import { kocPuaniKaydet, sgdDogrula } from '../src/services/SgdSync.js';
-import { kartiYansit } from '../src/services/SponsorKarti.js';
+import { kartiYansit, kaydiDuzelt } from '../src/services/SponsorKarti.js';
 import { teklifYanitla, yatirimGeldi } from '../src/services/SponsorlukService.js';
 
 const F = process.env.FIRESTORE_EMULATOR_HOST, A = process.env.FIREBASE_AUTH_EMULATOR_HOST;
@@ -140,6 +140,14 @@ await hepsi(DAL, async (d) => {
 
 /* ─── 4. Sponsor ne görür? ─── */
 B = 'Sponsor erişimi';
+{
+  const d = DAL[0], r = doc(kim('sahip').db, `sporcular/${d.a}`), once = (await getDoc(r)).data();
+  await setDoc(r, { sehir: ` ${once.sehir.toLocaleLowerCase('tr-TR')} `, sporDali: '' }, { merge: true });
+  await setDoc(doc(kim('sahip').db, `users/${d.a}`), { sporDali: once.sporDali }, { merge: true });
+  await olarak(d.a, () => izin('eski kaydın il ve branş yazımı düzelir', () => kaydiDuzelt(d.a)));
+  const son = (await getDoc(r)).data();
+  ok('düzelen kayıt eski hâliyle aynı', son.sehir === once.sehir && son.sporDali === once.sporDali);
+}
 for (const d of DAL) await olarak(d.a, () => izin(`${d.s.name} sponsor kartı oluşur`, () => kartiYansit(d.a)));
 for (const d of DAL) await olarak(d.c, async () => { await kartiYansit(d.c).catch(() => {}); });
 const YASAK = ['sgdScore', 'sgdTestSayisi', 'kocPuani', 'kocNotu', 'kulup', 'dogumYili', 'birthDate', 'cinsiyet', 'lisansNo', 'telefon', 'email', 'kilo', 'boyCm'];

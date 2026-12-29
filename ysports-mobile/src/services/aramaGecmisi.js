@@ -12,6 +12,16 @@ export function listedenBul(liste, t) {
   return (k && liste.find((x) => sadelestir(x).trim() === k)) || '';
 }
 
+/** Listeye uymayan yazımı düzeltir, boş alanı yedek kayıttan doldurur; tanınmayan yazıya dokunmaz. Yalnız değişecek alanlar döner. */
+export function yazimDuzelt(s, yedek, listeler) {
+  const y = {};
+  for (const [alan, liste] of Object.entries(listeler)) {
+    const dogru = listedenBul(liste, String(s?.[alan] || '').trim() ? s[alan] : yedek?.[alan]);
+    if (dogru && dogru !== s?.[alan]) y[alan] = dogru;
+  }
+  return y;
+}
+
 /** Aramada Türkçe harf farkını yok say: "yuzme" → "Yüzme", "IZMIR" → "İzmir". */
 export function sadelestir(s) {
   const tr = { ç: 'c', ğ: 'g', ı: 'i', i̇: 'i', ö: 'o', ş: 's', ü: 'u' };
