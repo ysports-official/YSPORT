@@ -74,7 +74,8 @@ function baskaDal(s, metin) {
   if (COKLU.has(s.id)) return null;
   const ben = sade(s.name);
   const l = ADLAR.filter(({ ad }) => ` ${metin}`.includes(` ${ad}`));
-  if (!l.length || l[0].s.id === s.id || ben.includes(l[0].ad)) return null;   // en uzun ad kazanır: "serbest güreş", "güreş"ten önce
+  if (!l.length || l[0].s.id === s.id || ben.includes(l[0].ad) || (s.id === 54 && l[0].s.id === 24)) return null;   // 54'te "kızak" geleneksel kızaktır
+  //   // en uzun ad kazanır: "serbest güreş", "güreş"ten önce
   return l[0].s;
 }
 

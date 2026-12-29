@@ -3035,7 +3035,7 @@ export const SPORTS_CATALOG = [
     ],
     "puanSistemi": null,
     "puanNotu": null,
-    "uyari": "Köy oyunları (yağlı güreş, cirit) yerel kurallı. Federasyon kaydı varsa geçerli sayılır.",
+    "uyari": "Köy oyunları (halat çekme, mangala, mas güreşi) yerel kurallı olabilir. Federasyon kaydı varsa geçerli sayılır.",
     "aileAciklama": null,
     "standartTest": "tam",
     "testler": [],

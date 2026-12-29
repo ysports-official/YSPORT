@@ -25,6 +25,29 @@ const ATLETIZM = [
     'Evet. 35 yaşını dolduran, vizeli lisansla master yarışlarına katılabilir. Engel ve alet ölçüleri genel kategoriden farklı olabilir. Her yarış master sporculara açık değildir; yarışmanın statüsüne bak.', GT, G2],
 ];
 export const DAL_EK = Object.freeze({
+  // Köy Oyunları (halat çekme, mas güreşi, mangala, onikitaş, eğir, kızak) — YSPORTS_EGITIM/FEDERASYONLAR/48_GELENEKSEL_SPOR_DALLARI.md
+  54: [
+    ['ko_oyunlar', 'Hangi oyunlar var?', /\b(hangi (oyun|dal|spor)\w*|oyunlar neler|neler var)\b/,
+      'Federasyonun altı oyunu var: halat çekme, mas güreşi, mangala, onikitaş, eğir oyunu ve geleneksel kızak. Yağlı güreş ve ciritin ayrı federasyonları vardır; onları Geleneksel Güreşler ve Geleneksel Atlı Sporlar dallarında sor.', 'gsdf.gov.tr', '2026-12-29'],
+    ['ko_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      'Lisans 8 yaşından alınabilir. Sağlık raporu, fotoğraf ve 18 yaş altında veli izniyle il ya da ilçe spor müdürlüğüne başvurulur. Her sezon vize yaptırılır.', 'gsdf.gov.tr', '2026-12-29'],
+    ['ko_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
+      'Sezonda bir kez transfer olunur. Kulübün izin verirse ve o sezon onun adına resmî yarışmaya çıkmadıysan geçebilirsin. İzin yoksa genellikle iki yıl beklenir; ailenin taşınması gibi istisnalar vardır. Halat çekmede aynı sezon iki takımın kadrosunda yer alamazsın.', 'gsdf.gov.tr', '2026-12-29'],
+    ['ko_kizak', 'Geleneksel kızakta kask şart mı?', /\b(kiza[kg]\w*|kask\w*|kayis\w*)\b/,
+      'Evet, kask ve numaralı yelek zorunludur; ayakkabı topuksuz ve yumuşak tabanlı olmalı. İki kayış hakkın vardır. İniş başladıktan sonra el ya da ayakla hızlanmak kayışı geçersiz yapar. Son çağrıyı kaçıran yenik sayılır. Okunan talimat 2019 tarihli.', 'gsdf.gov.tr', '2026-12-29'],
+    ['ko_halat', 'Halat çekmede kurallar neler?', /\b(halat\w*)\b/,
+      'Takım sekiz çekici ve bir yedekle yarışır. Bilerek oturmak, ayak dışında yere dokunmak, halatı kilitlemek ve çekiş sırasında antrenörün takımla konuşması yasaktır. İki uyarı yenilgi getirebilir. Halatta düğüm ya da tutamak olmaz.', 'gsdf.gov.tr', '2026-12-29'],
+    ['ko_mas', 'Mas güreşi nasıl kazanılır?', /\b(mas gures\w*|mas ta)\b/,
+      'İki raunt alan kazanır: çubuğu rakibinden alırsın ya da onu tahtanın üstünden çekersin. Çağrıdan sonra bir dakikada platforma çıkmayan yarışma dışı kalır. Diz ve dirsek koruyucu serbest; takı, çivili ayakkabı ve bileğe sabit el koruyucu yasaktır.', 'gsdf.gov.tr', '2026-12-29'],
+    ['ko_egir', 'Eğir oyunu nasıl oynanır?', /\b(egir\w*)\b/,
+      'Takımda beş oyuncu, iki yedek olur. Maç on beşer dakikalık iki devredir, arada beş dakika vardır. Rakibe değnekle ya da bedenle müdahale fauldür. Takılar çıkarılır ya da bantlanır, çivili ayakkabı yasaktır. Liste ve lisanslar maçtan 60 dakika önce verilir.', 'gsdf.gov.tr', '2026-12-29'],
+    ['ko_mangala', 'Mangala ve onikitaş nasıl oynanır?', /\b(mangala\w*|onikitas\w*|on iki tas\w*|12 tas\w*)\b/,
+      'Genellikle iki set alan turu kazanır. Her oyuncunun bir set için 15 dakikası vardır, süresi biten seti kaybeder. Mangalada dokunduğun kuyuyu, onikitaşta dokunduğun taşı oynarsın. Zamanında oyuna çıkmayan hükmen yenik sayılır.', 'gsdf.gov.tr', '2026-12-29'],
+    ['ko_itiraz', 'Nasıl itiraz edilir?', ITIRAZ,
+      'Halat, mangala, onikitaş ve eğirde 30 dakika içinde başhakeme yazılı yapılır; sonrasında 5 iş günü içinde federasyona başvurulur. Kızakta süre 7 gündür. Mas güreşinde itirazı antrenör, sonraki raunttan ya da sonuç ilanından önce yapar. Hemen antrenörüne söyle.', 'gsdf.gov.tr', '2026-12-29'],
+    ['ko_takvim', '2027 yarışmaları ne zaman?', TAKVIM,
+      '2027 takvimini federasyonun sitesinde bulamadım. Tarih için duyuruları izle ya da antrenörüne sor.', 'gsdf.gov.tr', '2026-12-29'],
+  ],
   // Geleneksel Güreşler — YSPORTS_EGITIM/FEDERASYONLAR/99_GELENEKSEL_GURESLER.md
   74: [
     ['gg_lisans', 'Lisans ve vize için ne gerekir?', LISANS,

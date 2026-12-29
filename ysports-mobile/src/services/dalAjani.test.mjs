@@ -331,6 +331,21 @@ for (const [soru, bek] of [
   ['milli takıma nasıl girerim', 'secme'],
   ['sağlık raporu nasıl alınır', 'rapor'],
 ]) { const c = dalCevapla(74, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `74 ${soru}`); }
+// Köy Oyunları (halat çekme, mas güreşi, mangala, onikitaş, eğir, kızak) — YSPORTS_EGITIM/FEDERASYONLAR/48_GELENEKSEL_SPOR_DALLARI.md
+for (const [soru, bek] of [
+  ['hangi oyunlar var', 'ko_oyunlar'],
+  ['lisans için hangi belgeler gerekir', 'ko_lisans'],
+  ['kulüp değiştirmek istiyorum', 'ko_transfer'],
+  ['kızakta kask takmak zorunlu mu', 'ko_kizak'],
+  ['halat çekmede neler yasak', 'ko_halat'],
+  ['mas güreşi nasıl kazanılır', 'ko_mas'],
+  ['eğir oyunu nedir', 'ko_egir'],
+  ['mangala nasıl oynanır', 'ko_mangala'],
+  ['sonuca itiraz etmek istiyorum', 'ko_itiraz'],
+  ['türkiye şampiyonası ne zaman', 'ko_takvim'],
+  ['hangi yaş grubundayım', 'yas'],
+  ['milli takıma nasıl girerim', 'secme'],
+]) { const c = dalCevapla(54, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `54 ${soru}`); }
 // Atıcılık
 for (const [soru, bek] of [
   ['silah almak istiyorum', 'ac_silah'], ['tüfek nereden satın alınır', 'ac_silah'], ['mermi fiyatları', 'ac_silah'], ['tabancayı nasıl taşırım', 'ac_silah'], ['ruhsat gerekir mi', 'ac_silah'], ['poligonda nelere dikkat etmeliyim', 'ac_emniyet'], ['emniyet kuralları', 'ac_emniyet'],

@@ -139,6 +139,7 @@ ailelere
 ailen
 ailenden
 ailene
+ailenin
 ailesiyle
 ait
 aittir
@@ -649,6 +650,7 @@ bankandan
 bankasından
 bankaya
 bant
+bantlanır
 bantta
 bar
 baraj
@@ -766,6 +768,7 @@ bedelinle
 bedeliyle
 bedelleri
 beden
+bedenle
 beğen
 beğendiğini
 beğenilmeyen
@@ -837,6 +840,7 @@ beraberlik
 beraberlikte
 beslenme
 beş
+beşer
 beşinci
 betik
 beyan
@@ -888,6 +892,7 @@ bildirmişsin
 bildirsin
 bile
 bilecik
+bileğe
 bileği
 bilek
 bilemez
@@ -1220,12 +1225,14 @@ cümleyle
 çağır
 çağırmak
 çağrı
+çağrıdan
 çağrılabilir
 çağrılınca
 çağrılır
 çağrılmak
 çağrıştıran
 çağrıya
+çağrıyı
 çalar
 çaldıktan
 çalım
@@ -1258,6 +1265,8 @@ cümleyle
 çatısı
 çatışması
 çek
+çekersin
+çekici
 çekil
 çekilmiş
 çekilmişse
@@ -1268,6 +1277,7 @@ cümleyle
 çekiş
 çekişi
 çekme
+çekmede
 çekmeliyim
 çektiklerin
 çelişir
@@ -1325,6 +1335,7 @@ cümleyle
 çiftler
 çiftlerde
 çiftlerinde
+çivili
 çiz
 çizgi
 çizgiden
@@ -1367,6 +1378,7 @@ cümleyle
 çözmeye
 çözülemezse
 çözüm
+çubuğu
 d
 da
 dağ
@@ -1412,6 +1424,7 @@ dallarda
 dalları
 dalların
 dallarına
+dallarında
 dallarındaki
 dalma
 danış
@@ -1520,6 +1533,7 @@ değiştirmez
 değme
 değmesi
 değmez
+değnekle
 deklarasyon
 deklare
 dekont
@@ -1717,6 +1731,7 @@ dokunarak
 dokunduğun
 dokundun
 dokunma
+dokunmak
 dokunulamaz
 dokunun
 dokununca
@@ -1963,6 +1978,7 @@ efor
 eğikliği
 eğilimi
 eğimi
+eğir
 eğitim
 eğitimde
 eğitimi
@@ -2903,6 +2919,9 @@ haklarınız
 haklı
 haksız
 hâlâ
+halat
+halatı
+halatta
 hale
 hâle
 hâli
@@ -3047,6 +3066,7 @@ hızla
 hızlan
 hızlanarak
 hızlanma
+hızlanmak
 hızlı
 hızlıca
 hızlıdır
@@ -3195,6 +3215,7 @@ ikiye
 il
 ilacı
 ilan
+ilanından
 ilçe
 ilde
 ile
@@ -3549,6 +3570,7 @@ kadrajdan
 kadro
 kadronda
 kadrosu
+kadrosunda
 kadroya
 kadroyu
 kafa
@@ -3866,6 +3888,7 @@ kaydıyla
 kaydolmasına
 kaydolunca
 kayış
+kayışı
 kayıt
 kayıtlar
 kayıtlardan
@@ -3897,6 +3920,7 @@ kazanç
 kazandıran
 kazandırır
 kazanılan
+kazanılır
 kazanır
 kazanırım
 kazanma
@@ -3974,6 +3998,7 @@ kıyafetini
 kıyaslanmaz
 kız
 kızak
+kızakta
 kızdır
 kızlar
 kilis
@@ -4091,6 +4116,7 @@ konusunu
 konuş
 konuşalım
 konuşmanın
+konuşması
 konuştuğundan
 konuştukların
 konuşulanı
@@ -4323,6 +4349,7 @@ kuvveti
 kuvvetle
 kuyruğu
 kuyruğuna
+kuyuyu
 küçüğün
 küçük
 küçükken
@@ -4374,6 +4401,7 @@ lisansının
 lisansıyla
 lisansıysa
 lisansla
+lisanslar
 lisanslı
 lisanslılar
 lisanssız
@@ -4443,6 +4471,7 @@ malzemesi
 malzemeyi
 manevra
 manevrası
+mangala
 manisa
 maraton
 maratona
@@ -4459,6 +4488,7 @@ market
 mart
 mart'ta
 marta
+mas
 masa
 masada
 masanın
@@ -4896,6 +4926,7 @@ onaylı
 onaylıyorum
 onaysız
 ondan
+onları
 onlarla
 onluk
 ons
@@ -4947,6 +4978,7 @@ otomatiktir
 otomobil
 otomotiv
 otp
+oturmak
 oturum
 oturumun
 oturumunuz
@@ -4961,6 +4993,7 @@ oynanabiliyordu
 oynanan
 oynanır
 oynar
+oynarsın
 oynat
 oynatıcı
 oynatılmadığını
@@ -5362,6 +5395,7 @@ rakibe
 rakibi
 rakibimi
 rakibin
+rakibinden
 rakibine
 rakibinin
 rakip
@@ -5377,6 +5411,7 @@ raporuyla
 raundu
 raunt
 rauntta
+raunttan
 raunttur
 reaktif
 reddedildi
@@ -5701,6 +5736,7 @@ sesi
 sesleniyor
 sesli
 set
+seti
 setiyle
 setler
 sette
@@ -6244,6 +6280,7 @@ takabilir
 takar
 takı
 takılan
+takılar
 takıldığın
 takılır
 takılmaz
@@ -6255,6 +6292,7 @@ takımı
 takımımı
 takımın
 takımına
+takımla
 takımlar
 takımları
 takımlarından
@@ -6382,11 +6420,13 @@ taslağın
 taslak
 taslaktır
 taş
+taşı
 taşıdığını
 taşıma
 taşıman
 taşıması
 taşınma
+taşınması
 taşınmasıyla
 taşıyor
 taşıyordu
@@ -6550,6 +6590,7 @@ toptancısı
 topu
 topuğa
 topuk
+topuksuz
 topun
 tozkoparan
 törene
@@ -6584,6 +6625,7 @@ tuş
 tuşu
 tut
 tutabilirsiniz
+tutamak
 tutamayacağın
 tutar
 tutardan
@@ -6794,6 +6836,7 @@ uzunluğunda
 üstüdür
 üstünde
 üstündedir
+üstünden
 üstündür
 üstüne
 üstünü
@@ -7331,6 +7374,7 @@ yazmıyor
 yedeği
 yedeğini
 yedek
+yedekle
 yedekli
 yedektir
 yedili
