@@ -36,13 +36,16 @@ const GORME = /\b(gorme (ve isitme )?engel\w*|goz(um|lerim) (\w+ )?gormuyor\w*|g
 const ISITME = /\b(isitme (ve \w+ )?engel\w*|isitme kay\w*|kula(gim|klarim) (\w+ )?duymuyor\w*|sagir\w*|deaflympic\w*|koklear\w*|isitme cihaz\w*)\b/;
 const OZEL = /\b(zihinsel (ve \w+ )?engel\w*|otizm\w*|otistik\w*|down sendrom\w*|ozel sporcu\w*|ozel olimpiyat\w*|special olympics)\b/;
 const GRUPLAR = [[GORME, 'ge_'], [ISITME, 'is_'], [OZEL, 'oz_']];
+// Engelle ilgisi olmayan, uygulamada dalı bulunmayan federasyonlar. Konusu tutmayan soru öteki cevaplara bırakılır.
+const UNI = /\b(universite(ler|leri|lerarasi)? (\w+ )?(takim|lig|spor|yaris|mac|milli|sampiyon|oyun)\w*|universitede (kac|spor|yaris|oyna|hangi)\w*|unilig\w*|tusf\w*)\b/;
+const DIGER_FED = [[UNI, /\buniversite/, 'un_']];
 const PARA_DAL = /\bpara (atletizm|yuzme|okcu|masa tenisi|badminton|kano|kurek|bisiklet|triatlon|atici|powerlifting|taekwondo)/g;
 const BEDENSEL = /\b((bedensel|fiziksel|ortopedik) engel\w*|engelli(yim|yiz|ysem)\b|engel(im|imiz) var|(bacag|kol|ayag)im (yok|kesik)|protez(im|le|li)? (var|kullan|tak|oyna|spor)\w*|serebral palsi\w*|engelli(ler|lere|lerin)?(?= *$| (sporcu|spor|cocu|birey|oyuncu|futbol|basket|voley|yuzme|lisans|kategori|takim|mili|milli|icin|nasil|hangi|ama|biri|olarak|oyna|yap|kardes|oglum|kizim|arkadas))|ampute\w*|tekerlekli sandalye\w*|oturarak voley\w*)/;
 const YARIS_ENGELI = /\b((metre|m|\d+) engelli|engelli (kosu|atlama|yaris|parkur|etap))/;
 const PARALIMPIK = /\bparalimpik\w*/;
 const UC_DAL = /\b(ampute|tekerlekli sandalye(yle|de)? basket|oturarak voley)/;
-export const engelliKonu = (id, soru) => { const e = ENGELLI.find((x) => x[0] === id); return e && { tur: 'cevap', id, soru: soru || e[1], metin: e[3], kaynak: e[4], tarih: e[5], sor: false }; };
-const ilk = (on, m) => ENGELLI.find((x) => x[0].startsWith(on) && x[2].test(m))[0];
+export const engelliKonu = (id, soru) => { const e = ENGELLI.find((x) => x[0] === id); return e && { tur: 'cevap', id, soru: soru || e[1], metin: e[3], kaynak: e[4], tarih: e[5], sor: /^un_/.test(id) }; };
+const ilk = (on, m) => ENGELLI.find((x) => x[0].startsWith(on) && x[2].test(m))?.[0];
 /** Engelli sporcu sorusu değilse null. sporId: dal ajanı sorduysa dalın kimliği. "Yöneticiye sor" çıkmaz: engel bilgisi sağlık verisidir, sunucuya yazılmasın. */
 export function engelliCevap(soru, sporId) {
   const m = sade(soru), ayni = ENGELLI.find((x) => sade(x[1]) === m);
@@ -51,6 +54,7 @@ export function engelliCevap(soru, sporId) {
   if (suzgec(m.replace(PARA_DAL, 'dal ')) || (YARIS_ENGELI.test(m) && !/engelliyim|bedensel/.test(m))) return null;
   const gr = GRUPLAR.filter(([k]) => k.test(m));
   if (gr.length) return engelliKonu(gr.length > 1 ? 'en_diger' : ilk(gr[0][1], m));
+  if (!BEDENSEL.test(m)) for (const [dar, genis, on] of DIGER_FED) if ((sporId ? dar : genis).test(m)) { const id = ilk(on, m); if (id) return engelliKonu(id); }
   if (!paraDal && !BEDENSEL.test(m) && !(!sporId && PARALIMPIK.test(m))) return null;
   // Lisans, transfer, sınıf ve takvim bilgisi yalnız bu federasyonun üç dalı içindir; başka dalda yalnız nereye gideceği söylenir.
   const baska = paraDal || (!UC_DAL.test(m) && (sporId ? ![1, 2, 3].includes(sporId) : /\b(tenis|curling|eskrim|okcu|yuzme|atletizm|badminton|kano|kurek|bisiklet|triatlon|atici|halter|taekwondo|paralimpik)/.test(m)));

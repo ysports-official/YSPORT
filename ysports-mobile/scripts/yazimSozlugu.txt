@@ -97,6 +97,7 @@ adımıza
 adımlar
 adımları
 adımların
+adımlarını
 adın
 adına
 adını
@@ -776,6 +777,7 @@ bakacak
 bakanlığa
 bakanlığı
 bakanlığı'na
+bakanlığı'nın
 bakanlığın
 bakanlık
 bakar
@@ -1252,6 +1254,8 @@ birim
 birime
 birimi
 birimin
+biriminden
+birimine
 birinci
 birincileri
 birinciliği
@@ -1394,6 +1398,7 @@ bölümde
 bölümden
 bölüme
 bölümler
+bölümlere
 bölümü
 bölümünde
 bölümünden
@@ -1488,6 +1493,7 @@ burdur'da
 burgu
 burs
 bursa
+bursu
 buz
 buzda
 buzul
@@ -1896,6 +1902,7 @@ dalış
 dalışı
 dalışlarını
 dalışta
+dalıydı
 dallar
 dallara
 dallarda
@@ -2010,6 +2017,7 @@ değişmiş
 değişti
 değiştiğinde
 değiştir
+değiştirdim
 değiştirdiysen
 değiştirebilir
 değiştirebilirsin
@@ -2221,6 +2229,7 @@ dişliği
 dişlik
 diyarbakır
 diye
+diyemem
 diyen
 diyet
 diyor
@@ -2238,6 +2247,7 @@ doğan
 doğanlar
 doğar
 doğduğun
+doğmak
 doğmasına
 doğmaz
 doğru
@@ -2354,6 +2364,8 @@ dolu
 dolunca
 dominant
 donanım
+dondurulmuş
+dondurulmuşsa
 doping
 dopingle
 dosya
@@ -3208,6 +3220,7 @@ geçirip
 geçiş
 geçişi
 geçişin
+geçişle
 geçişte
 geçiyor
 geçme
@@ -3733,6 +3746,7 @@ gündüz
 gündüzlü
 güne
 güneşi
+güney
 günkü
 günler
 günlerde
@@ -3948,6 +3962,8 @@ hazırlanmış
 hazırlar
 hazırlarım
 hazırlık
+hazırlıktayım
+hazırlıktaysan
 haziran
 haziran'da
 hazirana
@@ -4422,6 +4438,7 @@ isterse
 istersen
 isterseniz
 istersin
+istesinler
 isteyebilir
 isteyebiliriz
 isteyebilirsin
@@ -4502,6 +4519,7 @@ işlenmişse
 işler
 işlerin
 işlerinde
+işlerinden
 işlerini
 işletebilir
 işletim
@@ -4645,6 +4663,7 @@ kadroyu
 kafa
 kafaya
 kafile
+kafilesinde
 kâğıdı
 kahramanmaraş
 kahverengi
@@ -5049,6 +5068,7 @@ kaydettin
 kaydettir
 kaydı
 kaydıdır
+kaydım
 kaydın
 kaydında
 kaydından
@@ -5072,6 +5092,7 @@ kayıtlarında
 kayıtlarını
 kayıtlarının
 kayıtlı
+kayıtlıysan
 kayıtta
 kayıttan
 kayıyor
@@ -5168,6 +5189,7 @@ kıdemi
 kılabilir
 kılar
 kılavuz
+kılavuzuna
 kılıcın
 kılıç
 kılıçlı
@@ -5304,6 +5326,7 @@ kolay
 kolayı
 kolaylaştırır
 kolaylaştırması
+kolaylık
 kollar
 kolların
 kollu
@@ -5390,6 +5413,7 @@ koptu
 kopyala
 kopyalayıp
 kopyasını
+kore'de
 koridorundan
 korkarsam
 korkuluk
@@ -5694,6 +5718,7 @@ küçülttü
 küçülttük
 küçülttüm
 küfür
+kültür
 küpe
 küreği
 küreğinde
@@ -5755,6 +5780,7 @@ lisansla
 lisanslar
 lisanslı
 lisanslılar
+lisanslıyım
 lisanssız
 lisansta
 lise
@@ -6389,6 +6415,7 @@ onaylı
 onaylıyorum
 onaysız
 ondan
+onlar
 onlara
 onları
 onlarla
@@ -6468,6 +6495,7 @@ oynamak
 oynamamış
 oynaman
 oynaması
+oynamayı
 oynamaz
 oynamış
 oynanabilir
@@ -6513,6 +6541,7 @@ oyundan
 oyundayken
 oyunlar
 oyunları
+oyunları'na
 oyunların
 oyunlarında
 oyunu
@@ -6543,7 +6572,9 @@ oyununda
 öğren
 öğrenci
 öğrenciler
+öğrencileri
 öğrencinin
+öğrencisi
 öğrendi
 öğrendikleri
 öğrendiklerimiz
@@ -6558,6 +6589,7 @@ oyununda
 öğretilemez
 öğretilen
 öğretilmiş
+öğretim
 öğretmedin
 öğretmem
 öğretmeni
@@ -6608,6 +6640,7 @@ oyununda
 ölçümünle
 ölçümünü
 ölçüp
+ölçüsü
 ölçüsünde
 ölçüt
 ölçütler
@@ -6685,12 +6718,15 @@ oyununda
 önüne
 önyargı
 ör
+örgün
 örneği
 örneğin
 örneğini
 örnek
 örten
 örtmez
+ösym
+ösym'nin
 öteki
 ötekiler
 ötekilerde
@@ -6818,6 +6854,7 @@ pdf
 pedal
 pedalı
 pedalın
+pek
 pembe
 penaltı
 pentatlon
@@ -7022,6 +7059,7 @@ rengine
 renk
 renkli
 resim
+resimli
 resmi
 resmî
 resmîdir
@@ -7213,6 +7251,7 @@ savaşı
 savunma
 savunmacı
 savunmada
+savunmanı
 savunması
 savunulabilir
 savunulamaz
@@ -7278,6 +7317,7 @@ sayısı
 sayısına
 sayısında
 sayısından
+sayısını
 sayısının
 sayıya
 sayıydı
@@ -7430,6 +7470,7 @@ sezondur
 sezonu
 sezonun
 sezonunda
+sezonunun
 sgd
 sgk
 shgm
@@ -7755,6 +7796,7 @@ söylenmez
 söyler
 söylersin
 söyleyemem
+söyleyen
 söyleyin
 söylüyor
 söylüyoruz
@@ -8109,7 +8151,9 @@ takımı
 takımımı
 takımın
 takımına
+takımında
 takımındır
+takımını
 takımınla
 takımla
 takımlar
@@ -8433,6 +8477,7 @@ terlik
 ters
 tersi
 tersine
+tertip
 tes
 tescil
 tescili
@@ -8634,6 +8679,7 @@ türü
 türümüz
 türümüze
 türüne
+tüsf
 tütün
 tütünle
 tüzel
@@ -8766,6 +8812,7 @@ uyumu
 uyumun
 uyumuna
 uyuşmaması
+uyuşmaz
 uyuşmazlık
 uyuşmazlıklarda
 uyuşmazlıkta
@@ -8824,6 +8871,12 @@ uzunsa
 ümitler
 ümitlerde
 üniversite
+üniversitede
+üniversiteler
+üniversitelerde
+üniversiten
+üniversitenin
+üniversiteye
 ünlü
 üretilen
 üretilir
@@ -8853,6 +8906,7 @@ uzunsa
 üsttekinden
 üstü
 üstüdür
+üstün
 üstünde
 üstündedir
 üstündeki
@@ -8950,6 +9004,7 @@ veri
 verildi
 verildiği
 verildiğini
+verilebileceğini
 verilebilir
 verileceğini
 verilemez
@@ -9271,6 +9326,7 @@ yarışa
 yarışabileceğin
 yarışabilir
 yarışabilirim
+yarışabilirsin
 yarışacağı
 yarışacağın
 yarışamayacağını
@@ -9345,6 +9401,7 @@ yarıştı
 yarıştığınız
 yarıştırmak
 yarıştıysan
+yarıya
 yas
 yasağı
 yasağın
@@ -9370,6 +9427,7 @@ yaşın
 yaşına
 yaşında
 yaşındaki
+yaşındakilerde
 yaşındakilerden
 yaşından
 yaşındasın
@@ -9511,6 +9569,7 @@ yazmadı
 yazmak
 yazmalı
 yazmam
+yazmaması
 yazmamış
 yazman
 yazmanız
@@ -9597,6 +9656,7 @@ yeter
 yeterince
 yeterli
 yeterlidir
+yeterliliğe
 yeterlilik
 yetersiz
 yetiş
