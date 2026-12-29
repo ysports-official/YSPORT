@@ -18,7 +18,7 @@ export default Object.freeze([
     'IFMA, Uluslararası Muaythai Federasyonları Birliğidir. Amatör dünya şampiyonalarını düzenler ve ülke federasyonlarını bir araya getirir. Olimpiyat Komitesinin tanıdığı kurum budur; Türkiye\'yi orada Muaythai Federasyonu temsil eder. WMC ise profesyonel maçlarla ilgilenen Dünya Muaythai Konseyidir.', `muaythai.sport (IFMA), theworldgames.org, ${W}`, G],
   // 2. Türkiye
   ['an_turkiye', 'Muay Thai Türkiye\'ye nasıl geldi?', ['Türkiye\'de Muay Thai tarihi', 'Türkiye Muaythai Federasyonu ne zaman kuruldu?', 'Türkiye\'de ne zaman başladı?', 'Ülkemizdeki geçmişi', 'Bizim ülkede ne zamandır var?', 'Federasyonun kuruluş yılı'],
-    'Federasyonun anlatımına göre ilk adımlar 1999 yılında atıldı. Dal önce 31 Aralık 2002\'de Karate Federasyonuna bağlandı. Ayrı federasyon 12 Eylül 2006\'da kuruldu, 2009 yılında özerk oldu. Merkezi Ankara\'dadır. Bugün Jujitsu dalı da aynı federasyona bağlıdır.', MT, '2026-12-28'],
+    'Dal önce 31 Aralık 2002\'de Karate Federasyonuna bağlandı. Sonra ayrı federasyonu kuruldu ve 2009 yılında özerk oldu. Merkezi Ankara\'dadır. Bugün Jujitsu dalı da aynı federasyona bağlıdır.', 'muaythai.gov.tr, shgm.gsb.gov.tr', '2026-12-28'],
   ['an_turkler', 'Türkiye\'nin ünlü Muay Thai sporcuları kimler?', ['Türk Muay Thai şampiyonları', 'Dünya şampiyonu olan Türk var mı?', 'Bediha Taçyıldız kimdir?', 'Ali Doğan kimdir?', 'Türkiye\'den efsaneler', 'Avrupa Oyunlarında altın alan Türk sporcu'],
     'Ali Doğan 2017 Dünya Oyunlarında altın madalya kazandı. Bediha Tacyıldız birden çok dünya şampiyonluğu aldı ve 2023 Avrupa Oyunlarında birinci oldu; dal o oyunlara ilk kez girmişti. Liste tam değildir; güncel dereceleri federasyon yayımlar.', `theworldgames.org, dha.com.tr, ${W}`, G],
   // 3. Efsaneler

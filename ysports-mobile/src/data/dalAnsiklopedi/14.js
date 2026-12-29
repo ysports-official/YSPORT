@@ -18,7 +18,7 @@ export default Object.freeze([
   ['jd_senyurt', 'Hülya Şenyurt kimdir?', ['Hülya Şenyurt başarıları', 'Olimpiyat madalyası alan ilk Türk kadın', '1992 Barselona judo bronzu'],
     'Hülya Şenyurt, 1973 doğumlu judocumuzdur. 1992 Barselona\'da bronz madalya kazanarak olimpiyat madalyası alan ilk Türk kadın sporcu oldu. Sporu bıraktıktan sonra antrenör olarak çocuk ve genç judocular yetiştirdi.', `${W}, ${TR}`, G],
   ['jd_vedat', 'Vedat Albayrak kimdir?', ['Vedat Albayrak başarıları', 'Avrupa şampiyonu judocumuz', 'Kayra Özdemir kimdir?', 'Kayra Sayit kim?'],
-    'Vedat Albayrak, 1993 doğumlu millî judocudur; 2018 Dünya Şampiyonasında bronz aldı, 2021 yılında Avrupa şampiyonu oldu. Kayra Özdemir, 1988 doğumlu, Fransa\'da yetişmiş millî judocumuzdur; en ağır sınıfta Avrupa şampiyonluğu vardır.', W, G],
+    'Vedat Albayrak, 1993 doğumlu millî judocudur; 2018 Dünya Şampiyonasında bronz aldı, 2021 yılında Avrupa şampiyonu oldu. Kayra Özdemir, Fransa\'da yetişmiş millî judocumuzdur; en ağır sınıfta Avrupa şampiyonluğu vardır.', 'Wikipedia, eju.net, judoinside.com', G],
   ['jd_riner', 'Teddy Riner kimdir?', ['Fransız judo efsanesi', 'En çok dünya şampiyonluğu olan judocu', 'Riner kaç yıl yenilmedi?', '154 maç yenilmeyen judocu'],
     'Teddy Riner, 1989 doğumlu Fransız ağır sınıf judocusudur. 2012, 2016 ve 2024 yıllarında bireysel olimpiyat şampiyonu oldu, dünya şampiyonluğu sayısında rekor ondadır. 2010 ile 2020 arasında üst üste 154 maç kazandı. İri yapısına rağmen hızlı ve dengelidir.', `${W}, ${OL}`, G],
   ['jd_japonlar', 'Yasuhiro Yamashita kimdir?', ['Tadahiro Nomura kimdir?', 'Ryoko Tamura kimdir?', 'Japon judo şampiyonları', 'Üç kez üst üste olimpiyat şampiyonu judocu'],

@@ -20,6 +20,7 @@ for (const [dal, konular] of Object.entries(SINAV)) {
     assert.ok(es.length >= 3 && kaynak && /^20\d\d-\d\d-\d\d$/.test(gun), id);
     const c = dalKonu(d, id), kelime = c.metin.split(/\s+/).length;
     assert.ok(kelime <= 70, `${id}: ${kelime} kelime`);
+    if (/\b(1[0-9]|20)\d\d\b/.test(cevap)) assert.ok(kaynak.split(',').filter((x) => x.trim()).length >= 2, `${d} ${id}: yıl geçen cevapta en az 2 kaynak olmalı`);
     assert.doesNotMatch(cevap, /sıklet|\bkilo\b|\bkg\b|garanti|ilaç|takviye|diyet/i, id);
     for (const e of [o, ...es]) assert.equal(dalCevapla(d, e).id, id, `${d} ${e}`);
   }

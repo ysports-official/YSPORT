@@ -580,7 +580,7 @@ amanda
 amasya
 amatör
 amatörde
-amatörden
+amatörle
 amatörlerde
 ambulans
 amerika
@@ -676,7 +676,6 @@ anlatılana
 anlatılarak
 anlatılır
 anlatım
-anlatımına
 anlatımla
 anlatır
 anlatırım
@@ -1031,7 +1030,6 @@ atılabilir
 atılacağı
 atılamaz
 atılan
-atıldı
 atılınca
 atılıp
 atılır
@@ -1727,6 +1725,7 @@ başlayanın
 başlayanla
 başlayanlar
 başlayanlara
+başlayanların
 başlayınca
 başlayıp
 başlıca

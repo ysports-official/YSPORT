@@ -19,7 +19,7 @@ export default Object.freeze([
   ['pw_efsaneler', 'Powerlifting efsaneleri kimler?', ['En iyi powerlifter kim?', 'Dünyanın en güçlü powerlifterları', 'Ünlü powerlifting sporcuları', 'Efsane kaldırıcılar'],
     'En çok anılanlar: ABD\'li Ed Coan ve Lamar Gant, Japon Hideaki Inaba, para powerliftingde İranlı Siamand Rahman ve Türkiye\'den Nazmiye Muratlı. "En iyi" sorusunun tek cevabı yoktur; kategori, malzeme ve kuruluş farklıdır. Birinin adını yazarsan ayrıca anlatırım.', `${IPF}, ${W}`, G],
   ['pw_coan', 'Ed Coan kimdir?', ['Ed Coan neden efsane?', 'Gelmiş geçmiş en iyi powerlifter', 'Coan kaç rekor kırdı?', 'Ed Coan başarıları'],
-    'Ed Coan, 1963 doğumlu ABD\'li powerlifterdır. Birçok kez dünya şampiyonu oldu, onlarca dünya rekoru kırdı. Spor çevrelerinde gelmiş geçmiş en iyi powerlifter olarak anılır. Üç hareketin hepsinde güçlü ve düzenli tekniğiyle örnek gösterilir.', W, G],
+    'Ed Coan, 1963 doğumlu ABD\'li powerlifterdır. Birçok kez dünya şampiyonu oldu, onlarca dünya rekoru kırdı. Spor çevrelerinde gelmiş geçmiş en iyi powerlifter olarak anılır. Üç hareketin hepsinde güçlü ve düzenli tekniğiyle örnek gösterilir.', 'Wikipedia, sportshof.org, barbend.com', G],
   ['pw_gant', 'Lamar Gant kimdir?', ['Vücudunun beş katını kaldıran sporcu', 'Deadlift efsanesi kim?', 'Lamar Gant başarıları', 'Kendi ağırlığının beş katını kim kaldırdı?'],
     'Lamar Gant, 1957 doğumlu ABD\'li powerlifterdır. 1985 yılında deadliftte vücudundan beş kat ağır yükü kaldıran ilk insan olarak tarihe geçti. IPF Onur Listesindedir. Deadlift denince akla ilk gelen isimlerdendir.', `${W}, ${IPF}`, G],
   ['pw_rahman', 'Siamand Rahman kimdir?', ['İranlı para powerlifter', 'Bench press dünya rekoru sahibi paralimpik sporcu', 'Rahman başarıları', 'İranlı şampiyon kim?'],
