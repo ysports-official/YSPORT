@@ -25,6 +25,29 @@ const ATLETIZM = [
     'Evet. 35 yaşını dolduran, vizeli lisansla master yarışlarına katılabilir. Engel ve alet ölçüleri genel kategoriden farklı olabilir. Her yarış master sporculara açık değildir; yarışmanın statüsüne bak.', GT, G2],
 ];
 export const DAL_EK = Object.freeze({
+  // Judo — YSPORTS_EGITIM/FEDERASYONLAR/61_JUDO.md
+  14: [
+    ['ju_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      'İl ya da ilçe spor müdürlüğüne başvurulur; 18 yaş altında veli izni gerekir ve her yıl vize yaptırılır. İstenen belgeleri kulübüne ya da il müdürlüğüne sor.', 'judo.org.tr', '2026-12-29'],
+    ['ju_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
+      'Sezonda bir kez transfer olunur. Kulübün izin verirse ve bu sezon onun adına resmî yarışmaya çıkmadıysan geçebilirsin; millî yarışlar ve seçmeler sayılmaz. İzin yoksa iki yıl beklenir. İstisnaları il müdürlüğüne sor.', 'judo.org.tr', '2026-12-29'],
+    ['ju_sure', 'Maç kaç dakika, altın skor nedir?', /\b(kac dakika\w*|mac\w* suresi|ne kadar sur\w*|altin skor\w*|uzatma\w*|esit bit\w*)\b/,
+      '2026\'da minikler 3, gençler ve büyükler 4 dakika oynadı. Eşit biten maç altın skorla uzar ve ilk puanı alan kazanır. Miniklerde uzatma 1 dakikadır; eşitlik sürerse cezası az olan, o da eşitse hakemin seçtiği kazanır. Yarışmanın talimatına bak.', 'judo.org.tr', '2026-12-29'],
+    ['ju_puan', 'İppon, waza-ari ve yuko ne demek?', /\b(ippon\w*|waza\w*|yuko\w*|kac puan\w*|puan\w* ne demek)\b/,
+      'İppon maçı bitirir. İki waza-ari bir ippon eder. Yuko en küçük puandır ve birikse de waza-ari olmaz. Yerde tutuşta 20 saniye ippon, 10-19 saniye waza-ari, 5-9 saniye yuko sayılır.', 'judo.org.tr', '2026-12-29'],
+    ['ju_ceza', 'Shido nedir, küçüklerde neler yasak?', /\b(shido\w*|hansoku\w*|ceza\w*|yasak\w*|diskalifiye\w*)\b/,
+      'İki shido uyarıdır, üçüncüsü hansoku-make yani yenilgidir. Ağır harekette doğrudan yenilgi verilebilir. Miniklerde kol kilidi, boğma ve başka bazı teknikler yasaktır; ümitlerde de ek yasaklar var. Hangileri olduğunu antrenörüne sor.', 'judo.org.tr', '2026-12-29'],
+    ['ju_kusak', 'Siyah kemere nasıl geçerim?', /\b(kusa[kg]\w*|(siyah|kahverengi|sari|beyaz|mavi|yesil|turuncu) kemer\w*|kemer (sinav|atla|gec)\w*|dan sinav\w*|[1-9] dan|kyu\w*)\b/,
+      'Kahverengi kemerden sonra 1. dan sınavına girilir; yazılı bölüm, teknik uygulama ve kata vardır. Yaş ve bekleme şartlarında eldeki belgeler eski ve birbiriyle uyuşmuyor. Güncel şartı federasyona ya da il temsilciliğine sor.', 'judo.org.tr', '2026-12-29'],
+    ['ju_judogi', 'Judogi, tırnak, saç ve takı kuralı ne?', /\b(judogi\w*|ne giy\w*|kiyafet\w*|tirna[kg]\w*|sac(im|lar|i)?|taki(lar)?|kupe\w*|yuzuk\w*|piercing\w*)\b/,
+      'Türkiye şampiyonalarında mavi ve beyaz judogi istenir; uygun judogiyle çıkmayan yenik sayılır. Uluslararası kurala göre judogi temiz ve ölçüye uygun, tırnaklar kısa olur; uzun saç metalsiz tokayla bağlanır. Takı, piercing ve sert eşya yasaktır.', 'judo.org.tr', '2026-12-29'],
+    ['ju_gec', 'Maça geç kalırsam ne olur?', /\b(gec kal\w*|gecik\w*|cagr\w* .*(kacir|duyma|gelme)\w*|yetisemez\w*)\b/,
+      'Uluslararası kurala göre son çağrıdan sonra 30 saniye içinde mindere gelmezsen rakibin kazanır. Yurt içindeki uygulama için yarışmanın talimatına bak ve çağrılmadan önce hazır ol.', 'judo.org.tr', '2026-12-29'],
+    ['ju_itiraz', 'Nasıl itiraz edilir?', ITIRAZ,
+      'Uluslararası kuralda hakem kararı itiraza kapalıdır; antrenör yalnız pozisyonun incelenmesini isteyebilir. Ligde itirazı kulüp, süresi içinde yapar. Hemen antrenörüne söyle ve yarışmanın talimatına bakın.', 'judo.org.tr', '2026-12-29'],
+    ['ju_takvim', '2027 yarışmaları ne zaman?', TAKVIM,
+      '29 Aralık 2026\'da federasyonun 2027 takvimini bulamadım. 2026\'da ümitler Ocak, büyükler Şubat, gençler Mart, minikler Mayıs, yıldızlar Haziran ayında yarıştı. 2027 farklı olabilir; federasyonun takvimine bak.', 'judo.org.tr', '2026-12-29'],
+  ],
   // Hokey — YSPORTS_EGITIM/FEDERASYONLAR/58_HOKEY.md
   33: [
     ['hk_lisans', 'Lisans ve vize için ne gerekir?', LISANS,

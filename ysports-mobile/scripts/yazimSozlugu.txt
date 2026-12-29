@@ -400,6 +400,7 @@ aramasını
 aranabilir
 aranacak
 aranamadı
+arandı
 aranır
 aranmadı
 arar
@@ -554,6 +555,7 @@ aydınlatma
 aydır
 ayı
 ayın
+ayında
 ayını
 ayır
 ayıralım
@@ -613,6 +615,7 @@ bağışlama
 bağlamak
 bağlaman
 bağlamından
+bağlanır
 bağlantı
 bağlantıları
 bağlantına
@@ -996,6 +999,7 @@ birazdan
 birbirinden
 birbirine
 birbirinin
+birbiriyle
 birçok
 birden
 birebir
@@ -1005,6 +1009,7 @@ bireysel
 biri
 biridir
 birikimlidir
+birikse
 biriktikçe
 birim
 birime
@@ -1271,15 +1276,18 @@ cümlesi
 cümleyle
 çabuk
 çağır
+çağırabilir
 çağırmak
 çağrı
 çağrıda
 çağrıdan
 çağrılabilir
+çağrılacağın
 çağrılan
 çağrıldıktan
 çağrılınca
 çağrılır
+çağrılmadan
 çağrılmak
 çağrıştıran
 çağrıya
@@ -1490,6 +1498,7 @@ dallarına
 dallarında
 dallarındaki
 dalma
+dan
 danış
 danışmanımızın
 danışmanlık
@@ -1875,6 +1884,7 @@ dönemez
 dönemezsin
 dönemi
 dönemin
+döneminde
 dönemine
 dönemlerinde
 dönenler
@@ -2148,6 +2158,7 @@ eksiksiz
 el
 elazığ
 elde
+eldeki
 elden
 eldiven
 eldivene
@@ -2283,6 +2294,7 @@ eşleştirilemez
 eşleştirme
 eşleştirmemiz
 eşofmanın
+eşya
 et
 etabının
 etap
@@ -2519,6 +2531,7 @@ geçemezsin
 geçen
 geçene
 geçer
+geçerim
 geçerli
 geçerlidir
 geçerliliği
@@ -2718,6 +2731,7 @@ girme
 girmeden
 girmedi
 girmek
+girmektir
 girmeli
 girmesini
 girmeyen
@@ -2834,6 +2848,7 @@ görevliye
 görme
 görmediği
 görmediğin
+görmedim
 görmek
 görmen
 görmesi
@@ -3090,6 +3105,7 @@ hançer
 handikabı
 handikap
 hangi
+hangileri
 hangisi
 hangisini
 hangisinin
@@ -3106,6 +3122,7 @@ hareketleri
 hareketlerin
 hareketlerini
 hareketsiz
+harekette
 harf
 harfi
 harfine
@@ -3328,6 +3345,7 @@ için
 içinde
 içindeki
 içinden
+içindi
 içindir
 içme
 idare
@@ -3377,6 +3395,7 @@ il
 ilacı
 ilan
 ilanından
+ilanını
 ilçe
 ilde
 ilden
@@ -3479,6 +3498,7 @@ incelemeleri
 incelendikten
 incelenir
 inceleniyor
+incelenmesini
 inceler
 incelerim
 inceleyip
@@ -3555,6 +3575,7 @@ istemiyor
 istemiyorum
 istendi
 istenebilir
+istenen
 istenir
 istenmeyen
 istenmez
@@ -3655,6 +3676,7 @@ itibar
 itibaren
 itilir
 itiraz
+itiraza
 itirazı
 itirazın
 itirazlarını
@@ -4131,6 +4153,8 @@ kdv'yi
 kelebek
 kelimeyle
 kemer
+kemerden
+kemere
 kemeri
 kemerini
 kemiğine
@@ -4209,6 +4233,7 @@ kızak
 kızakta
 kızdır
 kızlar
+kilidi
 kilis
 kilit
 kilitlemek
@@ -4810,6 +4835,7 @@ meslek
 mesleki
 meşru
 metal
+metalsiz
 metin
 metinde
 metinle
@@ -5246,6 +5272,7 @@ oturumun
 oturumunuz
 oturuş
 oturuşta
+oynadı
 oynadıysan
 oynama
 oynamadıysan
@@ -5388,6 +5415,7 @@ oyununda
 ölçütü
 ölçütün
 ölçütünü
+ölçüye
 ölçüyle
 öldürme
 ölüm
@@ -5612,6 +5640,7 @@ popüler
 potansiyelim
 poz
 pozisyon
+pozisyonun
 pozisyonuna
 pozitif
 pozun
@@ -5790,6 +5819,7 @@ sabitle
 sabitleyip
 sabitliği
 sabitlik
+saç
 sadece
 sağ
 sağa
@@ -5996,6 +6026,7 @@ seçmesini
 seçmeye
 seçmeyle
 seçsin
+seçtiği
 seçtiğin
 seçtiğiniz
 sefer
@@ -6086,6 +6117,7 @@ sınanır
 sınav
 sınavda
 sınavı
+sınavına
 sınavında
 sınavını
 sınıf
@@ -6214,6 +6246,7 @@ sizi
 sizin
 skalası
 skor
+skorla
 skorlar
 skoru
 skorun
@@ -6528,6 +6561,7 @@ süzebilir
 şartla
 şartlar
 şartları
+şartlarında
 şartlarını
 şarttı
 şarttır
@@ -6820,6 +6854,7 @@ tekne
 tekniği
 tekniğimi
 teknik
+teknikler
 teknoloji
 tekrar
 tekrarda
@@ -6866,6 +6901,7 @@ temsilcilere
 temsilcileri
 temsilcilerin
 temsilciliği
+temsilciliğine
 temsilcilik
 temsilcilikleri
 temsilcin
@@ -6926,6 +6962,7 @@ tmk
 tohm
 toka
 tokat
+tokayla
 tonu
 top
 topa
@@ -7023,6 +7060,7 @@ tutulur
 tutuluyor
 tutunca
 tutuş
+tutuşta
 tutuştan
 tutuşu
 tutuyor
@@ -7165,6 +7203,7 @@ uzakta
 uzaktadır
 uzan
 uzanma
+uzar
 uzatma
 uzmanına
 uzun
@@ -7193,6 +7232,7 @@ uzunluğunda
 ülkeni
 ülkeye
 ümitler
+ümitlerde
 ünlü
 üretilen
 üretilir
@@ -7624,6 +7664,7 @@ yarışmasında
 yarışmaya
 yarışta
 yarıştan
+yarıştı
 yarıştırmak
 yas
 yasağı
