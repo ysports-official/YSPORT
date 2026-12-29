@@ -30,6 +30,7 @@ açıklar
 açıklayana
 açıklığı
 açıklığını
+açıkta
 açıktır
 açılabilir
 açılacağı
@@ -131,6 +132,7 @@ ağrırsa
 ağrısı
 ağrıyor
 ağustos
+ağustos'ta
 ağustosta
 ağza
 aı
@@ -285,6 +287,7 @@ altındaysa
 altındaysan
 altının
 altyapı
+altyapıda
 altyapısı
 ama
 amaca
@@ -484,6 +487,7 @@ atılan
 atılır
 atılma
 atılması
+atılmazsa
 atım
 atımı
 atın
@@ -659,6 +663,7 @@ bana
 bandaj
 bandı
 bandına
+bandında
 banka
 bankada
 bankadaki
@@ -670,6 +675,7 @@ bankasından
 bankaya
 bant
 bantlanır
+bantlanırsa
 bantta
 bar
 baraj
@@ -687,6 +693,7 @@ basic
 basit
 basketbol
 basketbolla
+basmadan
 bastırmak
 baş
 başa
@@ -1265,6 +1272,7 @@ cümleyle
 çağrıda
 çağrıdan
 çağrılabilir
+çağrılan
 çağrıldıktan
 çağrılınca
 çağrılır
@@ -1360,6 +1368,7 @@ cümleyle
 çıkarsın
 çıkılamamasında
 çıkılamaz
+çıkılmaz
 çıkış
 çıkışa
 çıkışı
@@ -1542,6 +1551,7 @@ değil
 değildir
 değiliz
 değilse
+değilsen
 değilsin
 değişebilir
 değişen
@@ -1914,6 +1924,7 @@ durumu
 durumum
 durumuna
 durumunu
+durunca
 durur
 dururken
 duruş
@@ -1947,6 +1958,7 @@ duyurusunu
 duyurusunun
 duyuruya
 duyuruyu
+düdükten
 düğme
 düğmesine
 düğmeyle
@@ -2228,6 +2240,7 @@ eskrim
 esnafa
 esnafsan
 esnafta
+esnek
 esneklik
 estetik
 eş
@@ -2424,6 +2437,7 @@ final
 finale
 finali
 finalinden
+finallerinin
 finansal
 firma
 firmada
@@ -2451,6 +2465,7 @@ football
 form
 forma
 formada
+formalı
 forman
 forması
 formasında
@@ -2489,6 +2504,7 @@ gecikmeye
 gecikti
 geciktiren
 geç
+geçebilir
 geçebilirsin
 geçemedi
 geçemez
@@ -2539,6 +2555,7 @@ geldiğinden
 geldiğini
 geldin
 geldiyse
+gelebileceğini
 geleceğin
 geleceğini
 gelecek
@@ -2905,6 +2922,7 @@ gözlemci
 gözlemcinin
 gözlemciye
 gözlemin
+gözlüğü
 gözlük
 gözünde
 gps
@@ -3329,6 +3347,7 @@ ihmalden
 ihtar
 ihtara
 ihtarı
+ihtiyacı
 ihtiyacın
 ii
 iki
@@ -3726,6 +3745,7 @@ kalamadı
 kalan
 kalana
 kalanı
+kalanında
 kalanlar
 kalça
 kaldı
@@ -3870,6 +3890,7 @@ karakucakta
 karaman
 karanlıkta
 karar
+karara
 kararı
 kararın
 kararına
@@ -3978,6 +3999,7 @@ katılır
 katılırım
 katılma
 katılmak
+katılmaması
 katılman
 katılmayan
 katılmış
@@ -4461,6 +4483,7 @@ kural
 kurala
 kuralda
 kuralı
+kuralın
 kuralına
 kuralını
 kuralınızı
@@ -4573,10 +4596,13 @@ ligi'nde
 ligi'ne
 ligi'nin
 ligidir
+ligin
 liginde
+liginin
 ligler
 liglerde
 ligleri
+liglerin
 liglerinde
 link
 linkini
@@ -4623,6 +4649,7 @@ m’ye
 maç
 maça
 maçı
+maçın
 maçında
 maçını
 maçla
@@ -4818,6 +4845,7 @@ modelinin
 modellerini
 modern
 modül
+mola
 molası
 moral
 motorla
@@ -4933,6 +4961,7 @@ notun
 notuna
 notunu
 numara
+numaradır
 numaraları
 numaralarında
 numaralı
@@ -5210,6 +5239,7 @@ oynatmıyor
 oynayabilir
 oynayabilirim
 oynayabilirsin
+oynayamaz
 oynayamazsın
 oynayanlar
 oynuyor
@@ -5454,6 +5484,7 @@ partnersiz
 pas
 pasaportu
 pası
+pasınız
 pasif
 pasiflik
 pasiflikte
@@ -7059,10 +7090,12 @@ uygulanacak
 uygulandığını
 uygulandıysa
 uygulanır
+uygulanması
 uygulanmaz
 uygulanmıyor
 uygulanmıyordu
 uygun
+uygundur
 uygunluğu
 uygunluğundan
 uygunsuz
@@ -7110,6 +7143,7 @@ uzunluğunda
 üçü
 üçüncü
 üçüncüsü
+üçüncüsünde
 üçünde
 ülke
 ülkeden
@@ -7166,6 +7200,7 @@ uzunluğunda
 üzerine
 vaat
 vade
+vaks
 vaktin
 valilik
 valorant

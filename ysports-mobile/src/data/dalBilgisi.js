@@ -80,6 +80,8 @@ export const DAL_BILGISI = Object.freeze({
   31: { yas: ['2026 sezonu: U12 2015-2016, U14 2013-2014, U16 2011-2012, U18 2009-2010, U20 2007-2008, Büyükler 2006 ve öncesi doğumlular. 2027 sezonunda her grup bir yıl kayar: U18 2010-2011, U20 2008-2009.', 'taf.org.tr', '2026-12-29'],
     secme: ['Her büyük yarışma için ayrı ölçüt yayımlanır. Baraj derecesini geçmek tek başına seçilme hakkı vermez; sezon sıralamasına da bakılır.', 'taf.org.tr'],
     sira: ['Federasyon branşlara göre Türkiye sezon sıralamasını kullanır. Eşitlikte World Athletics puanı yüksek olan önceliklidir.', 'taf.org.tr'] },
+  32: { yas: ['2026-27 sezonunda genç 2008-2010, yıldız 2010-2012, küçük 2012-2013 doğumludur. Maç başına bir alt yaştan en çok 4 sporcu oynayabilir: genç 2011, yıldız 2013, küçük 2014. Yeni sezonda yıllar değişir.', 'thf.org.tr', '2026-12-29'],
+    secme: ['Baraj puanı yoktur; kulüp performansı, fiziksel ve teknik yeterlilik, mevki ihtiyacı, disiplin ve gözlemci raporları değerlendirilir. Çağrılan sporcunun mazeretsiz katılmaması ceza getirebilir.', 'thf.org.tr', '2026-12-29'] },
   33: { sira: ['Takım liginde galibiyet 3, beraberlik 1 puandır; eşitlikte averaja bakılır. Okunan talimat 2011 tarihli.', 'turkhokey.gov.tr'] },
   34: { yas: ['2026: U13 2013-2016, U15 2011-2015, U17 2009-2012, U19 2007-2010, Büyükler 2009 ve öncesi doğumlular. 2027 için yeni kuralları bekle.', 'trf.gov.tr', '2026-12-29'],
     secme: ['Türkiye Cumhuriyeti vatandaşlığı ve geçerli lisans aranır, 18 yaş altında veli izni gerekir. Performans, testler, ulusal yarışlar ve Teknik Kurul değerlendirmesine birlikte bakılır.', 'trf.gov.tr', '2026-12-29'],

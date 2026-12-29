@@ -25,6 +25,29 @@ const ATLETIZM = [
     'Evet. 35 yaşını dolduran, vizeli lisansla master yarışlarına katılabilir. Engel ve alet ölçüleri genel kategoriden farklı olabilir. Her yarış master sporculara açık değildir; yarışmanın statüsüne bak.', GT, G2],
 ];
 export const DAL_EK = Object.freeze({
+  // Hentbol — YSPORTS_EGITIM/FEDERASYONLAR/56_HENTBOL.md
+  32: [
+    ['hb_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      'Lisans 7 yaşından alınabilir. Sağlık raporu, fotoğraf, kulüp belgesi ve 18 yaş altında veli izniyle e-Devlet\'ten ya da il veya ilçe spor müdürlüğünden başvurulur. Her sezon vize yaptırılır.', 'thf.org.tr', '2026-12-29'],
+    ['hb_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
+      'Alt liglerde kulübün izin verirse ve o sezon onun adına resmî maça çıkmadıysan geçebilirsin; millî maçlar sayılmaz. 12 yaşını doldurmayan sezonda bir kez izinsiz geçebilir. Ara transfer 25 Aralık ile 15 Şubat arasındadır. Üst liglerin kuralı farklıdır.', 'thf.org.tr', '2026-12-29'],
+    ['hb_buyukler', 'Büyükler liginde oynayabilir miyim?', /\b(buyukler\w* .*(oyna|cik)\w*|super lig\w*|[12] lig\w*|ust yas\w*|a takim\w*)\b/,
+      '2026-27 sezonunda Süper Ligde en küçük 2011, 1. Ligde en küçük 2012 doğumlu oynayabilir ve küçük yaştaki oyuncu sayısı sınırlıdır. 2. Ligde 2013 ve sonrası doğumlular oynayamaz. Ligin statüsüne bak.', 'thf.org.tr', '2026-12-29'],
+    ['hb_sure', 'Maç kaç dakika, hangi topla oynanır?', /\b(kac dakika\w*|mac\w* suresi|ne kadar sur\w*|top\w* (numara|boy|olcu)\w*|kac numara\w*|hangi top\w*|vaks\w*|yapistirici\w*)\b/,
+      'Genç, yıldız ve büyüklerde iki devre, her biri 30 dakika; küçüklerde 15\'er dakikalık üç bölüm oynanır. Top: genç kız 2, genç erkek 3, yıldız kız 1, yıldız erkek 2, küçükler 1 numaradır. Vaks genç ve yıldızda serbest, küçüklerde yasaktır.', 'thf.org.tr', '2026-12-29'],
+    ['hb_kart', '2 dakika ve kartlar ne demek?', /\b(kart(lar|i)?|sari|kirmizi|mavi|2 dakika\w*|iki dakika\w*|ceza\w*|diskalifiye\w*)\b/,
+      'Sarı uyarıdır. 2 dakika cezasında takımın bir kişi eksik oynar; üçüncüsünde oyun dışı kalırsın. Kırmızı kartta maçın kalanında oynayamazsın. Mavi kart olayın rapor edileceğini ve ek ceza gelebileceğini anlatır.', 'thf.org.tr', '2026-12-29'],
+    ['hb_pasif', 'Pasif oyun, 7 metre ve mola nasıl işler?', /\b(pasif\w*|7 metre\w*|yedi metre\w*|mola\w*)\b/,
+      'Hakem pasif oyun işareti verince en çok 4 pasınız kalır; şut atılmazsa top rakibe geçer. 7 metre atışı düdükten sonra 3 saniye içinde, çizgiye basmadan yapılır. Mola sayısı yarışmaya göre değişir; antrenörüne sor.', 'thf.org.tr', '2026-12-29'],
+    ['hb_taki', 'Küpe, gözlük ya da dizlik takabilir miyim?', /\b(kupe\w*|gozlu[kg]\w*|dizlik\w*|taki(lar)?|yuzuk\w*|saat tak\w*|kolye\w*|bant\w*|bandaj\w*|ne giy\w*|kiyafet\w*)\b/,
+      'Saat, kolye, yüzük ve küpe yasaktır; düz yüzük ve küçük küpe tamamen bantlanırsa izin verilebilir. Sert parçası açıkta olmayan dizlik ve esnek spor gözlüğü uygundur. Parmak bandında emin değilsen maçtan önce hakeme sor.', 'thf.org.tr', '2026-12-29'],
+    ['hb_gec', 'Takım kaç kişi olmalı, geç kalırsak ne olur?', /\b(gec kal\w*|gecik\w*|kac kisi\w*|kac oyuncu\w*|eksik\w*|hukmen\w*|kadro kac\w*)\b/,
+      'Kadro en çok 16 kişidir. Altyapıda 10\'dan az sporcuyla maça çıkılmaz. Başlama saatinde sahada formalı en az 5 oyuncu yoksa takım hükmen yenik sayılır. Üst liglerde maç başladıktan sonra kimse katılamaz.', 'thf.org.tr', '2026-12-29'],
+    ['hb_itiraz', 'Nasıl itiraz edilir?', ITIRAZ,
+      'İtirazı takım sorumlusu yapar: maçta oyun durunca sözlü bildirir, bitişten sonra en geç 15 dakika içinde yazılı verir. Her karara itiraz edilmez; yaş, lisans, cezalı oyuncu ya da kuralın yanlış uygulanması gibi konularda olur.', 'thf.org.tr', '2026-12-29'],
+    ['hb_takvim', '2027 maçları ne zaman?', TAKVIM,
+      'Erkek A Milli Takımı 13-31 Ocak 2027\'de Dünya Şampiyonasında. 17 yaş altı kadınlar Avrupa şampiyonası 8-15 Ağustos\'ta Ankara\'da yapılacak. Kendi liginin ve altyapı finallerinin tarihleri için federasyonun duyurularını izle.', 'thf.org.tr', '2026-12-29'],
+  ],
   // Hava Sporları — YSPORTS_EGITIM/FEDERASYONLAR/78_HAVA_SPORLARI.md
   67: [
     ['hv_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
