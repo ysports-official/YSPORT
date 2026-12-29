@@ -45,6 +45,7 @@ açıldı
 açıldığı
 açılınca
 açılır
+açılırsa
 açılış
 açılışta
 açılmadı
@@ -226,6 +227,7 @@ alayım
 alçak
 aldı
 aldığı
+aldıktan
 alet
 aletle
 aletler
@@ -258,6 +260,7 @@ alıp
 alır
 alırım
 alırsam
+alırsan
 alırsanız
 alırsın
 alışkanlık
@@ -396,6 +399,7 @@ aralığını
 aralık
 aralıkları
 aralıkta
+aralıktadır
 arama
 aramadıkça
 aramalar
@@ -511,6 +515,7 @@ atışları
 atışlarında
 atlama
 atlamada
+atlamak
 atlanır
 atlar
 atlayış
@@ -669,6 +674,7 @@ bakmıyor
 baktı
 baktım
 baktın
+baktırabilir
 balık
 balıkçılığı
 balıkesir
@@ -761,6 +767,7 @@ başlatılır
 başlatır
 başlayalım
 başlayanlara
+başlayıp
 başlıca
 başlığı
 başlık
@@ -856,6 +863,7 @@ belgesinde
 belgesini
 belgeyi
 belgeyle
+belirgin
 belirle
 belirlediği
 belirleme
@@ -903,6 +911,7 @@ bgl
 bıçakların
 bıçaklı
 bırak
+bırakabilir
 bırakabilirsin
 bırakın
 bırakır
@@ -1073,6 +1082,7 @@ bitlis
 bitmeden
 bitmedi
 bitmemiş
+bitmez
 bitmiş
 bitti
 bittikten
@@ -1085,6 +1095,7 @@ bizim
 bloğu
 blok
 bloktan
+boğaza
 boğazdan
 boğma
 boğmak
@@ -1103,6 +1114,7 @@ boşluğu
 boşluk
 boşlukları
 boşsa
+boştu
 bowling
 boy
 boyalı
@@ -1384,11 +1396,14 @@ cümleyle
 çıkabilirsin
 çıkan
 çıkar
+çıkarabilir
+çıkarılabilirsin
 çıkarılarak
 çıkarıldı
 çıkarıldığı
 çıkarılır
 çıkarılırsın
+çıkarılıyorsa
 çıkarılmaz
 çıkarımı
 çıkarıp
@@ -1456,6 +1471,7 @@ cümleyle
 çocuktur
 çoğaltma
 çoğu
+çoğunluğunun
 çoğunlukla
 çok
 çoklu
@@ -1783,6 +1799,7 @@ dizim
 dizin
 dizini
 dizisi
+dizisini
 dizlerin
 dizlik
 doğan
@@ -1868,6 +1885,7 @@ dolduran
 dolduranlara
 doldurdu
 doldurduğunda
+doldurmalısın
 doldurmamış
 doldurmasını
 doldurmayan
@@ -1935,6 +1953,7 @@ dönüşümlü
 dönüşür
 dönüşüyle
 dördüncü
+dördüne
 dört
 dörtte
 döven
@@ -1942,6 +1961,7 @@ dövüş
 dripling
 dur
 duraksamadan
+duraksamak
 duran
 durarak
 durdu
@@ -2132,6 +2152,7 @@ ekibi
 ekibin
 ekim
 ekim'dedir
+ekimde
 ekip
 ekipman
 ekipmanını
@@ -2215,6 +2236,7 @@ elite
 elle
 eller
 ellerin
+ellik
 elmalı
 elo
 emeğini
@@ -2331,7 +2353,6 @@ etabının
 etap
 etaplar
 etaplarda
-etaplarında
 etapta
 etek
 etiket
@@ -2381,6 +2402,7 @@ ettiklerini
 ettim
 ettin
 ettir
+ettirilir
 ettirmeden
 ettirmelisin
 eurofıt
@@ -2737,6 +2759,7 @@ girebilir
 giremez
 giren
 girenler
+girenlere
 girer
 girerek
 girerim
@@ -2877,6 +2900,7 @@ görevlinin
 görevlisi
 görevlisine
 görevliye
+göreydi
 görme
 görmediği
 görmediğin
@@ -2968,6 +2992,7 @@ gövde
 gövden
 gövdeni
 gövdenin
+gövdeye
 göz
 göze
 gözetilir
@@ -3093,7 +3118,9 @@ hakeme
 hakemi
 hakemin
 hakemindir
+hakemle
 hakemler
+hakemlerin
 hakemli
 hâkim
 hakkari
@@ -3169,6 +3196,7 @@ hasta
 hastalık
 hat
 hata
+hatada
 hatalar
 hataları
 hatalarla
@@ -3209,6 +3237,7 @@ hazırlar
 hazırlarım
 hazırlık
 haziran
+haziranda
 hedef
 hedefe
 hedefi
@@ -3534,6 +3563,7 @@ incele
 inceleme
 incelemeden
 incelemeleri
+incelemesi
 incelendikten
 incelenir
 inceleniyor
@@ -3674,6 +3704,7 @@ işlemediğimiz
 işlemeli
 işlememiz
 işlemeye
+işlemez
 işlemi
 işlemin
 işlemiyle
@@ -3761,6 +3792,7 @@ izleyin
 izleyip
 izliyor
 izmir
+izmir'dedir
 izne
 izni
 iznin
@@ -3789,6 +3821,7 @@ kaçış
 kaçmak
 kaçmaya
 kaçmış
+kaçtığın
 kadar
 kadardır
 kadarı
@@ -4005,6 +4038,7 @@ kars'ta
 karşı
 karşılama
 karşılanır
+karşılaşırsın
 karşılaşma
 karşılaşmalar
 karşılaşması
@@ -4023,6 +4057,7 @@ karşılığında
 karşılık
 karşılıklı
 karşılıklıdır
+karşılıksız
 karşısında
 kart
 kartı
@@ -4045,6 +4080,7 @@ kas
 kasığa
 kasık
 kasım
+kasımda
 kask
 kaskı
 kasksız
@@ -4053,6 +4089,7 @@ kastamonu
 kasten
 kat
 kata
+katanın
 kategori
 kategoride
 kategoriden
@@ -4064,6 +4101,7 @@ kategorinin
 kategorisi
 kategorisinde
 kategorisine
+kategorisinin
 kategoriydi
 kategoriye
 katı
@@ -4198,6 +4236,7 @@ kdv'yi
 kelebek
 kelimeyle
 kemer
+kemerdeki
 kemerden
 kemere
 kemeri
@@ -4260,6 +4299,7 @@ kırşehir
 kısa
 kısaca
 kısadır
+kısalabilir
 kısıt
 kısıtla
 kısıtlanır
@@ -4267,6 +4307,7 @@ kısıtlı
 kısmen
 kısmı
 kış
+kıvrılmamış
 kıyafet
 kıyafeti
 kıyafetini
@@ -4642,6 +4683,7 @@ kurumum
 kuruş
 kusma
 kusurlu
+kuşağa
 kuşağın
 kuşak
 kuşakta
@@ -5767,8 +5809,10 @@ rakibin
 rakibinden
 rakibine
 rakibinin
+rakibinle
 rakip
 rakiplerin
+rakipten
 ralli
 rapor
 raporlara
@@ -6090,6 +6134,7 @@ sekmesinde
 sekmesindeki
 sektirme
 sektörde
+selam
 selamlaşır
 selamlaşma
 seminer
@@ -6169,6 +6214,7 @@ sınavı
 sınavına
 sınavında
 sınavını
+sınavları
 sınıf
 sınıfa
 sınıfı
@@ -6204,7 +6250,6 @@ sıralamasıdır
 sıralamasına
 sıralamasında
 sıralamasını
-sıralamasının
 sıralamaya
 sıralamayı
 sıralamayla
@@ -6409,6 +6454,7 @@ sörfü
 sövme
 söyle
 söyleme
+söylemek
 söylemez
 söylemi
 söylemiyor
@@ -6845,6 +6891,7 @@ tarihleri
 tarihli
 tarihlidir
 tarihte
+tartışma
 tartışmalı
 tartışmasız
 tasarrufta
@@ -7290,6 +7337,7 @@ uzunluğunda
 ülken
 ülkeni
 ülkeye
+ümit
 ümitler
 ümitlerde
 ünlü
@@ -7681,6 +7729,7 @@ yarışa
 yarışabileceğin
 yarışabilir
 yarışacağın
+yarışamayacağını
 yarışamaz
 yarışamazsın
 yarışamazsınız
@@ -7692,6 +7741,7 @@ yarışın
 yarışınca
 yarışında
 yarışını
+yarışıp
 yarışır
 yarışırım
 yarışırken
@@ -7727,6 +7777,7 @@ yarışta
 yarıştan
 yarıştı
 yarıştırmak
+yarıştıysan
 yas
 yasağı
 yasağın
@@ -7846,6 +7897,7 @@ yazılımcıya
 yazılır
 yazılırsa
 yazılışlar
+yazılıydı
 yazılıyor
 yazılmadan
 yazılmadı
@@ -8150,6 +8202,7 @@ yüzdelik
 yüzdemi
 yüzden
 yüzdesi
+yüze
 yüzeyde
 yüzme
 yüzmeye

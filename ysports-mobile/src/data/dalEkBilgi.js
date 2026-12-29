@@ -25,6 +25,29 @@ const ATLETIZM = [
     'Evet. 35 yaşını dolduran, vizeli lisansla master yarışlarına katılabilir. Engel ve alet ölçüleri genel kategoriden farklı olabilir. Her yarış master sporculara açık değildir; yarışmanın statüsüne bak.', GT, G2],
 ];
 export const DAL_EK = Object.freeze({
+  // Karate — YSPORTS_EGITIM/FEDERASYONLAR/63_KARATE.md
+  16: [
+    ['kr_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      '5 yaşını dolduran lisans çıkarabilir. Başvuru e-Devlet\'ten ya da il veya ilçe spor müdürlüğünden yapılır. 18 yaş altında veli izni, kulüp adına çıkarılıyorsa kulüp belgesi istenir. Lisans her yıl vize ettirilir; vizesiz yarışamazsın.', 'karate.gov.tr', '2026-12-29'],
+    ['kr_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
+      'Sezonda bir kez transfer olunur. Kulübünün izni ya da izin bedeli gerekir; ikisi de yoksa bir sezon beklenir. Okul ya da ailenin taşınması gibi istisnalar vardır. O yıl eski kulübünle yarıştıysan, yeni kulüp adına yarışıp yarışamayacağını önce il müdürlüğüne ve federasyona sor.', 'karate.gov.tr', '2026-12-29'],
+    ['kr_sure', 'Kumite maçı kaç dakika sürer?', /\b(kac dakika\w*|mac\w* suresi|ne kadar sur\w*|sure\w* kac\w*)\b/,
+      '2026 dünya kurallarında büyükler ve U21 3 dakika, ümit ve genç 2 dakika, U14 bir buçuk dakikadır. Durdurulan maçta süre işlemez; 8 puan fark açılırsa maç erken biter. Bazı turnuvalarda eleme maçları kısalabilir. Daha küçük yaşlarda yarışmanın talimatına bak.', 'karate.gov.tr', '2026-12-29'],
+    ['kr_puan', 'Yuko, waza-ari, ippon ve senshu ne demek?', /\b(yuko\w*|waza\w*|ippon\w*|senshu\w*|kac puan\w*|puan\w* ne demek)\b/,
+      'Yuko 1 puandır: el tekniği. Waza-ari 2 puandır: gövdeye tekme. İppon 3 puandır: başa tekme ya da yerdeki rakibe el tekniği. Hepsi kontrollü olmalıdır. Senshu, rakipten önce alınan karşılıksız ilk puandır; eşit biten maçı kazandırır. Son 15 saniyede kaçtığın için uyarı alırsan onu kaybedersin.', 'karate.gov.tr', '2026-12-29'],
+    ['kr_ceza', 'Hangi hareketler yasak, kaç uyarıda elenirim?', /\b(chui\w*|hansoku\w*|yasak\w*|uyari\w*|diskalifiye\w*|ceza\w*|elenir\w*)\b/,
+      'Aşırı temas, boğaza temas, yüze açık el, dirsek, diz ve kafa vuruşu, yerdeki rakibe tekme yasaktır. Alandan çıkmak ve kaçmak da uyarı getirir. En çok üç chui verilir; sonraki hata hansoku-chui, ondan sonraki hansoku olur ve maçtan çıkarılırsın. Ağır hatada doğrudan çıkarılabilirsin.', 'karate.gov.tr', '2026-12-29'],
+    ['kr_kata', 'Kata ile kumite farkı ne?', /\b(kata(da|yi|nin|lar|dan|ya)?|kumite (ne|nedir)|kumite\w* fark\w*)\b/,
+      'Kumitede rakibinle puan için karşılaşırsın. Katada belirli bir hareket dizisini tek başına yaparsın; hakemlerin çoğunluğunun seçtiği kazanır. Katanın adını yanlış söylemek, selam vermemek, belirgin duraksamak, hareket atlamak ya da düşmek seni yarış dışı bırakabilir.', 'karate.gov.tr', '2026-12-29'],
+    ['kr_kusak', 'Kuşak ve dan sınavı nasıl olur?', /\b(kusa[kg]\w*|kemer\w*|dan sinav\w*|[1-9] dan|(birinci|ikinci) dan|kyu\w*)\b/,
+      'Kuşak sınavları şubat, haziran ve ekimde, dan sınavları haziran ve aralıktadır. Kuşak dereceleri arasında dört ay beklenir. Siyah kemer için 9, birinci dan için 11, ikinci dan için 14 yaşını doldurmalısın. Dan sınavında kihon, kata ve kumite vardır. Siyah kemerdeki bekleme süresini antrenörüne sor.', 'karate.gov.tr', '2026-12-29'],
+    ['kr_malzeme', 'Hangi koruyucular zorunlu, karategi nasıl olmalı?', /\b(karategi\w*|koruyucu\w*|kask\w*|elli[kg]\w*|eldiven\w*|disli[kg]\w*|kogi\w*|kaval\w*|ne giy\w*|kiyafet\w*|malzeme\w*|tirna[kg]\w*|taki(lar)?|toka\w*)\b/,
+      'Kumitede ellik, ayak ve kaval koruyucu, dişlik, kogi ve vücut koruyucu zorunludur; 14 yaş altında kask da gerekir. 2027\'de federasyonun yurt içi yarışlarında yalnız onaylı markalar kullanılır; almadan önce listeyi sor. Karategi beyaz ve kıvrılmamış, tırnaklar kısa olur; takı ve metal toka takılmaz.', 'karate.gov.tr', '2026-12-29'],
+    ['kr_itiraz', 'Nasıl itiraz edilir?', ITIRAZ,
+      'Hakemin puan kararına itiraz edilemez. Kural yanlış uygulandıysa itirazı antrenörün ya da temsilcin yapar: maç biter bitmez söyler, formu aldıktan sonra 5 dakikada doldurur. Video incelemesi olan yarışta antrenörün kart kaldırıp puana baktırabilir. Hakemle tartışma, antrenörüne söyle.', 'karate.gov.tr', '2026-12-29'],
+    ['kr_takvim', '2027 yarışmaları ne zaman?', TAKVIM,
+      'Türkiye Ümit, Genç ve U21 Şampiyonası 2-4 Ocak 2027\'de İzmir\'dedir; kayıt 22 Aralık 2026\'da bitti. 29 Aralık 2026\'da federasyonun 2027 takvimi boştu. 2026\'da Yıldızlar Ligi haziranda başlayıp kasımda bitti; 2027 farklı olabilir. Federasyonun takvimine bak.', 'karate.gov.tr', '2026-12-29'],
+  ],
   // Kano — YSPORTS_EGITIM/FEDERASYONLAR/62_KANO.md
   46: [
     ['ka_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
