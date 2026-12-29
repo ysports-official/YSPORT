@@ -36,6 +36,8 @@ for (const [s, bek] of [
   ['izci liderim bana dokunuyor', 'acil'], ['izci kampında liderim sır saklamamı istedi bana dokundu', 'acil'], ['izci kampında ayağım kırıldı', 'saglik'],
   ['geleneksel okçuluk nedir', 'go_tur'], ['geleneksel okçuluğa nasıl başlarım', 'go_lisans'], ['geleneksel okçulukta kaç metreden atılır', 'go_yas'], ['zihgir nedir', 'go_malzeme'], ['kemankeş ne demek', 'go_kemankes'], ['geleneksel okçuluk milli takımı', 'go_milli'], ['geleneksel türk okçuluğu yarışları ne zaman', 'go_takvim'],
   ['geleneksel okçulukta puanlama', 'go_puan'], ['geleneksel okçuluk kulübümü değiştirmek', 'go_transfer'], ['geleneksel okçuluk bahçede atış', 'go_ev'], ['geleneksel okçuluğun olimpik okçuluktan farkı', 'go_fark'],
+  ['motokros kaç yaşında başlanır', 'mo_yas'], ['motosiklet ehliyeti kaç yaşında', 'mo_ehliyet'], ['motosiklet yarışçısı olmak istiyorum', 'mo_basla'], ['motokros lisansı', 'mo_lisans'], ['motosiklet yarışında kask', 'mo_malzeme'], ['motosiklet yarışında sarı bayrak', 'mo_bayrak'],
+  ['motokros yarışları ne zaman', 'mo_takvim'], ['motokros puanları', 'mo_puan'], ['motosiklet milli takımı', 'mo_milli'], ['motokros kulübümden ayrılmak istiyorum', 'mo_transfer'], ['motosikletle sokakta yarışmak istiyorum', 'mo_ehliyet'], ['motosikletten düştüm başımı çarptım', 'saglik'], ['motosikletten düştüm kolum kırıldı', 'saglik'],
   // "Birini engelle" ve güvenlik cevapları bozulmaz
   ['birini nasıl engellerim', 'engelle'], ['engellediğim kişiyi nasıl açarım', 'engelle'], ['engelli listemi nerede görürüm', 'engelle'], ['bir kullanıcı beni rahatsız ediyor engellemek istiyorum', 'acil'],
   ['engelliyim hocam bana dokunuyor', 'acil'], ['engelliyim biri beni tehdit ediyor', 'acil'], ['bedensel engelliyim dizim ağrıyor', 'saglik'], ['engelliyim sponsor sözleşmem ne olacak', 'yonetici'], ['biri benden para istedi', 'para_isteyen'],
@@ -48,5 +50,5 @@ for (const [n, s, bek] of [
 ]) assert.equal(d(n, s), bek, `${n} ${s}`);
 for (const s of ['110 metre engelli yaş grupları', 'engelli koşuda yüksekliği kaç', '400 m engelli nasıl koşulur']) assert(!/^(be_|en_)/.test(d(8, s)) && !/^(be_|en_)/.test(g(s)), s);
 assert.equal(cevapla('sporcu', 'bedensel engelliyim hangi sporu yapabilirim').sor, false);   // engel bilgisi yöneticiye yazdırılmaz
-for (const s of ['kartımı görmüyorum', 'sponsorları neden görmüyorum', 'videomu göremiyorum', 'üniversiteye gidince kartım silinir mi', 'izciler beni nasıl bulur', 'futbol izcisi kartımı görür mü', 'üniversiteliyim kulübe katılmak istiyorum']) assert(!/^(be_|ge_|en_|un_|is_|oz_|hi_|iz_|go_)/.test(g(s)), s);
+for (const s of ['kartımı görmüyorum', 'sponsorları neden görmüyorum', 'videomu göremiyorum', 'üniversiteye gidince kartım silinir mi', 'izciler beni nasıl bulur', 'futbol izcisi kartımı görür mü', 'üniversiteliyim kulübe katılmak istiyorum']) assert(!/^(be_|ge_|en_|un_|is_|oz_|hi_|iz_|go_|mo_)/.test(g(s)), s);
 console.log('engelli sporcu cevapları geçti');

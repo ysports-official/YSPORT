@@ -265,6 +265,7 @@ alıcı
 alıcıya
 alınabilir
 alınabilirsin
+alınacağını
 alınamadı
 alınamaz
 alınamazsa
@@ -386,6 +387,7 @@ anlaşmaya
 anlaşmazlıklarında
 anlaşmazlıkta
 anlat
+anlatan
 anlatayım
 anlatılır
 anlatır
@@ -514,6 +516,7 @@ arkadaşınla
 arkadaşıyla
 arkadaşlarınla
 arkana
+arkandan
 arkasına
 arkasındakiler
 arkasından
@@ -644,6 +647,7 @@ atmalısın
 atmamak
 atta
 attan
+atv
 av
 ava
 avantaj
@@ -993,6 +997,7 @@ bayılma
 bayrağı
 bayrak
 bayrakla
+bayraklar
 bayrakları
 bayraklarını
 bayraklı
@@ -1248,6 +1253,7 @@ bilmiyorum
 bilsin
 bin
 binde
+bindiren
 binersen
 bingöl
 binici
@@ -1804,6 +1810,7 @@ cümleyle
 çıkmalı
 çıkmamak
 çıkmamış
+çıkman
 çıkması
 çıkmayan
 çıkmaz
@@ -1831,6 +1838,7 @@ cümleyle
 çizgide
 çizgiden
 çizgilerini
+çizgili
 çizgin
 çizginin
 çizgisi
@@ -3012,6 +3020,7 @@ etmektedir
 etmeliyim
 etmem
 etmeme
+etmemiş
 etmen
 etmesi
 etmesidir
@@ -3214,6 +3223,7 @@ formayı
 formda
 formla
 formlar
+formları
 formu
 formunda
 formunu
@@ -3450,6 +3460,7 @@ gibi
 gidebilir
 gidebilirim
 gidebilirsin
+gideceksen
 gidemeyeceksen
 gidemezsem
 gidemezsen
@@ -3634,6 +3645,7 @@ göremiyorsan
 görerek
 görev
 göreve
+görevi
 görevlendirilir
 görevler
 görevleri
@@ -3646,6 +3658,7 @@ görevlilerden
 görevlileri
 görevlilerin
 görevlilerinin
+görevlilerle
 görevlinin
 görevlisi
 görevlisine
@@ -3669,6 +3682,7 @@ görülme
 görülmedi
 görülmez
 görülünce
+görülürse
 görün
 görünce
 göründüğünü
@@ -4522,7 +4536,9 @@ istendi
 istendiğini
 istenebilir
 istenen
+istenip
 istenir
+istenmediğini
 istenmeyen
 istenmez
 ister
@@ -4763,6 +4779,7 @@ kadronda
 kadrosu
 kadrosuna
 kadrosunda
+kadrosunun
 kadroya
 kadroyu
 kafa
@@ -4784,6 +4801,7 @@ kalanında
 kalanlar
 kalça
 kaldı
+kaldın
 kaldır
 kaldırabilir
 kaldırabilirsin
@@ -5410,7 +5428,9 @@ kişiyi
 kişiyle
 kişiyse
 kitabı
+kitabına
 kitabında
+kitabındaki
 kitabını
 kitapçığa
 kitapçığı
@@ -5428,6 +5448,7 @@ klasöre
 klasöründeki
 klasörüne
 klavyenin
+klipsli
 km
 kocaeli
 koç
@@ -6192,6 +6213,9 @@ molası
 mor
 moral
 motorla
+motoruna
+motorunda
+motosiklet
 mu
 muafiyetin
 muafiyetler
@@ -6613,6 +6637,7 @@ ortalamasına
 ortalamasında
 ortalamaya
 ortamda
+ortası
 ortaya
 osmaniye
 otel
@@ -6695,6 +6720,7 @@ oyunlarında
 oyunu
 oyunun
 oyununda
+öbürleri
 öbürlerini
 ödeme
 ödemede
@@ -6733,6 +6759,7 @@ oyununda
 öğrenilen
 öğrenilmedi
 öğrenilmiş
+öğrenirim
 öğrenirsin
 öğrenme
 öğrenmek
@@ -7505,6 +7532,7 @@ seçer
 seçerken
 seçersin
 seçildi
+seçildiğini
 seçileceğin
 seçilecek
 seçilemiyor
@@ -7556,6 +7584,7 @@ sekerse
 sekiz
 sekmesinde
 sekmesindeki
+sekreterine
 sektirilip
 sektirme
 sektörde
@@ -8104,6 +8133,7 @@ suya
 suyu
 süper
 süpürme
+sür
 sürat
 süratte
 sürdür
@@ -8517,6 +8547,7 @@ tehlike
 tehlikede
 tehlikedeysen
 tehlikeli
+tehlikelidir
 tehlikesi
 tehlikeye
 tehlikeyi
@@ -8692,6 +8723,7 @@ tl
 tmk
 tohm
 toka
+tokalı
 tokat
 tokayla
 tonu
@@ -9119,6 +9151,7 @@ uzunsa
 üzerine
 vaat
 vade
+vadeden
 vaks
 vaktin
 valilik

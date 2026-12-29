@@ -44,7 +44,8 @@ const HIS_GENIS = /\b(herkes icin spor|wellness|yoga|halk kosu|(pilates|crossfit
 const IZCI = /\b(izcilik|yavrukurt|jambore|izci (kamp|lider|and|lisans|basamak|kiyafet|fular|kulub))/;
 const IZCI_GENIS = /^(?!.*\bizci(ler|si|leri)?\b.*\b(beni|bizi|izle|kesfet|bul(ur|sun|acak)))(?!.*\b(futbol|basketbol|voleybol|menajer|yetenek)).*\b(izci|yavrukurt|jambore)/;
 const GOK = /\b(geleneksel (turk )?okcu|zihgir|kemankes|puta (kosu|yaris|okcu)|remyi? ?i? sedad|kabza al)/;
-const DIGER_FED = [[UNI, /\buniversite/, 'un_'], [HIS, HIS_GENIS, 'hi_'], [IZCI, IZCI_GENIS, 'iz_'], [GOK, GOK, 'go_']];
+const MOTO = /\b(motosiklet|motorsiklet|motokros|motocross|supermoto|motor (yaris|sporu)|atv (yaris|sur|spor))/;
+const DIGER_FED = [[UNI, /\buniversite/, 'un_'], [HIS, HIS_GENIS, 'hi_'], [IZCI, IZCI_GENIS, 'iz_'], [GOK, GOK, 'go_'], [MOTO, MOTO, 'mo_']];
 const PARA_DAL = /\bpara (atletizm|yuzme|okcu|masa tenisi|badminton|kano|kurek|bisiklet|triatlon|atici|powerlifting|taekwondo)/g;
 const BEDENSEL = /\b((bedensel|fiziksel|ortopedik) engel\w*|engelli(yim|yiz|ysem)\b|engel(im|imiz) var|(bacag|kol|ayag)im (yok|kesik)|protez(im|le|li)? (var|kullan|tak|oyna|spor)\w*|serebral palsi\w*|engelli(ler|lere|lerin)?(?= *$| (sporcu|spor|cocu|birey|oyuncu|futbol|basket|voley|yuzme|lisans|kategori|takim|mili|milli|icin|nasil|hangi|ama|biri|olarak|oyna|yap|kardes|oglum|kizim|arkadas))|ampute\w*|tekerlekli sandalye\w*|oturarak voley\w*)/;
 const YARIS_ENGELI = /\b((metre|m|\d+) engelli|engelli (kosu|atlama|yaris|parkur|etap))/;

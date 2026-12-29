@@ -1,6 +1,6 @@
 /**
- * KENDİ DALI OLMAYAN FEDERASYONLAR — engelli sporcular, üniversite, herkes için spor, izcilik, geleneksel okçuluk. Genel ajan ve 76 dal ajanı aynı yerden okur.
- * Kaynak: YSPORTS_EGITIM/FEDERASYONLAR/ 32_BEDENSEL (be_), 51_GORME (ge_), 14_OZEL (oz_), 59_ISITME (is_), 22_UNIVERSITE (un_), 57_HERKES_ICIN_SPOR (hi_), 60_IZCILIK (iz_), 93_GELENEKSEL_OKCULUK (go_); hepsi denetlendi, 29.12.2026.
+ * KENDİ DALI OLMAYAN FEDERASYONLAR — engelli sporcular, üniversite, herkes için spor, izcilik, geleneksel okçuluk, motosiklet. Genel ajan ve 76 dal ajanı aynı yerden okur.
+ * Kaynak: YSPORTS_EGITIM/FEDERASYONLAR/ 32_BEDENSEL (be_), 51_GORME (ge_), 14_OZEL (oz_), 59_ISITME (is_), 22_UNIVERSITE (un_), 57_HERKES_ICIN_SPOR (hi_), 60_IZCILIK (iz_), 93_GELENEKSEL_OKCULUK (go_), 70_MOTOSIKLET (mo_); hepsi denetlendi, 29.12.2026.
  * [kimlik, soru, kural, cevap, kaynak, tarih]; kurallar sırayla denenir, ilk tutan cevap olur. Sınıf ya da engel hakkında tahmin yazma.
  */
 const T = 'tbesf.org.tr', GT = 'gesf.org.tr', G = '2026-12-29';
@@ -178,6 +178,26 @@ export const ENGELLI = Object.freeze([
     'Yay Türk yayı formunda olmalı; ok yatağı ve metal parça olmaz. Ok ahşap ya da bambudur; karbon ve alüminyum ok yasaktır. Zihgir geleneksel formda olmalı, eldiven takılmaz. En az şalvar, göynek, kuşak, çarık ve başlık giyersin. Siyah, gri ve modern kıyafet olmaz; kıyafetin tarihi kaynağı da istenir. Almadan önce antrenörüne sor.', 'tgtof.org.tr', G],
   ['go_tur', 'Geleneksel okçuluk yarışma türleri neler, atlı okçuluk da var mı?', /./,
     'Puta koşusunda hedefe atılır; açık havada ve salonda yapılır. Hava koşusunda, yani menzilde, en uzağa giden ok ölçülür. Remy-i sedadda 180 metredeki hedefe ip altından atılır; darpta sac levha delinir. Bu son 2 tür 18 yaş ve üstü içindir. Atlı okçuluk bu federasyonda değil, Geleneksel Atlı Spor Dalları Federasyonu\'ndadır.', 'tgtof.org.tr', G],
+  ['mo_ehliyet', 'Motosiklet yarışı için ehliyet gerekir mi, yarış lisansıyla trafiğe çıkabilir miyim?', /\b(ehliyet\w*|trafi\w*|sokak\w*|yolda|surucu belge\w*)\b/,
+    'Yarış lisansı trafikte sürme hakkı vermez. Motoruna uygun sürücü belgen yoksa trafiğe çıkman yasak. Yarışa katılmak için ehliyet istenip istenmediğini açıkça yazan bir kural bulamadım; federasyona sor. Yarış yalnız izinli parkurda, lisansla ve görevlilerle yapılır. İzinsiz sokak yarışı yasak ve çok tehlikelidir, uzak dur.', 'tmf.org.tr', G],
+  ['mo_bayrak', 'Motosiklet yarışında bayraklar ne anlama gelir?', /\bbayra\w*\b/,
+    'Kırmızı: yarış durdu, çok yavaşla ve alandan çık. Sarı: tehlike var, yavaşla, kimseyi geçme; geçersen ceza alırsın. Mavi: arkandan tur bindiren geliyor, yol ver. Siyah ve numaran: yarış dışı kaldın. Damalı: bitiş. Pistte ortası turuncu siyah: motorunda tehlikeli arıza var, pistten çık. Pistte sarı-kırmızı çizgili: zemin kaygan.', 'tmf.org.tr', G],
+  ['mo_malzeme', 'Motosiklet yarışında hangi koruyucu malzeme zorunlu?', /\b(kask\w*|malzeme\w*|koruyucu\w*|kiyafet\w*|tulum\w*|eldiven\w*|bot)\b/,
+    'Onaylı kask, eldiven, bot ve dalına uygun kıyafet zorunlu. Motokros, süpermoto ve süper enduroda tokalı ya da klipsli kask kabul edilmez. Motokros ve süpermotonun 50, 65, 85 ve 125 sınıflarında dirsek, diz ve omuz koruyucu da zorunlu. Pist ve dragda tek parça deri tulum ve sırt koruması gerekir. Kask almadan önce kural kitabındaki onay listesine bak.', 'tmf.org.tr', G],
+  ['mo_transfer', 'Motosiklet kulübümü nasıl değiştiririm?', /\b(kulu(p|b)\w* .*(degis|ayril|birak|izin)\w*|transfer\w*)\b/,
+    'Eski kulübünün izin belgesi ve yeni kulüple sözleşme gerekir; 18 yaşından küçüksen veli izni de istenir. Sezonda 1 kez geçebilirsin ve o sezon resmi yarışta eski kulübünü temsil etmemiş olmalısın. İzin yoksa talimatta 2 yıllık bekleme var, ama sürenin ne zaman başladığı açık yazmıyor. İstisnalar da var; durumunu il müdürlüğüne sor.', 'tmf.org.tr', G],
+  ['mo_milli', 'Motosiklet sporunda milli takıma ya da yurt dışı yarışına nasıl giderim?', /\b(milli\w*|secil\w*|yurt ?disi\w*)\b/,
+    'Milli takım kadrosunun nasıl seçildiğini anlatan bir belge bulamadım; federasyona sor. Yurt dışı yarışına kendi imkânınla gideceksen en az 30 gün önce federasyona yazılı başvur. Biten sezonda Türkiye Şampiyonasında sınıfında ilk 4\'e girenlere ve seçilen gelecek vadeden sporculara temsil görevi verilir. Öbürleri, uygun görülürse yalnız start izni alır. İzinsiz gitme.', 'tmf.org.tr', G],
+  ['mo_puan', 'Motosiklet yarışında puan nasıl verilir, sonuca nasıl itiraz edilir?', /\b(puan\w*|itiraz\w*|siralama\w*)\b/,
+    '2026 kurallarında ilk 3\'e motokros ve süpermotoda 25, 22, 20; pist ve dragda 25, 20, 16; enduro ve süper enduroda 20, 17, 15 puan verilir. İtiraz, süresi içinde yazılı ve imzalı dilekçeyle yarış sekreterine yapılır; sözlü itiraz geçmez. Motokrosta süre, geçici sonuçtan sonra 30 dakikadır. Kararı jüri verir. Yarışmanın statüsüne bak.', 'tmf.org.tr', G],
+  ['mo_lisans', 'Motosiklet sporcu lisansı için hangi belgeler gerekir, vize nasıl yapılır?', /\b(lisans\w*|vize\w*|belge\w*|evrak\w*|rapor\w*)\b/,
+    'Gençlik ve spor il ya da ilçe müdürlüğüne başvur. Sağlık raporu, vesikalık ve 18 yaşından küçüksen veli izni gerekir; kulüp lisansında kulüp belgesi de istenir. Lisansın her sezon vize edilir. Federasyonun sitesi vizede de sağlık raporu istiyor. Raporun nereden alınacağını il müdürlüğüne sor.', 'tmf.org.tr', G],
+  ['mo_yas', 'Motosiklet yarışına kaç yaşında girilir, çocuk sınıfları neler?', /\b(yas\w*|sinif\w*|kategori\w*|kac cc)\b/,
+    '2026 kurallarına göre motokros ve süpermotoda en küçük sınıf 5-8 yaş, 65cc 7-12 yaş. 85cc motokrosta 11-14, süpermotoda 11-15 yaş. En küçük yaş dragda 8, pistte 11, pist kadın sınıfında 12, enduro ve süper enduroda 15. Lisans 4 yaşını doldurunca çıkar ama yarışta sınıf yaşı aranır. Yaşlar değişebilir, o yılın kural kitabına bak.', 'tmf.org.tr', G],
+  ['mo_takvim', 'Motosiklet yarış takvimini nereden öğrenirim, yarışlara nasıl kayıt olurum?', /\b(ne zaman|takvim\w*|hangi (ay|tarih|gun)\w*|tarih\w*|kayit\w*|kayd\w*)\b/,
+    'Yarış takvimi federasyonun sitesindeki takvim sayfasında durur; tarihleri oradan kontrol et. Kayıt için o sezon geçerli lisans, imzalı taahhütname, yarış sigortası ve çevrim içi kayıt gerekir. 18 yaşından küçüksen formları velin de imzalar. Çevrim içi kayıt yarıştan önce kapanır, son güne bırakma. Yarışmanın statüsüne bak.', 'tmf.org.tr', G],
+  ['mo_basla', 'Motosiklet sporunda hangi dallar var, nasıl başlarım?', /./,
+    'Motokros, enduro, süper enduro, süpermoto, pist, drag ve ATV var. Federasyonun dal listesinde trial bulamadım. Başlamak için gençlik ve spor il müdürlüğüne sana yakın motosiklet kulübünü sor. Trafiğe kapalı alanda, antrenör gözetiminde ve koruyucu malzemeyle sür; tek başına sürme. 18 yaşından küçüksen lisans için veli izni gerekir.', 'tmf.org.tr', G],
   ['en_diger', 'Birden çok engelim var, hangi federasyona gitmeliyim?', /(?!)/,
     'Bedensel, görme ve işitme engelliler ile özel sporcular için ayrı federasyonlar var. Hangisinin sana uygun olduğunu ben söyleyemem. Gençlik ve spor il ya da ilçe müdürlüğüne git; sana uygun federasyonu ve yakındaki kulüpleri sor.', 'shgm.gsb.gov.tr', G],
 ]);
