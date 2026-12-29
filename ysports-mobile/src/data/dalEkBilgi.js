@@ -25,6 +25,33 @@ const ATLETIZM = [
     'Evet. 35 yaşını dolduran, vizeli lisansla master yarışlarına katılabilir. Engel ve alet ölçüleri genel kategoriden farklı olabilir. Her yarış master sporculara açık değildir; yarışmanın statüsüne bak.', GT, G2],
 ];
 export const DAL_EK = Object.freeze({
+  // Triatlon — YSPORTS_EGITIM/FEDERASYONLAR/21_TRIATLON.md
+  64: [
+    ['tr_guvenlik', 'Yüzerken yorulursam ne yaparım, tek başıma yüzebilir miyim?', /\b(yoruldu\w*|yorulur\w*|zorlan\w*|kramp\w*|tek basi\w*|yalniz\w*|acik su\w*|samandira\w*|tekneye tut\w*|panik\w*|guvenli\w*)\b/,
+      'Bekleme: kolunu kaldır, seslen. Durabilir, şamandıraya ya da duran tekneye tutunup dinlenebilirsin; tutunarak ilerleyemezsin. Resmî yardım alınca yarış biter, ama güvenliğin daha önemlidir. Açık suda asla tek başına yüzme; yanında antrenörün ya da iyi yüzen bir yetişkin, suda cankurtaran olsun.', 'triatlon.org.tr', '2026-12-29'],
+    ['tr_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      '5 yaşını dolduran ve yüzme bildiğini yazılı beyan eden, e-Devlet\'ten ya da il veya ilçe spor müdürlüğünden başvurur. Yüzme bilmiyorsan önce öğren. 18 yaş altında veli izni, kulüp lisansında kulüp belgesi gerekir. Lisans her sezon vize ettirilir; sezon 1 Ocak-31 Aralık arasıdır.', 'triatlon.org.tr', '2026-12-29'],
+    ['tr_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
+      'Sezonda bir kez, kulübünün yazılı izni ve yeni kulüple sözleşmeyle geçebilirsin. O sezon eski kulübün adına resmî yarışa çıkmamış olmalısın; seçmeler sayılmaz. İzin yoksa vize yaptırmadan bir sezon beklersin, bu sürede yarışamazsın. Okul ya da aile nedeniyle il değiştirdiysen il müdürlüğüne sor.', 'triatlon.org.tr', '2026-12-29'],
+    ['tr_mesafe', 'Mesafem ne kadar?', /\b(mesafe\w*|kac (metre|kilometre|km)\w*|sprint\w*|olimpik mesafe\w*|standart\w*)\b(?!.*\b(draft|arkasi))/,
+      'Sıra yüzme, bisiklet, koşudur. 2026 tablosu: M1 200 m, 2 km, 600 m; M2 300 m, 4 km, 1200 m; M3 400 m, 8 km, 2400 m; Yıldız 500 m, 12 km, 3 km; Genç 750 m, 20 km, 5 km. Standart yarış 1500 m, 40 km, 10 kilometredir. Yarışmanın talimatına bak.', 'triatlon.org.tr', '2026-12-29'],
+    ['tr_degisim', 'Değişim alanında nelere dikkat etmeliyim?', /\b(degisim\w*|kask\w*|aski\w*|(binis|inis) cizgi\w*|bisiklete (bin|ne zaman bin)\w*)\b/,
+      'Kaskını tak ve bağla, sonra bisikleti askıdan al. Bisikleti geri asıp bırakana kadar kaskı açma. Alanda bisiklete binme, elinle it. Biniş çizgisini geçince bin, iniş çizgisinden önce in. Çizgi hatası zaman cezasıdır; alanda sürmek diskalifiye ettirebilir.', 'triatlon.org.tr', '2026-12-29'],
+    ['tr_draft', 'Öndeki bisikletin arkasına girebilir miyim?', /\b(draft\w*|arkasin\w*|arkadan sur\w*|ruzgarin\w*|(12|on iki) metre\w*)\b/,
+      'Yıldız ve Genç kategorilerinde süper sprint ve sprint yarışında serbesttir; ama karşı cinsin, farklı turdakinin ve araçların arkasına giremezsin. Yaş gruplarında çoğu mesafede yasaktır; yasaksa 12 metre bırakırsın. M1, M2 ve M3 için kural bulamadım; yarıştan önce antrenörüne ya da hakeme sor.', 'triatlon.org.tr', '2026-12-29'],
+    ['tr_wetsuit', 'Yüzme kıyafeti (wetsuit) ne zaman giyilir?', /\b(wetsuit\w*|dalis kiyafet\w*|yuzme kiyafet\w*|su sicaklig\w*|kac derece\w*)\b/,
+      'Su sıcaklığına bağlıdır; yarış günü hakemin duyurusuna uy. Su 15,9 derece ve altındaysa zorunludur. 1500 metreye kadar yüzmede Yıldız, Genç ve Elit kategorilerinde 20 derece ve üstünde yasaktır. Hava soğuksa hesap değişebilir. M kategorileri için yarışmanın talimatına bak.', 'triatlon.org.tr', '2026-12-29'],
+    ['tr_ceza', 'Ceza alırsam nerede beklerim?', /\b(ceza al\w*|ceza (kutu|alan)\w*|zaman ceza\w*|cezam\w*|cezali\w*)\b/,
+      'Yıldız ve Genç kategorilerinde cezaların çoğu koşudaki ceza kutusunda çekilir. Panoda numaran varsa bir koşu turunda kutuya girip süreni doldur; bakmak senin işin, durmazsan diskalifiye olursun. Süre genelde süper sprintte 5, sprintte 10 saniyedir. Yaş gruplarında yer ve süre farklıdır.', 'triatlon.org.tr', '2026-12-29'],
+    ['tr_yardim', 'Dışarıdan yardım, telefon, kulaklık serbest mi?', /^(?!.*\b(olc|cek|video|kamera)).*\b(yardim al\w*|disaridan\w*|kulaklik\w*|telefon\w*|muzik\w*|pompa\w*|lasti[kg]\w*)\b/,
+      'Dışarıdan yardımı yalnız görevlilerden alabilirsin. Yarıştaki başka sporcuya pompa, iç lastik, yiyecek ya da içecek verebilirsin; bisiklet, tekerlek ya da kask verirsen ikiniz de diskalifiye olursunuz. Yarışta telefon kullanmak ve müzik çalmak diskalifiye sebebidir; kulaklık üç etapta da yasaktır.', 'triatlon.org.tr', '2026-12-29'],
+    ['tr_birak', 'Yarışı bırakırsam ne yapmalıyım?', /\b(yaris\w* (birak|bitirem|terk)\w*|birakirsam\w*|terk et\w*|cekilirsem\w*)\b/,
+      'Hemen bir görevliye haber ver; yoksa seni arayabilirler ve ceza alabilirsin. Kötü hissediyorsan yalnız kalma, görevliden yardım iste. Yarışı bitirmeyen puan alamaz, ama güvenliğin puandan önemlidir.', 'triatlon.org.tr', '2026-12-29'],
+    ['tr_itiraz', 'Nasıl itiraz edilir?', ITIRAZ,
+      'İtiraz başhakeme, çok kısa sürede yapılır. Dünya kuralında Yıldız, Genç ve Elit sonuç asılınca 5 dakika içinde bildirir, sonraki 15 dakikada formu verir; yaş gruplarında bu 15 ve 30 dakikadır. Yarışın kendi süresi farklı olabilir. Hemen antrenörüne söyle.', 'triatlon.org.tr', '2026-12-29'],
+    ['tr_takvim', '2027 yarışmaları ne zaman?', TAKVIM,
+      '29 Aralık 2026 günü 2027 takvimi yayımlanmamıştı. Doğrulanan yarış Boğaziçi Triatlonu: 14-15 Ağustos 2027, İstanbul; triatlon 18, yüzme-koşu yarışı 16 yaştan başlar. Yarış için vizeli lisans ve federasyon portalından kayıt gerekir. Federasyonun takvim sayfasına bak.', 'triatlon.org.tr', '2026-12-29'],
+  ],
   // Tenis — YSPORTS_EGITIM/FEDERASYONLAR/20_TENIS.md
   4: [
     ['tn_lisans', 'Lisans ve vize için ne gerekir?', LISANS,

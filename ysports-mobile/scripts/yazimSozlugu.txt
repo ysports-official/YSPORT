@@ -412,6 +412,7 @@ aracılığıyla
 aracılık
 araç
 araçlar
+araçların
 arada
 aradığı
 aradığını
@@ -460,6 +461,7 @@ araştırma
 araştırmacı
 arat
 araya
+arayabilirler
 arayabilirsin
 arayan
 arayıp
@@ -484,6 +486,7 @@ arkadaşıyla
 arkadaşlarınla
 arkana
 arkasına
+arkasındakiler
 arkasından
 arkaya
 arşiv
@@ -502,9 +505,12 @@ artmadı
 arttıkça
 artvin
 asıl
+asılınca
+asıp
 asist
 askı
 askıda
+askıdan
 askıdayken
 askısı
 askısını
@@ -855,6 +861,7 @@ başlamak
 başlamalı
 başlamaz
 başlangıca
+başlangıcı
 başlangıç
 başlangıçta
 başlangıçtır
@@ -957,6 +964,7 @@ beklenmeyen
 beklenmez
 beklentinizi
 bekler
+beklerim
 beklersin
 bekleyen
 bekleyenler
@@ -1048,9 +1056,11 @@ bırak
 bırakabilir
 bırakabilirsin
 bırakamazsın
+bırakana
 bırakılır
 bırakın
 bırakır
+bırakırsam
 bırakırsın
 bırakış
 bırakıyor
@@ -1148,6 +1158,7 @@ bilmiyor
 bilmiyorsan
 bilmiyorum
 bilsin
+bin
 binde
 binersen
 bingöl
@@ -1202,6 +1213,7 @@ birlikte
 bisiklet
 bisiklete
 bisikleti
+bisikletin
 bisikletle
 biten
 bitene
@@ -1224,6 +1236,7 @@ bitiriyorsun
 bitirmeden
 bitirmek
 bitirmemiş
+bitirmeyen
 bitirmiş
 bitiş
 bitişe
@@ -1250,6 +1263,7 @@ blok
 bloktan
 boğaza
 boğazdan
+boğaziçi
 boğma
 boğmak
 boğulabilirsin
@@ -1460,6 +1474,7 @@ cezai
 cezalandırılır
 cezalar
 cezaları
+cezaların
 cezalı
 cezanın
 cezası
@@ -1474,6 +1489,7 @@ cihazı
 cihazın
 cihazlar
 cinsel
+cinsin
 cinsinden
 cinsiyet
 cinsiyette
@@ -1538,6 +1554,7 @@ cümleyle
 çalıştırman
 çalıştırmaya
 çalma
+çalmak
 çanakkale
 çanakta
 çankırı
@@ -1560,6 +1577,7 @@ cümleyle
 çekici
 çekil
 çekileceksen
+çekilir
 çekilirsem
 çekilmek
 çekilmiş
@@ -2013,6 +2031,7 @@ devrilmeyi
 dış
 dışa
 dışarıda
+dışarıdan
 dışı
 dışına
 dışında
@@ -2049,6 +2068,7 @@ dinamik
 dinamometre
 dinamometresiyle
 dinamometreyle
+dinlenebilirsin
 dinlenme
 dipte
 direğe
@@ -2108,6 +2128,7 @@ doğrulamasının
 doğrulanabilir
 doğrulanamadı
 doğrulanamaz
+doğrulanan
 doğrulandı
 doğrulanır
 doğrulanıyor
@@ -2265,6 +2286,7 @@ dripling
 dubası
 dubayı
 dur
+durabilir
 duraksamadan
 duraksamak
 duran
@@ -2285,6 +2307,7 @@ durmadan
 durmak
 durmalı
 durmasına
+durmazsan
 dursun
 durum
 duruma
@@ -2393,6 +2416,7 @@ düzeltmeyi
 düzelttirebilir
 düzen
 düzeni
+düzeninde
 düzenle
 düzenlediği
 düzenlemeli
@@ -2767,6 +2791,7 @@ ettiklerini
 ettim
 ettin
 ettir
+ettirebilir
 ettirilir
 ettirmeden
 ettirmelisin
@@ -3165,6 +3190,7 @@ girebileceğin
 girebilir
 girebilirsin
 giremez
+giremezsin
 giren
 girenler
 girenlere
@@ -3312,6 +3338,8 @@ görevlendirilir
 görevler
 görevlerin
 görevli
+görevliden
+görevlilerden
 görevlileri
 görevlilerin
 görevlilerinin
@@ -3781,6 +3809,7 @@ hiledir
 hilenin
 hilesi
 hissedersen
+hissediyorsan
 hissediyorum
 hissetmiyorsam
 hissetse
@@ -3937,6 +3966,7 @@ ikinciye
 ikiniz
 ikisi
 ikisinde
+ikisinden
 ikisine
 ikisini
 ikisinin
@@ -3957,6 +3987,7 @@ ilerlemedi
 ilerlemeli
 ilerlemeyen
 ilerlemez
+ilerleyemezsin
 ilerliyor
 ilet
 iletebiliriz
@@ -4639,6 +4670,7 @@ kategoride
 kategoriden
 kategorilerde
 kategorileri
+kategorilerinde
 kategorinde
 kategorine
 kategorini
@@ -4954,6 +4986,8 @@ kişiyi
 kişiyle
 kişiyse
 kitabı
+kitapçığa
+kitapçığı
 kitapçığındadır
 kktc'liler
 klasik
@@ -4967,6 +5001,7 @@ klasöre
 klasöründeki
 klasörüne
 klavyenin
+km
 kocaeli
 koç
 koçun
@@ -4990,6 +5025,7 @@ kolsuz
 kolu
 kolun
 kolunla
+kolunu
 kolye
 kombinasyon
 kombinasyonu
@@ -5093,6 +5129,7 @@ koştuysan
 koşu
 koşucu
 koşuda
+koşudaki
 koşudur
 koşul
 koşulları
@@ -5136,6 +5173,7 @@ krampon
 kredi
 kredisi
 kriket
+kriterleri
 kritik
 kronolojik
 kronometre
@@ -5320,6 +5358,7 @@ kutudan
 kutunuzdaki
 kutusu
 kutusuna
+kutusunda
 kutuya
 kuvvet
 kuvveti
@@ -5571,6 +5610,7 @@ mersin
 mersin'de
 mersis
 mesafe
+mesafede
 mesafeler
 mesafeleri
 mesafem
@@ -5738,6 +5778,7 @@ nefesini
 nefret
 neler
 nelerdir
+nelere
 nerede
 nereden
 neredeyse
@@ -6345,6 +6386,7 @@ paneline
 panelini
 panellere
 panellerini
+panoda
 pantolon
 papyon
 para
@@ -6481,6 +6523,7 @@ politikanın
 politikası
 politikasıdır
 polo
+pompa
 popüler
 potansiyelim
 poz
@@ -6523,6 +6566,7 @@ protokolün
 puan
 puana
 puanda
+puandan
 puandır
 puanı
 puanıdır
@@ -6877,6 +6921,7 @@ seçeneğiyle
 seçenek
 seçenekleri
 seçer
+seçersin
 seçildi
 seçilecek
 seçilemiyor
@@ -6965,6 +7010,7 @@ servislerin
 ses
 sesi
 sesle
+seslen
 sesleniyor
 sesli
 sesten
@@ -6995,6 +7041,7 @@ sezonunda
 sgd
 sgk
 shgm
+sıcaklığına
 sıçra
 sıçrama
 sıçramanın
@@ -7172,6 +7219,7 @@ slalomda
 smaç
 smaçör
 soğuk
+soğuksa
 sohbet
 sohbette
 sok
@@ -7384,6 +7432,7 @@ sportmenliğe
 sports
 sporu
 sprint
+sprintte
 standardı
 standardında
 standart
@@ -7440,6 +7489,7 @@ süreleri
 süreli
 sürem
 süren
+süreni
 sürenin
 sürer
 sürerek
@@ -7456,6 +7506,7 @@ süreye
 süreyi
 süreyle
 sürme
+sürmek
 sürmeli
 sürücü
 sürücüye
@@ -7477,6 +7528,7 @@ süzebilir
 şalvar
 şalvarda
 şamandıra
+şamandıraya
 şampiyon
 şampiyona
 şampiyonada
@@ -7811,6 +7863,7 @@ tehlikeye
 tehlikeyi
 tek
 tekerle
+tekerlek
 tekerlekli
 tekirdağ
 tekler
@@ -8029,6 +8082,7 @@ tunus'ta
 tur
 tura
 turda
+turdakinin
 turdan
 turizm
 turlar
@@ -8093,7 +8147,9 @@ tutulmuyordu
 tutulur
 tutuluyor
 tutun
+tutunarak
 tutunca
+tutunup
 tutuş
 tutuşta
 tutuştan
@@ -8456,6 +8512,7 @@ veriniz
 verir
 veririm
 verirse
+verirsen
 verisi
 verisini
 veriyi
@@ -8612,6 +8669,7 @@ yapamaz
 yapamıyorsanız
 yapan
 yapar
+yaparım
 yaparsa
 yaparsam
 yaparsan
@@ -8683,6 +8741,7 @@ yaptırımı
 yaptırımla
 yaptırımlar
 yaptırır
+yaptırmadan
 yaptırmadıysan
 yaptırmayan
 yaptırmazsan
@@ -8707,6 +8766,7 @@ yardımcın
 yardımcına
 yardımcını
 yardımcıya
+yardımı
 yarı
 yarıdır
 yarılar
@@ -8777,6 +8837,7 @@ yarışmasında
 yarışmaya
 yarışmayı
 yarışta
+yarıştaki
 yarıştan
 yarıştı
 yarıştırmak
@@ -8791,6 +8852,7 @@ yasaklar
 yasakları
 yasaklı
 yasaklıyor
+yasaksa
 yasaktır
 yasal
 yaş
@@ -9067,6 +9129,7 @@ yıldızların
 yılı
 yılın
 yılına
+yılında
 yılındaki
 yılından
 yılını
@@ -9081,6 +9144,7 @@ yıllık
 yıpranmış
 yırtık
 yine
+yiyecek
 yoğun
 yoğunluğu
 yoğunluğunuzu
@@ -9110,6 +9174,7 @@ yolunun
 yoluyla
 yorgun
 yorulana
+yorulursam
 yoruluyor
 yorumlamam
 yorumlanır
@@ -9235,9 +9300,12 @@ yüzdemi
 yüzden
 yüzdesi
 yüze
+yüzebilir
 yüzen
+yüzerken
 yüzeyde
 yüzme
+yüzmede
 yüzmeye
 yüzsen
 yüzü
