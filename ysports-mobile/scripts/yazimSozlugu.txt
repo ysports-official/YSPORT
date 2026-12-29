@@ -268,6 +268,7 @@ alınmış
 alıp
 alır
 alırım
+alırsa
 alırsam
 alırsan
 alırsanız
@@ -530,6 +531,7 @@ atar
 atarım
 atarken
 atarsam
+atarsan
 ateşli
 atı
 atıcılık
@@ -561,6 +563,7 @@ atlamak
 atlanır
 atlanmaz
 atlar
+atlarım
 atlarsam
 atlayıp
 atlayış
@@ -799,6 +802,7 @@ başından
 başını
 başınıza
 başka
+başkan
 başkanı
 başkanına
 başkanının
@@ -919,6 +923,7 @@ bekler
 beklersin
 bekleyen
 bekleyenler
+bekleyip
 bekliyor
 bekliyordun
 bel
@@ -968,6 +973,7 @@ belli
 ben
 benden
 beni
+benim
 benimsediği
 benzeri
 benzerleri
@@ -991,6 +997,7 @@ beyannamede
 beyannamesi
 beyannamesinin
 beyaz
+beyazdan
 beyazdır
 bgl
 bıçakların
@@ -1165,6 +1172,7 @@ bitirdiğin
 bitirdin
 bitiremedi
 bitiremeyen
+bitirilebilir
 bitirir
 bitirirsen
 bitiriş
@@ -1438,6 +1446,7 @@ cümleyle
 çağır
 çağırabilir
 çağırmak
+çağırtabilir
 çağrı
 çağrıda
 çağrıdan
@@ -1577,6 +1586,7 @@ cümleyle
 çıkma
 çıkmadan
 çıkmadı
+çıkmadığını
 çıkmadıysan
 çıkmak
 çıkmalı
@@ -1637,6 +1647,7 @@ cümleyle
 çoğunlukla
 çok
 çoklu
+çorabı
 çorap
 çorum
 çök
@@ -1967,6 +1978,7 @@ dipte
 direğe
 direği
 direkt
+direktör
 direnç
 dirseğe
 dirseğin
@@ -1984,6 +1996,7 @@ disk
 diskalifiye
 diskalifiyedir
 diskle
+diş
 dişli
 dişliği
 dişlik
@@ -2054,6 +2067,7 @@ doğumlulara
 doğumlulardı
 doğumlulardır
 doğumluydu
+doğumluysan
 doğumluyum
 doğurur
 doktor
@@ -2089,6 +2103,7 @@ dolduran
 dolduranlara
 doldurdu
 doldurduğunda
+doldurduysan
 doldurmalısın
 doldurmamış
 doldurmasını
@@ -2355,6 +2370,8 @@ edilmedi
 edilmediğini
 edilmesi
 edilmesini
+edilmeyebilir
+edilmeyince
 edilmez
 edilmiş
 edilsin
@@ -3016,8 +3033,10 @@ getirilir
 getirilmez
 getirilmiştir
 getirir
+getirirsin
 getirme
 getirmek
+getirmeliyim
 getirmesinden
 getirmesini
 getirmez
@@ -3370,6 +3389,7 @@ güneşi
 günkü
 günler
 günlerde
+günleri
 günlerini
 günlük
 günü
@@ -3502,6 +3522,7 @@ hareketlerini
 hareketli
 hareketsiz
 harekette
+hareketten
 harf
 harfi
 harfine
@@ -3579,6 +3600,7 @@ hedefli
 hedefte
 hedeften
 hediye
+hekiminden
 hem
 hemen
 hentbol
@@ -4101,6 +4123,7 @@ itiraza
 itirazda
 itirazı
 itirazın
+itirazını
 itirazlarını
 itiş
 itişi
@@ -4180,6 +4203,7 @@ kaçırırsam
 kaçırma
 kaçırmak
 kaçış
+kaçma
 kaçmak
 kaçmaya
 kaçmış
@@ -4720,6 +4744,7 @@ kısaca
 kısadır
 kısalabilir
 kısalır
+kısaltılabilir
 kısıt
 kısıtla
 kısıtlanır
@@ -5070,6 +5095,7 @@ kuradan
 kural
 kurala
 kuralda
+kuraldan
 kuralı
 kuralın
 kuralına
@@ -5138,9 +5164,11 @@ kuruş
 kusma
 kusurlu
 kuşağa
+kuşağı
 kuşağın
 kuşak
 kuşakta
+kuşaktan
 kuşam
 kutlamamak
 kutudan
@@ -5466,10 +5494,13 @@ mini
 minik
 minikler
 miniklerde
+miniklerin
+minikte
 misin
 misiniz
 miyim
 miyiz
+mm
 mma
 mobıle
 mobil
@@ -6042,6 +6073,7 @@ oyununda
 ölçütlere
 ölçütleri
 ölçütlerine
+ölçütlerini
 ölçüttür
 ölçütü
 ölçütünü
@@ -6052,6 +6084,7 @@ oyununda
 ön
 önce
 önceden
+öncedir
 önceki
 önceliğe
 önceliğimiz
@@ -6115,6 +6148,7 @@ oyununda
 örten
 öteki
 ötekiler
+ötekilerde
 ötesine
 öyle
 öyledir
@@ -6814,12 +6848,14 @@ sıklet
 sıklığı
 sınanır
 sınav
+sınava
 sınavda
 sınavı
 sınavına
 sınavında
 sınavını
 sınavları
+sınavlarında
 sınıf
 sınıfa
 sınıfı
@@ -7305,6 +7341,7 @@ süzebilir
 şartlarını
 şarttı
 şarttır
+şeffaf
 şeffaflığı
 şehir
 şehirde
@@ -7361,6 +7398,7 @@ taahhüdüdür
 taahhüdün
 taahhüdünde
 taahhüt
+taahhütname
 tabanca
 tabancayı
 tabanı
@@ -7414,7 +7452,6 @@ takımın
 takımına
 takımla
 takımlar
-takımları
 takımlarından
 takımlarının
 takını
@@ -7656,6 +7693,7 @@ telefonunuza
 telemetri
 televizyon
 telif
+telin
 temas
 teması
 temasına
@@ -8559,6 +8597,7 @@ yaşar
 yaşı
 yaşım
 yaşıma
+yaşımda
 yaşın
 yaşına
 yaşında
@@ -8771,7 +8810,6 @@ yeşile
 yeşili
 yetecek
 yeteneği
-yeteneğine
 yeteneğini
 yetenek
 yetenekli
@@ -8816,7 +8854,9 @@ yıldız
 yıldızda
 yıldızı
 yıldızlar
+yıldızlarda
 yıldızlardır
+yıldızların
 yılı
 yılın
 yılına

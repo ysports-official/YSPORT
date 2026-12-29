@@ -25,6 +25,31 @@ const ATLETIZM = [
     'Evet. 35 yaşını dolduran, vizeli lisansla master yarışlarına katılabilir. Engel ve alet ölçüleri genel kategoriden farklı olabilir. Her yarış master sporculara açık değildir; yarışmanın statüsüne bak.', GT, G2],
 ];
 export const DAL_EK = Object.freeze({
+  // Taekwondo — YSPORTS_EGITIM/FEDERASYONLAR/19_TAEKWONDO.md
+  15: [
+    ['tk_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      '6 yaşını tamamlayan lisans alabilir. Başvuru e-Devlet\'ten ya da il veya ilçe spor müdürlüğünden yapılır. Sağlık raporu, fotoğraf, 18 yaşından küçükler için veli izni, kulüp lisansında kulüp belgesi gerekir. Vize her sezon yenilenir; sezon 1 Ocak-31 Aralık arasıdır. Vizesiz yarışamazsın.', 'turkiyetaekwondofed.gov.tr', '2026-12-29'],
+    ['tk_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
+      'Kulübünün izin belgesi, 18 yaşından küçüksen veli izni ve o sezon kulübün adına resmî yarışa çıkmadığını gösteren taahhütname gerekir. İzin yoksa lisansın iki yıl vize edilmeyince geçebilirsin; vizesiz lisansla yarışamazsın. Okul nedeniyle il değiştirenlere ayrı yol var. Sezonda bir transfer yapılır. İl müdürlüğüne sor.', 'turkiyetaekwondofed.gov.tr', '2026-12-29'],
+    ['tk_vurus', 'Hangi vuruş kaç puan?', /^(?!.*\b(yasak|serbest|yasim)).*\b(kac puan\w*|(tekme|yumruk|vurus|donerek)\w* .*puan\w*|hangi (vurus|tekme)\w*|(tekme|yumruk)\w* (kac|sayil)\w*)\b/,
+      'Gövdeye yumruk 1, gövdeye tekme 2, başa tekme 3 puan. Dönerek tekme atarsan gövdeye 4, başa 6 puan. Rakibin ceza alırsa sana 1 puan yazılır. Yumruk yalnız gövdeye atılır, başa elle vurmak cezadır.', 'turkiyetaekwondofed.gov.tr', '2026-12-29'],
+    ['tk_raunt', 'Maç kaç raunt, raunt nasıl biter?', /\b(raunt\w*|raund\w*|kac dakika\w*|mac\w* (sure|kac)\w*|altin (raunt|puan)\w*|berabere\w*)\b(?!.*\b(gam|ihtar))/,
+      'Maç 3 raunttur, her biri 2 dakika, arada 1 dakika dinlenme var; 2 raunt alan kazanır. Beraberlikte önce dönerek tekme puanına bakılır. Federasyon kuralında 12 puan fark olunca raunt bitirilebilir, büyükler yarı final ve finali hariç. Dünya kuralında bu fark 15\'tir. Süre kısaltılabilir, yarışmanın statüsüne bak.', 'turkiyetaekwondofed.gov.tr', '2026-12-29'],
+    ['tk_ceza', 'Gam-jeom ne zaman verilir?', /\b(gam ?jeom\w*|gamjeom\w*|ihtar\w*|ceza (al|puan|ne|ver)\w*|cezalar\w*|faul\w*|diskalifiye\w*)\b/,
+      'Çizgi dışına çıkmak, düşmek, kaçmak, tutmak, itmek, bel altına tekme ve "ayrıl" komutundan sonra vurmak gam-jeomdur; rakibe 1 puan yazar. Bir rauntta 5 tane alırsan raundu kaybedersin. Dünya kuralında son 10 saniyede çizgi dışı, düşme ve kaçma 2 puandır; Türkiye\'deki yarışma için statüye bak.', 'turkiyetaekwondofed.gov.tr', '2026-12-29'],
+    ['tk_bas', 'Benim yaşımda başa vurmak serbest mi?', /\b(basa (tekme|vur|yumruk)\w*)\b.*\b(serbest|yasak|yas|izin|var mi|olur mu|atabilir)\w*|\b(serbest|yasak|yas)\w* .*\bbasa (tekme|vur)\w*/,
+      'Federasyonun maç kuralında yaşa göre başa tekme yasağı bulamadım. Başa yalnız ayakla vurulur, elle vurmak cezadır. Yıldızlarda kask yüz siperli olmalı; Minik ve Yıldızların Türkiye şampiyonasında korumalı kask zorunlu. Bazı kuşak sınavlarında başa vuruş yasaktır. Yarışmanın statüsüne bak, antrenörüne sor.', 'turkiyetaekwondofed.gov.tr', '2026-12-29'],
+    ['tk_malzeme', 'Maça hangi malzemeyi getirmeliyim?', /\b(ne giy\w*|kiyafet\w*|malzeme\w*|dobok\w*|dislik\w*|kask\w*|eldiven\w*|koruyucu\w*|corap\w*|corab\w*|dis tel\w*)\b/,
+      'Dobok, eldiven, dişlik, kasık, kol ve kaval koruyucu ile elektronik çorabı sen getirirsin; hepsi onaylı olmalı. Elektronik gövde koruyucu ile kaskı federasyon verir. Dişlik ve eldiven herkese zorunlu. Dişlik beyaz ya da şeffaf ve en az 3 mm olmalı. Diş telin varsa diş hekiminden yazı al.', 'turkiyetaekwondofed.gov.tr', '2026-12-29'],
+    ['tk_kusak', 'Kuşak sınavı ne zaman, kaç kuşak atlarım?', /^(?!.*\bsiyah).*\b(kusa(k|g)\w*|gip\w*|terfi\w*)\b/,
+      'Renkli kuşak sınavı Ocak, Mayıs ve Eylül\'de yapılır. Dönem 4 aydır; en az 36 antrenman ve vizeli lisans gerekir. Bir sınavda en çok 2 kuşak atlanır; beyazdan en çok 3, mavi-kırmızıdan yalnız 1. Kesin günü kulübünden öğren.', 'turkiyetaekwondofed.gov.tr', '2026-12-29'],
+    ['tk_dan', 'Siyah kuşağı ne zaman alırım, pum ile dan farkı ne?', /\b(siyah kusa\w*|dan(i|a|in|lar)?( sinav\w*)?|pum\w*|poom)\b(?!.*\b(once|beri)\b)/,
+      'Kırmızı-siyah kuşaktan sonra en az 6 ay bekleyip sınava girersin. Sınav günü 15 yaşından küçüksen pum, 15\'ini doldurduysan dan alırsın. İkinci derece için 1 yıl, üçüncü için 2 yıl, dördüncü için 3 yıl beklenir; yaş şartı da vardır. Sınav günleri için federasyon duyurusuna bak.', 'turkiyetaekwondofed.gov.tr', '2026-12-29'],
+    ['tk_itiraz', 'Hakem kararına nasıl itiraz edilir?', ITIRAZ,
+      'Maçta video itirazını sen değil antrenörün yapar: hareketten sonra 5 saniye içinde ister. Genelde bir hakkı vardır, haklı çıkarsa geri alır. Maç sonrası yazılı itiraz süresi 10 dakikadır ama video varsa kabul edilmeyebilir. Hemen antrenörüne söyle, yarışmanın statüsüne bak.', 'turkiyetaekwondofed.gov.tr', '2026-12-29'],
+    ['tk_takvim', '2027 yarışları ne zaman?', TAKVIM,
+      '2027 Türkiye şampiyonaları: Poomsae 19-22 Ocak, Büyükler 31 Ocak-3 Şubat, Gençler 9-14 Şubat, Yıldızlar 20-24 Şubat, Minikler 26-30 Haziran, Ümitler 2-5 Eylül. Yıldız ve Miniklerin grup yarışları daha öncedir. Tarihler değişebilir, federasyonun faaliyet takvimine bak.', 'turkiyetaekwondofed.gov.tr', '2026-12-29'],
+  ],
   // Satranç — YSPORTS_EGITIM/FEDERASYONLAR/15_SATRANC.md
   58: [
     ['sc_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
