@@ -73,6 +73,13 @@
 | 73 Wushu KungFu | 12 | ilk deneme 35 / 1 / 0, sonra 36 / 0 / 0 (36 soru) | 0 |
 | 74 Geleneksel Güreşler | 12 | ilk deneme 31 / 5 / 0, sonra 36 / 0 / 0 (36 soru) | 0 |
 | 75 Geleneksel Atlı Sporlar | 12 | ilk deneme 32 / 3 / 1, sonra 36 / 0 / 0 (36 soru) | 0 |
+| 39 Vücut Geliştirme | 13 | ilk deneme 34 / 0 / 5, sonra 39 / 0 / 0 (39 soru) | 0 |
+| 47 Olta Balıkçılığı | 12 | ilk deneme 32 / 1 / 3, sonra 34 / 1 / 1 (36 soru) | 0 |
+| 48 Açık Su Yüzme | 12 | ilk deneme 32 / 3 / 1, sonra 36 / 0 / 0 (36 soru) | 0 |
+| 51 Yürüyüş | 12 | ilk deneme 30 / 4 / 2, sonra 33 / 2 / 1 (36 soru) | 1 (topuklu ayakkabı → yürüyüş ayakkabısı; metin düzeltildi) |
+| 52 Kros | 12 | ilk deneme 32 / 3 / 1, sonra 35 / 0 / 1 (36 soru) | 1 (kroşe → kros; kural eklendi) |
+| 54 Köy Oyunları | 12 | ilk deneme 36 / 0 / 0, sonra 36 / 0 / 0 (36 soru) | 1 (olimpiyat köyü → halat olimpiyatı; bilinmeyenlere eklendi) |
+| 56 Gösteri Sporları | 12 | ilk deneme 30 / 6 / 0, sonra 36 / 0 / 0 (36 soru) | 0 |
 
 Pilot maliyeti (30.12.2026): 18 dakika, 5 saatlik %7 → %20, haftalık %56 → %58; arama motorunun yazılması dahil. Metin dosyası 21 KB.
 Bilinen sınır: süzgeçler ve eski kurallar önce geldiği için "saenchai şampiyonlukları" tahmin, "eldivenli dövüş ne zaman çıktı" malzeme cevabı alır.
