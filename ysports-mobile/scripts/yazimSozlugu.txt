@@ -152,7 +152,9 @@ ağrıyor
 ağustos
 ağustos'ta
 ağustosta
+ağustostaydı
 ağza
+ahşap
 aı
 aidat
 aile
@@ -333,6 +335,7 @@ alttan
 altyapı
 altyapıda
 altyapısı
+alüminyum
 ama
 amaca
 amacına
@@ -569,6 +572,7 @@ aşıyor
 aşmak
 at
 ata
+atabilir
 atabilirsin
 atağı
 atak
@@ -778,6 +782,7 @@ bağlayıcı
 bağlı
 bağlıdır
 bağlılık
+bahçede
 bahis
 bak
 bakabilirsin
@@ -816,6 +821,7 @@ bakmak
 bakmalıyım
 bakmıyor
 baktı
+baktığım
 baktım
 baktın
 baktırabilir
@@ -826,6 +832,8 @@ balıkçı
 balıkçılığı
 balıkesir
 balon
+bambu
+bambudur
 bana
 bandaj
 bandı
@@ -950,6 +958,7 @@ başlıyordu
 başlıyorsan
 başlıyorum
 başlıyoruz
+başparmak
 baştan
 başvur
 başvurabilir
@@ -1461,6 +1470,7 @@ bulamadım
 bulamaz
 bulamazsan
 buldu
+bulduğu
 bulduğum
 bulduğumuz
 buldum
@@ -1629,6 +1639,7 @@ cümleyle
 çağrılabilirsin
 çağrılacağın
 çağrılan
+çağrıldı
 çağrıldıktan
 çağrılınca
 çağrılıp
@@ -1679,6 +1690,7 @@ cümleyle
 çapari
 çapraz
 çaprazdan
+çarık
 çarparsa
 çarparsan
 çarpı
@@ -1745,6 +1757,7 @@ cümleyle
 çıkamaz
 çıkamazsın
 çıkan
+çıkanlar
 çıkar
 çıkarabilir
 çıkarabilirsin
@@ -1948,6 +1961,8 @@ dar
 daraltıldı
 darbe
 darbeyle
+darp
+darpta
 dart
 dava
 davet
@@ -2087,6 +2102,8 @@ deliği
 delik
 delikte
 delil
+delinir
+delip
 demek
 demektir
 demez
@@ -2674,6 +2691,7 @@ edilmeyebilir
 edilmeyince
 edilmez
 edilmiş
+edilmiyor
 edilsin
 edimlerinden
 edimlerini
@@ -2793,6 +2811,7 @@ eleme
 elemede
 elemedeki
 elemeler
+elemeleri
 elemeli
 element
 elemesinde
@@ -2995,6 +3014,7 @@ etmem
 etmeme
 etmen
 etmesi
+etmesidir
 etmesini
 etmez
 etmezse
@@ -3096,6 +3116,7 @@ federasyonlarla
 federasyonu
 federasyonu'na
 federasyonu'nda
+federasyonu'ndadır
 federasyonu'nun
 federasyonudur
 federasyonun
@@ -3316,6 +3337,7 @@ gelemeyeceksen
 gelen
 gelene
 geleneksel
+gelenekte
 geleni
 gelenleri
 gelince
@@ -3514,6 +3536,7 @@ giy
 giyebilir
 giyer
 giyerim
+giyersin
 giyilir
 giyilmez
 giyim
@@ -3923,7 +3946,9 @@ hâline
 hâlini
 hâliyle
 halk
+halka
 halkadan
+halkası
 halledebileceğin
 hâller
 hâllerde
@@ -4013,6 +4038,7 @@ havuzundan
 hayatı
 hayatın
 hayır
+hayvana
 hazır
 hazırla
 hazırlamalıyım
@@ -4436,6 +4462,7 @@ inmesi
 inmeyi
 inmez
 insan
+insana
 insanı
 inşaat
 internet
@@ -4689,6 +4716,7 @@ k
 kaba
 kablosu
 kabul
+kabza
 kaç
 kaçan
 kaçılmasını
@@ -4846,6 +4874,7 @@ kampıyla
 kamplar
 kamplara
 kamplarda
+kampta
 kamptaki
 kamptan
 kamptır
@@ -5022,6 +5051,7 @@ kasık
 kasım
 kasım'da
 kasımda
+kasımdaydı
 kask
 kaskı
 kaskın
@@ -5219,6 +5249,7 @@ kdv'yi
 kelebek
 kelebekte
 kelimeyle
+kemankeş
 kemer
 kemerdeki
 kemerden
@@ -5442,6 +5473,7 @@ komutları
 komuttan
 komutunda
 komutundan
+komutunu
 komutuyla
 konaklama
 konaklaması
@@ -5556,6 +5588,7 @@ koşulur
 koşunun
 koşusu
 koşusuna
+koşusunda
 koşusunu
 koşusuyla
 koşuya
@@ -5833,6 +5866,7 @@ latin
 lazer
 lazerli
 lens
+levha
 libero
 lider
 lideri
@@ -6034,6 +6068,7 @@ menüdeki
 menüden
 menüsündeki
 menüyü
+menzilde
 merci
 mercii
 mercilere
@@ -6089,6 +6124,7 @@ metninde
 metnini
 metre
 metrede
+metredeki
 metreden
 metredendir
 metredir
@@ -6315,6 +6351,8 @@ ofsayt
 ofsayttasın
 ok
 oka
+okçuluğa
+okçuluğun
 okçuluk
 okçulukta
 okçuluktan
@@ -6685,10 +6723,12 @@ oyununda
 öğrencileri
 öğrencinin
 öğrencisi
+öğrencisini
 öğrendi
 öğrendikleri
 öğrendiklerimiz
 öğrenebilir
+öğrenebilirsin
 öğrenildiği
 öğrenilen
 öğrenilmedi
@@ -7102,6 +7142,7 @@ pul
 pusula
 pusulanın
 pusulası
+puta
 püskürtmek
 radarla
 rağmen
@@ -7244,6 +7285,7 @@ sabitle
 sabitleyip
 sabitliği
 sabitlik
+sac
 saç
 saçın
 sadece
@@ -7339,6 +7381,7 @@ saniyedeki
 saniyeden
 saniyedir
 saniyelik
+saniyen
 saniyenin
 saniyeniz
 saniyeydi
@@ -7508,6 +7551,7 @@ seferinde
 seferle
 sehpada
 sehpaya
+seken
 sekerse
 sekiz
 sekmesinde
@@ -7995,6 +8039,7 @@ sporcunun
 sporcunundur
 sporcusu
 sporcusunun
+sporcusuyum
 sporcuya
 sporcuyla
 sporcuysan
@@ -8153,6 +8198,7 @@ süzebilir
 şartları
 şartlarında
 şartlarını
+şartnamesine
 şarttı
 şarttır
 şeffaf
@@ -8347,6 +8393,7 @@ tamamlanamadı
 tamamlanan
 tamamlandı
 tamamlanır
+tamamlanıyor
 tamamlanmazsa
 tamamlanmışsa
 tamamlarım
@@ -8557,6 +8604,7 @@ temkinli
 temmuz
 temmuz'da
 temmuz'dan
+temmuzda
 tempo
 temposu
 temsil
@@ -8687,6 +8735,7 @@ topuksuz
 topun
 tozkoparan
 tozluk
+tören
 törene
 töreni
 törenle
@@ -8863,9 +8912,11 @@ unvanlar
 usta
 ustalar
 ustalık
+ustanın
 ustası
 ustaya
 usul
+usulü
 usulünce
 uşak
 uww
@@ -8951,6 +9002,7 @@ uyuşturucu
 uyuyor
 uyuyorsa
 uyuyorsan
+uzağa
 uzak
 uzaklaş
 uzaklaşıp
@@ -9367,12 +9419,14 @@ yapılamaz
 yapılan
 yapıldı
 yapıldığını
+yapılıp
 yapılır
 yapılırsa
 yapılıyor
 yapılıyordu
 yapılmadan
 yapılmadı
+yapılmadığını
 yapılmalı
 yapılmaması
 yapılmasını
@@ -9588,6 +9642,7 @@ yaştakiler
 yaştan
 yaştır
 yat
+yatağı
 yatar
 yatarak
 yatay
