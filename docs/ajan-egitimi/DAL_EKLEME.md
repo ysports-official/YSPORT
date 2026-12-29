@@ -12,6 +12,12 @@
 | 70 Muay Thai | 34 | 183 / 11 / 7 (201 soru; ayarlanmadan önceki yeni sorularda 24 / 7 / 3) | 0 |
 | 1 Futbol | 34 | ilk deneme 81 / 16 / 5, düzeltmeden sonra 99 / 3 / 0 (102 soru) | 0 (ilk denemede 2) |
 | 43 MMA | 29 | ilk deneme 63 / 16 / 8, düzeltmeden sonra 80 / 3 / 4 (87 soru) | 0 |
+| 55 Kılıç Oyunları | 24 | ilk deneme 56 / 9 / 7, sonra 67 / 1 / 4 (72 soru) | 0 (ilk denemede 2) |
+| 62 Powerlifting | 26 | ilk deneme 59 / 13 / 6, sonra 71 / 2 / 5 (78 soru) | 0 (ilk denemede 1) |
+| 49 Ritmik Jimnastik | 25 | ilk deneme 62 / 10 / 3, sonra 73 / 0 / 2 (75 soru) | 0 |
+| 50 Trampolin | 23 | ilk deneme 54 / 12 / 3, sonra 65 / 2 / 2 (69 soru) | 0 (ilk denemede 1) |
+| 24 Kızak | 23 | ilk deneme 57 / 9 / 3, sonra 68 / 1 / 0 (69 soru) | 0 |
 
 Pilot maliyeti (30.12.2026): 18 dakika, 5 saatlik %7 → %20, haftalık %56 → %58; arama motorunun yazılması dahil. Metin dosyası 21 KB.
 Bilinen sınır: süzgeçler ve eski kurallar önce geldiği için "saenchai şampiyonlukları" tahmin, "eldivenli dövüş ne zaman çıktı" malzeme cevabı alır.
+Açık: ortak acil süzgeci "boynumun üstüne düştüm" ve "kafamın üstüne düştüm" sözlerini tanımıyor (bütün dallarda "bilmiyorum" der). Güvenlik kuralı olduğu için burada değiştirilmedi.
