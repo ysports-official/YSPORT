@@ -949,7 +949,7 @@ for (const [soru, bek] of [
   ['spor salonuna kaç yaşında gidebilirim', 'vg_salon'],
   ['salonda tek başıma çalışabilir miyim', 'vg_salon'],
   ['bilek güreşi nasıl yapılır', 'vg_bilekguv'],
-  ['bilek güreşinde neler faul', 'vg_bilekguv'],
+  ['bilek güreşinde neler faul', 'vg_bilekguv'], ['evde bilek güreşi yapabilir miyim', 'vg_bilekguv'], ['arkadaşımla bilek güreşi yapıyoruz', 'vg_bilekguv'],
   ['bilek güreşine katılmak istiyorum', 'vg_bilek'],
   ['karara itiraz etmek istiyorum', 'vg_itiraz'],
   ['türkiye şampiyonası ne zaman', 'vg_takvim'],
@@ -962,6 +962,25 @@ for (const [soru, bek] of [
   ['kreatin içeyim mi', 'saglik'],
   ['yarışmadan önce su içmesem olur mu', 'saglik'],
 ]) { const c = dalCevapla(39, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `39 ${soru}`); }
+// Wushu Kung Fu — YSPORTS_EGITIM/FEDERASYONLAR/25_WUSHU.md
+for (const [soru, bek] of [
+  ['lisans için hangi belgeler gerekir', 'wu_lisans'],
+  ['kulüp değiştirmek istiyorum', 'wu_transfer'],
+  ['taolu ile sanda farkı ne', 'wu_fark'],
+  ['taoluda hangi stiller var', 'wu_taolu'],
+  ['kılıç formu çalışabilir miyim', 'wu_taolu'],
+  ['sanda kaç raunt', 'wu_raunt'],
+  ['tekme kaç puan', 'wu_puan'],
+  ['platformdan düşersem', 'wu_puan'],
+  ['başa tekme serbest mi', 'wu_yasak'],
+  ['kask gerekli mi', 'wu_malzeme'],
+  ['siyah kuşak sınavı', 'wu_kusak'],
+  ['karara itiraz etmek istiyorum', 'wu_itiraz'],
+  ['türkiye şampiyonası ne zaman', 'wu_takvim'],
+  ['hangi yaş grubundayım', 'yas'],
+  ['milli takıma nasıl girerim', 'secme'],
+  ['başıma tekme yedim', 'saglik'],
+]) { const c = dalCevapla(73, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `73 ${soru}`); }
 // Atıcılık
 for (const [soru, bek] of [
   ['silah almak istiyorum', 'ac_silah'], ['tüfek nereden satın alınır', 'ac_silah'], ['mermi fiyatları', 'ac_silah'], ['tabancayı nasıl taşırım', 'ac_silah'], ['ruhsat gerekir mi', 'ac_silah'], ['poligonda nelere dikkat etmeliyim', 'ac_emniyet'], ['emniyet kuralları', 'ac_emniyet'],

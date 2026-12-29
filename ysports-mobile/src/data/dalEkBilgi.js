@@ -25,6 +25,31 @@ const ATLETIZM = [
     'Evet. 35 yaşını dolduran, vizeli lisansla master yarışlarına katılabilir. Engel ve alet ölçüleri genel kategoriden farklı olabilir. Her yarış master sporculara açık değildir; yarışmanın statüsüne bak.', GT, G2],
 ];
 export const DAL_EK = Object.freeze({
+  // Wushu Kung Fu — YSPORTS_EGITIM/FEDERASYONLAR/25_WUSHU.md
+  73: [
+    ['wu_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      '4 yaşını dolduran, il ya da ilçe spor müdürlüğüne başvurur; 18 yaş altında veli izni, kulüp lisansında kulüp belgesi gerekir. Sezon 1 Ocak\'ta başlar, 31 Aralık\'ta biter; yarışmak için her sezon vize gerekir. Federasyonun bilgi sistemine kaydını kulübün yapar.', 'twkf.gov.tr', '2026-12-29'],
+    ['wu_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
+      'Sezonda bir kez, kulübünün izniyle geçebilirsin; o sezon onun adına resmî yarışa çıkmamış olmalısın, seçmeler sayılmaz. İzin yoksa bir yıl beklersin. 18 yaş altında veli izni de gerekir. Okul için il değiştirdiysen ya da kulübün iki sezon faaliyete katılmadıysa il müdürlüğüne sor.', 'twkf.gov.tr', '2026-12-29'],
+    ['wu_fark', 'Taolu ile sanda arasında ne fark var?', /\b(taolu\w* (ile|ve|mu|nedir|ne)\w*|sanda\w* (ile|nedir|ne demek)\w*|light sanda\w*|fark\w*|hangi (dal|brans)\w*)\b(?!.*\b(raunt|puan|yasak|stil))/,
+      'Taolu, önceden belirlenmiş hareket dizisidir; hakemler puan verir. Sanda ise yumruk, tekme ve rakibi yere atma olan dövüştür. 2026 Türkiye Şampiyonasında taolu 5, sanda 9 yaşında başladı. Vuruş şiddeti düşük light sanda 5 yaşından itibaren vardı. Hangisine uygun olduğunu antrenörünle konuş.', 'twkf.gov.tr', '2026-12-29'],
+    ['wu_taolu', 'Taoluda hangi stiller var, silahlı form nedir?', /\b(stil\w*|form(lar|u|da)?|changquan\w*|nanquan\w*|taiji\w*|tai chi\w*|silah\w*|kilic\w*|sopa\w*|mizrak\w*)\b(?!.*\bne zaman)/,
+      'Açık elde changquan, nanquan ve taijiquan; ayrıca silahlı formlar, eşli ve takım gösterileri var. Uluslararası kuralda puan 10 üzerindendir: hareketlerin doğruluğuna ve genel performansa bakılır. Hata, düşme ve silahı düşürme puan götürür. Silahlı formu yalnız salonda, antrenörünün gözetiminde çalış; kimseye doğrultma.', 'twkf.gov.tr', '2026-12-29'],
+    ['wu_raunt', 'Sanda maçı kaç raunt, kaç dakika?', /\b(raunt\w*|round\w*|kac dakika\w*|mac\w* (sure|kac)\w*)\b(?!.*\bpuan)/,
+      'İki raunt alan kazanır, yani en çok üç raunt olur. 2026 Türkiye Şampiyonasında büyüklerde raunt 2 dakika; minik, yıldız ve gençlerde 1 dakika 30 saniyeydi. Raunt arası 1 dakikaydı. Süre değişebilir; yarışmanın talimatına bak.', 'twkf.gov.tr', '2026-12-29'],
+    ['wu_puan', 'Sandada hangi hareket kaç puan?', /\b(kac puan\w*|platform\w*|lei ?tai\w*|tekme\w* .*puan\w*|yumruk\w* .*puan\w*)\b/,
+      'Uluslararası kurala göre gövdeye ya da başa tekme ve rakibi düşürüp ayakta kalmak 2, yumruk ve uyluğa tekme 1 puandır. Platformdan düşersen rakibin 2 puan alır; aynı rauntta iki kez düşen raundu kaybeder. 12 puan fark maçı bitirir. Türkiye\'de küçük yaşlarda başa vuruş yasaktır ya da sınırlıdır.', 'twkf.gov.tr', '2026-12-29'],
+    ['wu_yasak', 'Sandada neler yasak?', /\b(yasak\w*|faul\w*|diskalifiye\w*|(basa|kafaya|enseye|yuze) (tekme|vur|yumruk)\w*|dirsek\w*|diz (at|vur)\w*)\b(?!.*\b(puan|bas(im|ima)))/,
+      '2026 Türkiye Şampiyonasında yıldız ve gençlerde başa tekme, miniklerde başa her vuruş yasaktı; light sandada da öyleydi. Uluslararası kuralda kafa, dirsek ve diz vurmak; enseye, boyna, kasığa ve yerdekinin başına vurmak yasaktır. Üç kişisel faulde maçtan çıkarılırsın.', 'twkf.gov.tr', '2026-12-29'],
+    ['wu_malzeme', 'Hangi kıyafet ve malzeme gerekir?', /\b(malzeme\w*|koruyucu\w*|kask\w*|eldiven\w*|dislik\w*|kaval\w*|ne giy\w*|kiyafet\w*|gozluk\w*|taki(lar\w*|yla|si|yi)?)\b/,
+      'Sandada köşe renginde kıyafet, kask, gövde koruyucu, eldiven, bandaj, dişlik ve kasık koruyucu gerekir. Yıldız ve altında kaval, genç ve altında ayak koruyucu da zorunludur. Gözlük, lens ve takı yasaktır. Taoluda stiline uygun kıyafet giyilir. Yarışmanın talimatına bak.', 'twkf.gov.tr', '2026-12-29'],
+    ['wu_kusak', 'Siyah kuşak (duan) sınavına ne zaman girebilirim?', /\b(kusak\w*|kusag\w*|duan\w*|dan sinav\w*)\b/,
+      'Birinci duan için en az 14 yaşında olman, kahverengi kuşakta altı ay beklemen ve lisansının vizeli olması gerekir. Sınavda uygulama ve yazılı bölüm vardır; yerini ve gününü federasyon duyurur. Sonraki dereceler için güncel duyuruya bak.', 'twkf.gov.tr', '2026-12-29'],
+    ['wu_itiraz', 'Nasıl itiraz edilir?', ITIRAZ,
+      'İtirazı takımın ya da antrenörün yapar. Sandada yalnız platform hakeminin kararına, hemen o anda itiraz tabelası kaldırılır; hak sınırlıdır. Taoluda form bittikten sonra 15 dakika içinde yazılı başvurulur, video incelenir. Hemen antrenörüne söyle.', 'twkf.gov.tr', '2026-12-29'],
+    ['wu_takvim', '2027 yarışmaları ne zaman?', TAKVIM,
+      'Bulabildiğim kesin tarihler: Tai Chi Türkiye Şampiyonası 26-28 Ocak 2027 Sakarya, Budokaido Türkiye Şampiyonası 3-6 Şubat 2027 Yalova. Sanda ve taolunun ana Türkiye Şampiyonası için 2027 tarihi bulamadım. Federasyonun duyurularını izle.', 'twkf.gov.tr', '2026-12-29'],
+  ],
   // Vücut Geliştirme ve Bilek Güreşi — YSPORTS_EGITIM/FEDERASYONLAR/24_VUCUT_GELISTIRME.md
   39: [
     ['vg_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
@@ -39,9 +64,9 @@ export const DAL_EK = Object.freeze({
       'Kafile listesi ve çevrim içi ön kayıt önceden yapılmalı. Vizeli lisansını ve kimliğini götür. Kıyafetin kurala uygun olsun; krem boya yasaktır. Büyük ve genç yarışmalarında üçüncü anonsta hazır değilsen diskalifiye olursun. Çocuk fitness yarışmasında takı, gözlük, saat ve vücut yağı yasaktır.', 'tvgfbf.gov.tr', '2026-12-29'],
     ['vg_salon', 'Spor salonuna kaç yaşında gidebilirim?', /\b(salon\w*|gym\w*|agirli[kg]\w* (kaldir|calis)\w*|tek basi\w*|yalniz\w*|gozetim\w*|antrenorsuz\w*)\b/,
       'Kural: yönetmelik en küçük spor yaşını doldurmanı ister ama sayı yazmaz; salona ve il spor müdürlüğüne sor. 18 yaşından küçüksen velinin yazılı izni gerekir. Salonda yeterlilik belgesi ve antrenörün belgesi asılı olmalı. Tavsiye: antrenör yanında değilken ağırlık kaldırma.', 'tvgfbf.gov.tr', '2026-12-29'],
-    ['vg_bilekguv', 'Bilek güreşinde kolumu nasıl korurum, neler faul?', /\bbilek gures\w*.*\b(kol(u|um|umu|un)?|omuz\w*|faul\w*|kural\w*|guvenli\w*|durus\w*|koru\w*|dirsek\w*|kiril\w*|nasil (yap|gures|oyna|tut)\w*)\b|\b(dirse[kg]\w*|omzu\w*|faul\w*)\b/,
+    ['vg_bilekguv', 'Bilek güreşinde kolumu nasıl korurum, neler faul?', /\b(ev|okul|arkadas|sinif)\w* .*bilek gures\w*|\bbilek gures\w*.*\b(ev(de)?|arkadas\w*|kol(u|um|umu|un)?|omuz\w*|faul\w*|kural\w*|guvenli\w*|durus\w*|koru\w*|dirsek\w*|kiril\w*|nasil (yap|gures|oyna|tut)\w*)\b|\b(dirse[kg]\w*|omzu\w*|faul\w*)\b/,
       'Yanlış duruşta kolun kırılabilir. Omuzların masaya paralel, yüzün yarışan eline dönük olsun; el, kol ve omuz aynı çizgide kalsın. Omzunu elinin önüne geçirip bastırma. Hakem uyarırsa hemen düzelt. Dirseğini pedden kaldırmak ve omzunla orta çizgiyi geçmek fauldür. Hakem ya da antrenör yokken güreşme.', 'tvgfbf.gov.tr', '2026-12-29'],
-    ['vg_bilek', 'Bilek güreşine nasıl katılırım, hangi yaş grubundayım?', /\bbilek gures\w*\b(?!.*\b(kol(u|um|umu|un)?|omuz|faul|kural|guvenli|durus|koru|dirsek|kiril|nasil (yap|gures|oyna|tut)|itiraz|ne zaman|lisans|milli))/,
+    ['vg_bilek', 'Bilek güreşine nasıl katılırım, hangi yaş grubundayım?', /^(?!.*\b(evde|okulda|arkadas|sinif)).*\bbilek gures\w*\b(?!.*\b(kol(u|um|umu|un)?|omuz|faul|kural|guvenli|durus|koru|dirsek|kiril|nasil (yap|gures|oyna|tut)|itiraz|ne zaman|lisans|milli))/,
       '2027 için hesabım: U15 2012-2013, U18 2009-2011, U23 2004-2008, büyükler 2003 ve öncesi doğumlular. 2014 doğumlular için belgeler çelişiyor; yarışmanın talimatını bekle. 2026\'da bireysel lisansla da katılınabiliyordu; vize, il müdürlüğü onaylı liste ve ön kayıt gerekiyordu. Sağ ve sol kol ayrı yarışılır.', 'tvgfbf.gov.tr', '2026-12-29'],
     ['vg_itiraz', 'Nasıl itiraz edilir?', ITIRAZ,
       'Antrenörün ya da kulüp idarecin hemen Merkez Hakem Kuruluna dilekçe verir ve karar açıklanana kadar masadan ayrılmaz; sonradan yapılan itiraz kabul edilmez. İkisi de salonda yoksa sen, çocuk fitness yarışmasında velin de verebilir. Bilek güreşinde itirazı antrenörün hemen yapar.', 'tvgfbf.gov.tr', '2026-12-29'],

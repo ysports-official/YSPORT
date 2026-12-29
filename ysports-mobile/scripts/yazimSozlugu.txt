@@ -1006,6 +1006,7 @@ belgen
 belgenin
 belgesi
 belgesinde
+belgesinden
 belgesini
 belgeyi
 belgeyle
@@ -1018,6 +1019,7 @@ belirlendi
 belirlenen
 belirlenir
 belirlenmedi
+belirlenmiş
 belirler
 belirlersin
 belirlersiniz
@@ -1367,6 +1369,7 @@ bugün
 bugünkü
 bugünün
 bul
+bulabildiğim
 bulabilir
 bulamadık
 bulamadım
@@ -1783,6 +1786,7 @@ dakikalık
 dakikan
 dakikası
 dakikaya
+dakikaydı
 dakikayı
 dal
 dala
@@ -2129,6 +2133,7 @@ dizim
 dizin
 dizini
 dizisi
+dizisidir
 dizisini
 dizlerin
 dizlik
@@ -2174,7 +2179,9 @@ doğrulayamazsın
 doğrulayın
 doğrulayınca
 doğrulmak
+doğrultma
 doğruluğu
+doğruluğuna
 doğruluğunu
 doğrusunu
 doğruysa
@@ -2306,7 +2313,9 @@ dört
 dörtte
 döven
 dövüş
+dövüştür
 dripling
+duan
 dubası
 dubayı
 dur
@@ -2403,6 +2412,7 @@ düşer
 düşerken
 düşerse
 düşersem
+düşersen
 düşme
 düşmek
 düşük
@@ -2413,6 +2423,7 @@ düşünce
 düşünceyi
 düşünme
 düşürme
+düşürüp
 düşürür
 düşürürsen
 düşüş
@@ -2756,6 +2767,7 @@ eşleştir
 eşleştirilemez
 eşleştirme
 eşleştirmemiz
+eşli
 eşofmanın
 eşya
 et
@@ -2981,6 +2993,7 @@ formasyon
 formayı
 formda
 formla
+formlar
 formu
 formunda
 formunu
@@ -3224,6 +3237,7 @@ girdin
 girdiysen
 girebileceğin
 girebilir
+girebilirim
 girebilirsin
 giremez
 giremezsin
@@ -3465,6 +3479,7 @@ gösteri
 gösterildikten
 gösterilecek
 gösterilen
+gösterileri
 gösterilir
 gösterilmesine
 gösterilmeyecek
@@ -3482,6 +3497,7 @@ göstermiyoruz
 götür
 götürebilir
 götürme
+götürür
 gövde
 gövden
 gövdeni
@@ -3632,6 +3648,7 @@ hakemi
 hakemin
 hakemindir
 hakemine
+hakeminin
 hakemle
 hakemler
 hakemlerin
@@ -3686,6 +3703,7 @@ handikap
 hangi
 hangileri
 hangisi
+hangisine
 hangisini
 hangisinin
 hapları
@@ -5217,6 +5235,7 @@ koymaktadır
 koymaz
 koyu
 köken
+köşe
 köşede
 köşedekilerin
 köşenin
@@ -5387,6 +5406,7 @@ kurulu'nda
 kurulun
 kuruluna
 kurulunda
+kurulunundur
 kurulup
 kurulur
 kurulursa
@@ -6417,6 +6437,7 @@ oyununda
 ötesine
 öyle
 öyledir
+öyleydi
 özel
 özellikle
 özelliklerini
@@ -6537,6 +6558,7 @@ pembe
 penaltı
 pentatlon
 performans
+performansa
 performansı
 performansın
 performansına
@@ -6722,6 +6744,7 @@ rekor
 rekoru
 rekoruna
 rengi
+renginde
 rengine
 renk
 renkli
@@ -6882,6 +6905,7 @@ saniyedir
 saniyelik
 saniyenin
 saniyeniz
+saniyeydi
 saniyeye
 sanma
 santim
@@ -7187,6 +7211,7 @@ sıralaması
 sıralamasıdır
 sıralamasına
 sıralamasında
+sıralamasından
 sıralamasını
 sıralamasının
 sıralamaya
@@ -7217,8 +7242,10 @@ siirt
 sil
 silah
 silaha
+silahı
 silahın
 silahla
+silahlı
 sildir
 sildirebilir
 sildirir
@@ -7531,6 +7558,8 @@ statüsüne
 statüye
 stil
 stili
+stiline
+stiller
 stop
 stopaj
 stopajı
@@ -7709,6 +7738,7 @@ tabancayı
 tabanı
 tabanına
 tabanlı
+tabelası
 tabi
 tabidir
 tablo
@@ -8912,6 +8942,7 @@ yarışların
 yarışlarına
 yarışlarında
 yarışlarını
+yarışlarının
 yarışma
 yarışmacı
 yarışmada
@@ -8953,6 +8984,7 @@ yasakları
 yasaklı
 yasaklıyor
 yasaksa
+yasaktı
 yasaktır
 yasal
 yaş
@@ -9157,6 +9189,7 @@ yenişme
 yer
 yerde
 yerdeki
+yerdekinin
 yerden
 yerdeyken
 yere
