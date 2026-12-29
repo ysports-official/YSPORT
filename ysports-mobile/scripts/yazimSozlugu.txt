@@ -397,6 +397,8 @@ aramalar
 aramalı
 aramana
 aramasını
+aramaya
+aramayı
 aranabilir
 aranacak
 aranamadı
