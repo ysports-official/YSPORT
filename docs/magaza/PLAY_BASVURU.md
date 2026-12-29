@@ -80,12 +80,12 @@ Y SPORTS sporcudan ücret istemez, transfer aracılığı yapmaz, sponsor bulma 
 | Hedef API 36 | Uyuyor (React Native 0.85 sürüm dosyası) |
 | Uygulama içi ve web'den hesap silme | Var |
 | İçerik bildirme ve engelleme | Var (`SikayetSheet.js`) |
-| İçerik yüklemeden önce güvenlik hatırlatması | Var (`guvenlikHatirlatma.js`) |
+| İçerik yüklemeden önce güvenlik hatırlatması | Var (`guvenlikHatirlatma.js`), Huawei'de fotoğrafta denendi |
 | Ön inceleme | Var, yönetici onaylar |
 | Çocuk güvenliği standartları sayfası | "Sosyal" ve "Tanışma" kategorileri için zorunlu; Spor kategorisi seçilirse istenmiyor. Yine de yazılması önerilir |
 | 12 testçi, 14 gün kesintisiz kapalı test | 13.11.2023 sonrası açılmış KİŞİSEL hesapta zorunlu |
-| AAB paketi | YOK: derleme yalnız APK üretiyor |
-| Yayın imza anahtarı | Yayın için kullanılacak anahtar doğrulanmadı |
+| AAB paketi | Expo'da derleniyor (29.12.2026): expo.dev, yapı 0d857ad6-e443-4457-8689-ef2287ac56ba, sürüm kodu 2. Mağazaya GÖNDERİLMEDİ |
+| Yayın imza anahtarı | Expo hesabında saklanan anahtar (Build Credentials J0FKInRInJ). Yedeği alınmalı; kaybolursa güncelleme yayınlamak zorlaşır |
 
 ## 7. Sahibinin yapacakları
 
@@ -108,3 +108,7 @@ Y SPORTS sporcudan ücret istemez, transfer aracılığı yapmaz, sponsor bulma 
 ## Kaynaklar (29.12.2026'da okundu)
 
 support.google.com/googleplay/android-developer/answer/ : 11926878 (API), 14151465 (testçi), 14747720 (çocuk güvenliği), 9866151 (görseller), 13327111 (hesap silme), 9876937 (kullanıcı içeriği)
+
+## AAB için güncelleme kanalı
+
+Mağaza paketi `production` kanalını dinler; bugüne kadarki OTA'lar `preview` kanalına gitti. Mağazadan indirenlere güncelleme için `eas update --branch production` gerekir.
