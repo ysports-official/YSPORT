@@ -2,6 +2,8 @@
 a
 a'ya
 ab'de
+aba
+abada
 abc
 acentelik
 acentesi
@@ -128,6 +130,7 @@ ağrısı
 ağrıyor
 ağustos
 ağustosta
+ağza
 aı
 aidat
 aile
@@ -446,6 +449,7 @@ aşarsa
 aşarsan
 aşıldığında
 aşırı
+aşırtmalı
 aşısı
 aşıyor
 at
@@ -664,6 +668,7 @@ basketbolla
 bastırmak
 baş
 başa
+başaltı
 başarı
 başarılarını
 başarılı
@@ -744,6 +749,7 @@ bayburt
 bayılma
 bayraklı
 bayrakta
+bayram
 baz
 bazı
 bazında
@@ -1029,10 +1035,12 @@ boşsa
 bowling
 boy
 boyalı
-boyların
+boylar
 boyu
+boyun
 boyunca
 boyunluk
+boyunu
 bozmayan
 bozuk
 bozulur
@@ -1151,6 +1159,7 @@ büyüklerin
 büyüklükler
 büyüksen
 büyükşehir
+büyükte
 büyüme
 büyümeden
 bwf
@@ -1420,6 +1429,7 @@ davetini
 davranış
 davranışa
 davranışı
+davranışlar
 davranmanın
 daya
 dayalıdır
@@ -1508,6 +1518,7 @@ değiştirmeli
 değiştirmesi
 değiştirmez
 değme
+değmesi
 değmez
 deklarasyon
 deklare
@@ -1556,11 +1567,13 @@ derecesi
 derecesini
 dereceye
 derhal
+deri
 derine
 derinlik
 derlemeler
 derlemesi
 dernek
+deste
 desteği
 desteğin
 desteğinizin
@@ -1580,6 +1593,7 @@ devredilemez
 devredilen
 devredilmez
 devredir
+devreler
 devreye
 devri
 dış
@@ -1621,6 +1635,7 @@ dinamometreyle
 dinlenme
 dipte
 direkt
+dirseğin
 dirsek
 dirseklik
 disiplin
@@ -1752,6 +1767,7 @@ dökümünde
 dökümünü
 dön
 döndürerek
+döndürmesi
 döndürülemez
 döneceğine
 dönelim
@@ -1846,6 +1862,7 @@ düğme
 düğmesine
 düğmeyle
 düğüm
+düğün
 dün
 dünya
 dünyasına
@@ -2041,6 +2058,7 @@ elite
 elle
 eller
 ellerin
+elmalı
 elo
 emeğini
 emin
@@ -2571,6 +2589,7 @@ gitmez
 gitmezsen
 gitmiş
 gitti
+giyebilir
 giyer
 giyerim
 giyilir
@@ -2591,9 +2610,11 @@ gl
 gol
 golf
 google
+göbeğin
 göğsün
 göğüs
 göğüsten
+gökyüzünü
 gölge
 gömleği
 gömlek
@@ -2666,6 +2687,7 @@ görmediği
 görmediğin
 görmek
 görmen
+görmesi
 görmez
 görsel
 görülme
@@ -2815,10 +2837,16 @@ günündeki
 gününe
 gününü
 güreş
+güreşe
 güreşi
+güreşilir
+güreşinde
 güreşler
+güreşleri
+güreşlerinde
 güreşte
 güreşten
+güreştirilmez
 güvence
 güvendiğin
 güvenilir
@@ -3150,6 +3178,7 @@ ihlaller
 ihmal
 ihmalden
 ihtar
+ihtarı
 ihtiyacın
 ii
 iki
@@ -3551,6 +3580,7 @@ kaldırılmasına
 kaldırılmasıyla
 kaldırılmış
 kaldırılmıştır
+kaldırıp
 kaldırır
 kaldırırsın
 kaldırış
@@ -3641,6 +3671,7 @@ kapattır
 kapı
 kapısı
 kapısında
+kapışmalı
 kapıya
 kapsama
 kapsamda
@@ -3660,6 +3691,7 @@ karada
 karakter
 karakterin
 karakucak
+karakucakta
 karaman
 karanlıkta
 karar
@@ -3787,6 +3819,7 @@ kayaya
 kaybeder
 kaybedersin
 kaybedilir
+kaybettirir
 kaybettirmez
 kaybı
 kayda
@@ -3920,7 +3953,9 @@ kılıçta
 kılıyor
 kırıkkale
 kırklareli
+kırkpınar
 kırmızı
+kırmızının
 kırpıp
 kırşehir
 kısa
@@ -3934,6 +3969,7 @@ kısmen
 kısmı
 kış
 kıyafet
+kıyafeti
 kıyafetini
 kıyaslanmaz
 kız
@@ -3970,6 +4006,7 @@ kimsenin
 kimseye
 kimseyi
 kimseyle
+kispet
 kişi
 kişide
 kişiden
@@ -4208,6 +4245,7 @@ kupalardaki
 kupalarından
 kupası
 kur
+kuradan
 kural
 kurala
 kuralda
@@ -4254,6 +4292,7 @@ kurulu'na
 kurulu'nda
 kurulun
 kuruluna
+kurulunda
 kurulup
 kurulur
 kurulursa
@@ -4270,7 +4309,9 @@ kurumum
 kuruş
 kusma
 kusurlu
+kuşağın
 kuşak
+kuşakta
 kutlamamak
 kutudan
 kutunuzdaki
@@ -4521,6 +4562,7 @@ mevzuatına
 mevzuatındadır
 mevzuatından
 mevzuatta
+meydana
 mı
 mi
 midi
@@ -5160,6 +5202,7 @@ pas
 pasaportu
 pası
 pasif
+pasiflik
 pasör
 paten
 pateni
@@ -5205,6 +5248,8 @@ performanstır
 periyot
 perşembe
 peşinen
+pırpıt
+pırpıtla
 pist
 pistte
 pivot
@@ -5294,6 +5339,7 @@ puanını
 puanının
 puanıyla
 puanla
+puanlamaya
 puanlanabilen
 puanlar
 puanlara
@@ -5327,6 +5373,7 @@ raporları
 raporu
 raporum
 raporunu
+raporuyla
 raundu
 raunt
 rauntta
@@ -6075,6 +6122,8 @@ sürüyorsa
 süs
 süz
 süzebilir
+şalvar
+şalvarda
 şamandıra
 şampiyon
 şampiyona
@@ -6197,6 +6246,7 @@ takı
 takılan
 takıldığın
 takılır
+takılmaz
 takım
 takıma
 takımda
@@ -6335,6 +6385,7 @@ taş
 taşıdığını
 taşıma
 taşıman
+taşıması
 taşınma
 taşınmasıyla
 taşıyor
@@ -6455,6 +6506,7 @@ testlerini
 teşekkür
 teşekkürler
 teşkil
+teşvik
 teşviki
 tetik
 teyidini
@@ -6463,6 +6515,7 @@ tff
 tıbbi
 tırmanış
 tırmanma
+tırnak
 ticaret
 ticari
 tişört
@@ -6498,6 +6551,7 @@ topu
 topuğa
 topuk
 topun
+tozkoparan
 törene
 töreni
 törensel
@@ -6685,6 +6739,7 @@ uzanma
 uzatma
 uzmanına
 uzun
+uzundur
 uzunluğunda
 ücret
 ücrete
@@ -6925,6 +6980,8 @@ y
 ya
 yağ
 yağlı
+yağlıda
+yağsız
 yaka
 yakalama
 yakalanabilir
@@ -6945,6 +7002,7 @@ yaklaşmalı
 yaklaşmasıyla
 yaklaştı
 yalçın
+yalın
 yalnız
 yalnızca
 yalova
@@ -7070,6 +7128,7 @@ yarısı
 yarısından
 yarış
 yarışa
+yarışabileceğin
 yarışabilir
 yarışacağın
 yarışamaz
@@ -7294,7 +7353,9 @@ yeniletin
 yenileyebilir
 yenileyebilirsin
 yenilgi
+yenilgidir
 yenilir
+yenişme
 yer
 yerde
 yerdeki
@@ -7327,6 +7388,7 @@ yeterli
 yeterlidir
 yeterlilik
 yetersiz
+yetiş
 yetişkin
 yetişkine
 yetişkinler
@@ -7343,6 +7405,7 @@ yetkilisinin
 yetkin
 yetkisi
 yetkisindeki
+yetmeyebilir
 yetmeyen
 yetmez
 yetmezse
@@ -7353,6 +7416,7 @@ yılbaşından
 yılda
 yıldır
 yıldız
+yıldızda
 yıldızı
 yıldızlar
 yılı
@@ -7511,6 +7575,7 @@ yüzeyde
 yüzme
 yüzmeye
 yüzü
+yüzük
 yüzünden
 zaman
 zamana

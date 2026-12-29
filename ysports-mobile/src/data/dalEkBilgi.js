@@ -25,6 +25,29 @@ const ATLETIZM = [
     'Evet. 35 yaşını dolduran, vizeli lisansla master yarışlarına katılabilir. Engel ve alet ölçüleri genel kategoriden farklı olabilir. Her yarış master sporculara açık değildir; yarışmanın statüsüne bak.', GT, G2],
 ];
 export const DAL_EK = Object.freeze({
+  // Geleneksel Güreşler — YSPORTS_EGITIM/FEDERASYONLAR/99_GELENEKSEL_GURESLER.md
+  74: [
+    ['gg_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      'Lisans 7 yaşından alınabilir. Sağlık raporu, fotoğraf ve 18 yaş altında veli izni gerekir; her sezon vize yaptırılır. Yağlı güreşte okul lisansı geçmez. Lisans almak yarışabileceğin anlamına gelmez; en küçük yarışma yaşı güreşe göre değişir.', 'tggf.org.tr', '2026-12-29'],
+    ['gg_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
+      'Sezonda en çok iki kez transfer olunur. Kulübün izin verirse ve o sezon onun adına resmî yarışmaya çıkmadıysan geçebilirsin; millî yarışma ve seçmeler sayılmaz. İzin yoksa genellikle iki yıl beklenir. Öğrenciler için özel durumlar vardır; il müdürlüğüne sor.', 'tggf.org.tr', '2026-12-29'],
+    ['gg_yagli', 'Yağlı güreşte boylar ve süreler nasıl?', /\b(boyum|boylar\w*|hangi boy\w*|tozkoparan\w*|tesvik boy\w*|deste\w*|basalti|yagli\w* .*(sure|dakika)\w*)\b/,
+      'Minik 11-12 ve teşvik 13-14 yaş 10 dakika; tozkoparan 15, ayak 16 yaş 15 dakika; deste 17-19 yaş ve küçük orta 20, büyük orta 25, başaltı ve baş 30 dakika. Yenişme olmazsa puanlamaya geçilir. Boyunu hakemler belirler; bayram ve düğün güreşlerinde gruplar farklıdır.', 'tggf.org.tr', '2026-12-29'],
+    ['gg_sure', 'Diğer güreşler kaç dakika sürer?', /\b(kac dakika\w*|ne kadar surer|mac suresi|guresi?\w* suresi|devre\w*)\b/,
+      'Karakucakta minik 4, yıldız 6, genç ve büyük 8, baş 10 dakikadır. Şalvarda yaşa göre 4-10, kapışmalı abada 4-10, kuşakta 2-3 dakikadır. Aşırtmalı abada minik ve yıldızda 5, genç ve büyükte 10 dakikalık devreler vardır. Yağlı güreş için boyunu söyle.', 'tggf.org.tr', '2026-12-29'],
+    ['gg_yenilgi', 'Yağlı güreşte ne yenilgi sayılır?', /\b(yenil(i|g|m|d)\w*|yenis\w*|gobe(k|g)\w*|tus\w*|pasif\w*)\b/,
+      'Göbeğin gökyüzünü görmesi yenilgidir. İki dirseğin yere değmesi, rakibin seni kaldırıp üç adım taşıması ya da tam tur döndürmesi de yenilgi sayılır. Üç pasiflik ihtarı da kaybettirir.', 'tggf.org.tr', '2026-12-29'],
+    ['gg_yasak', 'Hangi davranışlar yasak?', /\b(yasak\w*|kart(lar|i)?|sari|kirmizi|ceza\w*|faul\w*)\b/,
+      'Göze ya da ağza parmak sokmak, vurmak, ısırmak, küfür, hakeme uymamak ve şike yasaktır. Yağlı güreşte iki sarı kart kırmızı eder ve bir hafta yarışmadan men getirir; doğrudan kırmızının cezası daha uzundur. Disiplin kararına 10 gün içinde Tahkim Kurulunda itiraz edilir.', 'tggf.org.tr', '2026-12-29'],
+    ['gg_kiyafet', 'Ne giymeliyim?', /\b(ne giy\w*|kiyafet\w*|kispet\w*|pirpit\w*|yuzuk\w*|taki(lar)?|tirnak\w*)\b/,
+      'Yağlı güreşte deri kispet giyilir; tozkoparan ve altındaki boylar pırpıt giyebilir. Karakucakta pırpıtla, yalın ayak ve yağsız güreşilir; yüzük ve bilezik takılmaz. Şalvar, aba ve kuşağın kendi kıyafeti vardır. Tırnak için yazılı kural bulamadım; antrenörüne sor.', 'tggf.org.tr', '2026-12-29'],
+    ['gg_gec', 'Geç kalırsam ne olur?', /\b(gec kal\w*|gecik\w*|anons\w*|yetisemez\w*)\b/,
+      'Yağlı güreşte boyun anons edilince en geç 15 dakikada hazır ol; kuradan sonra gelen güreştirilmez. Aşırtmalı abada 5, kapışmalı abada 3 dakika içinde meydana çıkmayan yenik sayılır. Şalvarda son çağrıya yetiş.', 'tggf.org.tr', '2026-12-29'],
+    ['gg_itiraz', 'Nasıl itiraz edilir?', ITIRAZ,
+      'Güreşe göre değişir. Karakucakta güreş sırasında yapılır. Şalvar ve abada bir hafta içinde yazılı başvurulur. Yağlı ve kuşak güreşinde net bir süre bulamadım; beklemeden başhakeme ve antrenörüne sor.', 'tggf.org.tr', '2026-12-29'],
+    ['gg_takvim', '2027 güreşleri ne zaman?', TAKVIM,
+      '2027 takvimini okuyabildiğim belgelerde bulamadım. Tarih için federasyonun duyurularını izle ya da antrenörüne sor.', 'tggf.org.tr', '2026-12-29'],
+  ],
   // Geleneksel Atlı Sporlar — YSPORTS_EGITIM/FEDERASYONLAR/97_GELENEKSEL_ATLI.md
   75: [
     ['ga_lisans', 'Lisans ve vize için ne gerekir?', LISANS,

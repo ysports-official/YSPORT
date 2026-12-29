@@ -127,5 +127,6 @@ export const DAL_BILGISI = Object.freeze({
   73: { sira: ['Türkiye için bir puan sıralaması bulamadım. İki ana yarışma türü vardır: taolu (form) ve sanda (dövüş).', GSB] },
   75: { yas: ['Resmî cirit maçı için 13 yaşından gün almış olmak gerekir. Atlı okçulukta minikler 8-12, yıldızlar 13-15, gençler 16-17, yetişkinler 18 ve üstüdür. Rahvan ve kökbörü için yaş kategorisi bulamadım; yarışmanın statüsüne bak.', 'tgasdf.gov.tr', '2026-12-29'],
     secme: ['Atlı okçulukta genel klasmana göre seçme kampına çağrılır. Toplam puanın dörtte biri Türkiye Şampiyonası finalinden, dörtte üçü kamptaki yarışlardan gelir. Diğer dalların ölçütünü bulamadım.', 'tgasdf.gov.tr', '2026-12-29'] },
-  74: { yas: ['Karakucak: Büyükler 18-45, Gençler 18-20 yaş. Yağlı güreşte boyların yaş aralığını bulamadım.', 'cdn.uww.org'] },
+  74: { yas: ['En küçük yarışma yaşı: yağlı güreş ve kuşak 11, karakucak 12 (doktor raporuyla 11), şalvar ve kapışmalı aba 10, aşırtmalı aba 12. Karakucakta minik 12-14, yıldız 15-17 yaştır. Yarışmanın statüsüne bak.', 'tggf.org.tr', '2026-12-29'],
+    secme: ['Karakucak, aba, şalvar ve kuşakta Türkiye Şampiyonasında, yağlıda son Kırkpınar ya da Elmalı güreşlerinde ilk üçe girenler çağrılabilir. Seçimi teknik ekip yapar; derece tek başına yetmeyebilir.', 'tggf.org.tr', '2026-12-29'] },
 });
