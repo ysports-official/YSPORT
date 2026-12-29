@@ -7,7 +7,7 @@ import { sade } from './cevapAjani.js';
 
 // Sorular dal başına ayrı dosyada: dalSinavi/<id>.mjs
 const SINAV = {}, TUZAK = {}, SABIT = {};
-for (const d of Object.keys(ANSIKLOPEDI)) { const m = await import(`./dalSinavi/${d}.mjs`); SINAV[d] = m.konular; TUZAK[d] = m.tuzaklar; SABIT[d] = m.sabit; }
+for (const d of Object.keys(ANSIKLOPEDI).filter((x) => !process.env.SADECE || process.env.SADECE.split(',').includes(x))) { const m = await import(`./dalSinavi/${d}.mjs`); SINAV[d] = m.konular; TUZAK[d] = m.tuzaklar; SABIT[d] = m.sabit; }
 const tur = (c) => (c.tur === 'cevap' ? c.id : c.tur);
 for (const [dal, konular] of Object.entries(SINAV)) {
   let dogru = 0, bilmiyor = 0; const yanlis = [], uydurma = [];

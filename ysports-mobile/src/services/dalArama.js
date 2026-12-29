@@ -63,11 +63,11 @@ const enIyi = (w, kume) => { let e = 0; for (const x of kume) { const b = benzer
 export const ESIK = 0.62;
 /** Dalın adından başka yalnız niyet sözü kalan sorular ("MMA nereden gelmiş", "maç nasıl biter"): kimliği böyle biten konuya gider. */
 const NIYET = [
-  ['tarih', /^(ilk|basla(di|mis|ngici)|cik(ti|mis|isi)|gel(di|mis)|dog(du|mus)|gecmis\w*|tarih\w*|koken\w*|icat|et(ti|mis)|bul(du|mus|undu)|eski(den|si)?)$/],
+  ['tarih', /^(ilk|basla(di|mis|ngici)|cik(ti|mis|isi)|gel(di|mis)|dog(du|mus)|gecmis\w*|tarih\w*|koken\w*|icat|et(ti|mis)|bul(du|mus|undu|an)|eski(den|si)?)$/],
   ['nedir', /^(yapilan|spor\w*)$/],
   ['kurallar', /^(kural\w*|kazan\w*|bit(er|iyor)|mac\w*|oyna(nir|niyor))$/],
   ['malzeme', /^(malzeme\w*|ekipman\w*|giy\w*|almaliyim|gerekli)$/],
-  ['genc', /^(\d+|cocuk\w*|yas\w*|yapabilir|uygun)$/],
+  ['genc', /^(\d+|cocuk\w*|yas(i\w*|ta|tan|lar\w*)?|yapabilir|uygun)$/],
   ['kadin', /^(kadin\w*|kiz\w*|yapabilir|yapar|oynar|uygun)$/],
   ['baslangic', /^(basla(mak|yacagim|yayim|rim|nir|mali\w*|yabilir\w*)|ogrenebilir\w*|yeni)$/],
   ['efsaneler', /^(efsane\w*|unlu\w*|meshur\w*|iyi|sporcu\w*)$/],
@@ -76,8 +76,12 @@ const NIYET = [
 /** [{ id, soru, puan, sira }] — en benzeyen önce. puan ≥ ESIK ise konu soruyu karşılıyor sayılır. */
 export function ara(konular, soru, dalAdi = '') {
   // Dalın kendi adı her konuda geçer, ayırt etmez.
-  const ad = sade(dalAdi).split(' ').filter((w) => w.length > 2), h = ham(soru).filter((w) => !ad.some((a) => w.startsWith(a)));
+  const ad = sade(dalAdi).split(' ').filter((w) => w.length > 2).map((w) => w.replace(/k$/, '')), s0 = sade(soru), h = ham(soru).filter((w) => !ad.some((a) => w.startsWith(a)));
   const q = [...new Set(h.map(kok))], fiil = new Set(h.filter((w) => FIIL.test(w)).map(kok)), { l, deger, enCok } = dizin(konular);
+  const hep = (k) => h.every((w) => k.test(w));
+  const ozel = /\bilk (ay|hafta|gun|ders)/.test(s0) && hep(/^(ilk|ay\w*|hafta\w*|gun\w*|ders\w*|ogren\w*|yap\w*)$/) ? '_baslangic' : /\bders/.test(s0) && hep(/^(ders\w*|gec\w*|isle\w*)$/) ? '_antrenman' : '';
+  const o = ozel && konular.find(([id]) => id.endsWith(ozel));
+  if (o) return [{ id: o[0], soru: o[1], puan: 1, sira: 2 }];
   const niyet = NIYET.find(([n, k]) => (h.length ? h.every((w) => k.test(w)) : n === 'nedir' && (/\b(dal|cesi[dt])/.test(sade(soru)) || ad.some((a) => sade(soru).includes(a)))));
   const n = niyet && konular.find(([id]) => id.endsWith(`_${niyet[0]}`));
   if (n) return [{ id: n[0], soru: n[1], puan: 1, sira: 2 }];
