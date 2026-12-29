@@ -393,6 +393,7 @@ araya
 arayabilirsin
 arayan
 arayıp
+arayla
 arayüz
 arazi
 arazide
@@ -770,6 +771,7 @@ bekleyenler
 bekliyor
 bekliyordun
 belde
+belden
 belge
 belgede
 belgedeki
@@ -1145,6 +1147,7 @@ c
 can
 canlandırmak
 canlı
+ceket
 cetvel
 cevabı
 cevabın
@@ -1194,6 +1197,7 @@ cümleyle
 çabuk
 çağır
 çağırmak
+çağrı
 çağrılabilir
 çağrılınca
 çağrılır
@@ -1329,6 +1333,7 @@ cümleyle
 çoğunlukla
 çok
 çoklu
+çorap
 çorum
 çök
 çöker
@@ -1413,6 +1418,7 @@ dayanıklı
 dayanıklılığı
 dayanıklılık
 dayanıklılıkta
+dayanım
 dayanmıyor
 de
 dediği
@@ -1425,6 +1431,7 @@ değdiği
 değdiğin
 değer
 değeri
+değerini
 değerleme
 değerlendireceğiz
 değerlendirilebilir
@@ -1529,6 +1536,7 @@ der
 derece
 dereceler
 dereceleri
+derecen
 derecesi
 derecesini
 dereceye
@@ -1662,6 +1670,7 @@ doğrusunu
 doğruysa
 doğum
 doğumlu
+doğumludur
 doğumlular
 doğumlulardır
 doğumluyum
@@ -1679,7 +1688,10 @@ dokunulamaz
 dokunun
 dokununca
 dokunursan
+dokunursanız
+dokunuş
 dokunuşla
+dokunuşun
 dokunuyor
 dolandırıcılık
 dolar
@@ -1815,6 +1827,7 @@ düğüm
 dün
 dünya
 dünyasına
+dürtülür
 düşen
 düşer
 düşme
@@ -1985,9 +1998,12 @@ eldivenim
 eldivenle
 elektronik
 eleme
+elemede
 element
 elemeye
 elenirim
+elenirsin
+elenme
 elenmektir
 eleyici
 eli
@@ -2032,6 +2048,8 @@ engelleyemezsin
 engelleyerek
 engelli
 entegrasyonu
+epe
+epede
 erdiğinde
 erdikten
 erdirebilir
@@ -2114,6 +2132,7 @@ etiket
 etiketi
 etiketini
 etiketinin
+etiketleri
 etkilemez
 etkilenir
 etkilenmez
@@ -2135,6 +2154,7 @@ etmedi
 etmediği
 etmek
 etmektedir
+etmeme
 etmen
 etmesi
 etmesini
@@ -2233,7 +2253,6 @@ fesih
 fesihte
 fesihten
 fıde
-fıe
 fıfa
 fıg
 fıkrası
@@ -2270,6 +2289,8 @@ fiyatı
 fiyatlar
 fiziksel
 flamingo
+flöre
+flörede
 fon
 football
 form
@@ -2526,6 +2547,7 @@ giyerim
 giyilir
 giyilmez
 giyim
+giyin
 giyme
 giymeliyim
 gizle
@@ -3025,6 +3047,7 @@ hükümsüzdür
 ırkçılık
 ırt
 ısı
+ısınırken
 ısınmada
 ısınmadan
 ısırmak
@@ -3099,6 +3122,7 @@ ikiden
 ikili
 ikilide
 ikinci
+ikiniz
 ikisi
 ikisinde
 ikisine
@@ -3131,6 +3155,7 @@ iletişime
 iletişimi
 iletişiminde
 iletiyoruz
+iletken
 ilgilen
 ilgilendiğin
 ilgilendiğini
@@ -3428,6 +3453,7 @@ jpg
 judo
 jüri
 jüriye
+kablosu
 kabul
 kaç
 kaçan
@@ -3709,6 +3735,7 @@ katkısı
 katma
 katsayılar
 katsayısı
+katsayıyla
 kaval
 kavga
 kavgada
@@ -3836,6 +3863,7 @@ kesinlikle
 kesinti
 kesintiler
 kesintisiz
+kesme
 kesmeden
 kesmez
 kestiğin
@@ -3847,6 +3875,7 @@ kıdemi
 kılar
 kılıcın
 kılıç
+kılıçta
 kılıyor
 kırıkkale
 kırklareli
@@ -3922,7 +3951,6 @@ klasman
 klasmanda
 klasmanı
 klasmanının
-klasmanları
 klasöre
 klasöründeki
 klasörüne
@@ -3967,7 +3995,9 @@ kontenjanı
 kontrol
 kontrollü
 kontrolü
+kontrolünde
 kontrolünden
+kontrolüne
 konu
 konuda
 konular
@@ -4014,6 +4044,7 @@ koruyan
 koruyucu
 koruyucular
 koruyucuları
+koruyucunu
 koş
 koşar
 koşarım
@@ -4131,11 +4162,13 @@ kulvar
 kumar
 kumaş
 kupa
+kupalardaki
 kupalarından
 kupası
 kupasında
 kur
 kural
+kurala
 kuralda
 kuralı
 kuralını
@@ -4256,10 +4289,12 @@ lisansın
 lisansında
 lisansını
 lisansının
+lisansıysa
 lisansla
 lisanslı
 lisanslılar
 lisanssız
+lisansta
 liste
 listede
 listeden
@@ -4292,6 +4327,7 @@ maçında
 maçını
 maçlar
 maçları
+maçlarında
 maçlarını
 maçlarının
 maçlık
@@ -4343,6 +4379,8 @@ masa
 masada
 masanın
 masasına
+maske
+maskeni
 masraf
 masrafı
 materyali
@@ -4536,6 +4574,7 @@ nelerdir
 nerede
 nereden
 neredeyse
+nereye
 net
 netleştirildi
 netleştirilmelidir
@@ -4958,6 +4997,7 @@ oyunu
 önce
 önceden
 önceki
+önceliğe
 önceliğimiz
 öncelikli
 önceliklidir
@@ -4993,6 +5033,7 @@ oyunu
 önleme
 önlemler
 önlerim
+önlüğünün
 önümüzdeki
 önünde
 önünden
@@ -5439,8 +5480,10 @@ sayfayı
 saygı
 saygılarımızla
 saygıyı
+saygıyla
 sayı
 sayıda
+sayıdır
 sayılabilir
 sayılan
 sayılar
@@ -5491,6 +5534,7 @@ seçilmiş
 seçilmiştir
 seçim
 seçimi
+seçiminde
 seçin
 seçiniz
 seçip
@@ -6264,6 +6308,7 @@ teknoloji
 tekrar
 tekrarda
 tekrarı
+tekrarında
 tekrarla
 tekrarlanan
 tekrarlanır
@@ -6504,6 +6549,7 @@ uyar
 uyarak
 uyarı
 uyarıda
+uyarıdır
 uyarılarına
 uyarılır
 uyarınca
@@ -6536,6 +6582,7 @@ uygulamayla
 uygulanabilir
 uygulanacak
 uygulandığını
+uygulandıysa
 uygulanır
 uygulanmaz
 uygulanmıyor
@@ -6776,6 +6823,7 @@ virgül
 virgülle
 virgülü
 vize
+vizede
 vizeli
 vizesi
 vizesiz
@@ -6785,6 +6833,7 @@ vuk
 vurana
 vurduysa
 vurmak
+vurulur
 vuruş
 vuruşlar
 vuruştan
@@ -7143,9 +7192,11 @@ yazmıyor
 yedeği
 yedeğini
 yedek
+yedekli
 yedektir
 yedili
 yedim
+yeleğini
 yelek
 yelken
 yem
@@ -7232,6 +7283,8 @@ yılları
 yılların
 yıllarını
 yıllık
+yıpranmış
+yırtık
 yine
 yoğun
 yoğunluğu
@@ -7242,6 +7295,7 @@ yoklaması
 yoklamasını
 yoklamayı
 yoksa
+yoksan
 yoktu
 yoktur
 yokuş
@@ -7302,6 +7356,7 @@ yukarıda
 yukarıdadır
 yukarıdaki
 yukarıdakilere
+yukarısı
 yumruk
 yumruklar
 yumuşak

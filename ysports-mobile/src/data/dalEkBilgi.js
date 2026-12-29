@@ -25,6 +25,27 @@ const ATLETIZM = [
     'Evet. 35 yaşını dolduran, vizeli lisansla master yarışlarına katılabilir. Engel ve alet ölçüleri genel kategoriden farklı olabilir. Her yarış master sporculara açık değildir; yarışmanın statüsüne bak.', GT, G2],
 ];
 export const DAL_EK = Object.freeze({
+  // Eskrim — YSPORTS_EGITIM/FEDERASYONLAR/46_ESKRIM.md
+  18: [
+    ['ek_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      'İlk lisansta sağlık raporu, fotoğraf, 18 yaş altında veli izni ve kulüp lisansıysa kulüp belgesi istenir. İl ya da ilçe spor müdürlüğüne başvurulur, sonra federasyon sistemine kayıt yapılır. Vize her sezon yenilenir; vizede de sağlık raporu istenir.', 'eskrim.org.tr', '2026-12-29'],
+    ['ek_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
+      'Sezonda bir kez transfer olunur. Kulübün izin verirse ve o sezon onun adına resmî yarışmaya çıkmadıysan geçebilirsin; millî yarışma ve seçmeler sayılmaz. İzinsiz geçiş sınırlıdır. Okunan talimat 2020 tarihli; güncel kuralı il müdürlüğüne sor.', 'eskrim.org.tr', '2026-12-29'],
+    ['ek_koruyucu', 'Hangi koruyucular zorunlu?', /\b(maske\w*|koruyucu\w*|ceket\w*|eldiven\w*|plastron\w*|yelek\w*|yeleg\w*|ne giy\w*|kiyafet\w*|guvenli\w*)\b/,
+      'Maske, ceket, alt koruyucu, eldiven, pantolon ve uzun çorap zorunludur; flöre ve kılıçta iletken yelek, kadınlarda göğüs koruyucu eklenir. Isınırken ve antrenman maçında da tam giyin. Yırtık ya da yıpranmış malzeme kullanma. Dayanım değerini antrenörüne ve malzeme kontrolüne sor.', 'eskrim.org.tr', '2026-12-29'],
+    ['ek_malzeme', 'Malzeme kontrolünde ne olur?', /\b(malzeme\w*|kontrol\w*|kablo\w*|yedek\w*|silahim\w*)\b/,
+      'Hakem maçtan önce pistte maskeni, alt koruyucunu, yeleğini ve etiketleri kontrol eder. Yedekli çık: iki silah, iki vücut kablosu ve iki maske kablosu. Eksik ya da uygun olmayan malzeme ceza getirir, yarışmaya alınmayabilirsin.', 'eskrim.org.tr', '2026-12-29'],
+    ['ek_mac', 'Maç kaç sayıda biter?', /\b(kac sayi\w*|kac dakika\w*|kac tus\w*|mac\w* .*(bit|sure)\w*)\b/,
+      'U14 ve üstünde grup maçı 5, eleme maçı 15 sayıdır; elemede üç dakikalık üç bölüm vardır. U12\'de grup 5, eleme 10 sayı; U10\'da grup 4, eleme 8 sayıdır. Yarışmanın talimatına bak.', 'eskrim.org.tr', '2026-12-29'],
+    ['ek_hedef', 'Flöre, epe ve kılıçta nereye vurulur?', /\b(nereye (vur|dokun)\w*|hedef (alan|bolge)\w*|gecerli (alan|bolge|vurus)\w*|(flore|epe|kilic)\w* .*(fark|nere|hedef)\w*)\b/,
+      'Flörede gövde ile maske önlüğünün alt kısmı, epede bütün vücut, kılıçta kollar ve baş dahil belden yukarısı geçerlidir. Flöre ve epede yalnız dürtülür, kılıçta kesme de olur. İkiniz aynı anda dokunursanız flöre ve kılıçta hakem önceliğe bakar.', 'eskrim.org.tr', '2026-12-29'],
+    ['ek_kart', 'Kartlar ne demek?', /\b(kart(lar|i)?|sari|kirmizi|siyah|ceza\w*)\b/,
+      'Sarı kart uyarıdır. Kırmızı kart rakibe bir sayı verir. Siyah kart yarışmadan çıkarır. Hafif ihlalde önce sarı, tekrarında kırmızı gelir. Eleme ve takım maçlarında bir dakika dokunuş olmazsa mücadele etmeme kartı verilir.', 'eskrim.org.tr', '2026-12-29'],
+    ['ek_gec', 'Geç kalırsam ne olur?', /\b(gec kal\w*|gecik\w*|cagri\w*|yetisemez\w*)\b/,
+      'Belirtilen saatten 10 dakika önce ilk çağrı yapılır; o sırada yoksan elenirsin. Maç sırası gelince birer dakika arayla üç çağrı yapılır: önce sarı, sonra kırmızı kart, sonra elenme. Erken gel ve programı izle.', 'eskrim.org.tr', '2026-12-29'],
+    ['ek_itiraz', 'Hakem kararına nasıl itiraz edilir?', ITIRAZ,
+      'Dokunuşun olup olmadığına itiraz edilmez; video varsa grup maçında 1, elemede 2 inceleme hakkın olur. Kural yanlış uygulandıysa hemen ve saygıyla söyle. Yazılı itirazı antrenörün ya da idarecin yapar; süresi için yarışma talimatına bak.', 'eskrim.org.tr', '2026-12-29'],
+  ],
   // Dans Sporları — YSPORTS_EGITIM/FEDERASYONLAR/44_DANS_SPORLARI.md
   65: [
     ['da_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
