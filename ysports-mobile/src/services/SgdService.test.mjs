@@ -90,6 +90,7 @@ assert.notStrictEqual(kadin.sgd, erkek.sgd, "'Kadın' yazisi kadin normuna gitme
 console.log('OK — cinsiyet toleransi gecti');
 
 // ── Puana giremeyen ölçüm SESSİZCE düşürülmemeli ─────────────────────
+const FLAMINGO = (await import('../data/sportsCatalog.js')).STANDART_TEST.alanlar.find((a) => a.key === 'flamingo_denge').label;
 // 4 Eyl 2026: form 9 test gösteriyor (flamingo_denge dâhil), norm tablosunda
 // 8 test var. Sporcu 4 test giriyordu, ekranda "şu an 3" yazıyordu ve sebebi
 // hiçbir yerde söylenmiyordu.
@@ -102,14 +103,14 @@ console.log('OK — cinsiyet toleransi gecti');
   assert.strictEqual(r.puanaGirmeyen.length, 1, 'dusurulen olcum raporlanmali');
   assert.strictEqual(r.puanaGirmeyen[0].test, 'flamingo_denge');
   assert.strictEqual(r.puanaGirmeyen[0].sebep, 'norm_tablosu_yok');
-  assert.ok(r.uyari.includes('flamingo_denge'), 'kullaniciya HANGI olcumun dusurulduğu soylenmeli');
+  assert.ok(r.uyari.includes(FLAMINGO), 'kullaniciya HANGI olcumun dusurulduğu soylenmeli');
 
   // Puan ciksa BILE uyari devam etmeli; yoksa sporcu o testi bosuna yapar.
   const r2 = sgdHesapla(
     { dikey_sicrama: 40, durarak_uzun_atlama: 190, karin_mekik_30sn: 22, otur_uzan: 20, flamingo_denge: 3 }, p,
   );
   assert.ok(r2.sgd !== null, 'dort gecerli olcumle puan cikmali');
-  assert.ok(r2.uyari && r2.uyari.includes('flamingo_denge'), 'puan ciksa bile normsuz olcum bildirilmeli');
+  assert.ok(r2.uyari && r2.uyari.includes(FLAMINGO), 'puan ciksa bile normsuz olcum bildirilmeli');
 
   // Gecersiz deger ayri sebeple isaretlenmeli
   const r3 = sgdHesapla({ dikey_sicrama: 'abc' }, p);
@@ -148,4 +149,10 @@ console.log('OK — form/norm ayrismasi denetlendi');
   const o = Object.fromEntries(Object.keys(NORMS).slice(0, MIN_TEST).map((t) => [t, NORMS[t].e.post[0]]));
   assert.strictEqual(sgdHesapla(o, { yas: 0, cinsiyet: 'e' }).sgd, null);
   assert.ok(Math.abs(sgdHesapla(o, { yas: 25, cinsiyet: 'e' }).sgd - 50) < 1, 'yetişkin ortalaması %50');
+}
+
+// Kullanıcıya kod adı (mac_sayisi) değil, ekrandaki ad gösterilir
+{
+  const { uyari } = sgdHesapla({ mac_sayisi: 5, top_calma: 3 }, { yas: 20, cinsiyet: 'e' });
+  assert.ok(uyari.includes('Oynanan maç') && !/[a-z]_[a-z]/.test(uyari), uyari);
 }
