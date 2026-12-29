@@ -25,6 +25,7 @@ import { sade } from '../../services/cevapAjani';
 import { kartMesaji } from '../../services/odemeKurallari';
 import Ikon from '../../theme/Ikon';
 import { olcumeGit } from '../../services/sporcuDali';
+import { sonUyarilar } from '../../services/sonUyarilar';
 import { renk } from '../../theme';
 
 const ROL_ADI = {
@@ -165,6 +166,7 @@ export default function BanaOzelScreen({ navigation, route }) {
       '— otomatik bilgiler, silme —',
       `Sürüm: ${surumMetni()}`, `Rol: ${role}`,
       `Cihaz: ${Platform.OS} ${Platform.Version} ${Platform.constants?.Model || ''}`,
+      ...(sonUyarilar().length ? ['Son uyarılar:', ...sonUyarilar()] : []),
     ].join('\n');
     destegeYaz('Y SPORTS hata bildirimi', govde);
   };

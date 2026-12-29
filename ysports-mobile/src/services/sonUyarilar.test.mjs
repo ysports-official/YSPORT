@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import { sonUyarilar, temizle, uyarilariDinle } from './sonUyarilar.js';
+const cikan = [], k = { warn: (...a) => cikan.push(a), error: (...a) => cikan.push(a) };
+uyarilariDinle(k); uyarilariDinle(k);
+k.warn('sponsor kartı:', 'Missing or insufficient permissions.'); k.warn('sponsor kartı:', 'Missing or insufficient permissions.');
+k.warn('X is deprecated'); k.error(new Error('ağ yok'));
+assert.equal(cikan.length, 4);
+assert.equal(sonUyarilar().length, 2);
+assert.match(sonUyarilar()[0], /^\d\d:\d\d sponsor kartı: Missing/);
+assert.match(sonUyarilar()[1], /ağ yok/);
+for (let i = 0; i < 9; i++) k.warn(`hata ${i}`);
+assert.equal(sonUyarilar().length, 5);
+assert.equal(temizle('a.b@c.com https://x.y/z +90 532 111 22 33 Ab3dE5gH7jK9mN1pQ3sT5v'), '[e-posta] [bağlantı] [numara] [kimlik]');
+console.log('OK — son uyarılar');
