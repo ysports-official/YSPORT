@@ -842,6 +842,9 @@ for (const [soru, bek] of [
   ['milli takıma nasıl girerim', 'secme'],
   ['arkadaşım bayıldı', 'saglik'],
 ]) { const c = dalCevapla(11, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `11 ${soru}`); }
+// Boğulma: bütün dallarda önce yardım çağır, suya atlama
+for (const d of [7, 11, 27, 29, 47, 1]) for (const q of ['arkadaşım boğuluyor', 'arkadaşım suya düştü', 'biri suya düştü ne yapayım']) assert.match(dalCevapla(d, q).metin, /112.*atlama/, `${d} ${q}`);
+assert.doesNotMatch(dalCevapla(47, 'oltam suya düştü').metin, /can simidi/);
 // Dalış — YSPORTS_EGITIM/FEDERASYONLAR/17_SUALTI.md
 for (const [soru, bek] of [
   ['evde nefes tutma çalışabilir miyim', 'dl_nefes'],
@@ -856,7 +859,7 @@ for (const [soru, bek] of [
   ['türkiye şampiyonası ne zaman', 'dl_takvim'],
   ['hangi yaş grubundayım', 'yas'],
   ['milli takıma nasıl girerim', 'secme'],
-  ['suda bayıldım', 'saglik'],
+  ['suda bayıldım', 'saglik'], ['dalıştan sonra başım ağrıyor', 'dl_kotu'], ['kaç yaşında tüplü dalış yapılır', 'yas'],
 ]) { const c = dalCevapla(29, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `29 ${soru}`); }
 // Olta Balıkçılığı — YSPORTS_EGITIM/FEDERASYONLAR/17_SUALTI.md
 for (const [soru, bek] of [

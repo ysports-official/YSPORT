@@ -643,6 +643,7 @@ ayında
 ayını
 ayır
 ayıralım
+ayırma
 ayırmayı
 aykırı
 aykırılığından
@@ -3309,6 +3310,7 @@ görmediği
 görmediğin
 görmedim
 görmek
+görmeli
 görmen
 görmesi
 görmez
@@ -3415,6 +3417,7 @@ gözlemin
 gözlüğü
 gözlük
 gözünde
+gözünü
 gps
 grekoromen
 grekoromende
@@ -3759,6 +3762,7 @@ hilesi
 hissedersen
 hissediyorum
 hissetmiyorsam
+hissetse
 hissetsen
 hit
 hizasında
@@ -4862,6 +4866,7 @@ kıyafetle
 kıyafette
 kıyaslanmaz
 kıyıda
+kıyıdan
 kıyıya
 kız
 kızak
@@ -7087,6 +7092,7 @@ silmişseniz
 silmiyoruz
 sim
 simetrisi
+simidi
 simülasyon
 simülatörde
 sinop
@@ -7370,6 +7376,7 @@ sualtı
 suç
 suçtur
 suda
+sudan
 sun
 sunamaz
 sunar
@@ -8217,6 +8224,7 @@ uzaktadır
 uzan
 uzanma
 uzar
+uzat
 uzatma
 uzayabilir
 uzmanına
@@ -8977,6 +8985,7 @@ yetişkin
 yetişkine
 yetişkinler
 yetişkinlerden
+yetişkinlere
 yetişkinlerin
 yetişkinlerle
 yetiyor
@@ -9182,6 +9191,7 @@ yüzdemi
 yüzden
 yüzdesi
 yüze
+yüzen
 yüzeyde
 yüzme
 yüzmeye
