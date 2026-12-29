@@ -25,9 +25,10 @@
  */
 import {
   doc, getDoc, setDoc, collection, addDoc, serverTimestamp,
-  arrayUnion, arrayRemove,
+  arrayUnion, arrayRemove, writeBatch,
 } from 'firebase/firestore';
 import { db, auth } from './FirebaseConfig';
+import { SIKAYET_INCELEME_SAAT } from './sikayetKurallari';
 
 /**
  * Şikâyet sebepleri. Serbest metin TEK BAŞINA yeterli değil: inceleyen kişi
@@ -63,9 +64,9 @@ const gecerliSebep = (a) => SIKAYET_SEBEPLERI.some(s => s.anahtar === a);
  * (güven ilkesi) ve sözleşmeyi fiilen 24 saate çeker. Sayı buraya alındı ki
  * ekran metni sözleşmeden ayrışamasın.
  *
- * Sözleşmedeki süre değişirse ÖNCE burası değişmeli.
+ * Sayı sikayetKurallari.js'tedir; sözleşmedeki süre değişirse ÖNCE orası değişmeli.
  */
-export const SIKAYET_INCELEME_SAAT = 48;
+export { SIKAYET_INCELEME_SAAT };
 
 /**
  * Şikâyeti inceleme kuyruğuna yazar.
@@ -92,6 +93,20 @@ export async function sikayetGonder(hedef, sebep, aciklama = '') {
     durum:       'pending',
     createdAt:   serverTimestamp(),
   });
+}
+
+const videoYolu = (s) => doc(db, 'sporcular', s.hedefSahipUid, 'videolar', s.hedefId);
+/** Yönetici: şikâyet edilen videonun kaydı; silinmişse null. */
+export const sikayetVideosu = async (s) => (await getDoc(videoYolu(s))).data() || null;
+
+/** Yönetici kararı: 'sorunsuz' | 'kaldirildi' (video yayından kalkar) | 'islem_yapildi'. */
+export async function sikayetKarari(s, karar) {
+  const uid = auth.currentUser?.uid, b = writeBatch(db);
+  if (karar === 'kaldirildi' && await sikayetVideosu(s)) {
+    b.update(videoYolu(s), { visibility: 'restricted', reviewStatus: 'rejected', reviewedBy: uid, reviewedAt: new Date().toISOString() });
+  }
+  b.update(doc(db, 'sikayetler', s.id), { durum: 'incelendi', karar, inceleyen: uid, incelendiAt: serverTimestamp() });
+  await b.commit();
 }
 
 /**

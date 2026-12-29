@@ -311,6 +311,13 @@ await dene('üye kendini yönetici yapamaz', false, () => setDoc(D('z', 'admins/
 await dene('üye hesap listesi çekemez', false, () => getDocs(query(collection(kim('z'), 'users'), limit(1))));
 await dene('üye gizli profilleri listeleyemez', false, () => getDocs(query(collection(kim('z'), 'sporcular'), limit(5))));
 await dene('üye şikâyetleri okuyamaz', false, () => getDocs(query(collection(kim('z'), 'sikayetler'), limit(5))));
+const skyt = (kisi, hedef) => ({ bildirenUid: kisi, hedefTur: 'video', hedefId: hedef, hedefSahipUid: 'n1', hedefBaslik: '', sebep: 'sahte', aciklama: '', durum: 'pending', createdAt: serverTimestamp() });
+await dene('üye şikâyet yazar', true, () => setDoc(D('z', 'sikayetler/sk1'), skyt('z', 'v1')));
+await dene('başkası adına şikâyet yazılamaz', false, () => setDoc(D('z', 'sikayetler/sk2'), skyt('n1', 'v1')));
+await dene('yönetici bekleyen şikâyetleri listeler', true, () => getDocs(query(collection(kim('ad'), 'sikayetler'), where('durum', '==', 'pending'), limit(100))));
+await dene('üye şikâyeti kapatamaz', false, () => updateDoc(D('z', 'sikayetler/sk1'), { durum: 'incelendi', karar: 'sorunsuz' }));
+await dene('yönetici şikâyetin içeriğini değiştiremez', false, () => updateDoc(D('ad', 'sikayetler/sk1'), { sebep: 'diger' }));
+await dene('yönetici şikâyeti karara bağlar', true, () => updateDoc(D('ad', 'sikayetler/sk1'), { durum: 'incelendi', karar: 'sorunsuz', inceleyen: 'ad', incelendiAt: serverTimestamp() }));
 await dene('üye rolünü değiştiremez', false, () => setDoc(D('n1', 'users/n1'), { role: 'kulup' }, m));
 await dene('kart fotoğrafı dış siteden olamaz', false, () => setDoc(D('n1', 'sporcular/n1'), { fotoUrl: 'https://kotu.example/a.jpg' }, m));
 await dene('kart fotoğrafı başkasının klasöründen olamaz', false, () => setDoc(D('n1', 'sporcular/n1'), { fotoUrl: VURL.replace('videos%2Fn1', 'profil%2Fn2') }, m));

@@ -4818,6 +4818,7 @@ kaldırılmasına
 kaldırılmasıyla
 kaldırılmış
 kaldırılmıştır
+kaldırılsın
 kaldırıp
 kaldırır
 kaldırırsın
@@ -6556,7 +6557,6 @@ onaylamalı
 onaylamamış
 onaylaman
 onaylamış
-onaylamıyoruz
 onaylanamadı
 onaylanan
 onaylanana
@@ -7283,7 +7283,6 @@ rolü
 rolüne
 rota
 rotasyon
-rozet
 rozetiyle
 rpe
 rstp
@@ -7811,7 +7810,6 @@ silkme
 silme
 silmek
 silmişseniz
-silmiyoruz
 sim
 simetrisi
 simidi
@@ -8265,6 +8263,7 @@ süzebilir
 şikâyeti
 şikâyetin
 şikâyetini
+şikâyetler
 şikâyetleri
 şike
 şikenin

@@ -13,6 +13,7 @@ import {
 import { auth, db } from '../../services/FirebaseConfig';
 import { yatirimBekleyenler, yatirimGeldi } from '../../services/SponsorlukService';
 import DepartmanDugmeleri from '../../components/DepartmanDugmeleri';
+import SikayetKuyrugu from '../../components/SikayetKuyrugu';
 import { gezginAcikMi } from './PanelGezginiScreen';
 
 /**
@@ -159,7 +160,9 @@ export default function AdminPanelScreen({ navigation }) {
           <Text style={s.gezginText}><I name="robot-outline" size={14} color={renk.metinIkinci} /> Ajan önerileri — onayla / reddet</Text>
         </TouchableOpacity>
 
-        <Text style={s.sectionTitle}>KURUM HESABI ONAYI</Text>
+        <SikayetKuyrugu s={s} />
+
+        <Text style={[s.sectionTitle, { marginTop: 28 }]}>KURUM HESABI ONAYI</Text>
         <Text style={s.sectionSub}>
           İl temsilcisi, kulüp ve federasyon hesapları onaylanmadan sporcu verisi
           göremez, puan doğrulayamaz. Kimliğini doğruladığın kişiyi onayla.
@@ -222,8 +225,7 @@ export default function AdminPanelScreen({ navigation }) {
         <Text style={[s.sectionTitle, { marginTop: 28 }]}>VİDEO ONAYI</Text>
         <Text style={s.sectionSub}>
           Onaylanan videolar Keşfet'te "ONAYLANDI" rozetiyle görünür.
-          Reddedilenler akışta kalır ama rozet almaz — sporcunun içeriğini
-          silmiyoruz, yalnızca onaylamıyoruz.
+          Reddedilenler yayından kalkar; sporcunun kaydı silinmez.
         </Text>
 
         {loading ? (

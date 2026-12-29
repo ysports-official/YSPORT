@@ -172,7 +172,7 @@ const s = StyleSheet.create({
   title:         { color: renk.metin, fontSize: 16, fontWeight: '800', flex: 1 },
   countBadge:    { backgroundColor: renk.basariSis, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 4, borderWidth: 1, borderColor: renk.basariSis },
   countText:     { color: renk.basari, fontSize: 13, fontWeight: '900' },
-  tabScroll:     { flexGrow: 0 },
+  tabScroll:     { flexGrow: 0, flexShrink: 0 },
   tabRow:        { flexDirection: 'row', paddingHorizontal: 16, paddingVertical: 10, gap: 8 },
   tab:           { paddingHorizontal: 16, paddingVertical: 7, borderRadius: 20, backgroundColor: renk.yuzey, borderWidth: 1, borderColor: renk.cizgi },
   tabActive:     { backgroundColor: renk.vurgu, borderColor: renk.vurgu },
