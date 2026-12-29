@@ -13,6 +13,7 @@ aç
 açabilir
 açabilirsin
 açacak
+açamadım
 açamıyoruz
 açar
 açarak
@@ -41,6 +42,7 @@ açılamaz
 açılamıyor
 açılan
 açıldı
+açıldığı
 açılınca
 açılır
 açılış
@@ -159,6 +161,7 @@ ajanları
 akacak
 akademi
 akar
+akarsu
 akdeder
 akdedilebilir
 akıcılık
@@ -201,6 +204,7 @@ alabilir
 alabilirsin
 alabilirsiniz
 alabiliyor
+alabora
 alacağı
 alacağın
 alacak
@@ -214,6 +218,7 @@ alandan
 alanı
 alanın
 alanına
+alanında
 alanındaki
 alanlar
 alanları
@@ -457,6 +462,7 @@ askısını
 askıya
 asla
 asli
+aşağı
 aşağıda
 aşağıdaki
 aşağıdakiler
@@ -781,6 +787,7 @@ başvurunun
 başvurur
 başvururum
 başvurusu
+başvurusunda
 başvurusunu
 başvuruyu
 bataryası
@@ -909,6 +916,7 @@ biçimde
 biçimini
 bilanço
 bilardo
+bildiğine
 bildir
 bildirdi
 bildirdiğin
@@ -979,13 +987,17 @@ bilir
 biliyor
 biliyoruz
 bilme
+bilmek
+bilmem
 bilmemesi
 bilmemiz
 bilmezse
 bilmiyor
+bilmiyorsan
 bilmiyorum
 bilsin
 binde
+binersen
 bingöl
 binici
 binicilik
@@ -1049,6 +1061,8 @@ bitirir
 bitiriş
 bitirişi
 bitiriyorsun
+bitirmek
+bitirmemiş
 bitirmiş
 bitiş
 bitişi
@@ -1098,6 +1112,7 @@ boyun
 boyunca
 boyunluk
 boyunu
+bozarsa
 bozmayan
 bozuk
 bozulur
@@ -1204,6 +1219,7 @@ buzul
 bükerek
 bükülme
 bükülmesi
+bülteninde
 bünyesinde
 bünyesindeki
 bürünme
@@ -1251,6 +1267,7 @@ cezadan
 cezadır
 cezai
 cezalandırılır
+cezaları
 cezalı
 cezası
 cezasına
@@ -1371,6 +1388,7 @@ cümleyle
 çıkarıldı
 çıkarıldığı
 çıkarılır
+çıkarılırsın
 çıkarılmaz
 çıkarımı
 çıkarıp
@@ -1379,6 +1397,7 @@ cümleyle
 çıkarmak
 çıkarsa
 çıkarsam
+çıkarsan
 çıkarsın
 çıkılamamasında
 çıkılamaz
@@ -1695,6 +1714,7 @@ devredir
 devreler
 devreye
 devri
+devrilirsem
 dış
 dışa
 dışarıda
@@ -1735,6 +1755,8 @@ dinamometresiyle
 dinamometreyle
 dinlenme
 dipte
+direğe
+direği
 direkt
 dirseğe
 dirseğin
@@ -1802,10 +1824,12 @@ doğrulayamaz
 doğrulayamazsın
 doğrulayın
 doğrulayınca
+doğrulmak
 doğruluğu
 doğruluğunu
 doğrusunu
 doğruysa
+doğruyu
 doğum
 doğumlu
 doğumludur
@@ -1841,6 +1865,7 @@ doldu
 dolduğunda
 doldur
 dolduran
+dolduranlara
 doldurdu
 doldurduğunda
 doldurmamış
@@ -1908,6 +1933,7 @@ dönüştürmek
 dönüşü
 dönüşümlü
 dönüşür
+dönüşüyle
 dördüncü
 dört
 dörtte
@@ -2053,6 +2079,7 @@ ederiz
 ederse
 edersem
 edersen
+edersin
 edildi
 edildiği
 edildiğin
@@ -2172,6 +2199,7 @@ eleme
 elemede
 element
 elemeye
+elenir
 elenirim
 elenirsin
 elenme
@@ -2243,6 +2271,7 @@ erken
 erkense
 ermesinden
 ertele
+ertelenebilir
 erzincan
 erzurum
 erzurum'da
@@ -2547,6 +2576,7 @@ geçilen
 geçilir
 geçilmeden
 geçince
+geçip
 geçir
 geçirdiğimiz
 geçiş
@@ -2964,6 +2994,7 @@ gruplar
 gruplarda
 grupları
 gruplarını
+grupta
 gruptan
 gruptayım
 gruptur
@@ -3029,6 +3060,7 @@ güvenilir
 güvenle
 güvenli
 güvenliği
+güvenliğin
 güvenliğini
 güvenlik
 güvenlisidir
@@ -3378,7 +3410,9 @@ ihmal
 ihmalden
 ihtar
 ihtara
+ihtardır
 ihtarı
+ihtarın
 ihtiyacı
 ihtiyacın
 ii
@@ -3387,6 +3421,7 @@ ikiden
 ikili
 ikilide
 ikinci
+ikincisinde
 ikiniz
 ikisi
 ikisinde
@@ -3455,6 +3490,7 @@ ilişkiyle
 ilk
 ilkesi
 ilkesinin
+ilkinde
 iller
 illeri
 illerin
@@ -3462,6 +3498,7 @@ imaj
 imha
 imkânı
 imkânımla
+imkânınla
 imkânlar
 imza
 imzadan
@@ -3685,6 +3722,7 @@ itirazlarını
 itiş
 itişi
 itişler
+itmek
 iyi
 iyidir
 iyin
@@ -3746,6 +3784,7 @@ kaçıran
 kaçırdıkların
 kaçırırsa
 kaçırma
+kaçırmak
 kaçış
 kaçmak
 kaçmaya
@@ -3903,10 +3942,13 @@ kapatmadan
 kapatmak
 kapattır
 kapı
+kapıda
+kapıdan
 kapısı
 kapısında
 kapışmalı
 kapıya
+kapıyı
 kapsama
 kapsamda
 kapsamdaki
@@ -4004,6 +4046,7 @@ kasığa
 kasık
 kasım
 kask
+kaskı
 kasksız
 kast
 kastamonu
@@ -4436,6 +4479,7 @@ köşenin
 köşesi
 kötü
 kötüleme
+kötüyken
 kötüyse
 köy
 krampon
@@ -4521,6 +4565,7 @@ kulüpsüz
 kulüpte
 kulüpten
 kulvar
+kulvarında
 kumar
 kumaş
 kupa
@@ -4638,6 +4683,7 @@ latin
 lazerli
 libero
 lider
+lideri
 lig
 ligde
 ligdir
@@ -5242,6 +5288,7 @@ oranlı
 orantılı
 ordu
 organizasyon
+organizasyonda
 organizasyonlar
 organize
 orta
@@ -6488,6 +6535,7 @@ sunumudur
 sunumunda
 sureti
 sutopu
+suya
 süper
 süpürme
 sürat
@@ -6712,6 +6760,7 @@ talimatına
 talimatında
 talimatından
 talimatını
+talimatlarda
 talimatları
 talimatlarına
 talimatta
@@ -6819,6 +6868,7 @@ taşıyor
 taşıyordu
 taşmak
 tatil
+tavsiyesidir
 tayca
 taytla
 taze
@@ -6840,6 +6890,8 @@ tek
 tekirdağ
 tekler
 teklerde
+tekli
+teklide
 teklif
 teklife
 teklifi
@@ -6853,6 +6905,10 @@ tekmeler
 tekmelik
 tekmesi
 tekne
+tekneden
+tekneler
+tekneleri
+tekneye
 tekniği
 tekniğimi
 teknik
@@ -6888,6 +6944,7 @@ temasına
 temasları
 temel
 temerrüt
+teminat
 temiz
 temizle
 temkinli
@@ -7530,6 +7587,7 @@ yapamıyorsanız
 yapan
 yapar
 yaparsa
+yaparsam
 yaparsın
 yapay
 yapayım
@@ -7636,6 +7694,7 @@ yarışında
 yarışını
 yarışır
 yarışırım
+yarışırken
 yarışlar
 yarışlara
 yarışlarda
@@ -7841,6 +7900,7 @@ yedim
 yeleği
 yeleğini
 yelek
+yeleksiz
 yelken
 yem
 yeni
@@ -7947,6 +8007,7 @@ yoğun
 yoğunluğu
 yoğunluğunuzu
 yok
+yokken
 yoklama
 yoklaması
 yoklamasını

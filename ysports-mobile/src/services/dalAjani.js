@@ -71,7 +71,7 @@ const ADLAR = SPORTS_CATALOG.map((s) => ({ s, ad: sade(s.name.replace(/\(.*\)/, 
 const COKLU = new Set([64, 69]);   // içinde başka dallar olan sporlar
 /** Soruda açıkça başka bir dalın adı geçiyorsa o dal. */
 function baskaDal(s, metin) {
-  if (COKLU.has(s.id)) return null;
+  if (COKLU.has(s.id) || /\byuzme(yi|k)? (bil|ogren)/.test(metin)) return null;   // "yüzme bilmem şart mı" Yüzme dalını sormaz
   const ben = sade(s.name);
   const l = ADLAR.filter(({ ad }) => ` ${metin}`.includes(` ${ad}`));
   if (!l.length || l[0].s.id === s.id || ben.includes(l[0].ad) || (s.id === 54 && l[0].s.id === 24)) return null;   // 54'te "kızak" geleneksel kızaktır

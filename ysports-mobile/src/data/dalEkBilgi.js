@@ -25,6 +25,31 @@ const ATLETIZM = [
     'Evet. 35 yaşını dolduran, vizeli lisansla master yarışlarına katılabilir. Engel ve alet ölçüleri genel kategoriden farklı olabilir. Her yarış master sporculara açık değildir; yarışmanın statüsüne bak.', GT, G2],
 ];
 export const DAL_EK = Object.freeze({
+  // Kano — YSPORTS_EGITIM/FEDERASYONLAR/62_KANO.md
+  46: [
+    ['ka_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      'Lisans 9 yaşını dolduranlara verilir. İl ya da ilçe spor müdürlüğüne başvurulur; yüzme bildiğine dair yazılı beyan ve fotoğraf, kulüp lisansında kulüp belgesi, 18 yaş altında veli izni istenir. Vize her yıl yenilenir; vizesiz yarışamazsın.', 'shgm.gsb.gov.tr (Kano Federasyonu talimatları)', '2026-12-29'],
+    ['ka_yuzme', 'Yüzme bilmem şart mı?', /\byuzme(yi|k)? (bil|ogren|sart|gerek|zorunlu)\w*/,
+      'Evet. Hem lisans almak hem yarışmak için yüzme bilmek şarttır; lisans başvurusunda bunu yazılı olarak beyan edersin. Bilmiyorsan önce yüzme öğren ve doğruyu söyle: bu kural senin güvenliğin için.', 'shgm.gsb.gov.tr (Kano Federasyonu talimatları)', '2026-12-29'],
+    ['ka_yelek', 'Can yeleği ve kask zorunlu mu?', /\b(yele[kg]\w*|kask\w*|guvenlik malzeme\w*|ne giy\w*)\b/,
+      'Akarsu slalomda ikisi de zorunludur; uygun kaskı ya da yeleği olmayan yarıştan men edilebilir. Durgunsu yarışma talimatında yelek kuralı bulamadım; bu, yeleksiz çıkmak güvenli demek değildir. Suda can yeleğini tak ve antrenörünün kuralına uy.', 'shgm.gsb.gov.tr (Kano Federasyonu talimatları)', '2026-12-29'],
+    ['ka_yalniz', 'Tek başıma ya da kötü havada suya çıkabilir miyim?', /\b(tek basima\w*|yalniz (basima|cik|kurek)\w*|kotu hava\w*|hava\w* kotu\w*|ruzgar\w*|firtina\w*|soguk\w*|dalga(li|lar)\w*)\b/,
+      'Çıkma. Yanında antrenörün ya da sorumlu bir yetişkin yokken, hava veya su kötüyken suya girme. Bu bir güvenlik tavsiyesidir; okuduğum talimatlarda bunun için yazılı bir sınır bulamadım. Yarışta hava bozarsa yarış ertelenebilir, iptal edilebilir ya da mesafe değişebilir.', 'shgm.gsb.gov.tr (Kano Federasyonu talimatları)', '2026-12-29'],
+    ['ka_devril', 'Yarışta devrilirsem ne olur?', /\b(devril\w*|alabora\w*|suya dus\w*|eskimo\w*|tekne\w* bat\w*)\b/,
+      'Önce güvenliğin gelir. Durgunsuda kendi imkânınla tekneye binersen, sonraki yarışın saatinden önce bitirmek şartıyla devam edebilirsin. Slalomda tekneden tamamen çıkarsan yarışı bitirmemiş sayılırsın; eskimo dönüşüyle doğrulmak alabora sayılmaz.', 'shgm.gsb.gov.tr (Kano Federasyonu talimatları)', '2026-12-29'],
+    ['ka_tekne', 'Hangi tekneler ve mesafeler var?', /^(?!.*\b(devril|alabora|bat(ar|ti))).*\b(tekne\w*|mesafe\w*|k ?[124]|c ?[124]|kac metre\w*|gps\w*|kayak kano\w*)\b/,
+      'Durgunsuda K1, K2, K4, C1, C2, C4 tekneleri ve 200, 500, 1000, 5000 metre vardır; slalomda K1, C1, C2. Yaşına hangisinin açıldığı yarışmanın bülteninde yazar. Tekneler kontrol edilebilir; durgunsuda yarışırken sana anlık bilgi veren cihaz yasaktır.', 'shgm.gsb.gov.tr (Kano Federasyonu talimatları)', '2026-12-29'],
+    ['ka_kapi', 'Slalomda kapı cezaları kaç saniye?', /\b(kapi\w*|dire[kg]\w*|slalom\w* .*ceza\w*|ceza\w* .*saniye\w*|kac saniye ceza\w*)\b/,
+      'Kapıdan doğru geçip direğe dokunursan 2 saniye eklenir. Kapıyı kaçırmak, yanlış yönde ya da baş aşağı geçmek veya direği bilerek itmek 50 saniyedir. Bir kapıda en fazla 50 saniye alırsın. Okuduğum talimat eski; yarışmanın statüsüne de bak.', 'shgm.gsb.gov.tr (Kano Federasyonu talimatları)', '2026-12-29'],
+    ['ka_cikis', 'Hatalı çıkış yaparsam ya da geç kalırsam?', /\b((hatali|erken|yanlis) cik\w*|cikis\w*|gec kal\w*|gecik\w*|yetisemez\w*|diskalifiye\w*|yaris harici\w*|ihtar\w*)\b/,
+      'Durgunsuda ilk hatalı çıkış ihtardır, ikincisinde yarıştan çıkarılırsın; önceden ihtarın varsa ilkinde çıkarılırsın. Yarıştan en az 3 dakika önce çıkış alanında, 2 dakika önce kulvarında ol. Mazeretsiz çıkmayan sonraki yarışlardan da elenir; sorun olursa hemen antrenörüne söyle.', 'shgm.gsb.gov.tr (Kano Federasyonu talimatları)', '2026-12-29'],
+    ['ka_itiraz', 'Nasıl itiraz edilir?', ITIRAZ,
+      'İtirazı takım lideri yazılı yapar ve teminat yatırılır. Durgunsuda sonuç yayımlandıktan, slalomda imzalı sonuç açıklandıktan sonra en geç 20 dakika içinde verilir. Durgunsuda hatalı çıkış kararına itiraz edilemez. Hemen antrenörüne söyle.', 'shgm.gsb.gov.tr (Kano Federasyonu talimatları)', '2026-12-29'],
+    ['ka_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
+      'Sezonda bir kez transfer olunur. Kulübün izin verirse ve bu sezon onun adına resmî yarışmaya çıkmadıysan geçebilirsin; millî yarışlar ve seçmeler sayılmaz. İzin yoksa bir yıl beklenir. Okul ya da ailenin taşınması gibi istisnaları il müdürlüğüne sor.', 'shgm.gsb.gov.tr (Kano Federasyonu talimatları)', '2026-12-29'],
+    ['ka_takvim', '2027 yarışmaları ne zaman?', TAKVIM,
+      '29 Aralık 2026\'da federasyonun 2027 takvimini açamadım, bu yüzden tarih vermiyorum. Yarışların yeri ve tarihi her sezonun başında belirlenir. Federasyonun sitesindeki faaliyet takvimine bak ya da kulübüne sor.', 'shgm.gsb.gov.tr (Kano Federasyonu talimatları)', '2026-12-29'],
+  ],
   // Judo — YSPORTS_EGITIM/FEDERASYONLAR/61_JUDO.md
   14: [
     ['ju_lisans', 'Lisans ve vize için ne gerekir?', LISANS,

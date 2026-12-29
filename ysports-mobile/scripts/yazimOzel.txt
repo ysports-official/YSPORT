@@ -382,3 +382,6 @@ piercing
 metalsiz
 tokayla
 kyu
+durgunsu
+durgunsuda
+eskimo
