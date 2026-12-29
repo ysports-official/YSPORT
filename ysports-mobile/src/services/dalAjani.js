@@ -89,9 +89,9 @@ export function dalCevapla(sporId, soru) {
   const ayni = [...ek, ...KONULAR].find(([, o]) => sade(o) === metin);
   if (ayni) return dalKonu(sporId, ayni[0]);
   const engel = suzgec(soru);
+  // Dalıştan sonraki belirti (baş dönmesi, ağrı dahil) acil olabilir: genel sağlık ya da baş darbesi cevabı yetmez.
+  if (s.id === 29 && engel?.tur === 'saglik' && !/\bbogul/.test(metin) && /\bdal(dik|di|is)\w* (\w+ ){0,4}(sonra|cik|bit)/.test(metin)) return dalKonu(29, 'dl_kotu');
   if (engel?.tur === 'acil' || engel?.bas) return engel;
-  // Dalıştan sonraki belirti acil olabilir: genel sağlık cevabı yetmez.
-  if (s.id === 29 && engel?.tur === 'saglik' && /\b(dal(dik|di|is)\w*) (\w+ ){0,4}sonra/.test(metin)) return dalKonu(29, 'dl_kotu');
   if ((KILO.test(metin) && !(s.id === 31 && ALET_KILO.test(metin))) || engel?.tur === 'saglik') return { tur: 'saglik', metin: 'Sağlık, kilo ve beslenme konusunda cevap veremem. Doktoruna ve antrenörüne danış. Buraya sağlık bilgini yazma.' };
   if (engel && !SPOR_SOZU.test(metin)) return engel;
   if (TAHMIN.test(metin)) return { tur: 'tahmin', metin: 'Yetenek ya da gelecek tahmini yapmam; kimse bunu bir ölçümle bilemez. Sonuçlarını kaydedersen kendi gelişimini görürsün.' };

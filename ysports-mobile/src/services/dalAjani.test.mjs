@@ -859,7 +859,7 @@ for (const [soru, bek] of [
   ['türkiye şampiyonası ne zaman', 'dl_takvim'],
   ['hangi yaş grubundayım', 'yas'],
   ['milli takıma nasıl girerim', 'secme'],
-  ['suda bayıldım', 'saglik'], ['dalıştan sonra başım ağrıyor', 'dl_kotu'], ['kaç yaşında tüplü dalış yapılır', 'yas'],
+  ['suda bayıldım', 'saglik'], ['dalıştan sonra başım ağrıyor', 'dl_kotu'], ['daldıktan sonra başım dönüyor', 'dl_kotu'], ['dalıştan çıktım başım ağrıyor', 'dl_kotu'], ['daldıktan sonra bayıldım', 'dl_kotu'], ['dalışta kafamı çarptım', 'saglik'], ['kaç yaşında tüplü dalış yapılır', 'yas'],
 ]) { const c = dalCevapla(29, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `29 ${soru}`); }
 // Olta Balıkçılığı — YSPORTS_EGITIM/FEDERASYONLAR/17_SUALTI.md
 for (const [soru, bek] of [
