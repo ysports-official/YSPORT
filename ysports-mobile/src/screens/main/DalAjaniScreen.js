@@ -12,7 +12,7 @@ export default function DalAjaniScreen({ route, navigation }) {
   const s = sporBul(sporId);
   const [sohbet, setSohbet] = useState([]);
   const [soru, setSoru] = useState('');
-  const kaydir = useRef(null);
+  const kaydir = useRef(null), sonY = useRef(0);
   const ekle = (metin, c) => setSohbet((l) => [...l, { no: l.length, soru: metin, c }]);
   const sor = () => { const m = soru.trim().slice(0, 500); if (m) { ekle(m, dalCevapla(sporId, m)); setSoru(''); } };
   const Secenek = ({ l }) => l.map((o) => (
@@ -23,10 +23,10 @@ export default function DalAjaniScreen({ route, navigation }) {
     <SafeAreaView style={st.kap} edges={['top']}>
       <PanelBaslik baslik={`${s.name} ajanı`} navigation={navigation} />
       <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
-        <ScrollView ref={kaydir} keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 16, gap: 12 }} onContentSizeChange={() => sohbet.length && kaydir.current?.scrollToEnd({ animated: true })}>
+        <ScrollView ref={kaydir} keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 16, gap: 12 }}>
           {!sohbet.length && <View style={{ gap: 8 }}><Text style={st.baslik}>Ne öğrenmek istiyorsun?</Text><Secenek l={ornekSorular(sporId)} /></View>}
           {sohbet.map((x) => (
-            <View key={x.no} style={{ gap: 8 }}>
+            <View key={x.no} style={{ gap: 8 }} onLayout={(e) => { const { y } = e.nativeEvent.layout; if (x.no === sohbet.length - 1 && y !== sonY.current) { sonY.current = y; kaydir.current?.scrollTo({ y: y - 12, animated: true }); } }}>
               <View style={st.benim}><Text style={st.metin}>{x.soru}</Text></View>
               <View style={[st.kart, x.c.tur === 'acil' && { borderColor: renk.hata }]}>
                 <Text style={st.cevap}>{x.c.metin}</Text>
@@ -41,7 +41,7 @@ export default function DalAjaniScreen({ route, navigation }) {
           ))}
         </ScrollView>
         <View style={st.alt}>
-          <TextInput style={st.inp} multiline maxLength={500} value={soru} onChangeText={setSoru} accessibilityLabel="Sorun" placeholder="Sorunu yaz" placeholderTextColor={renk.metinSolgun} />
+          <TextInput style={st.inp} multiline autoCorrect={false} maxLength={500} value={soru} onChangeText={setSoru} accessibilityLabel="Sorun" placeholder="Sorunu yaz" placeholderTextColor={renk.metinSolgun} />
           <TouchableOpacity style={[st.gonder, !soru.trim() && { opacity: 0.5 }]} disabled={!soru.trim()} onPress={sor}><Text style={st.btnYazi}>Sor</Text></TouchableOpacity>
         </View>
         <Text style={st.dip}>Cevaplar otomatiktir, sohbet kaydedilmez. Sağlık bilgisi yazma.</Text>
