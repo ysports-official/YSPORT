@@ -188,6 +188,27 @@ export async function hesapProfiliniAc({ uid, email, fullName, birthDate, role, 
 
   const consentToken = minor ? generateConsentToken() : null;
 
+  // Veli onay isteği — veli kendi e-postasıyla girince bunu listesinde görür.
+  // users'tan ÖNCE yazılır: users yazılır yazılmaz bekleme ekranı açılıp bu kaydı dinler;
+  // kayıt henüz yoksa kural reddeder, dinleme kopar ve velinin onayı ekrana hiç düşmez.
+  if (minor) {
+    await setDoc(doc(db, 'parentalConsents', consentToken), {
+      uid,
+      role,                                   // kanıt kaydı hangi sözleşmeyi yazacağını buradan bilir
+      athleteName: fullName,
+      athleteEmail: email,
+      birthDate,
+      parentEmail: parentEmail.trim().toLowerCase(),
+      status: 'pending',
+      createdAt: serverTimestamp(),
+      // SON KULLANMA — süresiz geçerli anahtar bırakılmaz.
+      // serverTimestamp() üzerinde aritmetik yapılamadığı için istemci saatiyle
+      // yazılır; asıl denetim firestore.rules'ta request.time (SUNUCU saati) ile
+      // yapılır. İstemcinin bunu ileri atması yalnızca KENDİ hesabını etkiler.
+      expiresAt: new Date(Date.now() + JETON_GECERLILIK_MS),
+    }, { merge: true });
+  }
+
   // users/{uid} — tek kaynak
   await setDoc(doc(db, 'users', uid), {
     uid,
@@ -230,25 +251,6 @@ export async function hesapProfiliniAc({ uid, email, fullName, birthDate, role, 
       // Sporcu kaydına bu alan yazılmaz.
       ...(role !== 'sporcu' ? { onayli: false } : { dogumYili: birthDate.slice(0, 4) }),
       updatedAt: serverTimestamp(),
-    }, { merge: true });
-  }
-
-  // Veli onay isteği — veli kendi e-postasıyla girince bunu listesinde görür.
-  if (minor) {
-    await setDoc(doc(db, 'parentalConsents', consentToken), {
-      uid,
-      role,                                   // kanıt kaydı hangi sözleşmeyi yazacağını buradan bilir
-      athleteName: fullName,
-      athleteEmail: email,
-      birthDate,
-      parentEmail: parentEmail.trim().toLowerCase(),
-      status: 'pending',
-      createdAt: serverTimestamp(),
-      // SON KULLANMA — süresiz geçerli anahtar bırakılmaz.
-      // serverTimestamp() üzerinde aritmetik yapılamadığı için istemci saatiyle
-      // yazılır; asıl denetim firestore.rules'ta request.time (SUNUCU saati) ile
-      // yapılır. İstemcinin bunu ileri atması yalnızca KENDİ hesabını etkiler.
-      expiresAt: new Date(Date.now() + JETON_GECERLILIK_MS),
     }, { merge: true });
   }
 

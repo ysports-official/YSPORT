@@ -2770,7 +2770,6 @@ eklenemez
 eklenen
 eklenir
 eklenmedi
-eklenmeli
 eklenmiş
 ekler
 eklerim
@@ -5535,6 +5534,7 @@ konuşmanın
 konuşması
 konuştuğundan
 konuştukların
+konuştuktan
 konuşulanı
 konuşulmadı
 konuşulmamış
@@ -6551,6 +6551,7 @@ onayladıysa
 onaylama
 onaylamadan
 onaylamadı
+onaylamak
 onaylamalı
 onaylamamış
 onaylaman

@@ -39,7 +39,7 @@ export const KURALLAR = Object.freeze({
   COCUK_SPONSOR: ['avukat', 'tm345', '18 yaşından küçük sporcunun sponsorluğu avukata sorulmadan ilerlemez.', cocuk, 'a11'],
   IMZA: ['eksik', 'tb21', 'Önce sporcu sözleşmesini oku ve imzala.', (v) => v.imzali !== true],
   METIN: ['avukat', 'tb27', 'Sözleşme metni henüz avukat onayından geçmedi. Onaydan sonra kabul edebilirsin.', (v) => v.metinUygun !== true, 'a1'],
-  LISANS: ['eksik', 'sy5', 'Sponsorluk için sporcunun lisansı gerekir. Önce lisans numarası eklenmeli.', (v) => v.lisansli !== true],
+  LISANS: ['eksik', 'sy5', 'Sponsorluk için sporcunun lisansı gerekir. Lisans numarasını federasyon ekler.', (v) => v.lisansli !== true],
   SPONSOR_BORC: ['eksik', 'sy13', 'Vergi ya da SGK borcu yüzünden takipte olan firma sponsor olamaz. Sponsordan yazılı beyan al.', (v) => v.sponsorTemiz !== true],
   SOZLESME_BILGI: ['eksik', 'sy8', 'Sözleşmede tarafların adresi ve vergi bilgisi, tutar, başlangıç ve bitiş, yer, sporcunun banka hesabı ve uyuşmazlık yolu yazmalı.', (v) => v.sozlesmeTam !== true],
   ACIK_SPORCU: ['eksik', 'ay41', 'Bu sporcunun profili herkese açık değil. İletişim isteği gönderilemez.', (v) => v.acik !== true],

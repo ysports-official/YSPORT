@@ -103,6 +103,9 @@ export default function ConsentPendingScreen({ route, navigation }) {
 
   const suresiDoldu = durum && !durum.gecerli &&
     (durum.sebep === 'suresi_doldu' || durum.sebep === 'tarih_yok');
+  // Geri alınan istek yeniden onaylanamaz; veli fikrini değiştirirse yeni istek gerekir.
+  const geriAlindi = durum?.sebep === 'geri_alindi';
+  const istekOlu = suresiDoldu || geriAlindi;
 
   return (
     <SafeAreaView style={s.safe}>
@@ -119,19 +122,19 @@ export default function ConsentPendingScreen({ route, navigation }) {
         {loading ? (
           <ActivityIndicator color={renk.vurgu} size="large" style={{ marginVertical: 30 }} />
         ) : (
-          <View style={[s.codeBox, suresiDoldu && s.codeBoxDead]}>
+          <View style={[s.codeBox, istekOlu && s.codeBoxDead]}>
             <Text style={s.codeHint}>Onayı verecek e-posta</Text>
             {yeniAdres === null
               ? <Text style={s.adres}>{parentEmail || 'Kayıtlı adres yok'}</Text>
               : <TextInput style={s.adresInp} value={yeniAdres} onChangeText={setYeniAdres} autoFocus
                   placeholder="veli@eposta.com" placeholderTextColor={renk.metinSolgun}
                   keyboardType="email-address" autoCapitalize="none" autoCorrect={false} />}
-            {suresiDoldu
-              ? <Text style={s.expired}>Bu isteğin süresi doldu.</Text>
+            {istekOlu
+              ? <Text style={s.expired}>{geriAlindi ? 'Velin onayını geri aldı. Velinle konuştuktan sonra yeni istek gönderebilirsin.' : 'Bu isteğin süresi doldu.'}</Text>
               : <Text style={s.codeHint}>{durum?.gecerli
                   ? `Kalan süre: ${kalanSureMetni(durum.kalanMs)}`
                   : `İstek ${JETON_GECERLILIK_SAAT} saat geçerlidir`}</Text>}
-            {(suresiDoldu || yeniAdres !== null) && (
+            {(istekOlu || yeniAdres !== null) && (
               <TouchableOpacity style={s.renewBtn} onPress={jetonYenile} disabled={yenileniyor}>
                 {yenileniyor
                   ? <ActivityIndicator color={renk.metin} />
