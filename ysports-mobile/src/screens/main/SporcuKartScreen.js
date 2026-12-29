@@ -94,7 +94,7 @@ export default function SporcuKartScreen({ route, navigation }) {
     <SafeAreaView style={st.kap} edges={['top']}>
       <KlavyeKaydir contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
         <View style={st.ust}>
-          <TouchableOpacity onPress={() => navigation.goBack()} hitSlop={12}><Ikon ad="geriDon" boyut={28} renkli={renk.metin} /></TouchableOpacity>
+          <TouchableOpacity accessibilityLabel="Geri" onPress={() => navigation.goBack()} hitSlop={12}><Ikon ad="geriDon" boyut={28} renkli={renk.metin} /></TouchableOpacity>
           <Text style={st.baslik}>Sporcu Kartım</Text>
           <TouchableOpacity onPress={paylas} hitSlop={12}><Text style={st.link}>Paylaş</Text></TouchableOpacity>
         </View>

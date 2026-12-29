@@ -500,7 +500,7 @@ export default function ScoutFeedScreen({ navigation }) {
           <View style={s.matchBadge}>
             <Text style={s.matchBadgeText}><I name="heart" size={13} color={C.green} /> {matchCount}</Text>
           </View>
-          <TouchableOpacity style={s.filterBtn} onPress={() => setShowFilter(true)}>
+          <TouchableOpacity accessibilityLabel="Süz" style={s.filterBtn} onPress={() => setShowFilter(true)}>
             <I name="tune-variant" size={20} color={C.text2} />
           </TouchableOpacity>
         </View>
@@ -579,7 +579,7 @@ export default function ScoutFeedScreen({ navigation }) {
           {/* PASS */}
           <TouchableOpacity
             style={[s.actionBtn, s.actionLarge, { borderColor: C.red, shadowColor: C.red }]}
-            onPress={handlePass}
+            accessibilityLabel="Geç" onPress={handlePass}
           >
             <I name="close" size={30} color={C.white} />
           </TouchableOpacity>
@@ -587,7 +587,7 @@ export default function ScoutFeedScreen({ navigation }) {
           {/* SUPER MATCH */}
           <TouchableOpacity
             style={[s.actionBtn, s.actionSmall, { borderColor: C.gold, shadowColor: C.gold }]}
-            onPress={handleSuperMatch}
+            accessibilityLabel="Süper eşleşme" onPress={handleSuperMatch}
           >
             <I name="star" size={24} color={C.gold} />
           </TouchableOpacity>
@@ -595,7 +595,7 @@ export default function ScoutFeedScreen({ navigation }) {
           {/* INFO */}
           <TouchableOpacity
             style={[s.actionBtn, s.actionSmall, { borderColor: C.primary, shadowColor: C.primary }]}
-            onPress={() => setModalAth(cur)}
+            accessibilityLabel="Sporcunun bilgileri" onPress={() => setModalAth(cur)}
           >
             <I name="information-variant" size={26} color={C.white} />
           </TouchableOpacity>
@@ -603,7 +603,7 @@ export default function ScoutFeedScreen({ navigation }) {
           {/* MATCH */}
           <TouchableOpacity
             style={[s.actionBtn, s.actionLarge, { borderColor: C.green, shadowColor: C.green }]}
-            onPress={handleMatch}
+            accessibilityLabel="Beğen" onPress={handleMatch}
           >
             <I name="heart" size={28} color={C.white} />
           </TouchableOpacity>

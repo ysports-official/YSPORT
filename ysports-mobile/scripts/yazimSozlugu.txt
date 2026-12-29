@@ -909,6 +909,7 @@ başından
 başını
 başınıza
 başka
+başkaları
 başkan
 başkanı
 başkanına
@@ -7553,6 +7554,7 @@ seçiniz
 seçip
 seçme
 seçmede
+seçmeden
 seçmeler
 seçmelerde
 seçmelerdeki
