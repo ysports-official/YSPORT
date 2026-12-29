@@ -25,6 +25,27 @@ const ATLETIZM = [
     'Evet. 35 yaşını dolduran, vizeli lisansla master yarışlarına katılabilir. Engel ve alet ölçüleri genel kategoriden farklı olabilir. Her yarış master sporculara açık değildir; yarışmanın statüsüne bak.', GT, G2],
 ];
 export const DAL_EK = Object.freeze({
+  // Modern Pentatlon — YSPORTS_EGITIM/FEDERASYONLAR/69_MODERN_PENTATLON.md
+  69: [
+    ['pn_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      '7 yaşını dolduran ve yüzme bildiğini yazılı beyan eden, e-Devlet\'ten ya da il veya ilçe spor müdürlüğünden başvurur. 18 yaş altında veli izni, kulüp adına çıkarırken kulüp belgesi gerekir. Lisans her sezon vize ettirilir; sezon 1 Ocak\'ta başlar, 31 Aralık\'ta biter.', 'tmpf.org.tr', '2026-12-29'],
+    ['pn_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
+      'Sezonda bir kez, kulübünün yazılı izni ve yeni kulüple sözleşmeyle geçebilirsin. O sezon eski kulübün adına resmî yarışa çıkmamış olman gerekir; seçmeler sayılmaz. İzin yoksa lisansını vize ettirmeden iki yıl beklersin, bu sürede yarışamazsın. Okul ya da aile nedeniyle il değiştirdiysen il müdürlüğüne sor.', 'tmpf.org.tr', '2026-12-29'],
+    ['pn_sira', 'Beş branş hangi sırayla yapılır, kazanan nasıl belli olur?', /\b(bes brans\w*|hangi brans\w*|brans\w* (sira|hangi|ne)\w*|hangi sira\w*|toplam puan\w*|kazanan\w*|nasil kazan\w*)\b/,
+      'Finalde sıra eskrim, engel parkuru, yüzme ve lazer koşudur; lazer koşu, koşu ile atışı birleştirir. Öteki turlarda sıra değişebilir. Her etaptan puan alırsın. Lazer koşuya puan sırasıyla çıkılır, 1 puan fark 1 saniyedir; bu yüzden bitişe ilk gelen kazanır.', 'tmpf.org.tr', '2026-12-29'],
+    ['pn_mesafe', 'Yüzme, koşu ve atış mesafem ne kadar?', /\b(mesafe\w*|kac metre\w*|triathle\w*)\b/,
+      'Yüzme U9 ve U11 için 50, U13 ve üstünde 100 metredir. Koşu U9 ve U11 için 2x300, U13 3x300, U15 3x600, U17 4x600, U19 ve üstünde 5x600 metredir. Atış U15 grubuna kadar 5, U17 grubundan itibaren 10 metredendir. Triathle mesafeleri farklıdır.', 'tmpf.org.tr', '2026-12-29'],
+    ['pn_eskrim', 'Eskrimde puan nasıl hesaplanır?', /\b(eskrim\w*|epe\w*|tus(luk|lar|u)?|kirmizi kart\w*)\b/,
+      'Eskrim U17 ve üstünde vardır, epe kullanılır. Sıralama turunda tek tuşluk, bir dakikalık maçlar yaparsın; süre dolarsa ikiniz de yenik sayılırsınız. Maçların yüzde 70 kadarını kazanmak 250 puandır. Kırmızı kart sıralama turunda 10 puan sildirir. Ayrıntı için yarışmanın talimatına bak.', 'tmpf.org.tr', '2026-12-29'],
+    ['pn_engel', 'Binicilik kalktı mı, engel parkuru nasıl?', /\b(binicilik\w*|at bin\w*|engel(i|ler|leri|de|den)?|parkur\w*|obstacle\w*)\b/,
+      'Evet, büyüklerde 2025\'te binicilik yerine engel parkuru geldi. U15 ve üstünde 70 metrede 8 engel vardır; U13 ve altında zorunlu değildir. Geçemediğin engeli bir kez daha denersin, ikincide de geçemezsen elenirsin. Hatalı çıkış 10 puan sildirir. Eldiven, takı ve yapışkan madde yasaktır.', 'tmpf.org.tr', '2026-12-29'],
+    ['pn_lazer', 'Lazer koşuda nasıl ceza alırım?', /\b(lazer\w*|atis\w*|tabanca\w*|hedef(i|e|ler)\w*|isabet\w*|ceza al\w*)\b/,
+      'Her seride 5 isabet bulur ya da 50 saniyenin dolmasını beklersin. Hatalı çıkış ve tabancayı masaya güvenli bırakmamak 10 saniye cezadır. Erken koşmak, yanlış hedefe atmak ve U13 grubundan itibaren iki elle tutmak yarıştan çıkarır. "Stop" komutunda atışı kes, tabancayı güvenli yöne bakacak şekilde masaya bırak.', 'tmpf.org.tr', '2026-12-29'],
+    ['pn_itiraz', 'Nasıl itiraz edilir?', ITIRAZ,
+      'İtirazı sen değil, kafile listesindeki antrenörün ya da idarecin yapar. Karardan sonra 15 dakika içinde, yazılı form ve gerekli belgelerle verilir; kararı yarışma jürisi açıklar. Haksız görülen itirazda sporcu ceza alabilir. Süre kısa olduğu için hemen antrenörüne söyle.', 'tmpf.org.tr', '2026-12-29'],
+    ['pn_takvim', '2027 yarışmaları ne zaman?', TAKVIM,
+      'Federasyonun taslak takvimine göre 2027 Türkiye şampiyonaları: Açık Yaş (U17 ve üstü) 18-21 Şubat Ankara, Triathle 21-22 Nisan Antalya, U15, U17 ve U19 8-9 Mayıs Ankara, U9, U11 ve U13 29 Mayıs Çorum. Tarihler değişebilir; federasyonun takvimine bak.', 'tmpf.org.tr', '2026-12-29'],
+  ],
   // Masa Tenisi — YSPORTS_EGITIM/FEDERASYONLAR/68_MASA_TENISI.md
   13: [
     ['mt_lisans', 'Lisans ve vize için ne gerekir?', LISANS,

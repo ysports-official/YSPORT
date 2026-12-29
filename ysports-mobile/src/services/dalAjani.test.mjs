@@ -670,6 +670,22 @@ for (const [soru, bek] of [
   ['milli takıma nasıl girerim', 'secme'],
   ['klasman puanı nasıl kazanılır', 'sira'],
 ]) { const c = dalCevapla(13, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `13 ${soru}`); }
+// Modern Pentatlon — YSPORTS_EGITIM/FEDERASYONLAR/69_MODERN_PENTATLON.md
+for (const [soru, bek] of [
+  ['lisans için hangi belgeler gerekir', 'pn_lisans'],
+  ['kulüp değiştirmek istiyorum', 'pn_transfer'],
+  ['beş branş hangi sırayla', 'pn_sira'],
+  ['kaç metre yüzülür', 'pn_mesafe'],
+  ['eskrimde puan nasıl', 'pn_eskrim'],
+  ['binicilik kalktı mı', 'pn_engel'],
+  ['engel parkurunda kaç engel var', 'pn_engel'],
+  ['lazer koşuda ceza', 'pn_lazer'],
+  ['karara itiraz etmek istiyorum', 'pn_itiraz'],
+  ['türkiye şampiyonası ne zaman', 'pn_takvim'],
+  ['tohm şartları neler', 'secme'],
+  ['hangi yaş grubundayım', 'yas'],
+  ['milli takıma nasıl girerim', 'secme'],
+]) { const c = dalCevapla(69, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `69 ${soru}`); }
 // Atıcılık
 for (const [soru, bek] of [
   ['silah almak istiyorum', 'ac_silah'], ['tüfek nereden satın alınır', 'ac_silah'], ['mermi fiyatları', 'ac_silah'], ['tabancayı nasıl taşırım', 'ac_silah'], ['ruhsat gerekir mi', 'ac_silah'], ['poligonda nelere dikkat etmeliyim', 'ac_emniyet'], ['emniyet kuralları', 'ac_emniyet'],

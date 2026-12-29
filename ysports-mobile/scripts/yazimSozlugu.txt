@@ -401,6 +401,7 @@ aralığı
 aralığından
 aralığını
 aralık
+aralık'ta
 aralıkları
 aralıkta
 aralıktadır
@@ -666,6 +667,7 @@ bağlıdır
 bahis
 bak
 bakabilirsin
+bakacak
 bakanlığa
 bakanlığı
 bakanlığı'na
@@ -865,6 +867,7 @@ beklenmeyen
 beklenmez
 beklentinizi
 bekler
+beklersin
 bekleyen
 bekleyenler
 bekliyor
@@ -884,6 +887,7 @@ belgelerin
 belgelerinde
 belgelerinden
 belgelerini
+belgelerle
 belgelersen
 belgenin
 belgesi
@@ -949,6 +953,7 @@ bırakış
 bırakıyor
 bırakma
 bırakmak
+bırakmamak
 bıraktırabilir
 bıraktırır
 biçimde
@@ -956,6 +961,7 @@ biçimini
 bilanço
 bilardo
 bildiğine
+bildiğini
 bildir
 bildirdi
 bildirdiğin
@@ -1084,6 +1090,7 @@ birinin
 birkaç
 birleşimi
 birleştirilir
+birleştirir
 birliğiyle
 birlikte
 bisiklet
@@ -1109,6 +1116,7 @@ bitirmek
 bitirmemiş
 bitirmiş
 bitiş
+bitişe
 bitişi
 bitişik
 bitişini
@@ -1457,6 +1465,7 @@ cümleyle
 çıkarımı
 çıkarıp
 çıkarır
+çıkarırken
 çıkarırsa
 çıkarma
 çıkarmak
@@ -1466,6 +1475,7 @@ cümleyle
 çıkarsın
 çıkılamamasında
 çıkılamaz
+çıkılır
 çıkılmaz
 çıkıp
 çıkış
@@ -1728,6 +1738,7 @@ denemek
 denemeleri
 denemesi
 denen
+denersin
 denetçi
 denetçiler
 denetçilerin
@@ -1971,6 +1982,7 @@ doldurur
 doldurursun
 dolmadan
 dolmalı
+dolmasını
 dolmuş
 dolu
 dolunca
@@ -2409,6 +2421,7 @@ eskişehir
 eskiyen
 eskiyenler
 eskrim
+eskrimde
 esnafa
 esnafsan
 esnafta
@@ -2458,6 +2471,7 @@ etaplara
 etaplarda
 etapları
 etapta
+etaptan
 etek
 etiket
 etiketi
@@ -2694,7 +2708,9 @@ geç
 geçebilir
 geçebilirsin
 geçemedi
+geçemediğin
 geçemez
+geçemezsen
 geçemezsin
 geçen
 geçene
@@ -3029,6 +3045,7 @@ görmen
 görmesi
 görmez
 görsel
+görülen
 görülme
 görülmedi
 görülmez
@@ -3133,6 +3150,7 @@ grubu
 grubuna
 grubunda
 grubundadır
+grubundan
 grubunu
 grup
 gruplar
@@ -3576,11 +3594,13 @@ ikiden
 ikili
 ikilide
 ikinci
+ikincide
 ikincisinde
 ikinciye
 ikiniz
 ikisi
 ikisinde
+ikisine
 ikisinin
 ikiye
 il
@@ -3878,6 +3898,7 @@ itibaren
 itilir
 itiraz
 itiraza
+itirazda
 itirazı
 itirazın
 itirazlarını
@@ -3937,6 +3958,7 @@ jimnastik
 jpg
 judo
 jüri
+jürisi
 jürisine
 jüriye
 k
@@ -3961,6 +3983,7 @@ kaçtığın
 kadar
 kadardır
 kadarı
+kadarını
 kademe
 kademeleri
 kademeli
@@ -4044,6 +4067,7 @@ kalkış
 kalkışı
 kalkma
 kalkmazsa
+kalktı
 kalktığında
 kalktığını
 kalma
@@ -4149,6 +4173,7 @@ karaman
 karanlıkta
 karar
 karara
+karardan
 kararı
 kararın
 kararına
@@ -4386,6 +4411,7 @@ kazanılır
 kazanır
 kazanırım
 kazanma
+kazanmak
 kazayı
 kdv
 kdv'nin
@@ -4579,6 +4605,7 @@ komple
 komşu
 komut
 komutları
+komutunda
 komutundan
 komutuyla
 konaklama
@@ -4657,9 +4684,11 @@ koruyucusunda
 koş
 koşar
 koşarım
+koşmak
 koşu
 koşucu
 koşuda
+koşudur
 koşul
 koşulları
 koşullarından
@@ -4674,6 +4703,7 @@ koşusu
 koşusuna
 koşusunu
 koşusuyla
+koşuya
 koşuyla
 kot
 kotası
@@ -4906,6 +4936,7 @@ lastiğe
 lastiğim
 lastik
 latin
+lazer
 lazerli
 libero
 lider
@@ -4961,6 +4992,7 @@ listen
 listene
 listesi
 listesinde
+listesindeki
 listesinden
 listesini
 listeye
@@ -4980,6 +5012,7 @@ maçını
 maçla
 maçlar
 maçları
+maçların
 maçlarında
 maçlarını
 maçlarının
@@ -5036,6 +5069,7 @@ masa
 masada
 masanın
 masasına
+masaya
 maske
 maskeni
 maskesi
@@ -5104,6 +5138,7 @@ mersis
 mesafe
 mesafeler
 mesafeleri
+mesafem
 mesafesi
 mesafeyi
 mesaj
@@ -5133,6 +5168,7 @@ metnini
 metre
 metrede
 metreden
+metredendir
 metredir
 metrelik
 metreyi
@@ -6223,6 +6259,7 @@ saniyede
 saniyedeki
 saniyeden
 saniyedir
+saniyenin
 saniyeye
 sanma
 santim
@@ -6295,6 +6332,7 @@ sayılık
 sayılıktır
 sayılır
 sayılırsın
+sayılırsınız
 sayılmalıdır
 sayılması
 sayılmasına
@@ -6388,6 +6426,7 @@ serbest
 serbestte
 serbesttir
 seri
+seride
 seriler
 serilerde
 serileri
@@ -6523,6 +6562,7 @@ silahın
 silahla
 sildir
 sildirebilir
+sildirir
 sildirmeye
 silebilir
 silebilirsin
@@ -6815,6 +6855,7 @@ statüsüne
 statüye
 stil
 stili
+stop
 stopaj
 stopajı
 stratejilerini
@@ -6975,6 +7016,7 @@ taahhüdün
 taahhüdünde
 taahhüt
 tabanca
+tabancayı
 tabanı
 tabanlı
 tabi
@@ -7419,6 +7461,7 @@ turun
 turunda
 turunu
 tuş
+tuşluk
 tuştur
 tuşu
 tut
@@ -7967,6 +8010,7 @@ yapılmış
 yapın
 yapınca
 yapıp
+yapışkan
 yapıştır
 yapıştırıcı
 yapıştırın
@@ -8047,6 +8091,7 @@ yarışın
 yarışınca
 yarışında
 yarışını
+yarışının
 yarışıp
 yarışır
 yarışırım
@@ -8401,6 +8446,7 @@ yozgat
 yön
 yönde
 yöndeki
+yöne
 yönelen
 yöneltilir
 yönergesine
