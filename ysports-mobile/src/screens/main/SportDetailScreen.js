@@ -67,7 +67,7 @@ export default function SportDetailScreen({ route, navigation }) {
 
       {/* Header */}
       <View style={s.header}>
-        <TouchableOpacity onPress={() => navigation.goBack()} style={s.backBtn} accessibilityLabel="Geri">
+        <TouchableOpacity hitSlop={{ top: 12, bottom: 12 }} onPress={() => navigation.goBack()} style={s.backBtn} accessibilityLabel="Geri">
           <Ikon ad="geriDon" boyut={28} renkli={renk.metin} />
         </TouchableOpacity>
       </View>

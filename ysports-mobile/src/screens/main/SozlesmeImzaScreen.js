@@ -129,7 +129,7 @@ export default function SozlesmeImzaScreen({ route, navigation }) {
             <TextInput style={st.inp} value={ad} onChangeText={setAd} placeholder="Adın ve soyadın" placeholderTextColor={renk.metinSolgun} />
             <View style={st.satir}>
               <Text style={st.etiket}>İmza</Text>
-              <TouchableOpacity onPress={() => pad.current?.injectJavaScript('temizle();true;')}><Text style={st.link}>Temizle</Text></TouchableOpacity>
+              <TouchableOpacity hitSlop={{ top: 12, bottom: 12 }} onPress={() => pad.current?.injectJavaScript('temizle();true;')}><Text style={st.link}>Temizle</Text></TouchableOpacity>
             </View>
             <View style={st.pad} onTouchStart={() => setCizim(true)} onTouchEnd={() => setCizim(false)} onTouchCancel={() => setCizim(false)}>
               <WebView ref={pad} source={{ html: PAD }} originWhitelist={['*']} scrollEnabled={false}

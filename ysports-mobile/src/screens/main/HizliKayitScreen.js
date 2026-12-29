@@ -81,7 +81,7 @@ export default function HizliKayitScreen({ navigation, route }) {
                 <View key={k.id} style={st.satir}>
                   <View style={{ flex: 1 }}>
                     {takim && (
-                      <TouchableOpacity onPress={() => setSeciliyor(seciliyor === k.id ? null : k.id)} disabled={mesgul} accessibilityLabel={k.sporcu ? `${k.sporcu.ad}, sporcuyu değiştir` : 'Sporcuyu seç'}>
+                      <TouchableOpacity hitSlop={{ top: 12, bottom: 12 }} onPress={() => setSeciliyor(seciliyor === k.id ? null : k.id)} disabled={mesgul} accessibilityLabel={k.sporcu ? `${k.sporcu.ad}, sporcuyu değiştir` : 'Sporcuyu seç'}>
                         <Text style={[st.kisi, !k.sporcu && { color: renk.uyari }]}>{k.sporcu?.ad ?? 'Kim? Seç'}</Text>
                       </TouchableOpacity>
                     )}
@@ -114,7 +114,7 @@ export default function HizliKayitScreen({ navigation, route }) {
 
           <Text style={st.bolum}>Excel</Text>
           {takim ? <TouchableOpacity style={[st.dugme, st.ikincil, mesgul && st.kapali]} disabled={mesgul} onPress={aktar}><Text style={st.dugmeYazi}>Takımın ölçümlerini Excel'e aktar</Text></TouchableOpacity> : okunamadi
-            ? <TouchableOpacity onPress={oku}><Text style={st.bilgi}>Kayıtların okunamadı. Yeniden denemek için dokun.</Text></TouchableOpacity>
+            ? <TouchableOpacity hitSlop={{ top: 12, bottom: 12 }} onPress={oku}><Text style={st.bilgi}>Kayıtların okunamadı. Yeniden denemek için dokun.</Text></TouchableOpacity>
             : kayitlar?.length === 0 ? <Text style={st.acik}>Kaydettiğin saha testleri burada Excel dosyasına dönüşür.</Text>
               : <TouchableOpacity style={[st.dugme, st.ikincil, (!kayitlar || mesgul) && st.kapali]} disabled={!kayitlar || mesgul} onPress={aktar}><Text style={st.dugmeYazi}>{kayitlar ? `Excel'e aktar · ${kayitlar.length} ölçüm` : 'Okunuyor…'}</Text></TouchableOpacity>}
         </ScrollView>

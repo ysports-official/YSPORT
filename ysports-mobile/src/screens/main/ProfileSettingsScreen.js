@@ -234,7 +234,7 @@ export default function ProfileSettingsScreen({ navigation, route }) {
           </TouchableOpacity>
 
           {fotoUrl && fotoYuzde === null && (
-            <TouchableOpacity onPress={fotografiKaldir} style={{ marginTop: 6 }}>
+            <TouchableOpacity hitSlop={{ top: 12, bottom: 12 }} onPress={fotografiKaldir} style={{ marginTop: 6 }}>
               <Text style={{ color: renk.hata, fontSize: 12, fontWeight: '600' }}>Resmi kaldır</Text>
             </TouchableOpacity>
           )}

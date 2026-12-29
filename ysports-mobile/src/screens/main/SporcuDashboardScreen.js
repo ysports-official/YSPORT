@@ -296,13 +296,13 @@ export default function SporcuDashboardScreen({ navigation }) {
                   <Text style={s.cardSub}>{m.matchedAt?.toDate?.()?.toLocaleDateString('tr-TR') || ''}</Text>
                 </View>
                 <View style={{ flexDirection: 'row', gap: 6 }}>
-                  <TouchableOpacity
+                  <TouchableOpacity hitSlop={{ top: 12, bottom: 12 }}
                     style={[s.badge, { backgroundColor: renk.basariSis, borderColor: renk.basari }]}
                     onPress={() => handleMatchAction(m.id, 'accepted')}
                   >
                     <Text style={[s.badgeText, { color: renk.basari }]}>Kabul</Text>
                   </TouchableOpacity>
-                  <TouchableOpacity
+                  <TouchableOpacity hitSlop={{ top: 12, bottom: 12 }}
                     style={[s.badge, { backgroundColor: renk.hataSis, borderColor: renk.hata }]}
                     onPress={() => handleMatchAction(m.id, 'rejected')}
                   >

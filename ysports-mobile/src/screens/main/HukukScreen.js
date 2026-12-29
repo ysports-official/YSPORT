@@ -51,7 +51,7 @@ function Form({ baslik, sabit, alanlar, kayitlar, kapat, aciklama }) {
     </View>
   );
 }
-const Bag = ({ yazi, onPress }) => <TouchableOpacity onPress={onPress} style={{ paddingVertical: 6 }}><Text style={{ color: renk.vurgu, fontSize: 14 }}>{yazi}</Text></TouchableOpacity>;
+const Bag = ({ yazi, onPress }) => <TouchableOpacity hitSlop={{ top: 12, bottom: 12 }} onPress={onPress} style={{ paddingVertical: 6 }}><Text style={{ color: renk.vurgu, fontSize: 14 }}>{yazi}</Text></TouchableOpacity>;
 
 const SONUC = { uygun: ['Uygun', renk.basari], eksik: ['Eksik var, durdu', renk.uyari], avukat: ['Avukata sorulacak, durdu', renk.hata] };
 

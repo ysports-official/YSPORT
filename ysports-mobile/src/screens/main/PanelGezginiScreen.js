@@ -118,7 +118,7 @@ export default function PanelGezginiScreen({ navigation }) {
     <SafeAreaView style={s.safe}>
       <StatusBar barStyle="light-content" backgroundColor={renk.zemin} />
       <View style={s.topbar}>
-        <TouchableOpacity onPress={() => navigation.goBack()} style={{ width: 40 }} accessibilityLabel="Geri">
+        <TouchableOpacity hitSlop={{ top: 12, bottom: 12 }} onPress={() => navigation.goBack()} style={{ width: 40 }} accessibilityLabel="Geri">
           <Ikon ad="geriDon" boyut={28} renkli={renk.metin} />
         </TouchableOpacity>
         <Text style={s.baslik}><I name="compass-outline" size={18} color={renk.metin} /> Panel Gezgini</Text>

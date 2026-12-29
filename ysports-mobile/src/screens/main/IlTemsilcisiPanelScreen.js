@@ -358,7 +358,7 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
                 </TouchableOpacity>
                 <Text style={s.muted}>{a.sporDali || '—'} · SGD {typeof a.sgdScore === 'number' ? a.sgdScore : '—'} · {bantMetni(deger)}</Text>
                 <View style={[s.row, { marginTop: 8, flexWrap: 'wrap' }]}>
-                  <TouchableOpacity style={s.approveBtn} disabled={islem === a.id} onPress={() => handleDogrula(a)}>
+                  <TouchableOpacity hitSlop={{ top: 12, bottom: 12 }} style={s.approveBtn} disabled={islem === a.id} onPress={() => handleDogrula(a)}>
                     <Text style={s.approveTxt}>{islem === a.id ? '...' : 'Ölçümleri doğrula'}</Text>
                   </TouchableOpacity>
                   <TouchableOpacity style={[s.smallBtn, { marginLeft: 6 }]}
@@ -406,10 +406,10 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
                 <Text style={s.white}>{a.fullName || [a.ad, a.soyad].filter(Boolean).join(' ') || a.name || 'İsimsiz'}</Text>
                 <Text style={s.muted}>{[a.sporDali || a.spor || a.sport, a.kulup, a.dogumYili].filter(Boolean).join(' · ')}</Text>
               </View>
-              <TouchableOpacity style={s.approveBtn} onPress={() => handleApprove(a)}>
+              <TouchableOpacity hitSlop={{ top: 12, bottom: 12 }} style={s.approveBtn} onPress={() => handleApprove(a)}>
                 <Text style={s.approveTxt}>Onayla</Text>
               </TouchableOpacity>
-              <TouchableOpacity style={s.rejectBtn} onPress={() => handleReject(a)}>
+              <TouchableOpacity hitSlop={{ top: 12, bottom: 12 }} style={s.rejectBtn} onPress={() => handleReject(a)}>
                 <Text style={s.rejectTxt}>Reddet</Text>
               </TouchableOpacity>
             </View>
