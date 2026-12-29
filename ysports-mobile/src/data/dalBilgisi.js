@@ -124,6 +124,7 @@ export const DAL_BILGISI = Object.freeze({
   63: { yas: ['Minik 7-9, küçük 10-11, yıldız 12-14, genç 15-17, büyük 18 yaş ve üstüdür. 17 yaşındaki sporcu kurul uygun görürse büyüklerde yarışabilir; o yıl gençlere dönemez. 2027 kurallarını kontrol et.', 'tcf.gov.tr', '2026-12-29'],
     secme: ['Yarışma sonuçlarına, seçmelere, kamplara ve Teknik Kurulun görüşüne bakılır.', 'tcf.gov.tr', '2026-12-29'],
     sira: ['Türkiye için resmî bir sıralama bulamadım. Uluslararası kurallar (FIG 2025-2028) Speed ve Freestyle yarışlarını tanımlar.', 'gymnastics.sport'] },
+  66: { yas: ['Minikler 7-12, Yıldızlar 12-15, Gençler 15-18, Büyükler 18 yaş ve üstüdür. 2027 için hesabım: 2015-2020, 2012-2015, 2009-2012 ve 2009 öncesi doğumlular. Sınırdaki yıllar için federasyonun yaş duyurusunu bekle.', 'thof.gov.tr', '2026-12-29'] },
   65: { yas: ['Yaş, doğum gününe değil yıla göre sayılır ve grup adları dala göre değişir. 2027\'de 2014 doğumlu biri latinde Yıldızlar 1, breakingde Büyük Çocuklar, salsada Yıldızlar 1, hip hopta Yıldızlar grubundadır. Çoğu dalda yılı yaş aralığından hesapladım; yarışmanın kurallarına bak.', 'tdsf.org.tr', '2026-12-29'],
     secme: ['Katılım şartlarını sağlayıp ulusal şampiyonaya katılanlar arasından teknik kurul ve yönetim kurulu kararıyla seçilir. Güncel ölçütü antrenörünle federasyondan öğren.', 'tdsf.org.tr', '2026-12-29'],
     sira: ['Klasman E\'den A\'ya yükselir ve puan çifte bağlıdır. Okunan talimat 2013 tarihli; güncelini federasyondan sor.', GSB] },

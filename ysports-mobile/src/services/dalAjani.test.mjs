@@ -418,6 +418,22 @@ for (const [soru, bek] of [
   ['milli takıma nasıl girerim', 'secme'],
   ['kaç kilo vermeliyim', 'saglik'],
 ]) { const c = dalCevapla(6, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `6 ${soru}`); }
+// Halk Oyunları — YSPORTS_EGITIM/FEDERASYONLAR/53_HALK_OYUNLARI.md
+for (const [soru, bek] of [
+  ['lisans için hangi belgeler gerekir', 'ho_lisans'],
+  ['kulüp değiştirmek istiyorum', 'ho_transfer'],
+  ['düzenlemeli ile düzenlemesiz farkı ne', 'ho_dal'],
+  ['ekip kaç kişi olmalı', 'ho_sayi'],
+  ['gösteri kaç dakika', 'ho_sure'],
+  ['finale kalmak için kaç puan gerekir', 'ho_puan'],
+  ['ne giymeliyim', 'ho_kiyafet'],
+  ['bıçakla oynanan oyun var mı', 'ho_kilic'],
+  ['geç kalırsak ne olur', 'ho_gec'],
+  ['karara itiraz etmek istiyorum', 'ho_itiraz'],
+  ['yurt dışına nasıl gideriz', 'ho_yurtdisi'],
+  ['türkiye şampiyonası ne zaman', 'ho_takvim'],
+  ['hangi yaş grubundayım', 'yas'],
+]) { const c = dalCevapla(66, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `66 ${soru}`); }
 // Atıcılık
 for (const [soru, bek] of [
   ['silah almak istiyorum', 'ac_silah'], ['tüfek nereden satın alınır', 'ac_silah'], ['mermi fiyatları', 'ac_silah'], ['tabancayı nasıl taşırım', 'ac_silah'], ['ruhsat gerekir mi', 'ac_silah'], ['poligonda nelere dikkat etmeliyim', 'ac_emniyet'], ['emniyet kuralları', 'ac_emniyet'],

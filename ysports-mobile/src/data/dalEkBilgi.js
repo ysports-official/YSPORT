@@ -25,6 +25,33 @@ const ATLETIZM = [
     'Evet. 35 yaşını dolduran, vizeli lisansla master yarışlarına katılabilir. Engel ve alet ölçüleri genel kategoriden farklı olabilir. Her yarış master sporculara açık değildir; yarışmanın statüsüne bak.', GT, G2],
 ];
 export const DAL_EK = Object.freeze({
+  // Halk Oyunları — YSPORTS_EGITIM/FEDERASYONLAR/53_HALK_OYUNLARI.md
+  66: [
+    ['ho_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      'Lisans 7 yaşından alınabilir. Sağlık raporu, fotoğraf ve 18 yaş altında veli izni gerekir; her sezon vize yaptırılır.', 'thof.gov.tr', '2026-12-29'],
+    ['ho_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
+      'Sezonda bir kez transfer olunur. Kulübün izin verirse ve o sezon onunla resmî yarışmaya çıkmadıysan geçebilirsin; izin yoksa bir sezon beklenir. Son tarihi federasyon duyurur, kaçırma.', 'thof.gov.tr', '2026-12-29'],
+    ['ho_dal', 'Dallar arasında ne fark var, müzik nasıl olmalı?', /\b(duzenleme(li|siz)\w*|komple\w*|dallar\w*|muzi[kg]\w*|calgi\w*)\b/,
+      'Düzenlemesiz dal yörenin en eski biçimini korur ve müzik canlı olur. Düzenlemeli dalda antrenörün yorumu serbesttir, müzik canlı ya da kayıtlı olabilir. Komple Nitelikli Dalda üç yöre oynanır ve kayıtlı müzik zorunludur.', 'thof.gov.tr', '2026-12-29'],
+    ['ho_sayi', 'Ekip kaç kişi olmalı?', /\b(kac kisi\w*|kac sporcu\w*|kac dansci\w*|ekip\w* .*(sayi|kisi)\w*)\b/,
+      'Düzenlemesiz dalda minikler 7-16, diğerleri 9-16; düzenlemeli dalda minikler 16-32, diğerleri 24-32; Komple Nitelikli Dalda 24-36 sporcu olur. Yarışmanın statüsüne bak.', 'thof.gov.tr', '2026-12-29'],
+    ['ho_sure', 'Gösteri ne kadar sürer?', /\b(sure(si|miz|yi)?|kac dakika\w*|ne kadar sur\w*)\b/,
+      'Minikler 6-9, diğerleri 7-11 dakika; Komple Nitelikli Dal 15-20 dakikadır. Süreden sapma puan düşürür. 3 dakikayı aşan sapmada ekip yarışma dışı kalır.', 'thof.gov.tr', '2026-12-29'],
+    ['ho_puan', 'Yarışmada puan nasıl verilir?', /\b(hakem\w* .*(bak|puan)\w*|kac puan\w*|gruba (gec|cik)\w*|finale? (gec|cik|kal)\w*)\b/,
+      'Puan 100 üzerindendir, hatalar düşülür. Düzenlemesiz dalda giysi, müzik, oyun ve sunuma bakılır. En yüksek ve en düşük hakem puanları atılır. İlden gruba geçmek için en az 80, gruptan finale en az 85 puan gerekir; ayrıca kulüp kontenjanı vardır.', 'thof.gov.tr', '2026-12-29'],
+    ['ho_kiyafet', 'Kıyafette neye dikkat etmeliyim?', /\b(kiyafet\w*|ne giy\w*|giysi\w*|kostum\w*|ayakkabi\w*|biyik\w*|aksesuar\w*)\b/,
+      'Yörenin giysisine ekleme ya da çıkarma yapma. Eksik ana parça ve naylon ayakkabı puan kaybettirir. Başka yörenin kıyafeti ya da giysiye bayrak, resim, kokart takmak yarışma dışı bıraktırır. Kıyafetini yarışmadan önce antrenörüne göster.', 'thof.gov.tr', '2026-12-29'],
+    ['ho_kilic', 'Bıçaklı, kılıçlı oyunlar oynanır mı?', /\b(bica[kg]\w*|kili[cç]\w*|kama\w*|hancer\w*|silah\w*|kesici\w*)\b/,
+      'Kılıç kalkan yarışmada oyun olarak oynanamaz; Komple Nitelikli Dalda kama ve hançer aksesuar olabilir. Yazılı bir güvenlik kuralı bulamadım. Önerim: gerçek kesici aletle çalışma, eğitmenin yanında olmadan oynama.', 'thof.gov.tr', '2026-12-29'],
+    ['ho_gec', 'Geç kalırsak ne olur?', /\b(gec kal\w*|gecik\w*|anons\w*|kura\w*|yetisemez\w*)\b/,
+      'Üç anonsa rağmen kıyafetle sahaya çıkmayan ekip yarışma dışı kalır. Kura çekimine katılmayan kulüp ilk sıralarda yarışır. Ödül töreni bitmeden ayrılmak da yarışma dışı bıraktırır.', 'thof.gov.tr', '2026-12-29'],
+    ['ho_itiraz', 'Nasıl itiraz edilir?', ITIRAZ,
+      'İtirazı kulübünün yöneticisi yazılı yapar; kural olarak yarışma başlamadan verilir. Lisans ve yaş gibi konularda sonradan da olur. Karar bildirildikten sonra 7 gün içinde federasyona başvurulur. Hakem puanı değişmez.', 'thof.gov.tr', '2026-12-29'],
+    ['ho_yurtdisi', 'Yurt dışına nasıl gideriz?', /\b(yurt ?disi\w*|festival\w*|temsil\w*)\b/,
+      'Davet alan kulüp, çıkıştan en az 45 gün önce il müdürlüğü üzerinden başvurur ve denetimden en az 85 puan alır. Giden sporcular en az 6 aydır o kulüpte lisanslı olmalı. Türkiye Şampiyonasıyla ilgili şartı federasyona sor.', 'thof.gov.tr', '2026-12-29'],
+    ['ho_takvim', '2027 yarışmaları ne zaman?', TAKVIM,
+      '2027 takvimini bulamadım. Tarihler için federasyonun duyurularını izle ya da antrenörüne sor.', 'thof.gov.tr', '2026-12-29'],
+  ],
   // Güreş, Serbest, Grekoromen — YSPORTS_EGITIM/FEDERASYONLAR/52_GURES.md
   6: [
     ['gu_lisans', 'Lisans ve vize için ne gerekir?', LISANS,

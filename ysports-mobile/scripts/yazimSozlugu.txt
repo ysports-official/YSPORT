@@ -171,6 +171,7 @@ aklında
 akredite
 akrobasi
 aksaray
+aksesuar
 aksi
 aktar
 aktaramaz
@@ -217,6 +218,7 @@ alçak
 aldı
 aldığı
 alet
+aletle
 aletler
 aleyhe
 aleyhine
@@ -336,6 +338,7 @@ anne
 anonim
 anonimleştirilmiş
 anons
+anonsa
 anonsta
 antalya
 antalya'da
@@ -566,6 +569,7 @@ ayrılan
 ayrılış
 ayrılıştan
 ayrılmadan
+ayrılmak
 ayrılmaz
 ayrım
 ayrımcılık
@@ -754,6 +758,7 @@ başvuruların
 başvurularınızı
 başvurulur
 başvurunun
+başvurur
 başvururum
 başvurusu
 başvurusunu
@@ -762,6 +767,7 @@ bataryası
 batman
 bayburt
 bayılma
+bayrak
 bayraklı
 bayrakta
 bayram
@@ -868,6 +874,7 @@ beyannamesinin
 beyaz
 bgl
 bıçakların
+bıçaklı
 bırak
 bırakabilirsin
 bırakın
@@ -875,7 +882,9 @@ bırakış
 bırakıyor
 bırakma
 bıraktırabilir
+bıraktırır
 biçimde
+biçimini
 bilanço
 bilardo
 bildir
@@ -1295,6 +1304,7 @@ cümleyle
 çekim
 çekimdir
 çekimi
+çekimine
 çekip
 çekiş
 çekişi
@@ -1343,6 +1353,7 @@ cümleyle
 çıkış
 çıkışa
 çıkışı
+çıkıştan
 çıkıyor
 çıkma
 çıkmadan
@@ -1465,6 +1476,7 @@ darbe
 darbeyle
 dart
 dava
+davet
 davetine
 davetini
 davran
@@ -1592,6 +1604,7 @@ denetçim
 denetçin
 denetçisi
 denetim
+denetimden
 denetimi
 denetlemek
 denetler
@@ -1914,6 +1927,8 @@ duyuruldu
 duyurulmuş
 duyurulsun
 duyurulur
+duyurur
+duyurusunu
 duyurusunun
 duyuruya
 duyuruyu
@@ -1938,6 +1953,7 @@ düşülür
 düşünceyi
 düşünme
 düşürme
+düşürür
 düşüş
 düşüşler
 düz
@@ -1958,7 +1974,9 @@ düzelttirebilir
 düzeni
 düzenle
 düzenlediği
+düzenlemeli
 düzenlemesi
+düzenlemesiz
 düzenlenir
 düzenlenmiştir
 düzenler
@@ -2033,6 +2051,7 @@ eğitimlerine
 eğitimlerini
 eğitimli
 eğitmek
+eğitmenin
 ehliyet
 ek
 eki
@@ -2383,6 +2402,7 @@ file
 filtrele
 filtresi
 final
+finale
 finali
 finalinden
 finansal
@@ -2608,6 +2628,7 @@ giden
 gider
 giderilmesini
 giderin
+gideriz
 giderken
 giderlerde
 gidip
@@ -2674,6 +2695,8 @@ giyin
 giyme
 giymeliyim
 giysi
+giysisine
+giysiye
 gizle
 gizlenmeli
 gizlenmez
@@ -2862,6 +2885,7 @@ gözünde
 gps
 grekoromen
 grekoromende
+gruba
 grubu
 grubuna
 grubunda
@@ -2872,6 +2896,7 @@ gruplar
 gruplarda
 grupları
 gruplarını
+gruptan
 gruptayım
 gruptur
 gücü
@@ -3005,6 +3030,7 @@ halter
 ham
 hamle
 hamlelik
+hançer
 handikabı
 handikap
 hangi
@@ -3036,6 +3062,7 @@ hasta
 hastalık
 hat
 hata
+hatalar
 hataları
 hatalarla
 hatalı
@@ -3288,6 +3315,7 @@ ilan
 ilanından
 ilçe
 ilde
+ilden
 ile
 ileri
 ilerleme
@@ -3625,6 +3653,7 @@ kaçılmasını
 kaçıran
 kaçırdıkların
 kaçırırsa
+kaçırma
 kaçış
 kaçmak
 kaçmış
@@ -3700,6 +3729,7 @@ kalırsam
 kalırsın
 kalitesini
 kalk
+kalkan
 kalkar
 kalkınca
 kalkış
@@ -3709,6 +3739,7 @@ kalktığını
 kalma
 kalmış
 kalori
+kama
 kamçı
 kamera
 kameradan
@@ -3903,6 +3934,7 @@ katılır
 katılma
 katılmak
 katılman
+katılmayan
 katılmış
 katkılar
 katkısı
@@ -4026,6 +4058,7 @@ kendiniz
 kendisi
 kendisine
 kes
+kesici
 kesildiği
 kesilecek
 kesilen
@@ -4053,6 +4086,7 @@ kıdemi
 kılar
 kılıcın
 kılıç
+kılıçlı
 kılıçta
 kılıyor
 kırık
@@ -4077,6 +4111,7 @@ kıyafet
 kıyafeti
 kıyafetini
 kıyafetle
+kıyafette
 kıyaslanmaz
 kız
 kızak
@@ -4152,6 +4187,7 @@ kodla
 kodlu
 kodu
 kodunu
+kokart
 kol
 kolay
 kolayı
@@ -4169,6 +4205,7 @@ komisyon
 komite
 komitesine
 komiteye
+komple
 komşu
 komut
 komutları
@@ -4231,6 +4268,7 @@ korumak
 koruması
 korunması
 korunur
+korur
 koruyan
 koruyucu
 koruyucular
@@ -4354,6 +4392,7 @@ kulüplerim
 kulüplerin
 kulüplerle
 kulüpsüz
+kulüpte
 kulüpten
 kulvar
 kumar
@@ -4363,6 +4402,7 @@ kupalardaki
 kupalarından
 kupası
 kur
+kura
 kuradan
 kural
 kurala
@@ -4777,6 +4817,7 @@ nakdî
 nakit
 namlu
 nasıl
+naylon
 ne
 neden
 nedeni
@@ -5089,11 +5130,13 @@ oturumunuz
 oturuş
 oturuşta
 oynadıysan
+oynama
 oynamadıysan
 oynamak
 oynaması
 oynamış
 oynanabiliyordu
+oynanamaz
 oynanan
 oynanır
 oynar
@@ -5500,6 +5543,7 @@ pul
 pusulası
 püskürtmek
 radarla
+rağmen
 rahatsa
 rahatsız
 rahvan
@@ -5692,6 +5736,8 @@ saniyedir
 saniyeye
 sanma
 santim
+sapma
+sapmada
 sarı
 sarkma
 sarsılan
@@ -5911,6 +5957,7 @@ sınıflandırması
 sınıfları
 sınıflarında
 sınır
+sınırdaki
 sınırdaysa
 sınırı
 sınırıdır
@@ -5940,6 +5987,7 @@ sıralamaya
 sıralamayı
 sıralamayla
 sıralanır
+sıralarda
 sıranı
 sırası
 sırasına
@@ -6250,6 +6298,7 @@ suni
 sunucu
 sunucuya
 sunulur
+sunuma
 sunumudur
 sunumunda
 sureti
@@ -6263,6 +6312,7 @@ sürebilir
 sürece
 sürecini
 sürede
+süreden
 süredir
 süreler
 süreleri
@@ -6313,6 +6363,7 @@ süzebilir
 şampiyonasına
 şampiyonasında
 şampiyonasındaki
+şampiyonasıyla
 şampiyonaya
 şampiyonluk
 şanlıurfa
@@ -7013,6 +7064,7 @@ uzunluğunda
 üzerindedir
 üzerindeki
 üzerinden
+üzerindendir
 üzerine
 vaat
 vade
@@ -7694,6 +7746,7 @@ yorgun
 yorulana
 yoruluyor
 yorumlanır
+yorumu
 yozgat
 yön
 yönde
@@ -7730,6 +7783,8 @@ yöntemleri
 yönü
 yönünden
 yönüne
+yöre
+yörenin
 yukarıda
 yukarıdadır
 yukarıdaki
