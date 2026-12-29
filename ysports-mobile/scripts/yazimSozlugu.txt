@@ -208,6 +208,7 @@ alamayan
 alamazsa
 alamazsın
 alan
+alanda
 alandaki
 alandan
 alanı
@@ -485,6 +486,7 @@ atı
 atıcılık
 atılan
 atılır
+atılırsın
 atılma
 atılması
 atılmazsa
@@ -631,6 +633,7 @@ bakanlığı
 bakanlığı'na
 bakanlık
 bakar
+bakarak
 bakılır
 bakılıyor
 bakılmalı
@@ -890,6 +893,7 @@ bıçaklı
 bırak
 bırakabilirsin
 bırakın
+bırakır
 bırakış
 bırakıyor
 bırakma
@@ -1682,6 +1686,7 @@ devreye
 devri
 dış
 dışa
+dışarıda
 dışı
 dışına
 dışında
@@ -1692,6 +1697,7 @@ dışından
 dışındaysa
 dibine
 diğer
+diğerinde
 diğerinden
 diğerinin
 diğeriyle
@@ -2279,6 +2285,7 @@ eşleştirmemiz
 eşofmanın
 et
 etabının
+etap
 etaplar
 etaplarda
 etaplarında
@@ -2642,6 +2649,7 @@ gerektiğini
 gerektirir
 geri
 geride
+gerisinde
 geriye
 getir
 getirebilir
@@ -3069,6 +3077,7 @@ hâline
 hâlini
 hâliyle
 halk
+halkadan
 halledebileceğin
 hâller
 hâllerde
@@ -3241,6 +3250,7 @@ hizmetten
 hmk
 hokey
 hokeyi
+hokeyinin
 home
 hop
 hoş
@@ -3321,6 +3331,7 @@ içinden
 içindir
 içme
 idare
+idareci
 idarecin
 idarecine
 idari
@@ -3342,6 +3353,7 @@ ihlalidir
 ihlalinde
 ihlalini
 ihlaller
+ihlallerinde
 ihmal
 ihmalden
 ihtar
@@ -3641,6 +3653,7 @@ işvereni
 it
 itibar
 itibaren
+itilir
 itiraz
 itirazı
 itirazın
@@ -3711,6 +3724,7 @@ kaçırırsa
 kaçırma
 kaçış
 kaçmak
+kaçmaya
 kaçmış
 kadar
 kadardır
@@ -3783,6 +3797,7 @@ kalemleri
 kalıcı
 kalır
 kalırım
+kalırsa
 kalırsak
 kalırsam
 kalırsın
@@ -3916,6 +3931,8 @@ karıştırır
 karıştırma
 karine
 karma
+karmaları
+karmalarında
 karnesi
 kars
 kars'ta
@@ -3952,6 +3969,7 @@ kartındır
 kartını
 kartının
 kartıyla
+kartla
 kartlar
 kartları
 kartlarını
@@ -4012,6 +4030,7 @@ katsayıyla
 kaval
 kavga
 kavgada
+kavisi
 kavrama
 kay
 kayak
@@ -4117,6 +4136,7 @@ kemerini
 kemiğine
 kenarında
 kenarından
+kenarlarda
 kenarlı
 kendi
 kendileri
@@ -4144,6 +4164,7 @@ kesinlikle
 kesinti
 kesintiler
 kesintisiz
+keskin
 kesme
 kesmeden
 kesmez
@@ -4333,12 +4354,14 @@ koptu
 kopyala
 kopyalayıp
 kopyasını
+korneri
 kort
 kortta
 koruma
 korumak
 korumalı
 koruması
+korunmak
 korunması
 korunur
 korur
@@ -4348,6 +4371,7 @@ koruyucular
 koruyucuları
 koruyucunda
 koruyucunu
+koruyucusu
 koruyucusunda
 koş
 koşar
@@ -4604,6 +4628,7 @@ liglerde
 ligleri
 liglerin
 liglerinde
+liglerinin
 link
 linkini
 lisans
@@ -4711,6 +4736,7 @@ masanın
 masasına
 maske
 maskeni
+maskesi
 masraf
 masrafı
 materyali
@@ -4822,6 +4848,8 @@ mikroçipi
 mikrofonla
 mikrofonuyla
 miktarı
+milimetredir
+milimetrelik
 milli
 millî
 minder
@@ -5228,6 +5256,7 @@ oynanabiliyordu
 oynanamaz
 oynanan
 oynanır
+oynanmaz
 oynar
 oynarsın
 oynat
@@ -5251,6 +5280,7 @@ oyuncu
 oyuncular
 oyuncuların
 oyuncunun
+oyuncusuna
 oyuncusuysan
 oyuncuya
 oyuncuyla
@@ -5395,6 +5425,7 @@ oyununda
 öneririm
 önerisi
 önerisiyle
+öneriyor
 önermem
 önermiyorum
 öngörü
@@ -5525,10 +5556,12 @@ pdf
 pedal
 pedalı
 pedalın
+penaltı
 pentatlon
 performans
 performansı
 performansın
+performansına
 performanstır
 periyot
 perşembe
@@ -5857,11 +5890,13 @@ satmıyoruz
 satranç
 savaşı
 savunma
+savunmacı
 savunmada
 savunması
 savunulabilir
 savunulamaz
 savunur
+savunurken
 savuruş
 savuruşta
 savuruşu
@@ -6193,6 +6228,7 @@ sohbette
 sok
 sokmak
 sokulmaz
+sokulur
 sol
 sola
 sollama
@@ -6234,6 +6270,8 @@ sonundan
 sonunu
 sopa
 sopalarını
+sopamda
+sopanın
 sopayla
 sor
 sorabilirsin
@@ -6392,6 +6430,7 @@ statü
 statüsü
 statüsünde
 statüsüne
+statüye
 stil
 stili
 stopaj
@@ -6743,6 +6782,7 @@ taşıyıcı
 taşıyor
 taşıyordu
 taşmak
+tatil
 tayca
 taytla
 taze
@@ -6756,6 +6796,7 @@ tedbirleri
 tehdit
 tehlike
 tehlikedeysen
+tehlikeli
 tehlikesi
 tehlikeye
 tehlikeyi
@@ -6887,6 +6928,7 @@ toka
 tokat
 tonu
 top
+topa
 topal
 topallayan
 topla
@@ -7359,6 +7401,7 @@ vurma
 vurmadan
 vurmak
 vurucuyken
+vurulmaz
 vurulur
 vurur
 vururken
@@ -7846,6 +7889,7 @@ yılı
 yılın
 yılına
 yılından
+yılını
 yılının
 yılıyla
 yıllar
@@ -8008,6 +8052,7 @@ yüzmeye
 yüzü
 yüzük
 yüzünden
+yüzüyle
 zaman
 zamana
 zamanı
@@ -8040,6 +8085,7 @@ zorlanan
 zorlanana
 zorlanıyor
 zorlayamaz
+zorlayan
 zorluğu
 zorluk
 zorluyor

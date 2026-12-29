@@ -25,6 +25,33 @@ const ATLETIZM = [
     'Evet. 35 yaşını dolduran, vizeli lisansla master yarışlarına katılabilir. Engel ve alet ölçüleri genel kategoriden farklı olabilir. Her yarış master sporculara açık değildir; yarışmanın statüsüne bak.', GT, G2],
 ];
 export const DAL_EK = Object.freeze({
+  // Hokey — YSPORTS_EGITIM/FEDERASYONLAR/58_HOKEY.md
+  33: [
+    ['hk_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
+      'Lisans 6 yaşından alınabilir ve her sezon vize yaptırılır; 18 yaş altında veli izni gerekir. Salon ve açık alan için lisans ayrıdır; süper liglerde birinin lisansıyla diğerinde oynanmaz. Belgeleri il ya da ilçe spor müdürlüğüne sor.', 'turkhokey.gov.tr', '2026-12-29'],
+    ['hk_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
+      'Her dalda sezonda bir kez transfer olunur. Kulübün izin verirse ve o sezon onun adına resmî maça çıkmadıysan geçebilirsin. İzin yoksa iki sezon beklenir. İstisnaları il müdürlüğüne sor.', 'turkhokey.gov.tr', '2026-12-29'],
+    ['hk_buyukler', 'Büyükler liginde oynayabilir miyim?', /\b(buyukler\w* .*(oyna|cik)\w*|super lig\w*|ust yas\w*|a takim\w*)\b/,
+      'Açık alan süper liglerinin 2027 maçlarında, kadın ve erkeklerde, 2013 ve öncesi doğumlular oynayabilir. Aynı gün tek yaş grubunda oynanır. Salon süper ligi için yaş yılını kulübün federasyona sorsun; okunan belgede çelişki var.', 'turkhokey.gov.tr', '2026-12-29'],
+    ['hk_fark', 'Salon ile açık alan hokeyinin farkı ne?', /\b(salon\w*|acik alan\w*|cim\w*|fark\w*)\b/,
+      'Açık alanda sahada 11, salonda en çok 6 oyuncu olur. Salonda topa vurulmaz, top itilir; uzun kenarlarda tahta vardır. Maç ve kart süreleri de farklıdır.', 'turkhokey.gov.tr', '2026-12-29'],
+    ['hk_sure', 'Maç kaç dakika, kadro kaç kişi?', /\b(kac dakika\w*|mac\w* suresi|ne kadar sur\w*|kac kisi\w*|kac oyuncu\w*|kadro\w* kac\w*)\b/,
+      'Salonda dört kez 10, açık alanda dört kez 15 dakikadır. U16 1. Lig dört kez 10, U14 il karmaları iki kez 15 dakika oynar. Kadro en çok salon süper ligde 14, U16\'da 16, U14\'te 14, açık alan süper ligde 18 kişidir. Statüye bak.', 'turkhokey.gov.tr', '2026-12-29'],
+    ['hk_koruyucu', 'Tekmelik ve dişlik zorunlu mu?', /\b(tekmeli[kg]\w*|disli[kg]\w*|koruyucu\w*|maske\w*|ne giy\w*|kiyafet\w*|kaleci\w*|kask\w*)\b/,
+      'Okunan kurallar saha oyuncusuna genel olarak zorunlu yazmıyor ama öneriyor; tekmelik ve dişlik tak. U14 il karmalarında penaltı korneri savunurken yüz maskesi zorunludur. Kaleci en az kask, bacak ve ayak koruyucusu giyer.', 'turkhokey.gov.tr', '2026-12-29'],
+    ['hk_sopa', 'Sopamda hangi kurallar var?', /\b(sopa\w*|stick\w*)\b/,
+      'Sopanın sol yüzü düz olur, keskin yeri olmaz, 51 milimetrelik halkadan geçer ve kavisi en çok 25 milimetredir. Topa sopanın arka yüzüyle oynanmaz.', 'turkhokey.gov.tr', '2026-12-29'],
+    ['hk_kart', 'Yeşil, sarı ve kırmızı kart ne demek?', /\b(kart(lar|i)?|yesil|sari|kirmizi)\b/,
+      'Salonda yeşil kart 1, sarı kart 2 ya da 4 dakika dışarıda bırakır. Açık alanda yeşil 2, sarı en az 5 dakikadır. Bu sürede takım eksik oynar. Kırmızı kartla maçtan atılırsın, sonraki resmî maçta da oynayamazsın.', 'turkhokey.gov.tr', '2026-12-29'],
+    ['hk_tehlikeli', 'Tehlikeli oyun ve penaltı korneri nedir?', /\b(tehlikeli\w*|penalti\w*|korner\w*)\b/,
+      'Rakibi korunmak için kaçmaya zorlayan top tehlikeli sayılır ve cezalandırılır. Penaltı korneri bazı savunma ihlallerinde verilir; top arka çizgiden oyuna sokulur ve sınırlı sayıda savunmacı çizginin gerisinde bekler.', 'turkhokey.gov.tr', '2026-12-29'],
+    ['hk_gec', 'Takım geç kalırsa ne olur?', /\b(gec kal\w*|gecik\w*|hukmen\w*|yetisemez\w*)\b/,
+      'Açık alan süper liglerde en çok 30 dakika beklenir. Salon süper lig, U16 ve U14\'te saatinde hazır olmayan takımın maçı tatil edilir ve kararı komite verir.', 'turkhokey.gov.tr', '2026-12-29'],
+    ['hk_itiraz', 'Nasıl itiraz edilir?', ITIRAZ,
+      'İtirazı sporcu değil, antrenör ya da idareci yapar. Maç bitiminden sonraki 15 dakika içinde yazılı verilir. İtirazın varsa hemen antrenörüne söyle.', 'turkhokey.gov.tr', '2026-12-29'],
+    ['hk_takvim', '2027 maçları ne zaman?', TAKVIM,
+      'Açık alanda kadınlar süper ligi Mart ve Nisan\'da sürüyor; erkeklerde eleme maçları Nisan ve Mayıs\'ta, süper final Mayıs\'ta. U16 ve U14 ikinci etap tarihleri duyurulacak. Federasyonun duyurularını izle.', 'turkhokey.gov.tr', '2026-12-29'],
+  ],
   // Hentbol — YSPORTS_EGITIM/FEDERASYONLAR/56_HENTBOL.md
   32: [
     ['hb_lisans', 'Lisans ve vize için ne gerekir?', LISANS,
