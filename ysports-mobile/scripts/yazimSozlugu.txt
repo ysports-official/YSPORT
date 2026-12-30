@@ -8708,6 +8708,7 @@ kapak
 kapalı
 kapalıdır
 kapalıysa
+kapanacağını
 kapanan
 kapandı
 kapandığında
@@ -11420,6 +11421,7 @@ olacak
 olağandır
 olağanüstü
 olamadım
+olamayacak
 olamaz
 olamazsa
 olamazsak
@@ -12791,10 +12793,12 @@ reddedilen
 reddedilenler
 reddedilir
 reddedilirse
+reddedilmiş
 reddet
 reddetme
 reddetmek
 reddetmeliyim
+reddettiğin
 reddettin
 reddi
 refakat

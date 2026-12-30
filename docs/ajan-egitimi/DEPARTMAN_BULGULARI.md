@@ -12,3 +12,6 @@ Kural, oran ve son gün değiştirilmedi. "Karar gerekir" yazanlar yöneticinin 
 - Karar gerekir: Hesap açma kontrolü (`hukukKapisi.js`) yaşın sayı ve akla yatkın olduğuna, veli e-postasının biçimine ve "yetişkin" işaretinin yaşla uyuştuğuna bakmıyor. Yaş kurallarına dokunmamız istenmediği için değiştirilmedi; denetçi artık uyuşmayan hesabı sonradan gösteriyor.
 - Bilgi: KVKK m.14'e göre 30 günde cevap alamayan kişi, başvurudan sonra en geç 60 gün içinde Kurul'a gidebilir. Geciken başvuru bu yüzden "hata" sayılır.
 - Bilgi: 5651 sayılı Kanun m.9'u Anayasa Mahkemesi iptal etti (11.10.2023, K. 2023/172). Uygulama bu maddeye dayanmıyor.
+
+## İl temsilcisi
+- Karar gerekir: `firestore.rules` içindeki `kocOzet.denetim` listesine `ONAYSIZ_OLCUM`, `PUAN_GECERSIZ`, `HIZLI_RET`, `AYNI_SPORCU` eklenirse yönetici de bu sayıları görür. Kural yayınlandıktan sonra bu dört kod `temsilciDenetimi.js` içinde `KENDI_KURALLARI` listesinden `KURALLAR` listesine taşınmalı; sırası önemlidir, önce kural.
