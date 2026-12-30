@@ -15,9 +15,17 @@ const cocuk = (v) => v.kucuk !== false;               // yaşı bilinmeyen çocu
 const bos = (m) => !String(m ?? '').trim();
 const sade = (m) => String(m ?? '').toLocaleLowerCase('tr').replace(/[ışçğüö]/g, (c) => ({ ı: 'i', ş: 's', ç: 'c', ğ: 'g', ü: 'u', ö: 'o' })[c]);
 /** Gençlerin korunması: adı ya da işi bunlardan olan sponsor avukata sorulmadan sporcuyla eşleşmez. */
-export const sakincaliSponsor = (ad) => /\b(\w*bahis\w*|iddaa|kumar\w*|\w*casino\w*|\w*kasino\w*|poker|x?bet|\d+bet|slot|alkol\w*|bira|raki|sarap|votka|viski|sigara|tutun|puro|vape|nargile)\b/.test(sade(ad).replace(/[^a-z0-9]+/g, ' '));
-/** 11 haneli T.C. kimlik numarası (0 ile başlamaz) ya da IBAN */
-export const kimlikVar = (m) => /(^|\D)[1-9]\d{10}(\D|$)/.test(String(m ?? '')) || /\bTR\d{2}[\d ]{20,}/i.test(String(m ?? ''));
+const SAKINCALI_SOZ = [
+  /\b(\w*bahis\w*|bahse\w*|\w*superbet\w*|iddaa|kumar\w*|\w*casino\w*|\w*kasino\w*|poker(ci)?|x?bet|\d+x?bet\w*|bets?\d+\w*|betting|gambling|slot(s|ter)?|rulet|blackjack|ganyan\w*|at yarisi|sans (oyun|topu)\w*|piyango\w*|loto|spor toto)\b/,
+  /\b(alkol\w*|bira|biraci\w*|birahane\w*|beer|brewery|pilsen|pilsner|raki|sarap|sarap(ci|cilik|evi|cisi)|wine|winery|v[ow][dt]ka(ci\w*)?|viski|whiske?y|likor\w*|konyak|tekila|tequila|sampanya|cin tonik|meyhane\w*|tekel)\b/,
+  /\b(sigara|sigaraci\w*|tutun\w*|puro|vape\w*|nargile\w*|nikotin|tobacco|cigar\w*|elikit|e likit|cannabis|esrar)\b/,
+];
+/** "…bet" ile biten bahis siteleri; sohbet, rekabet gibi sözler hariç. */
+const BET = /\b(?!\w*(sohbet|muhabbet|rekabet|isabet|serbet|nobet|gurbet|akibet|musibet|rutubet|heybet|hitabet|alfabet|alphabet|elizabet|diyabet|karabet|garabet|kitabet|tibet|nisbet|ebet|izabet)\b)\w{3,}bet\b/;
+export const sakincaliSponsor = (ad) => { const m = sade(ad).replace(/[^a-z0-9]+/g, ' '); return SAKINCALI_SOZ.some((r) => r.test(m)) || BET.test(m); };
+/** 11 haneli T.C. kimlik numarası (0 ile başlamaz), IBAN ya da 16 haneli kart numarası */
+export const kimlikVar = (m) => /(^|\D)[1-9]\d{10}(\D|$)/.test(String(m ?? '')) || /\bTR[ -]?\d{2}[\d -]{20,}/i.test(String(m ?? ''))
+  || /(^|\D)\d{4}([ -]?\d{4}){3}(?!\d)/.test(String(m ?? '')) || /\b(T\.? ?C|kimlik)\D{0,12}[1-9](\d ?){9}\d(?!\d)/i.test(String(m ?? ''));
 
 /** kod: [sonuç, dayanak, mesaj, sorunVarMi(v), avukat sorusu] */
 export const KURALLAR = Object.freeze({
@@ -30,11 +38,11 @@ export const KURALLAR = Object.freeze({
   VELI_OLCUM: ['eksik', 'kv5', 'Velin yapay zekâ ölçümüne izin vermemiş.', (v) => cocuk(v) && v.veliIzin?.aiAnaliz !== true],
   RIZA_OLCUM: ['eksik', 'kv5', 'Ölçüm için yapay zekâ izni gerekir. Ayarlar\'daki veri izinlerinden verebilirsin.', (v) => v.rizaOlcum !== true],
   AYDINLATMA: ['eksik', 'kv10', 'Önce KVKK aydınlatma metnini okuyup onaylaman gerekir.', (v) => v.aydinlatma !== true],
-  KIMLIK: ['eksik', 'tc136', 'Metinde T.C. kimlik ya da IBAN numarası var. Çıkarıp yeniden dene.', (v) => kimlikVar(v.metin)],
+  KIMLIK: ['eksik', 'tc136', 'Metinde T.C. kimlik, IBAN ya da kart numarası var. Çıkarıp yeniden dene.', (v) => kimlikVar(v.metin)],
   KURUM_ONAY: ['eksik', 'sp47', 'Hesabın yönetici tarafından onaylanmadan kurum adına işlem yapılamaz.', (v) => v.kurumOnayli !== true],
   KISI_HABER: ['eksik', 'kv10', 'Sporcunun, 18 yaşından küçükse velisinin haberi ve izni olmadan adı eklenemez.', (v) => v.haberVar !== true],
-  SPONSOR_AD: ['eksik', 'tb1', 'Sponsorun adını yaz.', (v) => bos(v.sponsor)],
-  BEDEL: ['eksik', 'tb1', 'Teklifin tutarını yaz.', (v) => !/[1-9]/.test(String(v.tutar ?? ''))],
+  SPONSOR_AD: ['eksik', 'tb1', 'Sponsorun adını yaz.', (v) => !/[\p{L}\d]/u.test(String(v.sponsor ?? ''))],
+  BEDEL: ['eksik', 'tb1', 'Teklifin tutarını yaz.', (v) => !/[1-9]/.test(String(v.tutar ?? '')) || /^\s*[-−]/.test(String(v.tutar))],
   SAKINCALI: ['avukat', 'ay58', 'Bahis, alkol ya da tütünle ilgili sponsor avukata sorulmadan sporcuyla eşleştirilemez.', (v) => sakincaliSponsor(v.sponsor), 'a10'],
   COCUK_SPONSOR: ['avukat', 'tm345', '18 yaşından küçük sporcunun sponsorluğu avukata sorulmadan ilerlemez.', cocuk, 'a11'],
   IMZA: ['eksik', 'tb21', 'Önce sporcu sözleşmesini oku ve imzala.', (v) => v.imzali !== true],

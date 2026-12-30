@@ -7,3 +7,8 @@ Kural, oran ve son gün değiştirilmedi. "Karar gerekir" yazanlar yöneticinin 
 - Karar gerekir: Yanlış verilen kurum onayını, aday kararını ve ölçüm doğrulamasını geri alan düğme yok.
 - Karar gerekir: Federasyon panelinde yanlış girilen lisansı düzelten ya da silen düğme yok.
 - Karar gerekir: Doğum tarihi, giriş e-postası ve hesap türü uygulamadan değiştirilemiyor; hepsi destek sorusuna düşüyor.
+
+## Hukuk
+- Karar gerekir: Hesap açma kontrolü (`hukukKapisi.js`) yaşın sayı ve akla yatkın olduğuna, veli e-postasının biçimine ve "yetişkin" işaretinin yaşla uyuştuğuna bakmıyor. Yaş kurallarına dokunmamız istenmediği için değiştirilmedi; denetçi artık uyuşmayan hesabı sonradan gösteriyor.
+- Bilgi: KVKK m.14'e göre 30 günde cevap alamayan kişi, başvurudan sonra en geç 60 gün içinde Kurul'a gidebilir. Geciken başvuru bu yüzden "hata" sayılır.
+- Bilgi: 5651 sayılı Kanun m.9'u Anayasa Mahkemesi iptal etti (11.10.2023, K. 2023/172). Uygulama bu maddeye dayanmıyor.

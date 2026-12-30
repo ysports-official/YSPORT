@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { KURALLAR, basvurular, cevabi, hukukDenetle, isGunuEkle, kayitOlustur, kisiselVeriVar, kvkkKonusu, metinleriOku, soruDosyasi } from './hukukAjani.js';
 import { VAKALAR } from './hukukVakalari.js';
+import { KISISEL, KVKK } from './hukukSinavi.mjs';
 import { SORULAR } from '../data/hukukSorulari.js';
 import { BELGELER, SOZLESMELER } from '../data/legalTexts.js';
 import { PAY_ORANLARI } from './ajanKurallari.js';
@@ -17,6 +18,8 @@ test('her kuralın en az bir vakası var', () => {
   const v = new Set(VAKALAR.flatMap((x) => x.beklenen));
   assert.deepEqual(Object.keys(KURALLAR).filter((k) => !v.has(k)), []);
 });
+for (const [y, b] of KVKK) test(`destek yazısı: ${y}`, () => assert.equal(kvkkKonusu(y), b));
+for (const [y, b] of KISISEL) test(`kişisel veri: ${y}`, () => assert.equal(kisiselVeriVar(y), b));
 test('soru kimlikleri benzersiz', () => assert.equal(new Set(SORULAR.map((s) => s.id)).size, SORULAR.length));
 
 const T = (satirlar) => ({ x: { baslik: 'X', surum: '1', metin: satirlar.join('\n') } });

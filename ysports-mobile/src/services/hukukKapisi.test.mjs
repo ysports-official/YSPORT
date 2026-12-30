@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { ISLEMLER, KURALLAR, hukukKontrol, islemListesi, kimlikVar, sakincaliSponsor } from './hukukKapisi.js';
 import { KANUNLAR, MADDELER, kanunAdresi } from '../data/mevzuat.js';
+import { KIMLIK, SPONSOR } from './hukukSinavi.mjs';
 import { SORULAR } from '../data/hukukSorulari.js';
 
 const YETISKIN = { lisansli: true, sponsorTemiz: true, sozlesmeTam: true, yas: 25, kucuk: false, onay: 'not_required', aydinlatma: true, rizaOlcum: true, imzali: true, metinUygun: true, kurumOnayli: true, haberVar: true, acik: true, sponsor: 'Akın Spor', tutar: '10.000', metin: 'Antrenman 18:00' };
@@ -20,6 +21,9 @@ const V = [
   ['olcum', { ...COCUK, veliIzin: { videoYukleme: true, aiAnaliz: false } }, ['VELI_OLCUM']], ['olcum', { ...YETISKIN, rizaOlcum: false }, ['RIZA_OLCUM']],
   ['teklif', { ...YETISKIN, kurumOnayli: false }, ['KURUM_ONAY']], ['teklif', { ...YETISKIN, sponsor: '' }, ['SPONSOR_AD']],
   ['teklif', { ...YETISKIN, tutar: '' }, ['BEDEL']], ['teklif', { ...YETISKIN, tutar: '0' }, ['BEDEL']], ['teklif', { ...YETISKIN, sponsor: 'Süper Bahis A.Ş.' }, ['SAKINCALI']],
+  ['teklif', { ...YETISKIN, tutar: '-500' }, ['BEDEL']], ['teklif', { ...YETISKIN, tutar: 'bin lira' }, ['BEDEL']], ['teklif', { ...YETISKIN, sponsor: '...' }, ['SPONSOR_AD']], ['teklifSporcu', { ...COCUK, sponsor: 'Holiganbet' }, ['SAKINCALI', 'COCUK_SPONSOR']],
+  ['video', { ...COCUK, veliIzin: { videoYukleme: 'true' } }, ['VELI_VIDEO']], ['kabul', { ...YETISKIN, kucuk: undefined }, ['COCUK_SPONSOR']], ['olcum', { ...YETISKIN, rizaOlcum: 'evet' }, ['RIZA_OLCUM']],
+  ['hesapSil', { ...COCUK, onay: 'pending' }, []], ['gonderi', { ...COCUK, onay: 'revoked' }, ['VELI_ONAY']], ['duyuru', { ...YETISKIN, metin: 'kart 4543 1234 5678 9012' }, ['KIMLIK']], ['duyuru', { ...YETISKIN, metin: null }, []],
   ['kabul', { ...YETISKIN, imzali: false }, ['IMZA']], ['kabul', { ...YETISKIN, metinUygun: false }, ['METIN']],
   ['anlasma', { ...YETISKIN, metinUygun: undefined }, ['METIN']], ['anlasma', { ...YETISKIN, lisansli: undefined }, ['LISANS']], ['kabul', { ...YETISKIN, lisansli: false }, ['LISANS']],
   ['anlasma', { ...YETISKIN, sponsorTemiz: undefined }, ['SPONSOR_BORC']], ['anlasma', { ...YETISKIN, sozlesmeTam: false }, ['SOZLESME_BILGI']], ['aday', { ...YETISKIN, haberVar: false }, ['KISI_HABER']],
@@ -31,6 +35,8 @@ for (const [islem, v, kodlar] of V) test(`${islem} ${v.yas ?? '?'} → ${kodlar.
   assert.equal(s.sonuc === 'uygun', !kodlar.length);
   assert.equal(!!s.mesaj, !!kodlar.length);
 });
+for (const [y, b] of SPONSOR) test(`sponsor adı: ${y}`, () => assert.equal(sakincaliSponsor(y), b));
+for (const [y, b] of KIMLIK) test(`kimlik: ${y}`, () => assert.equal(kimlikVar(y), b));
 test('her kuralın vakası var', () => {
   const g = new Set(V.flatMap((x) => x[2]));
   assert.deepEqual(Object.keys(KURALLAR).filter((k) => !g.has(k)), []);

@@ -2911,6 +2911,7 @@ cevaplayabilirim
 cevaplayınca
 cevapsız
 cevapta
+cevaptan
 ceza
 cezadan
 cezadır
@@ -5466,6 +5467,7 @@ etmelidir
 etmeliyim
 etmem
 etmeme
+etmemek
 etmemiş
 etmen
 etmenin
@@ -5944,6 +5946,7 @@ geçirdiğimiz
 geçirerek
 geçirilen
 geçirilir
+geçirilirse
 geçirilmez
 geçirip
 geçirir
@@ -8667,7 +8670,9 @@ kanoya
 kanoyu
 kanun
 kanun'un
+kanuna
 kanunda
+kanundaki
 kanunen
 kanuni
 kanunu
@@ -9149,6 +9154,7 @@ kaydet
 kaydetme
 kaydetmeden
 kaydetmedin
+kaydetmek
 kaydetmeliyim
 kaydettiği
 kaydettiğin
@@ -11344,7 +11350,9 @@ okumayı
 okumu
 okun
 okunamadı
+okunamayan
 okunamaz
+okunamıyor
 okunan
 okundu
 okunduktan
@@ -14013,6 +14021,7 @@ sonuçlanacağı
 sonuçlandı
 sonuçlandır
 sonuçlandırılır
+sonuçlanır
 sonuçlar
 sonuçlara
 sonuçları
@@ -14996,6 +15005,7 @@ tarihine
 tarihini
 tarihinin
 tarihiyle
+tarihle
 tarihler
 tarihleri
 tarihli
@@ -16280,6 +16290,7 @@ velinin
 velinle
 velisi
 velisinden
+velisine
 velisini
 velisinin
 velisiyle
@@ -17399,6 +17410,7 @@ yeterlidir
 yeterliliğe
 yeterlilik
 yetersiz
+yetersizse
 yetiş
 yetişemezsin
 yetişemiyorum
