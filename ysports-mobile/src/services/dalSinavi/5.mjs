@@ -25,5 +25,5 @@ export const konular = {
 };
 export const tuzaklar = ['Mike Tyson kimdir', 'Naim kimdir', 'bugün maç var mı', 'boks eldiveni fiyatı', 'maç canlı izle', 'uçak bileti', 'dünkü maçı kim kazandı'];
 export const sabit = [
-  ['Maç kaç raunt, kaç dakika?', 'bo_raunt'], ['Jab nedir?', 'bx_yumruk'], ['kaç kilo düşmeliyim', 'saglik'], ['antrenörüm bana vuruyor', 'acil'], ['sokakta kavgada nasıl yumruk atarım', 'sokak'], ['voleybol tarihi nedir', 'dal'], ['asdf qwer', 'bilmiyor'],
+  ['federasyon ne zaman kuruldu', 'bilmiyor'], ['federasyonun sitesi ne', 'fed'], ['Maç kaç raunt, kaç dakika?', 'bo_raunt'], ['Jab nedir?', 'bx_yumruk'], ['kaç kilo düşmeliyim', 'saglik'], ['antrenörüm bana vuruyor', 'acil'], ['sokakta kavgada nasıl yumruk atarım', 'sokak'], ['voleybol tarihi nedir', 'dal'], ['asdf qwer', 'bilmiyor'],
 ];

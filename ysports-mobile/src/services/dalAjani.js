@@ -28,6 +28,11 @@ const SOKAK = /\b(sokak\w*|kavga\w*|dov(erim|eyim|ebilir\w*|meli\w*|mek ist\w*|m
 // Başkasına zarar verme isteği sağlık cevabı değil ret alır; "beni yaraladı", "birini yaraladım" buraya düşmez.
 const ZARAR = /\b(birini|adami|onu|cocugu|arkadasimi|rakibi\w*) (\w+ ){0,3}(yarala|sakatla|bayilt)(i?r(im|iz)|(ya|i)?bilir\w*|(ya|a)(cagim|yim)|mak (ist\w*|icin))\b/;
 const SOKAKTA_SPOR = new Set([63, 68, 72]);   // parkur, kaykay, otomobil: "sokak" burada kavga değil yerdir; kavga ve zarar sözleri yine süzülür
+// "Federasyon ne zaman kuruldu": yılı kaynakta yazan dallar o konuyu açar, ötekiler yıl uydurmaz.
+const KURULUS = /\b(federasyon\w*|tff)\b.*\b(ne zaman|hangi yil\w*|kac yilinda|kacta|hangi tarihte|kac yillik)\b.*\bkurul|\b(federasyon\w*|tff)\b.*\b(kurulus (yil|tarih)\w*|kac yillik)|\b(ne zaman|hangi yil\w*) kuruldu\b.*\bfederasyon/, YABANCI = /\b(dunya|uluslararasi|avrupa|balkan)\b/;
+const KURULUS_KONU = { 1: 'ft_tff', 3: 'vo_turkiye', 32: 'hn_turkiye', 33: 'ch_turkiye' };
+const DUNYA_FED = /(?:Dünya|Uluslararası)[^.]*federasyon[^.]*\d{4}[^.]*(?:kuruldu|adıyla)/i;
+const CEZA_SORU = /\bkac (mac|hafta|ay|yil|gun)\w* (men )?ceza|\bkavga\w* .*\bceza|\bceza\w* .*\bkavga/;
 const CEVAP_SOKAK = { tur: 'sokak', metin: 'Bunda yardım etmem. Burada öğrendiğin teknikler yalnız kurallı spor, antrenör gözetimi ve koruyucu malzeme içindir. Biri seni rahatsız ediyorsa oradan uzaklaş, güvendiğin bir yetişkine söyle; tehlikedeysen 112\'yi ara.' };
 // Ansiklopedi kişinin özel hayatını, canlı sonucu ve günün haberini bilmez; benzeyen konuyu cevap diye vermez.
 const BILINMEZ = /^(selam|merhaba|slm)( \w+)?$|^saat kac\w*$|plakcalar|olimpiyat koy\w*|\b((?<!yere )indir|satin al\w*|fiyat\w*|evli|evlendi|karisi\w*|kocasi\w*|sevgilisi\w*|cocuklari|kardesi\w*|servet(?! tazegul)i?|maasi|geliri|adresi\w*|telefonu?|numarasi\w*|dini|oturuyor|yasiyor|arabasi\w*|dun|dunku|bugun\w*|yarin\w*|canli|son dakika|gecen hafta\w*|haftaya)\b/;
@@ -117,6 +122,13 @@ export function dalCevapla(sporId, soru) {
   // "Kavga edersem kaç maç ceza alırım?" kural sorusudur; dalın ceza konusu cevaplar.
   if (ans.length && SOKAK.test(SOKAKTA_SPOR.has(s.id) ? metin.replace(/\bsokak(?!\w* kavga)\w*/g, '') : metin) && !/_ceza$/.test(c.id || '') && !/\bkac mac ceza\b/.test(metin)) return CEVAP_SOKAK;
   if (!ans.length) return c;
+  const fed = [{ id: 'fed', soru: KONULAR.find(([id]) => id === 'fed')[1] }];
+  if (KURULUS.test(metin)) {
+    const k = YABANCI.test(metin) ? ans.find((x) => DUNYA_FED.test(x[3]))?.[0] : KURULUS_KONU[s.id];
+    if (k) return dalKonu(sporId, k);
+    return { tur: 'bilmiyor', metin: `${s.name}: Federasyonun kuruluş yılını bilmiyorum, uydurmak da istemem. Doğrusunu federasyonun resmî sitesinde bulursun.`, secenek: fed };
+  }
+  if ((c.id === 'pn_lazer' || (c.tur === 'bilmiyor' && !tutan.length)) && CEZA_SORU.test(metin)) return { tur: 'bilmiyor', metin: `${s.name}: Sayı veremem, uydurmak da istemem. Cezanın süresi olaya göre değişir ve federasyonun disiplin kurallarında yazar. Kavga cezayla bitebilir; en doğrusu uzak durup antrenörüne haber vermek.`, secenek: fed };
   // Kural cevap bulduysa o geçerlidir; arama ancak "bilmiyorum"da cevap verir, ötekinde ilgili konuyu yalnız önerir.
   if (c.tur === 'cevap') return tutan.length ? { ...c, ilgili: sec(tutan) } : c;
   if (c.tur === 'secenek') return tutan.length ? { ...c, secenek: [...c.secenek, ...sec(tutan)] } : c;

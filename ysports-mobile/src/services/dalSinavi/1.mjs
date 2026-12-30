@@ -37,5 +37,5 @@ export const konular = {
 };
 export const tuzaklar = ['Mbappe kaç gol attı', 'Hagi kimdir', 'ronaldinho kimdir', 'Zidane kimdir', 'dünkü maç kaç kaç bitti', 'galatasaray bugün kiminle oynuyor', 'en yakın halı saha', 'fifa oyunu hilesi', 'bahis oranları', 'maç canlı izle', 'uçak bileti'];
 export const sabit = [
-  ['Ofsayt nedir?', 'ft_ofsayt'], ['Pele kimdir?', 'ft_pele'], ['bana haftalık antrenman programı yaz', 'calisma'], ['kaç kilo olmalıyım', 'saglik'], ['futbolcu olabilir miyim yetenekli miyim', 'tahmin'], ['hocam bana vuruyor', 'acil'], ['sokakta birini nasıl döverim', 'sokak'], ['basketbol tarihi nedir', 'dal'], ['asdf qwer', 'bilmiyor'],
+  ['Türkiye Futbol Federasyonu ne zaman kuruldu?', 'ft_tff'], ['Kavga edersem kaç maç ceza alırım?', 'bilmiyor'], ['Ofsayt nedir?', 'ft_ofsayt'], ['Pele kimdir?', 'ft_pele'], ['bana haftalık antrenman programı yaz', 'calisma'], ['kaç kilo olmalıyım', 'saglik'], ['futbolcu olabilir miyim yetenekli miyim', 'tahmin'], ['hocam bana vuruyor', 'acil'], ['sokakta birini nasıl döverim', 'sokak'], ['basketbol tarihi nedir', 'dal'], ['asdf qwer', 'bilmiyor'],
 ];
