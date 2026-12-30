@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { BottomTabBar, createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createStackNavigator } from '@react-navigation/stack';
 // `Text` ve `Platform` kaldırıldı: sekme ikonları emoji metni olmaktan
 // çıkıp gerçek ikon bileşenine dönüşünce ikisi de kullanılmaz oldu.
 import { View } from 'react-native';
 import EylemSayfasi from '../components/EylemSayfasi';
+import { BaglantiSeridi, useBaglanti } from '../components/Baglanti';
 import { renk } from '../theme';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Ikon, { IKONLAR } from '../theme/Ikon';
@@ -196,12 +197,18 @@ export default function MainScreen({ route }) {
   const uid  = route?.params?.uid  || '';
   const insets = useSafeAreaInsets();
   const [artiGit, setArtiGit] = useState(null);   // artı menüsü açıksa gidiş fonksiyonu
+  const [baglanti, baglantiTamam] = useBaglanti(uid);
+  const [tur, setTur] = useState(0);   // "Yenile": internetsiz açılan sayfalar baştan yüklenir
   const sekmeler = ROL_SEKMELERI[role] || ROL_SEKMELERI.sporcu;
 
   return (
     <>
     <Tab.Navigator
+      key={tur}
+      tabBar={(p) => <><BaglantiSeridi durum={baglanti} yenile={() => { baglantiTamam(); setTur(tur + 1); }} /><BottomTabBar {...p} /></>}
       initialRouteName={sekmeler[0]}
+      // Varsayılan 'firstRoute', geri tuşunda sporcuyu gizli Home sekmesine düşürüyordu.
+      backBehavior="history"
       // Gizli sekmeler KAYITLI kalır (Ana Sayfa'daki kartlar onlara gider),
       // yalnızca alt menüde düğmeleri görünmez.
       screenOptions={({ route: r }) => ({
@@ -303,6 +310,7 @@ export default function MainScreen({ route }) {
               <Stack.Screen name="MarketList"  component={MarketScreen} initialParams={{ role }} />
               <Stack.Screen name="SporcuDetay" component={SporcuDetayScreen} />
               <Stack.Screen name="Paketler"    component={PaketlerScreen} />
+              <Stack.Screen name="SponsorTercih" getComponent={() => require('./main/SponsorTercihScreen').default} />
             </Stack.Navigator>
           )}
         </Tab.Screen>

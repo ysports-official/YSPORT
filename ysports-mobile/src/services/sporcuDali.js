@@ -9,3 +9,10 @@ export async function sporcununDali(uid) {
   const bul = (x) => x && SPORTS_CATALOG.find((s) => sadelestir(s.name) === sadelestir(x).trim())?.name;
   return bul(b) || bul(a) || null;
 }
+
+/** "Ölçüm gir": dalı belli sporcu doğrudan kendi formuna gider, belli değilse dal listesine. */
+export async function olcumeGit(navigation, uid) {
+  const ad = await sporcununDali(uid);
+  if (ad) navigation.navigate('PerformansGiris', { uid, sporId: SPORTS_CATALOG.find((s) => s.name === ad).id });
+  else navigation.navigate('Sports');
+}

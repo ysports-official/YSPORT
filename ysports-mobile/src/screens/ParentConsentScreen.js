@@ -259,7 +259,7 @@ export default function ParentConsentScreen({ navigation }) {
 }
 
 const DURUM = {
-  gecerli: 'Onayınızı bekliyor', zaten_onayli: 'Onaylandı', geri_alindi: 'Onay geri alındı',
+  gecerli: 'Onayınızı bekliyor', zaten_onayli: 'Onaylandı', geri_alindi: 'Onay geri alındı. Yeniden onaylamak isterseniz çocuğunuz bekleme ekranından yeni istek göndersin.',
   suresi_doldu: 'İsteğin süresi doldu. Çocuğunuz bekleme ekranından yenileyebilir.',
 };
 

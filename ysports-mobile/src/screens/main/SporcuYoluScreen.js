@@ -49,7 +49,7 @@ export default function SporcuYoluScreen({ navigation, route }) {
     <SafeAreaView style={st.kap} edges={['top']}>
       <PanelBaslik baslik={kurum ? (v ? adi(v.sporcu) : 'Sporcunun yolu') : 'Yolum'} navigation={navigation} />
       <KlavyeKaydir contentContainerStyle={st.ic}>
-        {hata && <TouchableOpacity onPress={yukle}><Text style={st.uyari}>Bilgiler okunamadı. İnternetini kontrol et, yeniden denemek için dokun.</Text></TouchableOpacity>}
+        {hata && <TouchableOpacity hitSlop={{ top: 12, bottom: 12 }} onPress={yukle}><Text style={st.uyari}>Bilgiler okunamadı. İnternetini kontrol et, yeniden denemek için dokun.</Text></TouchableOpacity>}
         {!v && !hata && <ActivityIndicator color={renk.vurgu} />}
         {v && <>
           <View style={[st.kart, { borderColor: renk.vurgu }]}>

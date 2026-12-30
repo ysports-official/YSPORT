@@ -141,7 +141,7 @@ export default function OnayKapisiScreen({ uid, rol, onTamamlandi }) {
           </Text>
           {/* Rıza metni artık zorunlu belge listesinde değil; okunabilir kalması
               için buradan açılıyor. Neye rıza verdiğini görmeden onay veremez. */}
-          <TouchableOpacity
+          <TouchableOpacity hitSlop={{ top: 12, bottom: 12 }}
             onPress={() => setAcik({ baslik: 'Açık Rıza Beyanı', ...BELGELER.acik_riza })}
           >
             <Text style={s.rizaOku}>Açık Rıza Beyanı'nın tam metnini oku ›</Text>
@@ -190,7 +190,7 @@ export default function OnayKapisiScreen({ uid, rol, onTamamlandi }) {
       <Modal visible={!!acik} animationType="slide" onRequestClose={() => setAcik(null)}>
         <SafeAreaView style={s.safe}>
           <View style={s.modalUst}>
-            <TouchableOpacity onPress={() => setAcik(null)} style={{ width: 40 }} accessibilityLabel="Geri">
+            <TouchableOpacity hitSlop={{ top: 12, bottom: 12 }} onPress={() => setAcik(null)} style={{ width: 40 }} accessibilityLabel="Geri">
               <Ikon ad="geriDon" boyut={28} renkli={renk.metin} />
             </TouchableOpacity>
             <Text style={s.modalBaslik} numberOfLines={1}>{acik?.baslik}</Text>

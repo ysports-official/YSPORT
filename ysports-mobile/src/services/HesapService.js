@@ -142,6 +142,9 @@ export async function hesabiSil(rol = 'sporcu', ilerleme = () => {}) {
     await deleteDoc(doc(db, 'kocOzet', uid));
     for (const d of (await getDocs(query(collection(db, 'ajanGeri'), where('uid', '==', uid)))).docs) await deleteDoc(d.ref);
   } catch (e) { console.warn('ajan kayıtları silinemedi:', e.message); }
+  try {
+    for (const d of (await getDocs(query(collection(db, 'destekSorulari'), where('uid', '==', uid)))).docs) await deleteDoc(d.ref);
+  } catch (e) { console.warn('destek soruları silinemedi:', e.message); }
   await deleteDoc(doc(db, 'users', uid));
 
   // ─ 4. Kimlik — EN SON ─

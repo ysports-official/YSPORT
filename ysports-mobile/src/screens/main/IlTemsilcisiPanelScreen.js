@@ -1,5 +1,6 @@
 import { auth } from '../../services/FirebaseConfig';
 import { renk } from '../../theme';
+import Yuklenemedi from '../../components/Baglanti';
 import { MaterialCommunityIcons as I } from '@expo/vector-icons';
 import React, { useEffect, useState, useCallback, useRef } from 'react';
 import {
@@ -50,6 +51,7 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
   const [duyuruText, setDuyuruText] = useState('');
   const [ilceInput, setIlceInput]   = useState('');
   const [loading, setLoading]       = useState(true);
+  const [yuklenemedi, setYuklenemedi] = useState(false);
   const [gorevler, setGorevler]     = useState([]);   // yöneticinin onayladığı ajan görevleri
   const [saving, setSaving]         = useState(false);
   const [saved, setSaved]           = useState(false);
@@ -86,7 +88,7 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
           fetchDuyurular(il),
           fetchSporcularim(il),
         ]);
-      } catch (e) { console.warn('IlTemsilcisi init:', e); }
+      } catch (e) { console.warn('IlTemsilcisi init:', e); setYuklenemedi(true); }
       finally { setLoading(false); }
     })();
   }, []);
@@ -187,7 +189,8 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
   };
 
   const handleDuyuru = async () => {
-    if (!duyuruText.trim() || duyuruMesgul.current) return;
+    if (duyuruMesgul.current) return;
+    if (!duyuruText.trim()) { Alert.alert('Duyuru boş', 'Önce duyurunu yaz.'); return; }
     duyuruMesgul.current = true;   // çift dokunuş aynı duyuruyu iki kez yayınlardı
     try {
       hukukBak('duyuru', { kurumOnayli: temsilci.onayli, metin: duyuruText });
@@ -202,7 +205,7 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
   };
 
   const handleIlceEkle = async () => {
-    if (!ilceInput.trim()) return;
+    if (!ilceInput.trim()) { Alert.alert('İlçe boş', 'Önce ilçenin adını yaz.'); return; }
     try {
       // Panel `ilce` dizisini okur; alt koleksiyona yazılan ilçe yeniden açınca kayboluyordu.
       const ilce = [...new Set([...(temsilci.ilce || []), ilceInput.trim()])];
@@ -231,6 +234,7 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
     finally { setSaving(false); }
   };
 
+  if (yuklenemedi) return <Yuklenemedi baslik="İl Temsilcisi Paneli" navigation={navigation} route={route} />;
   if (loading) {
     return (
       <SafeAreaView style={s.root}>
@@ -354,7 +358,7 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
                 </TouchableOpacity>
                 <Text style={s.muted}>{a.sporDali || '—'} · SGD {typeof a.sgdScore === 'number' ? a.sgdScore : '—'} · {bantMetni(deger)}</Text>
                 <View style={[s.row, { marginTop: 8, flexWrap: 'wrap' }]}>
-                  <TouchableOpacity style={s.approveBtn} disabled={islem === a.id} onPress={() => handleDogrula(a)}>
+                  <TouchableOpacity hitSlop={{ top: 12, bottom: 12 }} style={s.approveBtn} disabled={islem === a.id} onPress={() => handleDogrula(a)}>
                     <Text style={s.approveTxt}>{islem === a.id ? '...' : 'Ölçümleri doğrula'}</Text>
                   </TouchableOpacity>
                   <TouchableOpacity style={[s.smallBtn, { marginLeft: 6 }]}
@@ -402,10 +406,10 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
                 <Text style={s.white}>{a.fullName || [a.ad, a.soyad].filter(Boolean).join(' ') || a.name || 'İsimsiz'}</Text>
                 <Text style={s.muted}>{[a.sporDali || a.spor || a.sport, a.kulup, a.dogumYili].filter(Boolean).join(' · ')}</Text>
               </View>
-              <TouchableOpacity style={s.approveBtn} onPress={() => handleApprove(a)}>
+              <TouchableOpacity hitSlop={{ top: 12, bottom: 12 }} style={s.approveBtn} onPress={() => handleApprove(a)}>
                 <Text style={s.approveTxt}>Onayla</Text>
               </TouchableOpacity>
-              <TouchableOpacity style={s.rejectBtn} onPress={() => handleReject(a)}>
+              <TouchableOpacity hitSlop={{ top: 12, bottom: 12 }} style={s.rejectBtn} onPress={() => handleReject(a)}>
                 <Text style={s.rejectTxt}>Reddet</Text>
               </TouchableOpacity>
             </View>

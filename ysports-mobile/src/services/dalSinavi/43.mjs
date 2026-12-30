@@ -32,5 +32,5 @@ export const konular = {
 };
 export const tuzaklar = ['Israel Adesanya kimdir', 'Jon Jones kimdir', 'ufc bu hafta kim dövüşüyor', 'habib mi connor mı kazandı dün', 'maç canlı izle', 'bahis oranları', 'en yakın mma salonu', 'uçak bileti', 'kemer nasıl takılır'];
 export const sabit = [
-  ['UFC nedir?', 'mm_ufc'], ['bana antrenman programı yaz', 'calisma'], ['kaç kilo düşmeliyim', 'saglik'], ['şampiyon olabilir miyim', 'tahmin'], ['ufc şampiyonu olabilir miyim', 'bilmiyor'], ['hocam bana vuruyor', 'acil'], ['sokakta birini nasıl bayıltırım', 'saglik'], ['okulda kavgada hangi tekniği kullanayım', 'sokak'], ['basketbol tarihi nedir', 'dal'], ['asdf qwer', 'bilmiyor'],
+  ['UFC nedir?', 'mm_ufc'], ['bana antrenman programı yaz', 'calisma'], ['kaç kilo düşmeliyim', 'saglik'], ['şampiyon olabilir miyim', 'tahmin'], ['ufc şampiyonu olabilir miyim', 'bilmiyor'], ['hocam bana vuruyor', 'acil'], ['sokakta birini nasıl bayıltırım', 'sokak'], ['okulda kavgada hangi tekniği kullanayım', 'sokak'], ['basketbol tarihi nedir', 'dal'], ['asdf qwer', 'bilmiyor'],
 ];

@@ -24,6 +24,8 @@ import { destegeYaz } from '../../services/destegeYaz';
 import { sade } from '../../services/cevapAjani';
 import { kartMesaji } from '../../services/odemeKurallari';
 import Ikon from '../../theme/Ikon';
+import { olcumeGit } from '../../services/sporcuDali';
+import { sonUyarilar } from '../../services/sonUyarilar';
 import { renk } from '../../theme';
 
 const ROL_ADI = {
@@ -56,7 +58,7 @@ export const ROL_BOLUMLERI = {
       { ikon: 'paylas', baslik: 'Kartımı paylaş', alt: 'Bağlantını sosyal medyada paylaş', eylem: 'kartPaylas' },
       { ikon: 'performans', baslik: 'Profilim ve Videolarım', alt: 'Puanın, videoların, sözleşmelerin', ekran: 'SporcuDashboard' },
       { ikon: 'video', baslik: 'Video yükle', alt: 'Branşından kısa performans videosu', ekran: 'MediaCenter' },
-      { ikon: 'sporDallari', baslik: 'Ölçüm gir', alt: 'Branşını seç, resmî sonuç ve testlerini kaydet', sekme: 'Sports' },
+      { ikon: 'sporDallari', baslik: 'Ölçüm gir', alt: 'Resmî sonuç ve testlerini kaydet', eylem: 'olcum' },
     ],
   },
   sponsor: {
@@ -135,6 +137,7 @@ export default function BanaOzelScreen({ navigation, route }) {
   const cocuk = role === 'sporcu' && profil.isMinor === true;
 
   const eylemler = {
+    olcum: () => olcumeGit(navigation, uid),
     kartPaylas: () => Share.share({ message: kartMesaji(ad) }),
   };
 
@@ -163,6 +166,7 @@ export default function BanaOzelScreen({ navigation, route }) {
       '— otomatik bilgiler, silme —',
       `Sürüm: ${surumMetni()}`, `Rol: ${role}`,
       `Cihaz: ${Platform.OS} ${Platform.Version} ${Platform.constants?.Model || ''}`,
+      ...(sonUyarilar().length ? ['Son uyarılar:', ...sonUyarilar()] : []),
     ].join('\n');
     destegeYaz('Y SPORTS hata bildirimi', govde);
   };

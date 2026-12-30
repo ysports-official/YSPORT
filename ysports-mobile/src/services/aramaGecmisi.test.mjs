@@ -19,3 +19,11 @@ console.log('OK — sadelestir');
   a.strictEqual(listedenBul(['İzmir'], ''), '');
   a.strictEqual(listedenBul(['İzmir'], 'Paris'), '');
 }
+{
+  const { yazimDuzelt } = await import('./aramaGecmisi.js');
+  const L = { sehir: ['İstanbul'], sporDali: ['Judo', 'Yüzme'] };
+  assert.deepStrictEqual(yazimDuzelt({ sehir: 'İstanbul ', sporDali: 'yuzme' }, {}, L), { sehir: 'İstanbul', sporDali: 'Yüzme' });
+  assert.deepStrictEqual(yazimDuzelt({ sehir: 'İstanbul', sporDali: 'Judo' }, { sporDali: 'Yüzme' }, L), {});
+  assert.deepStrictEqual(yazimDuzelt({ sporDali: 'Quidditch' }, { sehir: 'istanbul', sporDali: 'Judo' }, L), { sehir: 'İstanbul' });
+  assert.deepStrictEqual(yazimDuzelt({}, undefined, L), {});
+}

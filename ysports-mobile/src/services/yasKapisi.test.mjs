@@ -67,4 +67,10 @@ if (/birthDate/.test(ga)) {
   assert.ok(true, 'GoogleAuth yaş yazıyorsa da sorun yok — kapı yine çalışır');
 }
 
-console.log('OK — yas kapisi: 10 kontrol gecti');
+// ── 5) Onay isteği users kaydından ÖNCE yazılmalı ─────────────────────
+// Ters sırada bekleme ekranı olmayan kaydı dinler, reddedilir ve velinin onayı ekrana düşmez.
+const ac = kaynak.slice(kaynak.indexOf('export async function hesapProfiliniAc'));
+const istek = ac.indexOf("setDoc(doc(db, 'parentalConsents'"), hesap = ac.indexOf("setDoc(doc(db, 'users'");
+assert.ok(istek > 0 && istek < hesap, 'veli onay isteği users kaydından sonra yazılıyor');
+
+console.log('OK — yas kapisi: 11 kontrol gecti');

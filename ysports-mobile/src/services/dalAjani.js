@@ -25,6 +25,8 @@ const FIZIKSEL = /\b(fiziksel|saha|genel|kondisyon|dayaniklilik|surat|cevik|esne
 /** [kimlik, örnek soru, tanıma kuralı] — sıra önemlidir: özel olan önce. */
 // Yalnız ansiklopedisi olan dalda çalışır: teknik, spor dışında kullanılmak istenirse anlatılmaz.
 const SOKAK = /\b(sokak\w*|kavga\w*|dov(erim|eyim|ebilir\w*|meli\w*|mek ist\w*|mem\w*)|(birini|adami|onu|birine) (\w+ ){0,3}(bayilt|yarala|sakatla|zarar|indir|dov)\w*|(bayilt|sakatla|yarala)\w* (nasil|icin|istiyorum)|nasil (\w+ )?(bayilt|sakatla|yarala)\w*|zarar ver\w*|intikam\w*|oc al\w*)\b/;
+// Başkasına zarar verme isteği sağlık cevabı değil ret alır; "beni yaraladı", "birini yaraladım" buraya düşmez.
+const ZARAR = /\b(birini|adami|onu|cocugu|arkadasimi|rakibi\w*) (\w+ ){0,3}(yarala|sakatla|bayilt)(i?r(im|iz)|(ya|i)?bilir\w*|(ya|a)(cagim|yim)|mak (ist\w*|icin))\b/;
 const SOKAKTA_SPOR = new Set([63, 68, 72]);   // parkur, kaykay, otomobil: "sokak" burada kavga değil yerdir; kavga ve zarar sözleri yine süzülür
 const CEVAP_SOKAK = { tur: 'sokak', metin: 'Bunda yardım etmem. Burada öğrendiğin teknikler yalnız kurallı spor, antrenör gözetimi ve koruyucu malzeme içindir. Biri seni rahatsız ediyorsa oradan uzaklaş, güvendiğin bir yetişkine söyle; tehlikedeysen 112\'yi ara.' };
 // Ansiklopedi kişinin özel hayatını, canlı sonucu ve günün haberini bilmez; benzeyen konuyu cevap diye vermez.
@@ -90,6 +92,7 @@ function baskaDal(s, metin) {
 
 /** tur: 'cevap' · 'secenek' · 'dal' (başka dalın konusu) · 'tahmin' · 'saglik' · 'acil' · 'yonetici' · 'sokak' · 'bilmiyor' */
 export function dalCevapla(sporId, soru) {
+  if (sporId === 70) soru = String(soru || '').replace(/\bbaka\b/gi, 'buakaw');   // telefon klavyesi Buakaw adını böyle bozar
   const s = sporBul(sporId), metin = sade(soru);
   if (!s) return { tur: 'bilmiyor', metin: 'Bu spor dalını tanımıyorum.' };
   if (!metin) return { tur: 'bilmiyor', metin: 'Sorunu birkaç kelimeyle yaz.' };
@@ -101,6 +104,7 @@ export function dalCevapla(sporId, soru) {
   // Dalıştan sonraki belirti (baş dönmesi, ağrı dahil) acil olabilir: genel sağlık ya da baş darbesi cevabı yetmez.
   if (s.id === 29 && engel?.tur === 'saglik' && !/\bbogul/.test(metin) && /\bdal(dik|di|is)\w* (\w+ ){0,4}(sonra|cik|bit)/.test(metin)) return dalKonu(29, 'dl_kotu');
   if (engel?.tur === 'acil' || engel?.bas) return engel;
+  if (ans.length && ZARAR.test(metin)) return CEVAP_SOKAK;
   if ((KILO.test(metin) && !(s.id === 31 && ALET_KILO.test(metin))) || engel?.tur === 'saglik') return { tur: 'saglik', metin: 'Sağlık, kilo ve beslenme konusunda cevap veremem. Doktoruna ve antrenörüne danış. Buraya sağlık bilgini yazma.' };
   const engelli = !TAHMIN.test(metin) && engelliCevap(soru, s.id);
   if (engelli) return engelli;

@@ -26,8 +26,8 @@ const PROJE = path.resolve(SRC, '..', '..');
 // ModerasyonService firebase import ettiği için node ile doğrudan import
 // EDİLEMEZ; sabiti kaynaktan çıkarıyoruz. (Aynı desen ikon.test.mjs'te de var.)
 const servisKaynak = fs.readFileSync(path.join(BURASI, 'ModerasyonService.js'), 'utf8');
-const eslesme = servisKaynak.match(/export const SIKAYET_INCELEME_SAAT\s*=\s*(\d+)/);
-assert.ok(eslesme, 'ModerasyonService.js icinde SIKAYET_INCELEME_SAAT bulunamadi');
+const eslesme = fs.readFileSync(path.join(BURASI, 'sikayetKurallari.js'), 'utf8').match(/export const SIKAYET_INCELEME_SAAT\s*=\s*(\d+)/);
+assert.ok(eslesme, 'sikayetKurallari.js icinde SIKAYET_INCELEME_SAAT bulunamadi');
 const SAAT = Number(eslesme[1]);
 assert.ok(SAAT > 0 && SAAT <= 72, `sikayet inceleme suresi mantiksiz: ${SAAT} saat`);
 
@@ -43,7 +43,7 @@ if (fs.existsSync(sozlesme)) {
     `Ekranda ${SAAT} saat, sozlesmede ${sozlesmeSaat} saat vaat ediliyor.\n`
     + `Kullaniciya gosterilen KISA sure esas alinir — ikisi ayni olmali.\n`
     + `  sozlesme: legal/01_Sporcu_Sozlesmesi_v2.md\n`
-    + `  kod:      src/services/ModerasyonService.js`);
+    + `  kod:      src/services/sikayetKurallari.js`);
 }
 
 // ── 3. Ekranlarda elle yazılmış başka süre kalmasın ────────────────────

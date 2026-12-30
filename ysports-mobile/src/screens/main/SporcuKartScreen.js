@@ -147,7 +147,7 @@ export default function SporcuKartScreen({ route, navigation }) {
 
         <View style={st.satir}>
           <Text style={st.bolum}>Sponsorlara notun</Text>
-          <TouchableOpacity onPress={() => (not === null ? setNot(k.sporcuNotu || '') : notKaydet())}>
+          <TouchableOpacity hitSlop={{ top: 12, bottom: 12 }} onPress={() => (not === null ? setNot(k.sporcuNotu || '') : notKaydet())}>
             <Text style={st.link}>{not === null ? 'Düzenle' : 'Kaydet'}</Text>
           </TouchableOpacity>
         </View>
@@ -161,7 +161,7 @@ export default function SporcuKartScreen({ route, navigation }) {
 
         <View style={st.satir}>
           <Text style={st.bolum}>Sosyal medya</Text>
-          <TouchableOpacity onPress={() => (duzenle ? sosyalKaydet() : setDuzenle(true))}>
+          <TouchableOpacity hitSlop={{ top: 12, bottom: 12 }} onPress={() => (duzenle ? sosyalKaydet() : setDuzenle(true))}>
             <Text style={st.link}>{duzenle ? 'Kaydet' : 'Düzenle'}</Text>
           </TouchableOpacity>
         </View>

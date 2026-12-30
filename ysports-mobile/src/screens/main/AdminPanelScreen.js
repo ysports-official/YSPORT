@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { renk } from '../../theme';
+import Yuklenemedi from '../../components/Baglanti';
 import { MaterialCommunityIcons as I } from '@expo/vector-icons';
 import {
   View, Text, ScrollView, TouchableOpacity, StyleSheet,
@@ -13,6 +14,7 @@ import {
 import { auth, db } from '../../services/FirebaseConfig';
 import { yatirimBekleyenler, yatirimGeldi } from '../../services/SponsorlukService';
 import DepartmanDugmeleri from '../../components/DepartmanDugmeleri';
+import SikayetKuyrugu from '../../components/SikayetKuyrugu';
 import { gezginAcikMi } from './PanelGezginiScreen';
 
 /**
@@ -35,11 +37,12 @@ const fmtDate = ts => {
   return d ? d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
 };
 
-export default function AdminPanelScreen({ navigation }) {
+export default function AdminPanelScreen({ navigation, route }) {
   const [yetkili, setYetkili] = useState(null);   // null = kontrol ediliyor
   const [videolar, setVideolar] = useState([]);
   const [gonderiler, setGonderiler] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [yuklenemedi, setYuklenemedi] = useState(false);
   // KURUM ONAYI — kulüp/federasyon/il temsilcisi hesapları kendini yetkilendiremez.
   const [kurumlar, setKurumlar] = useState([]);
   const [yatirimlar, setYatirimlar] = useState([]);
@@ -54,9 +57,9 @@ export default function AdminPanelScreen({ navigation }) {
         const snap = await getDoc(doc(db, 'admins', uid));
         setYetkili(snap.exists());
         if (!snap.exists()) setLoading(false);
-      } catch {
-        setYetkili(false);
-        setLoading(false);
+      } catch (e) {
+        console.warn('AdminPanel yetki:', e.message);
+        setYuklenemedi(true);
       }
     })();
   }, [uid]);
@@ -114,6 +117,7 @@ export default function AdminPanelScreen({ navigation }) {
     }
   };
 
+  if (yuklenemedi) return <Yuklenemedi baslik="Yönetim paneli" navigation={navigation} route={route} />;
   if (yetkili === null) {
     return <SafeAreaView style={s.safe}><View style={s.center}><ActivityIndicator color={C.accent} size="large" /></View></SafeAreaView>;
   }
@@ -159,7 +163,9 @@ export default function AdminPanelScreen({ navigation }) {
           <Text style={s.gezginText}><I name="robot-outline" size={14} color={renk.metinIkinci} /> Ajan önerileri — onayla / reddet</Text>
         </TouchableOpacity>
 
-        <Text style={s.sectionTitle}>KURUM HESABI ONAYI</Text>
+        <SikayetKuyrugu s={s} />
+
+        <Text style={[s.sectionTitle, { marginTop: 28 }]}>KURUM HESABI ONAYI</Text>
         <Text style={s.sectionSub}>
           İl temsilcisi, kulüp ve federasyon hesapları onaylanmadan sporcu verisi
           göremez, puan doğrulayamaz. Kimliğini doğruladığın kişiyi onayla.
@@ -222,8 +228,7 @@ export default function AdminPanelScreen({ navigation }) {
         <Text style={[s.sectionTitle, { marginTop: 28 }]}>VİDEO ONAYI</Text>
         <Text style={s.sectionSub}>
           Onaylanan videolar Keşfet'te "ONAYLANDI" rozetiyle görünür.
-          Reddedilenler akışta kalır ama rozet almaz — sporcunun içeriğini
-          silmiyoruz, yalnızca onaylamıyoruz.
+          Reddedilenler yayından kalkar; sporcunun kaydı silinmez.
         </Text>
 
         {loading ? (
@@ -240,7 +245,7 @@ export default function AdminPanelScreen({ navigation }) {
             </Text>
 
             {v.url ? (
-              <TouchableOpacity onPress={() => Linking.openURL(v.url)}>
+              <TouchableOpacity hitSlop={{ top: 12, bottom: 12 }} onPress={() => Linking.openURL(v.url)}>
                 <Text style={s.izle}>▶ Videoyu izle</Text>
               </TouchableOpacity>
             ) : null}
@@ -282,7 +287,7 @@ export default function AdminPanelScreen({ navigation }) {
             <Text style={s.kartBaslik}>{g.platform === 'tiktok' ? 'TikTok' : 'Instagram'}</Text>
             <Text style={s.kartMeta}>{fmtDate(g.createdAt)}</Text>
 
-            <TouchableOpacity onPress={() => Linking.openURL(g.url)}>
+            <TouchableOpacity hitSlop={{ top: 12, bottom: 12 }} onPress={() => Linking.openURL(g.url)}>
               <Text style={s.izle} numberOfLines={2}><I name="link-variant" size={12} color={renk.metinIkinci} /> {g.url}</Text>
             </TouchableOpacity>
 

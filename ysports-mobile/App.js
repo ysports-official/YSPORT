@@ -25,7 +25,9 @@ import { onayOzetiYaz } from './src/services/ConsentService';
 import { kartiIzle } from './src/services/SponsorKarti';
 import ParentConsentScreen  from './src/screens/ParentConsentScreen';
 import ProfilTamamlaScreen  from './src/screens/ProfilTamamlaScreen';
+import { uyarilariDinle } from './src/services/sonUyarilar';
 
+uyarilariDinle();
 const Stack = createStackNavigator();
 
 class ErrorBoundary extends React.Component {

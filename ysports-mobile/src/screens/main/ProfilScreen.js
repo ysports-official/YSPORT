@@ -19,6 +19,7 @@ import { kartMesaji } from '../../services/odemeKurallari';
 import { ROL_BOLUMLERI } from './BanaOzelScreen';
 import Ikon from '../../theme/Ikon';
 import { Halka } from '../../components/Grafik';
+import { olcumeGit } from '../../services/sporcuDali';
 import { renk } from '../../theme';
 
 const ROL_ADI = {
@@ -30,7 +31,7 @@ const ROL_ADI = {
 // rollerde kendi Bana Özel bölümünün ilk satırları kullanılır.
 const SPORCU_KISAYOL = [
   { ikon: 'ai', baslik: 'AI ile ölç', ekran: 'AICamera' },
-  { ikon: 'sporDallari', baslik: 'Ölçüm gir', sekme: 'Sports' },
+  { ikon: 'sporDallari', baslik: 'Ölçüm gir', olcum: true },
   { ikon: 'sporcu', baslik: 'Kartım', ekran: 'SporcuKart' },
   { ikon: 'performans', baslik: 'Panelim', ekran: 'SporcuDashboard' },
   { ikon: 'sozlesme', baslik: 'Sözleşmeler', ekran: 'BanaOzelMenu', params: { tekBolum: 'Sözleşmeler' } },
@@ -77,6 +78,7 @@ export default function ProfilScreen({ navigation, route }) {
   const { yuzde: doluluk, eksik: eksikler } = kartTamamlanma({ ...kk, videoVar: videolar.length > 0 });
 
   const git = (r) => {
+    if (r.olcum) return olcumeGit(navigation, uid);
     const params = { role, uid, ...(r.params || {}) };
     if (r.sekme) return navigation.navigate(r.sekme, r.ekran ? { screen: r.ekran, params } : undefined);
     return navigation.navigate(r.ekran, params);

@@ -102,7 +102,7 @@ function SponsorPiyasa({ navigation, route }) {
         <Text style={s.title}>Sporcular</Text>
         {liste && <Text style={s.liveText}>{gorunen.length} sporcu</Text>}
       </View>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flexGrow: 0 }} contentContainerStyle={s.cipSatir}>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flexGrow: 0, flexShrink: 0 }} contentContainerStyle={s.cipSatir}>
         {branslar.map((b) => (
           <TouchableOpacity key={b} style={[s.cip, filtre === b && s.cipAktif]} onPress={() => setFiltre(b)}>
             <Text style={[s.cipYazi, filtre === b && { color: renk.zemin }]}>{b}</Text>

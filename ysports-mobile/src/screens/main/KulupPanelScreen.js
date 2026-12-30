@@ -1,4 +1,5 @@
 import { renk } from '../../theme';
+import Yuklenemedi from '../../components/Baglanti';
 import { auth } from '../../services/FirebaseConfig';
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import {
@@ -64,6 +65,7 @@ export default function KulupPanelScreen({ navigation, route }) {
   // ponytail: uid as state — authStateReady() in loadAll resolves it safely
   const [uid,      setUid]      = useState(route?.params?.uid || auth.currentUser?.uid || '');
   const [loading,  setLoading]  = useState(true);
+  const [yuklenemedi, setYuklenemedi] = useState(false);
   const [saving,   setSaving]   = useState(false);
   const [saved,    setSaved]    = useState(false);
   const [onayli,   setOnayli]   = useState(true);
@@ -113,8 +115,7 @@ export default function KulupPanelScreen({ navigation, route }) {
     } catch (e) {
       // Boş form gösterilirse kullanıcı kaydedip gerçek bilgisinin üstüne yazabilir.
       console.warn('KulupPanel bilgi', e.message);
-      setLoading(false);
-      Alert.alert('Yüklenemedi', 'Kulüp bilgileri alınamadı. İnternetini kontrol edip paneli yeniden aç.');
+      setYuklenemedi(true);
       return;
     }
     setOnayli(data.onayli === true);
@@ -302,6 +303,7 @@ export default function KulupPanelScreen({ navigation, route }) {
   };
   const yeri = (ad) => ({ onLayout: (o) => { yerler.current[ad] = o.nativeEvent.layout.y; } });
 
+  if (yuklenemedi) return <Yuklenemedi baslik="Kulüp Paneli" navigation={navigation} route={route} />;
   if (loading) {
     return (
       <SafeAreaView style={s.root}>

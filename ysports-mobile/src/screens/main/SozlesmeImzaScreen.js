@@ -129,13 +129,13 @@ export default function SozlesmeImzaScreen({ route, navigation }) {
             <TextInput style={st.inp} value={ad} onChangeText={setAd} placeholder="Adın ve soyadın" placeholderTextColor={renk.metinSolgun} />
             <View style={st.satir}>
               <Text style={st.etiket}>İmza</Text>
-              <TouchableOpacity onPress={() => pad.current?.injectJavaScript('temizle();true;')}><Text style={st.link}>Temizle</Text></TouchableOpacity>
+              <TouchableOpacity hitSlop={{ top: 12, bottom: 12 }} onPress={() => pad.current?.injectJavaScript('temizle();true;')}><Text style={st.link}>Temizle</Text></TouchableOpacity>
             </View>
             <View style={st.pad} onTouchStart={() => setCizim(true)} onTouchEnd={() => setCizim(false)} onTouchCancel={() => setCizim(false)}>
               <WebView ref={pad} source={{ html: PAD }} originWhitelist={['*']} scrollEnabled={false}
                 onMessage={(e) => setImza(e.nativeEvent.data)} style={{ backgroundColor: renk.metin }} />
             </View>
-            <TouchableOpacity style={st.onaySatir} onPress={() => setOnay(!onay)}>
+            <TouchableOpacity style={st.onaySatir} accessibilityRole="checkbox" accessibilityState={{ checked: onay }} onPress={() => setOnay(!onay)}>
               <View style={[st.kare, onay && st.kareDolu]} />
               <Text style={[st.alt, { flex: 1 }]}>Metni okudum, anladım ve onaylıyorum.</Text>
             </TouchableOpacity>

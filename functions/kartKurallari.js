@@ -51,7 +51,7 @@ export function dogrulamaKodu(uid) {
 export function kartTamamlanma(k = {}) {
   const adimlar = [
     { ad: 'Kart fotoğrafı', tamam: !!k.fotoUrl },
-    { ad: 'Branş ve il', tamam: !!(k.sporDali && k.sehir) },
+    { ad: k.sporDali ? 'İl' : k.sehir ? 'Branş' : 'Branş ve il', tamam: !!(k.sporDali && k.sehir) },
     { ad: 'Tanıtım videosu', tamam: !!k.videoVar },
     { ad: 'Sosyal medya hesabı', tamam: Object.values(k.sosyal || {}).some(Boolean) },
   ];

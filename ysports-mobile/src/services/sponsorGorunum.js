@@ -28,7 +28,8 @@ export function sponsorKarti(s) {
   const p = sponsorProfili('', s);
   if (!p.ad) return null;
   return {
-    fullName: p.ad, sporDali: p.sporDali, sehir: p.sehir, fotoUrl: p.fotoUrl, sporcuNotu: p.sporcuNotu,
+    // Kural kartı asıl kayıtla birebir karşılaştırır: null, '' yapılırsa kart reddedilir.
+    fullName: p.ad, sporDali: s.sporDali === null ? null : p.sporDali, sehir: s.sehir === null ? null : p.sehir, fotoUrl: p.fotoUrl, sporcuNotu: p.sporcuNotu,
     sosyal: p.sosyal, sosyalDogrulama: Object.fromEntries(Object.keys(p.sosyal).map((k) => [k, true])),
     visibility: 'public', isMinor: false,
   };

@@ -23,7 +23,7 @@ function MenuKart({ ikon, baslik, alt, renk: r, onPress }) {
   return (
     <TouchableOpacity style={[s.aiBtn, { borderColor: r + '44', marginBottom: 12 }]} onPress={onPress} activeOpacity={0.85}>
       <I name={ikon} size={28} color={r} />
-      <View style={{ flex: 1, marginLeft: 12 }}>
+      <View style={{ flex: 1, marginHorizontal: 12 }}>
         <Text style={s.aiBtnTitle}>{baslik}</Text>
         <Text style={s.aiBtnSub}>{alt}</Text>
       </View>
@@ -118,7 +118,7 @@ export default function HomeScreen({ navigation, route }) {
         {/* Header */}
         <View style={s.header}>
           <Image source={LOGO} style={s.logo} />
-          <View style={{ flex: 1, marginLeft: 12 }}>
+          <View style={{ flex: 1, marginHorizontal: 12 }}>
             <Text style={s.greeting}>Merhaba</Text>
             <Text style={s.name}>{displayName}</Text>
             {(city || branch) ? (
@@ -183,7 +183,7 @@ export default function HomeScreen({ navigation, route }) {
             activeOpacity={0.85}
           >
             <I name="wrench" size={28} color={renk.metinIkinci} />
-            <View style={{ flex: 1, marginLeft: 12 }}>
+            <View style={{ flex: 1, marginHorizontal: 12 }}>
               <Text style={s.aiBtnTitle}>Yönetici Paneli</Text>
               <Text style={s.aiBtnSub}>Video onayı ve platform yönetimi</Text>
             </View>
@@ -208,7 +208,7 @@ export default function HomeScreen({ navigation, route }) {
             activeOpacity={0.85}
           >
             <Ikon ad={KURUM_PANELLERI[role].ikon} boyut={24} renkli={renk.vurgu} />
-            <View style={{ flex: 1, marginLeft: 12 }}>
+            <View style={{ flex: 1, marginHorizontal: 12 }}>
               <Text style={s.aiBtnTitle}>{KURUM_PANELLERI[role].baslik}</Text>
               <Text style={s.aiBtnSub}>{KURUM_PANELLERI[role].alt}</Text>
             </View>

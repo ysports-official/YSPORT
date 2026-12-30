@@ -17,6 +17,7 @@ import { RIZALAR, SOZLESMELER } from '../../data/legalTexts';
 import { engellenenleriOku, engelKaldir } from '../../services/ModerasyonService';
 import { fotografSec, fotografYukle, fotografKaldir } from '../../services/FotografService';
 import { renk } from '../../theme';
+import Yuklenemedi from '../../components/Baglanti';
 import Ikon from '../../theme/Ikon';
 import { MaterialCommunityIcons as I } from '@expo/vector-icons';
 
@@ -26,6 +27,7 @@ export default function ProfileSettingsScreen({ navigation, route }) {
   const role = route?.params?.role || 'sporcu';
 
   const [loading,  setLoading]  = useState(true);
+  const [yuklenemedi, setYuklenemedi] = useState(false);
   const [saving,   setSaving]   = useState(false);
 
   // Açık rıza kalemleri — KVKK'da rıza HER ZAMAN geri alınabilir olmalı.
@@ -41,6 +43,7 @@ export default function ProfileSettingsScreen({ navigation, route }) {
   // Engellediklerim — Play politikası engellemenin GERİ ALINABİLİR olmasını da
   // istiyor. Tek yönlü engelleme, kullanıcıyı kendi kararına hapsederdi.
   const [engelliler, setEngelliler] = useState([]);
+  const [engelAdlari, setEngelAdlari] = useState({});
 
   const [ad,      setAd]      = useState('');
   const [soyad,   setSoyad]   = useState('');
@@ -64,7 +67,12 @@ export default function ProfileSettingsScreen({ navigation, route }) {
           setBranch(d.sporDali || '');
         }
         setRizalar(await rizalariOku(u.uid));
-        setEngelliler(await engellenenleriOku());
+        const engelli = await engellenenleriOku();
+        setEngelliler(engelli);
+        // Ad yalnız herkese açık sporcu kartından okunur; açık değilse kısa kod kalır.
+        engelli.forEach((e) => getDoc(doc(getFirestore(getApp()), 'sporcular', e))
+          .then((x) => { const y = x.data(), a = [y?.ad, y?.soyad].filter(Boolean).join(' ') || y?.fullName; if (a) setEngelAdlari((o) => ({ ...o, [e]: a })); })
+          .catch(() => {}));
 
         // Fotoğraf `sporcular/{uid}` altında durur — storage.rules görünürlüğü
         // oradan okuyor, VideoService de aynı kaydı kullanıyor. `users` ile
@@ -82,6 +90,7 @@ export default function ProfileSettingsScreen({ navigation, route }) {
         }
       } catch (e) {
         console.warn('ProfileSettings load:', e.message);
+        setYuklenemedi(true);
       } finally {
         setLoading(false);
       }
@@ -178,6 +187,7 @@ export default function ProfileSettingsScreen({ navigation, route }) {
     }
   };
 
+  if (yuklenemedi) return <Yuklenemedi baslik="Ayarlar" navigation={navigation} route={route} />;
   if (loading) {
     return (
       <SafeAreaView style={s.safe}>
@@ -224,7 +234,7 @@ export default function ProfileSettingsScreen({ navigation, route }) {
           </TouchableOpacity>
 
           {fotoUrl && fotoYuzde === null && (
-            <TouchableOpacity onPress={fotografiKaldir} style={{ marginTop: 6 }}>
+            <TouchableOpacity hitSlop={{ top: 12, bottom: 12 }} onPress={fotografiKaldir} style={{ marginTop: 6 }}>
               <Text style={{ color: renk.hata, fontSize: 12, fontWeight: '600' }}>Resmi kaldır</Text>
             </TouchableOpacity>
           )}
@@ -317,10 +327,7 @@ export default function ProfileSettingsScreen({ navigation, route }) {
 
         {/* ── ENGELLEDİKLERİM ───────────────────────────────────────────
             Engelleme geri alınabilir olmak zorunda.
-            DİKKAT — İSİM GÖSTERİLEMİYOR: güvenlik kuralları başkasının `users`
-            kaydını okumaya izin vermiyor (bilerek — e-posta ile kullanıcı
-            arama yolu açılmasın diye). Elimizde yalnızca uid var. İsim
-            gerekirse engelleme anında adı da kaydetmek gerekir. */}
+            Ad herkese açık sporcu kartından gelir; `users` kaydı kurallarla kapalı. */}
         <Text style={s.sectionHeader}>Engellediklerim</Text>
         <View style={s.group}>
           {engelliler.length === 0 ? (
@@ -331,7 +338,7 @@ export default function ProfileSettingsScreen({ navigation, route }) {
           ) : engelliler.map((eu, i, arr) => (
             <View key={eu} style={[s.rizaSatir, i < arr.length - 1 && s.contractRowBorder]}>
               <View style={{ flex: 1, paddingRight: 12 }}>
-                <Text style={s.contractTitle}>Kullanıcı {eu.slice(0, 6)}…</Text>
+                <Text style={s.contractTitle}>{engelAdlari[eu] || `Kullanıcı ${eu.slice(0, 6)}…`}</Text>
                 <Text style={s.contractSub}>İçeriği sana gösterilmiyor</Text>
               </View>
               <TouchableOpacity

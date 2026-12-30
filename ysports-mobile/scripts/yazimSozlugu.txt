@@ -4649,6 +4649,7 @@ duyuruldu
 duyurulmuş
 duyurulsun
 duyurulur
+duyurunu
 duyurunun
 duyurur
 duyurusuna
@@ -4996,7 +4997,6 @@ eklenemez
 eklenen
 eklenir
 eklenmedi
-eklenmeli
 eklenmiş
 ekler
 eklerim
@@ -6373,6 +6373,7 @@ göndersin
 gör
 gördü
 gördüğü
+gördüğün
 gördüğünüz
 gördüm
 göre
@@ -7554,6 +7555,7 @@ ilanından
 ilanını
 ilayda
 ilçe
+ilçenin
 ilçesinde
 ilde
 ilden
@@ -8347,6 +8349,7 @@ kaldırılmasıyla
 kaldırılmaz
 kaldırılmış
 kaldırılmıştır
+kaldırılsın
 kaldırımda
 kaldırınca
 kaldırıp
@@ -9660,6 +9663,7 @@ konuşmanın
 konuşması
 konuştuğundan
 konuştukların
+konuştuktan
 konuşulanı
 konuşuldu
 konuşulmadı
@@ -11409,11 +11413,11 @@ onayladıysa
 onaylama
 onaylamadan
 onaylamadı
+onaylamak
 onaylamalı
 onaylamamış
 onaylaman
 onaylamış
-onaylamıyoruz
 onaylanamadı
 onaylanan
 onaylanana
@@ -12682,7 +12686,6 @@ romen
 ronaldo
 rota
 rotasyon
-rozet
 rozetiyle
 rövanşı
 röveşata
@@ -13086,6 +13089,7 @@ sayesinde
 sayfa
 sayfada
 sayfadan
+sayfaları
 sayfalarına
 sayfalık
 sayfanda
@@ -13655,7 +13659,6 @@ silkti
 silme
 silmek
 silmişseniz
-silmiyoruz
 silver
 sim
 simetri
@@ -14428,6 +14431,7 @@ süzülürsün
 şikâyeti
 şikâyetin
 şikâyetini
+şikâyetler
 şikâyetleri
 şike
 şikenin
@@ -15692,6 +15696,7 @@ uyarak
 uyarı
 uyarıda
 uyarıdır
+uyarılar
 uyarılarına
 uyarılır
 uyarınca

@@ -1,4 +1,5 @@
 import { renk } from '../../theme';
+import Yuklenemedi from '../../components/Baglanti';
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import {
   KeyboardAvoidingView,
@@ -82,7 +83,7 @@ export default function FederasyonPanelScreen({ navigation, route }) {
           const l = (await getDocs(query(collection(db(), 'sporcular'), where(suzgec[0], '==', suzgec[1]), limit(500)))).docs.map(x => ({ id: x.id, ...x.data() }));
           if (active) { setSporcular(l); setStats(x => ({ ...x, sporcu: l.length })); }
         }
-      } catch (e) { console.warn('FederasyonPanel bilgi:', e.message); if (active) setYuklenemedi(true); }
+      } catch (e) { console.warn('FederasyonPanel bilgi:', e.message); if (active && e.code !== 'permission-denied') setYuklenemedi(true); }
       try {
         const snap = await getDocs(query(collection(db(), 'duyurular'), where('fedUid', '==', resolvedUid)));
         const l = snap.docs.map(x => ({ id: x.id, ...x.data() }));
@@ -102,7 +103,6 @@ export default function FederasyonPanelScreen({ navigation, route }) {
   const kaydet = useCallback(async () => {
     if (!uid) return;
     // Bilgiler hiç gelmediyse form boştur; kaydetmek gerçek kaydı silerdi.
-    if (yuklenemedi) { Alert.alert('Kaydedilemedi', 'Bilgilerin yüklenemedi. Paneli yeniden açıp tekrar dene.'); return; }
     const dusecek = onayDuser('federasyon', { onayli, sporDali: kayitliDal }, { sporDali });
     if (dusecek && !(await onayDusecekSor(KAPSAM.federasyon.ad))) return;
     setSaving(true);
@@ -119,7 +119,7 @@ export default function FederasyonPanelScreen({ navigation, route }) {
     } finally {
       setSaving(false);
     }
-  }, [uid, fedAdi, email, telefon, sporDali, kayitliDal, onayli, yuklenemedi]);
+  }, [uid, fedAdi, email, telefon, sporDali, kayitliDal, onayli]);
 
   // ─── Lisans ver ─────────────────────────────────────────────────
   const lisansVer = useCallback(async () => {
@@ -151,7 +151,7 @@ export default function FederasyonPanelScreen({ navigation, route }) {
 
   // ─── Duyuru yayınla ─────────────────────────────────────────────
   const duyuruYayinla = useCallback(async () => {
-    if (!duyuruText.trim()) return;
+    if (!duyuruText.trim()) { Alert.alert('Duyuru boş', 'Önce duyurunu yaz.'); return; }
     setDuyuruSaving(true);
     try {
       hukukBak('duyuru', { kurumOnayli: onayli, metin: duyuruText });
@@ -169,6 +169,7 @@ export default function FederasyonPanelScreen({ navigation, route }) {
   }, [uid, duyuruText, onayli]);
 
   // ─── Render ─────────────────────────────────────────────────────
+  if (yuklenemedi) return <Yuklenemedi baslik="Federasyon Paneli" navigation={navigation} route={route} />;
   if (loading) {
     return (
       <SafeAreaView style={s.root}>
