@@ -26,8 +26,8 @@ export const HAREKETLER = {
   kilic:       { ad: 'Kılıç savuruşu', cekim: CAPRAZ, tekTaraf: true, ...el({ sayac: 'Savuruş' }) },
   smac:        { ad: 'Smaç kolu', cekim: YAN, tekTaraf: true, ...el({ ustte: true, sayac: 'Smaç', enAz: 0.8, anlik: ['dirsek'] }) },
   servis:      { ad: 'Servis', cekim: YAN, tekTaraf: true, ...el({ ustte: true, sayac: 'Servis', enAz: 1.2, birlikte: 2, anlik: ['dirsek'] }) },
-  ust_atis:    { ad: 'Baş üstü atış', cekim: YAN, tekTaraf: true, ...el({ ustte: true, sayac: 'Atış', enAz: 0.8, birlikte: 0.6, anlik: ['dirsek', 'govde'] }) },
-  raket:       { ad: 'Raket vuruşu', cekim: CAPRAZ + ' Ağır çekim kullanma.', tekTaraf: true, ...el({ sayac: 'Vuruş', enAz: 0.35, tekEl: true }) },
+  ust_atis:    { ad: 'Baş üstü atış', cekim: YAN, tekTaraf: true, ...el({ ustte: true, sayac: 'Atış', enAz: 0.8, birlikte: 0.6, hizOrani: 0.3, anlik: ['dirsek', 'govde'] }) },
+  raket:       { ad: 'Raket vuruşu', cekim: CAPRAZ + ' Ağır çekim kullanma.', tekTaraf: true, ...el({ sayac: 'Vuruş', enAz: 0.35, tekEl: true, enAzKare: 18 }) },
   disk_atis:   { ad: 'Disk atışı', cekim: YAN, tekTaraf: true, ...el({ sayac: 'Atış', enAz: 0.8, birlikte: 0.5 }) },
   pas_el:      { ad: 'Elle pas', cekim: YAN, ...dongu('dirsek', 40, { sayac: 'Pas', enAz: 0.4, goster: 'ust' }) },
   sut_ayak:    { ad: 'Şut', cekim: YAN, tekTaraf: true, ...ayak({ sayac: 'Şut', enAz: 0.8, birlikte: 0.6, anlik: ['govde'] }) },
@@ -39,10 +39,10 @@ export const HAREKETLER = {
   dart_atis:   { ad: 'Dart atışı', cekim: YAN, tekTaraf: true, ...dongu('dirsek', 45, { enAz: 0.6, enCok: 12, taraf: 'ayri', sayac: 'Atış' }) },
   isteka:      { ad: 'Istaka vuruşu', cekim: YAN, tekTaraf: true, ...dongu('dirsek', 12, { enAz: 0.35, taraf: 'ayri', sayac: 'Git-gel' }) },
   bowling_kol: { ad: 'Kol salınımı ve bırakış', cekim: YAN, tekTaraf: true, ...vurus('bilek', 0.4, 2, { sayac: 'Atış', enAz: 1.5, birlikte: 1, anlik: ['dirsek', 'govde'] }) },
-  olta:        { ad: 'Olta atışı', cekim: YAN, tekTaraf: true, ...el({ genlik: 0.4, hiz: 1.5, ustte: true, omuzdan: 0.25, tekEl: true, sayac: 'Atış', enAz: 1.2, birlikte: 0.8 }) },
+  olta:        { ad: 'Olta atışı', cekim: YAN, tekTaraf: true, ...el({ genlik: 0.4, hiz: 1.5, ustte: true, omuzdan: 0.25, tekEl: true, enAzKare: 18, sayac: 'Atış', enAz: 1.2, birlikte: 0.8 }) },
   supurme:     { ad: 'Süpürme', cekim: ON, ...dongu('dirsek', 12, { enAz: 0.15, enCok: 1.5, sayac: 'Süpürme' }) },
-  golf:        { ad: 'Golf vuruşu', cekim: ON, tur: 'salinim', tekTaraf: true, p: {} },
-  sopa:        { ad: 'Sopa savuruşu', cekim: ON, tur: 'salinim', tekTaraf: true, p: {} },
+  golf:        { ad: 'Golf vuruşu', cekim: ON, tur: 'salinim', tekTaraf: true, p: { enAzKare: 18 } },
+  sopa:        { ad: 'Sopa savuruşu', cekim: ON, tur: 'salinim', tekTaraf: true, p: { enAzKare: 18 } },
 
   // Koşu, paten, pedal, su
   // Futbol ölçümü (src/ai/futbolOlcum.js): elle işaret yok, kare otomatik bulunur.

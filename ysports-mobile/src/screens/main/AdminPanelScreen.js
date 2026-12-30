@@ -4,8 +4,9 @@ import Yuklenemedi from '../../components/Baglanti';
 import { MaterialCommunityIcons as I } from '@expo/vector-icons';
 import {
   View, Text, ScrollView, TouchableOpacity, StyleSheet,
-  StatusBar, ActivityIndicator, Alert, Linking,
+  StatusBar, ActivityIndicator, Alert,
 } from 'react-native';
+import { baglantiAc } from '../../services/destegeYaz';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   collectionGroup, collection, query, where, getDocs, limit,
@@ -245,7 +246,7 @@ export default function AdminPanelScreen({ navigation, route }) {
             </Text>
 
             {v.url ? (
-              <TouchableOpacity hitSlop={{ top: 12, bottom: 12 }} onPress={() => Linking.openURL(v.url)}>
+              <TouchableOpacity hitSlop={{ top: 12, bottom: 12 }} onPress={() => baglantiAc(v.url)}>
                 <Text style={s.izle}>▶ Videoyu izle</Text>
               </TouchableOpacity>
             ) : null}
@@ -287,7 +288,7 @@ export default function AdminPanelScreen({ navigation, route }) {
             <Text style={s.kartBaslik}>{g.platform === 'tiktok' ? 'TikTok' : 'Instagram'}</Text>
             <Text style={s.kartMeta}>{fmtDate(g.createdAt)}</Text>
 
-            <TouchableOpacity hitSlop={{ top: 12, bottom: 12 }} onPress={() => Linking.openURL(g.url)}>
+            <TouchableOpacity hitSlop={{ top: 12, bottom: 12 }} onPress={() => baglantiAc(g.url)}>
               <Text style={s.izle} numberOfLines={2}><I name="link-variant" size={12} color={renk.metinIkinci} /> {g.url}</Text>
             </TouchableOpacity>
 

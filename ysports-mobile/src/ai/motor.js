@@ -280,6 +280,8 @@ const TURLER = {
     // Tek vuruşta öteki kol da oynar (raket, smaç): aynı anda iki olay varsa hızlı olan sayılır.
     let tum = taraf.flat().sort((a, b) => a.i - b.i);
     tum = tum.filter((o) => !tum.some((q) => q !== o && q.t !== o.t && Math.abs(q.i - o.i) < (p.birlikte ?? 0.2) * HZ && (q.hiz > o.hiz || (q.hiz === o.hiz && q.t < o.t))));
+    // Hazırlık ve kolu indirme atış değildir: en hızlı atışın onda üçünden yavaşı sayılmaz.
+    if (p.hizOrani) { const en = Math.max(0, ...tum.map((o) => o.hiz)); tum = tum.filter((o) => o.hiz >= p.hizOrani * en); }
     // Bacak havada beklerken ya da iki bacak karışınca tek tekme çoğalmasın: ayak yere inmeden yenisi sayılmaz.
     if (p.enAlt != null) {
       const y = [0, 1].map((t) => sinyal(K, S, 'ayakY', t)), iner = K.map((_, i) => y.every((d) => !(d[i] > p.enAlt - 0.2))), yerde = iner.map((_, i) => i > 3 && iner.slice(i - 4, i + 1).every(Boolean));   // en az 5 kare: bir anlık karışma iniş değildir
@@ -384,6 +386,8 @@ const TURLER = {
       const [a0, b0] = p.ellerOmuzda && sn > 2 ? [a + 20, b - 10] : [a, b];   // yayın kalkışı ve inişi salınım değildir
       const omz = K.slice(a0, b0 + 1).map((f, i) => (f ? orta(f.n[11], f.n[12]).slice(0, 2).map((v) => v / S[a0 + i]) : [NaN, NaN]));
       met.push(M('salinim', 'Gövde salınımı', 100 * Math.hypot(sapma(omz.map((v) => v[0])), sapma(omz.map((v) => v[1]))), '% gövde boyu', 1));
+      // Kamera dönerse kolların yüksekliği kayar, süre uzar: sayı verme.
+      if (p.ellerOmuzda && met[met.length - 1].deger > 21) return { sayac: 0, metrikler: [], neden: 'Telefon çekim sırasında oynadı. Telefonu sabitleyip yeniden çek.' };
       met.push(...durusMetrik(K, S, a0, b0, p.acilar || ['govde']));
     }
     return { sayac: yuvarla(sn, 1), sayacBirim: 'sn', metrikler: met };
@@ -514,6 +518,8 @@ function analizEt(kareler, h) {
   if (sure < 2) return bos('Çekim çok kısa. En az 5 saniye çek.');
   if (gorunen < 0.5) return bos('Sporcu karelerin yarısından azında görünüyor. Tüm vücut kadraja girsin, ışık yeterli olsun.');
   if (kalite.kareHizi < 8) return bos('Telefon bu çekimi yeterince hızlı işleyemedi. Hareketi videoya çekip "Videodan ölç" ile dene.');
+  // Bu hareketlerde az kareyle yanlış el ya da sahte vuruş sayılıyor (scripts/olcumEgitimi.mjs, 15 kare/sn): uydurma sayı yerine videodan ölçüm.
+  if (h.p?.enAzKare && kalite.kareHizi < h.p.enAzKare) return bos('Bu hareket canlı ölçüm için çok hızlı. Hareketi videoya çekip "Videodan ölç" ile dene.');
   const sorun = cekimSorunu(kareler, sure);
   if (sorun) return { ...bos(sorun.neden), sorun: sorun.sorun };
   const K = esitle(kareler), S = olcekler(K);

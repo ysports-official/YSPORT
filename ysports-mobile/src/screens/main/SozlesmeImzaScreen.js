@@ -102,7 +102,7 @@ export default function SozlesmeImzaScreen({ route, navigation }) {
   };
   const yazdir = () => Linking.openURL(imzalaninca
     ? yazdirmaAdresi({ anahtar, ad: kayit.ad, ms, surum: kayit.surum, imza: kayit.imza, kod: kayit.kod })
-    : yazdirmaAdresi({ anahtar }));
+    : yazdirmaAdresi({ anahtar })).catch(() => Alert.alert('Açılamadı', 'Sayfayı açacak bir tarayıcı bulunamadı.'));
 
   return (
     <SafeAreaView style={st.kap} edges={['top']}>

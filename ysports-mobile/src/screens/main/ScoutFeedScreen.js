@@ -212,9 +212,9 @@ function DoneScreen({ matchCount, passCount, onReset, onViewList }) {
       <TouchableOpacity style={[s.doneBtn, { backgroundColor: C.green }]} onPress={onViewList}>
         <Text style={s.doneBtnText}>Listemi Gör</Text>
       </TouchableOpacity>
-      <TouchableOpacity style={[s.doneBtn, { backgroundColor: C.dim, marginTop: 10 }]} onPress={onReset}>
+      {onReset && <TouchableOpacity style={[s.doneBtn, { backgroundColor: C.dim, marginTop: 10 }]} onPress={onReset}>
         <Text style={[s.doneBtnText, { color: C.text2 }]}>Yeniden Başla</Text>
-      </TouchableOpacity>
+      </TouchableOpacity>}
     </View>
   );
 }
@@ -517,7 +517,7 @@ export default function ScoutFeedScreen({ navigation }) {
         <DoneScreen
           matchCount={matchCount}
           passCount={passCount}
-          onReset={handleReset}
+          onReset={total ? handleReset : null}
           onViewList={handleViewList}
         />
       ) : (

@@ -54,4 +54,11 @@ export function onerilenFiyat(paket, profil = {}, videoSayisi = 0) {
   return { alt: yuvarla(paket.taban[0] * k), ust: yuvarla(paket.taban[1] * k), gerekce };
 }
 
+/** Sponsorluk talebi destek sorusu olarak yöneticiye gider (yeni kural gerekmez). 18 yaş altının adı yazılmaz, yalnız kodu. */
+const TALEP = 'Sponsorluk talebi: ';
+export const talepMi = (soru) => String(soru || '').startsWith(TALEP);
+export const talepMetni = (p, paket, firma = '') => TALEP + [
+  p.cocuk ? '18 yaş altı sporcu (önce veliyle görüş)' : p.ad, [p.sporDali, p.sehir].filter(Boolean).join(' · '), `kod ${p.id}`,
+  `paket: ${paket ? paket.ad : 'henüz seçilmedi'}`, firma && `firma: ${firma}`].filter(Boolean).join(', ') + '.';
+
 export const tl = (n) => `₺${n.toLocaleString('tr-TR')}`;

@@ -242,3 +242,18 @@ Aynı klipler ve aynı kaynakların önceden kullanılmamış bölümleri; böl�
 - Raket klipleri tenis ve ağır çekim; masa tenisiyle ve normal hızda gerçek video hâlâ yok. Çekim notuna "Ağır çekim kullanma" eklendi.
 - Barfiks aynı videoda çalıştırmadan çalıştırmaya ±1 oynuyor.
 - Okçuluk, olta ve raket kliplerinin her biri tek videodan: başka kişi ve ortamda denenmedi.
+
+### Ölçüm eğitim programı (30 Aralık 2026)
+
+`node --no-warnings scripts/olcumEgitimi.mjs` gözle sayılmış 80 klibin pozunu 7 koşulda yeniden ölçer: asıl, titreme, 15 kare/sn, kayıp kare, ayna, uzak çekim, el titremesi. Toplam 560 deneme, 6 saniye. Poz verisi yalnız geliştirme bilgisayarındadır; yoksa program hiçbir şey ölçmeden çıkar.
+
+| | Doğru | Yanlış sayı | Reddetti |
+|--|--|--|--|
+| Başlangıç | %93,6 | %4,3 | %2,1 |
+| Düzeltmelerden sonra | %94,1 | %1,6 | %4,3 |
+
+- Raket, olta, sopa, golf: saniyede 18 karenin altında sayı vermez, "Videodan ölç" der. 15 kare/sn'de raket 3 yerine 6, sopa 1 yerine 2 sayıyordu.
+- Baş üstü atış: en hızlı atışın onda üçünden yavaş hareket sayılmaz (hazırlık atış sanılıyordu). Çok yavaş bir pas, sert atışla aynı çekimde sayılmayabilir.
+- Yay: gövde kayması 21'i geçerse süre vermez, telefonu sabitlemeni ister. Kamera dönen y3 klibinde artık yanlış süre yok.
+- Kalan 9 yanlışın 5'i ağır çekim raket klibinde (r1); basketbol şutu, top sektirme, dalma ve tekmede birer koşul.
+- Yüzde yalnız bu 80 klip içindir. Koşullar aynı kliplerden türetildi, yeni kişi ya da ortam sayılmaz. 40 hareketin gerçek klibi, 18 dalın kendi tekniği için kanıt yok.

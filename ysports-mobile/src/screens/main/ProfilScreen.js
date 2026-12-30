@@ -7,7 +7,8 @@
  * Geri almak için MainScreen'de BanaOzelAna'yı tekrar BanaOzelScreen yapmak yeter.
  */
 import React, { useState } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, StyleSheet, Image, Share, Linking, Dimensions } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, StyleSheet, Image, Share, Dimensions } from 'react-native';
+import { baglantiAc } from '../../services/destegeYaz';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect } from '@react-navigation/native';
 import { doc, getDoc } from 'firebase/firestore';
@@ -161,7 +162,7 @@ export default function ProfilScreen({ navigation, route }) {
                 <Text style={st.kareYazi}>Video yükle</Text>
               </TouchableOpacity>
               {videolar.map((v) => (
-                <TouchableOpacity key={v.id} style={st.kare} onPress={() => v.url && Linking.openURL(v.url)}>
+                <TouchableOpacity key={v.id} style={st.kare} onPress={() => v.url && baglantiAc(v.url)}>
                   <Ikon ad="oynat" boyut={34} renkli={renk.metin} />
                   <Text style={st.kareYazi} numberOfLines={1}>{v.baslik || v.title || v.sporDali || 'Video'}</Text>
                   {v.visibility !== 'public' && <Text style={st.kareDurum}>Gizli</Text>}

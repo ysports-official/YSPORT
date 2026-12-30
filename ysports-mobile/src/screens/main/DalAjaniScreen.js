@@ -45,7 +45,7 @@ export default function DalAjaniScreen({ route, navigation }) {
                 <Text style={st.cevap}>{x.c.metin}</Text>
                 {!!x.c.kaynak && <Text style={st.solgun}>{`Kaynak: ${x.c.kaynak}, ${x.c.tarih.split('-').reverse().join('.')} tarihinde okundu. Kurallar her sezon değişebilir.`}</Text>}
                 {!!x.c.secenek && <Secenek l={x.c.secenek} asil={x.c.genel ? null : x.soru} />}
-                {x.c.tur === 'bilmiyor' && (x.gonderildi === 'tamam' ? <Text style={st.solgun}>Yöneticiye gitti. Cevabı Yardımcın sayfasında, Soruların bölümünde görürsün.</Text>
+                {x.c.tur === 'bilmiyor' && role !== 'admin' && (x.gonderildi === 'tamam' ? <Text style={st.solgun}>Yöneticiye gitti. Cevabı Yardımcın sayfasında, Soruların bölümünde görürsün.</Text>
                   : <TouchableOpacity style={st.btn} disabled={!!x.gonderildi} onPress={() => yoneticiye(x)}><Text style={st.btnYazi}>{x.gonderildi ? 'Gönderiliyor…' : 'Yöneticiye sor'}</Text></TouchableOpacity>)}
                 {!!x.c.ilgili && <><Text style={st.solgun}>Bunu mu arıyordun?</Text><Secenek l={x.c.ilgili} /></>}
                 {!!x.c.git && role !== 'sponsor' && <TouchableOpacity style={st.btn} onPress={() => navigation.navigate(x.c.git.ekran, x.c.git.params)}><Text style={st.btnYazi}>{x.c.git.yazi}</Text></TouchableOpacity>}

@@ -3,8 +3,9 @@ import Ikon from '../../theme/Ikon';
 import React, { useState, useEffect } from 'react';
 import {
   View, Text, ScrollView, TouchableOpacity,
-  StyleSheet, StatusBar, FlatList, Alert, ActivityIndicator, Linking,
+  StyleSheet, StatusBar, FlatList, Alert, ActivityIndicator,
 } from 'react-native';
+import { baglantiAc } from '../../services/destegeYaz';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { sporIkonu } from '../../theme/sporIkonu';
@@ -91,7 +92,7 @@ export default function SportDetailScreen({ route, navigation }) {
               icon="web"
               label="Web Sitesi"
               value={fed.web || '—'}
-              onPress={fed.web ? () => Linking.openURL(`https://${fed.web}`) : undefined}
+              onPress={fed.web ? () => baglantiAc(`https://${fed.web}`) : undefined}
               pressable={!!fed.web}
             />
             {/* Kuruluş yılı ve lisanslı sporcu sayısı KALDIRILDI: kaynaksızdı,
@@ -100,7 +101,7 @@ export default function SportDetailScreen({ route, navigation }) {
               icon="card-account-details"
               label="Lisans Sorgulama"
               value="Spor Bilgi Sistemi"
-              onPress={() => Linking.openURL('https://spor.gsb.gov.tr')}
+              onPress={() => baglantiAc('https://spor.gsb.gov.tr')}
               pressable
               last={!fed.not}
             />

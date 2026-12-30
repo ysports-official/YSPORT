@@ -91,6 +91,10 @@ bekle('barfiks, tepede bilek omuz altında', olc('barfiks', (t) => ({ kalcaY: 1.
 bekle('barfiks değil, pazı bükme', olc('barfiks', (t) => ({ kol: cift(() => ({ omuz: 5, dirsek: 5 + 130 * dalga(t, 2) })) }), ON), 0);
 // Olta: son atışta kol önde kalır, geri gelmez.
 bekle('olta, son atışta kol önde kalıyor', olc('olta', (t) => ({ kol: [{}, oltaKol(t % 3, t > 9)] }), YAN), 4);
+// Baş üstü atış: aradaki yavaş hazırlık hareketi atış sayılmaz.
+bekle('baş üstü atış, yavaş hazırlıklar', olc('ust_atis', (t) => { const u = t % 6, a = u < 2 ? ani(u, 6, 0, 0.8) : Math.max(0, 1 - Math.abs(u - 4) / 1.2); return { kol: [{}, { omuz: 10 + 160 * a, dirsek: 60 - 50 * a }] }; }, YAN, { sure: 18 }), 3);
+// Az kareyle fazla sayan hızlı hareketler sayı vermez, videoya yönlendirir.
+for (const k of ['raket', 'olta', 'sopa', 'golf']) { const r = analizEt(kukla(S[k].poz, { kamera: S[k].k, fps: 14 }), HAREKETLER[k]); if (r.gecerli || !/Videodan ölç/.test(r.neden)) hata.push(`${k} 14 kare/sn: ${r.sayac} ${r.neden}`); }
 for (const [key, h] of Object.entries(HAREKETLER)) {
   if (h.futbol) continue;   // futbolOlcum.test.mjs denetler
   const s = S[key];

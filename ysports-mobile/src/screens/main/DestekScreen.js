@@ -92,7 +92,7 @@ export default function DestekScreen({ navigation, route }) {
                       <TouchableOpacity hitSlop={8} style={st.kucuk} onPress={() => oyVer(x, false)}><Text style={st.kucukYazi}>Yaramadı</Text></TouchableOpacity>
                     </> : <Text style={st.solgun}>{x.oy ? 'Teşekkürler.' : 'Teşekkürler. Yöneticiye sorabilirsin.'}</Text>)}
                     {x.gonderildi === 'tamam' ? <Text style={st.solgun}>Yöneticiye gitti. Cevap aşağıda, Soruların bölümünde görünecek.</Text>
-                      : <TouchableOpacity hitSlop={8} style={[st.kucuk, x.c.tur !== 'cevap' && st.vurgulu]} disabled={!!x.gonderildi} onPress={() => yoneticiye(x)}><Text style={st.kucukYazi}>{x.gonderildi ? 'Gönderiliyor…' : 'Yöneticiye sor'}</Text></TouchableOpacity>}
+                      : rol !== 'admin' && <TouchableOpacity hitSlop={8} style={[st.kucuk, x.c.tur !== 'cevap' && st.vurgulu]} disabled={!!x.gonderildi} onPress={() => yoneticiye(x)}><Text style={st.kucukYazi}>{x.gonderildi ? 'Gönderiliyor…' : 'Yöneticiye sor'}</Text></TouchableOpacity>}
                   </View>
                 )}
               </View>

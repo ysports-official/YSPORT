@@ -11,10 +11,11 @@
  * Video oynatıcı native modül istediği için video telefonun oynatıcısında açılır.
  */
 import React, { useEffect, useState } from 'react';
-import { View, Text, Image, ScrollView, TouchableOpacity, StyleSheet, ActivityIndicator } from 'react-native';
+import { View, Text, Image, ScrollView, TouchableOpacity, StyleSheet, ActivityIndicator, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { doc, getDoc, collection, query, where, limit, getDocs } from 'firebase/firestore';
-import { db } from '../../services/FirebaseConfig';
+import { auth, db } from '../../services/FirebaseConfig';
+import { soruGonder } from '../../components/useAnindaOgrenme';
 import { sponsoraGorunurMu, sponsorProfili } from '../../services/sponsorGorunum';
 import { kaydedilenler, kaydetDegistir } from '../../services/sponsorKaydet';
 import { SOSYAL_AGLAR } from '../../services/kartKurallari';
@@ -22,7 +23,7 @@ import { destegeYaz, baglantiAc } from '../../services/destegeYaz';
 import Ikon from '../../theme/Ikon';
 import { renk } from '../../theme';
 
-import { PAKETLER, onerilenFiyat, paketUygunMu, tl } from '../../services/sponsorPaketleri';
+import { PAKETLER, onerilenFiyat, paketUygunMu, talepMetni, tl } from '../../services/sponsorPaketleri';
 
 export default function SporcuDetayScreen({ route, navigation }) {
   const id = route?.params?.id;
@@ -55,11 +56,28 @@ export default function SporcuDetayScreen({ route, navigation }) {
     kaydedilenler().then((l) => setKayitli(l.includes(id)));
   }, [id, deneme]);
 
-  const iletisim = (paket) => {
+  const epostayla = (paket) => {
     destegeYaz(
       `Sponsorluk talebi — sporcu ${id}${paket ? ' — ' + paket.ad : ''}`,
       `Merhaba,\n\n${p.ad} (${p.sporDali || 'branş'} · ${p.sehir || 'il'}) ile sponsorluk için görüşmek istiyorum.\n${paket ? `Paket: ${paket.ad}\n` : ''}\nFirma:\nYetkili:\nTelefon:\n`);
   };
+  const [gonderiyor, setGonderiyor] = useState(false);
+  const talepGonder = async (paket) => {
+    if (gonderiyor) return;
+    setGonderiyor(true);
+    try {
+      const u = (await getDoc(doc(db, 'users', auth.currentUser.uid))).data() || {};
+      if (u.role === 'admin') { Alert.alert('Yönetici hesabı', 'Sponsorluk talepleri zaten sana gelir: Yönetici Paneli, Destek soruları.'); setGonderiyor(false); return; }
+      await soruGonder(talepMetni({ ...p, id }, paket, u.sponsorTercih?.firmaAdi), u.role);
+      Alert.alert('Talebin alındı', 'Y SPORTS yöneticisine gitti. Cevabı Bana Özel sekmesinde, Destek sayfasında görürsün.');
+    } catch (e) {
+      console.warn('sponsorluk talebi:', e.message);
+      Alert.alert('Gönderilemedi', 'Bağlantını kontrol edip yeniden dene ya da e-postayla yaz.', [{ text: 'Vazgeç', style: 'cancel' }, { text: 'E-postayla yaz', onPress: () => epostayla(paket) }]);
+    }
+    setGonderiyor(false);
+  };
+  const iletisim = (paket) => Alert.alert('Sponsorluk talebi', `${p.ad} için talebin${paket ? ` (${paket.ad})` : ''} Y SPORTS yöneticisine gönderilsin mi? Bu bir teklif ya da ödeme değil.`,
+    [{ text: 'Vazgeç', style: 'cancel' }, { text: 'Gönder', onPress: () => talepGonder(paket) }]);
 
   if (p === undefined) return <SafeAreaView style={st.kap}><ActivityIndicator color={renk.vurgu} style={{ marginTop: 80 }} /></SafeAreaView>;
 

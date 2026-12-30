@@ -9,8 +9,9 @@
  */
 import React, { useEffect, useState } from 'react';
 import {
-  View, Text, Image, TextInput, TouchableOpacity, StyleSheet, Alert, Linking, Share, ActivityIndicator,
+  View, Text, Image, TextInput, TouchableOpacity, StyleSheet, Alert, Share, ActivityIndicator,
 } from 'react-native';
+import { baglantiAc } from '../../services/destegeYaz';
 import KlavyeKaydir from '../../components/KlavyeKaydir';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { deleteField, doc, onSnapshot, setDoc, serverTimestamp } from 'firebase/firestore';
@@ -128,7 +129,7 @@ export default function SporcuKartScreen({ route, navigation }) {
 
         <Text style={st.bolum}>Tanıtım videosu</Text>
         {video?.url ? (
-          <TouchableOpacity style={st.video} onPress={() => Linking.openURL(video.url)}>
+          <TouchableOpacity style={st.video} onPress={() => baglantiAc(video.url)}>
             <Ikon ad="oynat" boyut={36} renkli={renk.metin} /><Text style={st.alt}>{video.title || 'Tanıtım videosu'}</Text>
           </TouchableOpacity>
         ) : (
@@ -175,7 +176,7 @@ export default function SporcuKartScreen({ route, navigation }) {
                 placeholder="@kullaniciadi veya link" placeholderTextColor={renk.metinSolgun}
                 value={taslak[ag] ?? sosyal[ag] ?? ''} onChangeText={(t) => setTaslak({ ...taslak, [ag]: t })} />
             ) : sosyal[ag] ? (
-              <TouchableOpacity style={{ flex: 1 }} onPress={() => Linking.openURL(url(sosyal[ag]))}>
+              <TouchableOpacity style={{ flex: 1 }} onPress={() => baglantiAc(url(sosyal[ag]))}>
                 <Text style={st.alt}>@{sosyal[ag]} {dogru[ag] ? <Text style={{ color: renk.basari }}>doğrulandı</Text> : <Text style={st.solgun}>{dogru[ag] === false ? '· kod bulunamadı; kodu ekleyip Düzenle ve Kaydet\'e bas' : '· il temsilcisi onayı bekleniyor'}</Text>}</Text>
               </TouchableOpacity>
             ) : <Text style={st.solgun}>—</Text>}
