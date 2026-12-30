@@ -19,7 +19,7 @@ export function useBaglanti(uid) {
       // 3 sn: kısa kopmalarda şerit yanıp sönmesin
       if (s.metadata.fromCache) bekle = setTimeout(() => setDurum('yok'), 3000);
       else setDurum((d) => (d === 'yok' ? 'geldi' : d));
-    }, () => {});
+    }, () => clearTimeout(bekle));   // sunucu reddettiyse internet vardır
     return () => { clearTimeout(bekle); birak(); };
   }, [uid]);
   useEffect(() => {

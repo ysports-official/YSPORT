@@ -168,14 +168,15 @@ export default function App() {
                 <Stack.Screen name="Main" component={MainScreen} initialParams={{ uid: user.uid, role: profile?.role }} />
               )
             ) : (
-              <>
+              // Anahtar şart: "Main" iki listede de var; anahtarsız, çıkıştan sonra gezinti eski sayfada kalıyordu.
+              <Stack.Group navigationKey="oturumsuz">
                 <Stack.Screen name="RoleSelect"    component={RoleSelectScreen} />
                 <Stack.Screen name="Login"         component={LoginScreen} />
                 <Stack.Screen name="Register"      component={RegisterScreen} />
                 <Stack.Screen name="ParentConsent" component={ParentConsentScreen} />
                 <Stack.Screen name="ConsentPending" component={ConsentPendingScreen} />
                 <Stack.Screen name="Main"          component={MainScreen} />
-              </>
+              </Stack.Group>
             )}
           </Stack.Navigator>
         </NavigationContainer>
