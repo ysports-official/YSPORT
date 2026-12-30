@@ -26,9 +26,12 @@ export function enYakin(w, sozluk) {
   }
   return [...a].filter((x) => sozluk.has(x) && x.length > 2)[0];
 }
+const harfsizler = new WeakMap();   // sözlük başına bir kez kurulur
 /** yazilar + bilinen sözcükler → [{ yer, ad, yanlis, dogru }] */
 export function denetle(yazilar, sozluk) {
-  const l = [], gorulen = new Set(), turkce = new Map([...sozluk].map((w) => [sade(w), w]));
+  const l = [], gorulen = new Set();
+  if (!harfsizler.has(sozluk)) harfsizler.set(sozluk, new Map([...sozluk].map((w) => [sade(w), w])));
+  const turkce = harfsizler.get(sozluk);
   for (const { yer, metin } of yazilar) {
     for (const b of yazimBul(metin)) l.push({ yer, ad: KURALLAR[b.kod], ...b });
     for (const [w] of metin.matchAll(SOZCUK)) {

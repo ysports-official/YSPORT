@@ -34,14 +34,16 @@ const EN_COK = 20;
 export function olc(ham, uid, hafta, simdi = Date.now()) {
   const bas = gunMs(hafta), son = bas + 7 * GUN, icinde = (t) => { const m = ms(t); return m >= bas && m < son; };
   const { sporcular = [], adaylar = [], duyurular = [], etkinlikler = [], kulup = 0 } = ham;
-  const yil = yaz(new Date(simdi)).slice(0, 4), benim = duyurular.filter((d) => d.createdBy === uid);
+  // Yaşı bilinmeyen de çocuk sayılır. Veli onayı gelmeden ölçüm ve değerlendirme önerilmez.
+  const onayli = (s) => s.isMinor === false || s.consentStatus === 'approved';
+  const bugun = yaz(new Date(simdi)), yil = bugun.slice(0, 4), benim = duyurular.filter((d) => d.createdBy === uid);
   const sayi = {
     sporcu: sporcular.length, kulup,
     aday: adaylar.filter((a) => !a.durum || a.durum === 'bekliyor').length,
-    veli: sporcular.filter((s) => s.isMinor === true && s.consentStatus !== 'approved').length,
-    dogrula: sporcular.filter(puanBekliyor).length,
-    degerlendir: sporcular.filter((s) => !s.kocPuani).length,
-    etkinlik: etkinlikler.filter((g) => g.startsWith(yil)).length,
+    veli: sporcular.filter((s) => !onayli(s)).length,
+    dogrula: sporcular.filter((s) => onayli(s) && puanBekliyor(s)).length,
+    degerlendir: sporcular.filter((s) => onayli(s) && !s.kocPuani).length,
+    etkinlik: etkinlikler.filter((g) => g.startsWith(yil) && g <= bugun).length,
   };
   return {
     sayi, duyuruVar: benim.some((d) => simdi - ms(d.createdAt) < 30 * GUN),
@@ -78,8 +80,9 @@ export function planYap(d, ogrenme = {}) {
 export function ogren(ogrenme, hedefler, d) {
   const y = { ...ogrenme };
   for (const h of hedefler) {
-    const b = bitenSayi(h, d), o = y[h.tip] || { v: 0, b: 0, k: ISLER[h.tip].ilk };
+    const b = bitenSayi(h, d), o = { v: 0, b: 0, ...y[h.tip] };
     const tekil = ['etkinlik', 'duyuru'].includes(h.tip);
+    if (!(o.k > 0)) o.k = ISLER[h.tip].ilk;
     const k = tekil ? 1 : b >= h.hedef ? Math.min(EN_COK, h.hedef < o.k ? o.k : Math.ceil(o.k * 1.5)) : b * 2 < h.hedef ? Math.max(1, Math.ceil(o.k / 2)) : o.k;
     // Eski haftalar zamanla unutulsun: son 8 hafta kadar ağırlık.
     const s = o.v >= 8 ? 0.5 : 1;
@@ -90,13 +93,13 @@ export function ogren(ogrenme, hedefler, d) {
 
 /** Panel her açılışta çağırır: hafta değiştiyse eskiyi kapatıp öğrenir ve yeni plan yapar; değişmediyse ilerlemeyi sayar. */
 export function ilerle(ozet, ham, uid, il, bugun, simdi = Date.now()) {
-  const hafta = haftaBasi(bugun), etkinlikler = (ozet?.etkinlikler || []).slice(-40);
+  const hafta = haftaBasi(bugun), etkinlikler = (ozet?.etkinlikler || []).filter((g) => /^\d{4}-\d\d-\d\d$/.test(g)).slice(-40);
   const h = { ...ham, etkinlikler };
-  let { hedefler = [], gecmis = [], ogrenme = {} } = ozet || {};
+  let hedefler = (ozet?.hedefler || []).filter((h) => ISLER[h.tip]), gecmis = ozet?.gecmis || [], ogrenme = ozet?.ogrenme || {};
   const ayniIl = ozet?.il === il;
   if (ozet && !ayniIl) { hedefler = []; }   // il değişti: eski ilin hedefi ölçülemez
   if (!ozet || !ayniIl || ozet.hafta !== hafta) {
-    if (hedefler.length) {
+    if (hedefler.length && ozet.hafta < hafta) {   // telefonun saati geri alındıysa yaşanmamış haftadan öğrenilmez
       const e = olc(h, uid, ozet.hafta, simdi);
       ogrenme = ogren(ogrenme, hedefler, e);
       gecmis = [...gecmis, { hafta: ozet.hafta, verilen: hedefler.length, biten: hedefler.filter((x) => bitenSayi(x, e) >= x.hedef).length }].slice(-12);
@@ -138,6 +141,6 @@ export function raporMetni(o, ham, uid, bugun) {
 /** Bütün illerde hangi öneri işe yarıyor? Yönetici görür. */
 export function neIseYariyor(ozetler) {
   const t = {};
-  for (const o of ozetler) for (const [tip, x] of Object.entries(o.ogrenme || {})) if (ISLER[tip]) { t[tip] = t[tip] || { v: 0, b: 0 }; t[tip].v += x.v; t[tip].b += x.b; }
+  for (const o of ozetler) for (const [tip, x] of Object.entries(o.ogrenme || {})) if (ISLER[tip] && x.v > 0) { t[tip] = t[tip] || { v: 0, b: 0 }; t[tip].v += x.v; t[tip].b += x.b; }
   return Object.entries(t).map(([tip, x]) => ({ tip, ...x })).sort((a, b) => b.b / b.v - a.b / a.v);
 }

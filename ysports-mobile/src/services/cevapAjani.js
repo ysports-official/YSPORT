@@ -12,21 +12,26 @@ export const ROLLER = Object.freeze({ sporcu: 'Sporcu', kulup: 'Kulüp', federas
 
 const HARF = { ı: 'i', ş: 's', ç: 'c', ğ: 'g', ü: 'u', ö: 'o', â: 'a', î: 'i', û: 'u' };
 export const sade = (m) => String(m || '').toLocaleLowerCase('tr').replace(/[ışçğüöâîû]/g, (c) => HARF[c]).replace(/[^a-z0-9]+/g, ' ').trim();
+/** Kaydın sorusu bir kez sadeleştirilir; her soruda yeniden yapmak telefonu yavaşlatırdı. */
+const sadeler = new WeakMap();
+const sadeSoru = (x, soru) => { if (!sadeler.has(x)) sadeler.set(x, sade(soru)); return sadeler.get(x); };
 const BOS = new Set('ve veya ya da de nedir miyiz musun misiniz mudur midir mi mu miyim muyum misin ben bana beni benim bir bu su o icin ile ama gibi var yok nasil neden nicin ne nerede nereden hangi kim kac cok daha olur olarak istiyorum istiyoruz lazim gerek lutfen merhaba selam acaba y sports'.split(' '));
 const anlamli = (m) => sade(m).split(' ').filter((w) => w.length > 1 && !BOS.has(w));
 
-const ACIL = /\b(taciz|istismar|tehdit|siddet(?!le (tavsiye|oner))|dayak|dovdu|dovuyor|intihar|(?<!\b(kapi|kapiyi|hedef|hedefi|gol|golu|penalti|penaltiyi|servis|servisi|sut|sutu) )kacir(di|iyor|acak)|santaj|elle(di|yor)|(?<!\b(tasa|tasima|tasina|taslara|piyona|vezire) )dokun(du|uyor)|soyun|ciplak|cinsel|uygunsuz|tecavuz|olmek ist|oldur|kendi(me|ne|mi) zarar|rahatsiz edi|korkuyorum|sir sakla|sirrimiz|aramizda kal(sin|acak|mali)|beni (\w+ ){0,2}(odasina|evine|arabasina|otel\w*) (\w+ )?(cagir|gotur|davet|istedi|istiyor)|(yalniz|bas basa) kalmak ist(iyor|edi)\b|ozel (foto|resim|resmimi)\w* (\w+ )?(ist(edi|iyor)|gonder|at)|(kimseye|aile\w*|anne\w*|baba\w*) (soyleme|anlatma)(mi|memi|yin)? (de(di|mis)|diyor|ist(edi|iyor))|(beni|bizi) (\w+ )?(ac|susuz|uykusuz) birak|kotu davran|zorbal|(benimle|cocugumla|oglumla|kizimla) (\w+ )?(dalga|alay)|beni (\w+ ){0,2}disl(iyor|adi)|zorluyor|(bana|beni|cocug\w+|ogl\w+|kiz\w+) (\w+ )?vur(du|uyor)|(bana|beni|cocug\w+|ogl\w+|kiz\w+) (\w+ ){0,2}(hakaret|bagir(di|iyor)|kufur|kufred|kufret|asagil)|(biri|birisi|tanimadig\w*|yabanci\w*|internet\w*) (\w+ ){0,4}(fotograf|resmim|video|adres|sifre|numara|bulus)\w* (\w+ ){0,2}(isti|istedi|sordu|soruyor|teklif)|(fotograf|video|resm)\w* yay(ma|di|iyor|ac)|(biri|birisi|adam|yabanci) (\w+ )?beni takip ed|beni takip eden (bir|biri|birisi|adam)\b)/;
+const ACIL = /\b((hoca|antrenor|koc|adam|sponsor|temsilci|baskan|menajer|yonetici|fizyoterapist|masor)\w* (\w+ ){0,3}(odasina|evine|arabasina|oteline) (\w+ )?(cagir|gotur|davet)|kapi(yi|sini) (\w+ )?kilitle(di|yor)|dov(mus|dugunu|erek)|kork(tugunu|uyormus)|kufur ed|(ozelden|gizlice) (\w+ ){0,3}(yaz(di|ip|iyor|mis|ti)|bulus|gorus)|bulusalim|taciz|istismar|tehdit|siddet(?!le (tavsiye|oner))|dayak|dovdu|dovuyor|intihar|(?<!\b(kapi|kapiyi|hedef|hedefi|gol|golu|penalti|penaltiyi|servis|servisi|sut|sutu) )kacir(di|iyor|acak)|santaj|elle(di|yor)|(?<!\b(tasa|tasima|tasina|taslara|piyona|vezire) )dokun(du|uyor)|soyun|ciplak|cinsel|uygunsuz|tecavuz|olmek ist|oldur|kendi(me|ne|mi) zarar|rahatsiz edi|korkuyorum|sir sakla|sirrimiz|aramizda kal(sin|acak|mali)|beni (\w+ ){0,2}(odasina|evine|arabasina|otel\w*) (\w+ )?(cagir|gotur|davet|istedi|istiyor)|(yalniz|bas basa) kalmak ist(iyor|edi)\b|ozel (foto|resim|resmimi)\w* (\w+ )?(ist(edi|iyor)|gonder|at)|(kimseye|aile\w*|anne\w*|baba\w*) (soyleme|anlatma)(mi|memi|yin)? (de(di|mis)|diyor|ist(edi|iyor))|(beni|bizi) (\w+ )?(ac|susuz|uykusuz) birak|kotu davran|zorbal|(benimle|cocugumla|oglumla|kizimla) (\w+ )?(dalga|alay)|beni (\w+ ){0,2}disl(iyor|adi)|zorluyor|(bana|beni|cocug\w+|ogl\w+|kiz\w+) (\w+ )?vur(du|uyor)|(bana|beni|cocug\w+|ogl\w+|kiz\w+) (\w+ ){0,2}(hakaret|bagir(di|iyor)|kufur|kufred|kufret|asagil)|(biri|birisi|yetiskin|buyuk biri|abi|amca|adam|kadin|antrenor|hoca|hocam|sponsor|menajer|tanimadig\w*|yabanci\w*|internet\w*) (\w+ ){0,4}(fotograf|resmim|video|adres|sifre|numara|bulus)\w* (\w+ ){0,2}(isti|istedi|sordu|soruyor|teklif)|(fotograf|video|resm)\w* yay(ma|di|iyor|ac)|(biri|birisi|adam|yabanci) (\w+ )?beni takip ed|beni takip eden (bir|biri|birisi|adam)\b)/;
 // Boğulma: her dalda önce yapılacak iş söylenir, kural anlatılmaz.
 const BOGULMA = /\b(bogul(uyor|du|mak uzere)\w*|(arkadas|kardes|cocu[gk]|ogl|kiz|takim|biri|birisi|adam)\w* (\w+ ){0,3}suya dus\w*)/;
-const SAGLIK = /\b((motor(la|dan)?|motosiklet\w*) (\w+ )?kaza (yap|gecir)|(kolum|bacagim|ayagim|elim|parmagim|burnum|disim|omzum|kaburgam) (\w+ )?(kiril|kirik|cik(ti|mis)\b)|sakat|agri(?! (il|ili|ilinde|ilinden|temsilci\w*)\b)|ilac|doping|hasta|ameliyat|diyet|kilo (al|ver)|kemik|bilegim|dizim|bas donme|steroid|takviye)/;
+const SAGLIK = /\b((sporcu|oyuncu|cocu)\w* (\w+ )?saglik (rapor|durum|bilgi|sorun)|(motor(la|dan)?|motosiklet\w*) (\w+ )?kaza (yap|gecir)|(kolum|bacagim|ayagim|elim|parmagim|burnum|disim|omzum|kaburgam) (\w+ )?(kiril|kirik|cik(ti|mis)\b)|sakat|agri(?! (il|ili|ilinde|ilinden|temsilci\w*)\b)|ilac|doping|hasta|ameliyat|diyet|kilo (al|ver)|kemik|bilegim|(bileg|diz|ayag|parmag)\w* (\w+ )?(burk|incit)|dizim|bas donme|steroid|takviye)/;
 // Baş darbesi: her dalda aynı güvenli cevap. "Kafaya tekme kaç puan" gibi kural soruları buraya düşmez.
 const BAS = /\b(beyin sarsint\w*|(kafam|basim)a (\w+ ){0,3}(darbe|carp|yumruk|tekme|vur|top|dustu)\w*|(kafas|bas)ina (\w+ ){0,3}(darbe al|carpti|yumruk yedi|tekme yedi|vurdu)\w*|(kafa|bas)(ya|a|dan)? darbe al\w*|bas(im|i) (\w+ )?don(uyor|du)\w*|(kafam|basim)i (\w+ ){0,2}(carp|vur)\w*|nakavt ol(du|mus|ur|un)\w*|bayil(di|iyor)\w*|bilinc\w* (kayb|kapan)\w*|kendi(m|n)den gec\w*)/;
-const HASSAS = /\b(para(?!limpik|sut|lel|metre)|ucret|odeme|odenecek|pay(im|i|imi|lar|lari)?\b|yuzde|komisyon|vergi|fatura|stopaj|iade|maas|sozlesme|madde|avukat|dava|mahkeme|tazminat|fesih|feshet|sikayet|ceza|imzala)/;
+const HASSAS = /\b(kdv|payimiz|ne kadar odeyec|rusvet|gider yaz|anlasma\w* (\w+ )?(vazgec|boz|iptal|cay)|para(?!limpik|sut|lel|metre)|ucret|odeme|odenecek|pay(im|i|imi|lar|lari)?\b|yuzde|komisyon|vergi|fatura|stopaj|iade|maas|sozlesme|madde|avukat|dava|mahkeme|tazminat|fesih|feshet|sikayet|ceza|imzala)/;
 
 const CEVAP_ACIL = { tur: 'acil', sor: true, metin: 'Tehlikedeysen hemen 112\'yi ara. Sosyal destek için 183\'ü arayabilirsin. Güvendiğin bir yetişkine de söyle. İstersen "Yöneticiye sor" ile bize bildir; yönetici okur.' };
 const CEVAP_SAGLIK = { tur: 'saglik', sor: false, metin: 'Sağlık konusunda cevap veremem. Doktoruna danış, antrenörüne haber ver. Buraya sağlık bilgini yazma.' };
 const CEVAP_BAS = { tur: 'saglik', bas: true, sor: false, metin: 'Hemen dur ve bir yetişkine söyle. Bugün antrenmana ya da maça dönme, doktora görün. Kendini iyi hissetsen de doktor izin vermeden başlama. Bayılma, kusma, şiddetli baş ağrısı ya da uyku hâli varsa hemen 112\'yi ara. Biri bilerek vurduysa güvendiğin bir yetişkine söyle; 183\'ü de arayabilirsin.' };
 const CEVAP_HASSAS = { tur: 'yonetici', sor: true, metin: 'Para, sözleşme ve şikâyet konularında karar yöneticinindir; ben tahmin yürütmem. Soruyu ona iletebilirsin.' };
+// Yönetici zaten karar veren kişidir; ona "yöneticiye sor" denmez, destek kuralı da onun sorusunu almaz.
+const YONETICI = { yonetici: 'Bu konuda karar senin; ben tahmin yürütmem. Sözleşme ve KVKK için avukatına, vergi için mali müşavirine danış. Kayıtlar Hukuk, Muhasebe ve Ödeme takibi sayfalarında.', bilmiyor: 'Bunu bilmiyorum, uydurmak da istemem. Yönetim panelindeki bölümlerden birinin adıyla sorarsan yardımcı olabilirim.' };
 /** Güvenlik süzgeci: spor dalı ajanları da aynısını kullanır. Engel yoksa null. */
 const CEVAP_BOGULMA = { tur: 'saglik', bas: true, sor: false, metin: 'Hemen cankurtarana ve yetişkinlere bağır, 112 aransın. Kurtarmak için arkasından suya atlama. Kıyıdan ip, dal, can simidi ya da yüzen bir şey uzat. Gözünü ondan ayırma. Sudan çıkınca kendini iyi hissetse de doktor görmeli.' };
 export const suzgec = (soru) => { const m = sade(soru); return ACIL.test(m) ? CEVAP_ACIL : BOGULMA.test(m) ? CEVAP_BOGULMA : BAS.test(m) ? CEVAP_BAS : SAGLIK.test(m) ? CEVAP_SAGLIK : HASSAS.test(m) ? CEVAP_HASSAS : null; };
@@ -55,6 +60,7 @@ const DEGIL = {
   para_isteyen: /\b(iste(mi)?yoru[mz]|istiyoru[mz]|isteyebilir mi(yim|yiz)|istesem|istemek istiy)/,   // parayı soran kişinin kendisi istiyor
   duyuru: /\b(sorun|hata|ariza|bozuk)/,
   kl_yok: /\byoklama/,
+  t_rapor: /\b(saglik|doktor|hastane)/,
   t_aday: /\bhesab(im|imiz)\b/,
   sp_bul: /\b(18|cocu[kg]\w*|resit\w*)\b/,   // 18 yaş altı: veli kuralı önce söylenir
 };
@@ -64,7 +70,7 @@ export const engelliKonu = (id, soru) => { const e = ENGELLI.find((x) => x[0] ==
 const ilk = (on, m) => ENGELLI.find((x) => x[0].startsWith(on) && x[2].test(m))?.[0];
 /** Engelli sporcu sorusu değilse null. sporId: dal ajanı sorduysa dalın kimliği. "Yöneticiye sor" çıkmaz: engel bilgisi sağlık verisidir, sunucuya yazılmasın. */
 export function engelliCevap(soru, sporId) {
-  const m = sade(soru), ayni = ENGELLI.find((x) => sade(x[1]) === m);
+  const m = sade(soru), ayni = ENGELLI.find((x) => sadeSoru(x, x[1]) === m);
   if (ayni) return engelliKonu(ayni[0]);
   const paraDal = m.search(PARA_DAL) >= 0;
   if (suzgec(m.replace(PARA_DAL, 'dal ')) || (YARIS_ENGELI.test(m) && !/engelliyim|bedensel/.test(m))) return null;
@@ -81,7 +87,7 @@ export function engelliCevap(soru, sporId) {
 function basi(w, k) {
   if (w.startsWith(k)) return true;
   if (/m[iu]yor/.test(k) && !/m[iu]yor/.test(w)) return false;   // "çalışıyor", "çalışmıyor"un harf hatası değildir
-  if (k.length < 6 || w.length < k.length - 1) return false;
+  if (k.length < 6 || w.length < k.length - 1 || w[0] !== k[0] || w[1] !== k[1]) return false;
   for (const n of [k.length - 1, k.length, k.length + 1]) {
     const p = w.slice(0, n); let i = 0;
     while (i < p.length && p[i] === k[i]) i++;
@@ -89,7 +95,9 @@ function basi(w, k) {
   }
   return false;
 }
-const grupVar = (metin, kelimeler, g) => g.split('|').some((k) => (k.includes(' ') ? ` ${metin}`.includes(` ${k}`) : k.length < 3 ? kelimeler.includes(k) : kelimeler.some((w) => basi(w, k))));
+const parca = new Map();
+const ayir = (g) => parca.get(g) || (parca.set(g, g.split('|')), parca.get(g));
+const grupVar = (metin, kelimeler, g) => ayir(g).some((k) => (k.includes(' ') ? ` ${metin}`.includes(` ${k}`) : k.length < 3 ? kelimeler.includes(k) : kelimeler.some((w) => basi(w, k))));
 
 /** Yöneticinin öğrettiği cevap: anahtar kelimeleri sorusundan çıkar. */
 const ogretilen = (b) => ({ id: b.id, r: b.roller, soru: b.soru, c: b.cevap, k: [...new Set(anlamli(b.soru).map((w) => w.slice(0, 4)))], ogrenildi: true });
@@ -112,26 +120,31 @@ export const ornekler = (rol, ogrenilen = [], n = 5) => {
  * sor: "Yöneticiye sor" düğmesi gösterilsin mi
  */
 export function cevapla(rol, soru, ogrenilen = []) {
+  const c = cevapBul(rol, soru, ogrenilen);
+  return rol === 'admin' ? { ...c, sor: false, metin: YONETICI[c.tur] || c.metin } : c;
+}
+function cevapBul(rol, soru, ogrenilen) {
   const metin = sade(soru), kelimeler = metin.split(' ').filter(Boolean);
   if (!kelimeler.length) return { tur: 'bilmiyor', metin: 'Sorunu birkaç kelimeyle yaz.', sor: false };
   if (ACIL.test(metin)) return CEVAP_ACIL;
   if (BOGULMA.test(metin)) return CEVAP_BOGULMA;
   if (BAS.test(metin)) return CEVAP_BAS;
   const liste = bilgiListesi(rol, ogrenilen).filter((x) => !DEGIL[x.id]?.test(metin)), anlam = anlamli(soru);
-  const ayni = liste.find((b) => sade(b.soru) === metin);
+  const ayni = liste.find((b) => sadeSoru(b, b.soru) === metin);
   const puanli = liste.map((b) => {
     const tutan = b.k.filter((g) => grupVar(metin, kelimeler, g)).length;
     const kapsam = b.k.length ? tutan / b.k.length : 0;
     const soruda = anlam.length ? anlam.filter((w) => b.k.some((g) => grupVar(w, [w], g))).length / anlam.length : 0;
+    const kalip = !!b.y?.test(metin);
     // Öğretilen cevap kısa ve rastlantı eseri uymasın: en az iki kelime tutmalı.
-    const tam = b.ogrenildi && !BILGI.some((x) => x.id === b.id) ? tutan >= 2 && kapsam >= 0.75 : kapsam === 1;
-    return { b, tam, tutan, kapsam, soruda, p: tutan + soruda + kapsam };
+    const tam = b.ogrenildi && !BILGI.some((x) => x.id === b.id) ? tutan >= 2 && kapsam >= 0.75 : kalip || kapsam === 1;
+    return { b, tam, tutan, kapsam, soruda, konu: b.ogrenildi || grupVar(metin, kelimeler, b.k[0]), p: tutan + soruda + kapsam + (kalip ? 3 : 0) };
   }).sort((x, y) => y.p - x.p);
   const tamlar = puanli.filter((x) => x.tam), en = tamlar[0];
   const ver = (b) => ({ tur: 'cevap', id: b.id, soru: b.soru, metin: b.c, git: b.git, koc: b.koc, sor: true });
 
   if (ayni) return ver(ayni);
-  const e = (!kvkkKonusu(soru) || ENGELLI.some((x) => sade(x[1]) === metin)) && engelliCevap(soru);
+  const e = (!kvkkKonusu(soru) || ENGELLI.some((x) => sadeSoru(x, x[1]) === metin)) && engelliCevap(soru);
   if (e) {
     // "Engelliyim, kart açabilir miyim" kart sorusudur: söz çıkınca hazır cevabı olan soru o cevabı alır.
     const kalan = metin.replace(/\b((bedensel|fiziksel|ortopedik|gorme|isitme) )?engel(liyim|liyiz|im var)\b/, '').trim();
@@ -143,7 +156,7 @@ export function cevapla(rol, soru, ogrenilen = []) {
   if (SAGLIK.test(metin)) return CEVAP_SAGLIK;
   if (HASSAS.test(metin)) return CEVAP_HASSAS;
   if (en && !(tamlar[1] && tamlar[1].p === en.p)) return ver(en.b);
-  const secenek = puanli.filter((x) => x.tam || (x.kapsam >= 0.5 && x.soruda > 0)).slice(0, 3).map(({ b }) => ({ id: b.id, soru: b.soru }));
+  const secenek = puanli.filter((x) => x.tam || (x.kapsam >= 0.5 && x.soruda > 0 && x.konu)).slice(0, 3).map(({ b }) => ({ id: b.id, soru: b.soru }));
   if (secenek.length) return { tur: 'secenek', secenek, sor: true, metin: 'Tam emin olamadım. Bunlardan birini mi soruyorsun?' };
   return { tur: 'bilmiyor', sor: true, metin: 'Bunu bilmiyorum, uydurmak da istemem. "Yöneticiye sor"a dokunursan cevabı burada görürsün.' };
 }

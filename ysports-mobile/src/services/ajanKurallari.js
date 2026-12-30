@@ -22,16 +22,20 @@ const adi = (s) => s?.fullName || [s?.ad, s?.soyad].filter(Boolean).join(' ') ||
 /** Her öneri aynı biçimde. anahtar: aynı öneri her gün yeniden yazılmasın (belge kimliği). */
 export const oneri = (ajan, anahtar, baslik, metin, veri = {}) => ({ ajan, anahtar: `${ajan}_${anahtar}`.replace(/[^\w-]/g, '_').slice(0, 140), baslik, metin, veri, durum: 'bekliyor' });
 
+/** Yaşı bilinmeyen de çocuk sayılır; veli onayı gelmeden ölçüm istenmez. */
+const onayli = (s) => s.isMinor === false || s.consentStatus === 'approved';
+
 /* ─── KAYIT ─── */
 export function kayitAjani(sporcular, simdi = Date.now()) {
   const l = [];
   for (const [id, s] of sporcular) {
-    const yas = simdi - ms(s.createdAt);
-    if (s.isMinor !== false && s.consentStatus === 'pending' && yas > 3 * GUN) {
-      l.push(oneri('kayit', `veli_${id}`, `${adi(s)}: veli onayı ${Math.floor(yas / GUN)} gündür bekliyor`,
+    const kayit = ms(s.createdAt), yas = simdi - kayit;   // tarihi okunamayan kayıt da hatırlatılır
+    // Onayını geri alan ya da reddeden veliye yeniden yazılmaz.
+    if (!onayli(s) && (!s.consentStatus || s.consentStatus === 'pending') && yas > 3 * GUN) {
+      l.push(oneri('kayit', `veli_${id}`, `${adi(s)}: veli onayı ${kayit ? `${Math.floor(yas / GUN)} gündür` : 'hâlâ'} bekliyor`,
         'Taslak (veliye): Merhaba, çocuğunuzun Y SPORTS kaydı onayınızı bekliyor. Uygulamayı indirip girişte "Veliyim" seçeneğiyle, kayıtta yazılan e-postayla girerek onaylayabilirsiniz. Onay vermezseniz profil kimseye görünmez.', { sporcu: id, kanal: 'veli_eposta' }));
     }
-    const eksik = ['sporDali', 'sehir'].filter((a) => !s[a]);
+    const eksik = ['sporDali', 'sehir'].filter((a) => !String(s[a] || '').trim());
     if (eksik.length && yas > 1 * GUN) {
       l.push(oneri('kayit', `eksik_${id}`, `${adi(s)}: profil eksik (${eksik.join(', ')})`,
         'Taslak (sporcuya): Profilini tamamla; branş ve il olmadan kulüpler seni bulamaz.', { sporcu: id, eksik, kanal: 'uygulama_bildirimi' }));
@@ -47,7 +51,7 @@ export function temsilciAjani(temsilciler, sporcular, sonOlcum = {}, simdi = Dat
     if (t.onayli !== true || !t.il) continue;
     const ilde = sporcular.filter(([, s]) => s.sehir === t.il);
     const bekleyen = ilde.filter(([, s]) => s.onayDurumu === 'bekliyor');
-    const olcumsuz = ilde.filter(([id]) => simdi - (sonOlcum[id] || 0) > 30 * GUN);
+    const olcumsuz = ilde.filter(([id, s]) => onayli(s) && simdi - (sonOlcum[id] || 0) > 30 * GUN);
     if (!bekleyen.length && !olcumsuz.length) continue;
     const gorevler = [
       ...bekleyen.slice(0, 10).map(([id, s]) => ({ sporcu: id, is: `${adi(s)} kaydını onayla ya da reddet` })),
@@ -62,20 +66,23 @@ export function temsilciAjani(temsilciler, sporcular, sonOlcum = {}, simdi = Dat
 /* ─── DESTEK ─── Bilmediğini uydurmaz: eşleşme zayıfsa yöneticiye sorar. */
 export const SSS = Object.freeze([
   { anahtar: ['veli', 'onay', 'çocuk', 'cocuk'], cevap: '18 yaş altı sporcunun profili veli onayı gelene kadar kimseye görünmez. Velin uygulamayı kendi telefonuna indirir, girişte "Veliyim, çocuğumun hesabını onaylayacağım"ı seçer ve kayıtta yazılan e-postayla girip onaylar.' },
-  { anahtar: ['sil', 'hesap', 'kapat'], cevap: 'Hesabını Bana Özel menüsündeki Hesabımı Sil sayfasından silebilirsin. Silinen veriler geri gelmez.' },
+  { anahtar: ['sil', 'hesap', 'hesab', 'kapat'], gerek: /(^| )(hesap|hesab|üyeli)[^ ]*( [^ ]+)* (sil|kapat)(?!ah)/, cevap: 'Hesabını Bana Özel menüsündeki Hesabımı Sil sayfasından silebilirsin. Silinen veriler geri gelmez.' },
   { anahtar: ['video', 'yükle', 'yukle'], cevap: 'Video Medya ekranından yüklenir. Açık profilde video herkese görünür; 18 yaş altında veli onayı gerekir.' },
   { anahtar: ['ölçüm', 'olcum', 'sprint', 'sıçrama', 'sicrama'], cevap: 'AI ölç ekranında Futbol → sprint ya da sıçrama seç. Telefon sabit, tüm vücut görünür, ışık yeterli olmalı; kontrol listesi yeşile dönünce ölçüm başlar.' },
   { anahtar: ['şifre', 'sifre', 'giriş', 'giris'], cevap: 'Giriş ekranında "Şifremi unuttum" ile e-postana sıfırlama bağlantısı gelir. Şifreni kimseyle paylaşma; Y SPORTS şifre sormaz.' },
 ]);
 const kelimeler = (x) => String(x || '').toLocaleLowerCase('tr').split(/[^a-zçğıöşü0-9]+/).filter(Boolean);
-const YONETICIYE = ['para', 'ödeme', 'odeme', 'iade', 'sözleşme', 'sozlesme', 'avukat', 'dava', 'şikayet', 'sikayet', 'taciz', 'kvkk'];
+const YONETICIYE = ['para', 'ödeme', 'odeme', 'iade', 'sözleşme', 'sozlesme', 'avukat', 'dava', 'şikayet', 'şikâyet', 'sikayet', 'taciz', 'kvkk',
+  'tl', 'ücret', 'ucret', 'vergi', 'fatura', 'sponsor', 'komisyon', 'tehdit', 'istismar', 'intihar', 'zarar', 'polis', 'mesaj', 'çalın', 'calin',
+  'sakat', 'ağrı', 'agri', 'yaralan', 'ilaç', 'ilac', 'doping', 'kilo', 'zayıfla', 'zayifla', 'hasta', 'doktor', 'takviye', 'kreatin', 'protein', 'vitamin', 'vurdu', 'dövdü', 'dovdu', 'şiddet', 'siddet', 'korkuyor', 'lira'];
 export function destekAjani(id, soru) {
   const k = kelimeler(soru);
   const hassas = k.some((w) => YONETICIYE.some((y) => w.startsWith(y)));
-  const puanli = SSS.map((s) => ({ s, p: s.anahtar.filter((a) => k.some((w) => w.startsWith(a))).length })).sort((a, b) => b.p - a.p);
+  const metin = k.join(' ');
+  const puanli = SSS.filter((s) => !s.gerek || s.gerek.test(metin)).map((s) => ({ s, p: s.anahtar.filter((a) => k.some((w) => w.startsWith(a))).length })).sort((a, b) => b.p - a.p);
   const en = puanli[0];
   if (hassas || !en || en.p < 1 || (puanli[1] && puanli[1].p === en.p)) {
-    return oneri('destek', id, 'Destek: yöneticinin cevabı gerekli', `Soru: "${String(soru).slice(0, 300)}". Ajan cevap bilmiyor${hassas ? ' (para/hukuk/şikâyet konusu)' : ''}; cevabı sen yaz.`, { soru: id, yoneticiyeSor: true, taslak: '' });
+    return oneri('destek', id, 'Destek: yöneticinin cevabı gerekli', `Soru: "${String(soru).slice(0, 300)}". Ajan cevap bilmiyor${hassas ? ' (para, hukuk, sağlık, güvenlik ya da şikâyet konusu)' : ''}; cevabı sen yaz.`, { soru: id, yoneticiyeSor: true, taslak: '' });
   }
   return oneri('destek', id, 'Destek: taslak cevap hazır', `Soru: "${String(soru).slice(0, 300)}"`, { soru: id, yoneticiyeSor: false, taslak: en.s.cevap });
 }

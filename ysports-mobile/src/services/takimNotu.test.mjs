@@ -35,6 +35,18 @@ for (const [a, b] of [
   ['Yasin 14 yaşında, dikey 41', 'Yasin Er:41'],
   ['dikey Kerem 44, Yasin 41. Yasin iptal', 'Kerem Ak:44'],
 ]) assert.equal(takimNotuAyikla(a, l2).map((k) => `${k.sporcu?.ad ?? '?'}:${k.deger}`).join(' '), b, a);
+// Art arda yazılan kişiler: sayı kadar sonuç varsa sırayla, yoksa kimseye.
+const l3 = ['Selin Kara', 'Baran Ok', 'Yusuf Tekin'].map((ad) => ({ ad }));
+for (const [a, b] of [
+  ['Selin ve Baran dikey 33 ve 41', 'Selin:33 Baran:41'],
+  ['Selin, Baran, Yusuf dikey 33, 41, 45', 'Selin:33 Baran:41 Yusuf:45'],
+  ['Selin Baran dikey 33 41', 'Selin:33 Baran:41'],
+  ['dikey Selin ve Baran 33 41, Yusuf 45', 'Selin:33 Baran:41 Yusuf:45'],
+  ['Selin ile Baran dikey 33', '?:33'],
+  ['Selin ve Baran dikey 33, 41, 45', '?:33 ?:41 ?:45'],
+  ['Selin geldi Baran gelmedi dikey 33', '?:33'],
+  ['dikey Selin 33, Baran yoktu, Yusuf 45', 'Selin:33 Yusuf:45'],
+]) assert.equal(takimNotuAyikla(a, l3).map((k) => `${k.sporcu?.ad.split(' ')[0] ?? '?'}:${k.deger}`).join(' '), b, a);
 assert.deepEqual(takimNotuAyikla('Efe dikey 41', []).map((k) => k.sporcu), [null]);
 assert.deepEqual(takimNotuAyikla('Emir dikey 41, Tolga 44', l).map((k) => k.adaylar?.map((x) => x.ad)), [['Emir Şimşek', 'Emir Çetin'], undefined]);
 const s = takimSayfalari([{ ad: 'Efe', kayitlar: [{ test: 'cmj', deger: 41, createdAt: 1 }] }, { ad: 'Zehra', kayitlar: [] }]);

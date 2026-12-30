@@ -30,7 +30,8 @@ export const KONULAR = Object.freeze({
 });
 
 /** Kimlik, hesap, telefon numarası ve e-posta kayda girmez: kayıtlar silinemediği için kişisel veri tutulmaz. */
-export const kisiselVeriVar = (m) => /\d[\d ]{8,}\d/.test(m) || /\S+@\S+\.\S+/.test(m);
+export const kisiselVeriVar = (m) => /\d[\d ]{8,}\d/.test(m) || /\S+@\S+\.\S+/.test(m) || /\w ?[[(](at|et)[\])] ?\w/i.test(m)
+  || /(^|\D)(\+?9?0[ .(-]*)?5\d\d[ .)-]*\d{3}[ .-]*\d\d[ .-]*\d\d(?!\d)/.test(m) || /(^|\D)0[ (]*[2-4]\d\d[ .)-]*\d{3}[ .-]*\d\d[ .-]*\d\d(?!\d)/.test(m);
 
 export function kayitOlustur(v, kayitlar, { metinler, sorular }, bugun) {
   const y = (k, ad, az, cok) => {
@@ -78,10 +79,18 @@ const sade = (m) => String(m).toLocaleLowerCase('tr').replace(/[ışçğüöâî
 /** Destek sorusu KVKK başvurusuysa konusu, değilse null. Kuşkuluysa başvuru sayılır: fazladan cevap vermek zararsızdır. */
 export function kvkkKonusu(soru) {
   const m = sade(soru), kendi = /\b(veri|bilgi|hesab|hesap|profil|foto|goruntu|resim|resm|uyelig|kayd|kayit)/;
-  if (/\b(onay|riza|izin|izn)\w*( \w+)? (geri|iptal)|vazgec\w* .*\b(onay|riza)/.test(m)) return 'veli';
-  if (/\b(sil(?!ind|inm[iu]s)|kaldir|kapat|yok et)/.test(m) && kendi.test(m)) return 'silme';
+  // Sızıntı önce gelir: Kurul'a bildirim süresi en kısa olan odur. İhlal olup olmadığına yönetici bakar.
+  if (/\b(veri|bilgi|hesab|hesap|sifre|foto|video)\w*( \w+){0,3} (calin|sizdi|sizmis|sizint|ele gec|hacklen|kirildi|kirilmis)/.test(m) || /\bbiri\w*( \w+){0,2} hesabim\w*( \w+)? (gir|kullan)|\bbaskas\w*( \w+){0,2} hesabim\w*( \w+)? (gir|kullan)/.test(m)
+    || /\bbaska(si|sinin| birinin| sporcunun| bir sporcunun| kisinin)( \w+)? (bilgi|veri|hesab|mesaj)\w*( \w+)? gor(uyor|unuyor|dum|undu)/.test(m)) return 'ihlal';
+  if (/\b(onay|riza|izin|izn|muvafakat)\w*( \w+)? (geri|iptal|kaldir)|vazgec\w* .*\b(onay|riza)|\b(onay|riza|izin|izn|muvafakat)\w* .*vazgec|\b(onayim|rizam|iznim)\w* cek/.test(m)
+    || /\bartik\b.*\b(izin|onay|riza)\w* (vermiyor|vermek istemiyor)|\b(izin|onay|riza)\w* (vermiyor|vermek istemiyor)\w* artik/.test(m)) return 'veli';
+  if (/\b(sil(?!ind|inm[iu]s)|kaldir|kapat|yok e[dt])/.test(m) && kendi.test(m)) return 'silme';
+  if (/\bunutulma hak|\buyelik\w* (cik|ayril)|\bbeni( \w+)? (sistem|uygulama|liste|kayit)\w* (cikar|sil)|\b(yayindan|internetten|siteden) (kalksin|cek|cikar|kaldir(in|iniz|il|ir m|ma))|\bbana ait\b.*\bsil|\bhicbir sey\w* kalmasin|\b(uyelig|hesab)\w* sonlandir/.test(m)
+    || /\b(video|data|adim|ismim|isim|cocugum|kizim|oglum)\w*.*\b(sil|kaldir|cikar|yok ed)(in|iniz|menizi|manizi|ilsin|insin|[ae]?r misin\w*|ir misin\w*)\b/.test(m)) return 'silme';
   if (/itiraz/.test(m) && /olcum|puan|yapay|analiz|sonuc/.test(m)) return 'itiraz';
-  if (/duzelt|yanlis/.test(m) && /\b(kisisel|veri|bilgi|dogum|adim|soyad)/.test(m)) return 'duzeltme';
+  if (/\b(olcum|puan|yapay|analiz)/.test(m) && !/\b(hakem|mac|juri)/.test(m) && /kabul etmiyor|haksiz|\b(yeniden|tekrar) (bak|degerlendir|incele)|\binsan\w*( \w+)? (bak|degerlendir|incele)/.test(m)) return 'itiraz';
+  if (/duzelt|yanlis|hatali/.test(m) && /\b(kisisel|veri|bilgi|dogum|adim|soyad|ismim|boyum|kilom|cinsiyetim)/.test(m) || /\bsoyad\w* degis/.test(m)) return 'duzeltme';
+  if (/\b6698\b|\bhakkimda( \w+)? (ne|neler|hangi|tutulan|topla\w*|sakla\w*|bil\w*)\b|\b(veri|bilgi)lerim\w*( \w+){0,2} (kopya|yurt|sakla|tutul|zarar|tazminat|ucuncu|satt|satil)/.test(m)) return 'bilgi';
   return /kvkk|kisisel veri|hangi (veri|bilgi)|(veri|bilgi)lerim\w* (\w+ )?(iste|gor|ogren|ver|paylas|aktar)/.test(m) ? 'bilgi' : null;
 }
 /** destek: [{ id, soru, cevaplandi, gun, cevapGun }] — KVKK isteği olanlar kendiliğinden başvuru sayılır, cevaplanınca kapanır. */
@@ -89,6 +98,8 @@ export function basvurular(kayitlar, bugun, destek = []) {
   const l = gecerli(kayitlar);
   const gelen = destek.flatMap((d) => { const konu = kvkkKonusu(d.soru); return konu ? [{ id: `destek_${d.id}`, destek: true, konu, tarih: d.gun, not: 'Destek sorusundan geldi', cevap: d.cevaplandi ? { tarih: d.cevapGun || d.gun, not: 'Destekten cevaplandı' } : null }] : []; });
   return [...l.filter((k) => k.tur === 'basvuru'), ...gelen].map((b) => {
+    // Konusu ya da tarihi okunamayan başvuru denetimi durdurmaz, bozuk diye gösterilir.
+    if (!Object.hasOwn(KONULAR, b.konu) || !gunMu(b.tarih) || b.tarih > bugun) return { ...b, bozuk: true, ad: KONULAR[b.konu]?.ad || 'Konusu okunamayan başvuru', tarih: gunMu(b.tarih) ? b.tarih : bugun, sonGun: bugun, sonuc: b.cevap || l.find((k) => k.tur === 'sonuc' && k.hedef === b.id) || null, gecikti: false };
     const sonuc = b.cevap || l.find((k) => k.tur === 'sonuc' && k.hedef === b.id) || null, sonGun = KONULAR[b.konu].son(b.tarih);
     return { ...b, ad: KONULAR[b.konu].ad, sonGun, sonuc, gecikti: sonuc ? sonuc.tarih > sonGun : sonGun < bugun };
   }).sort((x, y) => !!x.sonuc - !!y.sonuc || x.sonGun.localeCompare(y.sonGun));
@@ -132,6 +143,7 @@ export function soruDosyasi(kime, { kayitlar, sorular, metinler }) {
 export const KURALLAR = Object.freeze({
   COCUK_ACIK: ['hata', '18 yaşından küçük sporcunun profili veli onayı olmadan herkese açık', 'Profili hemen kısıtla ve veli onayını kontrol et.'],
   BASVURU_GECIKTI: ['hata', 'Başvurunun yasal süresi geçti', 'Hemen sonuçlandır ve avukata haber ver.'],
+  KAYIT_BOZUK: ['hata', 'Başvuru kaydı okunamıyor', 'Kaydı iptal et, doğru konu ve tarihle yeniden yaz. Süre işlemeye devam eder.'],
   BASVURU_YAKIN: ['uyari', 'Başvurunun son günü yaklaşıyor', 'Son günden önce yazılı cevap ver ve sonucu işle.'],
   DESTEKTE_BASVURU: ['uyari', 'Destekten yeni KVKK başvurusu geldi', 'İsteği yerine getir ve Destek soruları ekranından cevapla. Cevaplayınca kendiliğinden kapanır.'],
   METIN_CELISKI: ['hata', 'Sözleşme metni uygulamayla çelişiyor', 'Avukat onayıyla metni düzelt. O zamana kadar gerçek anlaşma imzalatma.'],
@@ -139,6 +151,8 @@ export const KURALLAR = Object.freeze({
   METIN_ONAYSIZ: ['uyari', 'Metnin bu sürümünü avukat onaylamadı', 'Avukata gönder; onaylayınca onayı işle.'],
   SORU_BEKLIYOR: ['uyari', 'Anlaşma imzalamadan önce cevaplanması gereken soru var', 'Avukata veya mali müşavire sor, cevabı işle.'],
   ON_SEKIZ: ['uyari', 'Sporcu 18 yaşını doldurdu, hesabı hâlâ çocuk hesabı', 'Sporcunun kendi onayını al. Eski görüntü izinlerini sona erdirme hakkı var.'],
+  YAS_CELISKI: ['hata', 'Hesap yetişkin görünüyor, ama doğum tarihi 18 yaşından küçük diyor', 'Doğum tarihini kişiye ve velisine sor. Cevap gelene kadar profili kısıtla.'],
+  DOGUM_BOZUK: ['uyari', 'Doğum tarihi gerçek olamaz', 'Doğru tarihi kişiden ya da velisinden öğren.'],
   VELI_GERI_ALDI: ['uyari', 'Veli onayını geri aldı', 'İçeriğin yayından kalktığını kontrol et.'],
   ON_BES_ALTI: ['uyari', '15 yaşından küçük kullanıcı var', 'Avukatın 5651 sayılı Kanun cevabını al. O zamana kadar bu yaşta yeni hesap açılmıyor.'],
   GENC_ACIK: ['uyari', '15-17 yaşındaki sporcunun profili herkese açık', 'Yeni sosyal ağ yönetmeliği bu yaşta gizli hesap istiyor. Avukata sor (a18); cevap gelene kadar yeni profil açma.'],
@@ -155,10 +169,11 @@ const onSekizDoldu = (dogum, bugun) => {
 };
 
 /** Ay bilinirse yaş ay üzerinden; yalnız yıl varsa kesin küçükse true. */
-const onBesAlti = (dogum, bugun) => {
+const yasAlti = (ay) => (dogum, bugun) => {
   const [y, a = 1] = String(dogum || '').split('-').map(Number), [by, ba] = bugun.split('-').map(Number);
-  return y > 1900 && (by - y) * 12 + ba - a < 180;
+  return y > 1900 && (by - y) * 12 + ba - a < ay;
 };
+const onBesAlti = yasAlti(180), onSekizAlti = yasAlti(216);
 
 /** izler: [{ ad, sonuc }] · ozetler: [{ id, rol, sozlesme, aydinlatma }] · sporcular: [{ id, ad, isMinor, consentStatus, visibility, dogum }] */
 export function hukukDenetle({ kayitlar = [], metinler = [], sorular = [], ozetler = [], sporcular = [], destek = [], anlasmalar = [], izler = [], bugun }) {
@@ -166,12 +181,18 @@ export function hukukDenetle({ kayitlar = [], metinler = [], sorular = [], ozetl
 
   for (const x of basvurular(kayitlar, bugun, destek)) {
     if (x.sonuc) continue;
+    if (x.bozuk) { ekle('KAYIT_BOZUK', `${x.ad} · kayıt ${x.id}`); continue; }
     if (x.gecikti) ekle('BASVURU_GECIKTI', `${x.ad} · geliş ${goster(x.tarih)} · son gün ${goster(x.sonGun)}`);
     else if (x.sonGun <= gunEkle(bugun, 7)) ekle('BASVURU_YAKIN', `${x.ad} · son gün ${goster(x.sonGun)}`);
     else if (x.destek) ekle('DESTEKTE_BASVURU', `${x.ad} · geliş ${goster(x.tarih)} · son gün ${goster(x.sonGun)}`);
   }
 
+  for (const k of gecerli(kayitlar)) if (k.tur === 'sonuc' && !kayitlar.some((x) => x.tur === 'basvuru' && x.id === k.hedef)) ekle('KAYIT_BOZUK', `Başvurusu olmayan sonuç · kayıt ${k.id}`);
+
   for (const s of sporcular) {
+    const yil = Number(String(s.dogum || '').split('-')[0]);
+    if (s.dogum && !(yil > Number(bugun.slice(0, 4)) - 110 && yil <= Number(bugun.slice(0, 4)))) ekle('DOGUM_BOZUK', s.ad);
+    else if (s.isMinor === false && onSekizAlti(s.dogum, bugun)) ekle('YAS_CELISKI', s.ad);
     // Yaşı bilinmeyen kişi çocuk sayılır.
     if (s.isMinor === false) continue;
     if (s.visibility === 'public' && s.consentStatus !== 'approved') ekle('COCUK_ACIK', s.ad);

@@ -1,6 +1,7 @@
 /**
  * MEVZUAT — hukuk kontrolünün dayandığı maddeler. Kısa ve kendi cümlelerimizle özet; aslı bağlantıda.
  * Kaynak: mevzuat.gov.tr (resmî konsolide metin). Anayasa baştan sona, öteki kanunların ilgili maddeleri 28.12.2026'da okundu.
+ * KVKK m.12/5, 13, 14 ile Ceza Kanunu m.135 ve 138: 30.12.2026'da okundu.
  * Hukuki görüş değildir. Madde eklerken aslını oku; numarayı ve özeti ezberden yazma.
  */
 export const OKUNDU = '2026-12-28';
@@ -38,6 +39,9 @@ export const MADDELER = {
   kv10: ['kvkk', '10', 'Veri alınırken kişiye kimin, neden, ne topladığı ve hakları anlatılır.'],
   kv11: ['kvkk', '11', 'Kişi, yalnız otomatik analizle aleyhine çıkan sonuca itiraz edebilir.'],
   kv12: ['kvkk', '12', 'Veri sorumlusu veriyi korumak ve denetlemek zorundadır.'],
+  kv12i: ['kvkk', '12/5', 'Veri kanuna aykırı yolla ele geçirilirse en kısa sürede ilgili kişiye ve Kurul\'a bildirilir.'],
+  kv13: ['kvkk', '13', 'Başvuru en geç 30 günde sonuçlanır. Ret gerekçeli olur; cevap yazılı ya da elektronik verilir.'],
+  kv14: ['kvkk', '14', 'Cevap gelmezse ya da yetersizse kişi, cevaptan sonra 30, başvurudan sonra en geç 60 gün içinde Kurul\'a gider.'],
   tm14: ['medeni', '14 ve 16', 'Küçük, yasal temsilcisinin rızası olmadan kendi işlemiyle borç altına giremez.'],
   tm24: ['medeni', '24', 'Kişilik hakkına, rıza ya da kanuni bir sebep yoksa dokunulamaz.'],
   tm336: ['medeni', '336', 'Evlilik sürerken anne ve baba velayeti birlikte kullanır.'],
@@ -58,6 +62,8 @@ export const MADDELER = {
   vu231: ['vuk', '231', 'Fatura, hizmetten sonra en geç 7 gün içinde düzenlenir.'],
   vu253: ['vuk', '253', 'Defter ve belgeler, izleyen yılın başından itibaren 5 yıl saklanır.'],
   tc136: ['ceza', '134 ve 136', 'Özel hayatı ihlal etmek ve kişisel veriyi hukuka aykırı olarak yaymak suçtur.'],
+  tc135: ['ceza', '135', 'Kişisel veriyi hukuka aykırı olarak kaydetmek suçtur.'],
+  tc138: ['ceza', '138', 'Kanundaki süre geçtiği hâlde veriyi yok etmemek suçtur.'],
   sy5: ['sponsorluk', '5', 'Kişiye sponsorluk, izin verilen yarışmalar için lisanslı sporcuya yapılır.'],
   sy8: ['sponsorluk', '8', 'Sözleşme yazılıdır; adres, vergi, tutar, süre, yer, banka hesabı ve uyuşmazlık yolu yazar. Sporcu örneğini 10 gün içinde Bakanlığa verir.'],
   sy12: ['sponsorluk', '12', 'Nakit destek, desteklenen kişinin banka hesabına yatırılır.'],

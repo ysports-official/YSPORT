@@ -159,7 +159,7 @@ export function kilitDenetle(kapanislar, tarih) {
 
 /** "1.234,56" → 123456. Belirsiz yazım ("12.50") kabul edilmez: 12,50 mi 1250 mi bilinemez. */
 export function kurusOku(metin) {
-  const m = String(metin ?? '').trim();
+  const m = String(metin ?? '').replace(/^\s*₺|(TL|₺)\s*$/i, '').trim();
   if (!/^(\d{1,3}(\.\d{3})+|\d+)(,\d{1,2})?$/.test(m)) return null;
   const [tam, kes = ''] = m.replace(/\./g, '').split(',');
   const k = Number(tam) * 100 + Number(kes.padEnd(2, '0'));
@@ -167,7 +167,7 @@ export function kurusOku(metin) {
 }
 /** "28.12.2026" → "2026-12-28"; geçersizse null */
 export function tarihOku(metin) {
-  const m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(String(metin ?? '').trim());
+  const m = /^(\d{1,2})([./-])(\d{1,2})\2(\d{4})$/.exec(String(metin ?? '').trim());
   if (!m) return null;
-  try { return gun(`${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`); } catch { return null; }
+  try { return gun(`${m[4]}-${m[3].padStart(2, '0')}-${m[1].padStart(2, '0')}`); } catch { return null; }
 }

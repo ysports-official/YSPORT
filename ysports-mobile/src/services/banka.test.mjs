@@ -2,6 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { adaylar, anlasmaAdaylari, bankaDurumu, dokumOku, metneCevir, otomatikler, satirFisi, satirlariBirlestir, turler } from './banka.js';
 import { HESAP, ayOzeti, giderBelgesi, giderOdemesi, tersKayit } from './muhasebe.js';
+import { DOKUM, ONERI, OTOMATIK, TARIH, TUTAR } from './muhasebeSinavi.mjs';
+import { kurusOku, tarihOku } from './muhasebe.js';
 
 const B = '2026-12-28';
 const TR = 'Örnek Banka A.Ş.\nHesap;TR12 0001 0002 0003 0004 0005 06\n\nİşlem Tarihi;Dekont No;Açıklama;Tutar;Bakiye\n03.12.2026;D1;"EFT; MARKA";1.200,00;6.200,00\n04.12.2026 10:15;D2;EFT ÜCRETİ;-12,50;6.187,50\n05/12/2026;D2;BSMV;-0,63;6.186,87\nToplam;;;;\n';
@@ -86,3 +88,10 @@ test('yalnız kesin hareket otomatik kaydedilir', () => {
   assert.deepEqual(o(d, { eslesmeler: [{ satir: id, anahtar: 'banka_x' }] }), [], 'iptal edilmiş kayıt yeniden yazılmaz');
   assert.deepEqual(o(d, { kapanislar: [{ ay: '2026-12', durum: 'kapali' }] }), [], 'kapalı ay');
 });
+
+const cikan = (aciklama) => ({ tarih: '2026-12-10', no: '', kurus: -1250, bakiye: 98750, aciklama });
+const bosVeri = { defter: [], anlasmalar: [], olaylar: [], eslesmeler: [], kapanislar: [] };
+const oku = (m) => { try { return dokumOku(m, B).satirlar.map((s) => s.kurus).join(); } catch { return 'HATA'; } };
+for (const [ad, l, f] of [['tutar', TUTAR, kurusOku], ['tarih', TARIH, tarihOku], ['döküm', DOKUM, oku], ['öneri', ONERI, (a) => turler(cikan(a), bosVeri, B)[0]],
+  ['otomatik', OTOMATIK, (a) => otomatikler({ ...bosVeri, dokumler: [{ bas: '2026-12-10', son: '2026-12-10', acilis: 100000, kapanis: 98750, satirlar: [cikan(a)] }] }, B)[0]?.tur || null]])
+  for (const [y, b] of l) test(`${ad}: ${y}`, () => assert.equal(f(y), b));

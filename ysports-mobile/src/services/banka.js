@@ -42,20 +42,20 @@ function tablo(metin, ayrac) {
 
 function basliklar(satir) {
   const s = satir.map(sade), bul = (...r) => { for (const x of r) { const i = s.findIndex((h) => x.test(h)); if (i >= 0) return i; } return -1; };
-  const k = { tarih: bul(/^islem tarihi/, /^tarih/, /tarih/), bakiye: bul(/bakiye/), tutar: bul(/tutar/), borc: bul(/^borc/, /cikan/), alacak: bul(/^alacak/, /giren/), no: bul(/dekont/, /^fis/, /islem no/, /referans/, /^ref/), aciklama: bul(/aciklama/) };
+  const k = { tarih: bul(/^islem tarihi/, /^tarih/, /tarih/), bakiye: bul(/bakiye/), tutar: bul(/tutar/), borc: bul(/^borc/, /cikan/), alacak: bul(/^alacak/, /giren/), no: bul(/dekont/, /^fis/, /islem no/, /referans/, /^ref/), aciklama: bul(/aciklama/), yon: bul(/^(b a|a b|borc alacak|alacak borc|yon|islem yonu)$/) };
   return k.tarih >= 0 && k.bakiye >= 0 && k.tarih !== k.bakiye && (k.tutar >= 0 || (k.borc >= 0 && k.alacak >= 0)) ? k : null;
 }
 
 /** TR: 1.234,56 · EN: 1,234.56. Hangisi olduğu dosyanın tümünden anlaşılır, bakiye sağlaması doğrular. */
 function sayi(metin, en) {
-  const m = /^([+-]?)\s*([\d.,]+)\s*(-?)$/.exec(String(metin).replace(/[\u00a0\s]*(TL|TRY|₺)[\u00a0\s]*/i, '').replace(/\u2212/g, '-').trim());
+  const m = /^([+-]?)\s*([\d.,]+)\s*(-?)$/.exec(String(metin).replace(/^\s*\(([^()-]+)\)\s*$/, '-$1').replace(/[\u00a0\s]*(TL|TRY|₺)[\u00a0\s]*/i, '').replace(/\u2212/g, '-').trim());
   if (!m || (m[1] && m[3])) return null;
   const k = kurusOku(en ? m[2].replace(/[.,]/g, (c) => (c === '.' ? ',' : '.')) : m[2]);
   return k === null ? null : m[1] === '-' || m[3] ? 0 - k : k;
 }
 function tarihBul(metin) {
-  const a = /^(\d{1,2})[./-](\d{1,2})[./-](\d{4})\b/.exec(metin), b = /^(\d{4})-(\d{2})-(\d{2})/.exec(metin);
-  const t = a ? `${a[3]}-${a[2].padStart(2, '0')}-${a[1].padStart(2, '0')}` : b ? b[0] : '';
+  const a = /^(\d{1,2})[./-](\d{1,2})[./-](\d{4}|\d{2})\b/.exec(metin), b = /^(\d{4})-(\d{2})-(\d{2})/.exec(metin);
+  const t = a ? `${a[3].length === 2 ? '20' : ''}${a[3]}-${a[2].padStart(2, '0')}-${a[1].padStart(2, '0')}` : b ? b[0] : '';
   return t && !Number.isNaN(Date.parse(t)) && new Date(t).toISOString().slice(0, 10) === t ? t : null;
 }
 const zincir = (l) => l.every((x, i) => !i || l[i - 1].bakiye + x.kurus === x.bakiye);
@@ -83,7 +83,12 @@ export function dokumOku(metin, bugun) {
     for (const s of govde) {
       const tarih = tarihBul(cek(s, k.tarih)), bakiye = sayi(cek(s, k.bakiye), en);
       let kurus;
-      if (k.tutar >= 0) kurus = sayi(cek(s, k.tutar), en);
+      if (k.tutar >= 0) {
+        kurus = sayi(cek(s, k.tutar), en);
+        // Yönü ayrı sütunda (B/A) yazan döküm: bakiye sağlaması ilk satırın yönünü yakalayamaz, sütundan okunur.
+        const y = k.yon >= 0 && kurus !== null ? /^(b|borc|cikan)$|^(a|alacak|giren)$/.exec(sade(cek(s, k.yon))) : 0;
+        if (y !== 0) kurus = y ? Math.abs(kurus) * (y[1] ? -1 : 1) : null;
+      }
       else {
         const b = cek(s, k.borc) ? sayi(cek(s, k.borc), en) : 0, a = cek(s, k.alacak) ? sayi(cek(s, k.alacak), en) : 0;
         kurus = a === null || b === null || (a && b) ? null : Math.abs(a) - Math.abs(b);
@@ -173,7 +178,7 @@ export function turler(s, { defter, anlasmalar, olaylar }, bugun) {
   if (s.kurus > 0) return anlasmaAdaylari(s, anlasmalar, olaylar, bugun).length ? ['anlasma', 'ortak'] : [null, 'tahsilat', 'ortak'];
   const l = ['gider', 'masraf', 'vergi', 'ortak'];
   const giderVar = defter.some((f) => f.anahtar.startsWith('gider_') && !iptalMi(defter, f) && f.satirlar.some((x) => x.hesap === HESAP.saticilar && x.alacak === 0 - s.kurus));
-  const ilk = giderVar ? 'gider' : /\b(vergi|gib|sgk|vergi dairesi)\b/.test(m) ? 'vergi' : /masraf|ucret|komisyon|bsmv/.test(m) ? 'masraf' : null;
+  const ilk = giderVar ? 'gider' : /\b(vergi(si|ler|leri|lendirme)?|gib|sgk|sosyal guvenlik|\d[abc] prim|mtv|kdv ?\d|kdv (tahsil|odeme|beyan)\w*|muhtasar|bag ?kur|gelir idaresi|v d|stopaj)\b/.test(m) ? 'vergi' : /masraf|bsmv|kkdf|kart aidat|\b(havale|eft|fast|islem|isletim|hesap|kart|swift|pos|isyeri) (ucret|komisyon)/.test(m) ? 'masraf' : null;
   return [ilk, ...l.filter((x) => x !== ilk)];
 }
 
@@ -182,6 +187,7 @@ export function turler(s, { defter, anlasmalar, olaylar }, bugun) {
  *  anlasma: faturası kesilmiş, tutarı kuruşuna tutan TEK anlaşma, TEK hareket
  *  gider: açıklamada satıcının adı geçiyor ve aynı tutarda gider belgesi var · masraf: bankanın kendi kesintisi, en çok 1.000 TL
  */
+const BANKA_SOZU = /\b(bsmv|kkdf|hesap|isletim|masraf\w*|havale|eft|fast|islem\w*|ucret\w*|komisyon\w*|banka\w*|transfer\w*|giden|gelen|internet|mobil|sube\w*|atm|kart|aidat\w*|yillik|aylik|donem\w*|tarih\w*|ref\w*|swift|dekont|numara\w*|ocak|subat|mart|nisan|mayis|haziran|temmuz|agustos|eylul|ekim|kasim|aralik)\b/g;
 export function otomatikler(veri, bugun) {
   const { defter, anlasmalar, olaylar, eslesmeler, kapanislar } = veri, d = bankaDurumu(veri);
   const canli = defter.filter((f) => f.anahtar.startsWith('gider_') && !iptalMi(defter, f));
@@ -195,7 +201,9 @@ export function otomatikler(veri, bugun) {
     const m = ` ${sade(s.aciklama)} `, ayni = canli.filter((f) => f.satirlar.some((x) => x.hesap === HESAP.saticilar && x.alacak === 0 - s.kurus));
     const adi = (f) => sade(f.aciklama.replace(/^Gider: /, '')).split(' ').filter((x) => x.length > 2).slice(0, 2);
     if (ayni.some((f) => adi(f).length && adi(f).every((x) => m.includes(` ${x} `)))) return [{ s, tur: 'gider' }];
-    return !ayni.length && s.kurus >= -100000 && / (bsmv|hesap isletim|masraf|masrafi|(havale|eft|fast|islem) ucreti) /.test(m) ? [{ s, tur: 'masraf' }] : [];
+    // Bankanın kendi sözleri dışında bir ad ya da iş geçiyorsa kişiye giden para olabilir: kullanıcıya sorulur.
+    const yabanci = m.replace(BANKA_SOZU, ' ').split(' ').some((x) => /[a-z]{3}/.test(x));
+    return !ayni.length && !yabanci && s.kurus >= -100000 && / (bsmv|hesap isletim|masraf|masrafi|(havale|eft|fast|islem) ucreti) /.test(m) ? [{ s, tur: 'masraf' }] : [];
   });
 }
 
