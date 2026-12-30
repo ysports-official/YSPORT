@@ -9,6 +9,7 @@
 
 export const SOSYAL_AGLAR = Object.freeze([
   { ag: 'instagram', ad: 'Instagram', url: (k) => `https://instagram.com/${k}` },
+  { ag: 'facebook',  ad: 'Facebook',  url: (k) => `https://www.facebook.com/${k}` },
   { ag: 'tiktok',    ad: 'TikTok',    url: (k) => `https://www.tiktok.com/@${k}` },
   { ag: 'youtube',   ad: 'YouTube',   url: (k) => `https://youtube.com/@${k}` },
   { ag: 'x',         ad: 'X',         url: (k) => `https://x.com/${k}` },
@@ -16,6 +17,7 @@ export const SOSYAL_AGLAR = Object.freeze([
 
 const ALANLAR = {
   instagram: ['instagram.com', 'www.instagram.com'],
+  facebook: ['facebook.com', 'www.facebook.com', 'm.facebook.com', 'web.facebook.com', 'fb.com', 'www.fb.com'],
   tiktok: ['tiktok.com', 'www.tiktok.com'],
   youtube: ['youtube.com', 'www.youtube.com', 'm.youtube.com'],
   x: ['x.com', 'twitter.com', 'www.x.com', 'www.twitter.com'],
@@ -33,10 +35,16 @@ export function kullaniciAdiTemizle(ag, ham) {
     let u;
     try { u = new URL(m); } catch { return { ok: false, hata: 'Bağlantı okunamadı.' }; }
     if (!ALANLAR[ag].includes(u.hostname.toLowerCase())) return { ok: false, hata: 'Bu bağlantı bu ağa ait değil.' };
-    m = u.pathname.split('/').filter(Boolean)[0] || '';
+    const yol = u.pathname.split('/').filter(Boolean);
+    m = yol[0] || '';
+    if (ag === 'facebook') {   // kullanıcı adı olmayan profil: profile.php?id=… ya da people/Ad/numara
+      if (m === 'profile.php') m = u.searchParams.get('id') || '';
+      else if (m === 'people') m = yol[2] || '';
+      else if (/^(share|sharer|groups|pages|p|watch|reel|events|marketplace|story\.php|photo)$/i.test(m)) return { ok: false, hata: 'Bu bağlantıdan profil bulunamıyor. Facebook kullanıcı adını yaz.' };
+    }
   }
   m = m.replace(/^@/, '');
-  if (!/^[A-Za-z0-9._-]{2,30}$/.test(m)) return { ok: false, hata: 'Kullanıcı adı geçersiz.' };
+  if (!(ag === 'facebook' ? /^[A-Za-z0-9.]{5,50}$/ : /^[A-Za-z0-9._-]{2,30}$/).test(m)) return { ok: false, hata: 'Kullanıcı adı geçersiz.' };
   return { ok: true, kullanici: m };
 }
 

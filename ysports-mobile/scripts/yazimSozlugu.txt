@@ -1420,6 +1420,7 @@ bağlandığı
 bağlanır
 bağlanma
 bağlantı
+bağlantıdan
 bağlantıları
 bağlantına
 bağlantını
@@ -2663,6 +2664,7 @@ bulunacağının
 bulunamadı
 bulunamayan
 bulunamaz
+bulunamıyor
 bulunan
 bulunana
 bulunca
@@ -5480,6 +5482,7 @@ faaliyetlerinde
 faaliyetlerine
 faaliyette
 faaliyetten
+facebook
 faı
 faiz
 faizi

@@ -13,7 +13,16 @@ test('yanlış ağ linki ve geçersiz ad reddedilir', () => {
   assert.equal(kullaniciAdiTemizle('instagram', 'https://tiktok.com/@a').ok, false);
   assert.equal(kullaniciAdiTemizle('instagram', 'ad soyad').ok, false);
   assert.equal(kullaniciAdiTemizle('instagram', '').ok, false);
-  assert.equal(kullaniciAdiTemizle('facebook', 'x').ok, false);
+  assert.equal(kullaniciAdiTemizle('linkedin', 'x').ok, false);
+});
+
+test('facebook: ad, bağlantı ve numaralı profil', () => {
+  const f = (x) => kullaniciAdiTemizle('facebook', x);
+  assert.equal(f('@omer.yuzer').kullanici, 'omer.yuzer');
+  assert.equal(f('https://m.facebook.com/omer.yuzer?mibextid=x').kullanici, 'omer.yuzer');
+  assert.equal(f('https://www.facebook.com/profile.php?id=100012345678901').kullanici, '100012345678901');
+  assert.equal(f('https://www.facebook.com/people/Omer-Yuzer/100012345678901/').kullanici, '100012345678901');
+  for (const x of ['https://www.facebook.com/share/1AbCdE/', 'https://www.facebook.com/profile.php', 'https://facebook.com.kotu.site/omer.yuzer', 'https://instagram.com/omer.yuzer', 'Ömer Yüzer', 'ab']) assert.equal(f(x).ok, false, x);
 });
 
 test('doğrulama kodu 6 hane ve sabit', () => {
@@ -31,8 +40,8 @@ test('kart tamamlanma yüzdesi', () => {
   assert.equal(kartTamamlanma({ fotoUrl: 'u', sporDali: 'a', sehir: 'b', videoVar: true, sosyal: { x: 'a' } }).yuzde, 100);
 });
 
-test('81 il ve 4 ağ', () => {
+test('81 il ve 5 ağ', () => {
   assert.equal(ILLER.length, 81);
   assert.equal(new Set(ILLER).size, 81);
-  assert.deepEqual(SOSYAL_AGLAR.map((a) => a.ag), ['instagram', 'tiktok', 'youtube', 'x']);
+  assert.deepEqual(SOSYAL_AGLAR.map((a) => a.ag), ['instagram', 'facebook', 'tiktok', 'youtube', 'x']);
 });

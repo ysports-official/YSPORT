@@ -50,7 +50,7 @@ export const BILGI = Object.freeze([
     c: 'Sponsor yalnız adını, branşını, ilini, yaş grubunu ve kart içeriğini görür. Ölçümün, kilon, telefonun ve doğum tarihin sponsora gitmez. 18 yaşından küçüksen veli onayı olmadan kimseye görünmezsin.' },
   { id: 's_veli', r: ['sporcu'], soru: 'Velim nasıl onay verecek?', k: ['veli|annem|babam|ailem', 'onay|nasil|izin|ver'], acik: true,
     c: 'Velin Y SPORTS\'u kendi telefonuna indirir, giriş ekranında "Veliyim, çocuğumun hesabını onaylayacağım"ı seçer ve kayıtta yazdığın e-postayla girer. Onayını sonra geri alabilir.' },
-  { id: 's_sosyal', r: ['sporcu'], soru: 'Sosyal medya hesabım neden doğrulanmadı?', k: ['instagram|tiktok|youtube|sosyal', 'dogrula|onay|ekle|nasil|bekli'],
+  { id: 's_sosyal', r: ['sporcu'], soru: 'Sosyal medya hesabım neden doğrulanmadı?', k: ['instagram|facebook|tiktok|youtube|sosyal', 'dogrula|onay|ekle|nasil|bekli'],
     c: 'Hesabını Kartım sayfasındaki "Sosyal medya" bölümüne yaz. İl temsilcin onaylayınca yanında "doğrulandı" yazar ve sponsor görür.', git: { yazi: 'Kartım', ekran: 'SporcuKart' } },
   { id: 's_kulup', r: ['sporcu'], soru: 'Kulübümü nasıl eklerim?', k: ['kulub|kulup', 'ekle|degis|yaz|nasil|sec'],
     c: 'Profil ve ayarlar sayfasındaki "Kulüp" alanına kulübünün adını yaz ve kaydet. Ad, kulübün kendi yazdığıyla aynı olmalı; yoksa kulüp seni listesinde görmez.', git: ayar },

@@ -625,11 +625,13 @@ await dene('tanımsız koleksiyon kapalı', false, () => setDoc(D('z', 'baska/x'
 // ── Sponsor yalnız sponsor kartını okur (Sponsor Aracılık Sözleşmesi m.8.2) ──
 {
   await kur('users/spK', { role: 'sponsor' }); await kur('users/skA', { role: 'sporcu', isMinor: false }); await kur('users/skC', { role: 'sporcu', isMinor: true });
-  await kur('sporcular/skA', { fullName: 'Ali Can', ad: 'Ali', soyad: 'Can', sporDali: 'Judo', sehir: 'Ordu', visibility: 'public', isMinor: false, sgdScore: 70, kulup: 'K', sosyal: { instagram: 'ali', x: 'ali2' }, sosyalDogrulama: { instagram: true } });
+  await kur('sporcular/skA', { fullName: 'Ali Can', ad: 'Ali', soyad: 'Can', sporDali: 'Judo', sehir: 'Ordu', visibility: 'public', isMinor: false, sgdScore: 70, kulup: 'K', sosyal: { instagram: 'ali', facebook: 'ali.can', x: 'ali2' }, sosyalDogrulama: { instagram: true, facebook: true } });
   await kur('sporcular/skC', { fullName: 'Ece', sporDali: 'Judo', sehir: 'Ordu', visibility: 'restricted', isMinor: true, consentStatus: 'approved' });
   const kart = (ek) => ({ fullName: 'Ali Can', sporDali: 'Judo', sehir: 'Ordu', fotoUrl: null, sporcuNotu: '', sosyal: { instagram: 'ali' }, sosyalDogrulama: { instagram: true }, visibility: 'public', isMinor: false, updatedAt: serverTimestamp(), ...ek });
   const kyaz = (u, ek, id = u) => () => setDoc(doc(kim(u), `sponsorKartlari/${id}`), kart(ek));
   await dene('sporcu sponsor kartını yazar', true, kyaz('skA'));
+  await dene('doğrulanmış Facebook sponsor kartına yazılır', true, kyaz('skA', { sosyal: { instagram: 'ali', facebook: 'ali.can' }, sosyalDogrulama: { instagram: true, facebook: true } }));
+  await dene('başka Facebook hesabı yazılamaz', false, kyaz('skA', { sosyal: { facebook: 'unlu.kisi' }, sosyalDogrulama: { facebook: true } }));
   for (const [ad, ek] of [['puan', { sgdScore: 70 }], ['başka ad', { fullName: 'Ünlü' }], ['başka il', { sehir: 'Rize' }], ['başka not', { sporcuNotu: 'ara: 0555' }], ['doğrulanmamış sosyal', { sosyal: { instagram: 'ali', x: 'ali2' } }], ['başka sosyal', { sosyal: { instagram: 'veli' } }], ['başka fotoğraf', { fotoUrl: 'https://x.com/a.png' }]]) await dene(`sponsor kartına ${ad} yazılamaz`, false, kyaz('skA', ek));
   await dene('çocuğa sponsor kartı açılamaz', false, kyaz('skC', { fullName: 'Ece', sosyal: {}, sosyalDogrulama: {} }));
   await dene('başkasının sponsor kartı yazılamaz', false, kyaz('skC', {}, 'skA'));

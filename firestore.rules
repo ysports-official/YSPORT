@@ -171,9 +171,9 @@ service cloud.firestore {
         && (d.fullName == s.get('fullName', '') || d.fullName == s.get('ad', '') + ' ' + s.get('soyad', '') || d.fullName == s.get('ad', ''))
         && d.sporDali == s.get('sporDali', '') && d.sehir == s.get('sehir', '') && d.fotoUrl == s.get('fotoUrl', null)
         && (d.sporcuNotu == '' || d.sporcuNotu == s.get('sporcuNotu', ''))
-        && d.sosyal is map && d.sosyal.keys().hasOnly(['instagram', 'tiktok', 'youtube', 'x'])
+        && d.sosyal is map && d.sosyal.keys().hasOnly(['instagram', 'facebook', 'tiktok', 'youtube', 'x'])
         && d.sosyalDogrulama is map && d.sosyalDogrulama.keys().hasOnly(d.sosyal.keys())
-        && kartSosyal(d, s, 'instagram') && kartSosyal(d, s, 'tiktok') && kartSosyal(d, s, 'youtube') && kartSosyal(d, s, 'x');
+        && kartSosyal(d, s, 'instagram') && kartSosyal(d, s, 'facebook') && kartSosyal(d, s, 'tiktok') && kartSosyal(d, s, 'youtube') && kartSosyal(d, s, 'x');
     }
     function acikSporcu(uid) {
       let yol = /databases/$(database)/documents/sporcular/$(uid);
