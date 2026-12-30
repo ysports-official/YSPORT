@@ -16,6 +16,8 @@ import { ILLER } from '../services/kartKurallari';
 import { kulupAdiniEsle } from '../services/kulupAdi';
 import { SPORTS_CATALOG } from '../data/sportsCatalog';
 import { BELGELER, SOZLESMELER } from '../data/legalTexts';
+import { guncelleniyor } from '../services/metinDurumu';
+import MetinNotu from '../components/MetinNotu';
 import MarkdownMetin from '../components/MarkdownMetin';
 
 // Sade kayıt (TASARIM_sade_kayit_kart_odeme.md §2): 3 adım.
@@ -49,7 +51,8 @@ export default function RegisterScreen({ navigation }) {
   const [foto, setFoto] = useState(null);
   const [belge, setBelge] = useState(null);   // uygulama içinde okunan metin
   const [kvkkOnay, setKvkkOnay] = useState(false);
-  const [kosullarOnay, setKosullarOnay] = useState(false);
+  const kosulKapali = guncelleniyor(SOZLESMELER.sporcu);   // oranı güncellenen sözleşme kabul ettirilmez
+  const [kosullarOnay, setKosullarOnay] = useState(kosulKapali);
 
   const birthDate = (dogumYili.length === 4 && dogumAy && dogumGun)
     ? `${dogumYili}-${String(dogumAy).padStart(2, '0')}-${String(dogumGun).padStart(2, '0')}`
@@ -226,10 +229,10 @@ export default function RegisterScreen({ navigation }) {
                 <View style={[styles.checkbox, kvkkOnay && styles.checkboxOn]}>{kvkkOnay && <I name="check" size={13} color={renk.metin} />}</View>
                 <Text style={styles.checkLabel}><Text style={styles.belgeLink} onPress={() => setBelge(BELGELER.aydinlatma)}>KVKK Aydınlatma Metni</Text>'ni okudum, kabul ediyorum.</Text>
               </TouchableOpacity>
-              <TouchableOpacity style={styles.checkRow} accessibilityRole="checkbox" accessibilityState={{ checked: kosullarOnay }} onPress={() => setKosullarOnay(!kosullarOnay)}>
+              {!kosulKapali && <TouchableOpacity style={styles.checkRow} accessibilityRole="checkbox" accessibilityState={{ checked: kosullarOnay }} onPress={() => setKosullarOnay(!kosullarOnay)}>
                 <View style={[styles.checkbox, kosullarOnay && styles.checkboxOn]}>{kosullarOnay && <I name="check" size={13} color={renk.metin} />}</View>
                 <Text style={styles.checkLabel}><Text style={styles.belgeLink} onPress={() => setBelge(SOZLESMELER.sporcu)}>Sporcu Sözleşmesi</Text>'ni kabul ediyorum.</Text>
-              </TouchableOpacity>
+              </TouchableOpacity>}
               {saving ? (
                 <View style={styles.centerBox}><ActivityIndicator color={renk.uyari} size="large" /><Text style={styles.loadMsg}>Kaydediliyor...</Text></View>
               ) : (
@@ -248,7 +251,7 @@ export default function RegisterScreen({ navigation }) {
             <Text style={styles.title}>{belge?.baslik}</Text>
             <TouchableOpacity style={styles.backBtn} onPress={() => setBelge(null)}><Text style={styles.backArrow}>×</Text></TouchableOpacity>
           </View>
-          <ScrollView contentContainerStyle={styles.scroll}>{belge && <MarkdownMetin metin={belge.metin} />}</ScrollView>
+          <ScrollView contentContainerStyle={styles.scroll}><MetinNotu belge={belge} />{belge && <MarkdownMetin metin={belge.metin} />}</ScrollView>
         </SafeAreaView>
       </Modal>
     </SafeAreaView>

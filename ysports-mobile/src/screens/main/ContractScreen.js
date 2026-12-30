@@ -6,6 +6,7 @@ import { renk } from '../../theme';
 import Ikon from '../../theme/Ikon';
 import { SOZLESMELER, BELGELER } from '../../data/legalTexts';
 import MarkdownMetin from '../../components/MarkdownMetin';
+import MetinNotu from '../../components/MetinNotu';
 import { DESTEK_EPOSTA } from '../../data/iletisim';
 
 /**
@@ -59,6 +60,7 @@ export default function ContractScreen({ navigation, route }) {
                 <Text style={s.sealDocId}>sürüm {sozlesme.surum}</Text>
               </View>
 
+              <MetinNotu belge={sozlesme} />
               <MarkdownMetin metin={sozlesme.metin} />
             </View>
 

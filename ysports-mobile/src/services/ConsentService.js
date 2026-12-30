@@ -17,14 +17,15 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Platform } from 'react-native';
 import { collection, doc, getDoc, getDocs, query, setDoc, serverTimestamp, updateDoc, where } from 'firebase/firestore';
 import { db } from './FirebaseConfig';
-import { gerekenBelgeler, RIZALAR, ACIK_RIZA_SURUMU } from '../data/legalTexts';
+import { RIZALAR, ACIK_RIZA_SURUMU } from '../data/legalTexts';
+import { guncelleniyor, onayIstenen } from './metinDurumu';
 import { eksikHesapla, onayOzeti } from './consentRules';
 
 const CACHE = uid => `consents_${uid}`;
 
 /** Kullanıcının eksik/eskimiş onaylarını döner. Boş dizi = her şey tamam. */
 export async function eksikOnaylar(uid, rol) {
-  const gereken = gerekenBelgeler(rol);
+  const gereken = onayIstenen(rol);
   if (!uid) return gereken;
 
   let kayitli = null;
@@ -47,7 +48,7 @@ export async function eksikOnaylar(uid, rol) {
   }
 
   // Sürüm eşleşmiyorsa onay YOK sayılır — metin değişmiş demektir
-  return eksikHesapla(kayitli, rol);
+  return eksikHesapla(kayitli, rol).filter((b) => !guncelleniyor(b));
 }
 
 /**
@@ -63,7 +64,7 @@ export async function onaylariKaydet(uid, rol, rizalar = {}) {
   if (!uid) throw new Error('Oturum bulunamadı.');
 
   const kayit = {};
-  for (const b of gerekenBelgeler(rol)) {
+  for (const b of onayIstenen(rol)) {   // güncellenen sözleşme kabul edilmiş gibi yazılmaz
     kayit[b.anahtar] = {
       surum: b.surum,
       baslik: b.baslik,

@@ -20,7 +20,7 @@ import RegisterScreen       from './src/screens/RegisterScreen';
 import MainScreen           from './src/screens/MainScreen';
 import ConsentPendingScreen from './src/screens/ConsentPendingScreen';
 import OnayKapisiScreen from './src/screens/OnayKapisiScreen';
-import { gerekenBelgeler } from './src/data/legalTexts';
+import { onayIstenen } from './src/services/metinDurumu';
 import { onayOzeti } from './src/services/consentRules';
 import { onayOzetiYaz } from './src/services/ConsentService';
 import { kartiIzle } from './src/services/SponsorKarti';
@@ -129,7 +129,7 @@ export default function App() {
   // Dört rolde de çalışır; gösterilen sözleşme role göre değişir.
   const rol = profile?.role || 'sporcu';
   const yasalOnayEksik = !!user && !!profile && !yasBilgisiEksik && !consentBlocked &&
-    gerekenBelgeler(rol).some(b => profile?.consents?.[b.anahtar]?.surum !== b.surum);
+    onayIstenen(rol).some(b => profile?.consents?.[b.anahtar]?.surum !== b.surum);
 
   return (
     <ErrorBoundary>

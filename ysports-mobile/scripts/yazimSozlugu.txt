@@ -6687,6 +6687,7 @@ güncellenecek
 güncellenecektir
 güncellenir
 güncellenirse
+güncelleniyor
 güncellenme
 güncellenmesi
 güncelleyebilir
@@ -7897,6 +7898,7 @@ istemiyorum
 istendi
 istendiğini
 istenebilir
+istenecek
 istenen
 istenip
 istenir
@@ -16952,6 +16954,7 @@ yazdırmak
 yazı
 yazıcıya
 yazıdan
+yazılacak
 yazılamadı
 yazılamayacağınızı
 yazılamaz

@@ -9,6 +9,8 @@ import { renk } from '../theme';
 import Ikon from '../theme/Ikon';
 import { eksikOnaylar, onaylariKaydet } from '../services/ConsentService';
 import { gerekenBelgeler, RIZALAR, BELGELER } from '../data/legalTexts';
+import { guncelleniyor, onayIstenen } from '../services/metinDurumu';
+import MetinNotu from '../components/MetinNotu';
 import MarkdownMetin from '../components/MarkdownMetin';
 
 /**
@@ -54,11 +56,11 @@ export default function OnayKapisiScreen({ uid, rol, onTamamlandi }) {
       // Çözüm: liste boşsa gereken belgelerin TAMAMINI göster. Kullanıcı
       // yeniden onaylar, kayıt sunucuya gider, kapı gerçekten kapanır.
       // Fazladan bir kez onay istemek, uygulamaya hiç girememekten iyidir.
-      setBelgeler(eksik.length > 0 ? eksik : gerekenBelgeler(rol));
+      setBelgeler(eksik.length > 0 ? eksik : onayIstenen(rol));
       if (eksik.length === 0) onTamamlandi();
     } catch (e) {
       // Hata durumunda da ekranı boş bırakma — aynı kilitlenme oluşur.
-      setBelgeler(gerekenBelgeler(rol));
+      setBelgeler(onayIstenen(rol));
       Alert.alert('Yüklenemedi', e.message);
     } finally {
       setLoading(false);
@@ -126,6 +128,19 @@ export default function OnayKapisiScreen({ uid, rol, onTamamlandi }) {
             </View>
           );
         })}
+
+        {gerekenBelgeler(rol).filter(guncelleniyor).map((b) => (
+          <View key={b.anahtar} style={s.kart}>
+            <TouchableOpacity style={s.kartUst} onPress={() => setAcik(b)} activeOpacity={0.8}>
+              <View style={{ flex: 1 }}>
+                <Text style={s.kartBaslik}>{b.baslik}</Text>
+                <Text style={s.kartSurum}>Güncelleniyor · şimdilik onayın gerekmiyor</Text>
+              </View>
+              <Text style={s.ok}>›</Text>
+            </TouchableOpacity>
+            <View style={{ paddingHorizontal: 14 }}><MetinNotu belge={b} /></View>
+          </View>
+        ))}
 
         {/* ── AÇIK RIZA — İSTEĞE BAĞLI ─────────────────────────────────
             Bunlar kapıyı ENGELLEMEZ. Açık Rıza Beyanı metni "hiçbirini
@@ -200,16 +215,17 @@ export default function OnayKapisiScreen({ uid, rol, onTamamlandi }) {
             {/* Ham markdown basılıyordu: "**kalın**", "#", "|" işaretleri
                 düz yazı olarak görünüyordu. Onaylatılan bir belge için
                 kabul edilemez. */}
+            <MetinNotu belge={acik} />
             <MarkdownMetin metin={acik?.metin} />
           </ScrollView>
           <TouchableOpacity
             style={s.modalBtn}
             onPress={() => {
-              setKabul(p => ({ ...p, [acik.anahtar]: true }));
+              if (!guncelleniyor(acik)) setKabul(p => ({ ...p, [acik.anahtar]: true }));
               setAcik(null);
             }}
           >
-            <Text style={s.modalBtnText}>Okudum, kabul ediyorum</Text>
+            <Text style={s.modalBtnText}>{guncelleniyor(acik) ? 'Kapat' : 'Okudum, kabul ediyorum'}</Text>
           </TouchableOpacity>
         </SafeAreaView>
       </Modal>

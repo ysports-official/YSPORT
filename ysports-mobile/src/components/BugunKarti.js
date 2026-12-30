@@ -5,6 +5,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import { collection, doc, getDoc, getDocs, limit, query, where } from 'firebase/firestore';
 import { db } from '../services/FirebaseConfig';
 import { rolBelgeleri } from '../services/imzaBelgeleri';
+import { guncelleniyor } from '../services/metinDurumu';
 import { puanBekliyor } from '../services/puanDurumu';
 import { bugunIsleri, adayBekliyor, veliBekliyor, GUNLER } from '../services/bugunKurallari';
 import { haftaBasi } from '../services/kocAjani';
@@ -18,7 +19,7 @@ const KOLEKSIYON = { kulup: 'kulupler', federasyon: 'federasyonlar', temsilci: '
 async function oku(role, uid) {
   const [k, u] = await Promise.all([getDoc(doc(db, KOLEKSIYON[role], uid)), getDoc(doc(db, 'users', uid))]);
   const kurum = k.data() || {};
-  const v = { role, kurum, user: u.data() || {}, belgeler: rolBelgeleri(role) };
+  const v = { role, kurum, user: u.data() || {}, belgeler: rolBelgeleri(role).filter((b) => !guncelleniyor(b)) };
   // Okunamayan sayı null kalır: satır yazılmaz
   const say = (q, f = () => true) => getDocs(q).then((s) => s.docs.filter((d) => f(d.data())).length).catch(() => null);
   const sporcular = collection(db, 'sporcular');
