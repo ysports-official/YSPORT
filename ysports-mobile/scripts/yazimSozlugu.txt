@@ -7149,7 +7149,10 @@ hatırlamıyorsan
 hatırlanır
 hatırlat
 hatırlatıldı
+hatırlatıldıysa
 hatırlatılır
+hatırlatılmadıysa
+hatırlatılmış
 hatırlatır
 hatırlatma
 hatırlatması
@@ -8003,6 +8006,7 @@ istemelisin
 istemem
 istemeyen
 istemeyene
+istemeyenin
 istemez
 istemezsen
 istemezseniz
@@ -9201,6 +9205,7 @@ kayışa
 kayışı
 kayışını
 kayıt
+kayıtla
 kayıtlar
 kayıtlardan
 kayıtlardır

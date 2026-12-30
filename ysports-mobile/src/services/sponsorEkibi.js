@@ -7,6 +7,8 @@ import { sakincaliSponsor } from './hukukKapisi.js';
 import { sade } from './cevapAjani.js';
 import { DESTEK_EPOSTA, TICARI_NO, UNVAN } from '../data/iletisim.js';
 import { sponsoraGorunurMu } from './sponsorGorunum.js';
+import { ILLER } from './kartKurallari.js';
+import { listedenBul } from './aramaGecmisi.js';
 
 const GUN = 864e5;
 const gunMs = (g) => { const [y, a, d] = String(g || '').split('-').map(Number); return y ? new Date(y, a - 1, d).getTime() : 0; };
@@ -44,17 +46,22 @@ export const GORUSME = Object.freeze({
   'Sonra öner': ['Küçük bir başlangıç, orta ve geniş olmak üzere üç seçenek sun.', 'Verebileceklerini say: formada logo, sosyal medya paylaşımı, etkinlikte stant, firmada sporcu ziyareti. Federasyonun reklam kuralını önce kontrol et.', 'Ne zaman ve nasıl rapor vereceğini söyle.', 'Bakanlık onaylı sponsorluk vergi beyanında indirilebiliyor; şartını mali müşavirine sormasını söyle.'],
   'Yapma': ['Satış artışı ya da başarı sözü verme.', 'Sporcunun izni olmadan adını ve bilgisini verme.', 'Tutamayacağın bir şeyi yazma; konuşulanı yazılı hâle getir.'],
 });
-const anahtar = (a) => sade(a.ad).replace(/[^a-z0-9]+/g, '');
+/** "ABC Gıda San. ve Tic. Ltd. Şti." ile "ABC Gıda" aynı firmadır: sondaki şirket türü sayılmaz. */
+const anahtar = (a) => sade(a.ad || '').replace(/[^a-z0-9]+/g, ' ').trim().replace(/( (a s|as|ltd|sti|limited|sirketi|anonim|san|sanayi|tic|ticaret|ve))+$/, '').replace(/ /g, '');
+const adresler = (a) => [...String(a.iletisim || '').toLowerCase().matchAll(/[^\s,;]+@[^\s,;]+/g)].map((m) => m[0]).concat((String(a.iletisim || '').match(/\+?\d[\d ()-]{8,}\d/g) || []).map((t) => t.replace(/\D/g, '').slice(-10)).filter((t) => t.length === 10));
+/** Adı ve ili ya da telefonu, e-postası aynı olan firma. */
+const ayniFirma = (a, b) => (anahtar(a) === anahtar(b) && a.il === b.il) || adresler(a).some((x) => adresler(b).includes(x));
 const dur = (m) => { throw new Error(m); };
 
 export function adayOlustur(v, adaylar, gun) {
-  const a = { ad: String(v.ad || '').trim(), sektor: v.sektor, il: String(v.il || '').trim(), iletisim: String(v.iletisim || '').trim(), durum: 'yeni', gecmis: [{ d: 'yeni', gun }] };
-  if (a.ad.length < 2 || a.ad.length > 80) dur('Firmanın adını yaz.');
-  if (!SEKTORLER[a.sektor]) dur('Firmanın ne iş yaptığını seç.');
+  const a = { ad: String(v.ad || '').trim().replace(/\s+/g, ' '), sektor: v.sektor, il: listedenBul(ILLER, v.il), iletisim: String(v.iletisim || '').trim(), durum: 'yeni', gecmis: [{ d: 'yeni', gun }] };
+  if (a.ad.length < 2 || a.ad.length > 80 || !/\p{L}/u.test(a.ad)) dur('Firmanın adını yaz.');
+  if (!Object.hasOwn(SEKTORLER, a.sektor)) dur('Firmanın ne iş yaptığını seç.');
   if (!a.il) dur('Firmanın ilini yaz.');
+  if (a.iletisim && !/@|\.[a-z]{2}|(\d\D*){7}/i.test(a.iletisim)) dur('İletişime telefon, e-posta ya da internet adresi yaz. Bilmiyorsan boş bırak.');
   if (a.iletisim.length > 120) dur('İletişim bilgisi çok uzun.');
   if (sakincaliSponsor(a.ad)) dur('Bahis, alkol ya da tütünle ilgili firmalar avukata sorulmadan eklenemez.');
-  const ayni = adaylar.find((x) => anahtar(x) === anahtar(a) && x.il === a.il);
+  const ayni = adaylar.filter((x) => ayniFirma(x, a)).sort((x, y) => (y.durum === 'istemiyor') - (x.durum === 'istemiyor'))[0];
   if (ayni) dur(ayni.durum === 'istemiyor' ? 'Bu firma kendisine yazılmasını istemedi. Yeniden eklenemez.' : 'Bu firma zaten listede.');
   return a;
 }
@@ -62,6 +69,8 @@ export function ilerlet(a, d, gun) {
   if (!SONRAKI[a.durum]?.includes(d)) dur('Bu adım şu anda yapılamaz.');
   if (a.gecmis.length >= 40) dur('Bu firmanın geçmişi doldu. Yazılımcıya ilet.');
   if (d === 'yazildi' && !a.iletisim) dur('Önce firmanın telefonunu ya da e-postasını yaz.');
+  if (d === 'yazildi' && sakincaliSponsor(a.ad)) dur('Bahis, alkol ya da tütünle ilgili firmaya avukata sorulmadan yazılamaz.');
+  if (d === 'hatirlatildi' && gunMs(gun) - sonGun(a) < 7 * GUN) dur('İlk mesajın üstünden yedi gün geçmeden hatırlatma yapılmaz.');
   return { durum: d, gecmis: [...a.gecmis, { d, gun }] };
 }
 const sonGun = (a) => gunMs(a.gecmis?.at(-1)?.gun);
@@ -109,9 +118,10 @@ export function takip(adaylar, sporcular, gun) {
     else if (a.durum === 'yazildi' && g >= 7) l.push({ a, oncelik: 1, is: 'Bir haftadır cevap yok. Bir kez hatırlat.', mesaj: 'hatirlatma', d: 'hatirlatildi' });
     else if (a.durum === 'hatirlatildi' && g >= 7) l.push({ a, oncelik: 2, is: 'Hatırlatmaya da cevap yok. "Olmadı" diye kapat, üçüncü kez yazma.' });
     else if (SPONSOR.includes(a.durum) && g >= RAPOR_GUN) {
-      const yil = simdi - gunMs(a.gecmis.find((x) => x.d === 'kayitli')?.gun) >= 330 * GUN;
+      const yil = simdi - gunMs((a.gecmis || []).find((x) => x.d === 'kayitli')?.gun) >= 330 * GUN;
       l.push({ a, oncelik: 1.5, is: yil ? 'Destek bir yıla yaklaştı. Yenilemeyi konuş.' : 'Sponsorun aylık raporunu hazırla. Boşlukları doldur, sonra gönder.', mesaj: yil ? 'yenileme' : 'rapor', d: 'rapor' });
-    } else if (a.durum === 'yeni') l.push(a.iletisim ? { a, oncelik: 3 - ele(a, sporcular).puan / 1000, is: 'İlk mesajı gönder.', mesaj: 'ilk', d: 'yazildi' } : { a, oncelik: 4, is: 'Telefonunu ya da e-postasını bul, yaz.' });
+    } else if (a.durum === 'yeni' && sakincaliSponsor(a.ad)) l.push({ a, oncelik: 4, is: 'Yazma. Bahis, alkol ya da tütün firması; önce avukata sor.' });
+    else if (a.durum === 'yeni') l.push(a.iletisim ? { a, oncelik: 3 - ele(a, sporcular).puan / 1000, is: 'İlk mesajı gönder.', mesaj: 'ilk', d: 'yazildi' } : { a, oncelik: 4, is: 'Telefonunu ya da e-postasını bul, yaz.' });
   }
   return l.sort((x, y) => x.oncelik - y.oncelik);
 }
@@ -124,26 +134,35 @@ export const KURALLAR = Object.freeze({
   ADAY_SAKINCALI: ['hata', 'Listede bahis, alkol ya da tütün firması var', 'Yazma. "Olmadı" diye kapat, avukata sor.'],
   ISTEMEYENE_YAZILDI: ['hata', '"Yazmayın" diyen firmaya yeniden yazılmış', 'Firmadan özür dile ve bir daha yazma.'],
   COK_YAZILDI: ['hata', 'Aynı firmaya ikiden çok mesaj gitmiş', 'Artık yazma. Firma isterse kendisi döner.'],
+  ISTEMEYEN_LISTEDE: ['hata', '"Yazmayın" diyen firma başka bir kayıtla yeniden listede', 'Yazma. Bu kaydı "Olmadı" diye kapat.'],
+  KAYIT_BOZUK: ['uyari', 'Firma kaydı okunamıyor: adı, durumu ya da tarihi yanlış', 'Yazılımcıya ilet; düzelene kadar bu firmaya yazma.'],
+  ERKEN_HATIRLATMA: ['uyari', 'Firmaya yedi gün dolmadan hatırlatma yapılmış', 'Bir daha yazma, cevabını bekle.'],
+  TAKIP_DURDU: ['uyari', 'Üç haftadır cevapsız kalan firma kapatılmadı', 'Bir kez hatırlatıldıysa "Olmadı" diye kapat, hatırlatılmadıysa hatırlat.'],
   ADAY_CIFT: ['uyari', 'Aynı firma iki kez eklenmiş', 'Birini "Olmadı" diye kapat; firmaya iki kez yazılmasın.'],
   GORUSME_DURDU: ['uyari', 'İki haftadır ilerlemeyen görüşme var', 'Firmayı ara, sonucu işaretle.'],
   RAPOR_GECIKTI: ['uyari', 'Sponsora bir buçuk aydır rapor verilmedi', 'Sponsor bulma ekranından raporu hazırla. Haber alamayan sponsor yenilemez.'],
   ARAMA_DURDU: ['uyari', 'Bu hafta sponsor aranmadı', `Sponsor bulma ekranını aç: haftada ${HAFTALIK.yeni} yeni firma ekle, ${HAFTALIK.yazilan} firmaya yaz.`],
 });
 /** DENETÇİ: ekibin işini kontrol eder. */
-export function ekipDenetle({ adaylar = [], sporcular = [], gun }) {
+export function ekipDenetle({ adaylar: butun = [], sporcular = [], gun }) {
   const b = [], ekle = (kod, nerede) => { const [seviye, baslik, yap] = KURALLAR[kod]; b.push({ kod, seviye, baslik, yap, nerede }); };
-  const acik = adaylar.filter((a) => !['olmadi', 'istemiyor'].includes(a.durum)), gorulen = new Set();
+  const saglam = (a) => !!anahtar(a) && Object.hasOwn(DURUMLAR, a.durum || '') && !!a.gecmis?.length && a.gecmis.every((x) => gunMs(x.gun) > 0 && gunMs(x.gun) <= gunMs(gun));
+  const adaylar = butun.filter((a) => saglam(a) || ekle('KAYIT_BOZUK', a.ad || `Kayıt ${a.id || '?'}`));
+  const acik = adaylar.filter((a) => !['olmadi', 'istemiyor'].includes(a.durum)), istemeyen = adaylar.filter((a) => a.durum === 'istemiyor');
   for (const a of adaylar) {
     const g = a.gecmis || [], red = g.findIndex((x) => x.d === 'istemiyor');
     if (red >= 0 && red < g.length - 1) ekle('ISTEMEYENE_YAZILDI', a.ad);
     if (g.filter((x) => ['yazildi', 'hatirlatildi'].includes(x.d)).length > 2) ekle('COK_YAZILDI', a.ad);
+    if (g.some((x, i) => i && x.d === 'hatirlatildi' && g[i - 1].d === 'yazildi' && gunMs(x.gun) - gunMs(g[i - 1].gun) < 7 * GUN)) ekle('ERKEN_HATIRLATMA', a.ad);
   }
-  for (const a of acik) {
+  acik.forEach((a, i) => {
     if (sakincaliSponsor(a.ad)) ekle('ADAY_SAKINCALI', a.ad);
-    const k = `${anahtar(a)}|${a.il}`; if (gorulen.has(k)) ekle('ADAY_CIFT', `${a.ad} · ${a.il}`); gorulen.add(k);
+    if (istemeyen.some((x) => ayniFirma(x, a))) ekle('ISTEMEYEN_LISTEDE', `${a.ad} · ${a.il}`);
+    if (acik.slice(0, i).some((x) => ayniFirma(x, a))) ekle('ADAY_CIFT', `${a.ad} · ${a.il}`);
+    if (['yazildi', 'hatirlatildi'].includes(a.durum) && gunMs(gun) - sonGun(a) >= 21 * GUN) ekle('TAKIP_DURDU', a.ad);
     if (a.durum === 'gorusme' && gunMs(gun) - sonGun(a) >= 14 * GUN) ekle('GORUSME_DURDU', a.ad);
     if (SPONSOR.includes(a.durum) && gunMs(gun) - sonGun(a) >= 45 * GUN) ekle('RAPOR_GECIKTI', a.ad);
-  }
+  });
   const h = hafta(adaylar, gun);
   if (hazirlar(sporcular).length && !h.yeni && !h.yazilan && !h.gorusme) ekle('ARAMA_DURDU', `${hazirlar(sporcular).reduce((n, x) => n + x.n, 0)} hazır sporcu sponsor bekliyor`);
   const s = { hata: 0, uyari: 1 };
@@ -161,10 +180,24 @@ export const VAKALAR = [
   { ad: 'bahis firması', adaylar: [A({ ad: 'Süper Bahis' })], beklenen: ['ADAY_SAKINCALI'] },
   { ad: 'kapatılmış bahis firması', adaylar: [A({ ad: 'Süper Bahis', durum: 'olmadi' })], beklenen: [] },
   { ad: 'istemeyene yazılmış', adaylar: [A({ durum: 'yazildi', gecmis: G(['yeni', '2026-12-10'], ['istemiyor', '2026-12-12'], ['yazildi', '2026-12-14']) })], beklenen: ['ISTEMEYENE_YAZILDI'] },
-  { ad: 'üç mesaj', adaylar: [A({ gecmis: G(['yazildi', '2026-12-10'], ['hatirlatildi', '2026-12-12'], ['yazildi', '2026-12-14']) })], beklenen: ['COK_YAZILDI'] },
+  { ad: 'üç mesaj', adaylar: [A({ gecmis: G(['yazildi', '2026-12-10'], ['hatirlatildi', '2026-12-12'], ['yazildi', '2026-12-14']) })], beklenen: ['COK_YAZILDI', 'ERKEN_HATIRLATMA'] },
   { ad: 'aynı firma', adaylar: [A(), A({ ad: 'abc GIDA' })], beklenen: ['ADAY_CIFT'] },
   { ad: 'aynı ad başka il', adaylar: [A(), A({ il: 'Rize' })], beklenen: [] },
   { ad: 'sponsora rapor verilmemiş', adaylar: [A({ durum: 'kayitli', gecmis: G(['kayitli', '2026-10-20']) })], beklenen: ['RAPOR_GECIKTI'] },
   { ad: 'raporu yeni verilmiş sponsor', adaylar: [A({ durum: 'rapor', gecmis: G(['kayitli', '2026-09-01'], ['rapor', '2026-12-01']) })], beklenen: [] },
+  { ad: 'aynı firma, şirket türü yazılmış', adaylar: [A(), A({ ad: 'ABC Gıda A.Ş.' })], beklenen: ['ADAY_CIFT'] },
+  { ad: 'adı ve ili başka, telefonu aynı', adaylar: [A({ iletisim: '0555 444 33 22' }), A({ ad: 'Dağ Yapı', il: 'Van', iletisim: '+90 555 4443322' })], beklenen: ['ADAY_CIFT'] },
+  { ad: 'iletişimi yazılmamış iki firma aynı sayılmaz', adaylar: [A({ iletisim: '' }), A({ ad: 'Dağ Yapı', iletisim: '' })], beklenen: [] },
+  { ad: 'istemeyen firma yeniden eklenmiş', adaylar: [A({ durum: 'istemiyor' }), A({ ad: 'ABC Gıda A.Ş.' })], beklenen: ['ISTEMEYEN_LISTEDE'] },
+  { ad: 'istemeyenin e-postası başka adla listede', adaylar: [A({ durum: 'istemiyor', iletisim: 'info@abc.com' }), A({ ad: 'Öteki', il: 'Rize', iletisim: 'INFO@abc.com' })], beklenen: ['ISTEMEYEN_LISTEDE'] },
+  { ad: 'istemeyen, öteki kaydı da kapalı', adaylar: [A({ durum: 'istemiyor' }), A({ durum: 'olmadi' })], beklenen: [] },
+  { ad: 'üç haftadır cevapsız', adaylar: [A({ durum: 'yazildi', gecmis: G(['yazildi', '2026-11-24']) })], beklenen: ['TAKIP_DURDU'] },
+  { ad: 'yirmi gündür cevapsız', adaylar: [A({ durum: 'yazildi', gecmis: G(['yazildi', '2026-11-25']) })], beklenen: [] },
+  { ad: 'ertesi gün hatırlatılmış', adaylar: [A({ durum: 'hatirlatildi', gecmis: G(['yazildi', '2026-12-10'], ['hatirlatildi', '2026-12-11']) })], beklenen: ['ERKEN_HATIRLATMA'] },
+  { ad: 'tam yedi gün sonra hatırlatılmış', adaylar: [A({ durum: 'hatirlatildi', gecmis: G(['yazildi', '2026-12-01'], ['hatirlatildi', '2026-12-08']) })], beklenen: [] },
+  { ad: 'geçmişi olmayan kayıt', adaylar: [A({ gecmis: undefined })], beklenen: ['KAYIT_BOZUK'] },
+  { ad: 'durumu tanınmayan kayıt', adaylar: [A({ durum: 'xx' })], beklenen: ['KAYIT_BOZUK'] },
+  { ad: 'ileri tarihli kayıt', adaylar: [A({ gecmis: G(['yeni', '2027-12-01']) })], beklenen: ['KAYIT_BOZUK'] },
+  { ad: 'adı olmayan kayıt', adaylar: [A({ ad: '' })], beklenen: ['KAYIT_BOZUK'] },
   { ad: 'duran görüşme', adaylar: [A({ durum: 'gorusme', gecmis: G(['gorusme', '2026-12-01']) })], beklenen: ['GORUSME_DURDU'] },
 ];

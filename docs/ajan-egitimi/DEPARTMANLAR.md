@@ -7,7 +7,8 @@ Yöntem: önce ölç, eksikleri çıkar, önce sınava sonra kurala yaz, görül
 |---|---|---|---|---|---|---|
 | Cevap ajanları (7 rol) | 108 → 366 | 53 → 165 | 34/72 → 48/72 (üçüncü takım; birinci takımda ilk ölçüm 14/88) | Uygulamanın kendi ekranları ve kuralları | Emin olamadığında seçenek sorar; "takip edemez", "ne kadar sürede" gibi dolaylı sözler | 332cf75 |
 | Hukuk (denetçi, kapı, mevzuat) | 45 → 68 vaka; kapı durumlarına 11, yazı sınavına 239 örnek eklendi | 15 → 18 denetim kuralı; 5 yeni kanun maddesi | 66/111 → 95/111 (ikinci takım; birinci takımda ilk ölçüm 74/137) | KVKK m.11-14, TCK m.134-138, 5651 m.9 (mevzuat.gov.tr) | Bazı bahis markaları addan anlaşılmaz; pasaport numarası tanınmaz; "ses kaydı nasıl kapatılır" başvuru sanılır (zararsız yön) | 298ba81 |
-| Muhasebe (denetçi, banka, ay kapanışı, ödeme takibi) | 49 → 71 vaka; yazı sınavına 107 örnek eklendi | 31 → 35 denetim kuralı | 34/57 → 51/57 (ikinci takım; birinci takımda ilk ölçüm 45/81) | VUK m.231 (mevzuat.gov.tr) | Tek satırlı dökümde tutarın yönü bakiyeden doğrulanamaz; kira ve maaş gibi ödemelere öneri yapmaz, sorar | "muhasebe ajanı" kaydı |
+| Muhasebe (denetçi, banka, ay kapanışı, ödeme takibi) | 49 → 71 vaka; yazı sınavına 107 örnek eklendi | 31 → 35 denetim kuralı | 34/57 → 51/57 (ikinci takım; birinci takımda ilk ölçüm 45/81) | VUK m.231 (mevzuat.gov.tr) | Tek satırlı dökümde tutarın yönü bakiyeden doğrulanamaz; kira ve maaş gibi ödemelere öneri yapmaz, sorar | 5a5e34c |
+| Sponsor bulma ekibi | 13 → 27 vaka; ayrıca 29 ekleme ve adım sınavı | 7 → 11 kural | 15/29 → 28/29 (ikinci takım; birinci takımda ilk ölçüm 25/54) | Uygulamadaki İleti Yönetmeliği m.6 ve m.8 özetleri | Aynı firmanın farklı e-postalı kaydını yalnız adı ve ili tutarsa tanır | "sponsor ekibi" kaydı |
 
 ## Başlangıç ölçümü (30.12.2026)
 Muhasebe 49, Hukuk 45, Bölümler 33, İl temsilcisi denetimi 20, Sponsor bulma 13, Federasyon ilişkileri 11, İl temsilcisi desteği 11, Yazım 30 vaka; hepsi kendi sınavını geçiyordu. Cevap ajanlarında federasyon rolünün 5 sorusu vardı, yönetici ve izleyicinin kendi bilgisi yoktu.
@@ -18,3 +19,4 @@ Muhasebe 49, Hukuk 45, Bölümler 33, İl temsilcisi denetimi 20, Sponsor bulma 
 - `kuyruk.json` içindeki 362 cevap sorusundan 176'sı artık beklenen cevabı alıyor. Kalanların çoğunda beklenen etiket yanlıştı (rakibi oyunda durdurmak "engelle" değildir) ya da ajan seçenek soruyor.
 - Hukuk: okunamayan tarih ya da konu artık bütün denetimi durdurmuyor, "kayıt okunamıyor" diye gösteriliyor. Hiçbir süre, yaş sınırı ya da oran değişmedi; sponsor ve kimlik süzgeçleri yalnız genişledi.
 - Muhasebe: hiçbir oran ve son gün değişmedi. Yönü "B/A" sütununda yazan dökümde ilk çıkış giriş sanılabiliyordu, düzeltildi. Açıklamasında kişi ya da iş adı geçen küçük havale artık sorulmadan "banka masrafı" yazılmaz.
+- Sponsor bulma: "yazmayın" diyen firma artık şirket türü eklenerek ya da başka adla (aynı telefon, aynı e-posta) yeniden eklenemez.
