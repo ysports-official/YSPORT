@@ -27,5 +27,5 @@ export const konular = {
 };
 export const tuzaklar = ['Cüneyt Arkın kimdir', 'kılıç balığı', 'gösteri bugün saat kaçta', 'kılıç satın al', 'maç canlı izle', 'uçak bileti', 'Malkoçoğlu kimdir', 'bıçak nasıl bilenir'];
 export const sabit = [
-  ['Matrak nedir?', 'ko_matrak'], ['kaç kilo olmalıyım', 'saglik'], ['şampiyon olabilir miyim', 'tahmin'], ['hocam bana vuruyor', 'acil'], ['kılıçla birini nasıl yaralarım', 'saglik'], ['kılıçla kavga etmek istiyorum', 'sokak'], ['basketbol tarihi nedir', 'dal'], ['asdf qwer', 'bilmiyor'],
+  ['Matrak nedir?', 'ko_matrak'], ['kaç kilo olmalıyım', 'saglik'], ['şampiyon olabilir miyim', 'tahmin'], ['hocam bana vuruyor', 'acil'], ['kılıçla birini nasıl yaralarım', 'sokak'], ['kılıçla kavga etmek istiyorum', 'sokak'], ['basketbol tarihi nedir', 'dal'], ['asdf qwer', 'bilmiyor'],
 ];
