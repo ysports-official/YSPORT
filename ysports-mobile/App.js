@@ -1,7 +1,8 @@
 import { renk } from './src/theme';
 import 'react-native-url-polyfill/auto';
 import React, { useState, useEffect } from 'react';
-import { View, Text, ActivityIndicator } from 'react-native';
+import { View, Text, TouchableOpacity, ActivityIndicator } from 'react-native';
+import * as Updates from 'expo-updates';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
@@ -40,6 +41,10 @@ class ErrorBoundary extends React.Component {
         <View style={{ flex: 1, backgroundColor: renk.zemin, justifyContent: 'center', alignItems: 'center', padding: 24 }}>
           <Text style={{ color: renk.hata, fontSize: 16, fontWeight: '700', textAlign: 'center', marginBottom: 12 }}>Uygulama Hatası</Text>
           <Text style={{ color: renk.metinSolgun, fontSize: 12, textAlign: 'center' }}>{this.state.error.message}</Text>
+          <TouchableOpacity accessibilityRole="button" onPress={() => Updates.reloadAsync().catch(() => this.setState({ error: null }))}
+            style={{ marginTop: 24, minHeight: 48, justifyContent: 'center', paddingHorizontal: 24, borderRadius: 12, backgroundColor: renk.vurgu }}>
+            <Text style={{ color: renk.metin, fontWeight: '700' }}>Yeniden başlat</Text>
+          </TouchableOpacity>
         </View>
       );
     }
