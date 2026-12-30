@@ -13,7 +13,7 @@
  * NATIVE MODÜL: OTA ile gitmez, yeni APK derlemesi gerekir.
  */
 import { GoogleAuthProvider, signInWithCredential } from 'firebase/auth';
-import { doc, setDoc, serverTimestamp } from 'firebase/firestore';
+import { getDoc, doc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { auth, db } from './FirebaseConfig';
 
 // Tip 3 = web istemcisi. Native Google Sign-In Android'de bile BUNU ister
@@ -82,8 +82,9 @@ export async function googleIleGiris(rol = 'sporcu') {
   const { user } = await signInWithCredential(auth, await googleKimligi());
   // Profil kaydı: merge:true — var olan alanlar (consents, cinsiyet, boy) EZİLMEZ.
   // role yalnızca ilk girişte yazılır; sonraki girişlerde rolü değiştirmeyiz.
-  const yeni = !!user.metadata?.creationTime &&
-    user.metadata.creationTime === user.metadata.lastSignInTime;
+  // "Yeni" = Y SPORTS kaydı yok. Google hesabının ilk girişine bakmak yetmez: çocuğunu onaylayan
+  // veli aynı adresle daha önce girmiştir; sonra sponsor olarak girince rolü yazılmıyor, giriş hata veriyordu.
+  const yeni = !(await getDoc(doc(db, 'users', user.uid))).exists();
 
   await setDoc(doc(db, 'users', user.uid), {
     uid: user.uid,

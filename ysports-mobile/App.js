@@ -60,6 +60,19 @@ function Loading() {
   );
 }
 
+function Okunamadi({ yenile }) {
+  return (
+    <View style={{ flex: 1, backgroundColor: renk.zemin, justifyContent: 'center', alignItems: 'center', padding: 24 }}>
+      <Text style={{ color: renk.metin, fontSize: 16, fontWeight: '700', textAlign: 'center' }}>Hesabına ulaşılamadı</Text>
+      <Text style={{ color: renk.metinIkinci, fontSize: 14, textAlign: 'center', marginTop: 8 }}>İnternetini kontrol et. Bağlantı gelince sayfan açılır.</Text>
+      <TouchableOpacity accessibilityRole="button" onPress={yenile}
+        style={{ marginTop: 24, minHeight: 48, justifyContent: 'center', paddingHorizontal: 24, borderRadius: 12, backgroundColor: renk.vurgu }}>
+        <Text style={{ color: renk.metin, fontWeight: '700' }}>Yeniden dene</Text>
+      </TouchableOpacity>
+    </View>
+  );
+}
+
 export default function App() {
   const [showSplash, setShowSplash] = useState(true);
   const [user, setUser]             = useState(undefined);   // undefined = henüz bilinmiyor
@@ -68,23 +81,32 @@ export default function App() {
   useEffect(() => {
     const unsub = onAuthStateChanged(auth, u => {
       setUser(u || null);
-      if (!u) setProfile(null);
+      setProfile(u ? undefined : null);   // kayıt okunmadan hiçbir sayfa açılmasın
     });
     return unsub;
   }, []);
+
+  // Kayıt okunamadı (internet yok ya da hata): "hesap yok" sanılıp doğum tarihi sorulmasın.
+  const [okunamadi, setOkunamadi] = useState(false);
+  const [deneme, setDeneme] = useState(0);
 
   // Profili canlı dinle. Veli onayı verildiği anda kapı kendiliğinden açılsın —
   // kullanıcı uygulamayı kapatıp açmak zorunda kalmasın.
   useEffect(() => {
     if (!user) return;
-    setProfile(undefined);
+    setProfile(undefined); setOkunamadi(false);
     const unsub = onSnapshot(
       doc(db, 'users', user.uid),
-      (snap) => setProfile(snap.exists() ? snap.data() : null),
-      (e) => { console.warn('profile watch:', e.message); setProfile(null); },
+      { includeMetadataChanges: true },   // internet gelince "kayıt yok" cevabı sunucudan yeniden gelir
+      (snap) => {
+        const bilinmiyor = !snap.exists() && snap.metadata.fromCache;
+        setOkunamadi(bilinmiyor);
+        if (!bilinmiyor) setProfile(snap.exists() ? snap.data() : null);
+      },
+      (e) => { console.warn('profile watch:', e.message); setOkunamadi(true); },
     );
     return unsub;
-  }, [user]);
+  }, [user, deneme]);
 
   // Veli onayını geri alırsa çocuk uygulamanın içindeyken de kapı kapansın.
   const onayliIstek = profile?.isMinor && profile.consentStatus === 'approved' ? profile.consentToken : null;
@@ -107,7 +129,7 @@ export default function App() {
 
   if (showSplash) return <SplashScreen onFinish={() => setShowSplash(false)} />;
   if (user === undefined) return <Loading />;
-  if (user && profile === undefined) return <Loading />;
+  if (user && profile === undefined) return okunamadi ? <Okunamadi yenile={() => setDeneme(deneme + 1)} /> : <Loading />;
 
   // 18 yaş altı ve veli onayı yoksa: uygulamaya girilemez.
   // Bu kapı App seviyesindedir — ekran içi navigasyonla atlanamaz.

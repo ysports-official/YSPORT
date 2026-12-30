@@ -166,6 +166,7 @@ export async function hesapProfiliniAc({ uid, email, fullName, birthDate, role, 
   if (yasCokKucuk(age)) {
     throw new Error(`Y SPORTS ${MUTLAK_ALT_YAS} yaşından küçükler için uygun değildir.`);
   }
+  if (!role) throw new Error('Hesap türünü seç.');   // rol sonradan değişmez; tahmin edilmez
 
   // VELİ ONAYI EŞİĞİ ÜLKEYE GÖRE DEĞİŞİR.
   // Eskiden sabit `age < 18` yazıyordu. Platform tüm dünyaya açılacağı için
@@ -246,6 +247,9 @@ export async function hesapProfiliniAc({ uid, email, fullName, birthDate, role, 
   if (cols[role]) {
     await setDoc(doc(db, cols[role], uid), {
       uid, fullName, isMinor: minor,
+      createdAt: serverTimestamp(),   // baş denetçi "iki gündür onay bekliyor"u buradan bilir
+      // Koç, kulüp paneli ve yönetici temsilcinin adını bu iki alandan okur.
+      ...(role === 'temsilci' ? { ad: fullName.trim().replace(/\s+\S+$/, ''), soyad: fullName.trim().match(/\s(\S+)$/)?.[1] || '' } : {}),
       visibility: minor ? 'restricted' : 'public',
       // Kurum hesapları YÖNETİCİ ONAYI bekler (firestore.rules → onayliKurum).
       // Sporcu kaydına bu alan yazılmaz.

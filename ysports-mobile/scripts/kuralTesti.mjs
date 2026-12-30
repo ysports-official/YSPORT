@@ -728,5 +728,16 @@ await dene('tanımsız koleksiyon kapalı', false, () => setDoc(D('z', 'baska/x'
   await dene('boş mesaj gitmez', false, Td('ad', { mesaj: '' }));
 }
 
+// Her kapıdan kayıt (AuthService.hesapProfiliniAc'ın yazdığı alanlar): rol kaydı açılır, kurum onaysız başlar, rol sonradan değişmez.
+for (const [rol, kol] of [['izleyici'], ['sponsor'], ['kulup', 'kulupler'], ['federasyon', 'federasyonlar'], ['temsilci', 'ilTemsilcileri'], ['sporcu', 'sporcular']]) {
+  const u = `kapi_${rol}`, zaman = { createdAt: serverTimestamp(), updatedAt: serverTimestamp() }, d = (y) => doc(kim(u), y);
+  await dene(`${rol} kapısından hesap açılır`, true, () => setDoc(d(`users/${u}`), { uid: u, email: `${u}@x.com`, fullName: 'Deneme Kişi', role: rol, birthDate: '1990-01-01', ulke: 'TR',
+    isMinor: false, consentStatus: 'not_required', parentEmail: null, consentToken: null, visibility: 'public', ...zaman }, { merge: true }));
+  if (kol) await dene(`${rol} rol kaydı açılır`, true, () => setDoc(d(`${kol}/${u}`), { uid: u, fullName: 'Deneme Kişi', isMinor: false, visibility: 'public', ...zaman,
+    ...(rol === 'sporcu' ? { dogumYili: '1990' } : { onayli: false }), ...(rol === 'temsilci' ? { ad: 'Deneme', soyad: 'Kişi' } : {}) }, { merge: true }));
+  if (rol !== 'sporcu') await dene(`${rol} sporcuya dönemez`, false, () => setDoc(d(`users/${u}`), { role: 'sporcu' }, { merge: true }));
+  if (kol && rol !== 'sporcu') await dene(`${rol} kendini onaylayamaz`, false, () => setDoc(d(`${kol}/${u}`), { onayli: true }, { merge: true }));
+}
+
 console.log(`${n - kaldi}/${n} geçti`);
 process.exit(kaldi ? 1 : 0);

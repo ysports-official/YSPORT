@@ -19,7 +19,7 @@ import { bugun, useKoleksiyonlar, useMuhasebe } from './MuhasebeParca';
 import { EK, useAcikSporcular, useHukuk } from './HukukParca';
 import { denetle } from '../services/denetimAjani';
 
-const ms = (t) => t?.toMillis?.() || Date.parse(t) || Date.now();
+const ms = (t) => t?.toMillis?.() || Date.parse(t) || 0;   // tarihi olmayan kayıt bugünkü sayılmaz, denetçi "tarihi yok" der
 /** Gizli videolar da denetlenir; o yüzden koleksiyon grubunun tamamı okunur. ponytail: binlerce videoda sayfalamaya geçilir. */
 function useIcerik() {
   const [d, setD] = useState({ v: null, hata: false });

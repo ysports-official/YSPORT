@@ -12,6 +12,7 @@
  * Kaydı kendisi yazmaz; `hesapProfiliniAc()` çağırır — e-posta ile kayıt
  * yolunun kullandığı fonksiyonun AYNISI. Böylece küçük/veli mantığı tek yerde.
  */
+import { ROL_ADI, acilacakRol } from '../services/girisRolu';
 import { renk } from '../theme';
 import React, { useState } from 'react';
 import {
@@ -33,6 +34,8 @@ export default function ProfilTamamlaScreen({ uid, profile, email, displayName }
   const [ay,   setAy]   = useState('');
   const [yil,  setYil]  = useState('');
   const [veliEposta, setVeliEposta] = useState('');
+  const [secilen, setSecilen] = useState(null);
+  const rol = acilacakRol(profile, secilen);
   const [busy, setBusy] = useState(false);
   // Ön seçim cihazın yerel ayarından; kullanıcı değiştirebilir ve beyanı esastır.
   const [ulke, setUlke] = useState(() => {
@@ -56,7 +59,7 @@ export default function ProfilTamamlaScreen({ uid, profile, email, displayName }
   const kucuk = veliOnayiGerekli(yas, ulkeKodu);
   const cokKucuk = yasCokKucuk(yas) || (yas !== null && yas < SOSYAL_AG_YASI);
 
-  const gecerli = yas !== null && !cokKucuk && !!ulkeKodu
+  const gecerli = !!rol && yas !== null && !cokKucuk && !!ulkeKodu
     && (!kucuk || veliEposta.includes('@'));
 
   const kaydet = async () => {
@@ -68,7 +71,7 @@ export default function ProfilTamamlaScreen({ uid, profile, email, displayName }
         email: profile?.email || email || null,
         fullName: profile?.fullName || displayName || 'İsimsiz',
         birthDate,
-        role: profile?.role || 'sporcu',
+        role: rol,
         parentEmail: kucuk ? veliEposta : null,
         ulke,
       });
@@ -91,6 +94,20 @@ export default function ProfilTamamlaScreen({ uid, profile, email, displayName }
             yaşını bilmemiz gerekiyor: yaş kuralları ülkeden ülkeye değişiyor.
             Rıza yaşının altındaysan hesabın veli onayı gelene kadar kısıtlı açılır.
           </Text>
+
+          {!profile?.role && (
+            <>
+              <Text style={s.etiket}>Hesap türün * (sonradan değişmez)</Text>
+              <View style={[s.satir, { flexWrap: 'wrap' }]}>
+                {Object.entries(ROL_ADI).map(([k, ad]) => (
+                  <TouchableOpacity key={k} accessibilityRole="radio" accessibilityState={{ checked: rol === k }} onPress={() => setSecilen(k)}
+                    style={{ minHeight: 44, justifyContent: 'center', paddingHorizontal: 14, borderRadius: 12, borderWidth: 1, borderColor: rol === k ? C.accent : C.dim }}>
+                    <Text style={{ color: rol === k ? C.text : C.dim, fontWeight: '700' }}>{ad}</Text>
+                  </TouchableOpacity>
+                ))}
+              </View>
+            </>
+          )}
 
           {/* ÜLKE — veli onayı eşiği buna göre belirlenir. Zorunlu:
               ülke bilinmeden hangi kuralın uygulanacağı bilinemez. */}

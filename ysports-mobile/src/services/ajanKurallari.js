@@ -45,12 +45,13 @@ export function kayitAjani(sporcular, simdi = Date.now()) {
 }
 
 /* ─── TEMSİLCİ ─── */
-export function temsilciAjani(temsilciler, sporcular, sonOlcum = {}, simdi = Date.now()) {
+/** adaylar: pendingAthletes — kulübün eklediği, temsilcinin kararını bekleyen sporcular. Eski kayıtta `durum` yok. */
+export function temsilciAjani(temsilciler, sporcular, sonOlcum = {}, simdi = Date.now(), adaylar = []) {
   const l = [];
   for (const [tid, t] of temsilciler) {
     if (t.onayli !== true || !t.il) continue;
-    const ilde = sporcular.filter(([, s]) => s.sehir === t.il);
-    const bekleyen = ilde.filter(([, s]) => s.onayDurumu === 'bekliyor');
+    const ilde = sporcular.filter(([, s]) => s.sehir === t.il || s.il === t.il);   // kural da iki alana bakar (kapsamda)
+    const bekleyen = [...ilde.filter(([, s]) => s.onayDurumu === 'bekliyor'), ...adaylar.filter(([, a]) => a.il === t.il && (!a.durum || a.durum === 'bekliyor'))];
     const olcumsuz = ilde.filter(([id, s]) => onayli(s) && simdi - (sonOlcum[id] || 0) > 30 * GUN);
     if (!bekleyen.length && !olcumsuz.length) continue;
     const gorevler = [
