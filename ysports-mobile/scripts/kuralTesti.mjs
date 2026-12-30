@@ -1,7 +1,7 @@
 // Firestore kural testi — YEREL emülatör, canlı veriye dokunmaz. Java 17+ gerekir.
 //   npx firebase-tools@13 emulators:exec --only firestore --project demo-ysports "node ysports-mobile/scripts/kuralTesti.mjs"
 import { initializeApp } from 'firebase/app';
-import { getFirestore, connectFirestoreEmulator, doc, setDoc, getDoc, getDocs, collection, query, where, orderBy, limit, updateDoc, deleteDoc, writeBatch, serverTimestamp, setLogLevel } from 'firebase/firestore';
+import { getFirestore, connectFirestoreEmulator, doc, setDoc, getDoc, getDocs, collection, query, where, orderBy, limit, updateDoc, deleteDoc, deleteField, writeBatch, serverTimestamp, setLogLevel } from 'firebase/firestore';
 
 if (!process.env.FIRESTORE_EMULATOR_HOST) { console.error('Emülatör yok, durduruldu.'); process.exit(2); }
 setLogLevel('silent');
@@ -640,6 +640,21 @@ await dene('tanımsız koleksiyon kapalı', false, () => setDoc(D('z', 'baska/x'
   await dene('sponsor sporcu kaydını okuyamaz', false, () => getDoc(doc(kim('spK'), 'sporcular/skA')));
   await dene('sponsor sporcu kayıtlarını listeleyemez', false, () => getDocs(query(collection(kim('spK'), 'sporcular'), where('visibility', '==', 'public'), limit(50))));
   await dene('başka sporcu açık kaydı okur', true, () => getDoc(doc(kim('skC'), 'sporcular/skA')));
+  // Sosyal hesap onayı: temsilci onaylar, sporcu kendi onayını açamaz, onaylı adı değiştirince onay düşer.
+  const sk = (u, v) => () => setDoc(D(u, 'sporcular/skA'), v, m);
+  await kur('ilTemsilcileri/tSos', { il: 'Ordu', onayli: true }); await kur('ilTemsilcileri/tSos2', { il: 'Rize', onayli: true });
+  await dene('sporcu kendi hesabını onaylayamaz', false, sk('skA', { sosyalDogrulama: { x: true } }));
+  await dene('başka ilin temsilcisi hesap onaylayamaz', false, sk('tSos2', { sosyalDogrulama: { x: true } }));
+  await dene('ilinin temsilcisi hesabı onaylar', true, sk('tSos', { sosyalDogrulama: { x: true } }));
+  await dene('temsilci hesap adını değiştiremez', false, sk('tSos', { sosyal: { x: 'baska' } }));
+  await dene('onaylı hesabın adı onay dururken değiştirilemez', false, sk('skA', { sosyal: { x: 'unlu' } }));
+  await dene('onaylı hesap silinip onay bırakılamaz', false, sk('skA', { sosyal: { x: deleteField() } }));
+  await dene('onay düşürülerek ad değiştirilir', true, sk('skA', { sosyal: { x: 'yeni' }, sosyalDogrulama: { x: deleteField() } }));
+  await dene('düşen onay sporcu tarafından geri açılamaz', false, sk('skA', { sosyalDogrulama: { x: true } }));
+  await dene('bilinmeyen ağa onay yazılamaz', false, sk('skA', { sosyalDogrulama: { baska: true } }));
+  await dene('onaysız hesap adı serbestçe değişir', true, sk('skA', { sosyal: { x: 'yeni2', tiktok: 'a1' } }));
+  await dene('onay varken başka alan değişir', true, sk('skA', { sporcuNotu: 'merhaba' }));
+  await dene('sporcu puanını hâlâ yazamaz', false, sk('skA', { sgdScore: 99, sosyalDogrulama: { x: deleteField() } }));
   await dene('sporcu kartını kaldırır', true, () => deleteDoc(doc(kim('skA'), 'sponsorKartlari/skA')));
 }
 // ── Sporcunun yolu, hedefler, sponsor bulma ekibi ──

@@ -157,6 +157,18 @@ service cloud.firestore {
       let yol = /databases/$(database)/documents/users/$(request.auth.uid);
       return exists(yol) && get(yol).data.get('role', '') == 'sponsor';
     }
+    // Sporcu kendi sosyal hesabını onaylayamaz; onaylı hesabın adını değiştirirse onayı da kaldırmak zorunda.
+    // Aksi halde kendi hesabını onaylatıp sonra başkasının adını yazabilirdi.
+    function sosyalAg(d, s, ag) {
+      return d.get('sosyalDogrulama', {}).get(ag, false) != true
+        || (s.get('sosyalDogrulama', {}).get(ag, false) == true && d.get('sosyal', {}).get(ag, '') == s.get('sosyal', {}).get(ag, ''));
+    }
+    function sosyalKorunur(s) {
+      let d = request.resource.data;
+      return d.get('sosyalDogrulama', {}) == s.get('sosyalDogrulama', {}) && d.get('sosyal', {}) == s.get('sosyal', {})
+        || (d.get('sosyalDogrulama', {}).keys().hasOnly(['instagram', 'facebook', 'tiktok', 'youtube', 'x'])
+          && sosyalAg(d, s, 'instagram') && sosyalAg(d, s, 'facebook') && sosyalAg(d, s, 'tiktok') && sosyalAg(d, s, 'youtube') && sosyalAg(d, s, 'x'));
+    }
     // Sponsor kartının her alanı asıl kayıtla aynı olmalı; fazlası (puan, kulüp, telefon) yazılamaz.
     function kartSosyal(d, s, ag) {
       return !(ag in d.sosyal) || (d.sosyal[ag] == s.get('sosyal', {}).get(ag, null) && s.get('sosyalDogrulama', {}).get(ag, false) == true);
@@ -271,7 +283,8 @@ service cloud.firestore {
       allow update: if isAdmin() ||
                     (kapsamda(resource.data) && request.resource.data.diff(resource.data).affectedKeys()
                         .hasOnly(dogrulanmisAlanlar().concat(['kocTarih', 'updatedAt']))) ||
-                    (isSelf(uid) && !request.resource.data.diff(resource.data).affectedKeys().hasAny(dogrulanmisAlanlar().concat(['kesifOzet']))
+                    (isSelf(uid) && !request.resource.data.diff(resource.data).affectedKeys().difference(['sosyalDogrulama'].toSet()).hasAny(dogrulanmisAlanlar().concat(['kesifOzet']))
+                     && sosyalKorunur(resource.data)
                      && sporcuKorunur(uid, resource.data));
       allow delete: if isSelf(uid);
 

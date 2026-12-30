@@ -55,6 +55,24 @@ export function dogrulamaKodu(uid) {
   return String(h % 1000000).padStart(6, '0');
 }
 
+/**
+ * Temsilcinin göreceği hesaplar. sosyalDogrulama.<ag>: true onaylı · false bakıldı, kod yok (sporcu yeniden kaydedince
+ * silinir) · yok = bekliyor.
+ */
+export function sosyalListe(sporcular) {
+  const bekleyen = [], onayli = [];
+  for (const s of sporcular || []) for (const { ag, ad: agAd, url } of SOSYAL_AGLAR) {
+    const kullanici = s.sosyal?.[ag], d = s.sosyalDogrulama?.[ag];
+    if (!kullanici || d === false) continue;
+    (d === true ? onayli : bekleyen).push({ uid: s.id, ad: s.fullName || [s.ad, s.soyad].filter(Boolean).join(' ') || 'İsimsiz', ag, agAd, kullanici, url: url(kullanici), kod: dogrulamaKodu(s.id) });
+  }
+  return { bekleyen, onayli };
+}
+
+/** Sporcu kaydedince onayı sıfırlanacak ağlar: hesabı değişenler ve "kod yok" denenler. */
+export const sifirlanacakAglar = (eski = {}, yeni = {}, dogru = {}) =>
+  Object.keys(dogru).filter((ag) => dogru[ag] === false || (dogru[ag] === true && (eski[ag] || '') !== (yeni[ag] || '')));
+
 /** Kart tamamlanma: foto, video, en az 1 sosyal hesap, branş+il. */
 export function kartTamamlanma(k = {}) {
   const adimlar = [

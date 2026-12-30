@@ -2382,6 +2382,7 @@ bitmiş
 bitmiştir
 bitti
 bittikten
+biyografisinde
 biyografisine
 biyolojik
 biz
@@ -6385,6 +6386,7 @@ gördüğü
 gördüğün
 gördüğünüz
 gördüm
+gördün
 göre
 görebilesin
 görebilir
@@ -16994,6 +16996,7 @@ yazıyı
 yazıyla
 yazıyor
 yazıyordu
+yazıyorsa
 yazma
 yazmadan
 yazmadı
