@@ -18,3 +18,6 @@ Kural, oran ve son gün değiştirilmedi. "Karar gerekir" yazanlar yöneticinin 
 
 ## Denetçiler
 - Karar gerekir (ekran dosyası): `src/components/BasDenetim.js` içindeki tarih okuma, tarihi olmayan kayda bugünün tarihini veriyor. Bu yüzden tarihsiz bekleyen video, teklif ve başvuru hiç gecikmiş görünmez. Sonundaki bugünün tarihi yerine 0 yazılırsa denetçi bunları "tarihi yok" diye gösterir.
+
+## Yazım
+- Karar gerekir: TDK Güncel Türkçe Sözlük bugün "ünvan" ve "isteka" yazıyor; uygulama ve sözleşme metinleri "unvan" ve "ıstaka" kullanıyor. Kanun metinlerinde de "unvan" geçtiği için hiçbir metin değiştirilmedi; ajan iki yazılışı da kabul eder.
