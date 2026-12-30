@@ -37,19 +37,21 @@ export const durdurulacaklar = (bilgiler, geri) => {
 };
 
 /** temsilciler: [{ id, ad, il, onayli, onayMs }] · kocler: [{ id, il, atMs, hedefler, gecmis }] · destek: [{ soru, cevap, atMs }] */
-export function ajanDenetle({ bilgiler = [], geri = [], temsilciler = [], kocler = [], destek = [], simdi = Date.now() }) {
+export function ajanDenetle({ simdi = Date.now(), ...v }) {
+  const [bilgiler, geri, temsilciler, kocler, destek] = ['bilgiler', 'geri', 'temsilciler', 'kocler', 'destek'].map((ad) => v[ad] || []);
   const b = [], ekle = (kod, nerede) => { const [seviye, baslik, yap] = KURALLAR[kod]; b.push({ kod, seviye, baslik, yap, nerede }); };
   const acik = bilgiler.filter((x) => x.durum === 'acik');
   for (const x of sinav(bilgiler).filter((x) => !bilgiler.some((k) => k.id === x.beklenen))) ekle('SINAV_BOZUK', x.soru);
   for (const x of dalSinavlari()) if (x.yanlis.length) ekle('DAL_SINAVI_BOZUK', `${x.ad} · ${x.yanlis.length} yanlış`);
   for (const x of acik) for (const s of metinSorunlari(x)) ekle('OGRETIM_SORUNLU', `${x.soru} · ${s}`);
   for (const x of yaramayanlar(bilgiler, geri)) ekle(bilgiler.find((k) => k.id === x.id)?.durum === 'kapali' ? 'CEVAP_DURDU' : 'COK_YARAMADI', `${soruMetni(x.id, bilgiler)} · ${x.kotu} olumsuz, ${x.iyi} olumlu`);
-  for (const d of destek) if (!d.cevap && simdi - d.atMs > 2 * GUN) ekle('SORU_BEKLIYOR', `${Math.floor((simdi - d.atMs) / GUN)} gün: ${String(d.soru).slice(0, 80)}`);
+  for (const d of destek) if (!d.cevap && !(simdi - d.atMs <= 2 * GUN)) ekle('SORU_BEKLIYOR', `${d.atMs > 0 ? `${Math.floor((simdi - d.atMs) / GUN)} gün` : 'Tarihi yok'}: ${String(d.soru).slice(0, 80)}`);
   const koc = new Map(kocler.map((k) => [k.id, k]));
   for (const t of temsilciler) {
     if (t.onayli !== true || !t.il) continue;
     const k = koc.get(t.id), ad = `${t.il} · ${t.ad}`;
-    if (simdi - Math.max(k?.atMs || 0, t.onayMs || 0) > 14 * GUN) { ekle('TEMSILCI_SESSIZ', ad); continue; }
+    const at = (x) => (x > 0 && x <= simdi + GUN ? x : 0);   // ileri tarihli kayıt "yeni baktı" sayılmaz
+    if (simdi - Math.max(at(k?.atMs), at(t.onayMs)) > 14 * GUN) { ekle('TEMSILCI_SESSIZ', ad); continue; }
     if (!k) continue;
     if (k.il === t.il && [...(k.hedefler || []), ...(k.gecmis || []).map((g) => ({ biten: g.biten, hedef: g.verilen }))].some((h) => !(h.biten >= 0 && h.biten <= h.hedef))) ekle('PLAN_TUTARSIZ', ad);
     for (const [sv, kod] of [['hata', 'TEMSILCI_HATASI'], ['uyari', 'TEMSILCI_EKSIGI']]) {
@@ -57,7 +59,7 @@ export function ajanDenetle({ bilgiler = [], geri = [], temsilciler = [], kocler
       if (l.length) ekle(kod, `${ad}: ${l.map(([x, n]) => `${TK[x][1]} (${n})`).join(', ')}`);
     }
     const son = (k.gecmis || []).slice(-3);
-    if (son.length === 3 && son.every((g) => g.biten === 0)) ekle('TEMSILCI_ZORLANIYOR', ad);
+    if (k.il === t.il && son.length === 3 && son.every((g) => g.biten === 0)) ekle('TEMSILCI_ZORLANIYOR', ad);
   }
   const s = { hata: 0, uyari: 1, bilgi: 2 };
   return b.sort((x, y) => s[x.seviye] - s[y.seviye]);

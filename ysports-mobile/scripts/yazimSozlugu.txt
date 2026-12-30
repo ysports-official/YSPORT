@@ -2622,6 +2622,7 @@ bölünen
 bölünür
 böyle
 böylece
+böyleyken
 branş
 branşa
 branşı
@@ -4419,7 +4420,6 @@ doldurmak
 doldurmalısın
 doldurmamış
 doldurmanı
-doldurmasını
 doldurmayan
 doldurmuş
 doldurulmadan
@@ -5115,7 +5115,6 @@ eksi
 eksiği
 eksiğini
 eksik
-eksikken
 eksikleri
 eksikse
 eksiksiz

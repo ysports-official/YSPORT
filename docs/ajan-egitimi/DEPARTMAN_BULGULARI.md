@@ -15,3 +15,6 @@ Kural, oran ve son gün değiştirilmedi. "Karar gerekir" yazanlar yöneticinin 
 
 ## İl temsilcisi
 - Karar gerekir: `firestore.rules` içindeki `kocOzet.denetim` listesine `ONAYSIZ_OLCUM`, `PUAN_GECERSIZ`, `HIZLI_RET`, `AYNI_SPORCU` eklenirse yönetici de bu sayıları görür. Kural yayınlandıktan sonra bu dört kod `temsilciDenetimi.js` içinde `KENDI_KURALLARI` listesinden `KURALLAR` listesine taşınmalı; sırası önemlidir, önce kural.
+
+## Denetçiler
+- Karar gerekir (ekran dosyası): `src/components/BasDenetim.js` içindeki tarih okuma, tarihi olmayan kayda bugünün tarihini veriyor. Bu yüzden tarihsiz bekleyen video, teklif ve başvuru hiç gecikmiş görünmez. Sonundaki bugünün tarihi yerine 0 yazılırsa denetçi bunları "tarihi yok" diye gösterir.
