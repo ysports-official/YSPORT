@@ -1,6 +1,6 @@
 // node src/services/ajanKurallari.test.mjs
 import assert from 'node:assert';
-import { kayitAjani, temsilciAjani, destekAjani, sponsorAjani, muhasebeAjani, payHesapla, karar } from './ajanKurallari.js';
+import { SSS, kayitAjani, temsilciAjani, destekAjani, sponsorAjani, muhasebeAjani, payHesapla, karar } from './ajanKurallari.js';
 
 const simdi = Date.parse('2026-12-26'), G = 864e5;
 const sp = [
@@ -8,6 +8,7 @@ const sp = [
   ['c', { fullName: 'Can', isMinor: true, consentStatus: 'pending', visibility: 'restricted', sporDali: 'Futbol', sehir: 'Samsun', createdAt: simdi - 5 * G }],
   ['e', { fullName: 'Efe', isMinor: true, consentStatus: 'approved', visibility: 'public', sporDali: 'Boks', sehir: 'İzmir', createdAt: simdi - 2 * G, onayDurumu: 'bekliyor' }],
   ['y', { fullName: 'Yeni', isMinor: false, createdAt: simdi - 2 * G }],
+  ['b', { fullName: 'Berk', isMinor: false, visibility: 'restricted', sporDali: 'Futbol', sehir: 'Samsun', createdAt: simdi - 10 * G }],
 ];
 
 // Kayıt
@@ -15,7 +16,7 @@ const k = kayitAjani(sp, simdi);
 assert.deepEqual(k.map((o) => o.anahtar), ['kayit_veli_c', 'kayit_eksik_y']);
 assert.ok(k.every((o) => o.durum === 'bekliyor'));
 
-// Temsilci: onaysız temsilciye görev yok; Samsun'da 2 ölçümsüz (a ölçümlü değil), İzmir'de 1 bekleyen + 1 ölçümsüz
+// Temsilci: onaysız temsilciye görev yok; Samsun'da ölçümsüz yalnız b (a ölçümlü, c veli onaysız), İzmir'de 1 bekleyen + 1 ölçümsüz
 const t = temsilciAjani([['tS', { il: 'Samsun', onayli: true }], ['tI', { il: 'İzmir', onayli: true }], ['tX', { il: 'Samsun', onayli: false }]], sp, { a: simdi - G }, simdi);
 assert.deepEqual(t.map((o) => [o.veri.temsilci, o.veri.gorevler.length]), [['tS', 1], ['tI', 2]]);
 
@@ -44,4 +45,19 @@ assert.deepEqual(muhasebeAjani([], '2026-12'), []);
 // Karar
 assert.deepEqual(karar({ durum: 'bekliyor' }, true, 'ok'), { durum: 'onaylandi', yoneticiNotu: 'ok' });
 assert.equal(karar({ durum: 'onaylandi' }, false), null, 'iki kez karar yok');
+// Sınır durumlar
+const Y = (ek) => ({ fullName: 'Ali', isMinor: false, sporDali: 'Futbol', sehir: 'Ordu', createdAt: simdi - 10 * G, ...ek });
+for (const [ek, b] of [[{}, ''], [{ isMinor: true }, 'veli'], [{ isMinor: undefined, consentStatus: 'pending' }, 'veli'], [{ isMinor: true, consentStatus: 'revoked' }, ''], [{ isMinor: true, consentStatus: 'approved' }, ''], [{ sehir: ' ' }, 'eksik'], [{ isMinor: true, createdAt: simdi - 3 * G }, '']])
+  assert.equal(kayitAjani([['a', Y(ek)]], simdi).map((o) => o.anahtar.split('_')[1]).join(), b, JSON.stringify(ek));
+assert.match(kayitAjani([['a', Y({ isMinor: true, createdAt: undefined })]], simdi)[0].baslik, /hâlâ bekliyor/);
+// Veli onayı gelmeyen çocuk için saha testi görevi yazılmaz; kaydının onaylanması yine istenir.
+const gorev = (ek) => temsilciAjani([['t', { il: 'Ordu', onayli: true }]], [['a', Y(ek)]], {}, simdi)[0]?.veri.gorevler.length || 0;
+assert.deepEqual([{}, { isMinor: true, consentStatus: 'pending' }, { isMinor: undefined }, { isMinor: true, consentStatus: 'approved' }, { isMinor: true, onayDurumu: 'bekliyor' }].map(gorev), [1, 0, 0, 1, 1]);
+// Destek: [soru, taslağın SSS sırası; null = yöneticiye sorulur]
+for (const [q, b] of [['Velim nasıl onay verecek?', 0], ['Kod gelmedi, veli onayı', 0], ['Hesabımı silmek istiyorum', 1], ['Üyeliğimi nasıl silerim', 1], ['Hesabı kalıcı olarak kapatmak', 1], ['Videomu yükleyemiyorum', 2], ['Sıçrama ölçümü nasıl yapılır', 3], ['Sprint testini nerede yaparım', 3], ['Şifremi unuttum', 4], ['GİRİŞ YAPAMIYORUM', 4],
+  ['Hesap açamıyorum', null], ['Bildirimleri kapatmak istiyorum', null], ['Maç kaydımı silmek istiyorum', null], ['Silah sporu var mı', null], ['Hesabım çalındı', null], ['Sprintte dizim sakatlandı', null], ['Ölçümden önce hangi ilacı içeyim', null], ['Kreatin içeyim mi sıçrama artsın', null], ['Kilo vermem lazım, sprint için', null],
+  ['Videoma tehdit yorumu geldi', null], ['Hocam bana vurdu, video var', null], ['Kendime zarar vermek istiyorum', null], ['Çocuğuma mesaj atan biri var', null], ['Video için kaç TL', null], ['Sponsorluk gelirimin vergisi', null], ['', null], [undefined, null]]) {
+  const v = destekAjani('x', q).veri;
+  assert.equal(v.yoneticiyeSor ? null : SSS.findIndex((x) => x.cevap === v.taslak), b, q);
+}
 console.log('ajanKurallari: tamam');

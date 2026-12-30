@@ -3032,6 +3032,7 @@ cüzdan
 çalgıları
 çalım
 çalımda
+çalın
 çalındıysa
 çalınır
 çalınıyor
@@ -4569,6 +4570,7 @@ dörtnal
 dörtnala
 dörtnalda
 dörtte
+dövdü
 döven
 dövüş
 dövüşçü
@@ -7677,6 +7679,7 @@ ikiye
 iklimini
 il
 ilacı
+ilaç
 ilan
 ilanda
 ilanı
@@ -17962,6 +17965,7 @@ zarif
 zaten
 zayıf
 zayıfım
+zayıfla
 zayıflama
 zayıftır
 zedeleyecek
