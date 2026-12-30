@@ -1908,6 +1908,7 @@ bekleyenler
 bekleyip
 bekliyor
 bekliyordun
+bekliyoruz
 bel
 belçikalı
 belçikalıdır
@@ -2059,6 +2060,7 @@ bırakılabilir
 bırakılamazsın
 bırakıldı
 bırakılır
+bırakılmış
 bırakın
 bırakınca
 bırakıp
@@ -2168,6 +2170,7 @@ bilgilendirilir
 bilgilendirir
 bilgilendirme
 bilgilendirmenin
+bilgilendirmeniz
 bilgilendirmesiyle
 bilgiler
 bilgileri
@@ -2902,6 +2905,7 @@ cevabı
 cevabıdır
 cevabın
 cevabını
+cevabınız
 cevabınızı
 cevap
 cevapla
@@ -4729,6 +4733,7 @@ duyurusunu
 duyurusunun
 duyuruya
 duyuruyu
+duyuyoruz
 düdük
 düdükten
 düğme
@@ -7204,6 +7209,7 @@ hayat
 hayatı
 hayatın
 hayır
+hayırsa
 hayvan
 hayvana
 hazır
@@ -8075,6 +8081,7 @@ işaretin
 işaretinden
 işaretine
 işaretle
+işaretleme
 işaretlemediğiniz
 işaretlenecek
 işaretlenir
@@ -8242,6 +8249,7 @@ izlenen
 izlenerek
 izlenimi
 izlenir
+izlenmedi
 izlenmez
 izler
 izleri
@@ -8810,6 +8818,7 @@ kararın
 kararına
 kararında
 kararını
+kararınıza
 kararınla
 kararıyla
 kararları
@@ -11152,6 +11161,7 @@ nasuh
 natural
 naylon
 naz
+nazikçe
 nazmiye
 nba
 nba'de
@@ -14095,6 +14105,7 @@ soruları
 soruların
 sorularını
 sorularınız
+sorulduysa
 sorulmadan
 sorulmamış
 sorulur
@@ -14420,6 +14431,7 @@ sürat
 süratte
 sürdüğü
 sürdür
+sürdüreceğiz
 sürdürüyor
 süre
 sürebilir
@@ -16017,6 +16029,7 @@ uykuda
 uykusuz
 uyluğa
 uyluk
+uymadı
 uymak
 uymalı
 uymalıdır
