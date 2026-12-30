@@ -187,3 +187,42 @@ Son sürümle gözle sayıma uyanlar: jumping jack 8, yana hamle 5 ve 6, bacak k
 Uymayan: omuz pres videosunda gerçek 0, telefon 1. Kamera başta yalnız bacakları gösterip yukarı kayıyor; model görünmeyen gövdeyi uyduruyor. Düzeltilmedi. Uygulamanın içinde ve canlı kamerayla deneme yapılmadı.
 
 **Yayın kararı:** Topuk kalçaya açıldı. Kalça köprüsü ve omuz pres (bilinen hata), yan plank ve duvarda oturuş (telefonda denenmedi) "Deneme aşamasında" notuyla açık.
+
+## 37 dalın kendi tekniği (30 Aralık 2026, ikinci sınama)
+
+Eldeki kliplerden tek çekimlik parçalar kesildi, tekrarlar **ölçümden önce** gözle sayıldı (`?` = kesin sayılamadı), sonra uygulamanın gerçek ölçüm sayfasında ölçüldü. Kod değişmedi. Klip ve poz verisi depoda yok.
+
+| Teknik | Klip: göz → ölçüm | Karar |
+|--|--|--|
+| Sprawl | 4 → 4; 4 → 4 (ikincisi burpee'li) | doğru |
+| Tek dalma girişi | 2 → 2; 1 → 1 | doğru |
+| Ayağa kalkış | 3 → 3; 4 → 4 | doğru |
+| Plank | 8,2 sn → 7,9; 4,4 sn → 4,1 | doğru |
+| Dönüş | 7 → 7; 2 → 2; 2 → algılanmadı | çoğu doğru |
+| Paten itişi (kayma tahtası, buz değil) | 13–14 → 15; ? → 6 | ±1 |
+| Palet (karada) | ~6 ayak değişimi → 3 çevrim; ~7 → 3 | doğru |
+| Sopa savuruşu | 1 → 1; çok kişili klip reddedildi | doğru, tek klip |
+| Bowling | 1 → 1 | doğru, tek klip |
+| Yürüyüş | 6 adım → 5 | ±1, tek klip |
+| Bacak açma | 7 → 6; 3? → algılanmadı (ayak kadraj dışı) | ±1 |
+| Baş üstü atış | 1 → 1; ağır çekim 1 → 2; ağır çekim 1 → algılanmadı | normal hızda tek doğru |
+| Barfiks | 1 → 1; **5 → 2** (çok yakın çekim); 2 → 3 (tepede başlıyor) | yanlış |
+| Raket vuruşu | **3 → 8** (ağır çekim); ikinci klip reddedildi | yanlış |
+| Yay çekişi | **~5 sn → 1,4 sn** | yanlış |
+| Olta atışı | **4 → algılanmadı** | yanlış |
+| Istaka | ? (4–5) → 3 | belirsiz |
+| Kulaç | ? (kollar birlikte) → 10 | uygun klip değil |
+| Duvarda kol kullanımı, oturuş | yalnız açı veriyor; karşılaştıracak doğru değer yok | belirsiz |
+| Nişan duruşu, biniş, pedal | ölçmeyi reddetti (yarım beden / at üstünde / iki kişi) | sınanamadı |
+| Uchikomi, kürek, kano, dart, curling, süpürme, sarkma, aerodinamik duruş, omuz açma | uygun klip yok | sınanamadı |
+
+Golf ve tek ayak denge önceki turda doğrulanmıştı.
+
+| Durum | Dallar |
+|--|--|
+| En az bir kendi tekniği tutuyor, ±1 dahil (19) | Buz Hokeyi, Kriket, Güreş, Serbest Güreş, Grekoromen, Geleneksel Güreşler, Judo, Buz Pateni (Sürat), Yürüyüş, Otomobil, Sörf, Ritmik Jimnastik, Dans, Bowling, Golf, Binicilik, Dalış, Yelken, Hava Sporları |
+| Yalnız bir klipte tuttu, yetersiz (2) | Su Topu, Geleneksel Atlı |
+| Yanlış sonuç verdi (4) | Masa Tenisi, Okçuluk, Tırmanma, Olta |
+| Kanıt yok (12) | Curling, Yüzme, Açık Su, Bisiklet, Kürek, Kano, Atıcılık, Bilardo, Dart, E-Spor, Satranç, Briç |
+
+Judo ve Binicilik yalnız dengeyle; Otomobil, Yelken ve Hava Sporları yalnız plankla ilk satırda: bu dallara özgü teknik hâlâ sınanmadı.
