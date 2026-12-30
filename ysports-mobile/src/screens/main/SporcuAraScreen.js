@@ -5,7 +5,7 @@ import { ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View, Activi
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { collection, doc, getDoc, getDocs, limit, query, setDoc, where, serverTimestamp } from 'firebase/firestore';
 import { auth, db } from '../../services/FirebaseConfig';
-import { KESIF_OLCUMLERI, MEVKILER, kesifAra, kesifSorgusu, kriterTemizle } from '../../services/kesifKurallari';
+import { KESIF_OLCUMLERI, MEVKILER, mevkiVar, kesifAra, kesifSorgusu, kriterTemizle } from '../../services/kesifKurallari';
 import { renk } from '../../theme';
 import Ikon from '../../theme/Ikon';
 
@@ -70,14 +70,14 @@ export default function SporcuAraScreen({ navigation }) {
           <Alan ad="Yaş en az" deger={k.yasEnAz} degis={(v) => setK({ ...k, yasEnAz: v })} keyboardType="number-pad" />
           <Alan ad="Yaş en çok" deger={k.yasEnCok} degis={(v) => setK({ ...k, yasEnCok: v })} keyboardType="number-pad" />
         </View>
-        <Text style={st.etiket}>Mevki</Text>
+        {mevkiVar(k.brans) && <><Text style={st.etiket}>Mevki</Text>
         <View style={st.cipler}>
           {['', ...MEVKILER].map((m) => (
             <TouchableOpacity key={m || 'hepsi'} style={[st.cip, k.mevki === m && st.cipSecili]} onPress={() => setK({ ...k, mevki: m })}>
               <Text style={[st.cipYazi, k.mevki === m && { color: renk.zemin }]}>{m || 'Hepsi'}</Text>
             </TouchableOpacity>
           ))}
-        </View>
+        </View></>}
         <Text style={st.etiket}>Ölçüm eşikleri (boş = yok)</Text>
         {Object.entries(KESIF_OLCUMLERI).map(([t, o]) => (
           <Alan key={t} ad={`${o.ad} ${o.yon === 'dusuk' ? '<' : '≥'} (${o.birim})`} deger={k.esik[t] ?? ''} keyboardType="decimal-pad"

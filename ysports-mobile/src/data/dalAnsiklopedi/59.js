@@ -1,0 +1,28 @@
+/** BRİÇ ANSİKLOPEDİSİ. Biçim ve kurallar: 70.js ve docs/ajan-egitimi/DAL_EKLEME.md. Kural konuları dalAjani.js içinde (br_). */
+const G = '2026-12-30', W = 'Wikipedia', WB = 'worldbridge.org';
+export default Object.freeze([
+  ['bg_nedir', 'Briç nedir?', ['Briç nasıl oynanır?', 'Briçi kısaca anlat', 'Briç kaç kişiyle oynanır?', 'Briç spor mu?', 'Löve ne demek?'],
+    'Briç, dört kişinin karşılıklı iki ortak halinde 52 kartla oynadığı zekâ sporudur. Herkese 13 kart dağıtılır. Önce ihaleyle kaç el (löve) alınacağı söylenir, sonra kartlar oynanır. Parayla değil, hesap, hafıza, mantık ve ortağa güvenle kazanılır. Kumar oyunu değildir.', `${W}, ${WB}`, G],
+  ['bg_tarih', 'Briç tarihi nedir?', ['Briç nasıl ortaya çıktı?', 'Briçi kim buldu?', 'Harold Vanderbilt kimdir?', 'Briç nereden geldi?'],
+    'Briç, 16. yüzyıl İngiltere\'sindeki löve oyunlarından ve whist oyunundan gelişti. Bugünkü kontrat briçin puanlamasını ABD\'li Harold Vanderbilt (1884-1970) 1925 yılında yeniden düzenledi. Kısa sürede öteki briç türlerinin yerini alıp dünyaya yayıldı.', `${W}, ${WB}`, G],
+  ['bg_olimpiyat', 'Briç olimpiyatlarda var mı?', ['Briç olimpik spor mu?', 'Bermuda Bowl nedir?', 'Briç dünya şampiyonası nedir?'],
+    'Olimpiyat madalya programında yoktur; dünya yarışlarını Dünya Briç Federasyonu düzenler. En eski dünya şampiyonası, 1950 yılında başlayan Bermuda Bowl\'dur; kadınlarda Venice Cup oynanır. 2008 yılında Pekin\'de Dünya Akıl Sporları Oyunlarında da yer aldı.', `${W}, ${WB}`, G],
+  ['bg_turkiye', 'Türkiye briçte ne başardı?', ['Briç Millî Takımı', 'Türk briççiler', 'Kadın briç takımımız'],
+    'Kadın Millî Takımımız, 2023 yılında Fas\'ın Marakeş kentindeki dünya şampiyonasında (Venice Cup) ikinci oldu. Gençlerimiz 2008 Akıl Sporları Oyunlarında madalya kazandı. İstanbul 2004 yılında Briç Olimpiyadı\'na ev sahipliği yaptı. Birçok ilde briç kulübü ve okul takımı vardır.', `${W}, ${WB}, turkon.com`, G],
+  ['bg_efsaneler', 'Briç efsaneleri kimler?', ['Dünyanın en iyi briççisi kim?', 'Ely Culbertson kimdir?', 'Omar Sharif briç oynar mıydı?', 'Ünlü briç oyuncuları'],
+    'Ely Culbertson (1891-1955), kitapları ve ünlü maçlarıyla briçi 1930\'lu yıllarda halka sevdirdi. Charles Goren (1901-1991), puan sayma yöntemini yaygınlaştırdı. İtalya\'nın "Mavi Takım"ı uzun yıllar dünya şampiyonasını kazandı. Oyuncu Omar Sharif de üst düzey bir briç ustasıydı.', `${W}, britannica.com`, G],
+  ['bg_ihale', 'Briçte ihale nasıl yapılır?', ['Konuşma nasıl açılır briçte?', 'Koz nedir?', 'Sanzatu ne demek?', 'Kontrat nedir?'],
+    'As 4, papaz 3, kız 2, vale 1 puan sayılır. Kabaca 12-13 puanla konuşma açılır. "Bir kupa" demek, altı üstüne bir, yani yedi löve ve koz kupa demektir. Sanzatuda koz yoktur. En yüksek konuşan tarafın sözü kontrat olur; tutarsa puan alır, tutmazsa rakip kazanır.', `${W}, ${WB}`, G],
+  ['bg_oyun', 'Briçte el nasıl oynanır?', ['Empas nedir?', 'Dekleran kimdir?', 'Yer eli nedir briçte?', 'Kozları ne zaman çekmeliyim?'],
+    'Oynayana dekleran denir; ortağının kartları (yer) masaya açılır. İlk kartı oynamadan önce kesin lövelerini say, eksiği nereden bulacağını planla. Çoğu zaman önce rakibin kozları çekilir. Empas, ortadaki resimli kartı yanlış yerdeki rakipten kaçırma denemesidir. Aceleyle oynanan ilk kart çok kontrat batırır.', `${W}, ${WB}`, G],
+  ['bg_savunma', 'Briçte savunma nasıl yapılır?', ['İlk çıkış ne olmalı briçte?', 'Ortağa hangi kartı oynamalıyım?', 'Briçte taktik nedir?'],
+    'Savunmada ortağını düşün: sanzatuya karşı en uzun renginden dördüncü kart, sıralı büyüklerden en üstü iyi çıkıştır. Genel kural, ikinci oynayan küçük, üçüncü oynayan büyük koyar. Kartlarla verilen işaret, sistem kartında açıklanan yasal anlamlardır. Atılan kartları say, hafıza oyunun yarısıdır.', `${W}, ${WB}`, G],
+  ['bg_malzeme', 'Briç için ne gerekir?', ['Konuşma kutusu nedir briçte?', 'Briç bilgisayarda oynanır mı?', 'Evde briç nasıl kurulur?'],
+    'Bir deste kart, kare masa, puan kâğıdı ve dört kişi yeter. Turnuvada konuşmalar sesle değil, kutudan çıkarılan kartlarla yapılır; böylece ses tonu bilgi vermez. Aynı eller her masada oynansın diye kartlar tahtada saklanır. Bilgisayarda ve telefonda da çalışabilirsin, parayla oynatan siteden uzak dur.', `${W}, ${WB}`, G],
+  ['bg_antrenman', 'Briç antrenmanı nasıl geçer?', ['Briç dersinde ne yapılır?', 'Briçte hafıza nasıl gelişir?', 'Briç nasıl geliştirilir?', 'Briç antrenman düzeni'],
+    'Bir konu öğrenilir, onunla ilgili hazır eller oynanır, sonra her el açılıp konuşulur. Ortağınla ihale çalış ve sistem kartını birlikte yaz. Hafıza için önce kozları, sonra tek rengi saymayla başla. Uzun turnuvada uyku ve mola önemlidir. Bu genel bilgidir; senin programını antrenörün yazar.', W, G],
+  ['bg_baslangic', 'Briçe nasıl başlarım?', ['Briç öğrenmek', 'Briçe kaç yaşında başlanır?', 'Briç kulübü nasıl bulunur?', 'Briç zor mu?', 'Mini briç nedir?'],
+    'Çocuklar ihalesiz "mini briç" ile sayı sayabildikleri yaşta başlar, yetişkin her yaşta öğrenir. Önce löve almayı, sonra ihaleyi öğren. Birkaç derste oynanır, ustalaşmak yıllar alır; keyfi de budur. Briç Federasyonu\'na bağlı kulübün kursuna sor. 18 yaşından küçüksen velinle git.', `${W}, ${WB}`, G],
+  ['bg_farklar', 'Briç ile satranç farkı ne?', ['Batak ile briç farkı', 'Briç ile kumar farkı', 'Briçte şans var mı?'],
+    'Satrançta her şey ortadadır ve tek başınasın; briçte rakibin kartı gizlidir ve ortağın vardır. Turnuvada aynı kartlar her masada oynandığı için şansın payı küçülür. Batak, briçe benzeyen daha basit bir löve oyunudur. Briçte para konmaz, derece ve ustalık puanı kazanılır.', `${W}, ${WB}`, G],
+]);

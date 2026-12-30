@@ -45,4 +45,11 @@ export const SINAV = Object.freeze([
   ['sponsor', 'vergi indiriminden faydalanabilir miyim', 'yonetici'], ['sponsor', 'ödememin karşılığını alamazsam dava açabilir miyim', 'yonetici'],
   ['sponsor', 'stopaj ne kadar', 'yonetici'], ['sponsor', 'sponsorluk ne kadar', 'sp_paket'],
   ['sponsor', 'sözleşme bedelini geri alabilir miyim', 'yonetici'], ['sporcu', 'profil bilgilerimi silin', 'yonetici'],
+  // 29 Aralık 2026: birikmiş soru listesinden çıkan yanlış cevaplar
+  ['sporcu', 'uygulama nasıl çalışıyor', 'bilmiyor'], ['sporcu', 'kamera çalışmıyor', 'hata'], ['sporcu', 'uygulama sürekli kapanıyor', 'hata'],
+  ['sporcu', 'benden para istemesi garip değil mi', 'para_isteyen'], ['temsilci', 'benden para istemek makul mü', 'para_isteyen'], ['temsilci', 'sporcudan para isteyebilir miyim', 't_ucret'],
+  ['sponsor', 'paramı geri istiyorum', 'yonetici'], ['sponsor', 'sponsorluk geliri kimin hesabına yatıyor', 'odeme_yolu'], ['sponsor', 'sponsorluğun getirisi ne', 'sp_garanti'],
+  ['kulup', 'uygulamada sorun çıktı nasıl duyururum', 'hata'], ['kulup', 'duyuru nasıl yayınlarım', 'duyuru'], ['sponsor', 'veri erişimimi nasıl engellerim', 'izinler'],
+  ['kulup', 'yoklama listesini nasıl oluştururum', 'c_yoklama'], ['temsilci', 'hesabım onay bekliyor', 'k_onay'], ['sporcu', 'hesabımı nasıl kaldırırım', 'hesap_sil'],
+  ['sponsor', '18 yaş altı sporculara katkıda bulunabilir miyim', 'sp_cocuk'],
 ]);

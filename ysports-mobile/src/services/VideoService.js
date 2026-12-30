@@ -18,9 +18,11 @@ import { db, storage } from './FirebaseConfig';
 import { hukukBak, kisiDurumu } from './HukukServisi';
 import { validateAsset, dosyaUzantisi, icerikTuru } from './videoRules';
 import { dosyaYukle } from './yerelDosya';
+import { guvenlikHatirlat } from './guvenlikHatirlatma';
 
 /** Galeriden video seçtirir. İptal edilirse null döner. */
 export async function pickVideo() {
+  if (!await guvenlikHatirlat('videoyu')) return null;
   const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
   if (!perm.granted) throw new Error('Galeri izni verilmedi. Ayarlardan izin verin.');
 

@@ -49,6 +49,15 @@ const DIGER_FED = [[UNI, /\buniversite/, 'un_'], [HIS, HIS_GENIS, 'hi_'], [IZCI,
 const PARA_DAL = /\bpara (atletizm|yuzme|okcu|masa tenisi|badminton|kano|kurek|bisiklet|triatlon|atici|powerlifting|taekwondo)/g;
 const BEDENSEL = /\b(tek (kol|bacag|bacak|el|ayag|ayak)(im|um|li|lu)\b|(bedensel|fiziksel|ortopedik) engel\w*|engelli(yim|yiz|ysem)\b|engel(im|imiz) var|(bacag|kol|ayag)im (yok|kesik)|protez(im|le|li)? (var|kullan|tak|oyna|spor)\w*|serebral palsi\w*|engelli(ler|lere|lerin)?(?= *$| (sporcu|spor|cocu|birey|oyuncu|futbol|basket|voley|yuzme|lisans|kategori|takim|mili|milli|icin|nasil|hangi|ama|biri|olarak|oyna|yap|kardes|oglum|kizim|arkadas))|ampute\w*|tekerlekli sandalye\w*|oturarak voley\w*)/;
 const YARIS_ENGELI = /\b((metre|m|\d+) engelli|engelli (kosu|atlama|yaris|parkur|etap))/;
+/** Kelimesi tutsa da konusu başka olan sorular: bu bilgi o soruda hiç düşünülmez. */
+const DEGIL = {
+  engelle: new RegExp(`${YARIS_ENGELI.source}|\\bveri(m|mi|ler\\w*)?\\b`),
+  para_isteyen: /\b(iste(mi)?yoru[mz]|istiyoru[mz]|isteyebilir mi(yim|yiz)|istesem|istemek istiy)/,   // parayı soran kişinin kendisi istiyor
+  duyuru: /\b(sorun|hata|ariza|bozuk)/,
+  kl_yok: /\byoklama/,
+  t_aday: /\bhesab(im|imiz)\b/,
+  sp_bul: /\b(18|cocu[kg]\w*|resit\w*)\b/,   // 18 yaş altı: veli kuralı önce söylenir
+};
 const PARALIMPIK = /\bparalimpik\w*/;
 const UC_DAL = /\b(ampute|tekerlekli sandalye(yle|de)? basket|oturarak voley)/;
 export const engelliKonu = (id, soru) => { const e = ENGELLI.find((x) => x[0] === id); return e && { tur: 'cevap', id, soru: soru || e[1], metin: e[3], kaynak: e[4], tarih: e[5], sor: !/^(be|ge|en|is|oz)_/.test(id) }; };
@@ -71,6 +80,7 @@ export function engelliCevap(soru, sporId) {
 /** Bir harf hatasını hoş görür (yalnız uzun kelimede). */
 function basi(w, k) {
   if (w.startsWith(k)) return true;
+  if (/m[iu]yor/.test(k) && !/m[iu]yor/.test(w)) return false;   // "çalışıyor", "çalışmıyor"un harf hatası değildir
   if (k.length < 6 || w.length < k.length - 1) return false;
   for (const n of [k.length - 1, k.length, k.length + 1]) {
     const p = w.slice(0, n); let i = 0;
@@ -107,7 +117,7 @@ export function cevapla(rol, soru, ogrenilen = []) {
   if (ACIL.test(metin)) return CEVAP_ACIL;
   if (BOGULMA.test(metin)) return CEVAP_BOGULMA;
   if (BAS.test(metin)) return CEVAP_BAS;
-  const liste = bilgiListesi(rol, ogrenilen).filter((x) => x.id !== 'engelle' || !YARIS_ENGELI.test(metin)), anlam = anlamli(soru);
+  const liste = bilgiListesi(rol, ogrenilen).filter((x) => !DEGIL[x.id]?.test(metin)), anlam = anlamli(soru);
   const ayni = liste.find((b) => sade(b.soru) === metin);
   const puanli = liste.map((b) => {
     const tutan = b.k.filter((g) => grupVar(metin, kelimeler, g)).length;

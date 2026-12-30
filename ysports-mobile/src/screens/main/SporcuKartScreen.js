@@ -19,7 +19,7 @@ import { watchVideos } from '../../services/VideoService';
 import { fotografSec, fotografYukle } from '../../services/FotografService';
 import { SOSYAL_AGLAR, kullaniciAdiTemizle, dogrulamaKodu, kartTamamlanma } from '../../services/kartKurallari';
 import { kartMesaji } from '../../services/odemeKurallari';
-import { MEVKILER } from '../../services/kesifKurallari';
+import { MEVKILER, mevkiVar } from '../../services/kesifKurallari';
 import { renk } from '../../theme';
 import Ikon from '../../theme/Ikon';
 
@@ -94,7 +94,7 @@ export default function SporcuKartScreen({ route, navigation }) {
     <SafeAreaView style={st.kap} edges={['top']}>
       <KlavyeKaydir contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
         <View style={st.ust}>
-          <TouchableOpacity onPress={() => navigation.goBack()} hitSlop={12}><Ikon ad="geriDon" boyut={28} renkli={renk.metin} /></TouchableOpacity>
+          <TouchableOpacity accessibilityLabel="Geri" onPress={() => navigation.goBack()} hitSlop={12}><Ikon ad="geriDon" boyut={28} renkli={renk.metin} /></TouchableOpacity>
           <Text style={st.baslik}>Sporcu Kartım</Text>
           <TouchableOpacity onPress={paylas} hitSlop={12}><Text style={st.link}>Paylaş</Text></TouchableOpacity>
         </View>
@@ -135,7 +135,7 @@ export default function SporcuKartScreen({ route, navigation }) {
           </TouchableOpacity>
         )}
 
-        <Text style={st.bolum}>Mevki (futbol)</Text>
+        {mevkiVar(kk.sporDali) && <><Text style={st.bolum}>Mevki</Text>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 12 }}>
           {MEVKILER.map((m) => (
             <TouchableOpacity key={m} onPress={() => mevkiSec(m)}
@@ -143,7 +143,7 @@ export default function SporcuKartScreen({ route, navigation }) {
               <Text style={{ color: renk.metin }}>{m}</Text>
             </TouchableOpacity>
           ))}
-        </View>
+        </View></>}
 
         <View style={st.satir}>
           <Text style={st.bolum}>Sponsorlara notun</Text>

@@ -30,6 +30,10 @@ assert.deepEqual(kesifAra(kayit, { esik: { sprint_10: 1.9 } }, simdi).map((c) =>
 assert.deepEqual(kesifAra(kayit, { esik: { sprint_10: 2.0 } }, simdi).map((c) => c.id), ['a', 'e'], 'hızlı önce');
 assert.deepEqual(kesifAra(kayit, { yasEnCok: 16 }, simdi).map((c) => c.id), ['e']);
 assert.deepEqual(kesifAra(kayit, { mevki: 'Kaleci' }, simdi), []);
+// Mevki yalnız futbolda: dalını değiştiren sporcunun eski mevkisi görünmez, başka dalda süzülmez
+assert.equal(kesifKarti('x', { ...yetiskin, sporDali: 'Judo' }, simdi).mevki, '');
+assert.equal(kriterTemizle({ brans: 'Judo', mevki: 'Kaleci' }).mevki, '');
+assert.equal(kriterTemizle({ brans: 'Futbol', mevki: 'Kaleci' }).mevki, 'Kaleci');
 assert.deepEqual(kesifAra(kayit, { esik: { cmj: 40 } }, simdi).map((c) => c.id), ['a']);
 assert.deepEqual(kesifAra(kayit, { esik: { cmj: 40 }, yalnizOnayli: true }, simdi), [], 'onaysız ölçüm sayılmaz');
 assert.equal(kriterUyar(kesifKarti('e', cocukOnayli, simdi), { esik: { cmj: 1 } }), false, 'ölçümü olmayan eşiği geçemez');

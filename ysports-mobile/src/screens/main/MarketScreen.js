@@ -138,7 +138,7 @@ function SponsorPiyasa({ navigation, route }) {
               {p.fotoUrl
                 ? <Image source={{ uri: p.fotoUrl }} style={s.gFoto} />
                 : <View style={[s.gFoto, s.gFotoBos]}><Text style={s.gHarf}>{p.ad[0]}</Text></View>}
-              <TouchableOpacity style={s.gKalp} hitSlop={10} onPress={() => kalp(p.id)}>
+              <TouchableOpacity accessibilityLabel={kayitli.includes(p.id) ? 'Kaydı kaldır' : 'Kaydet'} style={s.gKalp} hitSlop={10} onPress={() => kalp(p.id)}>
                 <Ikon ad={kayitli.includes(p.id) ? 'kaydedildi' : 'kaydet'} boyut={18}
                   renkli={kayitli.includes(p.id) ? renk.hata : renk.metin} />
               </TouchableOpacity>

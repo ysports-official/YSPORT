@@ -1,0 +1,28 @@
+/** WUSHU KUNG FU ANSİKLOPEDİSİ. Biçim ve kurallar: 70.js ve docs/ajan-egitimi/DAL_EKLEME.md. Kural konuları dalAjani.js içinde (wu_). */
+const G = '2026-12-30', W = 'Wikipedia', IW = 'iwuf.org', OP = 'olympedia.org';
+export default Object.freeze([
+  ['ws_nedir', 'Wushu nedir?', ['Wushu nasıl bir spor?', 'Kung fu nedir?', 'Wushuyu kısaca anlat', 'Wushu ne demek?'],
+    'Wushu, Çince "savaş sanatı" demektir ve Çin dövüş sanatlarının spor halidir. İki yanı vardır: tek başına ya da silahla yapılan gösterili formlar (taolu) ve yumruk, tekme, fırlatma içeren karşılaşma (sanda). Kung fu ise aslında "emekle kazanılan ustalık" anlamına gelir.', `${W}, ${IW}`, G],
+  ['ws_tarih', 'Wushu tarihi nedir?', ['Wushu nasıl ortaya çıktı?', 'Kung fuyu kim buldu?', 'Şaolin tapınağı nedir?', 'Wushu federasyonu ne zaman kuruldu?'],
+    'Çin\'de askerî eğitim, avcılık ve savunmadan doğan yüzlerce okul vardır; Şaolin Tapınağı en ünlülerindendir. Tek bir bulanı yoktur. 20. yüzyılda ortak formlar ve kurallar yazılarak spor halini aldı. Uluslararası federasyon 1990 yılında kuruldu, ilk dünya şampiyonası 1991 yılında Pekin\'de yapıldı.', `${W}, ${IW}`, G],
+  ['ws_olimpiyat', 'Wushu olimpiyatlarda var mı?', ['Wushu olimpik spor mu?', 'Kung fu olimpiyatlara girecek mi?', 'Wushu Asya Oyunlarında var mı?'],
+    'Yaz Olimpiyatlarında madalya programında yoktur. 1990 yılından beri Asya Oyunlarında yer alır; 2008 yılında olimpiyat sırasında Pekin\'de ayrı bir turnuvası yapıldı. En büyük yarış, iki yılda bir düzenlenen dünya şampiyonasıdır. Federasyonu, Olimpiyat Komitesi\'nce tanınır.', `${W}, ${OP}, ${IW}`, G],
+  ['ws_turkiye', 'Türkiye\'de wushu nasıl?', ['Türk wushucular', 'Türkiye wushuda başarılı mı?', 'Wushu Türkiye\'de nerede yapılır?'],
+    'Wushu Kung Fu Federasyonu\'na bağlı birçok ilde kulüp vardır; Türkiye ve okullar yarışları düzenlenir. Millî sporcularımız Avrupa ve dünya şampiyonalarında hem taolu hem sandada madalyalar kazandı. Unvan sayıları kaynaklarda farklı geçtiği için tek tek sporcu sayısı vermiyorum.', `${IW}, dailysabah.com`, G],
+  ['ws_efsaneler', 'Wushu efsaneleri kimler?', ['Dünyanın en ünlü wushucusu kim?', 'Jet Li kimdir?', 'Bruce Lee wushu yaptı mı?', 'Kung fu filmlerinin yıldızı'],
+    'Jet Li, 1963 doğumludur; Pekin takımında çocuk yaşta yetişti, 1970\'li yıllarda birkaç kez Çin genel şampiyonu oldu, sonra sinema yıldızı oldu. Bruce Lee (1940-1973), Wing Chun kökenlidir ve kendi anlayışını geliştirdi; kung fuyu dünyaya filmleriyle tanıttı.', `${W}, britannica.com`, G],
+  ['ws_durus', 'Wushuda temel duruşlar neler?', ['At duruşu nedir?', 'Yay duruşu nedir?', 'Ma bu nedir?', 'Wushuda ilk ne öğrenilir?'],
+    'At duruşunda (ma bu) ayaklar açık, uyluk yere paralele yakın, sırt diktir. Yay duruşunda (gong bu) ön diz kırık, arka bacak düzdür. Boş duruşta ağırlık arkadadır. Diz, ayak ucuyla aynı yöne baksın. Kısa süre doğru durmak, uzun süre yanlış durmaktan iyidir.', `${W}, ${IW}`, G],
+  ['ws_taolu', 'Taolu nasıl güzel yapılır?', ['Taoluda puanı ne artırır?', 'Wushuda sıçrayış nasıl çalışılır?', 'Formumu unutuyorum', 'Kelebek tekme nedir?'],
+    'Net duruş, hızlı geçiş, bakış ve nefesin uyumu formu canlı yapar. Formu küçük parçalara böl, her parçayı ayrı ez, sonra birleştir; unuttuğun yer genelde geçiştir. Kelebek tekmede gövde yere paralel dönerken bacaklar açılır; minderde ve antrenörle öğrenilir. İniş sessiz ve dengeli olmalı.', `${W}, ${IW}`, G],
+  ['ws_sanda', 'Sandada nasıl dövüşülür?', ['Sandada tekme nasıl yakalanır?', 'Sandada savunma', 'Sanda taktikleri', 'Yan tekme nasıl atılır?'],
+    'Gardın yüksek, ayakların hareketli olsun. Yan tekme mesafeyi korur, düz yumruk yolu açar. Gelen tekmeyi gövdene yaslayıp yakalar, bir adım öne girerek rakibi düşürürsün. Vurduktan sonra yerinde kalma. Bunlar yalnız koruyuculu antrenmanda, eşinle anlaşarak ve antrenör gözetiminde çalışılır.', `${W}, ${IW}`, G],
+  ['ws_stiller', 'Kung fu stilleri neler?', ['Tai chi nedir?', 'Wing Chun nedir?', 'Kuzey ve güney stili farkı', 'Hayvan stilleri nedir?'],
+    'Kuzey stilleri uzun, açık, bol tekmeli ve sıçramalıdır; güney stilleri alçak duruş ve güçlü kol tekniğiyle bilinir. Tai chi yavaş, akıcı ve nefesle yapılır, her yaşa uygundur. Wing Chun kısa mesafe çalışır. Kaplan, turna, maymun gibi stiller hayvan hareketlerinden esinlenir.', `${W}, ${IW}`, G],
+  ['ws_antrenman', 'Wushu antrenmanı nasıl geçer?', ['Wushu dersinde ne yapılır?', 'Wushuda ısınma', 'Wushuda esneklik nasıl gelişir?', 'Wushu antrenman düzeni', 'Wushuda esnemeyi öğrenmek'],
+    'Selamla başlanır; ısınma ve esneme, duruşlar, tekme sıraları, form ya da eşli sanda çalışması, en sonunda soğuma yapılır. Esneklik her gün az az, ısındıktan sonra ve zorlamadan gelişir. Bacak ve karın kuvveti sıçramaların temelidir. Bu genel bilgidir; senin programını antrenörün yazar.', W, G],
+  ['ws_baslangic', 'Wushuya nasıl başlarım?', ['Wushuya kaç yaşında başlanır?', 'Wushu kulübü nasıl bulunur?', 'Wushu öğrenmek', 'Kızlar wushu yapar mı?', 'Kung fu öğrenmek zor mu?'],
+    'Çocuklar oyun ve esneklikle küçük yaşta başlar; yetişkin de başlayabilir. Kız erkek herkes yapar. Karşılaşma sevmiyorsan taolu seçersin. Federasyona bağlı, antrenörü belgeli kulübü bul, bir dersi izle. Videodan silahlı form deneme. 18 yaşından küçüksen velinle git.', `${W}, ${IW}`, G],
+  ['ws_farklar', 'Wushu ile karate farkı ne?', ['Wushu ile taekwondo farkı', 'Sanda ile kick boks farkı', 'Wushu ile kung fu aynı mı?'],
+    'Karate Japon-Okinawa kökenlidir, hareketleri kısa ve keskindir; wushu Çin kökenlidir, daha akıcı ve akrobatiktir. Taekwondo Kore\'den gelir, tekme ağırlıklıdır. Sandada kick bokstan farklı olarak fırlatma da vardır. Wushu bugün sporun adı, kung fu ise geleneksel okulların yaygın adıdır.', `${W}, ${IW}`, G],
+]);

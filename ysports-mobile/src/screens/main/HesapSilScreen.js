@@ -65,7 +65,7 @@ export default function HesapSilScreen({ navigation, route }) {
       <StatusBar barStyle="light-content" backgroundColor={renk.zemin} />
 
       <View style={s.ustBar}>
-        <TouchableOpacity onPress={() => navigation.goBack()} style={s.geri} disabled={islemde}>
+        <TouchableOpacity accessibilityLabel="Geri" onPress={() => navigation.goBack()} style={s.geri} disabled={islemde}>
           <Ikon ad="geriDon" boyut={26} renkli={renk.metin} />
         </TouchableOpacity>
         <Text style={s.baslik}>Hesabımı Sil</Text>

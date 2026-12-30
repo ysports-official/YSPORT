@@ -16,6 +16,10 @@
  *     (geç gelişenler yoksa sistematik olarak elenir)
  *  3. Δ gelişim puanı ayrı hesaplanır — geç gelişeni koruyan tek metrik budur
  */
+import { SPORTS_CATALOG, STANDART_TEST } from '../data/sportsCatalog.js';
+
+/** Ölçümün ekranda görünen adı (mac_sayisi → Maç sayısı). */
+const olcumAdi = (k) => [STANDART_TEST, ...SPORTS_CATALOG].flatMap((s) => s.alanlar).find((a) => a.key === k)?.label || k.replaceAll('_', ' ');
 
 export const MIN_TEST = 4;
 
@@ -168,8 +172,8 @@ export function sgdHesapla(olcumler, profil) {
   // Yoksa sporcu o testi boşuna yapmaya devam eder.
   const normsuz = puanaGirmeyen.filter((x) => x.sebep === 'norm_tablosu_yok');
   const normsuzNot = normsuz.length
-    ? `${normsuz.map((x) => x.test).join(', ')} kaydedildi ama norm tablosu olmadığı için `
-      + 'puana girmedi. Kaydın durur, gelişimini yine görebilirsin.'
+    ? `Kaydedildi ama puana girmedi: ${[...new Set(normsuz.map((x) => olcumAdi(x.test)))].join(', ')}. `
+      + 'Bu ölçümler için karşılaştırma tablosu yok; gelişimin yine görünür.'
     : null;
 
   return {

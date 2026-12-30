@@ -504,7 +504,7 @@ for (const [soru, bek] of [
   ['kulüp değiştirmek istiyorum', 'ju_transfer'],
   ['altın skor nedir', 'ju_sure'],
   ['ippon ne demek', 'ju_puan'],
-  ['shido nedir', 'ju_ceza'],
+  ['shido nedir', 'ju_ceza'], ['Şehid nedir', 'ju_ceza'], ['pinpon ne demek', 'ju_puan'],   // telefon klavyesi shido'yu Şehid, ippon'u pinpon yapar
   ['siyah kemere nasıl geçerim', 'ju_kusak'],
   ['tırnaklarım uzun olabilir mi', 'ju_judogi'],
   ['maça geç kalırsam ne olur', 'ju_gec'],

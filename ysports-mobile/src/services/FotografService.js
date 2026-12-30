@@ -22,9 +22,11 @@ import { storage, db } from './FirebaseConfig';
 import { hukukBak, kisiDurumu } from './HukukServisi';
 import { dogrulaGorsel, dosyaUzantisi, icerikTuru, yolOlustur } from './fotografKurallari';
 import { dosyaYukle } from './yerelDosya';
+import { guvenlikHatirlat } from './guvenlikHatirlatma';
 
 /** Galeriden fotoğraf seçtirir. İptal edilirse null döner. */
 export async function fotografSec() {
+  if (!await guvenlikHatirlat('fotoğrafı')) return null;
   const izin = await ImagePicker.requestMediaLibraryPermissionsAsync();
   if (!izin.granted) throw new Error('Galeri izni verilmedi. Ayarlardan izin verebilirsin.');
 

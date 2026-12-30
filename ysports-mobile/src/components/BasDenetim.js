@@ -17,6 +17,7 @@ import { useAjanlar } from './AjanParca';
 import { useBuyume } from './BuyumeParca';
 import { bugun, useKoleksiyonlar, useMuhasebe } from './MuhasebeParca';
 import { EK, useAcikSporcular, useHukuk } from './HukukParca';
+import { denetle } from '../services/denetimAjani';
 
 const ms = (t) => t?.toMillis?.() || Date.parse(t) || Date.now();
 /** Gizli videolar da denetlenir; o yüzden koleksiyon grubunun tamamı okunur. ponytail: binlerce videoda sayfalamaya geçilir. */
