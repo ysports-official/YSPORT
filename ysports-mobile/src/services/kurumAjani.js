@@ -3,6 +3,7 @@
  * İş bitince liste kendiliğinden kısalır. git: { ekran, params } ya da { eylem } (panelin kendi düğmesi).
  */
 import { sade } from './cevapAjani.js';
+import { puanBekliyor } from './puanDurumu.js';
 import { yol } from './sporcuYolu.js';
 
 const GUN = 864e5;
@@ -14,23 +15,28 @@ export const YOKLAMA_SAYISI = 30;
 
 /** Onaylanmış adaylardan hesabı henüz açılmamış olanlar (ad ve soyadla eşlenir). */
 export const hesapAcmayan = (adaylar, sporcular) => {
-  const var_ = new Set(sporcular.map((s) => sade(adi(s))));
-  return adaylar.filter((a) => a.durum === 'onaylandi' && !var_.has(sade(adi(a))));
+  const var_ = new Set(sporcular.map((s) => sade(adi(s)).trim()).filter((x) => x !== 'isimsiz'));
+  // Aynı aday iki kez yazılmışsa bir kez sayılır.
+  return adaylar.filter((a) => { const ad = sade(adi(a)).trim(); if (a.durum !== 'onaylandi' || var_.has(ad)) return false; if (ad !== 'isimsiz') var_.add(ad); return true; });
 };
 /** Son en az 4 yoklamanın yarısından azına gelenler. Nedeni sorulmaz, yazılmaz. */
 export function azGelen(yoklama = [], sporcular = []) {
-  const son = yoklama.slice(-8);
+  const son = (yoklama || []).filter((y) => Array.isArray(y.gelen)).slice(-8);   // geleni yazılmamış yoklama kimsenin aleyhine sayılmaz
   return son.length < 4 ? [] : sporcular.filter((s) => { const l = son.filter((y) => !y.liste || y.liste.includes(s.id)); return l.length >= 4 && l.filter((y) => y.gelen.includes(s.id)).length * 2 < l.length; });
 }
 /** Yoklamaya bugünü ekler; aynı gün yeniden alınırsa düzeltir. Son 30 gün saklanır. liste: o gün kadroda olanlar. */
-export const yoklamaEkle = (yoklama = [], gun, gelen, liste) => [...yoklama.filter((y) => y.gun !== gun), { gun, gelen, liste }].sort((a, b) => (a.gun < b.gun ? -1 : 1)).slice(-YOKLAMA_SAYISI);
+export const yoklamaEkle = (yoklama, gun, gelen, liste) => [...(yoklama || []).filter((y) => y.gun !== gun), { gun, gelen, liste }].sort((a, b) => (a.gun < b.gun ? -1 : 1)).slice(-YOKLAMA_SAYISI);
 
 const liste = (rol, filtre) => ({ ekran: 'SporcuListesi', params: { role: rol, filtre } });
 const adimda = (sporcular, kod) => sporcular.filter((s) => yol({ sporcu: s }).siradaki.kod === kod);
-const olcumEski = (s, simdi) => typeof s.sgdScore === 'number' && ms(s.sgdGuncelleme) > 0 && simdi - ms(s.sgdGuncelleme) > 60 * GUN;
+const olcumEski = (s, simdi) => !puanBekliyor(s) && ms(s.sgdGuncelleme) > 0 && simdi - ms(s.sgdGuncelleme) > 60 * GUN;
 
 /** durum: kulupler/{uid}/egitim/durum → { yoklama: [{ gun, gelen, liste }], konu: { kod, gun } } */
-export function kulupIsleri({ sporcular = [], adaylar = [], takvim = {}, durum = {}, simdi = Date.now() }) {
+/** Tarihi okunamayan ya da ileride görünen kayıt "yapıldı" sayılmaz. */
+const gunOldu = (g, simdi) => { const m = gunMs(g); return m > 0 && m <= simdi ? (simdi - m) / GUN : Infinity; };
+
+export function kulupIsleri({ simdi = Date.now(), ...v }) {
+  const sporcular = v.sporcular || [], adaylar = v.adaylar || [], takvim = v.takvim || {}, durum = v.durum || {};
   const l = [], ekle = (kod, n, baslik, nasil, git) => { if (n) l.push({ kod, n, baslik, nasil, git }); };
   const hesapsiz = hesapAcmayan(adaylar, sporcular).length, veli = adimda(sporcular, 'veli').length, kart = adimda(sporcular, 'kart').length, olcum = adimda(sporcular, 'olcum').length;
   const eski = sporcular.filter((s) => olcumEski(s, simdi)).length, az = azGelen(durum.yoklama, sporcular).length;
@@ -42,20 +48,22 @@ export function kulupIsleri({ sporcular = [], adaylar = [], takvim = {}, durum =
   ekle('OLCUM', olcum, `${olcum} sporcunun ölçümü eksik`, 'Bir antrenmanda dört kısa test yaptır, sonuçları sporcu girsin.', liste('kulup', 'olcum'));
   if (sporcular.length) {
     ekle('TAKVIM', antrenman ? 0 : 1, 'Antrenman saatlerini yaz', 'Haftalık takvim dolunca yoklama hatırlatması başlar.', { eylem: 'takvim' });
-    ekle('YOKLAMA', antrenman && (!son || simdi - gunMs(son.gun) > 7 * GUN) ? 1 : 0, 'Bu hafta yoklama alınmadı', 'Antrenmanda gelenleri işaretle.', { eylem: 'yoklama' });
-    ekle('KONU', !durum.konu || simdi - gunMs(durum.konu.gun) >= 7 * GUN ? 1 : 0, 'Haftanın çalışma konusunu seç', 'Bütün kadroya tek dokunuşla gider; yapan işaretler.', { eylem: 'konu' });
+    ekle('YOKLAMA', antrenman && gunOldu(son?.gun, simdi) > 7 ? 1 : 0, 'Bu hafta yoklama alınmadı', 'Antrenmanda gelenleri işaretle.', { eylem: 'yoklama' });
+    ekle('KONU', gunOldu(durum.konu?.gun, simdi) >= 7 ? 1 : 0, 'Haftanın çalışma konusunu seç', 'Bütün kadroya tek dokunuşla gider; yapan işaretler.', { eylem: 'konu' });
   }
   ekle('DEVAM', az, `${az} sporcu antrenmanların yarısından azına geldi`, 'Kendisi ya da ailesiyle konuş. Sağlık nedenini buraya yazma.', { eylem: 'yoklama' });
   ekle('ESKI', eski, `${eski} sporcunun ölçümü iki aydan eski`, 'Yeniden ölçüm için hedef gönder.', liste('kulup', 'eski'));
   return l;
 }
 
-export function federasyonIsleri({ sporcular = [], duyurular = [], durum = {}, simdi = Date.now() }) {
+const lisanssiz = (s) => !String(s.lisansNo ?? '').trim();
+export function federasyonIsleri({ simdi = Date.now(), ...v }) {
+  const sporcular = v.sporcular || [], duyurular = v.duyurular || [], durum = v.durum || {};
   const l = [], ekle = (kod, n, baslik, nasil, git) => { if (n) l.push({ kod, n, baslik, nasil, git }); };
-  const lisans = sporcular.filter((s) => !s.lisansNo).length, eski = sporcular.filter((s) => olcumEski(s, simdi)).length;
+  const lisans = sporcular.filter(lisanssiz).length, eski = sporcular.filter((s) => olcumEski(s, simdi)).length;
   ekle('LISANS', lisans, `${lisans} sporcunun lisans numarası yazılı değil`, 'Listeden sporcuyu aç; lisansı varsa numarasını yaz, yoksa "Lisans işlemin" hedefini gönder.', liste('federasyon', 'lisans'));
   ekle('DUYURU', duyurular.some((d) => simdi - ms(d.createdAt) < 30 * GUN) ? 0 : 1, 'Bu ay duyuru yapmadın', 'Seçme, kamp ya da kural değişikliğini iki cümleyle yaz.', { eylem: 'duyuru' });
-  if (sporcular.length) ekle('KONU', !durum.konu || simdi - gunMs(durum.konu.gun) >= 30 * GUN ? 1 : 0, 'Ayın yönlendirmesini seç', 'Dalındaki bütün sporculara tek dokunuşla gider.', { eylem: 'konu' });
+  if (sporcular.length) ekle('KONU', gunOldu(durum.konu?.gun, simdi) >= 30 ? 1 : 0, 'Ayın yönlendirmesini seç', 'Dalındaki bütün sporculara tek dokunuşla gider.', { eylem: 'konu' });
   ekle('ESKI', eski, `${eski} sporcunun ölçümü iki aydan eski`, 'Yeniden ölçüm için hedef gönder.', liste('federasyon', 'eski'));
   return l;
 }
@@ -65,5 +73,5 @@ export const SUZGEC = Object.freeze({
   kart: ['Kartı eksik olanlar', (s) => yol({ sporcu: s }).siradaki.kod === 'kart'],
   olcum: ['Ölçümü eksik olanlar', (s) => yol({ sporcu: s }).siradaki.kod === 'olcum'],
   eski: ['Ölçümü eskiyenler', (s) => olcumEski(s, Date.now())],
-  lisans: ['Lisansı yazılı olmayanlar', (s) => !s.lisansNo],
+  lisans: ['Lisansı yazılı olmayanlar', lisanssiz],
 });

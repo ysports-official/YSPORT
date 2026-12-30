@@ -45,7 +45,7 @@ test('öğrenme: bitince büyür, bitmeyince küçülür, en az 1', () => {
   assert.equal(o.ogrenme.dogrula.k, 1); assert.equal(o.gecmis.length, 4); assert.match(kocMesaji(o), /küçülttüm/);
 });
 test('öğrenme: işe yaramayan iş geriye düşer, aday ve veli düşmez', () => {
-  const d = olc(ham({ sporcular: [S({ sgdScore: null, kocPuani: 0, isMinor: true })], adaylar: [{}] }), uid, '2026-12-28', T('2026-12-28'));
+  const d = olc(ham({ sporcular: [S({ isMinor: true }), S({ sgdScore: null, kocPuani: 0 })], adaylar: [{}] }), uid, '2026-12-28', T('2026-12-28'));
   const kotu = { v: 8, b: 0, k: 1 }, iyi = { v: 8, b: 8, k: 5 };
   assert.deepEqual(planYap(d, { aday: kotu, veli: kotu, dogrula: kotu, degerlendir: iyi }).map((x) => x.tip), ['aday', 'veli', 'degerlendir']);
 });
@@ -66,6 +66,20 @@ test('etkinlik temsilcinin işaretiyle sayılır, yılda dörtten sonra istenmez
 test('özete sporcu adı ve kişisel bilgi girmez; tanımsız alan yok (Firestore reddeder)', () => {
   const o = kur(null, ham({ sporcular: [S({ fullName: 'Gizli Ad', isMinor: true, sgdScore: null })], adaylar: [{ ad: 'Gizli' }] }), '2026-12-28');
   assert.ok(!JSON.stringify(o).includes('Gizli')); assert.deepEqual(JSON.parse(JSON.stringify(o)), o);
+});
+test('veli onayı gelmeden çocuğa ölçüm ve yıldız önerilmez; yaşı bilinmeyen çocuk sayılır', () => {
+  const say = (ek) => kur(null, ham({ sporcular: [S({ sgdScore: null, kocPuani: 0, ...ek })] }), '2026-12-28').sayilar;
+  for (const ek of [{ isMinor: true }, { isMinor: true, consentStatus: 'revoked' }, { isMinor: undefined }]) { const y = say(ek); assert.deepEqual([y.veli, y.dogrula, y.degerlendir], [1, 0, 0]); }
+  for (const ek of [{}, { isMinor: true, consentStatus: 'approved' }]) { const y = say(ek); assert.deepEqual([y.veli, y.dogrula, y.degerlendir], [0, 1, 1]); }
+});
+test('bozuk ya da eski özet koçu durdurmaz', () => {
+  const O = (ek) => ({ il: 'Ordu', hafta: '2026-12-21', hedefler: [], gecmis: [], ogrenme: {}, etkinlikler: [], ...ek }), g = '2026-12-30';
+  assert.equal(kur(O({ hedefler: [{ tip: 'eskiIs', hedef: 2, bas: 0 }] }), ham(), g).gecmis.length, 0, 'kaldırılmış iş türü');
+  assert.equal(kur(O({ gecmis: null, ogrenme: null, hedefler: null, etkinlikler: null }), ham(), g).il, 'Ordu');
+  assert.equal(kur(O({ hafta: '2027-03-01', hedefler: [{ tip: 'aday', hedef: 2, bas: 0 }] }), ham(), g).gecmis.length, 0, 'telefonun saati geri alınmış');
+  assert.ok(kur(O({ ogrenme: { aday: { v: 1, b: 1 } }, hedefler: [{ tip: 'aday', hedef: 1, bas: 0 }] }), ham(), g).ogrenme.aday.k >= 1);
+  assert.equal(kur(O({ etkinlikler: [undefined, 'dün', '2026-12-29', '2026-12-31'] }), ham(), g).sayilar.etkinlik, 1, 'yarınki etkinlik yapılmış sayılmaz');
+  assert.deepEqual(neIseYariyor([{ ogrenme: null }, { ogrenme: { aday: { v: 0, b: 0 }, kulup: { v: 2, b: 2 } } }]).map((x) => x.tip), ['kulup']);
 });
 test('konuşma: emir, bedel ve ceza yok; üç durumda da anlamlı', () => {
   const o = kur(null, ham({ adaylar: [{}] }), '2026-12-28');

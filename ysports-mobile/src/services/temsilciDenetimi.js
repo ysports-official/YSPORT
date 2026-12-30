@@ -54,7 +54,7 @@ export function temsilciDenetle({ sporcular = [], adaylar = [], uid, simdi = Dat
     if (onaysiz) { if (gecti(s.createdAt, 7)) ekle('VELI_GECIKTI', ad, s.id); continue; }   // onaysız çocuktan ölçüm istenmez
     if (!s.sporDali) ekle('KART_EKSIK', ad, s.id);
     if (puanBekliyor(s) && gecti(s.createdAt, 14)) ekle('PUAN_GECIKTI', ad, s.id);
-    if (puan && gecti(s.sgdGuncelleme, 60)) ekle('OLCUM_ESKI', ad, s.id);
+    if (!puanBekliyor(s) && gecti(s.sgdGuncelleme, 60)) ekle('OLCUM_ESKI', ad, s.id);
   }
   // Son 30 günün işi denetlenir; eski bir gün sonsuza kadar uyarı olarak kalmasın.
   const yeni = (t) => ms(t) > simdi - 30 * GUN;
@@ -108,6 +108,7 @@ export const VAKALAR = [
   { ad: 'tam üç gündür bekleyen aday', adaylar: [{ createdAt: once(3) }], beklenen: [] },
   { ad: 'yazı olarak girilmiş puan', sporcular: [S({ sgdScore: '70' })], beklenen: ['PUAN_GECERSIZ', 'PUAN_GECIKTI'] },
   { ad: 'listeye iki kez gelen aynı kayıt', sporcular: [S(), S()], beklenen: [] },
+  { ad: 'genel puanı olmayan dalda eski sonuç', sporcular: [S({ sporDali: 'Satranç', sgdScore: undefined, sgdGuncelleme: once(61) })], beklenen: ['OLCUM_ESKI'] },
   { ad: 'boş kayıtlar', sporcular: [{}], adaylar: [{}], beklenen: [] },
   { ad: 'farklı yıldızlar', sporcular: kez(5, (i) => S({ fullName: `Ali ${i}`, kocPuani: i + 1, kocDegerlendiren: 't', kocTarih: once(1) + i * 1e4 })), beklenen: [] },
   { ad: 'bir ay önceki hız artık söylenmez', adaylar: kez(5, (i) => ({ durum: 'onaylandi', kararVeren: 't', kararTarihi: once(31) + i })), beklenen: [] },
