@@ -1,0 +1,96 @@
+# Bir dala ansiklopedi ekleme (Muay Thai, dal 70 örnek alınır)
+
+1. Kaynak: `node scripts/kaynakAl.mjs <depo dışı klasör> ad=url ad=wp:Başlık`. Çıktının tümünü okuma, gerekeni süz.
+2. Konular: `src/data/dalAnsiklopedi/<id>.js`, 25-35 konu, `[kimlik, örnek soru, eş söyleyişler, cevap, kaynak, gün]`. Cevap dal adıyla birlikte en çok 70 kelime. Dosyayı `index.js` içine ekle.
+3. Denetim: kaynağı yeniden aç, çürütmeye çalış. Tarih, sayı, unvan iki kaynakta yoksa cümleyi çıkar.
+4. Sınav: `src/services/dalSinavi/<id>.mjs`. Önce dosyadaki söyleyişlere bakmadan sorular yaz, ilk sonucu not et, sonra düzelt.
+5. `node --no-warnings src/services/dalAnsiklopedi.test.mjs` (`DOKUM=1` ayrıntı verir), `dalAjani.test.mjs`, `scripts/yazimDenetle.mjs --ogren`; özel adlar `scripts/yazimOzel.txt` içine.
+
+## Durum
+| Dal | Konu | Sınav (doğru / bilmiyorum / yanlış) | Uydurma |
+|---|---|---|---|
+| 70 Muay Thai | 34 | 183 / 11 / 7 (201 soru; ayarlanmadan önceki yeni sorularda 24 / 7 / 3) | 0 |
+| 1 Futbol | 34 | ilk deneme 81 / 16 / 5, düzeltmeden sonra 99 / 3 / 0 (102 soru) | 0 (ilk denemede 2) |
+| 43 MMA | 29 | ilk deneme 63 / 16 / 8, düzeltmeden sonra 80 / 3 / 4 (87 soru) | 0 |
+| 55 Kılıç Oyunları | 24 | ilk deneme 56 / 9 / 7, sonra 67 / 1 / 4 (72 soru) | 0 (ilk denemede 2) |
+| 62 Powerlifting | 26 | ilk deneme 59 / 13 / 6, sonra 71 / 2 / 5 (78 soru) | 0 (ilk denemede 1) |
+| 49 Ritmik Jimnastik | 25 | ilk deneme 62 / 10 / 3, sonra 73 / 0 / 2 (75 soru) | 0 |
+| 50 Trampolin | 23 | ilk deneme 54 / 12 / 3, sonra 65 / 2 / 2 (69 soru) | 0 (ilk denemede 1) |
+| 24 Kızak | 23 | ilk deneme 57 / 9 / 3, sonra 68 / 1 / 0 (69 soru) | 0 |
+| 3 Voleybol | 25 | ilk deneme 63 / 5 / 7, sonra 72 / 0 / 3 (75 soru) | 0 (ilk denemede 1) |
+| 15 Taekwondo | 22 | ilk deneme 44 / 17 / 5, sonra 60 / 0 / 6 (66 soru) | 0 |
+| 2 Basketbol | 29 | ilk deneme 70 / 11 / 6, sonra 81 / 0 / 6 (87 soru) | 0 |
+| 5 Boks | 22 | ilk deneme 56 / 8 / 2, sonra 65 / 0 / 1 (66 soru) | 0 (ilk denemede 2) |
+| 16 Karate | 24 | ilk deneme 58 / 11 / 3, sonra 66 / 3 / 3 (72 soru) | 0 (ilk denemede 1) |
+| 6 Güreş | 23 | ilk deneme 61 / 6 / 2, sonra 64 / 4 / 1 (69 soru) | 0 (ilk denemede 2) |
+| 7 Yüzme | 20 | ilk deneme 53 / 3 / 4, sonra 57 / 0 / 3 (60 soru) | 0 (ilk denemede 1) |
+| 42 Kickboks | 19 | ilk deneme 47 / 10 / 0, sonra 54 / 3 / 0 (57 soru) | 0 (ilk denemede 1) |
+| 31 Atletizm | 21 | ilk deneme 54 / 6 / 3, sonra 60 / 0 / 3 (63 soru) | 0 (ilk denemede 2) |
+| 14 Judo | 22 | ilk deneme 60 / 6 / 0, sonra 64 / 2 / 0 (66 soru) | 0 |
+| 9 Halter | 18 | ilk deneme 44 / 4 / 6, sonra 50 / 0 / 4 (54 soru) | 0 (ilk denemede 1) |
+| 10 Cimnastik | 18 | ilk deneme 48 / 5 / 1, sonra 52 / 1 / 1 (54 soru) | 0 (ilk denemede 1) |
+| 4 Tenis | 21 | ilk deneme 48 / 10 / 5, sonra 57 / 4 / 2 (63 soru) | 0 |
+| 17 Okçuluk | 18 | ilk deneme 39 / 9 / 6, sonra 53 / 0 / 1 (54 soru) | 0 |
+| 58 Satranç | 21 | ilk deneme 50 / 9 / 4, sonra 59 / 2 / 2 (63 soru) | 0 |
+| 32 Hentbol | 18 | ilk deneme 44 / 3 / 7, sonra 49 / 3 / 2 (54 soru) | 0 |
+| 13 Masa Tenisi | 18 | ilk deneme 40 / 5 / 9, sonra 49 / 1 / 4 (54 soru) | 0 |
+| 12 Badminton | 17 | ilk deneme 43 / 7 / 1, sonra 46 / 4 / 1 (51 soru) | 0 |
+| 18 Eskrim | 16 | ilk deneme 38 / 7 / 3, sonra 44 / 1 / 3 (48 soru) | 0 |
+| 8 Bisiklet | 16 | ilk deneme 44 / 3 / 1, sonra 44 / 3 / 1 (48 soru) | 0 |
+| 11 Su Topu | 15 | ilk deneme 41 / 3 / 1, sonra 41 / 3 / 1 (45 soru) | 0 |
+| 22 Kayak | 16 | ilk deneme 44 / 2 / 2, sonra 46 / 1 / 1 (48 soru) | 0 |
+| 23 Snowboard | 15 | ilk deneme 41 / 3 / 1, sonra 44 / 0 / 1 (45 soru) | 0 |
+| 25 Buz Pateni (Sürat) | 14 | ilk deneme 33 / 7 / 2, sonra 40 / 1 / 1 (42 soru) | 0 |
+| 76 Buz Pateni (Artistik) | 16 | ilk deneme 43 / 4 / 1, sonra 47 / 0 / 1 (48 soru) | 0 |
+| 26 Buz Hokeyi | 17 | ilk deneme 40 / 7 / 4, sonra 47 / 1 / 3 (51 soru) | 0 |
+| 37 Curling | 13 | ilk deneme 26 / 11 / 2, sonra 36 / 1 / 2 (39 soru) | 1 (hacker → atış; eş söyleyiş kaldırıldı) |
+| 38 Biatlon | 15 | ilk deneme 40 / 3 / 2, sonra 43 / 0 / 2 (45 soru) | 0 |
+| 27 Kürek | 13 | ilk deneme 34 / 2 / 3, sonra 36 / 0 / 3 (39 soru) | 0 |
+| 30 Yelken | 15 | ilk deneme 39 / 5 / 1, sonra 44 / 1 / 0 (45 soru) | 0 |
+| 45 Dağ Bisikleti | 14 | ilk deneme 40 / 1 / 1, sonra 41 / 0 / 1 (42 soru) | 0 |
+| 44 Tırmanma | 15 | ilk deneme 41 / 3 / 1, sonra 44 / 0 / 1 (45 soru) | 0 |
+| 46 Kano | 13 | ilk deneme 32 / 4 / 3, sonra 37 / 0 / 2 (39 soru) | 0 |
+| 36 Ragbi | 14 | ilk deneme 37 / 4 / 1, sonra 41 / 1 / 0 (42 soru) | 0 |
+| 33 Hokey | 13 | ilk deneme 33 / 4 / 2, sonra 37 / 0 / 2 (39 soru) | 0 |
+| 34 Kriket | 14 | ilk deneme 37 / 4 / 1, sonra 41 / 0 / 1 (42 soru) | 0 |
+| 35 Frizbi | 14 | ilk deneme 36 / 5 / 1, sonra 39 / 2 / 1 (42 soru) | 0 |
+| 69 Modern Pentatlon | 13 | ilk deneme 35 / 3 / 1, sonra 37 / 1 / 1 (39 soru) | 0 |
+| 64 Triatlon | 13 | ilk deneme 35 / 2 / 2, sonra 36 / 1 / 2 (39 soru) | 0 |
+| 19 Bowling | 13 | ilk deneme 32 / 4 / 3, sonra 36 / 1 / 2 (39 soru) | 0 |
+| 28 Sörf | 13 | ilk deneme 34 / 4 / 1, sonra 38 / 0 / 1 (39 soru) | 0 |
+| 20 Golf | 14 | ilk deneme 39 / 2 / 1, sonra 42 / 0 / 0 (42 soru) | 1 (forex → fore; arama kuralı düzeltildi) |
+| 21 Binicilik | 14 | ilk deneme 38 / 3 / 1, sonra 41 / 1 / 0 (42 soru) | 0 |
+| 40 Serbest Güreş | 14 | ilk deneme 34 / 5 / 3, sonra 41 / 0 / 1 (42 soru) | 0 |
+| 41 Grekoromen Güreş | 14 | ilk deneme 38 / 4 / 0, sonra 42 / 0 / 0 (42 soru) | 2 (türk bayrağı → Mithat Bayrak, kafa dinlemek → kafakol; söyleyişler düzeltildi) |
+| 29 Dalış | 13 | ilk deneme 35 / 2 / 2, sonra 37 / 0 / 2 (39 soru) | 0 |
+| 53 Atıcılık | 13 | ilk deneme 35 / 3 / 1, sonra 38 / 1 / 0 (39 soru) | 1 (plakçalar → plak; bilinmeyenlere eklendi) |
+| 60 Bilardo | 13 | ilk deneme 35 / 2 / 2, sonra 38 / 0 / 1 (39 soru) | 0 |
+| 61 Dart | 13 | ilk deneme 30 / 4 / 5, sonra 37 / 1 / 1 (39 soru) | 0 |
+| 63 Parkur | 13 | ilk deneme 37 / 2 / 0, sonra 39 / 0 / 0 (39 soru) | 0 |
+| 68 Kaykay | 13 | ilk deneme 36 / 3 / 0, sonra 39 / 0 / 0 (39 soru) | 0 |
+| 71 Oryantiring | 12 | ilk deneme 34 / 1 / 1, sonra 35 / 0 / 1 (36 soru) | 1 (yönetmen → yön; söyleyiş düzeltildi) |
+| 72 Otomobil Sporları | 12 | ilk deneme 34 / 2 / 0, sonra 36 / 0 / 0 (36 soru) | 0 |
+| 73 Wushu KungFu | 12 | ilk deneme 35 / 1 / 0, sonra 36 / 0 / 0 (36 soru) | 0 |
+| 74 Geleneksel Güreşler | 12 | ilk deneme 31 / 5 / 0, sonra 36 / 0 / 0 (36 soru) | 0 |
+| 75 Geleneksel Atlı Sporlar | 12 | ilk deneme 32 / 3 / 1, sonra 36 / 0 / 0 (36 soru) | 0 |
+| 39 Vücut Geliştirme | 13 | ilk deneme 34 / 0 / 5, sonra 39 / 0 / 0 (39 soru) | 0 |
+| 47 Olta Balıkçılığı | 12 | ilk deneme 32 / 1 / 3, sonra 34 / 1 / 1 (36 soru) | 0 |
+| 48 Açık Su Yüzme | 12 | ilk deneme 32 / 3 / 1, sonra 36 / 0 / 0 (36 soru) | 0 |
+| 51 Yürüyüş | 12 | ilk deneme 30 / 4 / 2, sonra 33 / 2 / 1 (36 soru) | 1 (topuklu ayakkabı → yürüyüş ayakkabısı; metin düzeltildi) |
+| 52 Kros | 12 | ilk deneme 32 / 3 / 1, sonra 35 / 0 / 1 (36 soru) | 1 (kroşe → kros; kural eklendi) |
+| 54 Köy Oyunları | 12 | ilk deneme 36 / 0 / 0, sonra 36 / 0 / 0 (36 soru) | 1 (olimpiyat köyü → halat olimpiyatı; bilinmeyenlere eklendi) |
+| 56 Gösteri Sporları | 12 | ilk deneme 30 / 6 / 0, sonra 36 / 0 / 0 (36 soru) | 0 |
+| 57 E-Spor | 12 | ilk deneme 31 / 3 / 2, sonra 36 / 0 / 0 (36 soru) | 0 |
+| 59 Briç | 12 | ilk deneme 35 / 1 / 0, sonra 35 / 1 / 0 (36 soru) | 0 |
+| 65 Dans Sporları | 12 | ilk deneme 33 / 2 / 1, sonra 36 / 0 / 0 (36 soru) | 0 |
+| 66 Halk Oyunları | 12 | ilk deneme 32 / 3 / 1, sonra 36 / 0 / 0 (36 soru) | 0 |
+| 67 Hava Sporları | 13 | ilk deneme 38 / 1 / 0, sonra 38 / 1 / 0 (39 soru) | 0 |
+
+Pilot maliyeti (30.12.2026): 18 dakika, 5 saatlik %7 → %20, haftalık %56 → %58; arama motorunun yazılması dahil. Metin dosyası 21 KB.
+Bilinen sınır: süzgeçler ve eski kurallar önce geldiği için "saenchai şampiyonlukları" tahmin, "eldivenli dövüş ne zaman çıktı" malzeme cevabı alır.
+Açık: ortak acil süzgeci "boynumun üstüne düştüm" ve "kafamın üstüne düştüm" sözlerini tanımıyor (bütün dallarda "bilmiyorum" der). Güvenlik kuralı olduğu için burada değiştirilmedi.
+
+## Sonuç (30.12.2026)
+76 dalın hepsinde ansiklopedi var: 1264 konu, 681 KB kaynak metin.
+Kalıcı sınav toplamı: 3891 soru, 3713 doğru (%95), 73 bilmiyorum, 105 yanlış konu, tuzak sorularda 0 uydurma. Sayılar, eksik söyleyişler eklendikten sonraki sonuçtur; ilk deneme sonuçları tabloda.
+Sınır: soruları da cevapları da aynı ajan yazdı; gerçek sporcu soruları ve telefonda deneme henüz yok. İlk dallarda 25-34, sonrakilerde 12-14 konu var.

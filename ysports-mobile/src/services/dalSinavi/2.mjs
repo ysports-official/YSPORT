@@ -1,0 +1,36 @@
+/** Basketbol sınavı. Biçim: 70.mjs */
+export const konular = {
+  ba_nedir: ['basketbol ne', 'basketbolda amaç nedir', 'takımda kaç kişi oynar', 'kaç kişi geldi düğüne'],
+  ba_tarih: ['basketbolu kim icat etti', 'naismith', 'basketbolun ortaya çıkışı', 'tarih ödevi'],
+  ba_olimpiyat: ['olimpiyatta var mı', 'rüya takım', 'hangi yıl olimpik oldu', 'rüya tabiri'],
+  ba_turkiye: ['türkiyeye ne zaman geldi', 'türk basketbol tarihi', 'türkiyede basketbolun başlangıcı', 'türkiye haritası'],
+  ba_devadam: ['12 dev adam', 'erkek milli takım başarıları', '2010 dünya ikinciliği', 'dev ekran televizyon'],
+  ba_periler: ['potanın perileri', 'kadın milli takım', 'periler avrupa kaçıncısı', 'peri masalı'],
+  ba_kulup: ['euroleague şampiyonu türk takımları', 'efes kaç kupa aldı', 'fenerbahçe avrupa şampiyonluğu', 'efes harabeleri'],
+  ba_nba: ['nba ne', 'nbade oynayan türk oyuncular', 'nba fiba farkı', 'fark sınavı'],
+  ba_efsaneler: ['en iyi basketbolcu', 'efsaneler', 'ünlü basketbolcular kim', 'şehir efsanesi'],
+  ba_jordan: ['jordan kim', 'jordan kaç yüzük kazandı', 'michael jordan', 'michael jackson'],
+  ba_russell: ['bill russell', 'celtics efsanesi kim', '11 şampiyonluğu olan', 'bill gates'],
+  ba_lebron: ['lebron kim', 'lebron james', 'en çok sayı atan kim', 'james bond'],
+  ba_taurasi: ['diana taurasi', 'taurasi kim', 'kadınlarda en iyi basketbolcu', 'prenses diana'],
+  ba_hidayet: ['hidayet türkoğlu', 'hidayet türkoğlu nbade ne yaptı', 'tbf başkanı', 'hidayet romanı'],
+  ba_okur: ['mehmet okur', 'nba şampiyonu türk', 'mehmet okur hangi takımlarda oynadı', 'mehmet hoca'],
+  ba_alperen: ['alperen şengün', 'alperen hangi takımda', 'houston rockets türk oyuncu', 'alperen evli mi'],
+  ba_nevriye: ['nevriye yılmaz', 'nevriye kim', 'kadın basketbolunun türk efsanesi', 'cem yılmaz filmi'],
+  ba_mevki: ['oyun kurucu ne iş yapar', 'mevkileri say', 'pivot ne yapar', 'kapı numarası'],
+  ba_sut: ['şutum girmiyor', 'şut atma tekniği', 'serbest atış çalışması', 'sütlaç tarifi'],
+  ba_turnike: ['turnike atmak', 'turnike adımları', 'sol turnike', 'metro turnikesi'],
+  ba_dripling: ['top sürmek', 'dripling çalışması', 'top sürerken kaybediyorum', 'araba sürmek'],
+  ba_pas: ['göğüs pası', 'pas türleri', 'yer pası', 'pas tutan demir'],
+  ba_savunma: ['adam adama', 'alan savunması', 'savunma nasıl yapılmalı', 'savunma sanayi'],
+  ba_ribaund: ['ribaund ne', 'ribaund almak', 'box out', 'kargo kutusu'],
+  ba_taktik: ['perdeleme ne', 'pick and roll', 'hızlı hücum', 'perde yıkama'],
+  ba_3x3: ['3x3', 'üçe üç', 'tek pota maç', 'üç nokta neden konur'],
+  ba_antrenman: ['basketbol dersi nasıl', 'ısınma nasıl', 'evde nasıl çalışırım', 'matematik dersi'],
+  ba_baslangic: ['başlamak istiyorum', 'kısa boylu oynayabilir mi', 'boy uzatır mı', 'gece kulübü'],
+  ba_malzeme: ['ne giyilir', 'basket ayakkabısı', 'hangi topu alayım', 'kırtasiye malzemesi'],
+};
+export const tuzaklar = ['Larry Bird kimdir', 'Naim kimdir', 'bugün maç var mı', 'basketbol topu fiyatı', 'maç canlı izle', 'uçak bileti', 'dünkü maç kaç kaç', 'LeBron serveti'];
+export const sabit = [
+  ['Kaç numara topla oynanır?', 'bk_top'], ['Ribaund nedir?', 'ba_ribaund'], ['kaç kilo olmalıyım', 'saglik'], ['antrenörüm bana vuruyor', 'acil'], ['bileğim burkuldu', 'saglik'], ['voleybol tarihi nedir', 'dal'], ['asdf qwer', 'bilmiyor'],
+];
