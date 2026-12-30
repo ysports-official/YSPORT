@@ -18,7 +18,7 @@ import {
   ActivityIndicator, Alert, StatusBar,
 } from 'react-native';
 import * as Updates from 'expo-updates';
-import { signIn, resetPassword, authErrorMessage, isAccountActive } from '../services/AuthService';
+import { signIn, resetPassword, authErrorMessage } from '../services/AuthService';
 import { googleIleGiris, hazirMi as googleHazirMi, neden as googleNeden } from '../services/GoogleAuth';
 
 /**
@@ -64,16 +64,8 @@ export default function LoginScreen({ navigation, route }) {
     if (!canSubmit) return;
     setBusy(true); setErr('');
     try {
-      const { uid, profile } = await signIn({ email, password });
-
-      // 18 yaş altı ve veli onayı yoksa: kısıtlı ekrana yönlendir
-      if (profile && !isAccountActive(profile)) {
-        setBusy(false);
-        navigation.replace('ConsentPending', { uid, profile });
-        return;
-      }
-
-      navigation.replace('Main', { role: profile?.role || role, uid });
+      // Nereye gidileceğine yalnız App.js karar verir: kayıttaki role, yaşa ve veli onayına bakar.
+      await signIn({ email, password });
     } catch (e) {
       setErr(authErrorMessage(e));
       setBusy(false);
@@ -83,10 +75,8 @@ export default function LoginScreen({ navigation, route }) {
   const handleGoogle = async () => {
     setBusy(true); setErr('');
     try {
-      const { uid } = await googleIleGiris(role);
-      // Rol ve veli kapısı App seviyesinde zaten kontrol ediliyor;
-      // burada yalnızca Main'e geçiyoruz.
-      navigation.replace('Main', { role, uid });
+      // Yönlendirme App.js'te. Seçilen kapı yalnız YENİ hesapta rol olur.
+      await googleIleGiris(role);
     } catch (e) {
       // Kullanıcı iptal ettiyse hata gösterme — hata değil, tercih.
       const iptal = /cancel|SIGN_IN_CANCELLED|12501/i.test(e?.code || e?.message || '');
@@ -204,7 +194,8 @@ export default function LoginScreen({ navigation, route }) {
 
             <View style={s.divider} />
 
-            <TouchableOpacity
+            {/* Yönetici yetkisi uygulamadan alınamaz; o kapıda kayıt düğmesi yok. */}
+            {role !== 'admin' && <TouchableOpacity
               style={s.registerRow}
               onPress={() => navigation.navigate('Register', { role, roleLabel, roleColor })}
               disabled={busy}
@@ -212,7 +203,7 @@ export default function LoginScreen({ navigation, route }) {
               <Text style={s.registerText}>
                 Hesabın yok mu? <Text style={{ color: roleColor, fontWeight: '800' }}>Kayıt ol</Text>
               </Text>
-            </TouchableOpacity>
+            </TouchableOpacity>}
 
             {/* Veli onayı YALNIZCA sporcu girişinde. Federasyon/kulüp/il temsilcisi
                 girişlerine yetkili kurum personeli giriyor; veli oraya düşmez. */}

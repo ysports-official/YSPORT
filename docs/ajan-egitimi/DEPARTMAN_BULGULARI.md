@@ -17,7 +17,13 @@ Kural, oran ve son gün değiştirilmedi. "Karar gerekir" yazanlar yöneticinin 
 - Karar gerekir: `firestore.rules` içindeki `kocOzet.denetim` listesine `ONAYSIZ_OLCUM`, `PUAN_GECERSIZ`, `HIZLI_RET`, `AYNI_SPORCU` eklenirse yönetici de bu sayıları görür. Kural yayınlandıktan sonra bu dört kod `temsilciDenetimi.js` içinde `KENDI_KURALLARI` listesinden `KURALLAR` listesine taşınmalı; sırası önemlidir, önce kural.
 
 ## Denetçiler
-- Karar gerekir (ekran dosyası): `src/components/BasDenetim.js` içindeki tarih okuma, tarihi olmayan kayda bugünün tarihini veriyor. Bu yüzden tarihsiz bekleyen video, teklif ve başvuru hiç gecikmiş görünmez. Sonundaki bugünün tarihi yerine 0 yazılırsa denetçi bunları "tarihi yok" diye gösterir.
+- Düzeltildi (30.12.2026): `src/components/BasDenetim.js` tarihi olmayan kayda bugünün tarihini veriyordu, gecikme görünmüyordu. Kurum kayıtlarına da artık açılış tarihi yazılıyor.
 
 ## Yazım
 - Karar gerekir: TDK Güncel Türkçe Sözlük bugün "ünvan" ve "isteka" yazıyor; uygulama ve sözleşme metinleri "unvan" ve "ıstaka" kullanıyor. Kanun metinlerinde de "unvan" geçtiği için hiçbir metin değiştirilmedi; ajan iki yazılışı da kabul eder.
+
+## Giriş ve departmanlar arası bağ (30.12.2026)
+- Düzeltildi: kulüp, federasyon, il temsilcisi, sponsor ve izleyici kapısından "Kayıt ol" denince hesap sporcu açılıyordu. Rol sonradan değişmediği için eskiden böyle açılmış hesap varsa kendiliğinden düzelmez.
+- Düzeltildi: kulübün eklediği sporcu adayı günlük otomasyonda temsilciye görev olmuyordu. Sunucu yayınlanınca çalışır.
+- Düzeltildi: internetsiz açılışta kayıtlı kişiye doğum tarihi soruluyordu.
+- Sınav: `src/services/departmanZinciri.test.mjs` her kapıdan kayıt açar ve kaydı baş denetçiye kadar izler.

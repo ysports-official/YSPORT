@@ -140,12 +140,13 @@ export const ajanlarGunluk = onSchedule(
       if (!(sonOlcum[uid] > t)) sonOlcum[uid] = t;
     }
     const temsilciler = ikili(await db.collection('ilTemsilcileri').where('onayli', '==', true).get());
+    const adaylar = ikili(await db.collection('pendingAthletes').limit(2000).get());
     const sponsorlar = ikili(await db.collection('users').where('role', '==', 'sponsor').limit(500).get())
       .map(([id, u]) => [id, { firmaAdi: u.fullName, ...(u.sponsorTercih || {}) }]);
     const sorular = ikili(await db.collection('destekSorulari').where('cevaplandi', '==', false).limit(200).get());
     const l = [
       ...kayitAjani(sporcular, simdi),
-      ...temsilciAjani(temsilciler, sporcular, sonOlcum, simdi),
+      ...temsilciAjani(temsilciler, sporcular, sonOlcum, simdi, adaylar),
       ...sponsorAjani(sponsorlar, sporcular),
       ...sorular.map(([id, q]) => destekAjani(id, q.soru)),
     ];

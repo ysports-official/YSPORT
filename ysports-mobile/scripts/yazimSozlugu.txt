@@ -4327,6 +4327,7 @@ doğrulayamaz
 doğrulayamazsın
 doğrulayın
 doğrulayınca
+doğrulayıp
 doğrulmak
 doğrulmaktır
 doğrultma
@@ -13348,6 +13349,7 @@ sayfaları
 sayfalarına
 sayfalarında
 sayfalık
+sayfan
 sayfanda
 sayfanın
 sayfanıza
@@ -15932,6 +15934,7 @@ ukd
 ukraynalı
 ulaş
 ulaşan
+ulaşılamadı
 ulaşılan
 ulaşılır
 ulaşım
