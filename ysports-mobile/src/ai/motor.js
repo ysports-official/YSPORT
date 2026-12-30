@@ -167,7 +167,13 @@ const TURLER = {
     const cift = !!GEREKEN[p.sinyal][1];
     const d = cift ? [0, 1].map((t) => sinyal(K, S, p.sinyal, t)) : [sinyal(K, S, p.sinyal)];
     let L = [], R = [], tum, ana;
-    if (cift && p.taraf === 'ayri') {
+    if (p.ikiYon) {
+      // Yandan çekimde model iki bacağı karıştırır: ayakların yükseklik farkının iki ucu da birer adımdır. Uç, gerçekten o ayağın havada olduğu yer olmalı.
+      [ana] = d;
+      L = olaylar(ana, { ...p, yon: 'asagi' }).filter((o) => o.v < -p.genlik / 2);
+      R = olaylar(ana, { ...p, yon: 'yukari' }).filter((o) => o.v > p.genlik / 2);
+      tum = [...L, ...R].sort((x, y) => x.i - y.i);
+    } else if (cift && p.taraf === 'ayri') {
       [L, R] = d.map((x) => (doluluk(x) > 0.4 ? olaylar(x, p) : []));
       tum = [...L, ...R].sort((a, b) => a.i - b.i);
       ana = L.length >= R.length ? d[0] : d[1];
@@ -176,6 +182,12 @@ const TURLER = {
       const g = d.map(doluluk);
       ana = cift && Math.abs(g[0] - g[1]) < 0.15 ? d[0].map((v, i) => ort([v, d[1][i]])) : d[g[1] > g[0] ? 1 : 0];
       tum = olaylar(ana, p);
+      // Tek kolla ya da sırayla yapılan tekrar ortalamada yarıya iner: kolları ayrı say, aynı anda bükülen iki kolu bir tekrar bil.
+      if (!tum.length && p.tekKol) {
+        const iki = d.map((x) => (doluluk(x) > 0.5 ? olaylar(x, p) : []));
+        ana = d[iki[1].length > iki[0].length ? 1 : 0];
+        tum = iki.flat().sort((x, y) => x.i - y.i).filter((o, i, h) => !i || (o.i - h[i - 1].i) / HZ >= p.enAz);
+      }
     }
     if (doluluk(ana) < 0.5) return { sayac: 0, metrikler: [], neden: 'Bu hareket için gereken eklemler kadrajda değil. Uzaklaş; tüm vücudun görünsün.' };
     // Barfiks: bardan inince kol bükülmesi tekrar değildir.
@@ -200,7 +212,7 @@ const TURLER = {
       if (Number.isFinite(o)) met.push(M('faz', p.faz, o, ': 1', 1));
     }
     // Her tekrarın en hızlı anı. Açı sinyalinde derece/sn, uzaklık sinyalinde gövde boyu/sn.
-    const iz = p.taraf === 'ayri' ? (tek === L ? d[0] : d[1]) : ana, aciMi = !!EKLEM[p.sinyal] || /^(govde|govdeYan|bacakAcisi)$/.test(p.sinyal);
+    const iz = p.taraf === 'ayri' && cift ? (tek === L ? d[0] : d[1]) : ana, aciMi = !!EKLEM[p.sinyal] || /^(govde|govdeYan|bacakAcisi)$/.test(p.sinyal);
     const dizi = tek.map((o) => {
       let en = NaN;
       for (let i = Math.max(1, o.once?.i ?? o.i - HZ); i < Math.min(iz.length - 1, (o.sonra?.i ?? o.i + HZ) + 1); i++) { const v = Math.abs(iz[i + 1] - iz[i - 1]) * HZ / 2; if (Number.isFinite(v) && !(v <= en)) en = v; }

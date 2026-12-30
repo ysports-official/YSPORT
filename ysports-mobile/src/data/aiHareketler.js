@@ -13,7 +13,7 @@ const vurus = (uc, genlik, hiz, ek = {}) => ({ tur: 'vurus', p: { uc, genlik, hi
 const el = (ek) => vurus('bilek', 0.5, 2.2, ek);
 const ayak = (ek) => vurus('ayak', 0.6, 2.5, ek);
 
-// Gerçek videoda sayımı henüz doğrulanmamış hareketler bu notu taşır; doğrulanınca not kalkar (docs/ai_analiz/08_youtube_dogrulama.md).
+// Sayımında bilinen hata olan ya da telefonda henüz denenmemiş hareketler bu notu taşır; doğrulanınca not kalkar (docs/ai_analiz/08_youtube_dogrulama.md).
 export const DENEME = 'Deneme aşamasında: sayıyı kendin de kontrol et.';
 
 export const HAREKETLER = {
@@ -101,27 +101,26 @@ export const HAREKETLER = {
   mekik:       { ad: 'Mekik', cekim: YAN, ...dongu('kalca', 25, { yon: 'asagi', enAz: 0.5, enCok: 8, goster: 'alt' }) },
   ziplama_ac:  { ad: 'Zıplayarak açma (jumping jack)', cekim: ON, ...dongu('ayakAcik', 0.5, { enAz: 0.4, enCok: 4, goster: 'ust' }) },
   yan_hamle:   { ad: 'Yana hamle', cekim: ON, ...dongu('kalcaY', 0.25, { yon: 'asagi', enAz: 0.7, enCok: 8 }) },
-  kopru:       { ad: 'Kalça köprüsü', sinir: DENEME, cekim: YAN, ...dongu('kalca', 25, { enAz: 0.6, enCok: 8, goster: 'ust' }) },
+  kopru:       { ad: 'Kalça köprüsü', sinir: DENEME, cekim: YAN, ...dongu('kalca', 18, { enAz: 0.6, enCok: 8, goster: 'ust' }) },
   bacak_kaldir:{ ad: 'Yatarak bacak kaldırma', cekim: YAN, ...dongu('kalca', 40, { yon: 'asagi', enAz: 0.7, enCok: 10, goster: 'alt' }) },
   dag_tirmanici:{ ad: 'Dağ tırmanıcısı (mountain climber)', cekim: CAPRAZ, ...dongu('kalca', 35, { yon: 'asagi', taraf: 'ayri', enAz: 0.35, enCok: 4 }) },
   duvar_oturus:{ ad: 'Duvarda oturuş (wall sit)', sinir: DENEME, cekim: YAN, tur: 'tutus', p: { noktalar: [11, 12, 23, 24], acilar: ['diz', 'kalca'] } },
   yan_plank:   { ad: 'Yan plank', sinir: DENEME, cekim: ON, tur: 'tutus', p: { noktalar: [11, 12, 23, 24], acilar: ['kalca'] } },
-  omuz_pres:   { ad: 'Baş üstü itiş (omuz pres)', sinir: DENEME, cekim: ON, ...dongu('bilekY', 0.5, { enAz: 0.6, enCok: 8, elUstte: 0.4 }) },
-  kol_bukme:   { ad: 'Kol bükme (biceps)', sinir: DENEME, cekim: YAN, ...dongu('dirsek', 55, { yon: 'asagi', enAz: 0.6, enCok: 8, goster: 'alt' }) },
-  basamak:     { ad: 'Basamağa çıkış', sinir: DENEME, cekim: YAN, ...dongu('kalcaY', 0.35, { enAz: 0.7, enCok: 8 }) },
-  burpee:      { ad: 'Burpee', sinir: DENEME, cekim: YAN, ...dongu('kalcaY', 0.7, { yon: 'asagi', enAz: 1, enCok: 12 }) },
-  dips:        { ad: 'Dips (sandalyede)', sinir: DENEME, cekim: YAN, ...dongu('dirsek', 35, { yon: 'asagi', enAz: 0.6, enCok: 8, goster: 'alt' }) },
-  topuk_kalca: { ad: 'Topuk kalçaya (yerinde)', kapali: true, cekim: CAPRAZ, ...dongu('diz', 50, { yon: 'asagi', taraf: 'ayri', enAz: 0.3, enCok: 3, sayac: 'Adım' }) },
+  omuz_pres:   { ad: 'Baş üstü itiş (omuz pres)', sinir: DENEME, cekim: ON, ...dongu('bilekY', 0.5, { enAz: 0.6, enCok: 8, elUstte: 0.4, tekKol: true }) },
+  kol_bukme:   { ad: 'Kol bükme (biceps)', cekim: YAN, ...dongu('dirsek', 55, { yon: 'asagi', tekKol: true, enAz: 0.6, enCok: 8, goster: 'alt' }) },
+  basamak:     { ad: 'Basamağa çıkış', cekim: YAN, ...dongu('kalcaY', 0.35, { enAz: 0.7, enCok: 8 }) },
+  burpee:      { ad: 'Burpee', cekim: YAN, ...dongu('kalcaY', 0.7, { yon: 'asagi', enAz: 1, enCok: 12 }) },
+  dips:        { ad: 'Dips (sandalyede)', cekim: YAN, ...dongu('dirsek', 25, { yon: 'asagi', enAz: 0.6, enCok: 8, goster: 'alt' }) },
+  topuk_kalca: { ad: 'Topuk kalçaya (yerinde)', cekim: CAPRAZ, ...dongu('ayakFark', 0.4, { ikiYon: true, taraf: 'ayri', enAz: 0.3, enCok: 3, sayac: 'Adım', tempoCift: true, tempoAd: 'Adım sıklığı', tempoBirim: 'adım/dk' }) },
   one_egilme:  { ad: 'Öne eğilme (good morning)', cekim: YAN, ...dongu('govde', 35, { enAz: 0.8, enCok: 10, goster: 'ust' }) },
-  sirt_cekis:  { ad: 'Eğilerek çekiş (row)', sinir: DENEME, cekim: YAN, ...dongu('dirsek', 40, { yon: 'asagi', enAz: 0.6, enCok: 8, goster: 'alt' }) },
+  sirt_cekis:  { ad: 'Eğilerek çekiş (row)', cekim: YAN, ...dongu('dirsek', 40, { yon: 'asagi', tekKol: true, enAz: 0.6, enCok: 8, goster: 'alt' }) },
 };
 
 export const KONDISYON = ['squat', 'sinav', 'mekik', 'sicrama', 'denge', 'plank', 'yerde_kosu'];
-// kapali: hiçbir dala verilmez. Topuk kalçaya gerçek videoda yarım sayıyor (16 yerine 8); düzelince listeye geri alınır.
 /** Dalın listesi bu sırayla DAL_HEDEF harekete tamamlanır; hepsi kondisyon başlığında durur, dalın kendi tekniği sayılmaz. */
 export const DAL_HEDEF = 20;
 // Baştakiler sakin, sondakiler tempolu: koşu hızı ölçülen dal sondan, ötekiler baştan alır.
-const DESTEK = ['hamle', 'kopru', 'yan_plank', 'omuz_acma', 'bacak_kaldir', 'duvar_oturus', 'yan_hamle', 'basamak', 'sirt_cekis', 'one_egilme', 'kol_bukme', 'omuz_pres', 'ziplama_ac', 'dag_tirmanici', 'dips', 'burpee', 'deadlift', 'tirpan'];
+const DESTEK = ['hamle', 'kopru', 'yan_plank', 'omuz_acma', 'bacak_kaldir', 'duvar_oturus', 'yan_hamle', 'basamak', 'sirt_cekis', 'one_egilme', 'kol_bukme', 'omuz_pres', 'ziplama_ac', 'topuk_kalca', 'dag_tirmanici', 'dips', 'burpee', 'deadlift', 'tirpan'];
 
 const ZIHIN = 'Kamera oyun gücünü ölçmez; yalnız uzun oturuşta duruşunu gösterir. Oyun gücün resmî reytinginle izlenir.';
 const SU = 'Su altındaki hareket kameradan ölçülemez. Karada kuru çalışma en güvenilir çekimdir.';

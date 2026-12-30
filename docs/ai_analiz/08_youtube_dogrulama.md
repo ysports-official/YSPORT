@@ -153,9 +153,37 @@ Her dalda 20 hareket var (76 × 20 = 1520 dal-hareket, 86 ayrı hareket). Eklene
 | Öne eğilme | [YouTube](https://www.youtube.com/watch?v=0nsAwJ-Uupo) | 3 | 3 | 3 tam + 1 yarım |
 | Deadlift | [YouTube](https://www.youtube.com/watch?v=B7q35TKact0) | 3 | 3 | 3 |
 | Mountain climber (ters) | [YouTube](https://www.youtube.com/watch?v=zu8qWeZ5rXY) | 8 | 8 | 8-9 |
-| Omuz pres | [YouTube](https://www.youtube.com/watch?v=OOe_HrNnQWw) | 3 | sayı vermedi | 0 (yalnız ağırlık kaldırıyor) |
-| Topuk kalçaya | [YouTube](https://www.youtube.com/watch?v=qqF0bXDQBSw) | 7 | 8 + "bir taraf görünmedi" uyarısı | yaklaşık 16 |
+| Omuz pres | [YouTube](https://www.youtube.com/watch?v=OOe_HrNnQWw) | 3 | bilgisayarda sayı vermedi, telefonda 1 (yanlış) | 0 (yalnız ağırlık kaldırıyor) |
+| Topuk kalçaya | [YouTube](https://www.youtube.com/watch?v=qqF0bXDQBSw) | 7 | 14 | 14 + sonda 1 küçük |
 
-Gerçek videoda doğrulanamayan yeni hareketler (yalnız yapay iskeletle denendi): kalça köprüsü, omuz pres, kol bükme, basamak, burpee, dips, eğilerek çekiş, topuk kalçaya, yan plank, duvarda oturuş.
+### İkinci tur
 
-**Yayın kararı:** Topuk kalçaya kapalı. Doğrulanmamış öteki 9 hareket ekranda "Deneme aşamasında" notuyla açık.
+| Hareket | Kaynak | İlk ölçüm | Son ölçüm | Gözle sayım |
+|--|--|--|--|--|
+| Burpee | [YouTube](https://www.youtube.com/watch?v=l4Elw86KVKg) | 5 | 5 | 5 |
+| Basamak | [YouTube](https://www.youtube.com/watch?v=OKD4UaelJ4Q) | 5 | 5 | 5 |
+| Basamak | [YouTube](https://www.youtube.com/watch?v=mgk33afUPbE) | 4 | 4 | 4 |
+| Dips | [YouTube](https://www.youtube.com/watch?v=HeHrI1pbLrE) | 4 | 5 | 5 |
+| Omuz pres (tek kol) | [YouTube](https://www.youtube.com/watch?v=4mzFocnr5mU) | — | 3 | 3 |
+| Öne eğilme | [YouTube](https://www.youtube.com/watch?v=TNBSX6yLOyY) | 4 | 4 | 4 + sonda yarım |
+| Mekik | [YouTube](https://www.youtube.com/watch?v=qk5Szywcq4M) | 4 | 4 | 4 |
+| Squat | [YouTube](https://www.youtube.com/watch?v=MtCmspiA6Pc) | 4 | 4 | 4 |
+| Deadlift | [YouTube](https://www.youtube.com/watch?v=lFRTmKbV3_Q) | 3 | 3 | 3 + sonda yarım |
+| Yan plank | [YouTube](https://www.youtube.com/watch?v=edTXNT-etYc) | 14,5 sn | 14,5 sn | bütün video sabit |
+| Duvarda oturuş | [YouTube](https://www.youtube.com/watch?v=wqy6kkX2QrA) | 9,6 sn | 9,6 sn | bütün video sabit |
+| Topuk kalçaya (ilk 6,5 sn) | [YouTube](https://www.youtube.com/watch?v=vCHHrwjnhH8) | — | 14 | 15 |
+| Şınav | [YouTube](https://www.youtube.com/watch?v=l02EZAm-qn0) | 3 | 3 | 3 + sonda yarım |
+| Kol bükme | [YouTube](https://www.youtube.com/watch?v=2MUEL4nL6hA) | 4 | 4 | 4 + başta yarım |
+| Eğilerek çekiş | [YouTube](https://www.youtube.com/watch?v=Prdsequ4UnU) | 4 | 4 | 4 + sonda yarım |
+| Eğilerek çekiş | [YouTube](https://www.youtube.com/watch?v=ZxXLMMr0tts) | 7 | 7 | 7 + sonda yarım |
+| Kalça köprüsü | [YouTube](https://www.youtube.com/watch?v=FKqiXZVTVS4) | 2 | 2 | 1 tam + başta havada başlayan |
+
+Bilinen sınırlar: tek bacak köprü videosunda 6 ölçüldü, gözle 7 sayıldı. Yeni 15 hareketin hepsinin en az bir gerçek videosu var; kalça köprüsünde uzun, art arda tekrarlı bir video henüz yok.
+
+### Huawei'de (telefonun tarayıcısı, videodan ölçüm)
+
+Son sürümle gözle sayıma uyanlar: jumping jack 8, yana hamle 5 ve 6, bacak kaldırma 3, squat 8, deadlift 3, mekik 4, öne eğilme 3, mountain climber 8, topuk kalçaya 14, dips 5, tek kol omuz pres 3, burpee 5, basamak 5, kol bükme 4, eğilerek çekiş 4, şınav 3, kalça köprüsü 2. İlk sekiz hareketin (dokuz video) sayım kodu sonradan değişmedi.
+
+Uymayan: omuz pres videosunda gerçek 0, telefon 1. Kamera başta yalnız bacakları gösterip yukarı kayıyor; model görünmeyen gövdeyi uyduruyor. Düzeltilmedi. Uygulamanın içinde ve canlı kamerayla deneme yapılmadı.
+
+**Yayın kararı:** Topuk kalçaya açıldı. Kalça köprüsü ve omuz pres (bilinen hata), yan plank ve duvarda oturuş (telefonda denenmedi) "Deneme aşamasında" notuyla açık.

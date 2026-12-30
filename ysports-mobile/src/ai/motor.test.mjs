@@ -122,6 +122,10 @@ assert.equal(analizEt(kukla(S.squat.poz, { sure: 1 }), sq).gecerli, false);
 // Bacak havada açılıp toplanırsa (ayak yere inmeden) tek tekmedir; iki tekme arasında ayak yere iner.
 const havada = analizEt(kukla((t) => { const x = t % 4, a = x < 2 ? Math.min(1, x / 0.3, (2 - x) / 0.3) : 0, u = a * (0.5 + 0.5 * Math.sin(x * 9)); return { bacak: [{}, { kalca: 90 * a, diz: 80 * a * (1 - u) }] }; }, { kamera: S.tekme.k, sure: 16 }), HAREKETLER.tekme);
 assert(havada.sayac >= 3 && havada.sayac <= 4, `havada bekleyen tekme: ${havada.sayac} ${havada.neden}`);
+// Tek kolla ve kollar sırayla yapılan tekrar da sayılır; iki kol birlikteyse iki kez sayılmaz (yukarıdaki omuz_pres).
+const itis = (t, bas, T) => { const u = t < bas ? 0 : dalga(t - bas, T); return { omuz: 45 + 125 * u, dirsek: 120 - 115 * u }; };
+const tekPres = analizEt(kukla((t) => ({ kol: [itis(t, 99, 2), itis(t, 0, 2)] }), { kamera: ON }), HAREKETLER.omuz_pres);
+assert(Math.abs(tekPres.sayac - 6) <= 1, 'tek kol pres: ' + tekPres.sayac);
 // Yandan çekimde arkadaki bacak seçilmezse sayı tam gibi gösterilmez.
 const tekBacak = analizEt(kukla((t) => ({ bacak: [{ kalca: 5, diz: 5 + 110 * dalga(t, 0.8) }, { kalca: 5, diz: 5 }] }), { kamera: S.topuk_kalca.k }), HAREKETLER.topuk_kalca);
 assert(tekBacak.uyari.some((u) => /Bir taraf/.test(u)), 'görünmeyen bacak söylenir');
