@@ -957,7 +957,9 @@ askısı
 askısını
 askıya
 asla
+aslı
 aslında
+aslından
 asli
 asma
 asrın
@@ -6089,6 +6091,7 @@ gelmelidir
 gelmelisin
 gelmemek
 gelmemesi
+gelmemiş
 gelmesi
 gelmeyen
 gelmeyenin
@@ -9029,6 +9032,7 @@ katılışında
 katılıyor
 katılma
 katılmadan
+katılmadı
 katılmadıysa
 katılmak
 katılmalısın

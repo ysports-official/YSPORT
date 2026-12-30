@@ -38,7 +38,7 @@ export function kapanisKontrol(veri, ay, bankaKurus, bugun) {
   const acikEski = [...new Set(defter.map((f) => f.tarih.slice(0, 7)))].filter((a) => a < ay && !kapali.some((k) => k >= a)).sort()[0];
   if (acikEski) engeller.push(`Önce ${acikEski.slice(5)}.${acikEski.slice(0, 4)} ayını kapat.`);
 
-  const bulgular = denetle({ ...veri, bugun }).filter((b) => b.tarih?.startsWith(ay));
+  const bulgular = denetle({ ...veri, bugun }).filter((b) => b.tarih?.startsWith(ay) || b.kod === 'KAYIT_BOZUK');
   // Yıl aşımı geri alınamaz bir durumdur; mali müşavire sorulur, kapanışı durdurmaz.
   const durdurur = (b) => b.seviye === 'hata' && b.kod !== 'YIL_ASIMI';
   engeller.push(...bulgular.filter(durdurur).map((b) => `${b.baslik}: ${b.nerede}`));
