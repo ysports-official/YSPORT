@@ -226,3 +226,19 @@ Golf ve tek ayak denge önceki turda doğrulanmıştı.
 | Kanıt yok (12) | Curling, Yüzme, Açık Su, Bisiklet, Kürek, Kano, Atıcılık, Bilardo, Dart, E-Spor, Satranç, Briç |
 
 Judo ve Binicilik yalnız dengeyle; Otomobil, Yelken ve Hava Sporları yalnız plankla ilk satırda: bu dallara özgü teknik hâlâ sınanmadı.
+
+### Dört yanlışın düzeltilmesi
+
+Aynı klipler ve aynı kaynakların önceden kullanılmamış bölümleri; bölümler düzeltmeden önce gözle sayıldı.
+
+| Teknik | Neden yanlıştı | Göz → eski → yeni |
+|--|--|--|
+| Barfiks | Tepede bilek omuz altında kalınca tekrar siliniyordu; artık omuzun bara yaklaşması sayılıyor | 5 (sonuncusu tepede bitiyor) → 2 → 4–5; 2 → 3 → 1–2; 1 → 1 → 1; kadraj dışı klip → 4 → uyarı |
+| Olta | Atış bitince el omuzdan yukarıda olmalı deniyordu; artık elin omuzdan öne açılması ölçülüyor | 4 → yok → 4; 3 → yok → 3; arkadan 3 klip → yok → "yandan çek" uyarısı |
+| Raket | Boştaki kol da vuruş sayılıyordu; artık yalnız en hızlı el | 3 → 8 → 3; aynı videonun ikinci bölümü 2 → 5 → **4, hâlâ yanlış** (ağır çekim) |
+| Yay | Ok almak için sadakta bekleyen el nişan sanılıyordu; artık iki elin omuz hizasında kaldığı süre | 3,3 → 1,4 → 3,4; 3,7 → 1,9 → 3,9; 3,2 → 1,9 → 3,5; 2,4 → 1,3 → 2,7; 3,0 → 0,6 → 3,3; kamera dönen klip 2,9 → 0,4 → **3,9–4,3, yanlış** |
+
+- Yayda ilk göz sayımı ("~5 sn") hatalıydı, büyütülmüş karelerle düzeltildi. Okun bırakıldığı an pozdan ayrılamıyor; süre kalkış ve bırakış sonrasını da içerir, tam çekiş süresi değildir.
+- Raket klipleri tenis ve ağır çekim; masa tenisiyle ve normal hızda gerçek video hâlâ yok. Çekim notuna "Ağır çekim kullanma" eklendi.
+- Barfiks aynı videoda çalıştırmadan çalıştırmaya ±1 oynuyor.
+- Okçuluk, olta ve raket kliplerinin her biri tek videodan: başka kişi ve ortamda denenmedi.

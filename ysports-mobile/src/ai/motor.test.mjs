@@ -12,6 +12,8 @@ const cift = (f) => [f(0), f(1)];
 // Kısa süren ani hareket: her `per` saniyede bir 0,36 sn'lik çan
 const ani = (t, per, faz = 0, en = 0.36) => { const u = ((t / per + faz) % 1) * per; return u < en ? Math.sin(Math.PI * u / en) ** 2 : 0; };
 const comel = (a) => ({ bacak: cift(() => ({ kalca: a * 90, diz: a * 110 })), govde: a * 30 });
+// Olta: el omuz yanında bekler, hızla öne açılır (0,4 sn), önde durur, geri gelir.
+const oltaKol = (u, kal) => { const a = Math.max(0, Math.min(1, (u - 1) / 0.4, kal ? 1 : (2.6 - u) / 0.4)); return { omuz: 60 + 15 * a, dirsek: 145 - 135 * a }; };
 const tut = { sure: 8, bekle: [6, 8], deger: 'sure' };
 // senaryo: poz, kamera, beklenen sayı, tolerans
 const S = {
@@ -72,12 +74,23 @@ const S = {
   sirt_cekis: { k: YAN, poz: (t) => ({ govde: 60, kol: cift(() => ({ omuz: 60 - 70 * dalga(t, 2), dirsek: 5 + 90 * dalga(t, 2) })) }), n: 6, tol: 1 },
 };
 // Aynı ölçümü paylaşan hareketler aynı kuklayla denenir
-Object.assign(S, { burpee: S.sprawl, dirsek_kombo: S.yumruk, kata: S.yumruk, kilic: S.raket, servis: S.smac, ust_atis: S.smac, olta: S.smac, disk_atis: S.raket, pas_el: { ...S.parmak_pas, poz: (t) => ({ kol: cift(() => ({ omuz: 60, dirsek: 90 - 75 * dalga(t, 1) })) }) }, sopa: S.golf, yuruyus: { ...S.kosu, tempo: [165, 178] }, binis: S.oturus, sarkma: S.oturus });
+Object.assign(S, { burpee: S.sprawl, dirsek_kombo: S.yumruk, kata: S.yumruk, kilic: S.raket, servis: S.smac, ust_atis: S.smac, olta: { k: YAN, poz: (t) => ({ kol: [{}, oltaKol(t % 3)] }), n: 4 }, disk_atis: S.raket, pas_el: { ...S.parmak_pas, poz: (t) => ({ kol: cift(() => ({ omuz: 60, dirsek: 90 - 75 * dalga(t, 1) })) }) }, sopa: S.golf, yuruyus: { ...S.kosu, tempo: [165, 178] }, binis: S.oturus, sarkma: S.oturus });
 const duran = { poz: (t) => (t < 2 || t > 9 ? { kol: cift(() => ({ omuz: 60 + 50 * Math.sin(8 * t) })), x: 0.1 * Math.sin(5 * t) } : { kol: cift(() => ({ omuz: 85, dirsek: 5 })) }), k: YAN, n: 7, tol: 1 };
-for (const k of ['denge', 'plank', 'amut', 'poz', 'nisan_yay', 'nisan_ates', 'dalis_durus', 'curling_kay', 'duvar_oturus', 'yan_plank']) S[k] ??= duran;
+// Yay: 2-7. sn iki el omuz hizasında; sonra yay iner, çeken el sadakta KIPIRDAMADAN bekler — o bekleyiş nişan sayılmaz.
+S.nisan_yay = { k: ON, poz: (t) => (t > 2 && t < 7 ? { kol: [{ omuz: 88, dirsek: 5 }, { omuz: 88, dirsek: 130 }] } : { kol: [{ omuz: 10 }, t < 2 ? { omuz: 20 } : { omuz: 150, dirsek: 130 }] }), n: 5, tol: 0.5 };
+for (const k of ['denge', 'plank', 'amut', 'poz', 'nisan_ates', 'dalis_durus', 'curling_kay', 'duvar_oturus', 'yan_plank']) S[k] ??= duran;
 
 const al = (r, k) => r.metrikler.find((m) => m.k === k)?.deger;
 const hata = [];
+const olc = (key, poz, kamera, ek = {}) => { const r = analizEt(kukla(poz, { kamera, ...ek }), HAREKETLER[key]); return r.gecerli ? r.sayac : 0; };
+const bekle = (ad, n, az, cok = az) => { if (n < az || n > cok) hata.push(`${ad}: ${n}, beklenen ${az}-${cok}`); };
+// Raket: boştaki kol dengede oynar, sayılmaz.
+bekle('raket, öteki kol da oynuyor', olc('raket', (t) => ({ kol: [{ omuz: 10 + 60 * ani(t, 1.5, 0.5, 0.8), dirsek: 60 - 40 * ani(t, 1.5, 0.5, 0.8) }, S.raket.poz(t).kol[1]] }), CP), 8);
+// Barfiks: tepede bilek omuz ALTINDA da kalsa sayılır; bardan inip kol bükmek sayılmaz.
+bekle('barfiks, tepede bilek omuz altında', olc('barfiks', (t) => ({ kalcaY: 1.2, kol: cift(() => ({ omuz: 175 - 135 * dalga(t, 2), dirsek: 5 + 105 * dalga(t, 2) })) }), ON), 5, 6);
+bekle('barfiks değil, pazı bükme', olc('barfiks', (t) => ({ kol: cift(() => ({ omuz: 5, dirsek: 5 + 130 * dalga(t, 2) })) }), ON), 0);
+// Olta: son atışta kol önde kalır, geri gelmez.
+bekle('olta, son atışta kol önde kalıyor', olc('olta', (t) => ({ kol: [{}, oltaKol(t % 3, t > 9)] }), YAN), 4);
 for (const [key, h] of Object.entries(HAREKETLER)) {
   if (h.futbol) continue;   // futbolOlcum.test.mjs denetler
   const s = S[key];
