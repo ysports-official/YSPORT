@@ -11,6 +11,7 @@ import { renk } from '../theme';
 import Ikon from '../theme/Ikon';
 import { SOSYAL_AG_YASI as EN_AZ_YAS } from '../services/hukukKapisi';
 import { ROL_ADI, acilacakRol } from '../services/girisRolu';
+import { onayAlanlari } from '../services/ConsentService';
 import { signUp, ageFromBirthDate, authErrorMessage } from '../services/AuthService';
 import { fotografSec, fotografYukle } from '../services/FotografService';
 import { ILLER } from '../services/kartKurallari';
@@ -87,7 +88,7 @@ export default function RegisterScreen({ navigation, route }) {
     try {
       const { uid, minor } = await signUp({
         email, password: sifre, fullName: `${ad} ${soyad}`,
-        birthDate, role: rol,
+        birthDate, role: rol, belgeOnayi: onayAlanlari(rol),   // iki kutu da yukarıda denetlendi
         parentEmail: kucuk ? veliEposta : undefined,
       });
 

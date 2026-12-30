@@ -1,6 +1,6 @@
 import { renk } from './src/theme';
 import 'react-native-url-polyfill/auto';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useSyncExternalStore } from 'react';
 import { View, Text, TouchableOpacity, ActivityIndicator } from 'react-native';
 import * as Updates from 'expo-updates';
 import { NavigationContainer } from '@react-navigation/native';
@@ -8,10 +8,11 @@ import { createStackNavigator } from '@react-navigation/stack';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { onAuthStateChanged } from 'firebase/auth';
-import { doc, onSnapshot, setDoc, serverTimestamp } from 'firebase/firestore';
+import { doc, onSnapshot, runTransaction, setDoc, serverTimestamp } from 'firebase/firestore';
 
 import { auth, db } from './src/services/FirebaseConfig';
 import { isAccountActive, yasBilgisiVar } from './src/services/AuthService';
+import { kayitDinle, kayitSuruyor } from './src/services/girisRolu';
 
 import SplashScreen         from './src/screens/SplashScreen';
 import RoleSelectScreen     from './src/screens/RoleSelectScreen';
@@ -60,6 +61,14 @@ function Loading() {
   );
 }
 
+// Doğrudan sunucudan okur. getDocFromServer burada yetmez: açık dinleyicinin elindeki eski cevabı verebiliyor.
+async function sunucudanOku(ref) {
+  let s;
+  try { await runTransaction(db, async (t) => { s = await t.get(ref); throw new Error('okundu'); }); }   // yazma yok, işlem bilerek yarıda kesilir
+  catch (e) { if (!s) throw e; }
+  return s;
+}
+
 function Okunamadi({ yenile }) {
   return (
     <View style={{ flex: 1, backgroundColor: renk.zemin, justifyContent: 'center', alignItems: 'center', padding: 24 }}>
@@ -89,23 +98,31 @@ export default function App() {
   // Kayıt okunamadı (internet yok ya da hata): "hesap yok" sanılıp doğum tarihi sorulmasın.
   const [okunamadi, setOkunamadi] = useState(false);
   const [deneme, setDeneme] = useState(0);
+  const kayitta = useSyncExternalStore(kayitDinle, kayitSuruyor);
 
   // Profili canlı dinle. Veli onayı verildiği anda kapı kendiliğinden açılsın —
   // kullanıcı uygulamayı kapatıp açmak zorunda kalmasın.
   useEffect(() => {
     if (!user) return;
     setProfile(undefined); setOkunamadi(false);
+    let sira = 0;   // yeni bir cevap geldiyse eski sorgunun sonucu yok sayılır
     const unsub = onSnapshot(
       doc(db, 'users', user.uid),
       { includeMetadataChanges: true },   // internet gelince "kayıt yok" cevabı sunucudan yeniden gelir
       (snap) => {
-        const bilinmiyor = !snap.exists() && snap.metadata.fromCache;
-        setOkunamadi(bilinmiyor);
-        if (!bilinmiyor) setProfile(snap.exists() ? snap.data() : null);
+        const no = ++sira;
+        if (snap.exists()) { setOkunamadi(false); setProfile(snap.data()); return; }
+        if (snap.metadata.fromCache) { setOkunamadi(true); return; }
+        // Kayıt yeni yazıldığında geç gelen eski "kayıt yok" cevabı düşebiliyor; kişi doğum tarihi ekranında takılıyordu.
+        // Bu yüzden sunucuya bir kez daha sorulur.
+        sunucudanOku(snap.ref).then(
+          (s) => { if (no === sira) { setOkunamadi(false); setProfile(s.exists() ? s.data() : null); } },
+          (e) => { console.warn('profile check:', e.message); if (no === sira) setOkunamadi(true); },
+        );
       },
       (e) => { console.warn('profile watch:', e.message); setOkunamadi(true); },
     );
-    return unsub;
+    return () => { sira = -1; unsub(); };
   }, [user, deneme]);
 
   // Veli onayını geri alırsa çocuk uygulamanın içindeyken de kapı kapansın.
@@ -129,6 +146,7 @@ export default function App() {
 
   if (showSplash) return <SplashScreen onFinish={() => setShowSplash(false)} />;
   if (user === undefined) return <Loading />;
+  if (user && !profile && kayitta) return <Loading />;   // hesap şu an yazılıyor; "kayıt yok" sanılmasın
   if (user && profile === undefined) return okunamadi ? <Okunamadi yenile={() => setDeneme(deneme + 1)} /> : <Loading />;
 
   // 18 yaş altı ve veli onayı yoksa: uygulamaya girilemez.

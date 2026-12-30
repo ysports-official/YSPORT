@@ -36,7 +36,7 @@ const { bugunIsleri } = await import('./bugunKurallari.js');
 const { kapsamSuzgeci, KAPSAM } = await import('./kurumKapsami.js');
 
 const KOL = { sporcu: 'sporcular', kulup: 'kulupler', federasyon: 'federasyonlar', temsilci: 'ilTemsilcileri' };
-const kisi = (rol, ek) => signUp({ email: `${rol}@x.com`, password: '123456', fullName: 'Deneme Uzun Soyad', birthDate: '1990-01-01', role: rol, ...ek });
+const kisi = (rol, ek) => signUp({ email: `${rol}@x.com`, password: '123456', fullName: 'Deneme Uzun Soyad', birthDate: '1990-01-01', role: rol, belgeOnayi: { consents: 'verildi' }, ...ek });
 
 /* 1. Her kapı kendi hesabını açar; başka rolün kaydı oluşmaz. */
 for (const rol of Object.keys(ROL_ADI)) {
@@ -44,6 +44,7 @@ for (const rol of Object.keys(ROL_ADI)) {
   assert.equal(acilacakRol(null), rol, 'kapıdan gelen rol unutuldu');
   const { uid } = await kisi(acilacakRol(null));
   const p = DB.get(`users/${uid}`);
+  assert.equal(p.consents, 'verildi', 'kayıtta verilen KVKK onayı yazılmadı');
   assert.equal(p.role, rol); assert.ok(isAccountActive(p), `${rol} içeri giremiyor`);
   for (const [r, kol] of Object.entries(KOL)) assert.equal(DB.has(`${kol}/${uid}`), r === rol, `${rol} → ${kol}`);
   if (KOL[rol]) assert.ok(DB.get(`${KOL[rol]}/${uid}`).createdAt, `${rol}: kayıt tarihi yok, bekleme süresi ölçülemez`);
@@ -62,6 +63,7 @@ const yil = new Date().getFullYear() - 16;
 for (const rol of Object.keys(ROL_ADI)) {
   const { uid, consentToken } = await kisi(rol, { email: `c${rol}@x.com`, birthDate: `${yil}-01-01`, parentEmail: 'veli@x.com' });
   assert.equal(isAccountActive(DB.get(`users/${uid}`)), false, rol);
+  assert.ok(!DB.get(`users/${uid}`).consents, 'çocuğun onayı velisinden önce yazıldı');
   assert.equal(DB.get(`parentalConsents/${consentToken}`).role, rol, 'veli yanlış sözleşmeyi görür');
 }
 
@@ -78,7 +80,8 @@ assert.doesNotMatch(ekran('RegisterScreen'), /role: 'sporcu'/);
 assert.doesNotMatch(ekran('ProfilTamamlaScreen'), /\|\| 'sporcu'/);
 for (const a of ['LoginScreen', 'RegisterScreen']) assert.doesNotMatch(ekran(a), /navigation\.replace\(/, a);
 const app = readFileSync(new URL('../../App.js', import.meta.url), 'utf8');
-assert.match(app, /!snap\.exists\(\) && snap\.metadata\.fromCache/, 'internetsiz açılışta "hesap yok" sanılır');
+assert.match(app, /if \(snap\.exists\(\)\) \{[^\n]*return; \}\s*if \(snap\.metadata\.fromCache\) \{ setOkunamadi\(true\); return; \}/, 'internetsiz açılışta "hesap yok" sanılır');
+assert.match(app, /sunucudanOku\(snap\.ref\)/, 'geç gelen eski "kayıt yok" cevabına inanılır, yeni kayıt doğum tarihi ekranında takılır');
 assert.equal(yasBilgisiVar(null), false);
 
 /* 6. Zincir: kayıt → kayıt ajanı → yönetici onayı → panel → temsilci ajanı → sponsor ajanı → destek → denetçiler. */
