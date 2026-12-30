@@ -18,7 +18,7 @@ import {
 } from 'firebase/auth';
 import { collection, doc, getDocs, getFirestore, query, serverTimestamp, updateDoc, where } from 'firebase/firestore';
 import { CAYMA_SURESI_SAAT, caymaDurumu, jetonDurumu, onayKaniti, sonOnaylar } from './consentRules';
-import { googleCikis, googleKimligi } from './GoogleAuth';
+import { googleKimligi } from './GoogleAuth';
 import { DESTEK_EPOSTA } from '../data/iletisim';
 
 // Tembel: yalnız veli ekranı açılınca kurulur.
@@ -46,7 +46,6 @@ export async function veliGiris(email, sifre) {
 }
 
 export async function veliGoogle() {
-  await googleCikis();   // telefonda açık hesap çocuğunki olabilir; her seferinde sorulsun
   return durum((await signInWithCredential(veli().auth, await googleKimligi())).user);
 }
 

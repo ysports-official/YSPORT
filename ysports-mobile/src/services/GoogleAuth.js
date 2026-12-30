@@ -61,7 +61,10 @@ export async function googleKimligi() {
   if (!hazirMi()) throw new Error(neden() || 'Google girişi kullanılamıyor.');
 
   await GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true });
+  // Eski seçim telefonda kalırsa Google sormadan aynı hesapla girer; telefon başkasında ya da velide olabilir.
+  try { await GoogleSignin.signOut(); } catch (_) {}
   const sonuc = await GoogleSignin.signIn();
+  if (sonuc?.type === 'cancelled') throw Object.assign(new Error('Giriş iptal edildi.'), { code: 'SIGN_IN_CANCELLED' });
 
   // Kütüphane sürümüne göre iki farklı yerde durabiliyor (KM'de de böyle)
   const idToken = sonuc?.data?.idToken ?? sonuc?.idToken;
@@ -92,9 +95,4 @@ export async function googleIleGiris(rol = 'sporcu') {
   }, { merge: true });
 
   return { uid: user.uid, yeniKullanici: yeni };
-}
-
-/** Çıkışta Google oturumunu da kapat — sonraki girişte hesap seçtirsin. */
-export async function googleCikis() {
-  try { await GoogleSignin?.signOut(); } catch (_) {}
 }
