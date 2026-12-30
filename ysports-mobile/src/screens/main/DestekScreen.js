@@ -2,12 +2,14 @@
  * YARDIMCI (Destek) — kullanıcının rolüne göre cevap veren ajan (services/cevapAjani.js). Sohbet KAYDEDİLMEZ.
  * Ajan bilmezse ya da konu para/hukuk ise soru, kişi dokununca destekSorulari'na gider; cevabı yönetici yazar, burada görünür.
  */
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, ScrollView, Alert, KeyboardAvoidingView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { collection, addDoc, doc, getDoc, query, where, onSnapshot, serverTimestamp, setDoc } from 'firebase/firestore';
+import { collection, doc, getDoc, query, where, onSnapshot, serverTimestamp, setDoc } from 'firebase/firestore';
 import { db, auth } from '../../services/FirebaseConfig';
 import { bilgiListesi, cevapla, ornekler } from '../../services/cevapAjani';
+import { dalSorusuMu, secimBul } from '../../services/anindaOgrenme';
+import useAnindaOgrenme, { soruGonder } from '../../components/useAnindaOgrenme';
 import { durumMetni, planMetni } from '../../services/kocAjani';
 import KocKarti, { useKoc } from '../../components/KocKarti';
 import { renk } from '../../theme';
@@ -18,7 +20,8 @@ const KOC = { plan: (o) => planMetni(o), durum: (o) => durumMetni(o), rapor: () 
 export default function DestekScreen({ navigation, route }) {
   const uid = auth.currentUser?.uid || '';
   const [rol, setRol] = useState(route?.params?.role || '');
-  const [ogrenilen, setOgrenilen] = useState([]);
+  const { ogrenilen: hepsi, secimler, secti } = useAnindaOgrenme();
+  const ogrenilen = useMemo(() => hepsi.filter((b) => !dalSorusuMu(b.soru)), [hepsi]);   // dal soruları dal ajanınındır
   const [sohbet, setSohbet] = useState([]);   // { no, soru, c, gonderildi, oy }
   const [soru, setSoru] = useState('');
   const [liste, setListe] = useState([]);
@@ -28,7 +31,6 @@ export default function DestekScreen({ navigation, route }) {
 
   useEffect(() => { if (!rol && uid) getDoc(doc(db, 'users', uid)).then((s) => setRol(s.data()?.role || 'sporcu')).catch(() => setRol('sporcu')); }, [rol, uid]);
   useEffect(() => { if (rol === 'temsilci' && uid) koc.yukle(); }, [rol, uid]);
-  useEffect(() => onSnapshot(collection(db, 'ajanBilgi'), (s) => setOgrenilen(s.docs.map((d) => ({ ...d.data(), id: d.id }))), () => {}), []);
   useEffect(() => {
     if (!uid) return undefined;
     return onSnapshot(query(collection(db, 'destekSorulari'), where('uid', '==', uid)), (s) => {
@@ -45,15 +47,17 @@ export default function DestekScreen({ navigation, route }) {
   const sor = useCallback((metin) => {
     const m = metin.trim().slice(0, 2000);
     if (!m) return;
-    ekle(m, cevapla(rol, m, ogrenilen)); setSoru('');
-  }, [rol, ogrenilen, koc.v]);
-  const bilgiSor = (id) => { const b = bilgiListesi(rol, ogrenilen).find((x) => x.id === id); if (b) ekle(b.soru, { tur: 'cevap', id: b.id, metin: b.c, git: b.git, koc: b.koc, sor: true }); };
+    const c = cevapla(rol, m, ogrenilen);
+    ekle(m, bilgi(secimBul(secimler, rol, m, c)) || c); setSoru('');
+  }, [rol, ogrenilen, secimler, koc.v]);
+  const bilgi = (id) => { const b = id && bilgiListesi(rol, ogrenilen).find((x) => x.id === id); return b ? { tur: 'cevap', id: b.id, soru: b.soru, metin: b.c, git: b.git, koc: b.koc, sor: true } : null; };
+  const bilgiSor = (id, asil) => { const c = bilgi(id); if (!c) return; if (asil) secti(rol, asil, id); ekle(c.soru, c); };
 
   const degis = (no, ek) => setSohbet((l) => l.map((x) => (x.no === no ? { ...x, ...ek } : x)));
   const yoneticiye = async (x) => {
     degis(x.no, { gonderildi: 'gidiyor' });
     try {
-      await addDoc(collection(db, 'destekSorulari'), { uid, soru: x.soru, rol: rol || 'sporcu', createdAt: serverTimestamp() });
+      await soruGonder(x.soru, rol);
       degis(x.no, { gonderildi: 'tamam' });
     } catch { degis(x.no, { gonderildi: null }); Alert.alert('Gönderilemedi', 'Bağlantını kontrol edip yeniden dene.'); }
   };
@@ -79,7 +83,7 @@ export default function DestekScreen({ navigation, route }) {
               <View style={st.benim}><Text style={st.metin}>{x.soru}</Text></View>
               <View style={[st.kart, x.c.tur === 'acil' && { borderColor: renk.hata }]}>
                 <Text style={st.cevap}>{x.c.metin}</Text>
-                {(x.c.secenek || []).map((s) => <TouchableOpacity key={s.id} style={st.ornek} onPress={() => bilgiSor(s.id)}><Text style={st.metin}>{s.soru}</Text></TouchableOpacity>)}
+                {(x.c.secenek || []).map((s) => <TouchableOpacity key={s.id} style={st.ornek} onPress={() => bilgiSor(s.id, x.soru)}><Text style={st.metin}>{s.soru}</Text></TouchableOpacity>)}
                 {!!x.c.git && <TouchableOpacity style={st.btn} onPress={() => git(x.c.git)}><Text style={st.btnYazi}>{x.c.git.yazi}</Text></TouchableOpacity>}
                 {x.c.sor && (
                   <View style={st.sira}>
@@ -111,7 +115,7 @@ export default function DestekScreen({ navigation, route }) {
             <Text style={st.btnYazi}>Sor</Text>
           </TouchableOpacity>
         </View>
-        <Text style={st.dip}>Cevaplar otomatiktir, sohbet kaydedilmez. Şifre ve sağlık bilgisi yazma.</Text>
+        <Text style={st.dip}>Cevaplar otomatiktir, sohbet kaydedilmez. Seçtiğin konular yalnız bu telefonda hatırlanır. Şifre ve sağlık bilgisi yazma.</Text>
       </KeyboardAvoidingView>
     </SafeAreaView>
   );

@@ -58,11 +58,23 @@ const S = {
   tirmanis: { k: ON, poz: (t) => ({ kol: cift((s) => ({ omuz: 160, dirsek: 5 + 90 * dalga(t, 3, s / 2) })) }), n: 12 },
   sinav: { k: YAN, poz: (t) => ({ govde: 80, kalcaY: 0.35, bacak: cift(() => ({ kalca: -80 })), kol: cift(() => ({ omuz: 5 - 40 * dalga(t, 1.5), dirsek: 5 + 90 * dalga(t, 1.5) })) }), n: 8, tol: 1 },
   mekik: { k: YAN, poz: (t) => ({ govde: -88 + 60 * dalga(t, 2), kalcaY: 0.1, bacak: cift(() => ({ kalca: 135, diz: 90 })) }), n: 6, tol: 1 },
+  ziplama_ac: { k: ON, poz: (t) => { const a = dalga(t, 1); return { bacak: cift(() => ({ ac: 4 + 28 * a })), kol: cift(() => ({ ac: 10 + 150 * a })) }; }, n: 12, tol: 1 },
+  yan_hamle: { k: ON, poz: (t) => comel(0.8 * ani(t, 2.4, 0, 1.4)), n: 5 },
+  kopru: { k: YAN, poz: (t) => ({ govde: -88 - 20 * dalga(t, 2), kalcaY: 0.1 + 0.2 * dalga(t, 2), bacak: cift(() => ({ kalca: 135 - 45 * dalga(t, 2), diz: 90 })) }), n: 6, tol: 1 },
+  bacak_kaldir: { k: YAN, poz: (t) => ({ govde: -88, kalcaY: 0.1, bacak: cift(() => ({ kalca: 80 * dalga(t, 2.4), diz: 5 })) }), n: 5, tol: 1 },
+  dag_tirmanici: { k: YAN, poz: (t) => ({ govde: 75, kalcaY: 0.45, bacak: cift((s) => ({ kalca: 80 * dalga(t, 1.2, s / 2), diz: 90 * dalga(t, 1.2, s / 2) })) }), n: 20, tol: 2 },
+  omuz_pres: { k: ON, poz: (t) => ({ kol: cift(() => ({ omuz: 45 + 125 * dalga(t, 2), dirsek: 120 - 115 * dalga(t, 2) })) }), n: 6, tol: 1 },
+  kol_bukme: { k: YAN, poz: (t) => ({ kol: cift(() => ({ omuz: 5, dirsek: 5 + 125 * dalga(t, 2) })) }), n: 6, tol: 1 },
+  basamak: { k: YAN, poz: (t) => ({ y: -0.35 * ani(t, 3, 0, 1.8) }), n: 4 },
+  dips: { k: YAN, poz: (t) => ({ kalcaY: 0.5 - 0.2 * dalga(t, 2), bacak: cift(() => ({ kalca: 80 })), kol: cift(() => ({ omuz: -20 - 30 * dalga(t, 2), dirsek: 5 + 80 * dalga(t, 2) })) }), n: 6, tol: 1 },
+  topuk_kalca: { k: YAN, poz: (t) => ({ bacak: cift((s) => ({ kalca: 5, diz: 5 + 110 * dalga(t, 0.8, s / 2) })) }), n: 30, tol: 2 },
+  one_egilme: { k: YAN, poz: (t) => ({ govde: 70 * dalga(t, 3) }), n: 4, tol: 1 },
+  sirt_cekis: { k: YAN, poz: (t) => ({ govde: 60, kol: cift(() => ({ omuz: 60 - 70 * dalga(t, 2), dirsek: 5 + 90 * dalga(t, 2) })) }), n: 6, tol: 1 },
 };
 // Aynı ölçümü paylaşan hareketler aynı kuklayla denenir
-Object.assign(S, { dirsek_kombo: S.yumruk, kata: S.yumruk, kilic: S.raket, servis: S.smac, ust_atis: S.smac, olta: S.smac, disk_atis: S.raket, pas_el: { ...S.parmak_pas, poz: (t) => ({ kol: cift(() => ({ omuz: 60, dirsek: 90 - 75 * dalga(t, 1) })) }) }, sopa: S.golf, yuruyus: { ...S.kosu, tempo: [165, 178] }, binis: S.oturus, sarkma: S.oturus });
+Object.assign(S, { burpee: S.sprawl, dirsek_kombo: S.yumruk, kata: S.yumruk, kilic: S.raket, servis: S.smac, ust_atis: S.smac, olta: S.smac, disk_atis: S.raket, pas_el: { ...S.parmak_pas, poz: (t) => ({ kol: cift(() => ({ omuz: 60, dirsek: 90 - 75 * dalga(t, 1) })) }) }, sopa: S.golf, yuruyus: { ...S.kosu, tempo: [165, 178] }, binis: S.oturus, sarkma: S.oturus });
 const duran = { poz: (t) => (t < 2 || t > 9 ? { kol: cift(() => ({ omuz: 60 + 50 * Math.sin(8 * t) })), x: 0.1 * Math.sin(5 * t) } : { kol: cift(() => ({ omuz: 85, dirsek: 5 })) }), k: YAN, n: 7, tol: 1 };
-for (const k of ['denge', 'plank', 'amut', 'poz', 'nisan_yay', 'nisan_ates', 'dalis_durus', 'curling_kay']) S[k] ??= duran;
+for (const k of ['denge', 'plank', 'amut', 'poz', 'nisan_yay', 'nisan_ates', 'dalis_durus', 'curling_kay', 'duvar_oturus', 'yan_plank']) S[k] ??= duran;
 
 const al = (r, k) => r.metrikler.find((m) => m.k === k)?.deger;
 const hata = [];
@@ -100,13 +112,23 @@ for (const ad of adlar) {
   assert.ok(d.hiz.length || d.hizNot || d.ozel.some((h) => h.futbol === 'sprint'), `${ad}: hız testi de, neden olmadığı da yazmıyor`);
   d.ozel.concat(d.kondisyon, d.hiz).forEach((h) => { assert.ok(h.tur && h.ad && h.cekim, `${ad}: ${h.key}`); kullanilan.add(h.key); });
 }
-assert.deepStrictEqual(Object.keys(HAREKETLER).filter((k) => !kullanilan.has(k)), [], 'hiçbir dalda kullanılmayan hareket');
+assert.deepStrictEqual(Object.keys(HAREKETLER).filter((k) => !kullanilan.has(k)), Object.keys(HAREKETLER).filter((k) => HAREKETLER[k].kapali), 'hiçbir dalda kullanılmayan ya da kapalıyken gösterilen hareket');
 for (const ad of ['Satranç', 'Briç', 'E-Spor']) assert.match(dalHareketleri(ad).not, /oyun gücünü ölçmez/);
 
 // Kötü çekimde sayı UYDURULMAZ
 const sq = HAREKETLER.squat;
 assert.equal(analizEt([], sq).gecerli, false);
 assert.equal(analizEt(kukla(S.squat.poz, { sure: 1 }), sq).gecerli, false);
+// Bacak havada açılıp toplanırsa (ayak yere inmeden) tek tekmedir; iki tekme arasında ayak yere iner.
+const havada = analizEt(kukla((t) => { const x = t % 4, a = x < 2 ? Math.min(1, x / 0.3, (2 - x) / 0.3) : 0, u = a * (0.5 + 0.5 * Math.sin(x * 9)); return { bacak: [{}, { kalca: 90 * a, diz: 80 * a * (1 - u) }] }; }, { kamera: S.tekme.k, sure: 16 }), HAREKETLER.tekme);
+assert(havada.sayac >= 3 && havada.sayac <= 4, `havada bekleyen tekme: ${havada.sayac} ${havada.neden}`);
+// Yandan çekimde arkadaki bacak seçilmezse sayı tam gibi gösterilmez.
+const tekBacak = analizEt(kukla((t) => ({ bacak: [{ kalca: 5, diz: 5 + 110 * dalga(t, 0.8) }, { kalca: 5, diz: 5 }] }), { kamera: S.topuk_kalca.k }), HAREKETLER.topuk_kalca);
+assert(tekBacak.uyari.some((u) => /Bir taraf/.test(u)), 'görünmeyen bacak söylenir');
+// Yerinde hamle: ayaklar açık kalır, yalnız dizler bükülür. Aynı çöküş ayaklar yan yanayken (squat) hamle değildir.
+const yerinde = analizEt(kukla((t) => { const a = dalga(t, 3); return { bacak: [{ kalca: -35 + 10 * a, diz: 15 + 70 * a }, { kalca: 35 + 25 * a, diz: 10 + 75 * a }] }; }, { kamera: S.hamle.k, sure: 15 }), HAREKETLER.hamle);
+assert(yerinde.gecerli && Math.abs(yerinde.sayac - 5) <= 1, `yerinde hamle: ${yerinde.sayac} ${yerinde.neden}`);
+assert.equal(analizEt(kukla(S.squat.poz, { kamera: S.squat.k }), HAREKETLER.hamle).gecerli, false, 'squat hamle sayılmaz');
 assert.equal(analizEt(kukla(S.squat.poz).map((f) => ({ ...f, n: f.n.map(([x, y]) => [x, y, 0.1]) })), sq).gecerli, false);
 assert.equal(analizEt(kukla(S.squat.poz, { fps: 5 }), sq).gecerli, false);
 assert.equal(analizEt(kukla(S.squat.poz, { kayip: 0.1 }), sq).gecerli, true, 'ara sıra kaybolan nokta ölçümü bozmaz');

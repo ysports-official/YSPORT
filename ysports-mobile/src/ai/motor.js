@@ -180,6 +180,8 @@ const TURLER = {
     if (doluluk(ana) < 0.5) return { sayac: 0, metrikler: [], neden: 'Bu hareket için gereken eklemler kadrajda değil. Uzaklaş; tüm vücudun görünsün.' };
     // Barfiks: bardan inince kol bükülmesi tekrar değildir.
     if (p.elUstte) { const y = [0, 1].map((t) => sinyal(K, S, 'bilekY', t)); tum = tum.filter((o) => Math.max(...y.map((d) => ort(d.slice(Math.max(0, o.i - 5), o.i + 6))).filter(Number.isFinite), -9) > p.elUstte); }
+    // Yerinde hamle (split): ayaklar hiç kapanmaz, tekrar dizden okunur. Ayaklar yan yanaysa squat'tır, sayılmaz.
+    if (!tum.length && p.yedek) { const a = sinyal(K, S, p.sinyal), r = TURLER.dongu(K, S, p.yedek); if (medyan(a) >= p.genlik) return r; }
     const tek = p.taraf === 'ayri' ? (L.length >= R.length ? L : R) : tum;
     const ar = aralikSn(tek, p.enCok || 6), met = [M('tekrar', p.sayac || 'Tekrar', tum.length, 'adet')];
     const tempo = 60 / medyan(ar);
@@ -212,7 +214,8 @@ const TURLER = {
     const per = anaPeriyot(ana, p.enAz || 0.3, p.enCok || 6), sayimPer = medyan(ar);
     const uyum = Number.isFinite(per) && Number.isFinite(sayimPer) ? Math.min(Math.abs(per / sayimPer - 1), Math.abs(2 * per / sayimPer - 1), Math.abs(per / sayimPer / 2 - 1)) : NaN;
     return { sayac: tum.length, metrikler: met, dizi, uyumsuz: tum.length > 4 && uyum > 0.25,
-      eksik: doluluk(ana) < 0.85 ? 'Gereken eklemler bazı karelerde kadrajdan çıktı; sayı eksik olabilir.' : null };
+      eksik: p.taraf === 'ayri' && !p.tekTaraf && Math.max(L.length, R.length) > 3 && Math.min(L.length, R.length) < 0.4 * Math.max(L.length, R.length) ? 'Bir taraf neredeyse hiç görünmedi; toplam sayı eksik olabilir. Biraz daha çaprazdan çek.'
+        : doluluk(ana) < 0.85 ? 'Gereken eklemler bazı karelerde kadrajdan çıktı; sayı eksik olabilir.' : null };
   },
 
   /** Ani uzanma: yumruk, tekme, smaç, atış. Kol/bacak hem HIZLANMALI hem UZANMALI. */
@@ -244,6 +247,11 @@ const TURLER = {
     // Tek vuruşta öteki kol da oynar (raket, smaç): aynı anda iki olay varsa hızlı olan sayılır.
     let tum = taraf.flat().sort((a, b) => a.i - b.i);
     tum = tum.filter((o) => !tum.some((q) => q !== o && q.t !== o.t && Math.abs(q.i - o.i) < (p.birlikte ?? 0.2) * HZ && (q.hiz > o.hiz || (q.hiz === o.hiz && q.t < o.t))));
+    // Bacak havada beklerken ya da iki bacak karışınca tek tekme çoğalmasın: ayak yere inmeden yenisi sayılmaz.
+    if (p.enAlt != null) {
+      const y = [0, 1].map((t) => sinyal(K, S, 'ayakY', t)), iner = K.map((_, i) => y.every((d) => !(d[i] > p.enAlt - 0.2))), yerde = iner.map((_, i) => i > 3 && iner.slice(i - 4, i + 1).every(Boolean));   // en az 5 kare: bir anlık karışma iniş değildir
+      tum = tum.reduce((c, o) => { const b = c[c.length - 1]; if (b && !yerde.slice(b.i, o.i).some(Boolean)) { if (o.y > b.y) c[c.length - 1] = o; } else c.push(o); return c; }, []);
+    }
     const L = tum.filter((o) => o.t === 0).length, ar = aralikSn(tum);
     const met = [M('tekrar', p.sayac || 'Vuruş', tum.length, 'adet')];
     if (ar.length >= 2) met.push(M('tempo', 'Tempo', 60 / ort(ar), 'vuruş/dk'));

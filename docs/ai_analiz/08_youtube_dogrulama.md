@@ -1,0 +1,161 @@
+# YouTube videolarıyla ölçüm denetimi — 30 Aralık 2026
+
+46 klip gerçek ölçüm sayfasında ölçüldü. YouTube klipleri Creative Commons süzgeciyle arandı; görüntüler ve bu kişilerin iskelet noktaları depoya KONMADI, yalnız yerel bilgisayarda durur. Bakılan uygulama değil, ölçüm sayfasıdır.
+
+## Klip klip
+
+| Hareket | Kaynak | Düzeltmeden önce | Şimdi | Gözle sayım |
+|--|--|--|--|--|
+| Dripling | [YouTube](https://www.youtube.com/watch?v=GmS7dqf96XQ) | — | sayı vermedi: Videoda sahne değişiyor | sayılmadı |
+| Servis | [YouTube](https://www.youtube.com/watch?v=QBsTNHmi5LY) | — | 1 | 1 |
+| Duvara pas | [YouTube](https://www.youtube.com/watch?v=rGbo5sgbr0c) | — | 9 | sayılmadı |
+| Disk atışı | [YouTube](https://www.youtube.com/watch?v=9Nk4tMSh-rA) | — | 2 | 1 atış + 1 deneme savuruşu |
+| Disk atışı | [YouTube](https://www.youtube.com/watch?v=3jqaaApUASs) | — | sayı vermedi: Videoda sahne değişiyor | sayılmadı |
+| Baş üstü atış | [YouTube](https://www.youtube.com/watch?v=kqLwxTt5sv0) | — | sayı vermedi: Bu hareket algılanmadı | sayılmadı |
+| Tek ayak denge | [YouTube](https://www.youtube.com/watch?v=WXETR5yv4Ao) | — | 19.8 sn | baştan sona tek ayak |
+| Kata / form | [YouTube](https://www.youtube.com/watch?v=_B-q0Ls-rbQ) | — | 7 | sayılmadı |
+| Kulaç (karada ya da havuz kenarından) | [YouTube](https://www.youtube.com/watch?v=fKMJJYPMbsc) | — | 14 | sayılmadı |
+| Hamle (lunge) | [YouTube](https://www.youtube.com/watch?v=gaCNMF_OMtk) | ölçemedi | 5 | 5 tam tekrar |
+| Plank | [YouTube](https://www.youtube.com/watch?v=TliKlZFpbq8) | — | 0.7 sn | sayılmadı |
+| Deadlift | [YouTube](https://www.youtube.com/watch?v=QLRZSxP3jIQ) | — | sayı vermedi: Bu hareket algılanmadı | sayılmadı |
+| Bacak açma (kick / split) | [YouTube](https://www.youtube.com/watch?v=hgvZKZruwKQ) | — | sayı vermedi: Bu hareket algılanmadı | sayılmadı |
+| Olta atışı | [YouTube](https://www.youtube.com/watch?v=3qeoOKbzdOM) | — | sayı vermedi: Bu hareket algılanmadı | sayılmadı |
+| Kılıç savuruşu | [YouTube](https://www.youtube.com/watch?v=8KQAuQCrSWM) | — | 6 | sayılmadı |
+| Barfiks | [YouTube](https://www.youtube.com/watch?v=iUNoLR0pYjY) | — | sayı vermedi: Bu hareket algılanmadı | sayılmadı |
+| Dönüş ritmi (slalom / simülasyon) | [YouTube](https://www.youtube.com/watch?v=jwCH3bC4lks) | — | 5 | 5 çift |
+| Dikey sıçrama | [YouTube](https://www.youtube.com/watch?v=YGGq0AE5Uyc) | — | 8 | 8 |
+| Yüksek diz (yerinde) | [YouTube](https://www.youtube.com/watch?v=VGb_fJ81yWc) | — | 16 | yaklaşık 16 |
+| Tekme | [YouTube](https://www.youtube.com/watch?v=JUK1sBN4vY4) | — | sayı vermedi: Bu hareket algılanmadı | sayılmadı |
+| Gölge boks | [YouTube](https://www.youtube.com/watch?v=tNHVUhdeapM) | — | 27 | sayılmadı |
+| Raket vuruşu | [YouTube](https://www.youtube.com/watch?v=xXRJN0p0wPA) | — | 8 | sayılmadı |
+| Raket vuruşu | [YouTube](https://www.youtube.com/watch?v=HIM-n6pV2T4) | — | sayı vermedi: Ellerin seçilemiyor | sayılmadı |
+| Dönüş (pirouette / spin) | [YouTube](https://www.youtube.com/watch?v=91n7ViH57fI) | — | 1 | sayılmadı |
+| Biniş duruşu | [YouTube](https://www.youtube.com/watch?v=XplSyzpIcpg) | — | 20 sn | sayılmadı |
+| Duvarda kol kullanımı | [YouTube](https://www.youtube.com/watch?v=b2v4brHpdxY) | — | 20 sn | sayılmadı |
+| Istaka vuruşu | [YouTube](https://www.youtube.com/watch?v=vDfdNIMNn_Q) | — | 13 | sayılmadı |
+| Palet vuruşu (karada ya da yüzeyde) | [YouTube](https://www.youtube.com/watch?v=NZh-ZOZLK2U) | — | sayı vermedi: Görüntüde birden çok kişi var; kimin ölçüleceği belli değil | sayılmadı |
+| Şut | [YouTube](https://www.youtube.com/watch?v=Z_utLemF1Po) | — | sayı vermedi: Bu hareket algılanmadı | sayılmadı |
+| Top sektirme | [YouTube](https://www.youtube.com/watch?v=3Qj3ybQ0qn8) | — | 21 | sayılmadı |
+| Servis | [YouTube](https://www.youtube.com/watch?v=fofFYc-obTI) | — | 2 | sayılmadı |
+| Gölge boks | [YouTube](https://www.youtube.com/watch?v=ZYeO2oy898Y) | — | 8 | 7-8 |
+| Sprawl | [YouTube](https://www.youtube.com/watch?v=YyA0JAnK5l8) | — | sayı vermedi: Bu hareket algılanmadı | sayılmadı |
+| Tekme | [YouTube](https://www.youtube.com/watch?v=M6qzafmWQ78) | 11 | 4 | 2 (ağır çekim, anlatımlı) |
+| Kılıç savuruşu | [YouTube](https://www.youtube.com/watch?v=fq5SNJoe7Ik) | — | 2 | sayılmadı |
+| Koşu tekniği | [YouTube](https://www.youtube.com/watch?v=_qgJB8nzrsU) | — | sayı vermedi: Videoda sahne değişiyor | sayılmadı |
+| Halter kaldırışı (koparma / silkme) | [YouTube](https://www.youtube.com/watch?v=c8JsmwBjC54) | — | 2 | sayılmadı |
+| Ayağa kalkış (pop-up, karada) | [YouTube](https://www.youtube.com/watch?v=7gt6G9GH0CQ) | — | sayı vermedi: Bu hareket algılanmadı | sayılmadı |
+| Amuda duruş | Commons 10 | — | sayı vermedi: Görüntüde birden çok kişi var; kimin ölçüleceği belli değil | sayılmadı |
+| Golf vuruşu | Commons 20 | — | sayı vermedi: Sporcu karelerin yarısından azında görünüyor | sayılmadı |
+| Servis | Commons 04 | — | 3 | sayılmadı |
+| Pedal çevirme | Commons 08 | — | 20 | sayılmadı |
+| Raket vuruşu | Commons 13 | — | sayı vermedi: Takip bir kişide kalamadı | sayılmadı |
+| Dönüş (pirouette / spin) | Commons 76 | — | sayı vermedi: Takip bir kişide kalamadı | sayılmadı |
+| Halter kaldırışı (koparma / silkme) | Commons 09 | — | 1 | sayılmadı |
+| Kata / form | Commons 73 | — | 16 | sayılmadı |
+
+"Sayılmadı": videoda çok kişi, kesme, ağır çekim ya da anlatım olduğu için gerçek sayı güvenle çıkarılamadı; doğru ya da yanlış denemez.
+
+## Dal dal
+
+Gerçek videoda gözle doğrulanmış en az bir hareketi olan dal: 43. Yalnız yapay iskeletle (motor.test.mjs, 71 hareket) denenmiş dal: 33.
+
+| Dal | Gerçek videoda doğrulanan | Gerçek video bekleyen |
+|--|--|--|
+| Futbol | Top sektirme, Koşu tekniği | 10 m sprint, 20 m sprint (10 m ara), 30 m sprint (10/20 m ara), Aktif sıçrama (CMJ), Şut, Duvara pas |
+| Basketbol | Şut mekaniği, Dripling, Dikey sıçrama | — |
+| Voleybol | Dikey sıçrama, Servis | Smaç kolu, Parmak pas |
+| Su Topu | — | Baş üstü atış, Kulaç (karada ya da havuz kenarından) |
+| Buz Hokeyi | — | Paten itişi, Sopa savuruşu |
+| Hentbol | Dikey sıçrama | Baş üstü atış, Elle pas |
+| Hokey | Koşu tekniği | Sopa savuruşu |
+| Kriket | — | Sopa savuruşu, Baş üstü atış |
+| Frizbi | Disk atışı, Koşu tekniği | — |
+| Ragbi | Koşu tekniği | Elle pas, Şut |
+| Curling | — | Taş bırakma duruşu, Süpürme |
+| Tenis | Servis | Raket vuruşu |
+| Badminton | Hamle (lunge) | Raket vuruşu, Smaç kolu |
+| Masa Tenisi | — | Raket vuruşu |
+| Boks | Gölge boks, Yüksek diz (yerinde) | — |
+| Güreş | — | Sprawl, Tek dalma girişi (partnersiz) |
+| Judo | Tek ayak denge | Uchi-komi (gölge) |
+| Taekwondo | Tekme, Tek ayak denge | — |
+| Karate | Tekme | Kata / form |
+| Eskrim | Hamle (lunge) | — |
+| Serbest Güreş | — | Tek dalma girişi (partnersiz), Sprawl |
+| Grekoromen Güreş | — | Uchi-komi (gölge), Sprawl |
+| Kickboks | Gölge boks, Tekme | — |
+| MMA | Gölge boks, Tekme | Sprawl |
+| Muay Thai | Tekme | Diz vuruşu, El kombinasyonu |
+| Geleneksel Güreşler | — | Uchi-komi (gölge), Tek dalma girişi (partnersiz) |
+| Yüzme | — | Kulaç (karada ya da havuz kenarından) |
+| Açık Su Yüzme | — | Kulaç (karada ya da havuz kenarından) |
+| Bisiklet | — | Pedal çevirme |
+| Dağ Bisikleti | Squat | Pedal çevirme |
+| Kayak | Dönüş ritmi (slalom / simülasyon) | Aerodinamik duruş |
+| Kızak | Koşu tekniği | Aerodinamik duruş |
+| Buz Pateni (Sürat) | — | Paten itişi, Aerodinamik duruş |
+| Kürek | — | Kürek çekişi |
+| Atletizm | Koşu tekniği, Dikey sıçrama | Baş üstü atış |
+| Biatlon | Koşu tekniği | Nişan duruşu |
+| Kano | — | Kano çekişi |
+| Yürüyüş | — | Yürüyüş tekniği |
+| Kros | Koşu tekniği | — |
+| Triatlon | Koşu tekniği | Pedal çevirme, Kulaç (karada ya da havuz kenarından) |
+| Oryantiring | Koşu tekniği | — |
+| Otomobil Sporları | — | Oturuş duruşu, Plank |
+| Halter | Halter kaldırışı (koparma / silkme), Squat | — |
+| Powerlifting | Squat | Bench press, Deadlift |
+| Modern Pentatlon | Hamle (lunge), Koşu tekniği | Nişan duruşu, Kulaç (karada ya da havuz kenarından) |
+| Cimnastik | Dikey sıçrama | Amuda duruş, Bacak açma (kick / split) |
+| Snowboard | Dönüş ritmi (slalom / simülasyon), Dikey sıçrama | Dönüş (pirouette / spin) |
+| Sörf | Tek ayak denge | Ayağa kalkış (pop-up, karada) |
+| Vücut Geliştirme | Squat | Poz tutma |
+| Ritmik Jimnastik | Tek ayak denge | Bacak açma (kick / split), Dönüş (pirouette / spin) |
+| Trampolin | Dikey sıçrama | Dönüş (pirouette / spin) |
+| Gösteri Sporları | Dikey sıçrama | Dönüş (pirouette / spin), Kol kaldırma ritmi |
+| Parkur | Dikey sıçrama, Koşu tekniği | — |
+| Dans Sporları | — | Dönüş (pirouette / spin), Kol kaldırma ritmi, Bacak açma (kick / split) |
+| Halk Oyunları | Yüksek diz (yerinde) | Kol kaldırma ritmi, Dönüş (pirouette / spin) |
+| Kaykay | Dikey sıçrama, Tek ayak denge | — |
+| Wushu KungFu | Tekme, Tek ayak denge | Kata / form |
+| Buz Pateni (Artistik) | Dikey sıçrama, Tek ayak denge | Dönüş (pirouette / spin) |
+| Okçuluk | — | Yay çekişi ve nişan |
+| Bowling | — | Kol salınımı ve bırakış |
+| Golf | — | Golf vuruşu |
+| Atıcılık | — | Nişan duruşu |
+| Bilardo | — | Istaka vuruşu |
+| Dart | — | Dart atışı |
+| Binicilik | Tek ayak denge | Biniş duruşu |
+| Dalış | — | Palet vuruşu (karada ya da yüzeyde) |
+| Yelken | — | Trapez / sarkma duruşu, Plank |
+| Tırmanma | — | Duvarda kol kullanımı, Barfiks |
+| Olta Balıkçılığı | — | Olta atışı |
+| Köy Oyunları | Yüksek diz (yerinde) | Uchi-komi (gölge) |
+| Kılıç Oyunları | Hamle (lunge) | Kılıç savuruşu |
+| Hava Sporları | — | Aerodinamik duruş, Plank |
+| Geleneksel Atlı Sporlar | — | Biniş duruşu, Baş üstü atış |
+| E-Spor | — | Oturuş duruşu |
+| Satranç | — | Oturuş duruşu |
+| Briç | — | Oturuş duruşu |
+
+## 20 harekete tamamlama
+
+Her dalda 20 hareket var (76 × 20 = 1520 dal-hareket, 86 ayrı hareket). Eklenen 15 hareket kondisyon başlığındadır; dalın kendi tekniği sayılmaz. 47 yeni klip ölçüldü, gözle sayılabilenler:
+
+| Hareket | Kaynak | İlk ölçüm | Son ölçüm | Gözle sayım |
+|--|--|--|--|--|
+| Yana hamle | [YouTube](https://www.youtube.com/watch?v=c-KCR8eXQPQ) | 6 | 6 | 6 |
+| Yana hamle | [YouTube](https://www.youtube.com/watch?v=XjBb6sR4Bz8) | 5 | 5 | 5 |
+| Jumping jack | [YouTube](https://www.youtube.com/watch?v=NeN8c-94EOo) | 7 | 8 | 8 |
+| Yatarak bacak kaldırma | [YouTube](https://www.youtube.com/watch?v=YBOtbX71o5w) | 3 | 3 | 3 |
+| Squat | [YouTube](https://www.youtube.com/watch?v=u_7BwqHmv-g) | 8 | 8 | 8 |
+| Mekik | [YouTube](https://www.youtube.com/watch?v=PkmEwch_wXA) | 4 | 4 | 4 tam + 1 yarım |
+| Öne eğilme | [YouTube](https://www.youtube.com/watch?v=0nsAwJ-Uupo) | 3 | 3 | 3 tam + 1 yarım |
+| Deadlift | [YouTube](https://www.youtube.com/watch?v=B7q35TKact0) | 3 | 3 | 3 |
+| Mountain climber (ters) | [YouTube](https://www.youtube.com/watch?v=zu8qWeZ5rXY) | 8 | 8 | 8-9 |
+| Omuz pres | [YouTube](https://www.youtube.com/watch?v=OOe_HrNnQWw) | 3 | sayı vermedi | 0 (yalnız ağırlık kaldırıyor) |
+| Topuk kalçaya | [YouTube](https://www.youtube.com/watch?v=qqF0bXDQBSw) | 7 | 8 + "bir taraf görünmedi" uyarısı | yaklaşık 16 |
+
+Gerçek videoda doğrulanamayan yeni hareketler (yalnız yapay iskeletle denendi): kalça köprüsü, omuz pres, kol bükme, basamak, burpee, dips, eğilerek çekiş, topuk kalçaya, yan plank, duvarda oturuş.
+
+**Yayın kararı:** Topuk kalçaya kapalı. Doğrulanmamış öteki 9 hareket ekranda "Deneme aşamasında" notuyla açık.

@@ -9,6 +9,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { collection, doc, getDoc, limit, onSnapshot, orderBy, query, serverTimestamp, updateDoc } from 'firebase/firestore';
 import { db } from '../../services/FirebaseConfig';
 import { ROLLER } from '../../services/cevapAjani';
+import { dalSorusuMu } from '../../services/anindaOgrenme';
 import { taslak as taslakBul } from '../../services/ajanDenetimi';
 import OgretForm from '../../components/OgretForm';
 import { renk } from '../../theme';
@@ -16,8 +17,7 @@ import PanelBaslik from '../../components/PanelBaslik';
 
 const tarih = (t) => t?.toDate?.().toLocaleString('tr-TR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) || '';
 
-function Soru({ q, kisi, bilgiler }) {
-  const [ogret, setOgret] = useState(false);
+function Soru({ q, kisi, bilgiler, ogret, setOgret }) {
   const ogrendi = bilgiler.some((b) => b.id === q.id && b.durum === 'acik');
   const [metin, setMetin] = useState(null);   // null: kapalı
   const [mesgul, setMesgul] = useState(false);
@@ -27,6 +27,7 @@ function Soru({ q, kisi, bilgiler }) {
     const cevap = metin.trim();
     if (!cevap) return;
     setMesgul(true);
+    if (!ogrendi) setOgret(true);   // cevap yazılmışken ajan da öğrensin: form dolu açılır. Gönderince kart yer değiştirdiği için sayfada tutulur
     try {
       await updateDoc(doc(db, 'destekSorulari', q.id), { cevap, cevaplandi: true, cevapTarihi: serverTimestamp() });
       setMetin(null);
@@ -42,7 +43,7 @@ function Soru({ q, kisi, bilgiler }) {
       <Text style={st.metin}>{q.soru}</Text>
       {!!q.cevap && metin === null && <Text style={st.cevap}>{q.cevap}</Text>}
       {!!q.cevap && metin === null && (ogret
-        ? <OgretForm ilk={{ id: q.id, soru: q.soru.slice(0, 200), cevap: q.cevap.slice(0, 1000), roller: ROLLER[q.rol] ? [q.rol] : [] }} bilgiler={bilgiler} kapat={() => setOgret(false)} />
+        ? <OgretForm ilk={{ id: q.id, soru: q.soru.slice(0, 200), cevap: q.cevap.slice(0, 1000), roller: dalSorusuMu(q.soru) ? Object.keys(ROLLER) : ROLLER[q.rol] ? [q.rol] : [] }} bilgiler={bilgiler} kapat={() => setOgret(false)} />
         : ogrendi ? <Text style={st.solgun}>Ajan bu cevabı biliyor, aynı soruya kendisi cevap verir.</Text>
           : <TouchableOpacity style={st.dugme} onPress={() => setOgret(true)}><Text style={st.dugmeYazi}>Ajana öğret</Text></TouchableOpacity>)}
       {metin === null ? (
@@ -71,6 +72,7 @@ export default function DestekYanitScreen({ navigation }) {
   const [hata, setHata] = useState(false);
   const [kisiler, setKisiler] = useState({});
   const [bilgiler, setBilgiler] = useState([]);
+  const [ogretilen, setOgretilen] = useState(null);   // öğretme formu açık olan soru
   useEffect(() => onSnapshot(collection(db, 'ajanBilgi'), (s) => setBilgiler(s.docs.map((d) => ({ ...d.data(), id: d.id }))), () => {}), []);
 
   // ponytail: son 200 soru; daha fazlası gerekirse sayfalama eklenir.
@@ -95,9 +97,9 @@ export default function DestekYanitScreen({ navigation }) {
         {liste === null && <ActivityIndicator color={renk.vurgu} />}
         {hata && <Text style={st.uyari}>Sorular açılamadı. Bağlantını kontrol edip sayfayı yeniden aç.</Text>}
         {liste && !hata && <Text style={st.bolum}>{bekleyen.length ? `Cevap bekleyen (${bekleyen.length})` : 'Cevap bekleyen soru yok'}</Text>}
-        {bekleyen.map((q) => <Soru key={q.id} q={q} kisi={kisiler[q.uid]} bilgiler={bilgiler} />)}
+        {bekleyen.map((q) => <Soru key={q.id} q={q} kisi={kisiler[q.uid]} bilgiler={bilgiler} ogret={ogretilen === q.id} setOgret={(v) => setOgretilen(v ? q.id : null)} />)}
         {biten.length > 0 && <Text style={st.bolum}>Cevaplananlar</Text>}
-        {biten.map((q) => <Soru key={q.id} q={q} kisi={kisiler[q.uid]} bilgiler={bilgiler} />)}
+        {biten.map((q) => <Soru key={q.id} q={q} kisi={kisiler[q.uid]} bilgiler={bilgiler} ogret={ogretilen === q.id} setOgret={(v) => setOgretilen(v ? q.id : null)} />)}
       </KlavyeKaydir>
     </SafeAreaView>
   );

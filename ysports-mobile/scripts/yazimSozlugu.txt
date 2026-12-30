@@ -2804,6 +2804,7 @@ buzun
 bük
 bükebilir
 bükerek
+bükme
 bükmek
 bükmez
 bükük
@@ -10064,6 +10065,7 @@ kökenlidir
 köklü
 kökü
 köprü
+köprüsü
 köprüyle
 köpüklü
 kör
@@ -13963,6 +13965,7 @@ sisteminde
 sisteminden
 sistemine
 sistemlerle
+sit
 sitede
 sitedeki
 siteden
@@ -15496,6 +15499,7 @@ tırısta
 tırmanabilir
 tırmanan
 tırmandı
+tırmanıcısı
 tırmanılır
 tırmanış
 tırmanışa
@@ -18057,6 +18061,7 @@ zıplanmaz
 zıplar
 zıplarken
 zıplayabilir
+zıplayarak
 zırh
 zihinsel
 zihni

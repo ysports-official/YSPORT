@@ -1,10 +1,12 @@
-/** SPOR DALI AJANI ekranı. Sohbet kaydedilmez, soru telefondan çıkmaz (services/dalAjani.js). */
+/** SPOR DALI AJANI ekranı. Sohbet kaydedilmez; soru, kişi "Yöneticiye sor"a dokunmadıkça telefondan çıkmaz (services/dalAjani.js). */
 import React, { useRef, useState } from 'react';
-import { KeyboardAvoidingView, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Alert, KeyboardAvoidingView, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import PanelBaslik from '../../components/PanelBaslik';
 import { sporBul } from '../../data/sportsCatalog';
-import { dalCevapla, dalKonu, ornekSorular } from '../../services/dalAjani';
+import { dalKonu, ornekSorular } from '../../services/dalAjani';
+import { dalSor, dalSorusu } from '../../services/anindaOgrenme';
+import useAnindaOgrenme, { soruGonder } from '../../components/useAnindaOgrenme';
 import { renk } from '../../theme';
 
 const ILK = 40;   // daha uzun listenin kalanı düğmeyle açılır
@@ -12,14 +14,21 @@ const ILK = 40;   // daha uzun listenin kalanı düğmeyle açılır
 export default function DalAjaniScreen({ route, navigation }) {
   const { sporId, role } = route.params || {};
   const s = sporBul(sporId);
+  const { ogrenilen, secimler, secti } = useAnindaOgrenme();
   const [sohbet, setSohbet] = useState([]);
   const [soru, setSoru] = useState('');
   const [hepsi, setHepsi] = useState(false);
   const kaydir = useRef(null), sonY = useRef(0);
   const ekle = (metin, c) => setSohbet((l) => [...l, { no: l.length, soru: metin, c }]);
-  const sor = () => { const m = soru.trim().slice(0, 500); if (m) { ekle(m, dalCevapla(sporId, m)); setSoru(''); } };
-  const Secenek = ({ l }) => l.map((o) => (
-    <TouchableOpacity key={o.id} style={st.ornek} onPress={() => ekle(o.soru, dalKonu(sporId, o.id))}><Text style={st.metin}>{o.soru}</Text></TouchableOpacity>
+  const sor = () => { const m = soru.trim().slice(0, 500); if (m) { ekle(m, dalSor(sporId, m, role, ogrenilen, secimler)); setSoru(''); } };
+  const degis = (no, ek) => setSohbet((l) => l.map((x) => (x.no === no ? { ...x, ...ek } : x)));
+  const yoneticiye = async (x) => {
+    degis(x.no, { gonderildi: 'gidiyor' });
+    try { await soruGonder(dalSorusu(sporId, x.soru), role); degis(x.no, { gonderildi: 'tamam' }); }
+    catch { degis(x.no, { gonderildi: null }); Alert.alert('Gönderilemedi', 'Bağlantını kontrol edip yeniden dene.'); }
+  };
+  const Secenek = ({ l, asil }) => l.map((o) => (
+    <TouchableOpacity key={o.id} style={st.ornek} onPress={() => { if (asil) secti(`dal:${sporId}`, asil, o.id); ekle(o.soru, dalKonu(sporId, o.id)); }}><Text style={st.metin}>{o.soru}</Text></TouchableOpacity>
   ));
   const konular = s ? ornekSorular(sporId) : [];
   if (!s) return <SafeAreaView style={st.kap} edges={['top']}><PanelBaslik baslik="Dal ajanı" navigation={navigation} /><Text style={[st.solgun, { padding: 16 }]}>Bu spor dalı bulunamadı.</Text></SafeAreaView>;
@@ -35,11 +44,13 @@ export default function DalAjaniScreen({ route, navigation }) {
               <View style={[st.kart, x.c.tur === 'acil' && { borderColor: renk.hata }]}>
                 <Text style={st.cevap}>{x.c.metin}</Text>
                 {!!x.c.kaynak && <Text style={st.solgun}>{`Kaynak: ${x.c.kaynak}, ${x.c.tarih.split('-').reverse().join('.')} tarihinde okundu. Kurallar her sezon değişebilir.`}</Text>}
-                {!!x.c.secenek && <Secenek l={x.c.secenek} />}
+                {!!x.c.secenek && <Secenek l={x.c.secenek} asil={x.c.genel ? null : x.soru} />}
+                {x.c.tur === 'bilmiyor' && (x.gonderildi === 'tamam' ? <Text style={st.solgun}>Yöneticiye gitti. Cevabı Yardımcın sayfasında, Soruların bölümünde görürsün.</Text>
+                  : <TouchableOpacity style={st.btn} disabled={!!x.gonderildi} onPress={() => yoneticiye(x)}><Text style={st.btnYazi}>{x.gonderildi ? 'Gönderiliyor…' : 'Yöneticiye sor'}</Text></TouchableOpacity>)}
                 {!!x.c.ilgili && <><Text style={st.solgun}>Bunu mu arıyordun?</Text><Secenek l={x.c.ilgili} /></>}
                 {!!x.c.git && role !== 'sponsor' && <TouchableOpacity style={st.btn} onPress={() => navigation.navigate(x.c.git.ekran, x.c.git.params)}><Text style={st.btnYazi}>{x.c.git.yazi}</Text></TouchableOpacity>}
                 {!!x.c.dal && <TouchableOpacity style={st.btn} onPress={() => navigation.push('DalAjani', { sporId: x.c.dal, role })}><Text style={st.btnYazi}>{`${sporBul(x.c.dal).name} ajanını aç`}</Text></TouchableOpacity>}
-                {x.c.tur === 'cevap' && x.no === sohbet.length - 1 && <TouchableOpacity hitSlop={8} onPress={() => ekle('Bunu sormadım', { tur: 'secenek', metin: 'Hangisini soruyorsun?', secenek: ornekSorular(sporId).filter((o) => o.id !== x.c.id) })}><Text style={[st.solgun, { textDecorationLine: 'underline' }]}>Bunu sormadım</Text></TouchableOpacity>}
+                {x.c.tur === 'cevap' && x.no === sohbet.length - 1 && <TouchableOpacity hitSlop={8} onPress={() => ekle('Bunu sormadım', { tur: 'secenek', genel: true, metin: 'Hangisini soruyorsun?', secenek: ornekSorular(sporId).filter((o) => o.id !== x.c.id) })}><Text style={[st.solgun, { textDecorationLine: 'underline' }]}>Bunu sormadım</Text></TouchableOpacity>}
                 {(x.c.tur === 'acil' || x.c.tur === 'yonetici') && <TouchableOpacity style={st.btn} onPress={() => navigation.navigate('Destek', { role })}><Text style={st.btnYazi}>Yardımcını aç</Text></TouchableOpacity>}
               </View>
             </View>
@@ -49,7 +60,7 @@ export default function DalAjaniScreen({ route, navigation }) {
           <TextInput style={st.inp} multiline autoCorrect={false} maxLength={500} value={soru} onChangeText={setSoru} accessibilityLabel="Sorun" placeholder="Sorunu yaz" placeholderTextColor={renk.metinSolgun} />
           <TouchableOpacity style={[st.gonder, !soru.trim() && { opacity: 0.5 }]} disabled={!soru.trim()} onPress={sor}><Text style={st.btnYazi}>Sor</Text></TouchableOpacity>
         </View>
-        <Text style={st.dip}>Cevaplar otomatiktir, sohbet kaydedilmez. Sağlık bilgisi yazma.</Text>
+        <Text style={st.dip}>Cevaplar otomatiktir, sohbet kaydedilmez. Seçtiğin konular yalnız bu telefonda hatırlanır. Sağlık bilgisi yazma.</Text>
       </KeyboardAvoidingView>
     </SafeAreaView>
   );

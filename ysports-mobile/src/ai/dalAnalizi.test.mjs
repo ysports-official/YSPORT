@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { analizEt } from './motor.js';
 import { futbolSonuc } from './futbolOlcum.js';
 import { kukla, dalga } from './kukla.mjs';
-import { HAREKETLER, dalHareketleri } from '../data/aiHareketler.js';
+import { HAREKETLER, DAL_HAREKET, dalHareketleri } from '../data/aiHareketler.js';
 import { SPORTS_CATALOG } from '../data/sportsCatalog.js';
 import { seansiDogrula } from '../services/aiSeansKurallari.js';
 
@@ -63,5 +63,6 @@ for (const dal of SPORTS_CATALOG) {
     }
   }
 }
-assert.equal(gorulen.size, Object.keys(HAREKETLER).length);
+assert.equal(gorulen.size, Object.values(HAREKETLER).filter((h) => !h.kapali).length);
+for (const d of Object.keys(DAL_HAREKET)) { const h = dalHareketleri(d), k = [...h.hiz, ...h.ozel, ...h.kondisyon].map((x) => x.key); assert(k.length >= 20 && new Set(k).size === k.length, `${d}: ${k.length} hareket (en az 20, tekrarsız)`); }
 console.log(`dal analizi: ${SPORTS_CATALOG.length} dal, ${deneme} dal-hareket, ${gorulen.size} hareket × ${Object.keys(girdiler).length} bozuk girdi, ${n} bilinen hız — tamam`);
