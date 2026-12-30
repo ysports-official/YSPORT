@@ -1,0 +1,16 @@
+# Departman ajanlarının eğitimi
+
+Yöntem: önce ölç, eksikleri çıkar, önce sınava sonra kurala yaz, görülmemiş sorularla yeniden sına. Karar gereken bulgular: `DEPARTMAN_BULGULARI.md`.
+"Görülmemiş soru" sütunu, kurallar yazılmadan önce hazırlanan sorulardaki ilk sonuçtur; sonradan bu sorular da sınava eklenir.
+
+| Departman | Vaka/soru önce → sonra | Konu önce → sonra | Görülmemiş soruda önce → sonra | Kaynak | Bilinen eksik | Kayıt |
+|---|---|---|---|---|---|---|
+| Cevap ajanları (7 rol) | 108 → 366 | 53 → 165 | 34/72 → 48/72 (üçüncü takım; birinci takımda ilk ölçüm 14/88) | Uygulamanın kendi ekranları ve kuralları | Emin olamadığında seçenek sorar; "takip edemez", "ne kadar sürede" gibi dolaylı sözler | ilk departman kaydı |
+
+## Başlangıç ölçümü (30.12.2026)
+Muhasebe 49, Hukuk 45, Bölümler 33, İl temsilcisi denetimi 20, Sponsor bulma 13, Federasyon ilişkileri 11, İl temsilcisi desteği 11, Yazım 30 vaka; hepsi kendi sınavını geçiyordu. Cevap ajanlarında federasyon rolünün 5 sorusu vardı, yönetici ve izleyicinin kendi bilgisi yoktu.
+
+## Notlar
+- Cevap ajanları: güvenlik süzgeci 5.209 soruda eski hâliyle karşılaştırıldı; kaybolan güvenlik cevabı 0. Süzgeç yalnız genişledi (dövülen çocuk, odaya çağrılma, yetişkinin çocuktan fotoğraf istemesi, özelden buluşma, rüşvet, burkulma).
+- Yönetici ve izleyiciye "Ajana öğret" ile cevap öğretilemez; veri tabanı kuralı yalnız beş rolü kabul eder.
+- `kuyruk.json` içindeki 362 cevap sorusundan 176'sı artık beklenen cevabı alıyor. Kalanların çoğunda beklenen etiket yanlıştı (rakibi oyunda durdurmak "engelle" değildir) ya da ajan seçenek soruyor.
