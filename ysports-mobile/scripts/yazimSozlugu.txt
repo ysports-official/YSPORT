@@ -794,6 +794,7 @@ aralıksız
 aralıkta
 aralıktadır
 arama
+aramadığı
 aramadıkça
 aramalar
 aramalı
@@ -1349,6 +1350,7 @@ ayşe
 ayvalık
 ayvalık'ta
 az
+azaldı
 azalınca
 azalır
 azalma
@@ -1883,6 +1885,7 @@ beklemektir
 beklemeliyim
 beklememek
 beklemen
+beklemez
 beklendiği
 bekleneceğini
 beklenen
@@ -2631,6 +2634,7 @@ branşlarda
 branşları
 branşta
 branştaki
+branştan
 brezilya
 brezilya'da
 brezilya'dan
@@ -3947,6 +3951,7 @@ denizi
 denizi'ni
 denizli
 denizli'de
+denmez
 denmiş
 denver
 depar
@@ -4841,6 +4846,7 @@ düzeltmede
 düzeltmeden
 düzeltmek
 düzeltmen
+düzeltmesini
 düzeltmeyi
 düzelttirebilir
 düzen
@@ -7770,6 +7776,7 @@ ilkokulda
 ilkokulun
 iller
 illerde
+illere
 illeri
 illerin
 illerinde
@@ -8004,12 +8011,14 @@ istemedi
 istemediğin
 istemelisin
 istemem
+istememiş
 istemeyen
 istemeyene
 istemeyenin
 istemez
 istemezsen
 istemezseniz
+istemiş
 istemiyor
 istemiyorum
 istendi
@@ -8019,8 +8028,10 @@ istenen
 istenip
 istenir
 istenmediğini
+istenmemiş
 istenmeyen
 istenmez
+istenmiş
 ister
 isterim
 isterse
@@ -13379,6 +13390,7 @@ seçeneğiyle
 seçenek
 seçenekleri
 seçer
+seçerek
 seçerim
 seçeriz
 seçerken
@@ -16011,6 +16023,7 @@ uymalıdır
 uymamak
 uyması
 uymayan
+uymaz
 uymuyor
 uyu
 uyulan
@@ -17233,6 +17246,7 @@ yazılmaz
 yazılmış
 yazım
 yazımı
+yazımla
 yazın
 yazının
 yazıp
