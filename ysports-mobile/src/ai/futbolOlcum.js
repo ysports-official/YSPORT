@@ -45,12 +45,25 @@ export function cekimKontrol(kareler, ortam = {}, test = 'sprint') {
   return { liste, hazir: liste.every((x) => x.durum === 'yesil'), fps: Number.isFinite(fps) ? Math.round(fps) : null };
 }
 
+/** En yüksek hız (m/sn): ~0,4 sn'lik pencerede konuma doğru uydurulur; tek karenin titremesi hız sayılmaz. */
+function enYuksekHiz(m, bas, son, pencere) {
+  let en = NaN;
+  for (let i = bas; i <= son; i++) {
+    const p = []; for (let j = i; j <= son && m[j].t - m[i].t <= pencere + 1e-6; j++) p.push(m[j]);
+    if (p.length < 5 || p[p.length - 1].t - p[0].t < 0.8 * pencere) continue;
+    const to = p.reduce((a, q) => a + q.t, 0) / p.length, d0 = p.reduce((a, q) => a + q.d, 0) / p.length;
+    const e = p.reduce((a, q) => a + (q.t - to) * (q.d - d0), 0) / p.reduce((a, q) => a + (q.t - to) ** 2, 0);
+    if (!(e <= en)) en = e;
+  }
+  return en;
+}
+
 /* ───────────── SPRINT ─────────────
  * huniler: [{ m: 0, x }, { m: 10, x }, ...] — sahaya konan huni/çizgilerin ekrandaki x'i (bir kez dokunarak).
  * Ölçek = piksel/metre iki uç huniden. Konum = kalça ortası (gövde), çizgiyi geçtiği an kareler arası
  * doğrusal aradeğerle bulunur. Başlangıç: 'hareket' (durarak başla, ilk hareket anı) ya da 'cizgi'
  * (fotosel gibi, başlangıç çizgisini geçiş). */
-export function sprintOlc(kareler, huniler, { baslangic = 'hareket' } = {}) {
+export function sprintOlc(kareler, huniler, { baslangic = 'hareket', enAzHiz = 2, enCokHiz = 11 } = {}) {
   const h = [...(huniler || [])].sort((a, b) => a.m - b.m);
   if (h.length < 2) return { gecerli: false, neden: 'En az iki huni (başlangıç ve bitiş) gerekli.' };
   const pxM = Math.abs(h[h.length - 1].x - h[0].x) / (h[h.length - 1].m - h[0].m);
@@ -63,6 +76,8 @@ export function sprintOlc(kareler, huniler, { baslangic = 'hareket' } = {}) {
   const m = P.map((p) => ({ t: p.t, d: ((p.x - h[0].x) * yon) / pxM }));
   const gecis = (hedef, bas = 0) => {
     for (let i = Math.max(1, bas); i < m.length; i++) {
+      // Boş kadrajda model başka bir şeyi sporcu sanıp zıplayabilir: insanın gidemeyeceği adım geçiş değildir.
+      if (m[i].d - m[i - 1].d > 1.5 * enCokHiz * (m[i].t - m[i - 1].t) + 0.3) continue;
       if (m[i - 1].d < hedef && m[i].d >= hedef) {
         if (m[i].t - m[i - 1].t > 3 * dt) return null; // arada kare kaybı: tahmin etme
         const u = (hedef - m[i - 1].d) / (m[i].d - m[i - 1].d);
@@ -97,10 +112,13 @@ export function sprintOlc(kareler, huniler, { baslangic = 'hareket' } = {}) {
   const toplam = araSureler[araSureler.length - 1].sn;
   const mesafe = h[h.length - 1].m - h[0].m;
   const hiz = mesafe / toplam;
-  if (hiz > 11 || hiz < 2) return { gecerli: false, neden: `Hız ${y2(hiz, 1)} m/sn insan için olası değil; huni yerlerini kontrol et.` };
+  if (hiz > enCokHiz || hiz < enAzHiz) return { gecerli: false, neden: `Hız ${y2(hiz, 1)} m/sn bu hareket için olası değil; huni yerlerini kontrol et.` };
   // olay başına ±yarım kare; hareket başlangıcı eşik nedeniyle ±1 kare
   const pay = y2(dt * (baslangic === 'hareket' ? 1.5 : 1), 3);
-  return { gecerli: true, test: `sprint_${mesafe}`, sure: toplam, araSureler, belirsizlik: pay, aralik: [y2(toplam - pay), y2(toplam + pay)], fps: Math.round(1 / dt) };
+  const tepe = enYuksekHiz(m, i0, son, Math.min(0.4, toplam / 2));
+  // km/sa: ölçek hunilerin gerçek aralığından gelir; hunisiz hiçbir ölçümde mutlak hız verilmez.
+  const hizlar = { ort: y2(3.6 * hiz, 1), aralik: [y2(3.6 * mesafe / (toplam + pay), 1), y2(3.6 * mesafe / Math.max(0.01, toplam - pay), 1)], en: tepe >= hiz * 0.98 && tepe <= enCokHiz * 1.2 ? y2(3.6 * tepe, 1) : null };
+  return { gecerli: true, hizlar, test: `${baslangic === 'cizgi' ? 'gecis' : 'sprint'}_${mesafe}`, sure: toplam, araSureler, belirsizlik: pay, aralik: [y2(toplam - pay), y2(toplam + pay)], fps: Math.round(1 / dt) };
 }
 
 /* ───────────── AKTİF SIÇRAMA (CMJ) ─────────────
@@ -147,12 +165,16 @@ export function cmjOlc(kareler) {
 export function futbolSonuc(kareler, h, ortam = {}) {
   const tek = kareler.filter((k, i) => !(i > 0 && k.f !== undefined && k.f < 0.05));
   const sure = tek.length > 1 ? (tek[tek.length - 1].t - tek[0].t) / 1000 : 0;
-  const kontrol = cekimKontrol(tek, ortam, h.futbol);
+  // Koşan sporcu kadraja girer ve çıkar: vücut denetimi yalnız hunilerin arasındaki karelere bakar.
+  // Aradaki kayıp kareyi sprintOlc ayrıca reddeder.
+  const hx = (h.huniler || []).map((q) => q.x), icte = h.futbol === 'sprint' && hx.length > 1
+    ? tek.filter((k) => { const x = k.n ? ortaX(k.n, KALCA) : NaN; return x >= Math.min(...hx) && x <= Math.max(...hx); }) : tek;
+  const kontrol = cekimKontrol(icte, ortam, h.futbol);
   const kalite = { sure: y2(sure, 1), kareHizi: kontrol.fps || 0, gorunurluk: Math.round(100 * tek.filter((k) => k.n).length / Math.max(1, tek.length)) };
   const bos = (neden) => ({ gecerli: false, neden, sayac: 0, metrikler: [], oneriler: [], kalite, kontrol: kontrol.liste });
   const kirmizi = kontrol.liste.filter((x) => x.durum === 'kirmizi');
   if (kirmizi.length) return bos('Çekim koşulları uygun değil: ' + kirmizi.map((x) => `${x.ad} — ${x.ipucu}`).join(' '));
-  const r = h.futbol === 'cmj' ? cmjOlc(tek) : sprintOlc(tek, h.huniler, { baslangic: h.baslangic });
+  const r = h.futbol === 'cmj' ? cmjOlc(tek) : sprintOlc(tek, h.huniler, { baslangic: h.baslangic, enAzHiz: h.enAzHiz, enCokHiz: h.enCokHiz });
   if (!r.gecerli) return bos(r.neden);
   const uyari = kontrol.liste.filter((x) => x.durum === 'bilinmiyor').map((x) => `${x.ad} denetlenemedi.`);
   if (h.futbol === 'cmj') {
@@ -161,6 +183,8 @@ export function futbolSonuc(kareler, h, ortam = {}) {
         { k: 'alt', ad: 'Aralık alt', deger: r.aralik[0], birim: 'cm' }, { k: 'ust', ad: 'Aralık üst', deger: r.aralik[1], birim: 'cm' }] };
   }
   return { gecerli: true, neden: null, sayac: r.sure, sayacBirim: 'sn', uyari, kalite, oneriler: [], kontrol: kontrol.liste, aralik: r.aralik,
-    metrikler: [{ k: r.test, ad: `${r.test.slice(7)} m süre`, deger: r.sure, birim: 'sn' }, { k: 'pay', ad: 'Belirsizlik ±', deger: r.belirsizlik, birim: 'sn' },
+    metrikler: [{ k: r.test, ad: `${r.test.split('_')[1]} m süre`, deger: r.sure, birim: 'sn' },
+      { k: 'hiz_ort', ad: 'Ortalama hız', deger: r.hizlar.ort, birim: 'km/sa' }, ...(r.hizlar.en ? [{ k: 'hiz_en', ad: 'En yüksek hız', deger: r.hizlar.en, birim: 'km/sa' }] : []),
+      { k: 'hiz_alt', ad: 'Hız aralığı alt', deger: r.hizlar.aralik[0], birim: 'km/sa' }, { k: 'hiz_ust', ad: 'Hız aralığı üst', deger: r.hizlar.aralik[1], birim: 'km/sa' }, { k: 'pay', ad: 'Belirsizlik ±', deger: r.belirsizlik, birim: 'sn' },
       ...r.araSureler.slice(0, -1).map((a) => ({ k: `ara_${a.m}`, ad: `${a.m} m ara süre`, deger: a.sn, birim: 'sn' }))] };
 }

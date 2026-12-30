@@ -97,7 +97,8 @@ const kullanilan = new Set(KONDISYON);
 for (const ad of adlar) {
   const d = dalHareketleri(ad);
   assert.ok(d.ozel.length >= 1, ad);
-  d.ozel.concat(d.kondisyon).forEach((h) => { assert.ok(h.tur && h.ad && h.cekim, `${ad}: ${h.key}`); kullanilan.add(h.key); });
+  assert.ok(d.hiz.length || d.hizNot || d.ozel.some((h) => h.futbol === 'sprint'), `${ad}: hız testi de, neden olmadığı da yazmıyor`);
+  d.ozel.concat(d.kondisyon, d.hiz).forEach((h) => { assert.ok(h.tur && h.ad && h.cekim, `${ad}: ${h.key}`); kullanilan.add(h.key); });
 }
 assert.deepStrictEqual(Object.keys(HAREKETLER).filter((k) => !kullanilan.has(k)), [], 'hiçbir dalda kullanılmayan hareket');
 for (const ad of ['Satranç', 'Briç', 'E-Spor']) assert.match(dalHareketleri(ad).not, /oyun gücünü ölçmez/);

@@ -8,7 +8,7 @@ export function seansiDogrula(ham) {
   if (!ham || typeof ham !== 'object' || ham.gecerli !== true || !Object.hasOwn(HAREKETLER, ham.hareket)) return null;
   const metrikler = {}, adlar = {};
   for (const m of (Array.isArray(ham.metrikler) ? ham.metrikler : []).slice(0, 20)) {
-    if (typeof m?.k === 'string' && /^[a-z_]{1,20}$/i.test(m.k) && sayi(m.deger) !== null) {
+    if (typeof m?.k === 'string' && /^[a-z][a-z0-9_]{0,19}$/i.test(m.k) && sayi(m.deger) !== null) {
       metrikler[m.k] = m.deger;
       adlar[m.k] = [String(m.ad || m.k).slice(0, 40), String(m.birim || '').slice(0, 20)];
     }

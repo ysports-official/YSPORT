@@ -52,6 +52,7 @@ açık
 açıkça
 açıkken
 açıkladığı
+açıkladığını
 açıklama
 açıklamasına
 açıklamasıyla
@@ -776,6 +777,7 @@ aradığı
 aradığım
 aradığını
 aralar
+araları
 araların
 aralarına
 aralarında
@@ -836,6 +838,7 @@ arasını
 arasıydı
 araştırma
 araştırmacı
+araştırmalar
 araştırmasıdır
 arat
 araya
@@ -1673,6 +1676,7 @@ başarılarını
 başarılı
 başarısı
 başarısız
+başarıyı
 başhakem
 başhakeme
 başhakemi
@@ -3709,6 +3713,7 @@ dayandırır
 dayanıklı
 dayanıklıdır
 dayanıklılığı
+dayanıklılığın
 dayanıklılık
 dayanıklılıkta
 dayanım
@@ -4155,6 +4160,7 @@ dinlen
 dinlenebilirsin
 dinlenecek
 dinlenilir
+dinlenip
 dinlenir
 dinlenme
 dinlenmek
@@ -4862,6 +4868,7 @@ düzelttirebilir
 düzen
 düzeni
 düzenidir
+düzenin
 düzeninde
 düzenle
 düzenledi
@@ -5976,6 +5983,7 @@ geçiş
 geçişi
 geçişin
 geçişinde
+geçişini
 geçişiyle
 geçişle
 geçişler
@@ -6001,6 +6009,7 @@ geçmez
 geçmiş
 geçmişi
 geçmişin
+geçmişine
 geçmişinle
 geçmişiyle
 geçmişte
@@ -6024,6 +6033,7 @@ geldin
 geldiyse
 geldiysen
 gelebileceğini
+geleceği
 geleceğin
 geleceğini
 gelecek
@@ -6127,6 +6137,7 @@ gençleri
 gençlerimiz
 gençlerin
 gençlik
+gençlikteki
 gençte
 genel
 genelde
@@ -6185,6 +6196,7 @@ geride
 geridedir
 geriden
 gerideysen
+geriledi
 geriledikçe
 geriletir
 gerisi
@@ -6655,6 +6667,7 @@ gösterisidir
 gösterisinde
 gösterişli
 gösterişlisi
+gösteriyor
 gösterme
 göstermeden
 göstermek
@@ -7353,6 +7366,7 @@ hız
 hızda
 hızdan
 hızı
+hızımı
 hızın
 hızına
 hızını
@@ -7470,8 +7484,11 @@ hukuki
 hukuku
 huni
 huniler
+hunilere
+hunilerin
 huninin
 hunisinin
+huniyi
 hücum
 hücuma
 hücumcu
@@ -9004,6 +9021,7 @@ kaskı
 kaskın
 kaskını
 kaskının
+kaskla
 kasksız
 kasla
 kaslar
@@ -9934,6 +9952,7 @@ korur
 korurum
 koruyan
 koruyordu
+koruyorsun
 koruyucu
 koruyucular
 koruyucuları
@@ -12334,6 +12353,8 @@ parkurunda
 parkurunu
 parlak
 parlatmaktan
+parlayan
+parlayıp
 parmağın
 parmağını
 parmağınla
@@ -14186,6 +14207,7 @@ söylemek
 söylemez
 söylemi
 söylemiyor
+söylenemez
 söylenir
 söylenmemiş
 söylenmez
@@ -14394,6 +14416,7 @@ suç
 suçlama
 suçtur
 suda
+sudaki
 sudan
 sudayken
 sudur
@@ -15019,6 +15042,7 @@ tarafında
 tarafındaki
 tarafından
 tarafını
+tarafla
 taraflar
 taraflara
 taraflarca
@@ -15262,6 +15286,7 @@ tekrarlanan
 tekrarlanır
 tekrarlanırsa
 tekrarlar
+tekrarlarda
 tekrarları
 tekrarların
 tekrarlı
@@ -15334,6 +15359,8 @@ tempoda
 tempodadır
 tempolu
 tempomu
+tempon
+temponla
 temposu
 temposuna
 tempoya
@@ -15922,6 +15949,7 @@ ulusal
 uluslararası
 umarım
 umuma
+umut
 unesco
 unesco'nun
 united
@@ -16092,6 +16120,7 @@ uzakta
 uzaktadır
 uzaktan
 uzaktır
+uzaması
 uzamasıyla
 uzan
 uzanan
@@ -17138,6 +17167,7 @@ yavaş
 yavaşça
 yavaşla
 yavaşladığı
+yavaşladın
 yavaşlama
 yavaşlamak
 yavaşlamalı
@@ -17155,6 +17185,7 @@ yavrukurt
 yay
 yaya
 yayan
+yayarak
 yayda
 yaydan
 yaydı
@@ -17409,6 +17440,7 @@ yerdeki
 yerdekinin
 yerden
 yerdeyken
+yerdeyse
 yerdir
 yere
 yerel
@@ -17480,6 +17512,7 @@ yetişkinlerin
 yetişkinlerle
 yetişkinliğe
 yetişkinlikte
+yetişkinlikteki
 yetişmediği
 yetişmiş
 yetişti
@@ -17490,6 +17523,7 @@ yetiyor
 yetki
 yetkilendirdiği
 yetkili
+yetkililer
 yetkilin
 yetkiline
 yetkilinin
@@ -17624,6 +17658,7 @@ yorarım
 yorgun
 yorgundan
 yorgunken
+yorgunluk
 york'ta
 york'un
 yormadan
@@ -17819,6 +17854,7 @@ yükselen
 yükselip
 yükselir
 yükselirim
+yükseliyor
 yükselmek
 yükselmektir
 yükselmeli

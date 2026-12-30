@@ -46,6 +46,11 @@ export const HAREKETLER = {
   sprint_10m:  { ad: '10 m sprint', tur: 'futbol', futbol: 'sprint', huniMetre: [0, 10], cekim: 'Telefonu sehpaya koy, koşu çizgisine dik 6–8 m uzakta. 0 ve 10 m’ye huni koy; ikisi de kadrajda. Durarak başla.' },
   sprint_20m:  { ad: '20 m sprint (10 m ara)', tur: 'futbol', futbol: 'sprint', huniMetre: [0, 10, 20], cekim: 'Telefon 10 m hunisinin karşısında, 12–15 m uzakta; üç huni de kadrajda. Durarak başla.' },
   sprint_30m:  { ad: '30 m sprint (10/20 m ara)', tur: 'futbol', futbol: 'sprint', huniMetre: [0, 10, 20, 30], cekim: 'Telefon 15 m karşısında, 18–20 m uzakta, yatay çek; dört huni kadrajda. Durarak başla.' },
+  // Gerçek hız (km/sa): ölçek yere konan iki huniden gelir. Hızlanarak girilir, çizgiler arası geçiş ölçülür.
+  hiz_kosu:    { ad: 'En yüksek koşu hızı (10 m geçiş)', tur: 'futbol', futbol: 'sprint', baslangic: 'cizgi', enCokHiz: 12.5, huniMetre: [0, 10], cekim: 'Telefonu sehpaya koy, koşu çizgisine dik 8–10 m uzakta, yatay çek. İki huni arası 10 m olsun. 15–20 m geriden hızlanarak gir, ikinci huniyi geçene kadar yavaşlama.' },
+  hiz_yuruyus: { ad: 'Yürüyüş hızı (10 m geçiş)', tur: 'futbol', futbol: 'sprint', baslangic: 'cizgi', enAzHiz: 0.8, enCokHiz: 5, huniMetre: [0, 10], cekim: 'Telefonu sehpaya koy, yürüyüş çizgisine dik 8–10 m uzakta, yatay çek. İki huni arası 10 m olsun. Yarış temponla gir ve çık.' },
+  hiz_kayma:   { ad: 'Kayma hızı (10 m geçiş)', tur: 'futbol', futbol: 'sprint', baslangic: 'cizgi', enAzHiz: 1, enCokHiz: 25, huniMetre: [0, 10], cekim: 'Telefonu sehpaya koy, geçiş çizgisine dik 8–10 m uzakta, yatay ve 60 kare/sn çek. İki işaret arası 10 m olsun. Yalnız kapalı ve boş alanda, korumalı ekipmanla dene.' },
+  hiz_pedal:   { ad: 'Pedal hızı (20 m geçiş)', tur: 'futbol', futbol: 'sprint', baslangic: 'cizgi', enAzHiz: 1.5, enCokHiz: 22, huniMetre: [0, 20], cekim: 'Telefonu sehpaya koy, geçiş çizgisine dik 14–16 m uzakta, yatay ve 60 kare/sn çek. İki huni arası 20 m olsun. Yalnız trafiğe kapalı alanda, kaskla dene.' },
   cmj_futbol:  { ad: 'Aktif sıçrama (CMJ)', tur: 'futbol', futbol: 'cmj', cekim: 'Telefon yerde ya da sehpada, 3–4 m önde, 60 kare/sn. Eller belde, çök ve sıçra; düz bacakla in.' },
   kosu:        { ad: 'Koşu tekniği', cekim: 'Yandan çek; koşu bandı ya da önünden geçen düz koşu.', tur: 'adim', p: {} },
   yuruyus:     { ad: 'Yürüyüş tekniği', cekim: YAN, tur: 'adim', p: {} },
@@ -180,9 +185,29 @@ export const DAL_HAREKET = {
   Briç: [['oturus'], ZIHIN],
 };
 
+/** Hız testleri. Koşunun anlamlı olmadığı dalda sprint önerilmez; suda ve at üstünde km/sa ölçülmez. */
+const KOSU_HIZI = ['sprint_10m', 'sprint_20m', 'hiz_kosu'];
+const HIZ_OZEL = {
+  Yürüyüş: ['hiz_yuruyus'], Bisiklet: ['hiz_pedal'], 'Dağ Bisikleti': ['hiz_pedal'], Triatlon: ['hiz_kosu', 'hiz_pedal'],
+  'Buz Hokeyi': ['hiz_kayma', 'sprint_10m'], 'Buz Pateni (Sürat)': ['hiz_kayma', 'sprint_10m'], 'Buz Pateni (Artistik)': ['hiz_kayma'],
+  Kayak: ['hiz_kayma', 'sprint_10m'], Snowboard: ['hiz_kayma'], Kaykay: ['hiz_kayma'],
+};
+const HIZ_YOK = {
+  'Yüzme|Açık Su Yüzme|Su Topu|Dalış|Kürek|Kano|Yelken|Sörf': 'Sudaki hızın kameradan km/sa olarak ölçülmez; tempon ve hareket hızın ölçülür.',
+  'Binicilik|Geleneksel Atlı Sporlar': 'Atın hızı ölçülmez; binicinin duruşu ölçülür.',
+  'Otomobil Sporları|Hava Sporları': 'Araç ve uçuş hızı ölçülmez; duruşun ve dayanıklılığın ölçülür.',
+  'Okçuluk|Atıcılık|Bilardo|Dart|Bowling|Curling|Golf|Olta Balıkçılığı|Satranç|Briç|E-Spor|Vücut Geliştirme|Powerlifting': 'Bu dalda koşu hızı sonucu belirlemez; onun yerine sabitlik ve tekrar düzenin ölçülür.',
+};
+export function dalHizi(dalAdi) {
+  if (!Object.hasOwn(DAL_HAREKET, dalAdi)) return { hiz: [], hizNot: null };
+  const yok = Object.entries(HIZ_YOK).find(([l]) => l.split('|').includes(dalAdi));
+  return yok ? { hiz: [], hizNot: yok[1] } : { hiz: HIZ_OZEL[dalAdi] || KOSU_HIZI, hizNot: null };
+}
+
 /** @returns { ozel: [{key,...}], kondisyon: [...], not } — bilinmeyen dalda yalnız kondisyon */
 export function dalHareketleri(dalAdi) {
   const [ozel, not] = DAL_HAREKET[dalAdi] || [[], null];
   const al = (key) => ({ key, ...HAREKETLER[key] });
-  return { ozel: ozel.map(al), kondisyon: KONDISYON.filter((k) => !ozel.includes(k)).map(al), not: not || null };
+  const { hiz, hizNot } = dalHizi(dalAdi);
+  return { hiz: hiz.filter((k) => !ozel.includes(k)).map(al), hizNot, ozel: ozel.map(al), kondisyon: KONDISYON.filter((k) => !ozel.includes(k)).map(al), not: not || null };
 }

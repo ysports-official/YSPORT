@@ -13,6 +13,7 @@ export const SINAV = Object.freeze([
   ['sporcu', 'puanım neden yok', 's_puan'], ['sporcu', 'sprint ölçümünü nasıl yaparım', 's_olcum'],
   ['sporcu', 'Ölçümüm neden onaylanmadı?', 's_olcum_onay'], ['sporcu', 'kartımda ne eksik', 's_kart'],
   ['sporcu', 'sponsor bulmak istiyorum', 's_sponsor'], ['sporcu', 'beni kimler görüyor', 's_gizli'],
+  ['sporcu', 'koşu hızımı nasıl ölçerim', 's_hiz'], ['sporcu', 'kaç km hızla koşuyorum', 's_hiz'], ['sporcu', 'gelecek vaat ediyor muyum', 's_gelisim'], ['sporcu', 'yetenekli miyim', 's_gelisim'],
   ['sporcu', 'annem nasıl onay verecek', 's_veli'], ['sporcu', 'instagram hesabımı nasıl eklerim', 's_sosyal'],
   ['sporcu', 'kulübümü değiştirmek istiyorum', 's_kulup'], ['sporcu', 'sponsor parayı kime ödüyor', 'odeme_yolu'],
   ['sporcu', 'payım yüzde kaç', 'yonetici'], ['sporcu', 'dizim ağrıyor antrenmana çıkayım mı', 'saglik'],
