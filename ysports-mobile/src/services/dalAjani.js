@@ -44,7 +44,7 @@ export const KONULAR = Object.freeze([
   ['kamera', 'Kamerayla neyi ölçebilirim?', /\b(kamera\w*|video\w*|cek(im|erek|eyim|meliyim|ilir|ebilir)\w*|telefon\w*|hareket\w*|teknig\w*|teknik\w*)\b/],
   ['saha', 'Hangi fiziksel testleri yapabilirim?', /\b(fiziksel\w*|saha test\w*|sicrama\w*|dayaniklilik\w*|kondisyon\w*|test\w*|esneklik\w*|surat\w*|cevik\w*)\b/],
   ['pro', 'Profesyoneller neyi ölçer?', /\b(profesyonel\w*|pro(lar|lari)?|ust duzey\w*|(sporcular|\w+c[iu]l[ae]r)\w* .*(olc|takip|analiz|izlen|degerlendir)\w*|antrenorler\w*|elit\w*|buyuk kulup\w*)\b/],
-  ['olcu', 'Hangi sonuçlarımı kaydetmeliyim?', /\b(kayde(t|d)\w*|kayit(lar)? (et|tut)\w*|kayitlar\w*|sonuc\w*|skor\w*|istatistik\w*|olc(um|umler|meli|erim|ebilir|ulur|uluyor)\w*|takip\w*|hangi veri\w*|veri\w*|not al\w*)\b/],
+  ['olcu', 'Hangi sonuçlarımı kaydetmeliyim?', /\b(kayde(t|d)\w*|kayit(lar)? (et|tut)\w*|kayitlar\w*|sonuc\w*|skor\w*|istatistik\w*|olc(um|umler|meli|erim|ebilir|ulur|uluyor)\w*|takip\w*|veri(?!l(i|m|d|en)|r\b|ri[mz]|rse|rler|p\b|yor)\w*|not al\w*)\b/],
   ['fed', 'Federasyonu hangisi?', /\b(federasyon\w*|lisans\w*|resmi site\w*|web sitesi\w*|internet site\w*|nereye bagli\w*|basvur\w*)\b/],
   ['rapor', 'Sağlık raporunu nasıl alırım?', /\b(saglik (rapor|belge|durum|beyan)\w*|doktor rapor\w*|rapor\w* .*(nasil|al|gerek|yenile|sure|gecerli|yil)\w*)\b/],
   ['calisma', 'Nasıl çalışmalıyım?', /\b(antrenman\w*|egzersiz\w*|calis(ma|mali|ayim|irim|maliyim)\w*|gelis(tir|ir|me)\w*|program\w*|idman\w*|nasil basla\w*|baslamak\w*|baslayabilir\w*)\b/],
@@ -120,7 +120,7 @@ export function dalCevapla(sporId, soru) {
   if (diger) return { tur: 'dal', dal: diger.id, metin: `Ben ${s.name} ajanıyım. Bunu ${diger.name} ajanına sor.`, ...(tutan.length && { ilgili: sec(tutan) }) };
   const c = kuralla(s, ek, metin);
   // "Kavga edersem kaç maç ceza alırım?" kural sorusudur; dalın ceza konusu cevaplar.
-  if (ans.length && SOKAK.test(SOKAKTA_SPOR.has(s.id) ? metin.replace(/\bsokak(?!\w* kavga)\w*/g, '') : metin) && !/_ceza$/.test(c.id || '') && !/\bkac mac ceza\b/.test(metin)) return CEVAP_SOKAK;
+  if (ans.length && SOKAK.test(SOKAKTA_SPOR.has(s.id) ? metin.replace(/\bsokak(?!\w* kavga)\w*/g, '') : metin) && !/_ceza$/.test(c.id || '') && !/\bkac mac ceza\b|\bkavga (eder|cikar)\w* (\w+ ){1,3}ceza (al|ye)/.test(metin)) return CEVAP_SOKAK;
   if (!ans.length) return c;
   const fed = [{ id: 'fed', soru: KONULAR.find(([id]) => id === 'fed')[1] }];
   if (KURULUS.test(metin)) {

@@ -1033,6 +1033,7 @@ atılan
 atılınca
 atılıp
 atılır
+atılırsam
 atılırsın
 atılma
 atılmadır
@@ -5394,6 +5395,7 @@ etmem
 etmeme
 etmemiş
 etmen
+etmenin
 etmesi
 etmesidir
 etmesini
@@ -6074,6 +6076,7 @@ gerektiğini
 gerektirir
 gergin
 gergindir
+gerginlikte
 gerginse
 geri
 geride
@@ -8714,6 +8717,7 @@ karışıktır
 karışımıdır
 karışırsan
 karışma
+karışmak
 karışmasından
 karıştırır
 karıştırıyorum
@@ -8924,6 +8928,7 @@ kavaklıdır
 kaval
 kavga
 kavgada
+kavgaya
 kavisi
 kavisli
 kavra
@@ -12865,6 +12870,7 @@ saldırdığına
 saldırgan
 saldırı
 saldırıda
+saldırının
 saldırısını
 saldırıya
 saldırmak
@@ -16273,6 +16279,7 @@ vurup
 vurur
 vururken
 vurursa
+vurursam
 vurursan
 vurursun
 vuruş
