@@ -34,7 +34,7 @@
  * bilinen kamera geometrisi olmadan bunlar ölçüm değil tahmindir.
  */
 export const YASAK_ALANLAR = [
-  'kosu_hizi_kmh',    // piksel/saniye → km/s dönüşümü ölçek bilgisi ister
+  'kosu_hizi_kmh',    // piksel/saniye → km/sa dönüşümü ölçek ister; tek istisna iki huniyle ölçek kurulan geçiş testidir (futbolOlcum.js)
   'mesafe_m_video',   // aynı sebep
   'vurus_kuvveti_n',  // kütle ve ivme birlikte gerekir; kamera ikisini de vermez
   'yumruk_hizi_ms',   // aynı

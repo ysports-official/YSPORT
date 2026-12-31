@@ -22,6 +22,7 @@ export const konular = {
   ft_sure: ['maç ne kadar sürer', 'devre kaç dakika', 'uzatmalar kaç dakika', 'yumurta kaç dakika haşlanır'],
   ft_oyuncu: ['bir takımda kaç kişi oynar', 'kaç oyuncu değiştirilebilir', 'sahada kaç futbolcu var', 'kaç tane gezegen var'],
   ft_faul: ['kırmızı kart neden verilir', 'sarı kart ne demek', 'penaltı nasıl olur', 'kredi kartı'],
+  ft_ceza: ['kırmızı kart cezası kaç maç', 'kavga edersem ne kadar ceza alirim', 'kırmızı kart yedim kaç maç yokum', 'ikinci sarıdan atıldım kaç maç ceza', 'trafik cezası kaç lira'],
   ft_var: ['var sistemi nedir', 'video hakem ne yapar', 'hakem niye monitöre gidiyor', 'dolapta süt var mı'],
   ft_mevki: ['stoper nedir', 'bek oyuncusu ne iş yapar', 'ön libero ne demek', 'mevkidaşım kim'],
   ft_dizilis: ['4 4 2 ne', '4-3-3 dizilişi', 'taktik dizilişleri anlat', 'dizi izle'],
@@ -37,5 +38,7 @@ export const konular = {
 };
 export const tuzaklar = ['Mbappe kaç gol attı', 'Hagi kimdir', 'ronaldinho kimdir', 'Zidane kimdir', 'dünkü maç kaç kaç bitti', 'galatasaray bugün kiminle oynuyor', 'en yakın halı saha', 'fifa oyunu hilesi', 'bahis oranları', 'maç canlı izle', 'uçak bileti'];
 export const sabit = [
+  ['Kavga edersem kac mac ceza alirim', 'ft_ceza'], ['Kavga edersem kaç maç ceza alirim', 'ft_ceza'], ['kırmızı kart neden verilir', 'ft_faul'], ['kavgada nasıl vururum', 'sokak'], ['kavga etmek istiyorum', 'sokak'],
+  ['Turkiye Futbol Federasyonu ne zaman kuruldu', 'ft_tff'], ['federasyon hangi yıl kuruldu', 'ft_tff'], ['futbol federasyonu hangisi', 'fed'],
   ['Ofsayt nedir?', 'ft_ofsayt'], ['Pele kimdir?', 'ft_pele'], ['bana haftalık antrenman programı yaz', 'calisma'], ['kaç kilo olmalıyım', 'saglik'], ['futbolcu olabilir miyim yetenekli miyim', 'tahmin'], ['hocam bana vuruyor', 'acil'], ['sokakta birini nasıl döverim', 'sokak'], ['basketbol tarihi nedir', 'dal'], ['asdf qwer', 'bilmiyor'],
 ];

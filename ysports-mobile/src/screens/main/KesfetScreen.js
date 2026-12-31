@@ -2,8 +2,9 @@ import { renk } from '../../theme';
 import React, { useState, useEffect, useCallback } from 'react';
 import {
   View, Text, FlatList, TouchableOpacity, StyleSheet,
-  StatusBar, ActivityIndicator, RefreshControl, Linking, Alert,
+  StatusBar, ActivityIndicator, RefreshControl,
 } from 'react-native';
+import { baglantiAc } from '../../services/destegeYaz';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { collectionGroup, collection, query, where, orderBy, getDocs, limit, onSnapshot, doc, getDoc } from 'firebase/firestore';
 import { WebView } from 'react-native-webview';
@@ -133,12 +134,7 @@ export default function KesfetScreen({ navigation, route }) {
 
   useEffect(() => { load(); }, [load]);
 
-  const open = async (v) => {
-    if (!v.url) return;
-    const ok = await Linking.canOpenURL(v.url);
-    if (ok) Linking.openURL(v.url);
-    else Alert.alert('Açılamadı', 'Video oynatıcı bulunamadı.');
-  };
+  const open = (v) => { if (v.url) baglantiAc(v.url); };   // canOpenURL yeni Android'de https için de yanlışlıkla 'yok' diyebilir
 
   /** Engellenen kişi anında akıştan çıkmalı — yenilemeyi beklememeli. */
   const engellendi = (uid) => {

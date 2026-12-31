@@ -41,6 +41,17 @@ export function takimNotuAyikla(yazi, sporcular) {
   // "4,33 Efe, 4,90 Zehra": sayı önce, isim sonra.
   const isimSonra = tek && kisiler.length > 1 && kisiler.length === sayilar.length && sayilar.every((s, i) => s.bas < kisiler[i].bas && (!i || s.bas > kisiler[i - 1].bas));
 
+  // "Efe ve Zehra 44 ve 38": art arda yazılan kişiler, art arda gelen sonuçlarla sırayla eşleşir. Sayılar tutmuyorsa kimseye yazılmaz.
+  const sirali = new Map();
+  for (let i = 0; i < olay.length; i++) {
+    if (olay[i].tur !== 'kisi') continue;
+    const g = [olay[i]];
+    while (olay[i + 1]?.tur === 'kisi' && /^(?: *, *| +(?:ve|ile) +| +)$/.test(n.slice(olay[i].son, olay[i + 1].bas))) g.push(olay[++i]);
+    if (g.length < 2) continue;
+    const s = []; for (let j = i + 1; j < olay.length && olay[j].tur !== 'kisi' && olay[j].tur !== 'yabanci'; j++) if (olay[j].tur === 'sayi') s.push(olay[j]);
+    s.forEach((x, j) => sirali.set(x, s.length === g.length && g[j].uyan.length === 1 ? g[j].uyan[0].s : null));
+  }
+
   const cik = [];
   const sil = (k) => { const e = k ? cik.findLastIndex((c) => c.sporcu === k) : -1; if (e >= 0) cik.splice(e, 1); };
   let test = null, adaylar = [], kisi, sonSayi = null, yabanci = false, kisiBas = -1;   // kisi undefined: henüz ad yok, null: belirsiz
@@ -58,6 +69,7 @@ export function takimNotuAyikla(yazi, sporcular) {
       // "4,41 pardon o Ozan'ındı", "Tuna değil Derin", "36 yazdım ama Melis'in sonucuymuş": ardından yeni sonuç gelmiyorsa kişi düzeltmesidir.
       const sonraki = olay.slice(i + 1).find((x) => x.tur === 'sayi' || x.tur === 'test'), sonrasi = n.slice(o.son, sonraki?.bas ?? n.length);
       if (/^ (?:sil|iptal|sayma)(?![a-z])/.test(sonrasi)) { sil(kisi); return; }
+      if (/^ (?:gelme|gelemedi|yok(?:tu)?(?![a-z])|katilma|izinli|hasta|sakat)/.test(sonrasi)) { kisi = null; return; }   // gelmeyene sonuç yazılmaz
       const yeniSonuc = sonraki && !/[.;\n]/.test(sonrasi);
       if (cik.length > 0 && !yeniSonuc && (DUZELTME.test(ara) || /^ ?sonucuymus/.test(sonrasi) || /^ (?:degil|yanlis)/.test(sonrasi))) cik[cik.length - 1].sporcu = kisi;
       return;
@@ -66,7 +78,7 @@ export function takimNotuAyikla(yazi, sporcular) {
     const t = test ?? tek, once = sonSayi;
     sonSayi = o;
     if (!t || planli(o.bas) || !araliktaMi(t, o.deger)) return;
-    const k = isimSonra ? (() => { const u = kisiler[sayilar.indexOf(o)].uyan; return u.length === 1 ? u[0].s : null; })() : yabanci ? null : kisi ?? null;
+    const k = !isimSonra && sirali.has(o) ? sirali.get(o) : isimSonra ? (() => { const u = kisiler[sayilar.indexOf(o)].uyan; return u.length === 1 ? u[0].s : null; })() : yabanci ? null : kisi ?? null;
     const T = TESTLER[t], y = n.slice(once?.son ?? 0, o.bas), arka = n.slice(o.son).match(/^ ?(sag|sol)(?![a-z])(?! *\d)/)?.[1];
     const yonler = y.match(/(?<![a-z])(?:sag(?!lik)|sol)/g);
     const taraf = !T.taraf ? undefined : yonler?.at(-1) ?? arka ?? null;

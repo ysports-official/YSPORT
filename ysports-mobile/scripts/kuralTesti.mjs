@@ -1,7 +1,7 @@
 // Firestore kural testi — YEREL emülatör, canlı veriye dokunmaz. Java 17+ gerekir.
 //   npx firebase-tools@13 emulators:exec --only firestore --project demo-ysports "node ysports-mobile/scripts/kuralTesti.mjs"
 import { initializeApp } from 'firebase/app';
-import { getFirestore, connectFirestoreEmulator, doc, setDoc, getDoc, getDocs, collection, query, where, orderBy, limit, updateDoc, deleteDoc, writeBatch, serverTimestamp, setLogLevel } from 'firebase/firestore';
+import { getFirestore, connectFirestoreEmulator, doc, setDoc, getDoc, getDocs, collection, query, where, orderBy, limit, updateDoc, deleteDoc, deleteField, writeBatch, serverTimestamp, setLogLevel } from 'firebase/firestore';
 
 if (!process.env.FIRESTORE_EMULATOR_HOST) { console.error('Emülatör yok, durduruldu.'); process.exit(2); }
 setLogLevel('silent');
@@ -625,11 +625,13 @@ await dene('tanımsız koleksiyon kapalı', false, () => setDoc(D('z', 'baska/x'
 // ── Sponsor yalnız sponsor kartını okur (Sponsor Aracılık Sözleşmesi m.8.2) ──
 {
   await kur('users/spK', { role: 'sponsor' }); await kur('users/skA', { role: 'sporcu', isMinor: false }); await kur('users/skC', { role: 'sporcu', isMinor: true });
-  await kur('sporcular/skA', { fullName: 'Ali Can', ad: 'Ali', soyad: 'Can', sporDali: 'Judo', sehir: 'Ordu', visibility: 'public', isMinor: false, sgdScore: 70, kulup: 'K', sosyal: { instagram: 'ali', x: 'ali2' }, sosyalDogrulama: { instagram: true } });
+  await kur('sporcular/skA', { fullName: 'Ali Can', ad: 'Ali', soyad: 'Can', sporDali: 'Judo', sehir: 'Ordu', visibility: 'public', isMinor: false, sgdScore: 70, kulup: 'K', sosyal: { instagram: 'ali', facebook: 'ali.can', x: 'ali2' }, sosyalDogrulama: { instagram: true, facebook: true } });
   await kur('sporcular/skC', { fullName: 'Ece', sporDali: 'Judo', sehir: 'Ordu', visibility: 'restricted', isMinor: true, consentStatus: 'approved' });
   const kart = (ek) => ({ fullName: 'Ali Can', sporDali: 'Judo', sehir: 'Ordu', fotoUrl: null, sporcuNotu: '', sosyal: { instagram: 'ali' }, sosyalDogrulama: { instagram: true }, visibility: 'public', isMinor: false, updatedAt: serverTimestamp(), ...ek });
   const kyaz = (u, ek, id = u) => () => setDoc(doc(kim(u), `sponsorKartlari/${id}`), kart(ek));
   await dene('sporcu sponsor kartını yazar', true, kyaz('skA'));
+  await dene('doğrulanmış Facebook sponsor kartına yazılır', true, kyaz('skA', { sosyal: { instagram: 'ali', facebook: 'ali.can' }, sosyalDogrulama: { instagram: true, facebook: true } }));
+  await dene('başka Facebook hesabı yazılamaz', false, kyaz('skA', { sosyal: { facebook: 'unlu.kisi' }, sosyalDogrulama: { facebook: true } }));
   for (const [ad, ek] of [['puan', { sgdScore: 70 }], ['başka ad', { fullName: 'Ünlü' }], ['başka il', { sehir: 'Rize' }], ['başka not', { sporcuNotu: 'ara: 0555' }], ['doğrulanmamış sosyal', { sosyal: { instagram: 'ali', x: 'ali2' } }], ['başka sosyal', { sosyal: { instagram: 'veli' } }], ['başka fotoğraf', { fotoUrl: 'https://x.com/a.png' }]]) await dene(`sponsor kartına ${ad} yazılamaz`, false, kyaz('skA', ek));
   await dene('çocuğa sponsor kartı açılamaz', false, kyaz('skC', { fullName: 'Ece', sosyal: {}, sosyalDogrulama: {} }));
   await dene('başkasının sponsor kartı yazılamaz', false, kyaz('skC', {}, 'skA'));
@@ -638,6 +640,21 @@ await dene('tanımsız koleksiyon kapalı', false, () => setDoc(D('z', 'baska/x'
   await dene('sponsor sporcu kaydını okuyamaz', false, () => getDoc(doc(kim('spK'), 'sporcular/skA')));
   await dene('sponsor sporcu kayıtlarını listeleyemez', false, () => getDocs(query(collection(kim('spK'), 'sporcular'), where('visibility', '==', 'public'), limit(50))));
   await dene('başka sporcu açık kaydı okur', true, () => getDoc(doc(kim('skC'), 'sporcular/skA')));
+  // Sosyal hesap onayı: temsilci onaylar, sporcu kendi onayını açamaz, onaylı adı değiştirince onay düşer.
+  const sk = (u, v) => () => setDoc(D(u, 'sporcular/skA'), v, m);
+  await kur('ilTemsilcileri/tSos', { il: 'Ordu', onayli: true }); await kur('ilTemsilcileri/tSos2', { il: 'Rize', onayli: true });
+  await dene('sporcu kendi hesabını onaylayamaz', false, sk('skA', { sosyalDogrulama: { x: true } }));
+  await dene('başka ilin temsilcisi hesap onaylayamaz', false, sk('tSos2', { sosyalDogrulama: { x: true } }));
+  await dene('ilinin temsilcisi hesabı onaylar', true, sk('tSos', { sosyalDogrulama: { x: true } }));
+  await dene('temsilci hesap adını değiştiremez', false, sk('tSos', { sosyal: { x: 'baska' } }));
+  await dene('onaylı hesabın adı onay dururken değiştirilemez', false, sk('skA', { sosyal: { x: 'unlu' } }));
+  await dene('onaylı hesap silinip onay bırakılamaz', false, sk('skA', { sosyal: { x: deleteField() } }));
+  await dene('onay düşürülerek ad değiştirilir', true, sk('skA', { sosyal: { x: 'yeni' }, sosyalDogrulama: { x: deleteField() } }));
+  await dene('düşen onay sporcu tarafından geri açılamaz', false, sk('skA', { sosyalDogrulama: { x: true } }));
+  await dene('bilinmeyen ağa onay yazılamaz', false, sk('skA', { sosyalDogrulama: { baska: true } }));
+  await dene('onaysız hesap adı serbestçe değişir', true, sk('skA', { sosyal: { x: 'yeni2', tiktok: 'a1' } }));
+  await dene('onay varken başka alan değişir', true, sk('skA', { sporcuNotu: 'merhaba' }));
+  await dene('sporcu puanını hâlâ yazamaz', false, sk('skA', { sgdScore: 99, sosyalDogrulama: { x: deleteField() } }));
   await dene('sporcu kartını kaldırır', true, () => deleteDoc(doc(kim('skA'), 'sponsorKartlari/skA')));
 }
 // ── Sporcunun yolu, hedefler, sponsor bulma ekibi ──
@@ -709,6 +726,17 @@ await dene('tanımsız koleksiyon kapalı', false, () => setDoc(D('z', 'baska/x'
   await dene('temsilci kendine mesaj yazamaz', false, Td('tS'));
   await dene('kulüp temsilcinin mesajını okuyamaz', false, () => getDoc(D('kA', 'temsilciDestek/tS')));
   await dene('boş mesaj gitmez', false, Td('ad', { mesaj: '' }));
+}
+
+// Her kapıdan kayıt (AuthService.hesapProfiliniAc'ın yazdığı alanlar): rol kaydı açılır, kurum onaysız başlar, rol sonradan değişmez.
+for (const [rol, kol] of [['izleyici'], ['sponsor'], ['kulup', 'kulupler'], ['federasyon', 'federasyonlar'], ['temsilci', 'ilTemsilcileri'], ['sporcu', 'sporcular']]) {
+  const u = `kapi_${rol}`, zaman = { createdAt: serverTimestamp(), updatedAt: serverTimestamp() }, d = (y) => doc(kim(u), y);
+  await dene(`${rol} kapısından hesap açılır`, true, () => setDoc(d(`users/${u}`), { uid: u, email: `${u}@x.com`, fullName: 'Deneme Kişi', role: rol, birthDate: '1990-01-01', ulke: 'TR',
+    isMinor: false, consentStatus: 'not_required', parentEmail: null, consentToken: null, visibility: 'public', ...zaman }, { merge: true }));
+  if (kol) await dene(`${rol} rol kaydı açılır`, true, () => setDoc(d(`${kol}/${u}`), { uid: u, fullName: 'Deneme Kişi', isMinor: false, visibility: 'public', ...zaman,
+    ...(rol === 'sporcu' ? { dogumYili: '1990' } : { onayli: false }), ...(rol === 'temsilci' ? { ad: 'Deneme', soyad: 'Kişi' } : {}) }, { merge: true }));
+  if (rol !== 'sporcu') await dene(`${rol} sporcuya dönemez`, false, () => setDoc(d(`users/${u}`), { role: 'sporcu' }, { merge: true }));
+  if (kol && rol !== 'sporcu') await dene(`${rol} kendini onaylayamaz`, false, () => setDoc(d(`${kol}/${u}`), { onayli: true }, { merge: true }));
 }
 
 console.log(`${n - kaldi}/${n} geçti`);

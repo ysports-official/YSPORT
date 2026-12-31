@@ -19,6 +19,7 @@ import { doc, getDoc } from 'firebase/firestore';
 import { db, auth } from '../../services/FirebaseConfig';
 import { kaydedilenler } from '../../services/sponsorKaydet';
 import { rolBelgeleri } from '../../services/imzaBelgeleri';
+import { guncelleniyor } from '../../services/metinDurumu';
 import { DESTEK_EPOSTA } from '../../data/iletisim';
 import { destegeYaz } from '../../services/destegeYaz';
 import { sade } from '../../services/cevapAjani';
@@ -190,7 +191,7 @@ export default function BanaOzelScreen({ navigation, route }) {
       const k = profil.imzalar?.[b.anahtar];
       const imzali = imzaliMi(k, b);
       return { ikon: imzali ? 'onay' : 'sozlesme', baslik: b.baslik,
-        alt: imzali ? 'İmzalandı · yazdır / PDF' : k ? 'Yeniden imzalaman gerekiyor' : 'Oku, imzala, yazdır',
+        alt: imzali ? 'İmzalandı · yazdır / PDF' : guncelleniyor(b) ? 'Güncelleniyor · şimdilik imza gerekmiyor' : k ? 'Yeniden imzalaman gerekiyor' : 'Oku, imzala, yazdır',
         onPress: () => git({ ekran: 'SozlesmeImza', params: { anahtar: b.anahtar } }) };
     }) },
     { baslik: 'Destek', satirlar: [

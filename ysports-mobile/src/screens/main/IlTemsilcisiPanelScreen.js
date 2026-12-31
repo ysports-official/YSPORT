@@ -10,6 +10,7 @@ import {
 import KlavyeKaydir from '../../components/KlavyeKaydir';
 import KocKarti, { DenetciKarti, useKoc } from '../../components/KocKarti';
 import { hukukBak } from '../../services/HukukServisi';
+import SosyalOnay from '../../components/SosyalOnay';
 import PanelBaslik, { onayDusecekSor } from '../../components/PanelBaslik';
 import { KAPSAM, onayDuser } from '../../services/kurumKapsami';
 import { ILLER } from '../../services/kartKurallari';
@@ -378,6 +379,9 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
               </View>
             );
           })}
+
+        {temsilci.onayli === true && <SosyalOnay sporcular={sporcularim}
+          onDegis={(id, ag, deger) => setSporcularim((l) => l.map((x) => (x.id === id ? { ...x, sosyalDogrulama: { ...x.sosyalDogrulama, [ag]: deger } } : x)))} />}
 
         {/* ── Kulüplerim: sporcunun işini kulübüyle birlikte yürütür ── */}
         <Text style={s.sectionTitle}>Kulüplerim ({kulupler.length})</Text>

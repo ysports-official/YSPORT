@@ -24,6 +24,8 @@ assert.deepEqual(sr.map((x) => [x.hareket, x.adet]), [['squat', 1], ['yumruk', 3
 assert.deepEqual(sr[1].seriler[0], { id: 'tekrar', label: 'Yumruk', birim: 'adet', yon: null, noktalar: [{ t: 1, deger: 10 }, { t: 2, deger: 11 }, { t: 3, deger: 12 }] });
 assert.deepEqual(sr[1].seriler[1].noktalar.map((n) => n.t), [1, 3], 'farklı kare hızındaki hız değeri çizgiye girmez');
 assert.deepEqual(aiSerileri([]), []);
+// Adında rakam olan ölçü (sprint_10, ara_10) kayıtta kaybolmaz.
+assert.deepEqual(seansiDogrula({ ...ham, hareket: 'sprint_10m', metrikler: [{ k: 'sprint_10', deger: 2.1, ad: '10 m süre', birim: 'sn' }, { k: '1kotu', deger: 1 }, { k: '__proto__', deger: 1 }] }).metrikler, { sprint_10: 2.1 });
 
 const on = { metrikler: { tekrar: 5, hiz_ort: 15.7, hava: 0.4 }, kareHizi: 30 };
 assert.deepEqual(kiyasla(on, 10), { tekrar: 5 });

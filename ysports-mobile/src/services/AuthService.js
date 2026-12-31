@@ -21,6 +21,7 @@
  * yayınlanamaz, eşleşme yapılamaz, ödeme alınamaz.
  */
 
+import { kayitSirasinda } from './girisRolu';
 import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
@@ -114,7 +115,7 @@ export function authErrorMessage(e) {
  * @param {string} [p.parentEmail] 18 yaş altında zorunlu
  * @returns {Promise<{uid, minor, consentToken?}>}
  */
-export async function signUp({ email, password, fullName, birthDate, role, parentEmail, ulke }) {
+export async function signUp({ email, password, fullName, birthDate, role, parentEmail, ulke, belgeOnayi }) {
   // ÖN DENETİM — hesapProfiliniAc aynı kuralları tekrar uygular, ama burada da
   // bakmak ZORUNLU: aksi halde geçersiz yaşta bir Auth kullanıcısı yaratılır,
   // sonra hata fırlatılır ve ortada SAHİPSİZ bir hesap kalır.
@@ -138,14 +139,15 @@ export async function signUp({ email, password, fullName, birthDate, role, paren
     if (!ayri.ok) throw new Error(ayri.hata);
   }
 
-  const cred = await createUserWithEmailAndPassword(auth, email.trim().toLowerCase(), password);
-  const user = cred.user;
+  return kayitSirasinda(async () => {
+    const { user } = await createUserWithEmailAndPassword(auth, email.trim().toLowerCase(), password);
 
-  try { await updateProfile(user, { displayName: fullName }); } catch (_) {}
-  try { await sendEmailVerification(user); } catch (_) {}
+    try { await updateProfile(user, { displayName: fullName }); } catch (_) {}
+    try { await sendEmailVerification(user); } catch (_) {}
 
-  return hesapProfiliniAc({
-    uid: user.uid, email: user.email, fullName, birthDate, role, parentEmail, ulke,
+    return hesapProfiliniAc({
+      uid: user.uid, email: user.email, fullName, birthDate, role, parentEmail, ulke, belgeOnayi,
+    });
   });
 }
 
@@ -160,12 +162,13 @@ export async function signUp({ email, password, fullName, birthDate, role, paren
  *
  * @returns {Promise<{uid, minor, consentToken: string|null}>}
  */
-export async function hesapProfiliniAc({ uid, email, fullName, birthDate, role, parentEmail, ulke }) {
+export async function hesapProfiliniAc({ uid, email, fullName, birthDate, role, parentEmail, ulke, belgeOnayi }) {
   const age = ageFromBirthDate(birthDate);
   if (age === null) throw new Error('Doğum tarihi geçersiz.');
   if (yasCokKucuk(age)) {
     throw new Error(`Y SPORTS ${MUTLAK_ALT_YAS} yaşından küçükler için uygun değildir.`);
   }
+  if (!role) throw new Error('Hesap türünü seç.');   // rol sonradan değişmez; tahmin edilmez
 
   // VELİ ONAYI EŞİĞİ ÜLKEYE GÖRE DEĞİŞİR.
   // Eskiden sabit `age < 18` yazıyordu. Platform tüm dünyaya açılacağı için
@@ -228,6 +231,8 @@ export async function hesapProfiliniAc({ uid, email, fullName, birthDate, role, 
     consentToken: consentToken,
     // Sözleşme gereği: küçüklerde profil varsayılan olarak kısıtlı görünür
     visibility: minor ? 'restricted' : 'public',
+    // Kayıtta işaretlenen belgeler aynı anda yazılır. 18 yaş altında yazılmaz: çocuğa, velisi onayladıktan sonra sorulur.
+    ...(belgeOnayi && !minor ? belgeOnayi : {}),
     createdAt: serverTimestamp(),
     updatedAt: serverTimestamp(),
   }, { merge: true });
@@ -246,6 +251,9 @@ export async function hesapProfiliniAc({ uid, email, fullName, birthDate, role, 
   if (cols[role]) {
     await setDoc(doc(db, cols[role], uid), {
       uid, fullName, isMinor: minor,
+      createdAt: serverTimestamp(),   // baş denetçi "iki gündür onay bekliyor"u buradan bilir
+      // Koç, kulüp paneli ve yönetici temsilcinin adını bu iki alandan okur.
+      ...(role === 'temsilci' ? { ad: fullName.trim().replace(/\s+\S+$/, ''), soyad: fullName.trim().match(/\s(\S+)$/)?.[1] || '' } : {}),
       visibility: minor ? 'restricted' : 'public',
       // Kurum hesapları YÖNETİCİ ONAYI bekler (firestore.rules → onayliKurum).
       // Sporcu kaydına bu alan yazılmaz.

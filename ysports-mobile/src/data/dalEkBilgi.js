@@ -205,7 +205,7 @@ export const DAL_EK = Object.freeze({
     ['tr_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
       'Sezonda bir kez, kulübünün yazılı izni ve yeni kulüple sözleşmeyle geçebilirsin. O sezon eski kulübün adına resmî yarışa çıkmamış olmalısın; seçmeler sayılmaz. İzin yoksa vize yaptırmadan bir sezon beklersin, bu sürede yarışamazsın. Okul ya da aile nedeniyle il değiştirdiysen il müdürlüğüne sor.', 'triatlon.org.tr', '2026-12-29'],
     ['tr_mesafe', 'Mesafem ne kadar?', /\b(mesafe\w*|kac (metre|kilometre|km)\w*|sprint\w*|olimpik mesafe\w*|standart\w*)\b(?!.*\b(draft|arkasi))/,
-      'Sıra yüzme, bisiklet, koşudur. 2026 tablosu: M1 200 m, 2 km, 600 m; M2 300 m, 4 km, 1200 m; M3 400 m, 8 km, 2400 m; Yıldız 500 m, 12 km, 3 km; Genç 750 m, 20 km, 5 km. Standart yarış 1500 m, 40 km, 10 kilometredir. Yarışmanın talimatına bak.', 'triatlon.org.tr', '2026-12-29'],
+      'Sıra yüzme, bisiklet, koşudur. 2027 tablosu: M1 200 m, 3 km, 800 m; M2 300 m, 6 km, 1600 m; M3 400 m, 8 km, 2400 m; Yıldız 500 m, 12 km, 3 km; Genç 750 m, 20 km, 5 km. Standart yarış 1500 m, 40 km, 10 kilometredir. Yarışmanın talimatına bak.', 'triatlon.org.tr', '2026-12-31'],
     ['tr_degisim', 'Değişim alanında nelere dikkat etmeliyim?', /\b(degisim\w*|kask\w*|aski\w*|(binis|inis) cizgi\w*|bisiklete (bin|ne zaman bin)\w*)\b/,
       'Kaskını tak ve bağla, sonra bisikleti askıdan al. Bisikleti geri asıp bırakana kadar kaskı açma. Alanda bisiklete binme, elinle it. Biniş çizgisini geçince bin, iniş çizgisinden önce in. Çizgi hatası zaman cezasıdır; alanda sürmek diskalifiye ettirebilir.', 'triatlon.org.tr', '2026-12-29'],
     ['tr_draft', 'Öndeki bisikletin arkasına girebilir miyim?', /\b(draft\w*|arkasin\w*|arkadan sur\w*|ruzgarin\w*|(12|on iki) metre\w*)\b/,
@@ -221,7 +221,7 @@ export const DAL_EK = Object.freeze({
     ['tr_itiraz', 'Nasıl itiraz edilir?', ITIRAZ,
       'İtiraz başhakeme, çok kısa sürede yapılır. Dünya kuralında Yıldız, Genç ve Elit sonuç asılınca 5 dakika içinde bildirir, sonraki 15 dakikada formu verir; yaş gruplarında bu 15 ve 30 dakikadır. Yarışın kendi süresi farklı olabilir. Hemen antrenörüne söyle.', 'triatlon.org.tr', '2026-12-29'],
     ['tr_takvim', '2027 yarışmaları ne zaman?', TAKVIM,
-      '29 Aralık 2026 günü 2027 takvimi yayımlanmamıştı. Doğrulanan yarış Boğaziçi Triatlonu: 14-15 Ağustos 2027, İstanbul; triatlon 18, yüzme-koşu yarışı 16 yaştan başlar. Yarış için vizeli lisans ve federasyon portalından kayıt gerekir. Federasyonun takvim sayfasına bak.', 'triatlon.org.tr', '2026-12-29'],
+      '2027 Türkiye Kupası: Serik 9-11 Nisan, Çeşme 30 Nisan-2 Mayıs, Eğirdir 9-11 Temmuz, final Mudanya 24-26 Eylül. M1, M2 ve M3 için Bölgesel Lig mayısta başlar. Performans testi martta, illerdedir. Duatlon finali Akçakoca 30 Temmuz-1 Ağustos. Tarihler değişebilir; federasyonun takvimine bak.', 'triatlon.org.tr', '2026-12-31'],
   ],
   // Tenis — YSPORTS_EGITIM/FEDERASYONLAR/20_TENIS.md
   4: [
@@ -670,7 +670,7 @@ export const DAL_EK = Object.freeze({
     ['kr_itiraz', 'Nasıl itiraz edilir?', ITIRAZ,
       'Hakemin puan kararına itiraz edilemez. Kural yanlış uygulandıysa itirazı antrenörün ya da temsilcin yapar: maç biter bitmez söyler, formu aldıktan sonra 5 dakikada doldurur. Video incelemesi olan yarışta antrenörün kart kaldırıp puana baktırabilir. Hakemle tartışma, antrenörüne söyle.', 'karate.gov.tr', '2026-12-29'],
     ['kr_takvim', '2027 yarışmaları ne zaman?', TAKVIM,
-      'Türkiye Ümit, Genç ve U21 Şampiyonası 2-4 Ocak 2027\'de İzmir\'dedir; kayıt 22 Aralık 2026\'da bitti. 29 Aralık 2026\'da federasyonun 2027 takvimi boştu. 2026\'da Yıldızlar Ligi haziranda başlayıp kasımda bitti; 2027 farklı olabilir. Federasyonun takvimine bak.', 'karate.gov.tr', '2026-12-29'],
+      '2027: Türkiye Ümit-Genç Şampiyonası 2-5 Ocak İzmir, Kulüpler Şampiyonası 4-6 Mart, Gençlik Ligi finali 11-13 Haziran. Okul sporları birincilikleri: gençler 28-29 Nisan, küçükler ve yıldızlar 8-9 Mayıs. Boğaziçi Turnuvası 23-25 Nisan İstanbul. Büyükler Türkiye Şampiyonasının günü henüz belli değil. Tarihler değişebilir; federasyonun duyurularına bak.', 'karate.gov.tr', '2026-12-31'],
   ],
   // Kano — YSPORTS_EGITIM/FEDERASYONLAR/62_KANO.md
   46: [
@@ -814,7 +814,7 @@ export const DAL_EK = Object.freeze({
     ['ha_itiraz', 'Nasıl itiraz edilir?', ITIRAZ,
       'Uluslararası kuralda her sporcunun bir itiraz kartı vardır; yalnız kendi denemesi için, sonraki deneme başlamadan kullanır. Yurt içinde nasıl uygulandığını doğrulayamadım; antrenörün teknik toplantıda sorsun. Disiplin kararına 10 gün içinde itiraz edilir.', 'halter.gov.tr', '2026-12-29'],
     ['ha_takvim', '2027 yarışmaları ne zaman?', TAKVIM,
-      'Türkiye şampiyonaları: büyük kulüpler Ocak, genç kulüpler Mart, yıldız kulüpler Mayıs, minik ve U15 ferdi Temmuz, yıldız, genç ve büyük ferdi Ağustos 2027. Tarih ve yer değişebilir; federasyonun programına bak.', 'halter.gov.tr', '2026-12-29'],
+      '2027 Türkiye şampiyonaları: büyükler kulüpler 18-24 Ocak Kilis, gençler kulüpler 22-28 Mart, yıldızlar kulüpler 3-9 Mayıs, minikler ve U15 ferdi 19-24 Temmuz, yıldız, genç ve büyük ferdi 9-15 Ağustos. Okul sporları genç erkekler 15-17, genç kızlar 18-20 Şubat Bartın. Tarih ve yer değişebilir; federasyonun programına bak.', 'halter.gov.tr', '2026-12-31'],
   ],
   // Halk Oyunları — YSPORTS_EGITIM/FEDERASYONLAR/53_HALK_OYUNLARI.md
   66: [
@@ -1043,7 +1043,7 @@ export const DAL_EK = Object.freeze({
     ['gg_itiraz', 'Nasıl itiraz edilir?', ITIRAZ,
       'Güreşe göre değişir. Karakucakta güreş sırasında yapılır. Şalvar ve abada bir hafta içinde yazılı başvurulur. Yağlı ve kuşak güreşinde net bir süre bulamadım; beklemeden başhakeme ve antrenörüne sor.', 'tggf.org.tr', '2026-12-29'],
     ['gg_takvim', '2027 güreşleri ne zaman?', TAKVIM,
-      '2027 takvimini okuyabildiğim belgelerde bulamadım. Tarih için federasyonun duyurularını izle ya da antrenörüne sor.', 'tggf.org.tr', '2026-12-29'],
+      'Yağlı güreşin 2027 takvimi henüz hazır değil. Güreş düzenleyecek belediye ve kuruluşlar 26 Mart 2027 gününe kadar başvuracak, federasyon takvimi ondan sonra toplu olarak açıklayacak. Kırkpınar ve lig tarihleri de o takvimde belli olur. Federasyonun duyurularını izle ya da antrenörüne sor.', 'tggf.org.tr', '2026-12-31'],
   ],
   // Geleneksel Atlı Sporlar — YSPORTS_EGITIM/FEDERASYONLAR/97_GELENEKSEL_ATLI.md
   75: [
@@ -1402,7 +1402,7 @@ export const DAL_EK = Object.freeze({
     ['bk_oynatmiyor', 'Kulübüm beni maçta oynatmıyor, ne yapabilirim?', /\b(oynatmiyor\w*|oynatilmiyor\w*|oynatmaz\w*|yedek\w* (kal|otur)\w*|sure (almiyor|vermiyor|alamiyor)\w*)\b/,
       'Vize yaptırdığın sezonda kulübünün resmî maçlarının en az üçünde oynatılman gerekir. Oynatılmadığını il müdürlüğünden belgelersen sonraki sezon için transfer hakkı kazanabilirsin. Önce antrenörünle ve velinle konuş.', 'Basketbol Federasyonu talimatları (Spor Hizmetleri Genel Müdürlüğü)', '2026-12-29'],
     ['bk_transfer', 'Kulübümü nasıl değiştiririm?', TRANSFER,
-      '12 yaş ve altında, o sezon resmî maça çıkmadıysan kulüp izni gerekmeden geçebilirsin. Daha büyüksen, erkeklerde 22, kadınlarda 20 yaşına kadar genelde kulübünün yazılı izni gerekir; istisnalar vardır. Sezonda kural olarak bir transfer yapılır. 18 yaş altında veli izni şarttır. Durumunu il müdürlüğüne sor.', 'Basketbol Federasyonu talimatları (Spor Hizmetleri Genel Müdürlüğü)', '2026-12-29'],
+      '12 yaş ve altında, o sezon resmî maça çıkmadıysan kulüp izni gerekmez. Daha büyüksen, erkeklerde 22, kadınlarda 20 yaşına kadar genelde kulübünün yazılı izni gerekir; istisnalar vardır. Sezonda kural olarak bir transfer yapılır, 18 yaş altında veli izni şarttır. Son gün Gençler Liginde 25 Şubat 2027, Kadınlar Bölgesel Liginde 21 Ocak 2027; değişebilir. Durumunu il müdürlüğüne sor.', 'tbf.org.tr', '2026-12-31'],
     ['bk_ust', 'Üst yaş grubunda oynayabilir miyim?', /\b(ust (yas|kategori|grup)\w*|(buyuk|abi|abla)\w* .*(oyna|takim)\w*|kac kategori\w*|(iki|2) kategori\w*)\b/,
       'Kendi kategorinde ve bir üstünde oynayabilirsin. 8-9 yaş yalnız U10\'da oynar. 12 yaşındakilerden U14 takımına en çok dört kişi çıkabilir. Kural olarak aynı gün tek kategoride oynanır; okul maçı gibi istisnalar vardır.', 'Basketbol Federasyonu talimatları (Spor Hizmetleri Genel Müdürlüğü)', '2026-12-29'],
     ['bk_top', 'Kaç numara topla oynanır?', /\b(kac numara\w*|\d numara\w*|top\w* .*(numara|boy|buyukluk|olcu)\w*|hangi top\w*)\b/,

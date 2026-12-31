@@ -12,6 +12,8 @@ const cift = (f) => [f(0), f(1)];
 // Kısa süren ani hareket: her `per` saniyede bir 0,36 sn'lik çan
 const ani = (t, per, faz = 0, en = 0.36) => { const u = ((t / per + faz) % 1) * per; return u < en ? Math.sin(Math.PI * u / en) ** 2 : 0; };
 const comel = (a) => ({ bacak: cift(() => ({ kalca: a * 90, diz: a * 110 })), govde: a * 30 });
+// Olta: el omuz yanında bekler, hızla öne açılır (0,4 sn), önde durur, geri gelir.
+const oltaKol = (u, kal) => { const a = Math.max(0, Math.min(1, (u - 1) / 0.4, kal ? 1 : (2.6 - u) / 0.4)); return { omuz: 60 + 15 * a, dirsek: 145 - 135 * a }; };
 const tut = { sure: 8, bekle: [6, 8], deger: 'sure' };
 // senaryo: poz, kamera, beklenen sayı, tolerans
 const S = {
@@ -58,14 +60,41 @@ const S = {
   tirmanis: { k: ON, poz: (t) => ({ kol: cift((s) => ({ omuz: 160, dirsek: 5 + 90 * dalga(t, 3, s / 2) })) }), n: 12 },
   sinav: { k: YAN, poz: (t) => ({ govde: 80, kalcaY: 0.35, bacak: cift(() => ({ kalca: -80 })), kol: cift(() => ({ omuz: 5 - 40 * dalga(t, 1.5), dirsek: 5 + 90 * dalga(t, 1.5) })) }), n: 8, tol: 1 },
   mekik: { k: YAN, poz: (t) => ({ govde: -88 + 60 * dalga(t, 2), kalcaY: 0.1, bacak: cift(() => ({ kalca: 135, diz: 90 })) }), n: 6, tol: 1 },
+  ziplama_ac: { k: ON, poz: (t) => { const a = dalga(t, 1); return { bacak: cift(() => ({ ac: 4 + 28 * a })), kol: cift(() => ({ ac: 10 + 150 * a })) }; }, n: 12, tol: 1 },
+  yan_hamle: { k: ON, poz: (t) => comel(0.8 * ani(t, 2.4, 0, 1.4)), n: 5 },
+  kopru: { k: YAN, poz: (t) => ({ govde: -88 - 20 * dalga(t, 2), kalcaY: 0.1 + 0.2 * dalga(t, 2), bacak: cift(() => ({ kalca: 135 - 45 * dalga(t, 2), diz: 90 })) }), n: 6, tol: 1 },
+  bacak_kaldir: { k: YAN, poz: (t) => ({ govde: -88, kalcaY: 0.1, bacak: cift(() => ({ kalca: 80 * dalga(t, 2.4), diz: 5 })) }), n: 5, tol: 1 },
+  dag_tirmanici: { k: YAN, poz: (t) => ({ govde: 75, kalcaY: 0.45, bacak: cift((s) => ({ kalca: 80 * dalga(t, 1.2, s / 2), diz: 90 * dalga(t, 1.2, s / 2) })) }), n: 20, tol: 2 },
+  omuz_pres: { k: ON, poz: (t) => ({ kol: cift(() => ({ omuz: 45 + 125 * dalga(t, 2), dirsek: 120 - 115 * dalga(t, 2) })) }), n: 6, tol: 1 },
+  kol_bukme: { k: YAN, poz: (t) => ({ kol: cift(() => ({ omuz: 5, dirsek: 5 + 125 * dalga(t, 2) })) }), n: 6, tol: 1 },
+  basamak: { k: YAN, poz: (t) => ({ y: -0.35 * ani(t, 3, 0, 1.8) }), n: 4 },
+  dips: { k: YAN, poz: (t) => ({ kalcaY: 0.5 - 0.2 * dalga(t, 2), bacak: cift(() => ({ kalca: 80 })), kol: cift(() => ({ omuz: -20 - 30 * dalga(t, 2), dirsek: 5 + 80 * dalga(t, 2) })) }), n: 6, tol: 1 },
+  topuk_kalca: { k: YAN, poz: (t) => ({ bacak: cift((s) => ({ kalca: 5, diz: 5 + 110 * dalga(t, 0.8, s / 2) })) }), n: 30, tol: 2 },
+  one_egilme: { k: YAN, poz: (t) => ({ govde: 70 * dalga(t, 3) }), n: 4, tol: 1 },
+  sirt_cekis: { k: YAN, poz: (t) => ({ govde: 60, kol: cift(() => ({ omuz: 60 - 70 * dalga(t, 2), dirsek: 5 + 90 * dalga(t, 2) })) }), n: 6, tol: 1 },
 };
 // Aynı ölçümü paylaşan hareketler aynı kuklayla denenir
-Object.assign(S, { dirsek_kombo: S.yumruk, kata: S.yumruk, kilic: S.raket, servis: S.smac, ust_atis: S.smac, olta: S.smac, disk_atis: S.raket, pas_el: { ...S.parmak_pas, poz: (t) => ({ kol: cift(() => ({ omuz: 60, dirsek: 90 - 75 * dalga(t, 1) })) }) }, sopa: S.golf, yuruyus: { ...S.kosu, tempo: [165, 178] }, binis: S.oturus, sarkma: S.oturus });
+Object.assign(S, { burpee: S.sprawl, dirsek_kombo: S.yumruk, kata: S.yumruk, kilic: S.raket, servis: S.smac, ust_atis: S.smac, olta: { k: YAN, poz: (t) => ({ kol: [{}, oltaKol(t % 3)] }), n: 4 }, disk_atis: S.raket, pas_el: { ...S.parmak_pas, poz: (t) => ({ kol: cift(() => ({ omuz: 60, dirsek: 90 - 75 * dalga(t, 1) })) }) }, sopa: S.golf, yuruyus: { ...S.kosu, tempo: [165, 178] }, binis: S.oturus, sarkma: S.oturus });
 const duran = { poz: (t) => (t < 2 || t > 9 ? { kol: cift(() => ({ omuz: 60 + 50 * Math.sin(8 * t) })), x: 0.1 * Math.sin(5 * t) } : { kol: cift(() => ({ omuz: 85, dirsek: 5 })) }), k: YAN, n: 7, tol: 1 };
-for (const k of ['denge', 'plank', 'amut', 'poz', 'nisan_yay', 'nisan_ates', 'dalis_durus', 'curling_kay']) S[k] ??= duran;
+// Yay: 2-7. sn iki el omuz hizasında; sonra yay iner, çeken el sadakta KIPIRDAMADAN bekler — o bekleyiş nişan sayılmaz.
+S.nisan_yay = { k: ON, poz: (t) => (t > 2 && t < 7 ? { kol: [{ omuz: 88, dirsek: 5 }, { omuz: 88, dirsek: 130 }] } : { kol: [{ omuz: 10 }, t < 2 ? { omuz: 20 } : { omuz: 150, dirsek: 130 }] }), n: 5, tol: 0.5 };
+for (const k of ['denge', 'plank', 'amut', 'poz', 'nisan_ates', 'dalis_durus', 'curling_kay', 'duvar_oturus', 'yan_plank']) S[k] ??= duran;
 
 const al = (r, k) => r.metrikler.find((m) => m.k === k)?.deger;
 const hata = [];
+const olc = (key, poz, kamera, ek = {}) => { const r = analizEt(kukla(poz, { kamera, ...ek }), HAREKETLER[key]); return r.gecerli ? r.sayac : 0; };
+const bekle = (ad, n, az, cok = az) => { if (n < az || n > cok) hata.push(`${ad}: ${n}, beklenen ${az}-${cok}`); };
+// Raket: boştaki kol dengede oynar, sayılmaz.
+bekle('raket, öteki kol da oynuyor', olc('raket', (t) => ({ kol: [{ omuz: 10 + 60 * ani(t, 1.5, 0.5, 0.8), dirsek: 60 - 40 * ani(t, 1.5, 0.5, 0.8) }, S.raket.poz(t).kol[1]] }), CP), 8);
+// Barfiks: tepede bilek omuz ALTINDA da kalsa sayılır; bardan inip kol bükmek sayılmaz.
+bekle('barfiks, tepede bilek omuz altında', olc('barfiks', (t) => ({ kalcaY: 1.2, kol: cift(() => ({ omuz: 175 - 135 * dalga(t, 2), dirsek: 5 + 105 * dalga(t, 2) })) }), ON), 5, 6);
+bekle('barfiks değil, pazı bükme', olc('barfiks', (t) => ({ kol: cift(() => ({ omuz: 5, dirsek: 5 + 130 * dalga(t, 2) })) }), ON), 0);
+// Olta: son atışta kol önde kalır, geri gelmez.
+bekle('olta, son atışta kol önde kalıyor', olc('olta', (t) => ({ kol: [{}, oltaKol(t % 3, t > 9)] }), YAN), 4);
+// Baş üstü atış: aradaki yavaş hazırlık hareketi atış sayılmaz.
+bekle('baş üstü atış, yavaş hazırlıklar', olc('ust_atis', (t) => { const u = t % 6, a = u < 2 ? ani(u, 6, 0, 0.8) : Math.max(0, 1 - Math.abs(u - 4) / 1.2); return { kol: [{}, { omuz: 10 + 160 * a, dirsek: 60 - 50 * a }] }; }, YAN, { sure: 18 }), 3);
+// Az kareyle fazla sayan hızlı hareketler sayı vermez, videoya yönlendirir.
+for (const k of ['raket', 'olta', 'sopa', 'golf']) { const r = analizEt(kukla(S[k].poz, { kamera: S[k].k, fps: 14 }), HAREKETLER[k]); if (r.gecerli || !/Videodan ölç/.test(r.neden)) hata.push(`${k} 14 kare/sn: ${r.sayac} ${r.neden}`); }
 for (const [key, h] of Object.entries(HAREKETLER)) {
   if (h.futbol) continue;   // futbolOlcum.test.mjs denetler
   const s = S[key];
@@ -97,15 +126,30 @@ const kullanilan = new Set(KONDISYON);
 for (const ad of adlar) {
   const d = dalHareketleri(ad);
   assert.ok(d.ozel.length >= 1, ad);
-  d.ozel.concat(d.kondisyon).forEach((h) => { assert.ok(h.tur && h.ad && h.cekim, `${ad}: ${h.key}`); kullanilan.add(h.key); });
+  assert.ok(d.hiz.length || d.hizNot || d.ozel.some((h) => h.futbol === 'sprint'), `${ad}: hız testi de, neden olmadığı da yazmıyor`);
+  d.ozel.concat(d.kondisyon, d.hiz).forEach((h) => { assert.ok(h.tur && h.ad && h.cekim, `${ad}: ${h.key}`); kullanilan.add(h.key); });
 }
-assert.deepStrictEqual(Object.keys(HAREKETLER).filter((k) => !kullanilan.has(k)), [], 'hiçbir dalda kullanılmayan hareket');
+assert.deepStrictEqual(Object.keys(HAREKETLER).filter((k) => !kullanilan.has(k)), Object.keys(HAREKETLER).filter((k) => HAREKETLER[k].kapali), 'hiçbir dalda kullanılmayan ya da kapalıyken gösterilen hareket');
 for (const ad of ['Satranç', 'Briç', 'E-Spor']) assert.match(dalHareketleri(ad).not, /oyun gücünü ölçmez/);
 
 // Kötü çekimde sayı UYDURULMAZ
 const sq = HAREKETLER.squat;
 assert.equal(analizEt([], sq).gecerli, false);
 assert.equal(analizEt(kukla(S.squat.poz, { sure: 1 }), sq).gecerli, false);
+// Bacak havada açılıp toplanırsa (ayak yere inmeden) tek tekmedir; iki tekme arasında ayak yere iner.
+const havada = analizEt(kukla((t) => { const x = t % 4, a = x < 2 ? Math.min(1, x / 0.3, (2 - x) / 0.3) : 0, u = a * (0.5 + 0.5 * Math.sin(x * 9)); return { bacak: [{}, { kalca: 90 * a, diz: 80 * a * (1 - u) }] }; }, { kamera: S.tekme.k, sure: 16 }), HAREKETLER.tekme);
+assert(havada.sayac >= 3 && havada.sayac <= 4, `havada bekleyen tekme: ${havada.sayac} ${havada.neden}`);
+// Tek kolla ve kollar sırayla yapılan tekrar da sayılır; iki kol birlikteyse iki kez sayılmaz (yukarıdaki omuz_pres).
+const itis = (t, bas, T) => { const u = t < bas ? 0 : dalga(t - bas, T); return { omuz: 45 + 125 * u, dirsek: 120 - 115 * u }; };
+const tekPres = analizEt(kukla((t) => ({ kol: [itis(t, 99, 2), itis(t, 0, 2)] }), { kamera: ON }), HAREKETLER.omuz_pres);
+assert(Math.abs(tekPres.sayac - 6) <= 1, 'tek kol pres: ' + tekPres.sayac);
+// Yandan çekimde arkadaki bacak seçilmezse sayı tam gibi gösterilmez.
+const tekBacak = analizEt(kukla((t) => ({ bacak: [{ kalca: 5, diz: 5 + 110 * dalga(t, 0.8) }, { kalca: 5, diz: 5 }] }), { kamera: S.topuk_kalca.k }), HAREKETLER.topuk_kalca);
+assert(tekBacak.uyari.some((u) => /Bir taraf/.test(u)), 'görünmeyen bacak söylenir');
+// Yerinde hamle: ayaklar açık kalır, yalnız dizler bükülür. Aynı çöküş ayaklar yan yanayken (squat) hamle değildir.
+const yerinde = analizEt(kukla((t) => { const a = dalga(t, 3); return { bacak: [{ kalca: -35 + 10 * a, diz: 15 + 70 * a }, { kalca: 35 + 25 * a, diz: 10 + 75 * a }] }; }, { kamera: S.hamle.k, sure: 15 }), HAREKETLER.hamle);
+assert(yerinde.gecerli && Math.abs(yerinde.sayac - 5) <= 1, `yerinde hamle: ${yerinde.sayac} ${yerinde.neden}`);
+assert.equal(analizEt(kukla(S.squat.poz, { kamera: S.squat.k }), HAREKETLER.hamle).gecerli, false, 'squat hamle sayılmaz');
 assert.equal(analizEt(kukla(S.squat.poz).map((f) => ({ ...f, n: f.n.map(([x, y]) => [x, y, 0.1]) })), sq).gecerli, false);
 assert.equal(analizEt(kukla(S.squat.poz, { fps: 5 }), sq).gecerli, false);
 assert.equal(analizEt(kukla(S.squat.poz, { kayip: 0.1 }), sq).gecerli, true, 'ara sıra kaybolan nokta ölçümü bozmaz');

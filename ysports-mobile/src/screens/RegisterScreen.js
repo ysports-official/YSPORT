@@ -10,12 +10,16 @@ import { MaterialCommunityIcons as I } from '@expo/vector-icons';
 import { renk } from '../theme';
 import Ikon from '../theme/Ikon';
 import { SOSYAL_AG_YASI as EN_AZ_YAS } from '../services/hukukKapisi';
+import { ROL_ADI, acilacakRol } from '../services/girisRolu';
+import { onayAlanlari } from '../services/ConsentService';
 import { signUp, ageFromBirthDate, authErrorMessage } from '../services/AuthService';
 import { fotografSec, fotografYukle } from '../services/FotografService';
 import { ILLER } from '../services/kartKurallari';
 import { kulupAdiniEsle } from '../services/kulupAdi';
 import { SPORTS_CATALOG } from '../data/sportsCatalog';
 import { BELGELER, SOZLESMELER } from '../data/legalTexts';
+import { guncelleniyor } from '../services/metinDurumu';
+import MetinNotu from '../components/MetinNotu';
 import MarkdownMetin from '../components/MarkdownMetin';
 
 // Sade kayıt (TASARIM_sade_kayit_kart_odeme.md §2): 3 adım.
@@ -25,7 +29,12 @@ import MarkdownMetin from '../components/MarkdownMetin';
 const BRANSLAR = SPORTS_CATALOG.map((s) => s.name);
 const STEPS = ['1 · Ben', '2 · Spor', '3 · Kart'];
 
-export default function RegisterScreen({ navigation }) {
+export default function RegisterScreen({ navigation, route }) {
+  // Hangi kapıdan gelindiyse hesap o rolle açılır; rol sonradan değiştirilemez.
+  const rol = acilacakRol(null, route?.params?.role) || 'sporcu';
+  const sporcu = rol === 'sporcu';   // branş, kulüp, cinsiyet ve fotoğraf yalnız sporcuya sorulur
+  const sozlesme = SOZLESMELER[rol];
+  const adimlar = sporcu ? STEPS : ['1 · Ben', '2 · Onay'];
   const [step, setStep] = useState(1);
   const [saving, setSaving] = useState(false);
 
@@ -49,7 +58,8 @@ export default function RegisterScreen({ navigation }) {
   const [foto, setFoto] = useState(null);
   const [belge, setBelge] = useState(null);   // uygulama içinde okunan metin
   const [kvkkOnay, setKvkkOnay] = useState(false);
-  const [kosullarOnay, setKosullarOnay] = useState(false);
+  const kosulKapali = !sozlesme || guncelleniyor(sozlesme);   // oranı güncellenen sözleşme kabul ettirilmez
+  const [kosullarOnay, setKosullarOnay] = useState(kosulKapali);
 
   const birthDate = (dogumYili.length === 4 && dogumAy && dogumGun)
     ? `${dogumYili}-${String(dogumAy).padStart(2, '0')}-${String(dogumGun).padStart(2, '0')}`
@@ -76,11 +86,14 @@ export default function RegisterScreen({ navigation }) {
     }
     setSaving(true);
     try {
-      const { uid, minor, consentToken } = await signUp({
+      const { uid, minor } = await signUp({
         email, password: sifre, fullName: `${ad} ${soyad}`,
-        birthDate, role: 'sporcu',
+        birthDate, role: rol, belgeOnayi: onayAlanlari(rol),   // iki kutu da yukarıda denetlendi
         parentEmail: kucuk ? veliEposta : undefined,
       });
+
+      // Kurum, sponsor ve izleyicinin kaydı signUp içinde tamamlanır; sporcu kartı açılmaz.
+      if (!sporcu) return;
 
       const db = getFirestore(getApp());
       await setDoc(doc(db, 'sporcular', uid), {
@@ -104,17 +117,7 @@ export default function RegisterScreen({ navigation }) {
         catch (_) { Alert.alert('Fotoğraf sonra eklenecek', `Hesabın açıldı. ${minor ? 'Velin onay verince fotoğrafını' : 'Fotoğrafını'} "Sporcu Kartım" ekranından ekleyebilirsin.`); }
       }
 
-      if (minor) {
-        // Hesap KISITLI açılır: veli onaylayana kadar kart sponsora görünmez.
-        navigation.replace('ConsentPending', {
-          uid,
-          profile: { fullName: `${ad} ${soyad}`, isMinor: true, consentStatus: 'pending', parentEmail: veliEposta },
-          consentToken,
-        });
-        return;
-      }
-
-      navigation.replace('Main', { role: 'sporcu', uid });
+      // Sonraki sayfayı App.js açar: çocukta veli onayı beklenir, yetişkinde ana sayfa gelir.
     } catch (e) {
       setSaving(false);
       Alert.alert('Kayıt yapılamadı', authErrorMessage(e));
@@ -128,17 +131,17 @@ export default function RegisterScreen({ navigation }) {
         <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
 
           <View style={styles.topRow}>
-            <TouchableOpacity style={styles.backBtn} onPress={() => step > 1 ? setStep(step - 1) : navigation.goBack()} accessibilityLabel="Geri">
+            <TouchableOpacity style={styles.backBtn} onPress={() => step > 1 ? setStep(sporcu ? step - 1 : 1) : navigation.goBack()} accessibilityLabel="Geri">
               <Ikon ad="geriDon" boyut={28} renkli={renk.metin} />
             </TouchableOpacity>
-            <Text style={styles.title}>Sporcu Kaydı</Text>
-            <View style={styles.stepBadge}><Text style={styles.stepBadgeText}>{step}/3</Text></View>
+            <Text style={styles.title}>{ROL_ADI[rol]} Kaydı</Text>
+            <View style={styles.stepBadge}><Text style={styles.stepBadgeText}>{Math.min(step, adimlar.length)}/{adimlar.length}</Text></View>
           </View>
 
           <View style={styles.tabs}>
-            {STEPS.map((s, i) => (
-              <View key={s} style={[styles.tab, i + 1 === step && styles.tabOn, i + 1 < step && styles.tabDone]}>
-                <Text style={[styles.tabText, i + 1 === step && styles.tabTextOn]}>{s}</Text>
+            {adimlar.map((s, i) => (
+              <View key={s} style={[styles.tab, i + 1 === Math.min(step, adimlar.length) && styles.tabOn, i + 1 < Math.min(step, adimlar.length) && styles.tabDone]}>
+                <Text style={[styles.tabText, i + 1 === Math.min(step, adimlar.length) && styles.tabTextOn]}>{s}</Text>
               </View>
             ))}
           </View>
@@ -163,8 +166,8 @@ export default function RegisterScreen({ navigation }) {
                 <View style={styles.minorBox}>
                   <Text style={styles.minorTitle}><I name="account-child" size={14} color={renk.metinIkinci} />  {yas} yaşındasın — veli onayı gerekiyor</Text>
                   <Text style={styles.minorText}>
-                    Hesabın hemen açılır; velin onaylayana kadar kartın sponsorlara görünmez.
-                    Sponsor parası velinin hesabına yatar.
+                    {sporcu ? 'Hesabın hemen açılır; velin onaylayana kadar kartın sponsorlara görünmez. Sponsor parası velinin hesabına yatar.'
+                      : 'Hesabın hemen açılır; velin onaylayana kadar kısıtlı kalır.'}
                   </Text>
                   <Field label="Veli e-postası *">
                     <TextInput style={styles.inp} placeholder="veli@eposta.com" placeholderTextColor={renk.metinSolgun}
@@ -173,7 +176,7 @@ export default function RegisterScreen({ navigation }) {
                   </Field>
                 </View>
               )}
-              <Field label="Cinsiyet"><ChipSelect options={['Erkek', 'Kadın']} value={cinsiyet} onChange={setCinsiyet} /></Field>
+              {sporcu && <Field label="Cinsiyet"><ChipSelect options={['Erkek', 'Kadın']} value={cinsiyet} onChange={setCinsiyet} /></Field>}
               <Field label="E-posta *">
                 <TextInput style={styles.inp} placeholder="ornek@eposta.com" placeholderTextColor={renk.metinSolgun}
                   keyboardType="email-address" autoCapitalize="none" autoCorrect={false}
@@ -188,7 +191,7 @@ export default function RegisterScreen({ navigation }) {
                   </TouchableOpacity>
                 </View>
               </Field>
-              <TouchableOpacity style={[styles.btn, { opacity: canNext1 ? 1 : 0.4 }]} disabled={!canNext1} onPress={() => setStep(2)}>
+              <TouchableOpacity style={[styles.btn, { opacity: canNext1 ? 1 : 0.4 }]} disabled={!canNext1} onPress={() => setStep(sporcu ? 2 : 3)}>
                 <Text style={styles.btnText}>Devam Et →</Text>
               </TouchableOpacity>
             </View>
@@ -215,6 +218,7 @@ export default function RegisterScreen({ navigation }) {
 
           {step === 3 && (
             <View style={styles.section}>
+              {sporcu ? <>
               <Text style={styles.stepTitle}>Kart fotoğrafın</Text>
               <TouchableOpacity onPress={fotoSec} style={styles.fotoKutu} activeOpacity={0.85}>
                 {foto?.uri
@@ -222,14 +226,17 @@ export default function RegisterScreen({ navigation }) {
                   : <Text style={styles.label}>+ Fotoğraf seç (sonra da ekleyebilirsin)</Text>}
               </TouchableOpacity>
               <Text style={styles.minorText}>Sosyal medya hesaplarını ve tanıtım videonu kayıttan sonra "Sporcu Kartım" ekranından eklersin.</Text>
+              </> : ['kulup', 'federasyon', 'temsilci'].includes(rol) && (
+                <Text style={styles.minorText}>Kayıttan sonra panelinden {rol === 'kulup' ? 'kulüp adını' : rol === 'federasyon' ? 'spor dalını' : 'görev ilini'} gir. Yönetici kimliğini doğrulayıp onaylayınca sporcuları görürsün.</Text>
+              )}
               <TouchableOpacity style={styles.checkRow} accessibilityRole="checkbox" accessibilityState={{ checked: kvkkOnay }} onPress={() => setKvkkOnay(!kvkkOnay)}>
                 <View style={[styles.checkbox, kvkkOnay && styles.checkboxOn]}>{kvkkOnay && <I name="check" size={13} color={renk.metin} />}</View>
                 <Text style={styles.checkLabel}><Text style={styles.belgeLink} onPress={() => setBelge(BELGELER.aydinlatma)}>KVKK Aydınlatma Metni</Text>'ni okudum, kabul ediyorum.</Text>
               </TouchableOpacity>
-              <TouchableOpacity style={styles.checkRow} accessibilityRole="checkbox" accessibilityState={{ checked: kosullarOnay }} onPress={() => setKosullarOnay(!kosullarOnay)}>
+              {!kosulKapali && <TouchableOpacity style={styles.checkRow} accessibilityRole="checkbox" accessibilityState={{ checked: kosullarOnay }} onPress={() => setKosullarOnay(!kosullarOnay)}>
                 <View style={[styles.checkbox, kosullarOnay && styles.checkboxOn]}>{kosullarOnay && <I name="check" size={13} color={renk.metin} />}</View>
-                <Text style={styles.checkLabel}><Text style={styles.belgeLink} onPress={() => setBelge(SOZLESMELER.sporcu)}>Sporcu Sözleşmesi</Text>'ni kabul ediyorum.</Text>
-              </TouchableOpacity>
+                <Text style={styles.checkLabel}><Text style={styles.belgeLink} onPress={() => setBelge(sozlesme)}>{sozlesme?.baslik}</Text>'ni kabul ediyorum.</Text>
+              </TouchableOpacity>}
               {saving ? (
                 <View style={styles.centerBox}><ActivityIndicator color={renk.uyari} size="large" /><Text style={styles.loadMsg}>Kaydediliyor...</Text></View>
               ) : (
@@ -248,7 +255,7 @@ export default function RegisterScreen({ navigation }) {
             <Text style={styles.title}>{belge?.baslik}</Text>
             <TouchableOpacity style={styles.backBtn} onPress={() => setBelge(null)}><Text style={styles.backArrow}>×</Text></TouchableOpacity>
           </View>
-          <ScrollView contentContainerStyle={styles.scroll}>{belge && <MarkdownMetin metin={belge.metin} />}</ScrollView>
+          <ScrollView contentContainerStyle={styles.scroll}><MetinNotu belge={belge} />{belge && <MarkdownMetin metin={belge.metin} />}</ScrollView>
         </SafeAreaView>
       </Modal>
     </SafeAreaView>

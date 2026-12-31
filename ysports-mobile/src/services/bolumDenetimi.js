@@ -8,6 +8,7 @@ import { SPORTS_CATALOG, seansYuku, testAlanlari } from '../data/sportsCatalog.j
 import { gelisimSkoru, AILE_PROFILI } from './bransDegerlendirme.js';
 import { sakincaliSponsor } from './hukukKapisi.js';
 import { sade } from './cevapAjani.js';
+import { ILLER } from './kartKurallari.js';
 
 const GUN = 864e5;
 const DALLAR = new Set(SPORTS_CATALOG.map((s) => s.name));
@@ -33,7 +34,7 @@ export const KURALLAR = Object.freeze({
   YATIRIM_GECIKTI: ['sponsorluk', 'uyari', 'Kabul edilen teklifin parası iki haftadır onaylanmadı', 'Bankaya bak. Para geldiyse yönetici panelinden onayla.'],
   KURUM_BEKLIYOR: ['', 'uyari', 'İki günden uzun süredir onay bekleyen hesap var', 'Kim olduğunu doğrula, sonra yönetici panelinden onayla ya da reddet.'],
   KURUM_AYNI: ['', 'hata', 'Aynı adla iki onaylı hesap var', 'İkisi de aynı sporcuları görür. Hangisi gerçek, doğrula; diğerinin hesabını sildir.'],
-  KURUM_EKSIK: ['', 'uyari', 'Onaylı hesabın ili ya da dalı yazılı değil', 'Bu eksikken sporcuları göremez. Arayıp doldurmasını iste.'],
+  KURUM_EKSIK: ['', 'uyari', 'Onaylı hesabın adı, ili ya da dalı eksik veya listede yok', 'Böyleyken sporcularını ya da il temsilcisini göremez. Arayıp düzeltmesini iste.'],
 });
 
 /** Bilinen girdiye bilinen sonuç: hesaplar bozulursa burada yakalanır. */
@@ -52,20 +53,23 @@ export function hesapSina(h = { seansYuku, gelisimSkoru }) {
  * sporcular: yalnız herkese açık kartlar · ozetler: hukukOzet · videolar/gonderiler: [{ id, uid, visibility, reviewStatus, url, atMs }]
  * kulupler/federasyonlar/temsilciler: [{ id, ad, yer, onayli, atMs }] (yer: kulüpte il, federasyonda dal, temsilcide il)
  */
-export function bolumDenetle({ sporcular = [], ozetler = [], videolar = [], gonderiler = [], sikayetler = [], teklifler = [], kulupler = [], federasyonlar = [], temsilciler = [], simdi = Date.now(), hesaplar }) {
+export function bolumDenetle({ simdi = Date.now(), hesaplar, ...v }) {
+  const [sporcular, ozetler, videolar, gonderiler, sikayetler, teklifler, kulupler, federasyonlar, temsilciler] = ['sporcular', 'ozetler', 'videolar', 'gonderiler', 'sikayetler', 'teklifler', 'kulupler', 'federasyonlar', 'temsilciler']
+    .map((ad) => [...new Map((v[ad] || []).map((x) => [x.id ? `${x.uid || ''}|${x.id}` : x, x])).values()]);   // aynı belge iki kez gelirse bir kez sayılır
   const b = [];
   const ekle = (kod, nerede, bolum = KURALLAR[kod][0]) => { const [, seviye, baslik, yap] = KURALLAR[kod]; b.push({ kod, bolum, seviye, baslik, yap, nerede }); };
-  const gun = (t) => Math.floor((simdi - (t || simdi)) / GUN), kisa = (id) => `Hesap ${String(id).slice(0, 6)}`;
+  // Tarihi olmayan kayıt "yeni" sayılmaz; yoksa sonsuza kadar bekler.
+  const gun = (t) => (t > 0 ? Math.floor((simdi - t) / GUN) : Infinity), sure = (t) => (t > 0 ? `${gun(t)} gün` : 'tarihi yok'), kisa = (id) => `Hesap ${String(id).slice(0, 6)}`;
   const ozet = new Map(ozetler.map((o) => [o.id, o])), acik = new Map(sporcular.map((s) => [s.id, s])), adlar = new Map();
-  const cocuk = (id) => (ozet.has(id) ? ozet.get(id).cocuk !== false : acik.get(id)?.isMinor === true);
+  const cocuk = (id) => (ozet.has(id) ? ozet.get(id).cocuk !== false : (acik.has(id) && acik.get(id).isMinor !== false));   // yaşı bilinmeyen de çocuk sayılır
 
   for (const s of sporcular) {
     const ad = s.fullName || kisa(s.id);
     if (cocuk(s.id)) { ekle('YAS_CELISKI', kisa(s.id)); continue; }
     if (s.sporDali && !DALLAR.has(s.sporDali)) ekle('DAL_TANINMIYOR', `${ad} · ${s.sporDali}`);
     if (s.fullName && s.sehir) { const k = sade(`${s.fullName} ${s.sehir} ${s.dogumYili || ''}`); if (adlar.has(k)) ekle('AYNI_SPORCU', `${ad} · ${s.sehir}`); adlar.set(k, 1); }
-    if (typeof s.sgdScore === 'number') {
-      if (!(s.sgdScore >= 0 && s.sgdScore <= 100)) ekle('PUAN_ARALIK', `${ad} · ${s.sgdScore}`);
+    if (s.sgdScore != null) {
+      if (!(typeof s.sgdScore === 'number' && s.sgdScore >= 0 && s.sgdScore <= 100)) ekle('PUAN_ARALIK', `${ad} · ${s.sgdScore}`);
       else if (!s.sgdTestSayisi) ekle('PUAN_OLCUMSUZ', ad);
     }
   }
@@ -76,23 +80,24 @@ export function bolumDenetle({ sporcular = [], ozetler = [], videolar = [], gond
     else if (v.visibility === 'public' && v.reviewStatus === 'rejected') ekle('VIDEO_RED_ACIK', kisa(v.uid));
     if (!/^https:\/\/firebasestorage\.googleapis\.com\/v0\/b\/ysports-31e37\./.test(v.url || '')) ekle('VIDEO_ADRES', kisa(v.uid));
   }
-  for (const v of [...videolar, ...gonderiler]) if (v.reviewStatus === 'pending' && gun(v.atMs) > 2) ekle('VIDEO_BEKLIYOR', `${kisa(v.uid)} · ${gun(v.atMs)} gün`);
-  for (const s of sikayetler) if (s.durum === 'pending') ekle('SIKAYET_BEKLIYOR', `${s.hedefTur === 'video' ? 'Video' : 'Sporcu'} · ${gun(s.atMs)} gün`);
+  for (const v of [...videolar, ...gonderiler]) if (v.reviewStatus === 'pending' && gun(v.atMs) > 2) ekle('VIDEO_BEKLIYOR', `${kisa(v.uid)} · ${sure(v.atMs)}`);
+  for (const s of sikayetler) if (!s.durum || s.durum === 'pending') ekle('SIKAYET_BEKLIYOR', `${s.hedefTur === 'video' ? 'Video' : 'Sporcu'} · ${sure(s.atMs)}`);
 
   for (const t of teklifler) {
     if (t.durum === 'red') continue;
     if (t.athleteId && cocuk(t.athleteId)) ekle('TEKLIF_COCUK', `${t.sponsorAdi} · ${t.kulup || ''}`);
     if (sakincaliSponsor(t.sponsorAdi)) ekle('TEKLIF_SAKINCALI', t.sponsorAdi);
-    if (t.athleteId && !t.durum && gun(t.atMs) > 7) ekle('TEKLIF_YANITSIZ', `${t.sponsorAdi} · ${gun(t.atMs)} gün`);
-    if (t.durum === 'kabul' && !t.yatirimGeldi && gun(t.yanitMs) > 14) ekle('YATIRIM_GECIKTI', `${t.sponsorAdi} · ${gun(t.yanitMs)} gün`);
+    if (t.athleteId && !t.durum && gun(t.atMs) > 7) ekle('TEKLIF_YANITSIZ', `${t.sponsorAdi} · ${sure(t.atMs)}`);
+    if (t.durum === 'kabul' && !t.yatirimGeldi && gun(t.yanitMs || t.atMs) > 14) ekle('YATIRIM_GECIKTI', `${t.sponsorAdi} · ${sure(t.yanitMs || t.atMs)}`);
   }
 
   for (const [bolum, tur, l] of [['kulup', 'Kulüp', kulupler], ['federasyon', 'Federasyon', federasyonlar], ['federasyon', 'İl temsilcisi', temsilciler]]) {
     const gorulen = new Set();
     for (const k of l) {
       const ad = `${tur}: ${k.ad || kisa(k.id)}`;
-      if (k.onayli !== true) { if (gun(k.atMs) > 2) ekle('KURUM_BEKLIYOR', `${ad} · ${gun(k.atMs)} gün`, bolum); continue; }
-      if (!k.yer || (tur === 'Federasyon' && !DALLAR.has(k.yer))) ekle('KURUM_EKSIK', ad, bolum);
+      if (k.onayli !== true) { if (gun(k.atMs) > 2) ekle('KURUM_BEKLIYOR', `${ad} · ${sure(k.atMs)}`, bolum); continue; }
+      // İl ve dal harfi harfine eşleşir: listede olmayan yazım hiçbir sporcuyu getirmez.
+      if (!k.ad || !(tur === 'Federasyon' ? DALLAR.has(k.yer) : ILLER.includes(k.yer))) ekle('KURUM_EKSIK', ad, bolum);
       // Kulüp adıyla, federasyon dalıyla, temsilci iliyle sporcu görür: aynısı iki kez olmamalı.
       const anahtar = sade(tur === 'Kulüp' ? k.ad : k.yer);
       if (anahtar) { if (gorulen.has(anahtar)) ekle('KURUM_AYNI', `${ad} · ${k.yer || ''}`, bolum); gorulen.add(anahtar); }
@@ -111,12 +116,12 @@ const ONCE = ['VIDEO_COCUK_ACIK', 'YAS_CELISKI', 'SIKAYET_BEKLIYOR', 'TEKLIF_COC
 /** bolumler: [{ ad, ikon, ekran, bulgular: null | [...], okunamadi }] → tek liste, en acil önce. */
 export function basDenetle(bolumler, sinavlar = []) {
   const l = bolumler.map((x) => ({ ...x, hata: (x.bulgular || []).filter((b) => b.seviye === 'hata').length, uyari: (x.bulgular || []).filter((b) => b.seviye === 'uyari').length }));
-  const bozuk = sinavlar.filter((s) => s.yanlis.length);
-  const eksik = l.filter((x) => x.okunamadi), bekleyen = l.filter((x) => !x.okunamadi && !x.bulgular);
+  const bozuk = sinavlar.filter((s) => s.yanlis.length || s.soru === 0);   // sorusu olmayan sınav geçilmiş sayılmaz
+  const eksik = l.filter((x) => x.okunamadi), bekleyen = l.length ? l.filter((x) => !x.okunamadi && !x.bulgular) : [1];
   const hata = l.reduce((n, x) => n + x.hata, 0) + bozuk.length, uyari = l.reduce((n, x) => n + x.uyari, 0);
-  // Aynı sorun tek satırda toplanır; çocuk güvenliği her zaman en üstte.
+  // Aynı bölümün aynı sorunu tek satırda toplanır; çocuk güvenliği her zaman en üstte.
   const g = new Map();
-  for (const x of l) for (const b of x.bulgular || []) if (b.seviye === 'hata') g.set(b.kod, { ...b, bolumAdi: x.ad, ekran: x.ekran, yerler: [...(g.get(b.kod)?.yerler || []), b.nerede] });
+  for (const x of l) for (const b of x.bulgular || []) if (b.seviye === 'hata') { const k = `${x.ad}|${b.kod}`; g.set(k, { ...b, bolumAdi: x.ad, ekran: x.ekran, yerler: [...(g.get(k)?.yerler || []), b.nerede] }); }
   const isler = [...g.values()].sort((x, y) => ONCE.includes(y.kod) - ONCE.includes(x.kod));
   // Okunamayan ya da bozuk denetçi varken "sorun yok" DENMEZ.
   const durum = bozuk.length ? 'Bir denetçi sınavı geçemedi, sonuçlara güvenme' : hata ? `${hata} sorun var` : eksik.length ? `${eksik.length} bölüm okunamadı` : bekleyen.length ? 'Kontrol ediliyor…' : uyari ? `${uyari} uyarı var` : 'Sorun bulunmadı';

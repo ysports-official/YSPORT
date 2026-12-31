@@ -142,6 +142,15 @@ function ritim(araliklar) {
 function tarafMetrik(L, R) {
   return [M('sol', 'Sol', L), M('sag', 'Sağ', R)];
 }
+/** Setin ilk üçte biri ile son üçte biri arasındaki değişim (%): eksi = yavaşladı. Az tekrarda söylenmez. */
+function sonBolum(dizi, ad = 'Son bölümde hız') {
+  const d = (dizi || []).filter((v) => Number.isFinite(v) && v > 0), n = Math.floor(d.length / 3);
+  if (n < 3) return [];
+  const a = d.slice(0, n), b = d.slice(-n), f = 100 * (ort(b) - ort(a)) / ort(a);
+  // Tekrarlar arası doğal oynamadan küçük fark yorulma değildir.
+  const oynama = 100 * Math.sqrt((sapma(a) ** 2 + sapma(b) ** 2) / n) / ort(a);
+  return Math.abs(f) > 2 * oynama ? [M('son_bolum', ad, f, '%')] : [M('son_bolum', ad, 0, '%')];
+}
 const TARAF_AD = { diz: 'Diz', kalca: 'Kalça', dirsek: 'Dirsek', omuz: 'Kol–gövde', govde: 'Gövde eğimi', ayakAcik: 'Ayak açıklığı', bacakAcisi: 'Bacak açıklığı' };
 
 /** Olay anlarında açı örneği: ortalama + tekrarlar arası oynama. */
@@ -158,7 +167,13 @@ const TURLER = {
     const cift = !!GEREKEN[p.sinyal][1];
     const d = cift ? [0, 1].map((t) => sinyal(K, S, p.sinyal, t)) : [sinyal(K, S, p.sinyal)];
     let L = [], R = [], tum, ana;
-    if (cift && p.taraf === 'ayri') {
+    if (p.ikiYon) {
+      // Yandan çekimde model iki bacağı karıştırır: ayakların yükseklik farkının iki ucu da birer adımdır. Uç, gerçekten o ayağın havada olduğu yer olmalı.
+      [ana] = d;
+      L = olaylar(ana, { ...p, yon: 'asagi' }).filter((o) => o.v < -p.genlik / 2);
+      R = olaylar(ana, { ...p, yon: 'yukari' }).filter((o) => o.v > p.genlik / 2);
+      tum = [...L, ...R].sort((x, y) => x.i - y.i);
+    } else if (cift && p.taraf === 'ayri') {
       [L, R] = d.map((x) => (doluluk(x) > 0.4 ? olaylar(x, p) : []));
       tum = [...L, ...R].sort((a, b) => a.i - b.i);
       ana = L.length >= R.length ? d[0] : d[1];
@@ -167,10 +182,31 @@ const TURLER = {
       const g = d.map(doluluk);
       ana = cift && Math.abs(g[0] - g[1]) < 0.15 ? d[0].map((v, i) => ort([v, d[1][i]])) : d[g[1] > g[0] ? 1 : 0];
       tum = olaylar(ana, p);
+      // Tek kolla ya da sırayla yapılan tekrar ortalamada yarıya iner: kolları ayrı say, aynı anda bükülen iki kolu bir tekrar bil.
+      if (!tum.length && p.tekKol) {
+        const iki = d.map((x) => (doluluk(x) > 0.5 ? olaylar(x, p) : []));
+        ana = d[iki[1].length > iki[0].length ? 1 : 0];
+        tum = iki.flat().sort((x, y) => x.i - y.i).filter((o, i, h) => !i || (o.i - h[i - 1].i) / HZ >= p.enAz);
+      }
+    }
+    // Barfiks: tepede dirsek kameraya açık görünür, bilek omuz altında kalabilir. Tekrarı omuzun bara yaklaşması sayar, dirsek açısı yalnız raporlanır.
+    if (p.barda) {
+      if (medyan(K.map((f) => (f ? Math.min(f.n[15][2], f.n[16][2]) : NaN))) < 0.5) return { sayac: 0, metrikler: [], neden: 'Ellerin ve omuzların kadrajda net değil. Uzaklaş; bar ve tüm vücudun görünsün.' };
+      const y = [0, 1].map((t) => sinyal(K, S, 'bilekY', t)), e = y[0].map((v, i) => ort([v, y[1][i]]));
+      const uc = (a, b, f) => f(...ana.slice(Math.max(0, a), b + 1).filter(Number.isFinite));
+      tum = olaylar(e, { genlik: p.barda, yon: 'asagi', enAz: p.enAz }).filter((o) => {
+        const asili = Math.max(...e.slice(Math.max(0, o.i - (p.enCok || 6) * HZ), o.i).filter(Number.isFinite), -9);
+        return o.v > -0.6 && asili > 0.4 && asili - o.v >= p.barda;   // önce kollar uzun asılmış olmalı; bilek çok aşağıdaysa bardan inilmiştir
+      }).map((o) => {
+        const a = o.once?.i ?? Math.max(0, o.i - HZ), b = o.sonra?.i ?? Math.min(K.length - 1, o.i + HZ);
+        return { i: o.i, v: uc(a, b, Math.min), once: { i: a, v: uc(a, o.i, Math.max) }, sonra: { i: b, v: uc(o.i, b, Math.max) } };
+      });
     }
     if (doluluk(ana) < 0.5) return { sayac: 0, metrikler: [], neden: 'Bu hareket için gereken eklemler kadrajda değil. Uzaklaş; tüm vücudun görünsün.' };
-    // Barfiks: bardan inince kol bükülmesi tekrar değildir.
+    // Eller yukarıda değilse kol bükülmesi tekrar değildir.
     if (p.elUstte) { const y = [0, 1].map((t) => sinyal(K, S, 'bilekY', t)); tum = tum.filter((o) => Math.max(...y.map((d) => ort(d.slice(Math.max(0, o.i - 5), o.i + 6))).filter(Number.isFinite), -9) > p.elUstte); }
+    // Yerinde hamle (split): ayaklar hiç kapanmaz, tekrar dizden okunur. Ayaklar yan yanaysa squat'tır, sayılmaz.
+    if (!tum.length && p.yedek) { const a = sinyal(K, S, p.sinyal), r = TURLER.dongu(K, S, p.yedek); if (medyan(a) >= p.genlik) return r; }
     const tek = p.taraf === 'ayri' ? (L.length >= R.length ? L : R) : tum;
     const ar = aralikSn(tek, p.enCok || 6), met = [M('tekrar', p.sayac || 'Tekrar', tum.length, 'adet')];
     const tempo = 60 / medyan(ar);
@@ -188,20 +224,34 @@ const TURLER = {
       const o = medyan(tek.filter((e) => e.once && e.sonra).map((e) => (e.sonra.i - e.i) / Math.max(1, e.i - e.once.i)));
       if (Number.isFinite(o)) met.push(M('faz', p.faz, o, ': 1', 1));
     }
+    // Her tekrarın en hızlı anı. Açı sinyalinde derece/sn, uzaklık sinyalinde gövde boyu/sn.
+    const iz = p.taraf === 'ayri' && cift ? (tek === L ? d[0] : d[1]) : ana, aciMi = !!EKLEM[p.sinyal] || /^(govde|govdeYan|bacakAcisi)$/.test(p.sinyal);
+    const dizi = tek.map((o) => {
+      let en = NaN;
+      for (let i = Math.max(1, o.once?.i ?? o.i - HZ); i < Math.min(iz.length - 1, (o.sonra?.i ?? o.i + HZ) + 1); i++) { const v = Math.abs(iz[i + 1] - iz[i - 1]) * HZ / 2; if (Number.isFinite(v) && !(v <= en)) en = v; }
+      return en;
+    });
+    if (tek.length > 1 && Number.isFinite(ort(dizi))) met.push(M('hiz_hareket', 'Hareket hızı', ort(dizi), aciMi ? '°/sn' : 'gövde boyu/sn', aciMi ? 0 : 1));
     for (const a of p.anlik || []) {
       const x = ornekle(K, S, tum, a);
       if (Number.isFinite(x.ort)) met.push(M('an_' + a, `${TARAF_AD[a]} (o anda)`, x.ort, '°'), ...(tum.length > 2 ? [M('oyn_' + a, `${TARAF_AD[a]} oynaması`, x.oynama, '°')] : []));
     }
     const per = anaPeriyot(ana, p.enAz || 0.3, p.enCok || 6), sayimPer = medyan(ar);
     const uyum = Number.isFinite(per) && Number.isFinite(sayimPer) ? Math.min(Math.abs(per / sayimPer - 1), Math.abs(2 * per / sayimPer - 1), Math.abs(per / sayimPer / 2 - 1)) : NaN;
-    return { sayac: tum.length, metrikler: met, uyumsuz: tum.length > 4 && uyum > 0.25,
-      eksik: doluluk(ana) < 0.85 ? 'Gereken eklemler bazı karelerde kadrajdan çıktı; sayı eksik olabilir.' : null };
+    return { sayac: tum.length, metrikler: met, dizi, uyumsuz: tum.length > 4 && uyum > 0.25,
+      eksik: p.taraf === 'ayri' && !p.tekTaraf && Math.max(L.length, R.length) > 3 && Math.min(L.length, R.length) < 0.4 * Math.max(L.length, R.length) ? 'Bir taraf neredeyse hiç görünmedi; toplam sayı eksik olabilir. Biraz daha çaprazdan çek.'
+        : doluluk(ana) < 0.85 ? 'Gereken eklemler bazı karelerde kadrajdan çıktı; sayı eksik olabilir.' : null };
   },
 
   /** Ani uzanma: yumruk, tekme, smaç, atış. Kol/bacak hem HIZLANMALI hem UZANMALI. */
   vurus(K, S, p) {
     const [kok, uc] = p.uc === 'ayak' ? [23, 27] : [11, 15];
     const gorunen = [0, 0];
+    // Arkadan çekimde model sağ ve sol omzu yer değiştirir; hangi elin attığı bilinemez.
+    if (p.omuzdan) {
+      const yon = K.map((f, i) => (f ? (f.n[11][0] - f.n[12][0]) / S[i] : 0)).filter((v) => Math.abs(v) > 0.3).map(Math.sign);
+      if (yon.filter((v, i) => i && v !== yon[i - 1]).length > 2) return { sayac: 0, metrikler: [], neden: 'Sağ ve sol kolun ayrı ayrı seçilemiyor. Tam yandan, tüm vücudun görünecek şekilde yeniden çek.' };
+    }
     const taraf = [0, 1].map((t) => {
       const goreli = K.map((f) => {
         if (!f || f.n[uc + t][2] < 0.35 || f.n[kok + t][2] < 0.35) return null;
@@ -213,26 +263,39 @@ const TURLER = {
       // Ölçü kolun uzunluğu değil, elin/ayağın dinlenme yerinden (gard, yanda duran kol) uzaklaşmasıdır:
       // düz kolla savrulan raket ya da smaçta kol boyu hiç değişmez.
       const dur = [0, 1, 2].map((e) => medyan(goreli.map((v) => (v ? v[e] : NaN))));
-      const uz = yumusat(goreli.map((v) => (v ? uzak(v, dur) : NaN)), 3);
+      // omuzdan (olta): el omuz yanından öne açılır ve önde kalabilir; son atış için geri dönüş beklenmez (sondaki 0). Derinlik tahmini burada güvenilmez, görüntüdeki el–omuz uzaklığı kullanılır.
+      const uz = yumusat(goreli.map((v, i) => (v ? (p.omuzdan ? uzak(K[i].n[uc + t].slice(0, 2), K[i].n[kok + t].slice(0, 2)) / S[i] : uzak(v, dur)) : NaN)), 3);
       const y = sinyal(K, S, p.uc === 'ayak' ? 'ayakY' : 'bilekY', t);
-      return olaylar(uz, { genlik: p.genlik, enAz: p.enAz || 0.25 }).map((o) => {
-        const h = hiz.slice(Math.max(0, o.i - 12), o.i + 13).filter(Number.isFinite);
-        return { ...o, t, hiz: h.length ? Math.max(...h) : 0, y: y[o.i] };
+      return olaylar(p.omuzdan ? [...uz, 0] : uz, { genlik: p.genlik, enAz: p.enAz || 0.25 }).map((o) => {
+        const h = hiz.slice(Math.max(0, p.omuzdan && o.once ? Math.min(o.once.i, o.i - 12) : o.i - 12), o.i + 13).filter(Number.isFinite);
+        return { ...o, t, hiz: h.length ? Math.max(...h) : 0, y: p.omuzdan ? Math.max(...y.slice(Math.max(0, Math.min(o.once?.i ?? o.i, o.i - HZ)), o.i + 1).filter(Number.isFinite), -9) + p.omuzdan : y[o.i] };   // atış biterken el aşağıdadır; başlangıçtaki yüksekliğe bakılır
       }).filter((o) => o.hiz >= p.hiz && (!p.ustte || o.y > 0) && (p.enAlt == null || o.y > p.enAlt));   // enAlt: ayak yerdeyse adımdır, tekme değil
     });
     // Görünmeyen kol/bacak sıfır vuruş demek değildir: sayı eksik çıkar, bunu söylemeden sonuç verme.
     const uzuv = p.uc === 'ayak' ? 'Ayakların' : 'Ellerin';
     if (Math.max(...gorunen) < 0.6) return { sayac: 0, metrikler: [], neden: `${uzuv} seçilemiyor. Işığı arkana değil önüne al, tüm vücudun kadraja girsin.` };
     const eksik = Math.min(...gorunen) < 0.5 ? `${uzuv} biri çoğu karede görünmedi; o tarafın sayısı eksik.` : null;
+    // Raket tek eldedir: en hızlı vuran el sayılır, denge için oynayan öteki kol sayılmaz.
+    if (p.tekEl) { const en = taraf.map((l) => Math.max(0, ...l.map((o) => o.hiz))); taraf[en[0] > en[1] ? 1 : 0] = []; }
     // Tek vuruşta öteki kol da oynar (raket, smaç): aynı anda iki olay varsa hızlı olan sayılır.
     let tum = taraf.flat().sort((a, b) => a.i - b.i);
     tum = tum.filter((o) => !tum.some((q) => q !== o && q.t !== o.t && Math.abs(q.i - o.i) < (p.birlikte ?? 0.2) * HZ && (q.hiz > o.hiz || (q.hiz === o.hiz && q.t < o.t))));
+    // Hazırlık ve kolu indirme atış değildir: en hızlı atışın onda üçünden yavaşı sayılmaz.
+    if (p.hizOrani) { const en = Math.max(0, ...tum.map((o) => o.hiz)); tum = tum.filter((o) => o.hiz >= p.hizOrani * en); }
+    // Bacak havada beklerken ya da iki bacak karışınca tek tekme çoğalmasın: ayak yere inmeden yenisi sayılmaz.
+    if (p.enAlt != null) {
+      const y = [0, 1].map((t) => sinyal(K, S, 'ayakY', t)), iner = K.map((_, i) => y.every((d) => !(d[i] > p.enAlt - 0.2))), yerde = iner.map((_, i) => i > 3 && iner.slice(i - 4, i + 1).every(Boolean));   // en az 5 kare: bir anlık karışma iniş değildir
+      tum = tum.reduce((c, o) => { const b = c[c.length - 1]; if (b && !yerde.slice(b.i, o.i).some(Boolean)) { if (o.y > b.y) c[c.length - 1] = o; } else c.push(o); return c; }, []);
+    }
     const L = tum.filter((o) => o.t === 0).length, ar = aralikSn(tum);
     const met = [M('tekrar', p.sayac || 'Vuruş', tum.length, 'adet')];
     if (ar.length >= 2) met.push(M('tempo', 'Tempo', 60 / ort(ar), 'vuruş/dk'));
     met.push(...tarafMetrik(L, tum.length - L));
     if (tum.length) {
       met.push(M('hiz_ort', 'Hız endeksi (ortalama)', ort(tum.map((o) => o.hiz)), 'gövde boyu/sn', 1), M('hiz_en', 'Hız endeksi (en yüksek)', Math.max(...tum.map((o) => o.hiz)), 'gövde boyu/sn', 1));
+      // Sol–sağ hız farkı yalnız iki taraf da yeterince vurduysa anlamlıdır.
+      const th = [0, 1].map((t) => tum.filter((o) => o.t === t).map((o) => o.hiz));
+      if (th.every((x) => x.length > 2)) met.push(M('hiz_sol', 'Hız endeksi (sol)', ort(th[0]), 'gövde boyu/sn', 1), M('hiz_sag', 'Hız endeksi (sağ)', ort(th[1]), 'gövde boyu/sn', 1));
       if (p.uc === 'ayak') {
         // Tekme yüksekliği: bacağın dikeyle açısı. 90° = ayak kalça hizasında.
         const a = tum.map((o) => { const f = K[o.i]; if (!f) return NaN; const v = f.w[27 + o.t].map((x, e) => x - f.w[23 + o.t][e]); return aci(v, [0, 0, 0], [0, 1, 0]); });
@@ -247,7 +310,7 @@ const TURLER = {
       const x = ornekle(K, S, tum, a);
       if (Number.isFinite(x.ort)) met.push(M('an_' + a, `${TARAF_AD[a]} (o anda)`, x.ort, '°'));
     }
-    return { sayac: tum.length, metrikler: met, eksik };
+    return { sayac: tum.length, metrikler: met, eksik, dizi: tum.map((o) => o.hiz) };
   },
 
   /** Adım: koşu, yürüyüş, paten. Yandan ve önden çekimin ikisi de olur. */
@@ -269,7 +332,7 @@ const TURLER = {
     if (kalca.length) met.push(M('diz_kaldirma', 'Diz kaldırma', 180 - ort(kalca), '°'));
     const diz = [0, 1].map((t) => dilim(sinyal(K, S, 'diz', t), 0.95)).filter(Number.isFinite);
     if (diz.length) met.push(M('diz', 'Diz en düz', ort(diz), '°'));
-    return { sayac: sure.length, metrikler: met, uyumsuz: sure.length > 5 && !(Math.abs(per / 2 / tekAdim - 1) < 0.25) };
+    return { sayac: sure.length, metrikler: met, dizi: sure.map((a) => 1 / a.s), diziAd: 'Son bölümde adım hızı', uyumsuz: sure.length > 5 && !(Math.abs(per / 2 / tekAdim - 1) < 0.25) };
   },
 
   /** Sıçrama: iki ayak da yerden kesilir. Süre güvenilir, cm yaklaşık (30 kare/sn'de ±4 cm). */
@@ -298,7 +361,7 @@ const TURLER = {
       const inis = liste.map((x) => Math.min(...dz.flatMap((d) => d.slice(x.b, x.b + 15)).filter(Number.isFinite))).filter(Number.isFinite);
       if (inis.length) met.push(M('inis_diz', 'İnişte diz açısı', ort(inis), '°'));
     }
-    return { sayac: liste.length, metrikler: met };
+    return { sayac: liste.length, metrikler: met, dizi: liste.map((x) => x.sn), diziAd: 'Son bölümde havada kalma' };
   },
 
   /** Sabit duruş: nişan, denge, poz, plank. En uzun hareketsiz süre ve o sıradaki salınım. */
@@ -308,16 +371,24 @@ const TURLER = {
       const a = K[i - 3], b = K[i + 3];
       return f && a && b ? ort(nok.filter((q) => f.n[q][2] > 0.35).map((q) => uzak(a.n[q].slice(0, 2), b.n[q].slice(0, 2)) / S[i] * HZ / 6)) : NaN;
     }), 9);
+    // Yay: süre, iki elin de omuz hizasında kaldığı süredir; ok alırken bekleyen kol nişan değildir. Yayın ardında kalan bilek anlık kayar: hız yerine yüksekliğin 1,2 sn'lik ortancası.
+    if (p.ellerOmuzda) {
+      const y = [0, 1].map((t) => K.map((f, i) => (f ? (f.n[11 + t][1] - f.n[15 + t][1]) / S[i] : NaN))), alt = y[0].map((v, i) => Math.min(v, y[1][i]));
+      hiz.forEach((_, i) => { hiz[i] = medyan(alt.slice(Math.max(0, i - 18), i + 19)) > p.ellerOmuzda ? 0 : NaN; });
+    }
     let en = [0, -1], bas = -1; const bloklar = [];
     hiz.concat(NaN).forEach((v, i) => {
       if (v < (p.esik || 0.3)) { if (bas < 0) bas = i; return; }
       if (bas >= 0) { if (i - bas > HZ) bloklar.push((i - bas) / HZ); if (i - bas > en[1] - en[0] + 1) en = [bas, i - 1]; bas = -1; }
     });
-    const [a, b] = en, sn = Math.max(0, (b - a + 1) / HZ), met = [M('sure', 'En uzun sabit duruş', sn, 'sn', 1), M('tekrar', 'Duruş (1 sn üstü)', bloklar.length, 'adet')];
+    const [a, b] = en, sn = Math.max(0, (b - a + 1) / HZ), met = [M('sure', p.sureAd || 'En uzun sabit duruş', sn, 'sn', 1), M('tekrar', 'Duruş (1 sn üstü)', bloklar.length, 'adet')];
     if (sn >= 1) {
-      const omz = K.slice(a, b + 1).map((f, i) => (f ? orta(f.n[11], f.n[12]).slice(0, 2).map((v) => v / S[a + i]) : [NaN, NaN]));
+      const [a0, b0] = p.ellerOmuzda && sn > 2 ? [a + 20, b - 10] : [a, b];   // yayın kalkışı ve inişi salınım değildir
+      const omz = K.slice(a0, b0 + 1).map((f, i) => (f ? orta(f.n[11], f.n[12]).slice(0, 2).map((v) => v / S[a0 + i]) : [NaN, NaN]));
       met.push(M('salinim', 'Gövde salınımı', 100 * Math.hypot(sapma(omz.map((v) => v[0])), sapma(omz.map((v) => v[1]))), '% gövde boyu', 1));
-      met.push(...durusMetrik(K, S, a, b, p.acilar || ['govde']));
+      // Kamera dönerse kolların yüksekliği kayar, süre uzar: sayı verme.
+      if (p.ellerOmuzda && met[met.length - 1].deger > 21) return { sayac: 0, metrikler: [], neden: 'Telefon çekim sırasında oynadı. Telefonu sabitleyip yeniden çek.' };
+      met.push(...durusMetrik(K, S, a0, b0, p.acilar || ['govde']));
     }
     return { sayac: yuvarla(sn, 1), sayacBirim: 'sn', metrikler: met };
   },
@@ -355,7 +426,7 @@ const TURLER = {
     if (vur.length) met.push(M('hiz_en', 'El hız endeksi (en yüksek)', enH, 'gövde boyu/sn', 1));
     if (oran.length) met.push(M('faz', 'Tempo (geri : ileri)', medyan(oran), ': 1', 1), M('bas', 'Baş kayması', ort(bas), '% gövde boyu'));
     if (oran.length > 2) met.push(M('oyn_faz', 'Tempo oynaması', sapma(oran), '', 1));
-    return { sayac: vur.length, metrikler: met };
+    return { sayac: vur.length, metrikler: met, dizi: vur.map((o) => o.v) };
   },
 
   /** Kendi ekseninde dönüş: pirouette, spin, dans. */
@@ -392,6 +463,8 @@ function oneriler(h, met, eksik) {
     if (t >= 6 && f > 0.2) o.push(`${m.sol < m.sag ? 'Sol' : 'Sağ'} tarafını daha az kullandın (${Math.min(m.sol, m.sag)} / ${Math.max(m.sol, m.sag)}). Sonraki sette o taraftan başla.`);
   }
   if (m.ritim != null && m.ritim < 80) o.push('Tekrar araların değişiyor. Sayarak ya da metronomla eşit tempo dene.');
+  if (m.son_bolum <= -15) o.push(`Son tekrarlarda yavaşladın (%${-m.son_bolum}). Seti kısalt ya da araları uzat, sonra yeniden ölç.`);
+  if (m.hiz_sol != null && !h.tekTaraf && Math.abs(m.hiz_sol - m.hiz_sag) / Math.max(m.hiz_sol, m.hiz_sag) > 0.2) o.push(`${m.hiz_sol < m.hiz_sag ? 'Sol' : 'Sağ'} tarafın daha yavaş. O tarafla birkaç tekrar fazla çalış.`);
   if (m.fark > 10) o.push('Sol ve sağ adım süren farklı. Aynı hızda, aynı açıdan bir kez daha çekip karşılaştır.');
   if (m.gard != null && m.gard < 70) o.push('Ellerin sık sık omuz altına iniyor. Vuruştan sonra elini çenene geri getir.');
   if (m.inis_diz > 150) o.push('İnişte dizlerin neredeyse düz. Dizini bükerek yumuşak in.');
@@ -445,11 +518,13 @@ function analizEt(kareler, h) {
   if (sure < 2) return bos('Çekim çok kısa. En az 5 saniye çek.');
   if (gorunen < 0.5) return bos('Sporcu karelerin yarısından azında görünüyor. Tüm vücut kadraja girsin, ışık yeterli olsun.');
   if (kalite.kareHizi < 8) return bos('Telefon bu çekimi yeterince hızlı işleyemedi. Hareketi videoya çekip "Videodan ölç" ile dene.');
+  // Bu hareketlerde az kareyle yanlış el ya da sahte vuruş sayılıyor (scripts/olcumEgitimi.mjs, 15 kare/sn): uydurma sayı yerine videodan ölçüm.
+  if (h.p?.enAzKare && kalite.kareHizi < h.p.enAzKare) return bos('Bu hareket canlı ölçüm için çok hızlı. Hareketi videoya çekip "Videodan ölç" ile dene.');
   const sorun = cekimSorunu(kareler, sure);
   if (sorun) return { ...bos(sorun.neden), sorun: sorun.sorun };
   const K = esitle(kareler), S = olcekler(K);
   const r = TURLER[h.tur](K, S, h.p || {});
-  const met = r.metrikler.filter((x) => Number.isFinite(x.deger));
+  const met = [...r.metrikler, ...sonBolum(r.dizi, r.diziAd)].filter((x) => Number.isFinite(x.deger));
   if (!(r.sayac > 0)) return { ...bos(r.neden || 'Bu hareket algılanmadı. Çekim açısını ve seçtiğin hareketi kontrol et.'), metrikler: [] };
   const uyari = [];
   if (h.sinir) uyari.push(h.sinir);

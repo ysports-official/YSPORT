@@ -1,6 +1,7 @@
 import React from 'react';
 import { renk } from '../theme';
 import { View, Text, TouchableOpacity, StyleSheet, SafeAreaView, Image, Dimensions, StatusBar, ScrollView } from 'react-native';
+import { kapiSec } from '../services/girisRolu';
 import Ikon from '../theme/Ikon';
 
 const { width } = Dimensions.get('window');
@@ -40,7 +41,7 @@ export default function RoleSelectScreen({ navigation }) {
             key={role.key}
             style={styles.card}
             activeOpacity={0.75}
-            onPress={() => navigation.navigate('Login', { role: role.key, roleLabel: role.label, roleColor: role.color })}
+            onPress={() => { kapiSec(role.key); navigation.navigate('Login', { role: role.key, roleLabel: role.label, roleColor: role.color }); }}
           >
             <View style={[styles.iconBox, { backgroundColor: role.color + '22', borderColor: role.color + '55' }]}>
               <Ikon ad={role.ikon} boyut={24} renkli={role.color} />

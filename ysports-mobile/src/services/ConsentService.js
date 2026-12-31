@@ -17,14 +17,15 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Platform } from 'react-native';
 import { collection, doc, getDoc, getDocs, query, setDoc, serverTimestamp, updateDoc, where } from 'firebase/firestore';
 import { db } from './FirebaseConfig';
-import { gerekenBelgeler, RIZALAR, ACIK_RIZA_SURUMU } from '../data/legalTexts';
+import { RIZALAR, ACIK_RIZA_SURUMU } from '../data/legalTexts';
+import { guncelleniyor, onayIstenen } from './metinDurumu';
 import { eksikHesapla, onayOzeti } from './consentRules';
 
 const CACHE = uid => `consents_${uid}`;
 
 /** Kullanıcının eksik/eskimiş onaylarını döner. Boş dizi = her şey tamam. */
 export async function eksikOnaylar(uid, rol) {
-  const gereken = gerekenBelgeler(rol);
+  const gereken = onayIstenen(rol);
   if (!uid) return gereken;
 
   let kayitli = null;
@@ -47,7 +48,21 @@ export async function eksikOnaylar(uid, rol) {
   }
 
   // Sürüm eşleşmiyorsa onay YOK sayılır — metin değişmiş demektir
-  return eksikHesapla(kayitli, rol);
+  return eksikHesapla(kayitli, rol).filter((b) => !guncelleniyor(b));
+}
+
+/** Belge onayının users kaydına yazılan alanları. Kayıt ekranı da bunu kullanır; aynı onay ikinci kez sorulmasın. */
+export function onayAlanlari(rol) {
+  const consents = {};
+  for (const b of onayIstenen(rol)) {   // güncellenen sözleşme kabul edilmiş gibi yazılmaz
+    consents[b.anahtar] = { surum: b.surum, baslik: b.baslik, onayTarihi: new Date().toISOString() };
+  }
+  return {
+    consents,
+    onayZamani: serverTimestamp(),
+    onayCihazi: { os: Platform.OS, osSurum: String(Platform.Version) },
+    consentsUpdatedAt: serverTimestamp(),
+  };
 }
 
 /**
@@ -62,14 +77,7 @@ export async function eksikOnaylar(uid, rol) {
 export async function onaylariKaydet(uid, rol, rizalar = {}) {
   if (!uid) throw new Error('Oturum bulunamadı.');
 
-  const kayit = {};
-  for (const b of gerekenBelgeler(rol)) {
-    kayit[b.anahtar] = {
-      surum: b.surum,
-      baslik: b.baslik,
-      onayTarihi: new Date().toISOString(),
-    };
-  }
+  const onay = onayAlanlari(rol), kayit = onay.consents;
 
   // Rıza kalemleri: verilmeyenler de AÇIKÇA false yazılır. "Alan yok" ile
   // "reddedildi" farklıdır; denetimde ikisini ayırt edebilmek gerekir.
@@ -85,7 +93,6 @@ export async function onaylariKaydet(uid, rol, rizalar = {}) {
 
   // merge:true — kullanıcının diğer alanları ezilmesin
   await setDoc(doc(db, 'users', uid), {
-    consents: kayit,
     rizalar: rizaKayit,
     // ─── DELİL KAYDI ───────────────────────────────────────────────
     // Sözleşmeler m.14 "tarih/saat, IP, cihaz kimliği, hash saklanır" diyor.
@@ -104,9 +111,7 @@ export async function onaylariKaydet(uid, rol, rizalar = {}) {
     // IP ADRESİ HÂLÂ KAYDEDİLMİYOR. İstemcinin kendi IP'sini bildirmesi delil
     // değildir (istemci yalan söyleyebilir); gerçek IP ancak sunucu tarafında
     // (Cloud Function) yakalanır. Veli onayı sunucusuyla aynı işe bağlı.
-    onayZamani: serverTimestamp(),
-    onayCihazi: { os: Platform.OS, osSurum: String(Platform.Version) },
-    consentsUpdatedAt: serverTimestamp(),
+    ...onay,
   }, { merge: true });
 
   try {

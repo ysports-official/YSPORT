@@ -140,12 +140,13 @@ export const ajanlarGunluk = onSchedule(
       if (!(sonOlcum[uid] > t)) sonOlcum[uid] = t;
     }
     const temsilciler = ikili(await db.collection('ilTemsilcileri').where('onayli', '==', true).get());
+    const adaylar = ikili(await db.collection('pendingAthletes').limit(2000).get());
     const sponsorlar = ikili(await db.collection('users').where('role', '==', 'sponsor').limit(500).get())
       .map(([id, u]) => [id, { firmaAdi: u.fullName, ...(u.sponsorTercih || {}) }]);
     const sorular = ikili(await db.collection('destekSorulari').where('cevaplandi', '==', false).limit(200).get());
     const l = [
       ...kayitAjani(sporcular, simdi),
-      ...temsilciAjani(temsilciler, sporcular, sonOlcum, simdi),
+      ...temsilciAjani(temsilciler, sporcular, sonOlcum, simdi, adaylar),
       ...sponsorAjani(sponsorlar, sporcular),
       ...sorular.map(([id, q]) => destekAjani(id, q.soru)),
     ];
@@ -165,11 +166,12 @@ export const ajanlarGunluk = onSchedule(
       bugun: gunu(new Date(simdi)),
     });
     if (hukuk.length) l.push(oneri('hukuk', gunu(new Date(simdi)), `Hukuk denetçisi: ${hukuk.length} bulgu`, hukuk.slice(0, 20).map((b) => `• ${b.baslik} (${b.nerede})`).join('\n')));
-    const bugun = new Date(simdi);
-    if (bugun.getDate() === 1) {
-      const bas = new Date(bugun.getFullYear(), bugun.getMonth() - 1, 1), son = new Date(bugun.getFullYear(), bugun.getMonth(), 1);
-      const odemeler = ikili(await db.collection('odemeler').where('createdAt', '>=', bas).where('createdAt', '<', son).get());
-      l.push(...muhasebeAjani(odemeler, bas.toISOString().slice(0, 7)));
+    // Ay İstanbul saatine göre: sunucu UTC'dir, ayın ilk 3 saatindeki ödeme yoksa önceki aya kayar.
+    const [yil, ay, gun] = gunu(new Date(simdi)).split('-').map(Number);
+    if (gun === 1) {
+      const donem = new Date(Date.UTC(yil, ay - 2, 1)).toISOString().slice(0, 7), ayBasi = (x) => new Date(`${x}-01T00:00:00+03:00`);
+      const odemeler = ikili(await db.collection('odemeler').where('createdAt', '>=', ayBasi(donem)).where('createdAt', '<', ayBasi(gunu(new Date(simdi)).slice(0, 7))).get());
+      l.push(...muhasebeAjani(odemeler, donem));
     }
     console.log(`ajanlarGunluk: ${l.length} öneri, ${await yaz(l)} yeni`);
   },

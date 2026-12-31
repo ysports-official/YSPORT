@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import { acilacakRol, kapiSec, kayitDinle, kayitSirasinda, kayitSuruyor } from './girisRolu.js';
+assert.equal(acilacakRol(null), null);
+kapiSec('kulup'); assert.equal(acilacakRol(null), 'kulup'); assert.equal(acilacakRol({ role: 'sponsor' }, 'kulup'), 'sponsor');
+kapiSec('admin'); assert.equal(acilacakRol(null), null);
+let n = 0; const birak = kayitDinle(() => { n++; });
+assert.equal(await kayitSirasinda(async () => { assert.ok(kayitSuruyor()); return 7; }), 7); assert.ok(!kayitSuruyor());
+await assert.rejects(kayitSirasinda(async () => { throw new Error('x'); })); assert.ok(!kayitSuruyor(), 'hata sonrası kilitlenmez');
+assert.equal(n, 4); birak();
+console.log('girisRolu tamam');

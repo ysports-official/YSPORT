@@ -10,6 +10,7 @@ import { VAKALAR as TEMSILCI_VAKA, sinavIcin } from './temsilciDenetimi.js';
 import { VAKALAR as EKIP_VAKA, ekipDenetle } from './sponsorEkibi.js';
 import { VAKALAR as FED_VAKA, federasyonDenetle } from './federasyonIliskileri.js';
 import { VAKALAR as DESTEK_VAKA, sinavIcin as destekSinav } from './temsilciDestek.js';
+import { VAKALAR as BUYUME_VAKA, sinavIcin as buyumeSinav } from './buyumeAjani.js';
 import { VAKALAR as YAZIM_VAKA, yazimDenetle } from './yazimAjani.js';
 
 let sinav = null;
@@ -22,6 +23,7 @@ export const sinavlar = () => (sinav ||= [
   { ad: 'Sponsor bulma', soru: EKIP_VAKA.length, yanlis: denetciSina(ekipDenetle, EKIP_VAKA, { gun: '2026-12-15' }) },
   { ad: 'Federasyon ilişkileri', soru: FED_VAKA.length, yanlis: denetciSina(federasyonDenetle, FED_VAKA, { gun: '2026-12-15' }) },
   { ad: 'İl temsilcisi desteği', soru: DESTEK_VAKA.length, yanlis: denetciSina(destekSinav, DESTEK_VAKA) },
+  { ad: 'Büyüme', soru: BUYUME_VAKA.length, yanlis: denetciSina(buyumeSinav, BUYUME_VAKA) },
   { ad: 'Yazım', soru: YAZIM_VAKA.length, yanlis: denetciSina(yazimDenetle, YAZIM_VAKA) },
   { ad: 'Spor dalı ajanları', soru: dalSinavlari().length, yanlis: dalSinavlari().filter((d) => d.yanlis.length).map((d) => d.ad) },
 ]);

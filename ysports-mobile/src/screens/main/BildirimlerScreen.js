@@ -13,6 +13,7 @@ import { db, auth } from '../../services/FirebaseConfig';
 import { watchVideos } from '../../services/VideoService';
 import { engellenenleriOku } from '../../services/ModerasyonService';
 import { rolBelgeleri } from '../../services/imzaBelgeleri';
+import { guncelleniyor } from '../../services/metinDurumu';
 import { sistemBildirimleri, aktiviteBildirimleri, duyuruBildirimleri } from '../../services/bildirimKurallari';
 import { tekliflerim, teklifYanitla, duyuruyuKaldir } from '../../services/SponsorlukService';
 import Ikon from '../../theme/Ikon';
@@ -90,7 +91,7 @@ export default function BildirimlerScreen({ navigation, route }) {
     return watchVideos(uid, setVideolar, () => setVideolar([]));
   }, [uid, role]);
 
-  const sistem = sistemBildirimleri({ role, user, sporcu, videolar, belgeler: rolBelgeleri(role), teklifler });
+  const sistem = sistemBildirimleri({ role, user, sporcu, videolar, belgeler: rolBelgeleri(role).filter((b) => !guncelleniyor(b)), teklifler });
   const kulup = sporcu.kulup || user.kulup;
   const il = user.sehir || sporcu.sehir || sporcu.il || user.city;
   const duyurular = Array.isArray(duyuruKayit) ? duyuruBildirimleri(duyuruKayit, { kulup, il }) : [];

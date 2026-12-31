@@ -137,11 +137,6 @@ export default function LiveScreen() {
           </View>
         ) : null}
 
-        <View style={s.comingSoon}>
-          <I name="broadcast" size={32} color={renk.metinSolgun} style={s.csIcon} />
-          <Text style={s.csTitle}>Canlı Yayın Geliyor</Text>
-          <Text style={s.csSub}>Gerçek zamanlı maç akışı yakında aktif olacak</Text>
-        </View>
       </ScrollView>
     </SafeAreaView>
   );
@@ -154,7 +149,7 @@ function EventCard({ event: e }) {
       activeOpacity={0.8}
       onPress={() => Alert.alert(
         `${e.home_team}  vs  ${e.away_team}`,
-        `Skor: ${e.score}\n${e.status === 'live' ? 'Canlı — ' + e.time_info : 'Başlangıç: ' + e.time_info}\n\nGerçek zamanlı maç akışı yakında aktif olacak.`,
+        `Skor: ${e.score}\n${e.status === 'live' ? 'Canlı — ' + e.time_info : 'Başlangıç: ' + e.time_info}`,
         [{ text: 'Tamam' }]
       )}
     >
@@ -205,8 +200,4 @@ const s = StyleSheet.create({
   emptyIcon:     { fontSize: 48, marginBottom: 12 },
   emptyTitle:    { color: renk.metin, fontSize: 16, fontWeight: '700', marginBottom: 8 },
   emptySub:      { color: renk.metinSolgun, fontSize: 12, textAlign: 'center' },
-  comingSoon:    { alignItems: 'center', paddingTop: 20, paddingBottom: 20 },
-  csIcon:        { fontSize: 32, marginBottom: 8 },
-  csTitle:       { color: renk.metinSolgun, fontSize: 14, fontWeight: '700', marginBottom: 4 },
-  csSub:         { color: renk.cizgi, fontSize: 12, textAlign: 'center' },
 });

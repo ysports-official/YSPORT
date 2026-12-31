@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { HEDEF, VELI_MESAJI, buyumeDenetle, esles, oncelik, say, tahmin } from './buyumeAjani.js';
+import { HEDEF, KURALLAR, VAKALAR, VELI_MESAJI, buyumeDenetle, esles, oncelik, say, tahmin } from './buyumeAjani.js';
 import { tercihineUygun, tercihVar } from './ajanKurallari.js';
 import { bugunIsleri, veliBekliyor } from './bugunKurallari.js';
 
@@ -53,6 +53,16 @@ test('öncelik en çok takılan adımdır', () => {
   assert.match(oncelik(z), /5 sporcu kaldı/);
   assert.match(oncelik({ ...z, hazir: 10 }), /3 sponsor kaldı/);
   assert.match(oncelik({ ...z, hazir: 10, sponsor: 3 }), /tamam/);
+});
+test('her kuralın vakası var', () => {
+  const v = new Set(VAKALAR.flatMap((x) => x.beklenen));
+  assert.deepEqual(Object.keys(KURALLAR).filter((k) => !v.has(k)), []);
+});
+test('tahmin: azalan, çok yavaş ve sayısı eksik haftalar', () => {
+  const h = (id, hazir) => ({ id, hazir }), b = '2026-12-28';
+  assert.match(tahmin([h('2026-12-14', 9)], { hazir: 7 }, b), /2 azaldı/);
+  assert.match(tahmin([h('2026-11-30', 3.9)], { hazir: 4 }, b), /bir yıldan/);
+  assert.equal(tahmin([h('2026-12-21', undefined)], { hazir: 4 }, b), '');
 });
 test('tahmin yalnız ölçülen hızdan çıkar', () => {
   const h = (id, hazir) => ({ id, hazir }), b = '2026-12-28';

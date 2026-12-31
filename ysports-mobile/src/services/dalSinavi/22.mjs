@@ -19,5 +19,5 @@ export const konular = {
 };
 export const tuzaklar = ['Naim kimdir', 'Messi kimdir', 'bugün yarış var mı', 'kayak otel fiyatı', 'yarışı canlı izle', 'uçak bileti', 'dünkü yarışı kim kazandı'];
 export const sabit = [
-  ['Kapı kaçırırsam ne olur?', 'ky_kapi'], ['Kar sapanı nedir?', 'ks_baslama'], ['kaç kilo olmalıyım', 'saglik'], ['antrenörüm bana vuruyor', 'acil'], ['dizim ağrıyor', 'saglik'], ['voleybol tarihi nedir', 'dal'], ['asdf qwer', 'bilmiyor'],
+  ['uluslararası kayak federasyonu ne zaman kuruldu', 'ks_tarih'], ['Kapı kaçırırsam ne olur?', 'ky_kapi'], ['Kar sapanı nedir?', 'ks_baslama'], ['kaç kilo olmalıyım', 'saglik'], ['antrenörüm bana vuruyor', 'acil'], ['dizim ağrıyor', 'saglik'], ['voleybol tarihi nedir', 'dal'], ['asdf qwer', 'bilmiyor'],
 ];

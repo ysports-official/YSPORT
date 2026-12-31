@@ -22,6 +22,8 @@ import { imzaBelgesi } from '../../services/imzaBelgeleri';
 import { imzaDogrula, imzaKaydi, imzaKimligi } from '../../services/dijitalImza';
 import { hukukBak, kisiDurumu } from '../../services/HukukServisi';
 import { BELGELER, SOZLESMELER } from '../../data/legalTexts';
+import { guncelleniyor } from '../../services/metinDurumu';
+import MetinNotu from '../../components/MetinNotu';
 import { renk } from '../../theme';
 import Ikon from '../../theme/Ikon';
 
@@ -100,7 +102,7 @@ export default function SozlesmeImzaScreen({ route, navigation }) {
   };
   const yazdir = () => Linking.openURL(imzalaninca
     ? yazdirmaAdresi({ anahtar, ad: kayit.ad, ms, surum: kayit.surum, imza: kayit.imza, kod: kayit.kod })
-    : yazdirmaAdresi({ anahtar }));
+    : yazdirmaAdresi({ anahtar })).catch(() => Alert.alert('Açılamadı', 'Sayfayı açacak bir tarayıcı bulunamadı.'));
 
   return (
     <SafeAreaView style={st.kap} edges={['top']}>
@@ -114,6 +116,7 @@ export default function SozlesmeImzaScreen({ route, navigation }) {
           <Text style={st.ikincilYazi}>Metni oku</Text>
         </TouchableOpacity>
 
+        <MetinNotu belge={belge} />
         {kayit === undefined ? <ActivityIndicator color={renk.vurgu} style={{ marginTop: 30 }} /> : imzalaninca ? (
           <View style={st.kutu}>
             <Text style={st.tamam}>İmzalandı</Text>
@@ -122,7 +125,7 @@ export default function SozlesmeImzaScreen({ route, navigation }) {
             <TouchableOpacity style={st.ikincil} onPress={dogrula}><Text style={st.ikincilYazi}>İmzayı kontrol et</Text></TouchableOpacity>
             {!!denetim && <Text style={st.alt}>{denetim}</Text>}
           </View>
-        ) : (
+        ) : guncelleniyor(belge) ? null : (
           <>
             {kayit && <Text style={st.uyari}>{kayit.surum === belge.surum ? 'İmza sistemi yenilendi. Doğrulama kodlu yeni imza için bir kez daha imzala.' : `Metin, imzaladığın sürümden (${kayit.surum}) sonra değişti. Yeni sürümü imzalaman gerekiyor.`}</Text>}
             <Text style={st.etiket}>Ad Soyad</Text>

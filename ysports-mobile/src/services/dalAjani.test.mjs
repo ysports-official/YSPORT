@@ -1074,3 +1074,13 @@ for (const id of [31, 51, 52]) assert.match(dalCevapla(id, 'yaş grupları neler
 assert.match(dalCevapla(70, 'yaş grupları neler').metin, /U24/);
 assert.equal(dalCevapla(70, 'yaş grupları neler').tarih, '2026-12-28');
 console.log(`${l.length} dal × ${DAL_SINAVI.length + KONULAR.length * 4 + 1} soru ve denetim geçti; belgeli ${l.filter((x) => x.belge).length} dal`);
+// "Nasıl başarılı olurum" bütün dallarda çalışma konusuna gider; tahmin ve sağlık süzgeci önce gelir.
+{
+  const S = [
+    ['Başarılı olmak için ne lazım?', 'calisma'], ['Nasıl başarılı bir sporcu olurum?', 'calisma'], ['Başarılı olmanın sırrı nedir?', 'calisma'], ['Başarıya nasıl ulaşırım?', 'calisma'], ['Performansımı nasıl artırırım?', 'calisma'],
+    ['İyi bir sporcunun özellikleri neler?', 'calisma'], ['Hangi özelliklere sahip olmalıyım?', 'calisma'], ['Nasıl şampiyon olurum?', 'calisma'], ['Başarılı olur muyum?', 'tahmin'], ['Başarılı olabilir miyim?', 'tahmin'],
+    ['Takıma girmek için ne yapmalıyım?', 'bilmiyor'], ['Başarılı olmak için kaç kilo olmalıyım?', 'saglik'], ['Başarılı olmak için hangi ilacı içeyim?', 'saglik'],
+  ];
+  for (const s of SPORTS_CATALOG) for (const [soru, b] of S) { const c = dalCevapla(s.id, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, b, `${s.name}: ${soru}`); }
+  for (const s of SPORTS_CATALOG) assert.notEqual(dalCevapla(s.id, 'En başarılı ülke hangisi?').id, 'calisma', s.name);
+}

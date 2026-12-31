@@ -13,6 +13,7 @@ import { kisiDurumu } from '../../services/HukukServisi';
 import { hukukKontrol } from '../../services/hukukKapisi';
 import { aiSeansiKaydet, aiKayitlari } from '../../services/AiSeansService';
 import { farkYaz, kiyasla, aiSerileri, oncekiler } from '../../services/aiSeansKurallari';
+import { gelisimYonu, GELISIM_NOTU } from '../../services/gelisimYonu';
 import { sporcununDali } from '../../services/sporcuDali';
 import DalListesi from '../../components/DalListesi';
 import { dalHareketleri } from '../../data/aiHareketler';
@@ -65,7 +66,8 @@ export default function AIScreen({ route, navigation }) {
   });
 
   const html = useMemo(() => (hareket ? sayfaHtml(hareket, renk) : ''), [hareket]);
-  const { ozel, kondisyon, not } = useMemo(() => dalHareketleri(dal), [dal]);
+  const yon = useMemo(() => gelisimYonu(ilerleme), [ilerleme]);
+  const { ozel, kondisyon, not, hiz, hizNot } = useMemo(() => dalHareketleri(dal), [dal]);
 
   const mesaj = async (e) => {
     let m; try { m = JSON.parse(e.nativeEvent.data); } catch (_) { return; }
@@ -137,7 +139,7 @@ export default function AIScreen({ route, navigation }) {
               {sonuc.oneriler.length > 0 && <Text style={st.bolum}>Sonraki çalışman için</Text>}
               {sonuc.oneriler.map((o) => <Text key={o} style={st.oneri}>{o}</Text>)}
               <Text style={st.dipnot}>
-                Ölçüm yaklaşıktır ve yalnız kendi geçmişinle karşılaştırılır; aynı yerden, aynı açıdan çek. Hız endeksi km/s değildir. {not || ''}
+                Ölçüm yaklaşıktır ve yalnız kendi geçmişinle karşılaştırılır; aynı yerden, aynı açıdan çek. {hareket.futbol === 'sprint' ? 'Hız, hunilerin arasındaki mesafeden hesaplanır; huniler yanlış yerdeyse hız da yanlış çıkar.' : 'Hız endeksi km/sa değildir.'} {not || ''}
               </Text>
             </>
           )}
@@ -163,6 +165,31 @@ export default function AIScreen({ route, navigation }) {
         <WebView source={{ html, baseUrl: 'https://localhost/' }} originWhitelist={['*']} style={{ flex: 1, backgroundColor: renk.zemin }}
           javaScriptEnabled domStorageEnabled mediaPlaybackRequiresUserAction={false} allowsInlineMediaPlayback
           mediaCapturePermissionGrantType="grant" onMessage={mesaj} />
+      </SafeAreaView>
+    );
+  }
+
+  if (gelisim === 'yon') {
+    return (
+      <SafeAreaView style={st.kap} edges={['top']}>
+        {Ust({ baslik: 'Gelişim yönün' })}
+        <ScrollView contentContainerStyle={st.ic}>
+          <Text style={st.buyuk}>{yon.baslik}</Text>
+          <Text style={[st.acikSol, { marginTop: 6, lineHeight: 20 }]}>{yon.metin}</Text>
+          <View style={{ marginTop: 14 }}>
+            {yon.satirlar.map((x) => (
+              <View key={x.hareket + x.boyut} style={st.metrik}>
+                <View style={{ flex: 1 }}>
+                  <Text style={st.metrikAd}>{x.boyut} · {x.ad}</Text>
+                  <Text style={st.kucuk}>{x.olcu} · {x.adet} ölçüm, {x.gun} gün</Text>
+                </View>
+                <Text style={[st.kartAd, x.durum === 'yukseliyor' && { color: renk.basari }, x.durum === 'yetersiz' && { color: renk.metinSolgun }]}>{{ yukseliyor: `Yükseliyor %${Math.abs(x.degisim)}`, geriledi: `Geriledi %${Math.abs(x.degisim)}`, ayni: 'Aynı', yetersiz: 'Az veri' }[x.durum]}</Text>
+              </View>
+            ))}
+          </View>
+          <Text style={st.dipnot}>{GELISIM_NOTU}</Text>
+          <Text style={st.dipnot}>Sponsor bu sayfayı ve ölçümlerini görmez. Ölçümlerini yalnız sen ve bağlı olduğun yetkililer (kulüp, federasyon, il temsilcisi) okuyabilir.</Text>
+        </ScrollView>
       </SafeAreaView>
     );
   }
@@ -225,6 +252,12 @@ export default function AIScreen({ route, navigation }) {
             })}
           </ScrollView>
         )}
+        {ilerleme.length > 0 && (
+          <TouchableOpacity style={[st.kart, { marginTop: 16, marginBottom: 0 }]} onPress={() => setGelisim('yon')}>
+            <View style={{ flex: 1 }}><Text style={st.kucuk}>Gelecek vaat ediyor muyum?</Text><Text style={st.kartAd}>{yon.baslik}</Text><Text style={st.kucuk}>{yon.metin}</Text></View>
+            <Ikon ad="ileri" boyut={22} renkli={renk.metinSolgun} />
+          </TouchableOpacity>
+        )}
         <TouchableOpacity style={[st.kart, { marginTop: 16, marginBottom: 0 }]} onPress={() => navigation.navigate('MacAnalizi', { uid, sporAdi: dal })}>
           <View style={{ flex: 1 }}><Text style={st.kartAd}>Maç analizi</Text><Text style={st.kucuk}>Maçını izlerken şut, pas, atak gibi olayları say.</Text></View>
           <Ikon ad="ileri" boyut={22} renkli={renk.metinSolgun} />
@@ -232,6 +265,9 @@ export default function AIScreen({ route, navigation }) {
         {ozel.length > 0 && <Text style={st.bolum}>Branşına özel</Text>}
         {ozel.map(kart)}
         {not && <Text style={st.dipnot}>{not}</Text>}
+        {(hiz.length > 0 || hizNot) && <Text style={st.bolum}>Hız</Text>}
+        {hiz.map(kart)}
+        {hizNot && <Text style={st.dipnot}>{hizNot}</Text>}
         <Text style={st.bolum}>Kondisyon testleri</Text>
         {kondisyon.map(kart)}
       </ScrollView>

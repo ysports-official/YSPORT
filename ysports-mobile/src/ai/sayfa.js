@@ -9,6 +9,7 @@ import { MOTOR } from './motorKaynak.uretilmis.js';
 const MP = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.5.0';
 const MODEL = 'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task';
 export const VIDEO_SINIRI_SN = 60;
+export const CEKIM_SINIRI_SN = 20;   // yavaş telefonda önce kaydedilir, sonra ölçülür: uzun kayıt uzun bekletir
 const guvenli = (x) => JSON.stringify(x).replace(/</g, '\\u003c');
 
 export function sayfaHtml(hareket, renk) {
@@ -108,18 +109,42 @@ function bitir(kaynak) {
 }
 const hata = (e) => {
   const izin = e && (e.name === 'NotAllowedError' || e.name === 'NotFoundError');
-  sira++; if (akis) { akis.getTracks().forEach((x) => x.stop()); akis = null; } goster(false);
+  sira++; if (kayit) { kayit.onstop = null; kayit.stop(); kayit = null; } if (akis) { akis.getTracks().forEach((x) => x.stop()); akis = null; } goster(false);
   yaz(izin ? 'Kameraya erişilemedi' : 'Başlatılamadı', izin ? 'Telefonun ayarlarından Y SPORTS için kamera iznini aç ya da "Videodan ölç"ü kullan.' : navigator.onLine === false ? 'İnternet yok. İlk kullanımda ölçüm modelinin inmesi gerekir.' : 'Tekrar dene. Sürerse "Videodan ölç"ü kullan.');
   bildir({ tur: 'uyari', mesaj: String(e && e.message || e) });
 };
+// Bu türler 30 kare/sn ister. Model yavaş telefonda karede ~80 ms sürer (canlıda 12 kare/sn): hareket önce belleğe kaydedilir, sonra kare kare ölçülür.
+const HIZLI = ['vurus', 'sicrama', 'salinim'].includes(H.tur) || H.futbol === 'cmj', YAVAS_MS = 45;
+let kayit = null, kareMs = 80;
+function kaydet(ben) {
+  const tip = ['video/mp4', 'video/webm;codecs=vp8', 'video/webm'].find((x) => window.MediaRecorder && MediaRecorder.isTypeSupported(x));
+  if (!tip) return false;
+  const parca = [], r = new MediaRecorder(akis, { mimeType: tip, videoBitsPerSecond: 2500000 });
+  r.ondataavailable = (e) => { if (e.data.size) parca.push(e.data); };
+  r.onstop = () => {
+    kayit = null; clearInterval(say); $('sure').textContent = '';
+    if (akis) { akis.getTracks().forEach((x) => x.stop()); akis = null; } v.srcObject = null;
+    if (ben === sira) videodan(new Blob(parca, { type: tip }), 'canli');
+  };
+  g.clearRect(0, 0, c.width, c.height); yaz(); $('n').textContent = ''; $('nb').textContent = 'Kaydediliyor. Hareketini yap, sonra Bitir düğmesine bas.';
+  const t0 = performance.now(), say = setInterval(() => { const sn = Math.floor((performance.now() - t0) / 1000); $('sure').textContent = '0:' + String(sn).padStart(2, '0'); if (ben !== sira || sn >= ${CEKIM_SINIRI_SN}) kayit && kayit.stop(); }, 250);
+  kayit = r; r.start(); return true;
+}
 async function kamera() {
   const ben = ++sira;
   try {
     goster(true); $('say').style.display = 'none';
     akis = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: yon }, width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: H.futbol ? 60 : 30 } } });
     v.srcObject = akis; for (const x of [v, c]) x.classList.toggle('ayna', yon === 'user');
-    await v.play(); await hazirla();
-    if (H.futbol) {
+    await v.play();
+    // Sıçrama yüksekliği uçuş süresinden bulunur, 60 kare/sn ister. Kamera vermiyorsa kontrol listesinde bekletme, yolu söyle.
+    if (H.futbol === 'cmj' && akis.getVideoTracks()[0].getSettings().frameRate < 48) { sira++; akis.getTracks().forEach((x) => x.stop()); akis = null; v.srcObject = null; goster(false); yaz('Bu ölçüm videodan yapılır', 'Telefonunun kamera uygulamasında 60 kare/sn seç ve sıçrarken kendini çek. Sonra "Videodan ölç"e bas.'); return; }
+    await hazirla();
+    // Modelin bu telefondaki hızı: ilk kare ısınmadır, sayılmaz.
+    const ms = []; if (HIZLI) for (let i = 0; i < 6; i++) { if (ben !== sira) return; await new Promise((r) => requestAnimationFrame(r)); const a = performance.now(); isle(a); if (i) ms.push(performance.now() - a); }
+    if (ms.length) kareMs = ms.sort((a, b) => a - b)[2];
+    const yavas = HIZLI && kareMs > YAVAS_MS;
+    if (H.futbol && !yavas) {
       if (H.futbol === 'sprint') { yaz('Kamerayla sprint', 'Sprint videodan ölçülür: huniler videonun ilk karesinde işaretlenir. "Videodan ölç"ü kullan.'); sira++; goster(false); akis.getTracks().forEach((x) => x.stop()); akis = null; return; }
       kareler = []; ortam.p = []; ortam.f = []; const bas = performance.now(); $('say').style.display = 'block';
       for (;;) { if (ben !== sira) return; const t = performance.now(); isle(t); const k = kontrolYaz(); if (k.hazir && kareler.length > 60) break; yaz('Çekim kontrolü', k.liste.filter((x) => x.durum !== 'yesil').map((x) => x.ipucu).join(' ') || 'Bekle…'); if (t - bas > 60000) return bitir('canli'); await new Promise((r) => requestAnimationFrame(r)); }
@@ -127,6 +152,7 @@ async function kamera() {
     } else
     for (let i = 5; i > 0; i--) { if (ben !== sira) return; yaz(String(i), 'Yerini al, tüm vücudun görünsün'); isle(performance.now()); await new Promise((r) => setTimeout(r, 1000)); }
     if (ben !== sira) return;
+    if (yavas) { goster(true); if (kaydet(ben)) return; }
     yaz(); goster(true); if (!H.futbol) kareler = []; sonKisi = -1e9; onceki = null; const t0 = performance.now(); let sonraki = 0, sn = -1, kare = -1;
     const dongu = () => {
       if (ben !== sira) return;
@@ -153,7 +179,7 @@ async function huniSec(ben) {
   }
   c.onclick = null;
 }
-async function videodan(dosya) {
+async function videodan(dosya, kaynak = 'video') {
   const ben = ++sira;
   try {
     goster(true); for (const x of [v, c]) x.classList.remove('ayna');
@@ -161,23 +187,52 @@ async function videodan(dosya) {
     bitisAdres = URL.createObjectURL(dosya); v.src = bitisAdres;
     await new Promise((r, x) => { v.onloadeddata = r; v.onerror = () => x(new Error('Video açılamadı')); });
     if (H.futbol === 'sprint') { await huniSec(ben); if (ben !== sira) return; }
-    yaz(); $('cub').style.display = 'block'; kareler = []; ortam.p = []; ortam.f = []; sonKisi = -1e9; onceki = null;
-    // Video OYNATILMAZ, kare kare gezilir: yavaş telefonda da kare kaçmaz.
-    const son = Math.min(v.duration || 0, ${VIDEO_SINIRI_SN}), 
+    // Tarayıcının kendi kaydında süre yazmayabilir: sona gidince öğrenilir.
+    if (!Number.isFinite(v.duration)) await new Promise((r) => { const z = setTimeout(r, 4000); v.ondurationchange = () => { if (Number.isFinite(v.duration)) { clearTimeout(z); r(); } }; v.currentTime = 1e7; });
+    yaz(); $('n').textContent = ''; $('nb').textContent = 'Ölçülüyor…'; $('cub').style.display = 'block'; kareler = []; ortam.p = []; ortam.f = []; sonKisi = -1e9; onceki = null;
+    const son = Math.min(v.duration || 0, ${VIDEO_SINIRI_SN}),
       // Yavaş harekette 12 kare/sn yeter (motor.test.mjs bu hızda da denetler).
-      hizli = ['vurus', 'sicrama', 'salinim'].includes(H.tur), adim = H.futbol ? 1 / 60 : hizli ? (son <= 25 ? 1 / 30 : 1 / 20) : 1 / 12, taban = damga + 100; let ekran = 0;
+      adim = H.futbol ? 1 / 60 : HIZLI ? (son <= 25 ? 1 / 30 : 1 / 20) : 1 / 12, taban = damga + 100; let ekran = 0;
+    const ilerleme = (t) => { if (performance.now() > ekran) { ekran = performance.now() + sayac(); $('ci').style.width = 100 * t / son + '%'; $('sure').textContent = '%' + Math.round(100 * t / son); } };
+    // Video, modelin yetişeceği hızda oynatılır: kare kare atlamaktan kat kat hızlıdır. Hız her karede yeniden ayarlanır.
+    // Hızlı vuruşta kaçan kare sayıyı değiştirir: seçilen videoda o hareketler eksiksiz yoldan ölçülür.
+    if (!H.futbol && (!HIZLI || kaynak === 'canli') && v.requestVideoFrameCallback) {
+      let sonT = -1, onarilan = -1; const hiz = () => { v.playbackRate = Math.max(.1, Math.min(4, adim * 1000 / (kareMs * 1.7))); };
+      v.muted = true; await new Promise((r) => { const z = setTimeout(r, 1500); v.onseeked = () => { clearTimeout(z); r(); }; v.currentTime = 0; });
+      isle(damga + 1); kareler = []; onceki = null; ortam.p = []; ortam.f = []; sonKisi = -1e9; hiz();   // modeli video dururken ısıt
+      await new Promise((r, x) => {
+        let bekci; const dur = (f, e) => { clearTimeout(bekci); v.onended = null; f(e); }, canli = () => { clearTimeout(bekci); bekci = setTimeout(() => dur(r), 5000); };   // kare gelmiyorsa takılıp kalma
+        const kare = (_, m) => {
+          if (ben !== sira || m.mediaTime >= son) return dur(r);
+          // Telefon yetişemeyip boşluk bıraktıysa geri sar, daha yavaş oynat: kaçan kare kaçan tekrar demektir. Aynı yer bir kez onarılır.
+          if (sonT >= 0 && m.mediaTime - sonT > adim * 2.5 && onarilan !== sonT) {
+            onarilan = sonT; kareMs *= 1.3; hiz(); v.pause(); canli();
+            v.onseeked = () => { v.onseeked = null; v.requestVideoFrameCallback(kare); v.play().catch((e) => dur(x, e)); };
+            v.currentTime = sonT + adim; return;
+          }
+          clearTimeout(bekci);
+          try { if (m.mediaTime >= sonT + adim * .9) { const a = performance.now(); sonT = m.mediaTime; const agir = taban + sonT * 1000 - sonKisi >= 1000; if (agir) v.pause(); isle(taban + sonT * 1000); ilerleme(sonT); if (agir) v.play().catch((e) => dur(x, e)); else { kareMs += (performance.now() - a - kareMs) * .15; hiz(); } } } catch (e) { return dur(x, e); }
+          canli(); v.requestVideoFrameCallback(kare);
+        };
+        v.onended = () => dur(r); v.requestVideoFrameCallback(kare); canli(); v.play().catch((e) => dur(x, e));
+      });
+      v.pause(); v.playbackRate = 1;
+      if (ben === sira) bitir(kaynak);
+      return;
+    }
+    // Hızlı vuruş, futbol testleri ve eski tarayıcı: kare kare gezilir, hiçbir kare kaçmaz.
     for (let t = 0; t < son; t += adim) {
       if (ben !== sira) return;
       await new Promise((r) => { const z = setTimeout(r, 1500); v.onseeked = () => { clearTimeout(z); r(); }; v.currentTime = t; });
       isle(taban + t * 1000);
-      if (performance.now() > ekran) { ekran = performance.now() + sayac(); $('ci').style.width = 100 * t / son + '%'; $('sure').textContent = '%' + Math.round(100 * t / son); }
+      ilerleme(t);
     }
-    bitir('video');
+    bitir(kaynak);
   } catch (e) { if (ben === sira) { hata(e); if (/açılamadı/.test(e.message)) yaz('Video açılamadı', 'Başka bir video seç. MP4 en güvenlisidir.'); } }
 }
 $('kam').onclick = kamera; $('cev').onclick = () => { yon = yon === 'user' ? 'environment' : 'user'; yaz(yon === 'user' ? 'Ön kamera' : 'Arka kamera', H.cekim); };
 $('f').onchange = (e) => { const d = e.target.files[0]; e.target.value = ''; if (d) videodan(d); };
-$('bit').onclick = () => { if (kareler.length) bitir(akis ? 'canli' : 'video'); else { sira++; hata({ message: 'iptal' }); yaz(H.ad, H.cekim); } };
+$('bit').onclick = () => { if (kayit) kayit.stop(); else if (kareler.length) bitir(akis ? 'canli' : 'video'); else { sira++; hata({ message: 'iptal' }); yaz(H.ad, H.cekim); } };
 bildir({ tur: 'hazir' });
 </script></body></html>`;
 }
