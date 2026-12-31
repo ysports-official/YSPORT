@@ -57,9 +57,16 @@ const YARIS_ENGELI = /\b((metre|m|\d+) engelli|engelli (kosu|atlama|yaris|parkur
 /** Kelimesi tutsa da konusu başka olan sorular: bu bilgi o soruda hiç düşünülmez. */
 const DEGIL = {
   engelle: new RegExp(`${YARIS_ENGELI.source}|\\bveri(m|mi|ler\\w*)?\\b`),
-  para_isteyen: /\b(iste(mi)?yoru[mz]|istiyoru[mz]|isteyebilir mi(yim|yiz)|istesem|istemek istiy)/,   // parayı soran kişinin kendisi istiyor
+  para_isteyen: /\b(sporcu\w* (\w+ ){0,3}(ucret|para) talep edebil|iste(mi)?yoru[mz]|istiyoru[mz]|isteyebilir mi(yim|yiz)|istesem|istemek istiy)/,   // parayı soran kişinin kendisi istiyor
   duyuru: /\b(sorun|hata|ariza|bozuk)/,
   kl_yok: /\byoklama/,
+  kl_cikar: /\b(ortaya cik|potansiyel)/,   // "potansiyelini ortaya çıkarmak" kadrodan çıkarmak değildir
+  bildirim: /\b(sorun|hata|ariza|problem)/,
+  cikis: /\buye(lik|ligim|likten| olmaktan)/,
+  s_yol: /\b(sgd|puanim)/,
+  k_onay: /\bonaylamayi/,
+  c_hedef: /\bbu hafta .*hedeflerim/,
+  s_sponsor: /\b(sponsor\w* gelir|gelir\w* .*(dagit|paylas))/,
   t_rapor: /\b(saglik|doktor|hastane)/,
   t_aday: /\bhesab(im|imiz)\b/,
   sp_bul: /\b(18|cocu[kg]\w*|resit\w*)\b/,   // 18 yaş altı: veli kuralı önce söylenir

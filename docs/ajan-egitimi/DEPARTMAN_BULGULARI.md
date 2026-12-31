@@ -27,3 +27,9 @@ Kural, oran ve son gün değiştirilmedi. "Karar gerekir" yazanlar yöneticinin 
 - Düzeltildi: kulübün eklediği sporcu adayı günlük otomasyonda temsilciye görev olmuyordu. Sunucu yayınlanınca çalışır.
 - Düzeltildi: internetsiz açılışta kayıtlı kişiye doğum tarihi soruluyordu.
 - Sınav: `src/services/departmanZinciri.test.mjs` her kapıdan kayıt açar ve kaydı baş denetçiye kadar izler.
+
+## 31.12.2026 soru kuyruğu turu
+
+- Kuyruktaki 600 soru bugünkü sürüme yeniden soruldu. Kalanların çoğu rakibi oyunda durdurmak gibi uygulamayla ilgisiz ya da "Bu durum normal mi?" gibi belirsiz cümledir; bunlarda "bilmiyorum" doğru cevaptır, eğitilmedi.
+- **Karar gerekir:** "Kilo kategorileri nasıl belirlenir?" kural sorusudur ama kilo süzgeci yüzünden sağlık cevabı alıyor (Muay Thai, Kickboks, Powerlifting). Süzgeç gevşetilmedi.
+- **Karar gerekir:** Kuyruk 600'de dolu. Artık doğru cevaplanan ve anlamsız sorular `kuyruk.json` içinden çıkarılmazsa yeni eksik yazılamaz.
