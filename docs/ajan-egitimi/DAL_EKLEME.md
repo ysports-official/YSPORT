@@ -75,9 +75,9 @@
 | 75 Geleneksel Atlı Sporlar (2. tur) | 26 | ilk deneme 72 / 3 / 3, sonra 77 / 0 / 1 (78 soru) | 1 (kazak örmek → kız kuu; söyleyiş düzeltildi) |
 | 39 Vücut Geliştirme | 13 | ilk deneme 34 / 0 / 5, sonra 39 / 0 / 0 (39 soru) | 0 |
 | 47 Olta Balıkçılığı (2. tur) | 26 | ilk deneme 72 / 3 / 3, sonra 76 / 2 / 0 (78 soru) | 0 |
-| 48 Açık Su Yüzme | 12 | ilk deneme 32 / 3 / 1, sonra 36 / 0 / 0 (36 soru) | 0 |
-| 51 Yürüyüş | 12 | ilk deneme 30 / 4 / 2, sonra 33 / 2 / 1 (36 soru) | 1 (topuklu ayakkabı → yürüyüş ayakkabısı; metin düzeltildi) |
-| 52 Kros | 12 | ilk deneme 32 / 3 / 1, sonra 35 / 0 / 1 (36 soru) | 1 (kroşe → kros; kural eklendi) |
+| 48 Açık Su Yüzme (2. tur) | 26 | ilk deneme 73 / 3 / 2, sonra 78 / 0 / 0 (78 soru) | 0 |
+| 51 Yürüyüş (2. tur) | 26 | ilk deneme 71 / 2 / 5, sonra 78 / 0 / 0 (78 soru) | 1 (topuklu ayakkabı → yürüyüş kuralı; söyleyiş düzeltildi) |
+| 52 Kros (2. tur) | 26 | ilk deneme 72 / 5 / 1, sonra 78 / 0 / 0 (78 soru) | 0 |
 | 54 Köy Oyunları | 12 | ilk deneme 36 / 0 / 0, sonra 36 / 0 / 0 (36 soru) | 1 (olimpiyat köyü → halat olimpiyatı; bilinmeyenlere eklendi) |
 | 56 Gösteri Sporları | 12 | ilk deneme 30 / 6 / 0, sonra 36 / 0 / 0 (36 soru) | 0 |
 | 57 E-Spor | 12 | ilk deneme 31 / 3 / 2, sonra 36 / 0 / 0 (36 soru) | 0 |
