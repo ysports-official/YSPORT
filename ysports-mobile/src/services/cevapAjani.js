@@ -56,10 +56,12 @@ const BEDENSEL = /\b(tek (kol|bacag|bacak|el|ayag|ayak)(im|um|li|lu)\b|(bedensel
 const YARIS_ENGELI = /\b((metre|m|\d+) engelli|engelli (kosu|atlama|yaris|parkur|etap))/;
 /** Kelimesi tutsa da konusu başka olan sorular: bu bilgi o soruda hiç düşünülmez. */
 const DEGIL = {
+  kl_sporcu: /\bhata (al|ver)/,
   izinler: /\bizin gun|\bizinliy|\byerime kim/,   // tatil izni veri izni değildir
   engelle: new RegExp(`${YARIS_ENGELI.source}|\\bveri(m|mi|ler\\w*)?\\b`),
   para_isteyen: /\b(sporcu\w* (\w+ ){0,3}(ucret|para) talep edebil|iste(mi)?yoru[mz]|istiyoru[mz]|isteyebilir mi(yim|yiz)|istesem|istemek istiy)/,   // parayı soran kişinin kendisi istiyor
-  duyuru: /\b(sorun|hata|ariza|bozuk)/,
+  duyuru: /\b(sorun|hata|ariza|bozuk)|\bduyuru\w* (\w+ ){0,3}(sil|kaldir|duzelt|geri al)/,
+  c_yoklama: /\byoklama\w* (\w+ ){0,2}(yanlis|duzelt|degis|hatali)/,
   kl_yok: /\byoklama/,
   kl_cikar: /\b(ortaya cik|potansiyel)/,   // "potansiyelini ortaya çıkarmak" kadrodan çıkarmak değildir
   bildirim: /\b(sorun|hata|ariza|problem)/,

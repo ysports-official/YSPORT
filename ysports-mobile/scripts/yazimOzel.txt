@@ -1813,3 +1813,5 @@ row
 sit
 tırmanıcısı
 wall
+yayınladığım
+kaldırılacağını
