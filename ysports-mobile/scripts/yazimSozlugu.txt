@@ -6184,7 +6184,6 @@ gerekiyordu
 gerekiyorsa
 gerekli
 gerekliyse
-gerekmeden
 gerekmediğini
 gerekmez
 gerekmiyor
@@ -9824,7 +9823,6 @@ konseyi
 konseyidir
 konsolunda
 kontenjan
-kontenjana
 kontenjanı
 kontenjanına
 kontra
@@ -13827,7 +13825,6 @@ sıralamasında
 sıralamasından
 sıralamasını
 sıralamasının
-sıralamaya
 sıralamayı
 sıralanır
 sıralar
@@ -14067,6 +14064,7 @@ somut
 son
 sona
 sonbahar
+sonbaharında
 sonda
 sondaki
 sondan
@@ -17144,6 +17142,7 @@ yaşlarında
 yaşlarını
 yaşlılar
 yaşta
+yaştadır
 yaştaki
 yaştakiler
 yaştan
