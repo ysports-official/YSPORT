@@ -68,9 +68,9 @@
 | 61 Dart | 13 | ilk deneme 30 / 4 / 5, sonra 37 / 1 / 1 (39 soru) | 0 |
 | 63 Parkur | 13 | ilk deneme 37 / 2 / 0, sonra 39 / 0 / 0 (39 soru) | 0 |
 | 68 Kaykay | 13 | ilk deneme 36 / 3 / 0, sonra 39 / 0 / 0 (39 soru) | 0 |
-| 71 Oryantiring | 12 | ilk deneme 34 / 1 / 1, sonra 35 / 0 / 1 (36 soru) | 1 (yönetmen → yön; söyleyiş düzeltildi) |
-| 72 Otomobil Sporları | 12 | ilk deneme 34 / 2 / 0, sonra 36 / 0 / 0 (36 soru) | 0 |
-| 73 Wushu KungFu | 12 | ilk deneme 35 / 1 / 0, sonra 36 / 0 / 0 (36 soru) | 0 |
+| 71 Oryantiring (2. tur) | 25 | ilk deneme 67 / 5 / 3, sonra 71 / 2 / 2 (75 soru) | 1 (yönetmen → IOF; söyleyiş düzeltildi) |
+| 72 Otomobil Sporları (2. tur) | 26 | ilk deneme 72 / 6 / 0, sonra 78 / 0 / 0 (78 soru) | 0 |
+| 73 Wushu KungFu (2. tur) | 26 | ilk deneme 75 / 2 / 1, sonra 77 / 1 / 0 (78 soru) | 0 |
 | 74 Geleneksel Güreşler | 12 | ilk deneme 31 / 5 / 0, sonra 36 / 0 / 0 (36 soru) | 0 |
 | 75 Geleneksel Atlı Sporlar | 12 | ilk deneme 32 / 3 / 1, sonra 36 / 0 / 0 (36 soru) | 0 |
 | 39 Vücut Geliştirme | 13 | ilk deneme 34 / 0 / 5, sonra 39 / 0 / 0 (39 soru) | 0 |

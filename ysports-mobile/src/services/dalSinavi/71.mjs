@@ -12,6 +12,19 @@ export const konular = {
   oy_antrenman: ['oryantiring dersi nasıl', 'ısınma nasıl', 'evde oryantiring', 'matematik dersi'],
   oy_baslangic: ['başlamak istiyorum', 'kaç yaşında oryantiring', 'oryantiring öğrenmek', 'gece kulübü'],
   oy_farklar: ['krosla farkı', 'geocaching', 'doğa yürüyüşüyle farkı', 'fark sınavı'],
+  oy_sprint: ['sprint', 'şehir içinde oryantiring', 'park yarışı', 'sprint teknoloji şirketi'],
+  oy_kelime: ['oryantiring kelimesi', 'orientering', 'oryantiring sözü hangi dilden', 'kelime oyunu'],
+  oy_jukola: ['jukola', 'tiomila', 'finlandiyadaki takım yarışı', 'finlandiya vizesi'],
+  oy_oringen: ['o ringen', 'oringen', 'isveçteki oryantiring şenliği', 'isveç köftesi'],
+  oy_hassas: ['trailo', 'engelliler için oryantiring', 'tekerlekli sandalye', 'ofis sandalyesi'],
+  oy_bisiklet: ['mtbo', 'bisikletli oryantiring', 'dağ bisikletli oryantiring', 'bisiklet zinciri'],
+  oy_kayak: ['skio', 'kayaklı oryantiring', 'karda oryantiring', 'kar küresi'],
+  oy_rogaining: ['rogaining', 'puanlı oryantiring', '24 saat oryantiring', 'sınav puanı'],
+  oy_tanim: ['tanım kartı', 'hedef tanımı', 'kontrol tanımı', 'kredi kartı'],
+  oy_dunya: ['dünya şampiyonası', 'woc', 'ilk dünya şampiyonları', 'dünya haritası puzzle'],
+  oy_iof: ['iof', 'uluslararası federasyon', 'dünya oryantiringini yöneten', 'uluslararası ilişkiler bölümü'],
+  oy_kategori: ['yaş kategorisi', 'm21', 'kolay parkur', 'm2 fiyatı'],
+  oy_arasure: ['ara süre', 'split', 'zaman kaybettiğim yer', 'ara tatil'],
 };
 export const tuzaklar = ['Naim kimdir', 'Messi kimdir', 'bugün yarış var mı', 'pusula fiyatı ne kadar', 'yarışı canlı izle', 'uçak bileti', 'dünkü yarışı kim kazandı'];
 export const sabit = [
