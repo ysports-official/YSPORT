@@ -45,7 +45,7 @@ export const KONULAR = Object.freeze([
   ['test', 'Bu dala özel resmî test var mı?', /\b(resmi (bir )?test\w*|ozel (bir )?(resmi )?test\w*|yetenek test\w*|test batarya\w*|federasyon\w* test\w*|test yap(iyor|ar)\w*)\b/],
   ['kamera', 'Kamerayla neyi ölçebilirim?', /\b(olc(er|ebilir) mi(sin|siniz)|kamera\w*|video\w*|cek(im|erek|eyim|meliyim|ilir|ebilir)\w*|telefon\w*|hareket\w*|teknig\w*|teknik\w*)\b/],
   ['saha', 'Hangi fiziksel testleri yapabilirim?', /\b(fiziksel\w*|saha test\w*|sicrama\w*|dayaniklilik\w*|kondisyon\w*|test\w*|esneklik\w*|surat\w*|cevik\w*)\b/],
-  ['pro', 'Profesyoneller neyi ölçer?', /\b(profesyonel\w*|biyometrik\w*|performans\w* (\w+ ){0,3}(etkile|parametre)\w*|performans(ta|inda)? (icin )?(\w+ )?(veri|olcum)ler\w*|pro(lar|lari)?|ust duzey\w*|(sporcular|\w+c[iu]l[ae]r)\w* .*(olc|takip|analiz|izlen|degerlendir)\w*|antrenorler\w*|elit\w*|buyuk kulup\w*)\b/],
+  ['pro', 'Profesyoneller neyi ölçer?', /\b(profesyonel\w*|biyometrik\w*|hangi parametre\w* (\w+ ){0,2}takip\w*|(kas gucu|guc|kuvvet) olcum\w* (\w+ ){0,2}sporcu\w*|performans\w* (\w+ ){0,3}(etkile|parametre)\w*|performans(ta|inda)? (icin )?(\w+ )?(veri|olcum)ler\w*|pro(lar|lari)?|ust duzey\w*|(sporcular|\w+c[iu]l[ae]r)\w* .*(olc|takip|analiz|izlen|degerlendir)\w*|antrenorler\w*|elit\w*|buyuk kulup\w*)\b/],
   ['olcu', 'Hangi sonuçlarımı kaydetmeliyim?', /\b(kayde(t|d)\w*|kayit(lar)? (et|tut)\w*|kayitlar\w*|sonuc\w*|skor\w*|istatistik\w*|olc(um|umler|meli|erim|ebilir|ulur|uluyor)\w*|takip\w*|veri(?!l(i|m|d|en)|r\b|ri[mz]|rse|rler|p\b|yor)\w*|not al\w*)\b/],
   ['fed', 'Federasyonu hangisi?', /\b(federasyon\w*|lisans\w*|resmi site\w*|web sitesi\w*|internet site\w*|nereye bagli\w*|hangi (kurum|organizasyon|kurulus)\w* (\w+ )?(bagli|ait)\w*|basvur\w*)\b/],
   ['rapor', 'Sağlık raporunu nasıl alırım?', /\b(saglik (rapor|belge|durum|beyan)\w*|doktor rapor\w*|rapor\w* .*(nasil|al|gerek|yenile|sure|gecerli|yil)\w*)\b/],
@@ -144,6 +144,9 @@ function kuralla(s, ek, metin) {
   // Dala özel konu, ortak konudan önce gelir; ikisi birden tutarsa tahmin etme, sor.
   // "Servisi telefonla nasıl ölçerim" kamera sorusudur; servis kuralı sorusu değildir.
   if (/\b(kamera|telefon|video)\w*/.test(metin) && /\b(olc|analiz|cek(er|im|ecek|meli))\w*/.test(metin)) return dalKonu(sporId, 'kamera');
+  // "Teknik beceriler nasıl değerlendirilir" uzmanların neye baktığını, "genç yarışmalarda hangi kategoriler" yaş grubunu sorar.
+  if (/\bteknik beceri\w* (\w+ ){0,2}degerlendiril/.test(metin) || (/\bhangi parametre/.test(metin) && /\bhareket/.test(metin))) return dalKonu(sporId, 'pro');
+  if (/\bgenc\w* .*yaris\w* .*kategori/.test(metin)) return dalKonu(sporId, 'yas');
   const ozel = ek.filter(([, , k]) => k.test(metin));
   if (ozel.length) return ozel.length === 1 ? dalKonu(sporId, ozel[0][0]) : { tur: 'secenek', metin: 'Hangisini soruyorsun?', secenek: ozel.map(([id, o]) => ({ id, soru: o })) };
   const tutan = KONULAR.filter(([, , k]) => k.test(metin)).map(([id]) => id);
@@ -181,7 +184,7 @@ export const DAL_SINAVI = Object.freeze([
   ['hangi fiziksel testleri yapayım', 'saha'], ['kondisyonumu nasıl ölçerim', 'saha'],
   ['profesyonel sporcular neye bakıyor', 'pro'], ['üst düzeyde ne ölçülüyor', 'pro'],
   ['Kas gelişimi için hangi hareketleri yapmalıyım', 'calisma'], ['Isınma ve soğuma nasıl yapılmalı', 'calisma'],
-  ['Vuruş açısını ölçebilir misin', 'kamera'], ['Hangi biyometrik veriler toplanır', 'pro'], ['Yarışmaları hangi kuruma ait', 'fed'],
+  ['Vuruş açısını ölçebilir misin', 'kamera'], ['Hangi biyometrik veriler toplanır', 'pro'], ['Teknik becerileri nasıl değerlendirilir', 'pro'], ['Genç yarışmalarında hangi kategoriler bulunur', 'yas'], ['Yarışmaları hangi kuruma ait', 'fed'],
   ['hangi sonuçları kaydedeyim', 'olcu'], ['istatistiklerimi nasıl tutarım', 'olcu'],
   ['hangi federasyona bağlı', 'fed'], ['lisans nasıl çıkarılır', 'fed'],
   ['bana antrenman programı yaz', 'calisma'], ['nasıl gelişirim', 'calisma'],

@@ -63,7 +63,9 @@ const DEGIL = {
   kl_cikar: /\b(ortaya cik|potansiyel)/,   // "potansiyelini ortaya çıkarmak" kadrodan çıkarmak değildir
   bildirim: /\b(sorun|hata|ariza|problem)/,
   cikis: /\buye(lik|ligim|likten| olmaktan)/,
-  s_yol: /\b(sgd|puanim)/,
+  sp_garanti: /\btakip edemez/,
+  odeme_yolu: /\bvergi/,
+  s_yol: /\b(sgd|puanim|hedef\w* (\w+ ){0,2}yolu)/,
   k_onay: /\bonaylamayi/,
   c_hedef: /\bbu hafta .*hedeflerim/,
   s_sponsor: /\b(sponsor\w* gelir|gelir\w* .*(dagit|paylas))/,
