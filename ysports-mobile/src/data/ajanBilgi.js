@@ -144,7 +144,7 @@ export const BILGI = Object.freeze([
   { id: 't_durum', r: ['temsilci'], soru: 'Durumum nasıl?', k: ['durum|gidiyor|basari|ilerle|karne', 'nasil|ne|kac|goster|m'], koc: 'durum' },
   { id: 't_rapor', r: ['temsilci'], soru: 'Aylık raporu nasıl hazırlarım?', k: ['rapor'], acik: true, y: /\brapor\w* (\w+ ){0,2}(hazirla|olustur|yaz|ekle)/, koc: 'rapor' },
   { id: 't_aday', r: ['temsilci'], soru: 'Bekleyen sporcuyu nasıl onaylarım?', k: ['aday|kayit|kayd|sporcu|bekle', 'onayla|reddet|onay'],
-    y: /\bonaylama(yi|k)? (\w+ ){0,3}(tamamla|icin|adim)|\baday\w* (\w+ ){0,2}(var|bekle|onay)/,
+    y: /\bonaylama(yi|k)? (\w+ ){0,3}(tamamla|icin|adim)|\baday\w* (\w+ ){0,2}(var|bekle|onay)|\badaylarim\w* nere/,
     c: 'İl Temsilcisi Paneli\'nde onay bekleyen adaylar durur; bunları kulüpler ekler. Onaylamadan önce kulübü arayıp sporcunun gerçekten orada olduğunu doğrula.', git: { yazi: 'Panelim', ekran: 'IlTemsilcisiPanel' } },
   { id: 't_dogrula', r: ['temsilci'], soru: 'Ölçümü nasıl doğrularım?', k: ['olcum|puan|sgd|test', 'dogrula|onayla|nasil|gir|yap'],
     y: /\b(olcum|sonuc)\w* ((\w+ ){0,2}dogrula|(\w+ ){0,6}onaylayayim)/,

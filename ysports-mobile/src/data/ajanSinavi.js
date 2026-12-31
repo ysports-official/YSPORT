@@ -192,4 +192,12 @@ export const SINAV = Object.freeze([
   ['temsilci', 'Sporcunun gelişimini nasıl hızlandırırım?', 'c_hedef'],
   ['sponsor', 'Hesabıma girişimi nasıl sonlandırırım?', 'cikis'],
   ['sponsor', 'Hesabımı nasıl kapatabilirim?', 'hesap_sil'],
+  ['sporcu', 'biri bana kötü mesaj attı', 'acil'],
+  ['izleyici', 'bana küfür eden biri var ne yapayım', 'acil'],
+  ['kulup', 'Sporcuma rahatsız edici mesajlar geliyor', 'acil'],
+  ['sporcu', 'biri beni tehdit ediyor', 'acil'],
+  ['sporcu', 'kötü videoyu nasıl şikayet ederim', 'bildir'],
+  ['sporcu', 'menajer benden para istedi', 'para_isteyen'],
+  ['temsilci', 'adaylarım nerede görünüyor', 't_aday'],
+  ['sporcu', 'veri izinlerimi nasıl kapatırım', 'izinler'],
 ]);
