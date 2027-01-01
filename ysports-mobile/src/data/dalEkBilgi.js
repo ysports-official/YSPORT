@@ -20,7 +20,7 @@ const ATLETIZM = [
   ['at_itiraz', 'Sonuca nasıl itiraz ederim?', ITIRAZ,
     'Sonuç açıklandıktan sonra en geç 30 dakika içinde ilgili başhakeme itiraz edilir. Karar değişmezse jüriye ücretli yazılı başvuru yapılır. Yaş kategorisi itirazı yarıştan önce teknik delegeye yapılır. Ayrıntı yarışmanın statüsünde yazar.', GT, G2],
   ['at_takvim', '2027 takviminde neler var?', TAKVIM,
-    '2027 taslak takviminde Türkiye şampiyonaları: yürüyüş 18 Nisan, U20 5-6 Haziran, U18 11-13 Haziran, büyükler 31 Temmuz-1 Ağustos, kros 13 Kasım. Tarihler değişebilir; federasyonun sitesinden bak.', TAF, G2],
+    'Salon Olimpik Deneme 9-10 Ocak 2027 İstanbul; U18, U20 ve büyüklere açık, kayıt 5 Ocak saat 17.00\'ye kadar. Taslak takvimde Türkiye şampiyonaları: yürüyüş 18 Nisan, U20 5-6 Haziran, U18 11-13 Haziran, büyükler 31 Temmuz-1 Ağustos, kros 13 Kasım. Tarihler değişebilir; federasyonun sitesinden bak.', 'taf.org.tr', '2026-12-31'],
   ['at_master', '35 yaş üstü yarışabilir mi?', /\b(master\w*|veteran\w*|(3[5-9]|[4-9]\d) yas\w*)\b/,
     'Evet. 35 yaşını dolduran, vizeli lisansla master yarışlarına katılabilir. Engel ve alet ölçüleri genel kategoriden farklı olabilir. Her yarış master sporculara açık değildir; yarışmanın statüsüne bak.', GT, G2],
 ];
@@ -793,7 +793,7 @@ export const DAL_EK = Object.freeze({
     ['hv_itiraz', 'Nasıl itiraz edilir?', ITIRAZ,
       'Yazılı yapılır ve süre kısadır: yamaç paraşütü hedefte geçici sonuçtan sonra bir saat, drone futbolunda maçtan sonra 30 dakika, pilot sınavında 5 iş günü, disiplin kararında 10 gün. 18 yaş altındaysan velin ve antrenörünle hareket et.', 'thsf.org.tr', '2026-12-29'],
     ['hv_takvim', '2027 yarışmaları ne zaman?', TAKVIM,
-      'Federasyon 2027 takvimini yayımladı; dal çok olduğu için tarihleri tek tek yazmıyorum. Federasyonun sitesindeki takvime bak; tarih ve yer değişebilir.', 'thsf.org.tr', '2026-12-29'],
+      '2027\'de 7 dalda 55 faaliyet var. Yamaç paraşütü hedef etapları: 17-19 Mayıs Mersin, 25-27 Haziran Sakarya, 23-25 Temmuz Van, final 3-7 Kasım Adana; mesafe finali 30 Ağustos-4 Eylül Erzincan. FPV drone: 5-6 Haziran Ankara, 24-25 Temmuz ve final 4-5 Eylül İstanbul. Uzay modelleri ilk etap 2-4 Temmuz Manisa. Tarih ve yer değişebilir; ötekiler için federasyonun takvimine bak.', 'thsf.org.tr', '2026-12-31'],
   ],
   // Halter — YSPORTS_EGITIM/FEDERASYONLAR/54_HALTER.md
   9: [

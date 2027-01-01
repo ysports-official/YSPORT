@@ -2844,6 +2844,7 @@ büyük
 büyükler
 büyüklerde
 büyüklerden
+büyüklere
 büyüklerin
 büyüklerinden
 büyüklüğünde
@@ -3994,7 +3995,6 @@ derecendir
 derecenin
 derecesi
 derecesidir
-derecesini
 dereceye
 dereceyi
 derelerde
@@ -4722,7 +4722,6 @@ duygusu
 duymadan
 duyulur
 duyur
-duyurduğu
 duyurma
 duyuru
 duyuruda
@@ -9057,7 +9056,6 @@ kategorilerden
 kategorileri
 kategorilerinde
 kategorinde
-kategorine
 kategorini
 kategorinin
 kategorisi
@@ -10032,6 +10030,7 @@ koşuya
 koşuydu
 koşuyla
 kot
+kota
 kotası
 kov
 kova
@@ -10088,6 +10087,7 @@ kötüyken
 kötüyse
 kötüyüm
 köy
+köyceğiz
 köylülerin
 kral
 kralı
@@ -11064,6 +11064,7 @@ mobile
 model
 modeli
 modelinin
+modelleri
 modellerini
 modern
 modernleşme
@@ -11559,6 +11560,7 @@ olmayan
 olmayanı
 olmayanla
 olmayanlar
+olmayı
 olmaz
 olmazdı
 olmazsa
@@ -13454,7 +13456,6 @@ seçilen
 seçilenler
 seçilir
 seçilirim
-seçilme
 seçilmeden
 seçilmedi
 seçilmek
@@ -14602,6 +14603,7 @@ süzülürsün
 şampiyonalarında
 şampiyonalarını
 şampiyonalarının
+şampiyonanın
 şampiyonası
 şampiyonası'dır
 şampiyonası'na
@@ -15359,6 +15361,7 @@ temizliği
 temizlik
 temkinli
 temmuz
+temmuz'a
 temmuz'da
 temmuz'dan
 temmuzda
@@ -16157,6 +16160,7 @@ uzatmanın
 uzatmayla
 uzattığı
 uzattığını
+uzay
 uzayabilir
 uzman
 uzmanı
@@ -17214,7 +17218,6 @@ yayılınca
 yayılır
 yayılması
 yayım
-yayımladı
 yayımlamadı
 yayımlamamıştı
 yayımlanan
