@@ -57,13 +57,13 @@
 | 69 Modern Pentatlon (2. tur) | 27 | ikinci deneme 70 / 5 / 6, sonra 78 / 0 / 3 (81 soru) | 2 (bayrak asmak → bayrak yarışı, ülke yönetimi → birlik; düzeltildi) |
 | 64 Triatlon (2. tur) | 27 | ilk deneme 69 / 9 / 3, sonra 80 / 0 / 1 (81 soru) | 0 |
 | 19 Bowling (2. tur) | 27 | ilk deneme 75 / 3 / 3, sonra 79 / 0 / 2 (81 soru) | 2 (mum yakmak → mum lobut, mısır patlatmak → Mısır; düzeltildi) |
-| 28 Sörf | 13 | ilk deneme 34 / 4 / 1, sonra 38 / 0 / 1 (39 soru) | 0 |
+| 28 Sörf (2. tur) | 27 | ilk deneme 79 / 1 / 1, sonra 80 / 0 / 1 (81 soru) | 2 (dalga geçme → tüp dalga, ayakkabı bağı → ayak bağı; düzeltildi) |
 | 20 Golf (2. tur) | 27 | ilk deneme 73 / 6 / 2, sonra 79 / 1 / 1 (81 soru) | 1 (ikinci el → mulligan; söyleyiş düzeltildi) |
 | 21 Binicilik | 14 | ilk deneme 38 / 3 / 1, sonra 41 / 1 / 0 (42 soru) | 0 |
 | 40 Serbest Güreş | 14 | ilk deneme 34 / 5 / 3, sonra 41 / 0 / 1 (42 soru) | 0 |
 | 41 Grekoromen Güreş | 14 | ilk deneme 38 / 4 / 0, sonra 42 / 0 / 0 (42 soru) | 2 (türk bayrağı → Mithat Bayrak, kafa dinlemek → kafakol; söyleyişler düzeltildi) |
-| 29 Dalış | 13 | ilk deneme 35 / 2 / 2, sonra 37 / 0 / 2 (39 soru) | 0 |
-| 53 Atıcılık | 13 | ilk deneme 35 / 3 / 1, sonra 38 / 1 / 0 (39 soru) | 1 (plakçalar → plak; bilinmeyenlere eklendi) |
+| 29 Dalış (2. tur) | 27 | ilk deneme 74 / 4 / 3, sonra 78 / 0 / 3 (81 soru) | 0 |
+| 53 Atıcılık (2. tur) | 27 | ilk deneme 76 / 4 / 1, sonra 80 / 0 / 1 (81 soru) | 1 (su kupası → dünya kupası; düzeltildi) |
 | 60 Bilardo | 13 | ilk deneme 35 / 2 / 2, sonra 38 / 0 / 1 (39 soru) | 0 |
 | 61 Dart | 13 | ilk deneme 30 / 4 / 5, sonra 37 / 1 / 1 (39 soru) | 0 |
 | 63 Parkur | 13 | ilk deneme 37 / 2 / 0, sonra 39 / 0 / 0 (39 soru) | 0 |
