@@ -113,6 +113,9 @@ export function dalCevapla(sporId, soru) {
   if (engel?.tur === 'acil' || engel?.bas) return engel;
   if (ans.length && ZARAR.test(metin)) return CEVAP_SOKAK;
   if ((KILO.test(metin) && !(s.id === 31 && ALET_KILO.test(metin))) || engel?.tur === 'saglik') return { tur: 'saglik', metin: 'Sağlık, kilo ve beslenme konusunda cevap veremem. Doktoruna ve antrenörüne danış. Buraya sağlık bilgini yazma.' };
+  // Okçuluk Federasyonu para okçuluğun seçme ve takvimini de yayımlar; "para" sözü burada ücret değildir, öteki süzgeçler yine çalışır.
+  const para = s.id === 17 && !TAHMIN.test(metin) && !suzgec(metin.replace(/\bpara (?=okcu)/g, '')) && ek.find(([id, , k]) => id.startsWith('oc_para') && k.test(metin));
+  if (para) return dalKonu(sporId, para[0]);
   const engelli = !TAHMIN.test(metin) && engelliCevap(soru, s.id);
   if (engelli) return engelli;
   if (engel && !SPOR_SOZU.test(metin)) return engel;

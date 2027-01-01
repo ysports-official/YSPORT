@@ -1064,6 +1064,17 @@ for (const [soru, bek] of [
   ['federasyonu hangisi', 'fed'],
   ['arkadaşım boğuluyor', 'saglik'],
 ]) { const c = dalCevapla(28, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `28 ${soru}`); }
+// 1 Ocak 2027 federasyon taraması
+for (const [id, soru, bek] of [
+  [17, 'para okçulukta milli takıma nasıl seçilirim', 'oc_para'], [17, 'para okçuluk barajı kaç', 'oc_para'], [17, 'para okçuluk türkiye şampiyonası ne zaman', 'oc_para_takvim'], [17, 'para okçuluğa nasıl başlarım', 'be_basla'], [17, 'para okçuluk milli takımında ne kadar para alırım', 'yonetici'], [17, 'para okçuluk seçmesinde hocam bana vurdu', 'acil'], [17, 'para okçuluk milli takımına girmek için kaç kilo olmalıyım', 'saglik'], [17, 'salon milli takımına nasıl seçilirim', 'oc_salon'], [17, 'salon seçmesi barajı kaç', 'oc_salon'], [17, 'salonda kaç metreden atılır', 'oc_mesafe'],
+  [18, 'türkiye şampiyonası ne zaman', 'ek_takvim'],
+  [19, 'türkiye şampiyonası ne zaman', 'bw_takvim'],
+  [20, 'golf turuna nasıl katılırım', 'go_katilim'], [20, 'gelişim turu nedir', 'go_katilim'], [20, 'sıralama turnuvası nedir', 'go_katilim'], [20, 'golf turu yarışları ne zaman', 'go_takvim'],
+  [22, 'kayaklı koşu il birinciliğinden sonra ne oluyor', 'ky_kosu'], [22, 'kayaklı koşu ligine nasıl girerim', 'ky_kosu'], [22, 'kayaklı koşu türkiye şampiyonası ne zaman', 'ky_takvim'],
+  [38, 'il birinciliğinden kaç sporcu gidiyor', 'bi_il'], [38, 'elemeye nasıl katılırım', 'bi_il'],
+  [65, 'dans şovda yaş grupları neler', 'da_yas'], [65, 'modern dans yaş kategorileri', 'da_yas'], [65, 'dans şov kuralları neler', 'da_sov'], [65, 'dans şov kaç dakika sürer', 'da_sov'], [65, 'dans şovda ne giymeliyim', 'da_kiyafet'], [65, 'dans şov yarışması ne zaman', 'da_takvim'],
+  [69, 'milli takım barajı kaç', 'secme'],
+]) { const c = dalCevapla(id, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `${id} ${soru}`); }
 // Atıcılık
 for (const [soru, bek] of [
   ['silah almak istiyorum', 'ac_silah'], ['tüfek nereden satın alınır', 'ac_silah'], ['mermi fiyatları', 'ac_silah'], ['tabancayı nasıl taşırım', 'ac_silah'], ['ruhsat gerekir mi', 'ac_silah'], ['poligonda nelere dikkat etmeliyim', 'ac_emniyet'], ['emniyet kuralları', 'ac_emniyet'],

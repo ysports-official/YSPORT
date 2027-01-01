@@ -1815,3 +1815,6 @@ tırmanıcısı
 wall
 yayınladığım
 kaldırılacağını
+barebow
+jazz
+show
