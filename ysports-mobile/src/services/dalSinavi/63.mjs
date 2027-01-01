@@ -13,6 +13,20 @@ export const konular = {
   pr_antrenman: ['parkur dersi nasıl', 'ısınma nasıl', 'parkurda çalışan kaslar', 'matematik dersi'],
   pr_baslangic: ['başlamak istiyorum', 'kaç yaşında parkur', 'parkur öğrenmek', 'gece kulübü'],
   pr_farklar: ['freerunning', 'cimnastikle farkı', 'tricking', 'fark sınavı'],
+  pr_kelime: ['parkur kelimesi', 'neden k ile', 'ne anlama geliyor', 'bilmece kelimesi'],
+  pr_hebert: ['hebert', 'doğal yöntem', 'on temel hareket', 'doğal gaz'],
+  pr_raymond: ['raymond belle', 'itfaiyeci', 'david belle babası', 'baba günü hediyesi'],
+  pr_onkez: ['kaç tekrar', 'on kez yapmak', 'yamakasi kuralları', 'çarpım tablosu tekrar'],
+  pr_degerler: ['parkur felsefesi', 'gösteriş yapmak', 'ne kazandırır', 'felsefe ödevi'],
+  pr_jam: ['jam', 'parkur buluşması', 'parkurcularla buluşmak', 'çilek reçeli'],
+  pr_chase: ['chase tag', 'ebelemece', 'kovalamaca', 'kedi fare oyunu'],
+  pr_federasyontartisma: ['parkour earth', 'neden karşı çıktılar', 'cimnastik mi sayılır', 'karşı komşu'],
+  pr_dunyaoyunlari: ['dünya oyunları', 'ilk dünya şampiyonası', 'world games', 'oyun konsolu'],
+  pr_oncesi: ['jackie chan', 'qinggong', 'parkurdan önce', 'çin lokantası'],
+  pr_casino: ['casino royale', 'james bond', 'jump london', 'kumarhane nerede'],
+  pr_oyun: ['mirrors edge', 'assassins creed', 'oyundaki parkur', 'çocuk oyunu cdsi'],
+  pr_sakatlik: ['sakatlanma nedenleri', 'sakatlanmamak', 'en çok ne incinir', 'araba kazası nedenleri'],
+  pr_tricking: ['kelebek dönüşü', 'tekme ve dönüş', 'tricking kuralları', 'kelebek kolye'],
 };
 export const tuzaklar = ['Naim kimdir', 'Messi kimdir', 'bugün yarış var mı', 'ayakkabı fiyatı ne kadar', 'yarışı canlı izle', 'uçak bileti', 'dünkü yarışı kim kazandı'];
 export const sabit = [

@@ -64,9 +64,9 @@
 | 41 Grekoromen Güreş | 14 | ilk deneme 38 / 4 / 0, sonra 42 / 0 / 0 (42 soru) | 2 (türk bayrağı → Mithat Bayrak, kafa dinlemek → kafakol; söyleyişler düzeltildi) |
 | 29 Dalış (2. tur) | 27 | ilk deneme 74 / 4 / 3, sonra 78 / 0 / 3 (81 soru) | 0 |
 | 53 Atıcılık (2. tur) | 27 | ilk deneme 76 / 4 / 1, sonra 80 / 0 / 1 (81 soru) | 1 (su kupası → dünya kupası; düzeltildi) |
-| 60 Bilardo | 13 | ilk deneme 35 / 2 / 2, sonra 38 / 0 / 1 (39 soru) | 0 |
-| 61 Dart | 13 | ilk deneme 30 / 4 / 5, sonra 37 / 1 / 1 (39 soru) | 0 |
-| 63 Parkur | 13 | ilk deneme 37 / 2 / 0, sonra 39 / 0 / 0 (39 soru) | 0 |
+| 60 Bilardo (2. tur) | 27 | ilk deneme 73 / 5 / 3, sonra 81 / 0 / 0 (81 soru) | 0 |
+| 61 Dart (2. tur) | 27 | ilk deneme 75 / 3 / 3, sonra 80 / 0 / 1 (81 soru) | 0 |
+| 63 Parkur (2. tur) | 27 | ilk deneme 74 / 4 / 3, sonra 78 / 0 / 3 (81 soru) | 0 |
 | 68 Kaykay | 13 | ilk deneme 36 / 3 / 0, sonra 39 / 0 / 0 (39 soru) | 0 |
 | 71 Oryantiring (2. tur) | 25 | ilk deneme 67 / 5 / 3, sonra 71 / 2 / 2 (75 soru) | 1 (yönetmen → IOF; söyleyiş düzeltildi) |
 | 72 Otomobil Sporları (2. tur) | 26 | ilk deneme 72 / 6 / 0, sonra 78 / 0 / 0 (78 soru) | 0 |
