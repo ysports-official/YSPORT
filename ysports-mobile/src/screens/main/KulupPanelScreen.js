@@ -11,7 +11,7 @@ import DuyuruSil from '../../components/DuyuruSil';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   getFirestore, doc, getDoc, setDoc, collection,
-  addDoc, getDocs, query, where,
+  addDoc, getDocs, getDocsFromServer, query, where,
   serverTimestamp, writeBatch,
 } from 'firebase/firestore';
 import { getApp } from 'firebase/app';
@@ -21,6 +21,7 @@ import PanelBaslik, { OnayBekliyor, onayDusecekSor } from '../../components/Pane
 import { KAPSAM, onayDuser } from '../../services/kurumKapsami';
 import { ILLER } from '../../services/kartKurallari';
 import { listedenBul } from '../../services/aramaGecmisi';
+import { ilceBul, ilcelereBol } from '../../services/ilceListesi';
 import { adayBekliyor } from '../../services/bugunKurallari';
 import { KAYIT_DAVETI, kulupIsleri } from '../../services/kurumAjani';
 import { CALISMA, konularim, yol } from '../../services/sporcuYolu';
@@ -74,7 +75,7 @@ export default function KulupPanelScreen({ navigation, route }) {
 
   // Kulüp bilgileri
   const [kulup, setKulup] = useState({
-    kulupAdi: '', sehir: '', kurulisYili: '', email: '', telefon: '',
+    kulupAdi: '', sehir: '', ilce: '', kurulisYili: '', email: '', telefon: '',
   });
   const [editKulup, setEditKulup] = useState({ ...kulup });
 
@@ -123,6 +124,7 @@ export default function KulupPanelScreen({ navigation, route }) {
     const base = {
       kulupAdi: data.kulupAdi || '',
       sehir: data.sehir || '',
+      ilce: data.ilce || '',
       kurulisYili: data.kurulisYili || '',
       email: data.email || '',
       telefon: data.telefon || '',
@@ -134,13 +136,13 @@ export default function KulupPanelScreen({ navigation, route }) {
 
     // Sporcular
     if (kulupAdi && data.onayli === true) await dene('sporcular', async () => {
-      const ss = await getDocs(query(collection(db(), 'sporcular'), where('kulup', '==', kulupAdi)));
+      const ss = await getDocsFromServer(query(collection(db(), 'sporcular'), where('kulup', '==', kulupAdi)));
       setSporcular(ss.docs.map(d => ({ id: d.id, ...d.data() })));
     });
 
     // Temsilcinin kararını bekleyen adaylar: eklenen sporcu listede görünmeyince yeniden ekleniyordu.
     await dene('adaylar', async () => {
-      const as = await getDocs(query(collection(db(), 'pendingAthletes'), where('ekleyenKulup', '==', resolvedUid)));
+      const as = await getDocsFromServer(query(collection(db(), 'pendingAthletes'), where('ekleyenKulup', '==', resolvedUid)));
       const l = as.docs.map(d => ({ id: d.id, ...d.data() }));
       setTumAdaylar(l);
       setAdaylar(l.filter(adayBekliyor));
@@ -187,7 +189,10 @@ export default function KulupPanelScreen({ navigation, route }) {
     // Aday sporcu bu ile göre temsilciye düşer; "samsun" yazılırsa kimseye ulaşmazdı.
     const sehir = listedenBul(ILLER, editKulup.sehir);
     if (editKulup.sehir.trim() && !sehir) { Alert.alert('İl bulunamadı', 'Şehir alanına ilinin adını yaz. Örnek: Samsun'); return; }
-    const yeni = { ...editKulup, kulupAdi: editKulup.kulupAdi.trim(), sehir };
+    // İl temsilcisi ve federasyon sporcuları bu ilçenin altında görür.
+    const ilce = ilceBul(sehir, editKulup.ilce);
+    if (editKulup.ilce.trim() && !ilce) { Alert.alert('İlçe bulunamadı', sehir ? `${sehir} ilinde böyle bir ilçe yok. Adını kontrol et.` : 'Önce şehrini yaz.'); return; }
+    const yeni = { ...editKulup, kulupAdi: editKulup.kulupAdi.trim(), sehir, ilce };
     const dusecek = onayDuser('kulup', { ...kulup, onayli }, yeni);
     if (dusecek && !(await onayDusecekSor(KAPSAM.kulup.ad))) return;
     setSaving(true);
@@ -199,6 +204,7 @@ export default function KulupPanelScreen({ navigation, route }) {
       return;
     }
     setKulup(yeni);
+    setEditKulup(yeni);
     if (dusecek) { setOnayli(false); setSporcular([]); }
     setEditMode(false);
     setSaving(false);
@@ -345,7 +351,7 @@ export default function KulupPanelScreen({ navigation, route }) {
           ) : (
             <>
               <Text style={s.kulupAdi}>{kulup.kulupAdi || 'Kulüp Adı Yok'}</Text>
-              <Text style={s.kulupMeta}>{kulup.sehir}{kulup.sehir && kulup.kurulisYili ? ' · ' : ''}{kulup.kurulisYili ? `Kuruluş ${kulup.kurulisYili}` : ''}</Text>
+              <Text style={s.kulupMeta}>{[kulup.ilce, kulup.sehir].filter(Boolean).join(', ')}{kulup.sehir && kulup.kurulisYili ? ' · ' : ''}{kulup.kurulisYili ? `Kuruluş ${kulup.kurulisYili}` : ''}</Text>
               <Btn label="Düzenle" onPress={() => setEditMode(true)} color={C.ikincil} style={s.editBtn} />
             </>
           )}
@@ -353,7 +359,7 @@ export default function KulupPanelScreen({ navigation, route }) {
         </Card>
 
         {onayli && !!egitim.d && !eksikVeri && <View style={{ marginBottom: 16 }}>
-          <IsListesi isler={kulupIsleri({ sporcular, adaylar: tumAdaylar, takvim, durum: egitim.d })} navigation={navigation} onEylem={eylem} />
+          <IsListesi isler={kulupIsleri({ kulup, sporcular, adaylar: tumAdaylar, takvim, durum: egitim.d })} navigation={navigation} onEylem={eylem} />
         </View>}
         {onayli && temsilci !== null && (
           <Card>
@@ -377,12 +383,17 @@ export default function KulupPanelScreen({ navigation, route }) {
         <Card>
           {sporcular.length === 0
             ? (adaylar.length === 0 && <Empty msg="Henüz sporcu yok" />)
-            : sporcular.map(sp => (
+            : ilcelereBol(sporcular, [{ ...kulup, onayli }]).map((g) => (
+              <React.Fragment key={g.baslik}>
+              <Text style={s.fieldLabel}>{g.baslik} ({g.data.length})</Text>
+              {g.data.map(sp => (
               <TouchableOpacity key={sp.id} style={s.listRow} accessibilityLabel={`${sp.fullName || sp.ad || 'Sporcu'}, yolunu aç`}
                 onPress={() => navigation.navigate('SporcuYolu', { sporcuUid: sp.id, rol: 'kulup' })}>
                 <Text style={s.listName}>{sp.fullName || [sp.ad, sp.soyad].filter(Boolean).join(' ') || 'İsimsiz'}</Text>
                 <Text style={[s.listSub, { color: C.primary }]}>Sıradaki: {yol({ sporcu: sp }).siradaki.ad}</Text>
               </TouchableOpacity>
+              ))}
+              </React.Fragment>
             ))
           }
           {adaylar.map(a => (
@@ -452,11 +463,12 @@ export default function KulupPanelScreen({ navigation, route }) {
         </Card>
 
         {/* ── 7. Kulüp Ayarları ── */}
-        <SectionTitle title="Kulüp Ayarları" />
+        <View {...yeri('ayar')}><SectionTitle title="Kulüp Ayarları" /></View>
         <Card style={{ marginBottom: 32 }}>
           {[
             ['kulupAdi', 'Kulüp Adı'],
             ['sehir', 'Şehir'],
+            ['ilce', 'İlçe'],
             ['kurulisYili', 'Kuruluş Yılı'],
             ['email', 'İletişim e-postası'],
             ['telefon', 'Telefon'],

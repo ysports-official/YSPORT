@@ -1,6 +1,6 @@
 /**
  * BİLDİRİM MERKEZİ — Instagram "Bildirimler" / TikTok "Gelen kutusu" gibi bölümler:
- *  - Duyurular (yalnız sporcu): kendi kulübünün ve ilinin duyuruları.
+ *  - Duyurular (yalnız sporcu): kendi kulübünün, ilinin ve federasyonunun duyuruları.
  *  - Aktivite: başkalarının yeni videoları ve sponsorlukları (bildirimler koleksiyonu).
  *  - Sistem: kullanıcının kendi durumu (veli onayı, imza, kart, video incelemesi) — hesaplanır.
  */
@@ -14,6 +14,7 @@ import { watchVideos } from '../../services/VideoService';
 import { engellenenleriOku } from '../../services/ModerasyonService';
 import { rolBelgeleri } from '../../services/imzaBelgeleri';
 import { guncelleniyor } from '../../services/metinDurumu';
+import { duyurulariOku } from '../../services/DuyuruServisi';
 import { sistemBildirimleri, aktiviteBildirimleri, duyuruBildirimleri } from '../../services/bildirimKurallari';
 import { tekliflerim, teklifYanitla, duyuruyuKaldir } from '../../services/SponsorlukService';
 import Ikon from '../../theme/Ikon';
@@ -28,6 +29,8 @@ function zaman(ms) {
   if (dk < 1440) return `${Math.round(dk / 60)} sa`;
   return `${Math.round(dk / 1440)} g`;
 }
+
+const kimlik = (user, sporcu) => ({ kulup: sporcu.kulup || user.kulup, il: user.sehir || sporcu.sehir || sporcu.il || user.city, dal: sporcu.sporDali || user.sporDali });
 
 export default function BildirimlerScreen({ navigation, route }) {
   const role = route?.params?.role;
@@ -83,26 +86,23 @@ export default function BildirimlerScreen({ navigation, route }) {
     if (role !== 'sporcu') return undefined;
     getDoc(doc(db, 'sporcular', uid)).then((s) => setSporcu(s.data() || {})).catch(() => {});
     teklifYukle();
-    // Süzme cihazda: kulüp/il adı elle yazıldığı için birebir sorgu kaçırıyor.
-    // ponytail: son 100 duyuru; sayı büyürse duyuruya kulupUid/il anahtarıyla sorgu yazılır.
-    getDocs(query(collection(db, 'duyurular'), orderBy('createdAt', 'desc'), limit(100)))
-      .then((s) => setDuyuruKayit(s.docs.map((d) => ({ id: d.id, ...d.data() }))))
+    Promise.all([getDoc(doc(db, 'users', uid)), getDoc(doc(db, 'sporcular', uid))])
+      .then(([u, s]) => duyurulariOku(kimlik(u.data() || {}, s.data() || {}))).then(setDuyuruKayit)
       .catch((e) => { console.warn('duyurular:', e.message); setDuyuruKayit('hata'); });
     return watchVideos(uid, setVideolar, () => setVideolar([]));
   }, [uid, role]);
 
   const sistem = sistemBildirimleri({ role, user, sporcu, videolar, belgeler: rolBelgeleri(role).filter((b) => !guncelleniyor(b)), teklifler });
-  const kulup = sporcu.kulup || user.kulup;
-  const il = user.sehir || sporcu.sehir || sporcu.il || user.city;
-  const duyurular = Array.isArray(duyuruKayit) ? duyuruBildirimleri(duyuruKayit, { kulup, il }) : [];
+  const { kulup, il, dal } = kimlik(user, sporcu);
+  const duyurular = Array.isArray(duyuruKayit) ? duyuruBildirimleri(duyuruKayit, { kulup, il, dal }) : [];
   const liste = { sistem, aktivite: aktivite || [], duyuru: duyurular }[sekme];
   const bosMetin = {
     sistem: 'Her şey yolunda. Yapman gereken bir şey yok.',
     aktivite: aktivite === null ? 'Yükleniyor…' : 'Henüz yeni bir paylaşım yok.',
     duyuru: duyuruKayit === null ? 'Yükleniyor…'
       : duyuruKayit === 'hata' ? 'Duyurular alınamadı. İnternetini kontrol edip ekranı yeniden aç.'
-        : !kulup && !il ? 'Ayarlar\'dan kulübünü ve şehrini ekleyince duyuruları burada görürsün.'
-          : 'Kulübünden veya ilinden duyuru yok.',
+        : !kulup && !il && !dal ? 'Ayarlar\'dan kulübünü, şehrini ve branşını ekleyince duyuruları burada görürsün.'
+          : 'Kulübünden, ilinden veya federasyonundan duyuru yok.',
   }[sekme];
   const uyariSayisi = sistem.filter((x) => x.onem === 'uyari').length;
 

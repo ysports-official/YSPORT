@@ -42,6 +42,7 @@ export function kulupIsleri({ simdi = Date.now(), ...v }) {
   const eski = sporcular.filter((s) => olcumEski(s, simdi)).length, az = azGelen(durum.yoklama, sporcular).length;
   const antrenman = Object.values(takvim).some((x) => String(x || '').trim()), son = durum.yoklama?.at(-1);
   if (!sporcular.length && !adaylar.length) ekle('ILK', 1, 'İlk sporcunu ekle', 'Adını yaz; il temsilcin onaylayınca sporcu hesabını açar.', { eylem: 'ekle' });
+  ekle('ILCE', v.kulup?.sehir && !v.kulup.ilce ? 1 : 0, 'Kulübünün ilçesini yaz', 'İl temsilcin ve federasyonun sporcularını ilçe ilçe görür.', { eylem: 'ayar' });
   ekle('HESAP', hesapsiz, `${hesapsiz} sporcu onaylandı ama hesabını açmadı`, 'Kayıt mesajını gönder. Hesabı kendisi açar.', { eylem: 'davet' });
   ekle('VELI', veli, `${veli} sporcunun veli onayı bekliyor`, 'Veliye hatırlatma mesajı gönder.', liste('kulup', 'veli'));
   ekle('KART', kart, `${kart} sporcunun dalı ya da ili eksik`, 'Listeden sporcuyu aç, "Kartını tamamla" hedefini gönder.', liste('kulup', 'kart'));

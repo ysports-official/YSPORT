@@ -15,6 +15,8 @@ const A = (fullName, durum = 'onaylandi') => ({ fullName, durum });
 const KULUP = [
   ['her şey tamam', {}, ''],
   ['durum belgesi yok', { durum: null }, 'YOKLAMA,KONU'],
+  ['ilçesi yazılmamış kulüp', { kulup: { sehir: 'Ordu', ilce: '' } }, 'ILCE'],
+  ['ilçesi yazılmış kulüp', { kulup: { sehir: 'Ordu', ilce: 'Ünye' } }, ''],
   ['takvim yok', { takvim: null }, 'TAKVIM'],
   ['takvim boşluktan ibaret', { takvim: { Salı: '  ' } }, 'TAKVIM'],
   ['yeni kulüp', { sporcular: [], adaylar: [] }, 'ILK'],

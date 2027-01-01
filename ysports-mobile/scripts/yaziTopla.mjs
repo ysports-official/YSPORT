@@ -7,7 +7,7 @@ import { parse } from '@babel/parser';
 const APP = fileURLToPath(new URL('..', import.meta.url)), KOK = join(APP, '..');
 const dosyalar = (d, uz) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? dosyalar(join(d, e.name), uz) : e.name.endsWith(uz) ? [join(d, e.name)] : []));
 // Bilerek yanlış yazılmış sınav soruları ve denetçi örnekleri; kullanıcı görmez.
-const ATLA = /services\/excel\.js$|ajanSinavi\.js$|Vakalari\.js$|yazimAjani\.js$|yazimSozlugu\.js$|\.uretilmis\.js$/;
+const ATLA = /services\/excel\.js$|ajanSinavi\.js$|Vakalari\.js$|yazimAjani\.js$|yazimSozlugu\.js$|data\/ilceler\.js$|\.uretilmis\.js$/;
 /** Türkçe harfsiz ekran kimlikleri (gezinti adı); ekranda yazmaz. */
 const EKRAN = /^(Kesfet|Buyume)$/;
 /** Kod değil yazı: boşluk ya da Türkçe harf içerir, ya da büyük harfle başlayan bir sözcüktür. */

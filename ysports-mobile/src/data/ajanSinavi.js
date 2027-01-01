@@ -77,6 +77,7 @@ export const SINAV = Object.freeze([
   ['sponsor', 'gider yazabilir miyim bu harcamayı', 'yonetici'], ['sponsor', 'malzeme desteği verebilir miyim para yerine', 'sp_icerik'], ['sponsor', 'listede hiç sporcu yok', 'sp_bos'],
   ['sponsor', 'anlaşmadan vazgeçersem ne olur', 'yonetici'], ['temsilci', 'sporcunun test sonuçlarını ben girebilir miyim', 't_sonuc'],
   ['temsilci', 'yanlışlıkla doğruladım geri alabilir miyim', 't_geri'], ['temsilci', 'aday kaydını reddettim yanlış oldu', 't_geri'], ['temsilci', 'ilçe eklemek istiyorum', 't_ilce'],
+  ['temsilci', 'sporcularımı ilçe ilçe görebilir miyim', 'ilce_liste'], ['federasyon', 'hangi ilçede kaç sporcu var', 'ilce_liste'], ['kulup', 'sporcular ilçelere göre ayrılıyor mu', 'ilce_liste'], ['temsilci', 'ilçe ilçe sporcu listesi istiyorum', 'ilce_liste'],
   ['temsilci', 'sosyal medya hesabını nasıl doğrularım', 't_sosyal'], ['temsilci', 'facebook hesabını nasıl onaylarım', 't_sosyal'], ['temsilci', 'kulübün hesabını ben mi onaylıyorum', 't_kulup_onay'], ['temsilci', 'ilimde hiç sporcu görünmüyor', 't_bos'],
   ['temsilci', 'maç analizini nasıl onaylarım', 'kl_mac'], ['temsilci', 'firma sahibiyle nasıl görüşürüm', 't_sponsor'], ['temsilci', 'veli onay vermek istemiyor', 't_veli'],
   ['temsilci', 'çocuğun videosunu kendi hesabımda paylaşsam olur mu', 't_foto'], ['temsilci', 'kulüp başkanı benden rüşvet istedi', 'yonetici'], ['izleyici', 'video yükleyebilir miyim', 'i_yetki'],

@@ -13,7 +13,7 @@ const a = aktiviteBildirimleri([
   { id: 1, tur: 'yeni_video', sporcuUid: 'ben', ms: 5 }, { id: 2, tur: 'yeni_video', sporcuUid: 'x', ms: 1 },
   { id: 3, tur: 'yeni_video', sporcuUid: 'engel', ms: 9 }, { id: 4, tur: 'yeni_video', sporcuUid: 'y', ms: 3 }], { uid: 'ben', engelliler: ['engel'] });
 assert.deepStrictEqual(a.map((x) => x.id), [4, 2]);
-// Duyuru: yalnız kendi kulübü ve ili; federasyon ve başkaları çıkar, yeni önce
+// Duyuru: yalnız kendi kulübü, ili ve dalı; dalı yazılmamış federasyon duyurusu ve başkaları çıkar, yeni önce
 const D = [
   { id: 1, kulupUid: 'k', kulup: 'Işık SK', baslik: 'Antrenman', metin: '18.00', ms: 5 },
   { id: 2, kulupUid: 'z', kulup: 'Başka SK', baslik: 'X', metin: 'x', ms: 9 },
@@ -22,6 +22,8 @@ const D = [
   { id: 5, fedUid: 'f', metin: 'Genel', ms: 10 },
 ];
 assert.deepStrictEqual(duyuruBildirimleri(D, { kulup: ' ışık  sk', il: 'izmir' }).map((x) => x.id), ['d-3', 'd-1']);
+const fd = duyuruBildirimleri([...D, { id: 8, fedUid: 'f', sporDali: 'Judo', federasyon: 'Judo Federasyonu', metin: 'Seçme', ms: 1 }, { id: 9, fedUid: 'g', sporDali: 'Yüzme', metin: 'x' }], { dal: 'Judo' });
+assert.deepStrictEqual(fd.map((x) => [x.id, x.baslik]), [['d-8', 'Judo Federasyonu']], 'yalnız kendi dalının federasyonu');
 assert.deepStrictEqual(duyuruBildirimleri(D, {}), [], 'kulübü ve ili boş sporcuya duyuru düşmez');
 assert.deepStrictEqual(duyuruBildirimleri([{ id: 6, kulupUid: 'q', kulup: '', metin: 'a' }], { kulup: '' }), []);
 // Sponsorluk: başkasına duyurulur, tutar sızmaz; sporcu kendi teklifini Hesabım'da görür

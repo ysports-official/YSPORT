@@ -7750,7 +7750,9 @@ ilçe
 ilçeler
 ilçemi
 ilçenin
+ilçesi
 ilçesinde
+ilçesini
 ilde
 ilden
 ildeysen
@@ -14201,6 +14203,7 @@ sorularınız
 sorulduysa
 sorulmadan
 sorulmamış
+sorulmaz
 sorulur
 soruluyor
 sorumlu

@@ -18,6 +18,7 @@ import { hukukKontrol } from '../src/services/hukukKapisi.js';
 import { kocPuaniKaydet, sgdDogrula } from '../src/services/SgdSync.js';
 import { kartiYansit, kaydiDuzelt } from '../src/services/SponsorKarti.js';
 import { teklifYanitla, yatirimGeldi } from '../src/services/SponsorlukService.js';
+import { zincir } from './zincirBolumu.mjs';
 
 const F = process.env.FIRESTORE_EMULATOR_HOST, A = process.env.FIREBASE_AUTH_EMULATOR_HOST;
 if (!F || !A) { console.error('Emülatör yok, durduruldu.'); process.exit(2); }
@@ -37,8 +38,11 @@ const kur = (y, v) => setDoc(D('sahip', y), v);
 let n = 0; const kaldi = [], bolum = {};
 let B = '';
 const ok = (ad, x) => { n++; bolum[B] ||= [0, 0]; bolum[B][x ? 0 : 1]++; if (!x) { kaldi.push(`${B}: ${ad}`); } return x; };
-const izin = async (ad, is) => { try { const r = await is(); ok(ad, true); return r; } catch (e) { ok(`${ad} (${e.code || e.message})`, false); } };
-const red = async (ad, is) => { try { await is(); ok(`${ad} ENGELLENMEDİ`, false); } catch (e) { ok(`${ad} (${e.message})`, e.code === 'permission-denied'); } };
+// Yük altında bağlantı gecikirse istemci "unavailable" der; yalnız o açık bağlantı hatasında yeniden denenir, yanlış sonuç yeniden denenmez.
+let kopma = 0;
+const agli = async (is) => { for (let i = 0; ; i++) try { return await is(); } catch (e) { if (e.code !== 'unavailable' || i === 9) throw e; kopma++; await new Promise((r) => setTimeout(r, 500)); } };
+const izin = async (ad, is) => { try { const r = await agli(is); ok(ad, true); return r; } catch (e) { ok(`${ad} (${e.code || e.message})`, false); } };
+const red = async (ad, is) => { try { await agli(is); ok(`${ad} ENGELLENMEDİ`, false); } catch (e) { ok(`${ad} (${e.message})`, e.code === 'permission-denied'); } };
 const hepsi = async (l, f, grup = 12) => { for (let i = 0; i < l.length; i += grup) await Promise.all(l.slice(i, i + grup).map(f)); };
 const bugun = new Date().toISOString().slice(0, 10), GUN = 864e5;
 
@@ -260,6 +264,8 @@ for (const d of DAL) {
   ok(`${d.s.name}: çocukta sponsorluk kapalı`, yol({ sporcu: c }).adimlar.filter((a) => a.durum === 'kapali').length > 0);
 }
 
+await zincir({ DAL, D, K, izin, red, ok, hepsi, olarak, kur, bugun, agli, bolum: (x) => { B = x; } }).catch((e) => ok(`zincir yarıda kaldı: ${e.stack}`, false));
+
 /* ─── 6. 100 kişi aynı anda ─── */
 B = '100 kişi aynı anda';
 const N = +(process.env.KISI || 100), oturum = Array.from({ length: N }, (_, i) => {
@@ -289,5 +295,6 @@ for (const [a, s] of Object.entries(sureler)) console.log(`SURE ${a}: ortanca ${
 console.log('DAL PUANI YOK:', puansiz.join(', ') || '-'); console.log('GENEL PUAN YOK (4 genel test tanımlı değil):', genelPuansiz.join(', ') || '-');
 console.log('BEDEL', toplam, 'KDV', platformKdv, 'ÖDEME', od.length);
 for (const k of kaldi.slice(0, +(process.env.GOSTER || 40))) console.log('KALDI', k);
+if (kopma) console.log('BAĞLANTI yeniden denendi:', kopma);
 console.log(`${n - kaldi.length}/${n} geçti`);
 process.exit(kaldi.length ? 1 : 0);

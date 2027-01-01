@@ -13,11 +13,13 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import SonAramalar, { useSonAramalar } from '../../components/SonAramalar';
 import { sadelestir } from '../../services/aramaGecmisi';
-import { Share, View, Text, TextInput, FlatList, TouchableOpacity, StyleSheet, ActivityIndicator, RefreshControl } from 'react-native';
+import { Share, View, Text, TextInput, SectionList, TouchableOpacity, StyleSheet, ActivityIndicator, RefreshControl } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { collection, doc, getDoc, query, where, limit, getDocs } from 'firebase/firestore';
+import { collection, doc, getDoc, query, where, limit, getDocsFromServer } from 'firebase/firestore';
 import { auth, db } from '../../services/FirebaseConfig';
 import { KAPSAM, kapsamSuzgeci } from '../../services/kurumKapsami';
+import { ilcelereBol } from '../../services/ilceListesi';
+import { ilKulupleri } from '../../services/ilKulupleri';
 import { SUZGEC } from '../../services/kurumAjani';
 import { VELI_MESAJI } from '../../services/buyumeAjani';
 import { renk } from '../../theme';
@@ -25,12 +27,15 @@ import Ikon from '../../theme/Ikon';
 
 const adOf = (v) => v.fullName || [v.ad, v.soyad].filter(Boolean).join(' ') || v.displayName || '';
 const kucuk = (t) => sadelestir(t);
+const AZAMI = 500;
 
 export default function SporcuListesiScreen({ navigation, route }) {
   const sadeceBekleyen = route?.params?.filtre === 'bekliyor';
   const filtre = route?.params?.filtre, veliSuz = filtre === 'veli', suz = SUZGEC[filtre];
   const role = route?.params?.role;
   const [liste, setListe] = useState(null);
+  const [kulupler, setKulupler] = useState([]);   // ilçe başlıkları kulübün ilçesinden gelir
+  const [tasti, setTasti] = useState(false);
   const [kisitli, setKisitli] = useState('');
   const [hata, setHata] = useState('');
   const [ara, setAra] = useState('');
@@ -42,7 +47,7 @@ export default function SporcuListesiScreen({ navigation, route }) {
     const tabloyaCevir = (docs) => [...new Map(docs.map((d) => [d.id, d])).values()].map((d) => ({ id: d.id, ...d.data() }))
       .filter((v) => !suz || suz[1](v))
       .map((v) => ({
-        id: v.id, ad: adOf(v), sporDali: v.sporDali || '', sehir: v.sehir || '', kulup: v.kulup || '',
+        id: v.id, ad: adOf(v), sporDali: v.sporDali || '', sehir: v.sehir || v.il || '', kulup: v.kulup || '',
         cocuk: v.isMinor !== false, onay: v.consentStatus, onayDurumu: v.onayDurumu, lisansNo: v.lisansNo || '',
         acik: v.visibility === 'public',
       }))
@@ -53,15 +58,17 @@ export default function SporcuListesiScreen({ navigation, route }) {
       const kurum = k ? (await getDoc(doc(db, k.kol, auth.currentUser.uid))).data() || {} : {};
       const suzgec = kapsamSuzgeci(role, kurum);
       if (suzgec.length) {
-        const s = await Promise.all(suzgec.map(([alan, deger]) => getDocs(query(sporcular, where(alan, '==', deger),
-          ...(sadeceBekleyen ? [where('onayDurumu', '==', 'bekliyor')] : []), limit(300)))));
+        const s = await Promise.all(suzgec.map(([alan, deger]) => getDocsFromServer(query(sporcular, where(alan, '==', deger),
+          ...(sadeceBekleyen ? [where('onayDurumu', '==', 'bekliyor')] : []), limit(AZAMI)))));
+        setKulupler(role === 'kulup' ? [kurum] : await ilKulupleri(s.flatMap((x) => x.docs.map((d) => d.data()))).catch(() => []));   // okunamazsa liste yine açılır
+        setTasti(s.some((x) => x.size === AZAMI));
         setListe(tabloyaCevir(s.flatMap((x) => x.docs)));
         setKisitli('');
       } else {
         setKisitli(!k ? 'Burada yalnız herkese açık profiller görünür.'
           : kurum.onayli === true ? `Kendi sporcularını görmek için panelinden ${k.ad} gir. Şimdilik yalnız herkese açık profiller görünür.`
             : 'Hesabın henüz yönetici onayı almadı. Onaylanana kadar yalnız herkese açık profilleri görürsün; 18 yaş altı sporcular bu listede yer almaz.');
-        setListe(sadeceBekleyen ? [] : tabloyaCevir((await getDocs(query(sporcular, where('visibility', '==', 'public'), limit(100)))).docs));
+        setListe(sadeceBekleyen ? [] : tabloyaCevir((await getDocsFromServer(query(sporcular, where('visibility', '==', 'public'), limit(100)))).docs));
       }
     } catch {
       setHata('Liste yüklenemedi. İnternet bağlantını kontrol et.');
@@ -73,17 +80,19 @@ export default function SporcuListesiScreen({ navigation, route }) {
   useEffect(() => { yukle(); }, [yukle]);
 
   const a = kucuk(ara.trim());
-  const gorunen = (liste || []).filter((s) => !a
-    || [s.ad, s.sporDali, s.sehir, s.kulup].some((x) => kucuk(x).includes(a)));
+  const kurumsal = !!KAPSAM[role] && !kisitli;
+  const bolumler = (kurumsal ? ilcelereBol(liste || [], kulupler) : [{ baslik: '', data: liste || [] }])
+    .map((g) => ({ ...g, data: g.data.filter((s) => !a || [s.ad, s.sporDali, s.sehir, s.kulup, kurumsal ? g.ilce : ''].some((x) => kucuk(x).includes(a))) }))
+    .filter((g) => g.data.length);
 
   return (
     <SafeAreaView style={st.kap} edges={['top']}>
       <View style={st.ust}>
         <TouchableOpacity onPress={() => navigation.goBack()} hitSlop={12} style={{ width: 36 }} accessibilityLabel="Geri"><Ikon ad="geriDon" boyut={28} renkli={renk.metin} /></TouchableOpacity>
         <Text style={st.baslik}>{sadeceBekleyen ? 'Onay bekleyen sporcular' : suz ? suz[0] : 'Sporcu listesi'}</Text>
-        <Text style={st.sayi}>{liste ? gorunen.length : ''}</Text>
+        <Text style={st.sayi}>{liste ? bolumler.reduce((n, g) => n + g.data.length, 0) : ''}</Text>
       </View>
-      <TextInput style={st.ara} value={ara} onChangeText={setAra} placeholder="Ad, branş, il veya kulüp ara"
+      <TextInput style={st.ara} value={ara} onChangeText={setAra} placeholder={kurumsal ? 'Ad, branş, il, ilçe veya kulüp ara' : 'Ad, branş, il veya kulüp ara'}
         placeholderTextColor={renk.metinSolgun} autoCorrect={false}
         returnKeyType="search" onSubmitEditing={() => sonAra.ekle(ara)} />
       {!ara && <SonAramalar arama={sonAra} onSec={setAra} />}
@@ -93,15 +102,17 @@ export default function SporcuListesiScreen({ navigation, route }) {
         </TouchableOpacity>
       )}
       {!!kisitli && <Text style={st.uyari}>{kisitli}</Text>}
+      {tasti && <Text style={st.uyari}>Liste çok uzun: yalnız ilk {AZAMI} sporcu görünüyor.</Text>}
       {liste === null ? <ActivityIndicator color={renk.vurgu} style={{ marginTop: 40 }} /> : (
-        <FlatList keyboardShouldPersistTaps="handled"
-          data={gorunen}
+        <SectionList keyboardShouldPersistTaps="handled"
+          sections={bolumler}
+          renderSectionHeader={({ section: g }) => (g.baslik ? <Text style={st.ilce} accessibilityRole="header">{g.baslik} ({g.data.length})</Text> : null)}
           keyExtractor={(s) => s.id}
           contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 40 }}
           refreshControl={<RefreshControl refreshing={yenile} onRefresh={() => { setYenile(true); yukle(); }} tintColor={renk.vurgu} />}
           ListEmptyComponent={<Text style={st.bos}>{hata || (ara ? 'Aramana uyan sporcu yok.' : 'Kayıtlı sporcu yok.')}</Text>}
           renderItem={({ item: s }) => (
-            <TouchableOpacity style={st.satir} disabled={!KAPSAM[role] || !!kisitli} accessibilityRole="button" accessibilityLabel={`${s.ad || 'Sporcu'}, yolunu aç`}
+            <TouchableOpacity style={st.satir} disabled={!kurumsal} accessibilityRole="button" accessibilityLabel={`${s.ad || 'Sporcu'}, yolunu aç`}
               onPress={() => navigation.navigate('SporcuYolu', { sporcuUid: s.id, rol: role })}>
               <View style={st.harfKutu}><Text style={st.harf}>{(s.ad || '?')[0]}</Text></View>
               <View style={{ flex: 1 }}>
@@ -115,7 +126,7 @@ export default function SporcuListesiScreen({ navigation, route }) {
                   {!s.acik && <Text style={st.etiket}>kısıtlı profil</Text>}
                 </View>
               </View>
-              {!!KAPSAM[role] && !kisitli && <Ikon ad="ileri" boyut={22} renkli={renk.metinSolgun} />}
+              {kurumsal && <Ikon ad="ileri" boyut={22} renkli={renk.metinSolgun} />}
             </TouchableOpacity>
           )}
         />
@@ -133,6 +144,7 @@ const st = StyleSheet.create({
   uyari: { marginHorizontal: 16, marginBottom: 8, color: renk.uyari, fontSize: 12.5, lineHeight: 18 },
   paylas: { marginHorizontal: 16, marginBottom: 8, backgroundColor: renk.vurgu, borderRadius: 12, padding: 14, alignItems: 'center' },
   paylasYazi: { color: renk.metin, fontWeight: '700' },
+  ilce: { color: renk.metin, backgroundColor: renk.zemin, fontSize: 15, fontWeight: '800', paddingTop: 16, paddingBottom: 6 },
   bos: { color: renk.metinSolgun, textAlign: 'center', marginTop: 40 },
   satir: { flexDirection: 'row', gap: 12, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: renk.cizgi },
   harfKutu: { width: 40, height: 40, borderRadius: 20, backgroundColor: renk.yuzey2, alignItems: 'center', justifyContent: 'center' },

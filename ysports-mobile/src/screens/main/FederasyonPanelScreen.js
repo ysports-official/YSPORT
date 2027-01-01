@@ -12,7 +12,7 @@ import DuyuruSil from '../../components/DuyuruSil';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   getFirestore, doc, getDoc, setDoc, collection,
-  addDoc, getDocs, query, where, serverTimestamp, limit,
+  addDoc, getDocs, getDocsFromServer, query, where, serverTimestamp, limit,
 } from 'firebase/firestore';
 import { getApp } from 'firebase/app';
 import { auth } from '../../services/FirebaseConfig';
@@ -81,7 +81,7 @@ export default function FederasyonPanelScreen({ navigation, route }) {
         setStats(x => ({ ...x, lisans: d.lisansSayisi || 0 }));
         const [suzgec] = kapsamSuzgeci('federasyon', d);
         if (suzgec) {
-          const l = (await getDocs(query(collection(db(), 'sporcular'), where(suzgec[0], '==', suzgec[1]), limit(500)))).docs.map(x => ({ id: x.id, ...x.data() }));
+          const l = (await getDocsFromServer(query(collection(db(), 'sporcular'), where(suzgec[0], '==', suzgec[1]), limit(500)))).docs.map(x => ({ id: x.id, ...x.data() }));
           if (active) { setSporcular(l); setStats(x => ({ ...x, sporcu: l.length })); }
         }
       } catch (e) { console.warn('FederasyonPanel bilgi:', e.message); if (active && e.code !== 'permission-denied') setYuklenemedi(true); }
@@ -157,7 +157,7 @@ export default function FederasyonPanelScreen({ navigation, route }) {
     try {
       hukukBak('duyuru', { kurumOnayli: onayli, metin: duyuruText });
       const ref = await addDoc(collection(db(), 'duyurular'), {
-        fedUid: uid, metin: duyuruText, createdAt: serverTimestamp(),
+        fedUid: uid, federasyon: fedAdi, sporDali: kayitliDal, metin: duyuruText, createdAt: serverTimestamp(),
       });
       setDuyurular(prev => [{ id: ref.id, metin: duyuruText, createdAt: Date.now() }, ...prev].slice(0, 10));
       setDuyuruText('');
@@ -167,7 +167,7 @@ export default function FederasyonPanelScreen({ navigation, route }) {
     } finally {
       setDuyuruSaving(false);
     }
-  }, [uid, duyuruText, onayli]);
+  }, [uid, duyuruText, onayli, fedAdi, kayitliDal]);
 
   // ─── Render ─────────────────────────────────────────────────────
   if (yuklenemedi) return <Yuklenemedi baslik="Federasyon Paneli" navigation={navigation} route={route} />;
@@ -249,7 +249,7 @@ export default function FederasyonPanelScreen({ navigation, route }) {
         <SectionTitle>Sporcu Yönetimi</SectionTitle>
         <View style={s.card}>
           <TouchableOpacity activeOpacity={0.85} style={s.btnPrimary} onPress={() => navigation.navigate('SporcuListesi', { role: 'federasyon' })}>
-            <Text style={s.btnText}>Sporcu listesi</Text>
+            <Text style={s.btnText}>Sporcu listesi (il ve ilçe)</Text>
           </TouchableOpacity>
           <TouchableOpacity activeOpacity={0.85} style={[s.btnPrimary, s.btnIkincil, s.mt8]} onPress={() => setLisansModal(true)}>
             <Text style={s.btnText}>Lisans Ver</Text>

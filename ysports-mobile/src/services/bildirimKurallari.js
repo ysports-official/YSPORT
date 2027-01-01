@@ -64,18 +64,19 @@ export function aktiviteBildirimleri(kayitlar = [], { uid, engelliler = [] } = {
 const adAnahtari = (x) => sadelestir(x).replace(/\s+/g, ' ').trim();
 
 /**
- * Sporcuya düşen duyurular: yalnız KENDİ kulübünün ve KENDİ ilinin duyuruları.
- * Federasyon duyurusu (fedUid) gösterilmez: kayıtta branş yok, kime ait olduğu bilinemez.
+ * Sporcuya düşen duyurular: yalnız KENDİ kulübünün, KENDİ ilinin ve KENDİ dalının federasyonunun duyuruları.
+ * Dalı yazılmamış eski federasyon duyurusu gösterilmez: kime ait olduğu bilinemez.
  */
-export function duyuruBildirimleri(kayitlar = [], { kulup, il } = {}) {
-  const k = adAnahtari(kulup); const i = adAnahtari(il);
+export function duyuruBildirimleri(kayitlar = [], { kulup, il, dal } = {}) {
+  const k = adAnahtari(kulup); const i = adAnahtari(il); const b = adAnahtari(dal);
   return kayitlar
     .map((d) => {
       const kulupten = !!k && !!d.kulupUid && adAnahtari(d.kulup) === k;
       const ilden = !!i && d.scope === 'il' && adAnahtari(d.il) === i;
-      if (!kulupten && !ilden) return null;
+      const federasyondan = !!b && !!d.fedUid && adAnahtari(d.sporDali) === b;
+      if (!kulupten && !ilden && !federasyondan) return null;
       const metin = d.metin || d.text || '';
-      const gonderen = kulupten ? d.kulup : `${d.il} il temsilciliği`;
+      const gonderen = kulupten ? d.kulup : ilden ? `${d.il} il temsilciliği` : d.federasyon || `${d.sporDali} federasyonu`;
       return { id: 'd-' + d.id, ikon: kulupten ? 'kulup' : 'duyuru', baslik: d.baslik || gonderen,
         alt: d.baslik ? `${gonderen}\n${metin}` : metin, tamMetin: true, onem: 'bilgi',
         ms: d.createdAt?.toMillis?.() ?? d.ms ?? 0 };

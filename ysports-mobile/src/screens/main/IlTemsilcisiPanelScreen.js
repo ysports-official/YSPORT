@@ -17,9 +17,10 @@ import { ILLER } from '../../services/kartKurallari';
 import { listedenBul } from '../../services/aramaGecmisi';
 import DuyuruSil from '../../components/DuyuruSil';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { getFirestore, doc, getDoc, setDoc, collection, addDoc, getDocs,
+import { getFirestore, doc, getDoc, setDoc, collection, addDoc, getDocs, getDocsFromServer,
   query, where, orderBy, limit, serverTimestamp } from 'firebase/firestore';
 import { getApp } from 'firebase/app';
+import { ilceBul, ilcelereBol } from '../../services/ilceListesi';
 import { adayBekliyor } from '../../services/bugunKurallari';
 import { puanlanabilir } from '../../services/puanDurumu';
 import { sgdDogrula, kocPuaniKaydet } from '../../services/SgdSync';
@@ -48,6 +49,7 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
   const [islem, setIslem] = useState('');
   const [yollar, setYollar] = useState({});       // sporcunun telefonunun yazdığı özet: ölçüm, imza, teklif
   const [kulupler, setKulupler] = useState([]);
+  const [acikIlce, setAcikIlce] = useState({});   // dokunulan ilçe başlıkları
   const [duyurular, setDuyurular] = useState([]);
   const duyuruMesgul = useRef(false);
   const [duyuruText, setDuyuruText] = useState('');
@@ -95,19 +97,16 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
     })();
   }, []);
 
+  // Bağlantı yokken getDocs boş liste döndürür: "sporcu yok" yazmak yanlış olurdu. Onaysız hesabın reddi beklenen durumdur.
+  const okunamadi = (e) => { if (e.code !== 'permission-denied') setYuklenemedi(true); };
+
   const fetchStats = async (il) => {
     if (!il) return;
     try {
       // ponytail: count queries via getDocs length — good enough for now, upgrade to count() aggregation if >10k docs
-      const [ilSnap, sehirSnap, kSnap] = await Promise.all([
-        ...['il', 'sehir'].map((a) => getDocs(query(collection(db(), 'sporcular'), where(a, '==', il), limit(500)))),
-        getDocs(query(collection(db(), 'kulupler'),  where('sehir', '==', il), limit(500))),
-      ]);
-      const thisMonth = new Date(); thisMonth.setDate(1); thisMonth.setHours(0,0,0,0);
-      const kayit = new Map([...ilSnap.docs, ...sehirSnap.docs].map((d) => [d.id, d.data().createdAt?.toDate?.()]));
-      const yeniKayit = [...kayit.values()].filter((t) => t >= thisMonth).length;
+      const kSnap = await getDocs(query(collection(db(), 'kulupler'),  where('sehir', '==', il), limit(500)));
       setKulupler(kSnap.docs.map((d) => ({ id: d.id, ...d.data() })).filter((k) => k.onayli === true));
-      setStats({ sporcu: kayit.size, kulup: kSnap.size, yeniKayit });
+      setStats((x) => ({ ...x, kulup: kSnap.size }));
     } catch (e) { console.warn('fetchStats:', e); }
   };
 
@@ -116,15 +115,17 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
     try {
       // Kayıtlarda il bilgisi 'il' veya 'sehir' alanında olabiliyor; ikisi birleştirilir.
       const [a, b] = await Promise.all([
-        getDocs(query(collection(db(), 'sporcular'), where('il', '==', il), limit(100))),
-        getDocs(query(collection(db(), 'sporcular'), where('sehir', '==', il), limit(100))),
+        getDocsFromServer(query(collection(db(), 'sporcular'), where('il', '==', il), limit(500))),
+        getDocsFromServer(query(collection(db(), 'sporcular'), where('sehir', '==', il), limit(500))),
       ]);
       const m = new Map();
       [...a.docs, ...b.docs].forEach(d => m.set(d.id, { id: d.id, ...d.data() }));
       const l = [...m.values()];
       setSporcularim(l);
+      const ayBasi = new Date(); ayBasi.setDate(1); ayBasi.setHours(0, 0, 0, 0);
+      setStats((x) => ({ ...x, sporcu: l.length, yeniKayit: l.filter((s) => s.createdAt?.toDate?.() >= ayBasi).length }));
       yollariOku(l).then(setYollar);
-    } catch (e) { console.warn('fetchSporcularim:', e); }
+    } catch (e) { console.warn('fetchSporcularim:', e); okunamadi(e); }
   };
 
   const handleDogrula = async (a) => {
@@ -147,14 +148,14 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
   const fetchPending = async (il) => {
     if (!il) return;
     try {
-      const snap = await getDocs(query(
+      const snap = await getDocsFromServer(query(
         collection(db(), 'pendingAthletes'),
         where('il', '==', il),
         orderBy('createdAt', 'desc'),
-        limit(20),
+        limit(300),   // karar verilenler de sayılır: 20'de eski bekleyen aday görünmüyordu
       ));
       setPending(snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(adayBekliyor));
-    } catch (e) { console.warn('fetchPending:', e); }
+    } catch (e) { console.warn('fetchPending:', e); okunamadi(e); }
   };
 
   const fetchDuyurular = async (il) => {
@@ -208,9 +209,11 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
 
   const handleIlceEkle = async () => {
     if (!ilceInput.trim()) { Alert.alert('İlçe boş', 'Önce ilçenin adını yaz.'); return; }
+    const yeni = ilceBul(kayitliIl, ilceInput);
+    if (!yeni) { Alert.alert('İlçe bulunamadı', kayitliIl ? `${kayitliIl} ilinde böyle bir ilçe yok. Adını kontrol et.` : 'Önce görev ilini kaydet.'); return; }
     try {
       // Panel `ilce` dizisini okur; alt koleksiyona yazılan ilçe yeniden açınca kayboluyordu.
-      const ilce = [...new Set([...(temsilci.ilce || []), ilceInput.trim()])];
+      const ilce = [...new Set([...(temsilci.ilce || []), yeni])];
       await setDoc(doc(db(), 'ilTemsilcileri', uid), { ilce }, { merge: true });
       setTemsilci(t => ({ ...t, ilce }));
       setIlceInput('');
@@ -235,6 +238,9 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
     } catch (e) { console.warn('saveProfile:', e); Alert.alert('Hata', 'Kaydedilemedi.'); }
     finally { setSaving(false); }
   };
+
+  const ilceler = ilcelereBol(sporcularim, kulupler);
+  const acik = (g) => acikIlce[g.baslik] ?? sporcularim.length <= 30;   // kalabalık ilde kartlar dokununca çizilir
 
   if (yuklenemedi) return <Yuklenemedi baslik="İl Temsilcisi Paneli" navigation={navigation} route={route} />;
   if (loading) {
@@ -346,7 +352,13 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
         )}
         {sporcularim.length === 0
           ? <View style={s.card}><Text style={s.muted}>Bu ilde kayıtlı sporcu yok.</Text></View>
-          : sporcularim.map(a => {
+          : ilceler.map((g) => (
+            <React.Fragment key={g.baslik}>
+            <TouchableOpacity style={s.ilceBaslik} accessibilityRole="button" accessibilityState={{ expanded: acik(g) }} onPress={() => setAcikIlce((x) => ({ ...x, [g.baslik]: !acik(g) }))}>
+              <Text style={[s.white, { flex: 1 }]}>{g.baslik} ({g.data.length})</Text>
+              <I name={acik(g) ? 'chevron-up' : 'chevron-down'} size={22} color={C.muted} />
+            </TouchableOpacity>
+            {acik(g) && g.data.map(a => {
             const y = yol({ sporcu: a, ...yollar[a.id] });
             const deger = piyasaDegeri({ sgd: a.sgdScore, gelisim: a.sgdGelisim, kocPuani: a.kocPuani });
             return (
@@ -379,7 +391,9 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
                 </View>
               </View>
             );
-          })}
+            })}
+            </React.Fragment>
+          ))}
 
         {temsilci.onayli === true && <SosyalOnay sporcular={sporcularim}
           onDegis={(id, ag, deger) => setSporcularim((l) => l.map((x) => (x.id === id ? { ...x, sosyalDogrulama: { ...x.sosyalDogrulama, [ag]: deger } } : x)))} />}
@@ -388,13 +402,13 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
         <Text style={s.sectionTitle}>Kulüplerim ({kulupler.length})</Text>
         {kulupler.length === 0
           ? <View style={s.card}><Text style={s.muted}>İlinde onaylı kulüp yok.</Text></View>
-          : kulupler.map((k) => {
+          : [...kulupler].sort((x, z) => (x.ilce || 'zz').localeCompare(z.ilce || 'zz', 'tr')).map((k) => {
             const l = sporcularim.filter((x) => x.kulup === k.kulupAdi), d = [...dagilim(l, yollar)].sort((x, z) => z.n - x.n)[0];
             return (
               <View key={k.id} style={[s.card, s.row]}>
                 <View style={{ flex: 1 }}>
                   <Text style={s.white}>{k.kulupAdi}</Text>
-                  <Text style={s.muted}>{l.length} sporcu{d ? ` · en çok bekleyen adım: ${d.ad}` : ''}</Text>
+                  <Text style={s.muted}>{k.ilce || 'İlçesi yazılmamış'} · {l.length} sporcu{d ? ` · en çok bekleyen adım: ${d.ad}` : ''}</Text>
                 </View>
                 {!!k.telefon && <TouchableOpacity style={s.smallBtn} onPress={() => Linking.openURL(`tel:${String(k.telefon).replace(/[^\d+]/g, '')}`).catch(() => {})}><Text style={s.smallBtnText}>Ara</Text></TouchableOpacity>}
               </View>
@@ -500,6 +514,7 @@ const s = StyleSheet.create({
   card:         { backgroundColor: C.card, borderWidth: 1, borderColor: C.border, borderRadius: 12, padding: 14, marginBottom: 4 },
   ilBig:        { color: C.white, fontSize: 24, fontWeight: '800', marginBottom: 6 },
   ilceler:      { color: C.muted, fontSize: 12, marginBottom: 10 },
+  ilceBaslik:   { flexDirection: 'row', alignItems: 'center', minHeight: 44, paddingHorizontal: 4 },
   row:          { flexDirection: 'row', alignItems: 'center' },
   input:        { backgroundColor: renk.zemin, borderWidth: 1, borderColor: C.border, borderRadius: 8, color: C.white, paddingHorizontal: 12, paddingVertical: 10, marginBottom: 10, fontSize: 14 },
   smallBtn:     { backgroundColor: C.primary, borderRadius: 8, paddingHorizontal: 14, paddingVertical: 10 },
