@@ -10,7 +10,7 @@ export const konular = {
   jd_senyurt: ['hülya şenyurt', 'ilk madalyalı kadın sporcumuz', 'barselona bronz', 'barselona maçı'],
   jd_vedat: ['vedat albayrak', 'kayra özdemir', 'albayrak kim', 'hava durumu'],
   jd_riner: ['teddy riner', 'fransız judocu', 'riner kim', 'teddy ayı'],
-  jd_japonlar: ['yamashita', 'nomura', 'ryoko tamura', 'japon balığı'],
+  jd_japonlar: ['yamashita', 'nomura', 'tadahiro nomura', 'japon balığı'],
   jd_geesink: ['geesink', 'hollandalı judocu', 'japonya dışından ilk şampiyon', 'japonya gezisi'],
   jd_dusme: ['ukemi', 'düşmeyi öğrenmek', 'düşmekten korkmak', 'düşen uçak'],
   jd_atis: ['seoi nage', 'atış çeşitleri', 'uchi mata', 'atışma türküsü'],
@@ -22,6 +22,11 @@ export const konular = {
   jd_antrenman: ['judo dersi nasıl', 'ısınma nasıl', 'evde judo', 'matematik dersi'],
   jd_baslangic: ['başlamak istiyorum', 'kızlar yapabilir mi', 'judo zararlı mı', 'gece kulübü'],
   jd_farklar: ['güreşle farkı', 'jujutsuyla farkı', 'karateyle farkı', 'fark sınavı'],
+  jd_abe: ['uta abe', 'hifumi abe', 'judocu kardeşler', 'abi kardeş şarkısı'],
+  jd_tani: ['ryoko tani', 'anne judocu', 'yawara', 'anneler günü'],
+  jd_inoue: ['inoue', 'annesinin fotoğrafı', 'uchi mata ustası', 'fotoğraf makinesi'],
+  jd_rineryenen: ['riner yenilgisi', 'kageura', 'ateşi yakan judocu', 'soba yakmak'],
+  jd_kanoegitim: ['öğretmen kano', 'ilk asyalı üye', 'dan derecesini getiren', 'öğretmenler günü'],
 };
 export const tuzaklar = ['Ronda Rousey kimdir', 'Naim kimdir', 'bugün maç var mı', 'judogi fiyatı', 'maç canlı izle', 'uçak bileti', 'dünkü maçı kim kazandı'];
 export const sabit = [

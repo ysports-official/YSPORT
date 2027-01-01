@@ -12,21 +12,21 @@
 | 70 Muay Thai | 34 | 183 / 11 / 7 (201 soru; ayarlanmadan önceki yeni sorularda 24 / 7 / 3) | 0 |
 | 1 Futbol | 34 | ilk deneme 81 / 16 / 5, düzeltmeden sonra 99 / 3 / 0 (102 soru) | 0 (ilk denemede 2) |
 | 43 MMA | 29 | ilk deneme 63 / 16 / 8, düzeltmeden sonra 80 / 3 / 4 (87 soru) | 0 |
-| 55 Kılıç Oyunları | 24 | ilk deneme 56 / 9 / 7, sonra 67 / 1 / 4 (72 soru) | 0 (ilk denemede 2) |
+| 55 Kılıç Oyunları (2. tur) | 27 | ilk deneme 74 / 5 / 2, sonra 79 / 0 / 2 (81 soru) | tuzakta ilk denemede 1, sonda 0 |
 | 62 Powerlifting | 26 | ilk deneme 59 / 13 / 6, sonra 71 / 2 / 5 (78 soru) | 0 (ilk denemede 1) |
 | 49 Ritmik Jimnastik | 25 | ilk deneme 62 / 10 / 3, sonra 73 / 0 / 2 (75 soru) | 0 |
-| 50 Trampolin | 23 | ilk deneme 54 / 12 / 3, sonra 65 / 2 / 2 (69 soru) | 0 (ilk denemede 1) |
-| 24 Kızak | 23 | ilk deneme 57 / 9 / 3, sonra 68 / 1 / 0 (69 soru) | 0 |
+| 50 Trampolin (2. tur) | 27 | ilk deneme 74 / 4 / 3, sonra 77 / 1 / 3 (81 soru) | tuzakta 0 |
+| 24 Kızak (2. tur) | 27 | ilk deneme 76 / 4 / 1, sonra 79 / 2 / 0 (81 soru) | tuzakta 0; eski tuzak sorusu Humphries artık konu, yerine Friedrich kondu |
 | 3 Voleybol | 25 | ilk deneme 63 / 5 / 7, sonra 72 / 0 / 3 (75 soru) | 0 (ilk denemede 1) |
-| 15 Taekwondo | 22 | ilk deneme 44 / 17 / 5, sonra 60 / 0 / 6 (66 soru) | 0 |
+| 15 Taekwondo (2. tur) | 27 | ilk deneme 76 / 1 / 4, sonra 76 / 1 / 4 (81 soru) | tuzakta 0 |
 | 2 Basketbol | 29 | ilk deneme 70 / 11 / 6, sonra 81 / 0 / 6 (87 soru) | 0 |
-| 5 Boks | 22 | ilk deneme 56 / 8 / 2, sonra 65 / 0 / 1 (66 soru) | 0 (ilk denemede 2) |
-| 16 Karate | 24 | ilk deneme 58 / 11 / 3, sonra 66 / 3 / 3 (72 soru) | 0 (ilk denemede 1) |
-| 6 Güreş | 23 | ilk deneme 61 / 6 / 2, sonra 64 / 4 / 1 (69 soru) | 0 (ilk denemede 2) |
+| 5 Boks (2. tur) | 27 | ilk deneme 76 / 3 / 2, sonra 79 / 1 / 1 (81 soru) | tuzakta ilk denemede 1, sonda 0 (biri kalıp söz listesiyle) |
+| 16 Karate (2. tur) | 27 | ilk deneme 76 / 3 / 2, sonra 78 / 1 / 2 (81 soru) | tuzakta 0 |
+| 6 Güreş (2. tur) | 27 | ilk deneme 73 / 7 / 1, sonra 79 / 1 / 1 (81 soru) | tuzakta 0 |
 | 7 Yüzme (2. tur) | 27 | ilk deneme 71 / 8 / 2, sonra 78 / 1 / 2 (81 soru) | tuzakta ilk denemede 1, sonda 0 (kalıp söz listesiyle) |
 | 42 Kickboks (2. tur) | 27 | ilk deneme 70 / 9 / 2, sonra 76 / 4 / 1 (81 soru) | tuzakta 0 |
 | 31 Atletizm (2. tur) | 27 | ilk deneme 72 / 6 / 3, sonra 79 / 0 / 2 (81 soru) | tuzakta 0 |
-| 14 Judo | 22 | ilk deneme 60 / 6 / 0, sonra 64 / 2 / 0 (66 soru) | 0 |
+| 14 Judo (2. tur) | 27 | ilk deneme 75 / 3 / 3, sonra 79 / 1 / 1 (81 soru) | tuzakta 0 |
 | 9 Halter (2. tur) | 27 | ilk deneme 75 / 3 / 3, sonra 78 / 0 / 3 (81 soru) | tuzakta 0 |
 | 10 Cimnastik (2. tur) | 27 | ilk deneme 71 / 6 / 1 (78 soru), sonra 79 / 1 / 1 (81 soru) | tuzakta ilk denemede 1, sonda 0 (kalıp söz listesiyle) |
 | 4 Tenis (2. tur) | 27 | ilk deneme 70 / 9 / 2, sonra 78 / 1 / 2 (81 soru) | tuzakta ilk denemede 1, sonda 0 (kalıp söz listesiyle) |

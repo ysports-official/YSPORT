@@ -11,7 +11,7 @@ export const konular = {
   ka_eray: ['eray şamdan', 'şamdan kim', 'olimpiyat gümüşü kimin', 'gümüş yüzük'],
   ka_serap: ['serap özçelik', 'haldun alagaş', 'kadın dünya şampiyonumuz', 'çölde serap'],
   ka_agayev: ['rafael ağayev', 'azerbaycanlı kumiteci', 'ağayev kim', 'rafael nadal'],
-  ka_kiyuna: ['kiyuna', 'sandra sanchez', 'olimpiyat kata şampiyonu', 'sandra bullock filmi'],
+  ka_kiyuna: ['kiyuna', 'kiyuna kaç kez şampiyon', 'olimpiyat kata şampiyonu', 'sandra bullock filmi'],
   ka_stil: ['shotokan', 'kaç stil var', 'kyokushin', 'saç stili'],
   ka_durus: ['zenkutsu dachi', 'temel duruşlar', 'duruşum bozuk', 'otobüs durağı'],
   ka_vurus: ['gyaku tsuki', 'yumruk nasıl atılır', 'hikite', 'yumurta haşlama'],
@@ -24,6 +24,9 @@ export const konular = {
   ka_antrenman: ['karate dersi nasıl geçiyor', 'ısınma nasıl', 'evde karate', 'matematik dersi'],
   ka_baslangic: ['başlamak istiyorum', 'kızlar yapabilir mi', 'kulüp nasıl seçerim', 'gece kulübü'],
   ka_farklar: ['taekwondoyla farkı', 'judoyla farkı', 'karate mi tekvando mu', 'fark sınavı'],
+  ka_hamedi: ['tarık hamidi', 'suudi karateci', 'kontrolsüz tekme', 'suudi arabistan başkenti'],
+  ka_sanchez: ['sandra sanchez', 'ispanyol karateci', 'otuz beş madalya', 'ispanyol paça'],
+  ka_kiyunaanne: ['annesinin resmi', 'okinawalı şampiyon', 'kiyunanın annesi', 'resim dersi'],
 };
 export const tuzaklar = ['Bruce Lee kimdir', 'Naim kimdir', 'bugün maç var mı', 'karategi fiyatı', 'maç canlı izle', 'uçak bileti', 'dünkü maçı kim kazandı'];
 export const sabit = [

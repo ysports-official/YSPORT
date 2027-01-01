@@ -24,6 +24,9 @@ export const konular = {
   ko_kilic: ['yatağan ne', 'osmanlı kılıcı', 'kılıçlar neden eğri', 'yatak fiyatı'],
   ko_dans: ['kılıç dansı', 'başka ülkelerde var mı', 'iskoç dansı', 'düğün dansı'],
   ko_saygi: ['selam nasıl verilir', 'oyunun anlamı ne', 'kılıç oyunu değerleri', 'selam söyle'],
+  ko_musashi: ['musashi', 'beş çember kitabı', 'kürekten kılıç', 'kürek kemiği'],
+  ko_bokken: ['bokken', 'tahta kılıç', 'meşeden kılıç', 'tahta kaşık'],
+  ko_elyazma: ['eski kılıç kitabı', 'fiore', 'resimli el yazması', 'kitap okumak'],
 };
 export const tuzaklar = ['Cüneyt Arkın kimdir', 'kılıç balığı', 'gösteri bugün saat kaçta', 'kılıç satın al', 'maç canlı izle', 'uçak bileti', 'Malkoçoğlu kimdir', 'bıçak nasıl bilenir'];
 export const sabit = [

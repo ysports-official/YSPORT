@@ -23,6 +23,10 @@ export const konular = {
   gr_antrenman: ['güreş dersi nasıl', 'ısınma nasıl', 'güreş antrenmanında neler var', 'matematik dersi'],
   gr_baslangic: ['başlamak istiyorum', 'güreş zararlı mı', 'kulüp nasıl seçerim', 'gece kulübü'],
   gr_malzeme: ['ne giyilir', 'güreş ayakkabısı', 'kulaklık şart mı', 'kırtasiye malzemesi'],
+  gr_gardner: ['rulon gardner', 'karelini yenen', 'çiftlikte büyüyen', 'süt fiyatı'],
+  gr_karelinkaldir: ['ters bel kavrama', 'yerdeki rakibi kaldırmak', 'karelinin hareketi', 'vinç kaldırma'],
+  gr_sadulaev: ['sadulayev', 'rus tankı', 'dağıstanlı dünya şampiyonu', 'tank oyunu'],
+  gr_lopezveda: ['lopezin vedası', 'mindere pabuç bırakmak', 'güreşi bırakma geleneği', 'veda mektubu'],
 };
 export const tuzaklar = ['Undertaker kimdir', 'Naim kimdir', 'bugün maç var mı', 'güreş mayosu fiyatı', 'maç canlı izle', 'uçak bileti', 'dünkü maçı kim kazandı'];
 export const sabit = [
