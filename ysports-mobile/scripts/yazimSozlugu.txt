@@ -398,6 +398,7 @@ alanya
 alanya'da
 alarak
 alaşağı
+alay
 alayım
 albayrak
 albert
@@ -1464,6 +1465,7 @@ bağlayıcı
 bağlı
 bağlıdır
 bağlılık
+bahar
 bahçe
 bahçede
 bahçedeki
@@ -1585,8 +1587,10 @@ banttan
 bar
 baraj
 barajı
+barajını
 barajlar
 barajlarda
+barajları
 barcelona'da
 barcelona'nın
 bardağı
@@ -1974,6 +1978,7 @@ belirlediği
 belirleme
 belirlemez
 belirlendi
+belirlenecek
 belirlenen
 belirlenir
 belirlenmedi
@@ -2314,6 +2319,7 @@ birinciliği
 birinciliğinde
 birinciliğinden
 birinciliğine
+birinciliğinin
 birinciliğiyle
 birincilikleri
 birincinin
@@ -2492,6 +2498,7 @@ boksunun
 boksuyla
 bol
 bolu
+bolu'da
 bone
 boran
 borcu
@@ -2750,6 +2757,7 @@ bulunursan
 bulur
 bulursun
 bulurum
+buluşması
 buluşmasıdır
 buluştuğu
 buluşturan
@@ -2907,6 +2915,7 @@ celal
 celtics
 celtics'in
 cem
+cenevre
 cep
 ceplere
 cepleri
@@ -3663,6 +3672,7 @@ dansa
 dansçılar
 dansı
 dansıdır
+dansın
 dansında
 dansından
 dansını
@@ -3883,6 +3893,7 @@ dekontlar
 dekontları
 dekonttaki
 dekontu
+dekor
 delegeye
 deliğe
 deliği
@@ -4817,6 +4828,7 @@ düşmeyi
 düşmüyorsa
 düşük
 düşükse
+düşüktür
 düşülerek
 düşülür
 düşülüyordu
@@ -5074,6 +5086,7 @@ ekim
 ekim'de
 ekim'dedir
 ekimde
+ekimdeki
 ekip
 ekiple
 ekipler
@@ -5977,6 +5990,7 @@ geçildi
 geçilen
 geçilir
 geçilmeden
+geçilmeli
 geçilmez
 geçince
 geçip
@@ -6158,6 +6172,7 @@ genel
 genelde
 genelgesinde
 geneli
+genelinde
 genellikle
 geniş
 genişlet
@@ -7700,6 +7715,7 @@ iki
 ikiden
 ikili
 ikilide
+ikilisinde
 ikimiz
 ikinci
 ikincide
@@ -8687,6 +8703,7 @@ kampıyla
 kamplar
 kamplara
 kamplarda
+kampları
 kamplarla
 kampta
 kamptaki
@@ -9073,6 +9090,7 @@ kategorilerden
 kategorileri
 kategorilerinde
 kategorinde
+kategorinden
 kategorini
 kategorinin
 kategorisi
@@ -10929,6 +10947,7 @@ merkezlerdir
 merkezlere
 merkezleri
 merkezleridir
+merkezlerinin
 merkezli
 mermi
 mersin
@@ -11357,6 +11376,7 @@ obuaya
 ocağı
 ocağının
 ocak
+ocak'a
 ocak'ta
 ocakta
 odaklanamıyorum
@@ -11867,7 +11887,6 @@ oynamaz
 oynamış
 oynanabilen
 oynanabilir
-oynanabiliyordu
 oynanacak
 oynanamaz
 oynanan
@@ -12749,6 +12768,7 @@ puanlar
 puanlara
 puanları
 puanların
+puanlarında
 puanlarının
 puanlı
 puanlık
@@ -12825,6 +12845,7 @@ rapor
 raporlar
 raporlara
 raporları
+raporlarıyla
 raporu
 raporum
 raporun
@@ -13803,6 +13824,7 @@ sınıfına
 sınıfında
 sınıfını
 sınıfıyla
+sınıflandırılacaklar
 sınıflandırıp
 sınıflandırma
 sınıflandırması
@@ -14133,6 +14155,7 @@ sonuçlarını
 sonuçlarınla
 sonuçtan
 sonuna
+sonuncu
 sonunda
 sonundaki
 sonundan
@@ -14775,6 +14798,7 @@ süzülürsün
 şnorkelle
 şort
 şortu
+şov
 şöhreti
 şövalye
 şöyledir
@@ -15362,6 +15386,7 @@ telinden
 telini
 telsiz
 telsizdir
+tema
 temas
 teması
 temasına
@@ -15371,6 +15396,7 @@ temaslı
 temassız
 temasta
 temastan
+temaya
 temel
 temelden
 temeli
@@ -15757,6 +15783,7 @@ turnuvasıyla
 turnuvaya
 turnuvayla
 turu
+turu'na
 turu'nu
 turun
 turuncu
@@ -16380,6 +16407,7 @@ varlığını
 varmadan
 varmış
 varsa
+varsan
 varsayılan
 vasi
 vasili
@@ -17381,6 +17409,7 @@ yazman
 yazmanız
 yazmanızı
 yazmanla
+yazması
 yazmayacağız
 yazmayan
 yazmayı
