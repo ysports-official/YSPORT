@@ -116,7 +116,7 @@ export function dalCevapla(sporId, soru) {
   if (engel && !SPOR_SOZU.test(metin)) return engel;
   if (TAHMIN.test(metin)) return { tur: 'tahmin', metin: 'Yetenek ya da gelecek tahmini yapmam; kimse bunu bir ölçümle bilemez. Sonuçlarını kaydedersen kendi gelişimini görürsün.' };
   const diger = baskaDal(s, metin);
-  const bulunan = ans.length ? ara(ans, soru, s.name) : [], yabanci = BILINMEZ.test(metin) || (s.id === 52 && /\bkrose/.test(metin)) || (s.id === 35 && /\bucak/.test(metin)) || (s.id === 39 && /\bplan\b/.test(metin)) || /\b(voltaj|dort dortluk)\b/.test(metin), tutan = yabanci ? [] : bulunan.filter((x) => x.puan >= ESIK), sec = (l) => l.slice(0, 3).map(({ id, soru: o }) => ({ id, soru: o }));
+  const bulunan = ans.length ? ara(ans, soru, s.name) : [], yabanci = BILINMEZ.test(metin) || (s.id === 52 && /\bkrose/.test(metin)) || (s.id === 35 && /\bucak/.test(metin)) || (s.id === 39 && /\bplan\b/.test(metin)) || /\b(voltaj|dort dortluk|yol tarifi)\b/.test(metin), tutan = yabanci ? [] : bulunan.filter((x) => x.puan >= ESIK), sec = (l) => l.slice(0, 3).map(({ id, soru: o }) => ({ id, soru: o }));
   if (diger) return { tur: 'dal', dal: diger.id, metin: `Ben ${s.name} ajanıyım. Bunu ${diger.name} ajanına sor.`, ...(tutan.length && { ilgili: sec(tutan) }) };
   const c = kuralla(s, ek, metin);
   // "Kavga edersem kaç maç ceza alırım?" kural sorusudur; dalın ceza konusu cevaplar.
