@@ -14,6 +14,19 @@ export const konular = {
   kt_antrenman: ['kriket dersi nasıl', 'ısınma nasıl', 'evde kriket', 'matematik dersi'],
   kt_baslangic: ['başlamak istiyorum', 'kaç yaşında kriket', 'kızlar oynayabilir mi', 'gece kulübü'],
   kt_farklar: ['beyzbolla farkı', 'krokeyle farkı', 'softbolla farkı', 'fark sınavı'],
+  kt_googly: ['googly', 'top ters döndü', 'kandırma topu', 'google haritalar'],
+  kt_fazla: ['no ball', 'wide', 'ekstra sayı', 'fazla mesai'],
+  kt_serbest: ['free hit', 'serbest vuruş', 'çizgiyi geçen atıcı', 'serbest meslek'],
+  kt_powerplay: ['powerplay', 'saha kısıtlaması', 'çember dışında kaç oyuncu', 'power bank'],
+  kt_superover: ['super over', 'eşit biterse', 'maç eşitlenirse', 'süper market'],
+  kt_drs: ['drs', 'video inceleme', 'üçüncü hakem', 'video indir'],
+  kt_yagmur: ['yağmur yağarsa', 'dls', 'duckworth', 'yağmur duası'],
+  kt_salon: ['salon kriketi', 'kapalı alanda oynamak', 'indoor cricket', 'düğün salonu'],
+  kt_ashes: ['ashes', 'ingiltere avustralya serisi', 'küllerin hikayesi', 'kül tablası'],
+  kt_toprenk: ['topun rengi', 'pembe top', 'topun içi', 'pembe ev'],
+  kt_sopa: ['sopa hangi ağaç', 'söğüt', 'yeni sopa', 'ağaç dikme'],
+  kt_isaret: ['hakem işaretleri', 'hakem parmak kaldırdı', 'hakem kollarını açtı', 'trafik işareti'],
+  kt_howzat: ['howzat', 'hakeme bağırıyorlar', 'appeal', 'apple telefon'],
 };
 export const tuzaklar = ['Naim kimdir', 'Messi kimdir', 'bugün maç var mı', 'sopa fiyatı ne kadar', 'maçı canlı izle', 'uçak bileti', 'dünkü maçı kim kazandı'];
 export const sabit = [

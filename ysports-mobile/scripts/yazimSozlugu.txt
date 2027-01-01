@@ -5,6 +5,7 @@ a'ya
 ab'de
 aba
 abada
+abbas
 abc
 abd
 abd'de
@@ -72,6 +73,7 @@ açıklayana
 açıklığı
 açıklığını
 açıkta
+açıktan
 açıktır
 açıl
 açılabilir
@@ -119,6 +121,7 @@ açısını
 açıyı
 açıyla
 açıyor
+açıyorsa
 açıyorsun
 açma
 açmadı
@@ -194,6 +197,7 @@ adının
 adınız
 adıyaman
 adıyla
+adil
 adla
 adlandırılır
 adlar
@@ -235,6 +239,7 @@ ağacın
 ağacından
 ağaç
 ağaçlara
+ağaçtan
 ağaçtandı
 ağalık
 ağası
@@ -247,6 +252,8 @@ ağırı
 ağırlama
 ağırlar
 ağırlaşabilir
+ağırlaşır
+ağırlaşırdı
 ağırlaştır
 ağırlığı
 ağırlığıdır
@@ -423,7 +430,9 @@ alanına
 alanında
 alanındaki
 alanından
+alanının
 alanlar
+alanlara
 alanları
 alanlarında
 alanlarını
@@ -1115,6 +1124,7 @@ atagün
 atağa
 atağı
 atak
+atalarından
 atalık
 atalım
 atama
@@ -1129,6 +1139,7 @@ atar
 atarak
 atarım
 atarken
+atarsa
 atarsam
 atarsan
 atarsın
@@ -1148,6 +1159,7 @@ atıcılığın
 atıcılık
 atıcılıkta
 atıcımızdır
+atıcının
 atıcısı
 atıdır
 atığı
@@ -1186,8 +1198,10 @@ atışın
 atışına
 atışında
 atışını
+atışının
 atışla
 atışlar
+atışlara
 atışları
 atışlarına
 atışlarında
@@ -1294,6 +1308,7 @@ attığı
 attığın
 attır
 atv
+aut
 av
 ava
 avantaj
@@ -1347,6 +1362,7 @@ aya
 ayağa
 ayağı
 ayağım
+ayağıma
 ayağımı
 ayağın
 ayağına
@@ -1369,6 +1385,7 @@ ayakkabıyı
 ayakkabıyla
 ayakla
 ayakladır
+ayaklanmayı
 ayaklar
 ayaklara
 ayakları
@@ -1414,6 +1431,7 @@ ayırır
 ayırma
 ayırmak
 ayırmayı
+ayırt
 aykaç
 aykırı
 aykırıdır
@@ -1481,6 +1499,7 @@ azalma
 azalmazsa
 azalt
 azaltarak
+azaltılır
 azaltır
 azaltma
 azalttığı
@@ -1745,6 +1764,7 @@ barselona'dan
 bartın
 bas
 basabilir
+basabilirsin
 basacağını
 basamağa
 basamağı
@@ -1799,6 +1819,7 @@ basmak
 basmalıydı
 basmasın
 basmaz
+bastı
 bastığı
 bastır
 bastırarak
@@ -1810,6 +1831,7 @@ bastırma
 bastırmak
 bastırması
 bastırmasıdır
+bastırmıştı
 baston
 bastonlar
 bastonları
@@ -2081,6 +2103,7 @@ beklerim
 beklersin
 bekletir
 bekletme
+bekletmeden
 bekleyeceğini
 bekleyen
 bekleyeni
@@ -2091,6 +2114,7 @@ bekliyordun
 bekliyoruz
 bektaşi
 bel
+bela
 belçikalı
 belçikalıdır
 belde
@@ -2177,6 +2201,7 @@ bengisu
 beni
 benim
 benimsediği
+benzediği
 benzer
 benzeri
 benzerleri
@@ -2348,6 +2373,7 @@ bileğe
 bileği
 bileğimi
 bileğin
+bileğine
 bileğini
 bileğinle
 bilek
@@ -2656,6 +2682,7 @@ bize
 bizim
 black
 bloğu
+bloğundan
 blok
 bloklar
 bloklara
@@ -2831,6 +2858,7 @@ bölgesel
 bölgesi
 bölgesidir
 bölgesinde
+bölgesindeki
 bölgesine
 bölgesiyle
 bölgeye
@@ -2862,6 +2890,7 @@ bölünen
 bölünür
 böyle
 böylece
+böyledir
 böyleyken
 branş
 branşa
@@ -3057,6 +3086,7 @@ bükmek
 bükmez
 bükük
 büküktür
+büküldüğü
 bükülme
 bükülmesi
 bükülmesin
@@ -3416,6 +3446,9 @@ cüzdan
 çarparsam
 çarparsan
 çarpı
+çarpılma
+çarpıp
+çarpışma
 çarpışmamak
 çarpışmayı
 çarpıyor
@@ -3425,6 +3458,7 @@ cüzdan
 çarpma
 çarpmak
 çarpması
+çarptı
 çarptırıp
 çarptıysan
 çarşamba
@@ -3436,7 +3470,9 @@ cüzdan
 çatısında
 çatısındadır
 çatışması
+çatladı
 çatlak
+çatlamasın
 çavuşoğlu
 çayır
 çayırda
@@ -3471,12 +3507,14 @@ cüzdan
 çekim
 çekimde
 çekimdir
+çekime
 çekimi
 çekimine
 çekince
 çekinen
 çekinenler
 çekinme
+çekinmeden
 çekinmek
 çekip
 çekiş
@@ -3523,6 +3561,7 @@ cüzdan
 çemberde
 çembere
 çemberi
+çemberin
 çemberle
 çene
 çeneden
@@ -3665,7 +3704,9 @@ cüzdan
 çıkmış
 çıkmıyor
 çıkrık
+çıksa
 çıktı
+çıktığı
 çıktığında
 çıktıysan
 çıldır
@@ -3755,6 +3796,7 @@ cüzdan
 çizilir
 çizilmeyi
 çizim
+çizime
 çizip
 çizme
 çizmekti
@@ -3838,6 +3880,7 @@ cüzdan
 çukurda
 çukurdur
 çukurla
+çukurlar
 çukurlara
 çukurlaştırmak
 çukurlu
@@ -3998,6 +4041,7 @@ damlaları
 dan
 danış
 danışılır
+danışır
 danışmanımızın
 danışmanlık
 danışmaz
@@ -4188,6 +4232,7 @@ değişken
 değişmeden
 değişmek
 değişmesi
+değişmesini
 değişmeyen
 değişmez
 değişmezlik
@@ -4232,9 +4277,11 @@ değiştirmenin
 değiştirmesi
 değiştirmesiyle
 değiştirmez
+değiyor
 değme
 değmeden
 değmek
+değmelidir
 değmemelidir
 değmesi
 değmesin
@@ -4340,6 +4387,7 @@ dengeye
 dengeyi
 denince
 denir
+denirdi
 deniyordu
 deniz
 denizanası
@@ -4386,6 +4434,7 @@ dergisi
 derhal
 deri
 deriden
+deridir
 derin
 derinden
 derindir
@@ -4486,6 +4535,7 @@ dışarıda
 dışarıdaki
 dışarıdan
 dışı
+dışıdır
 dışına
 dışında
 dışındadır
@@ -4524,6 +4574,7 @@ dikey
 dikilen
 dikilirdi
 dikilmek
+dikişli
 dikkat
 dikkate
 dikkatimi
@@ -4549,6 +4600,7 @@ dilimini
 dilinde
 diller
 dillerdeki
+dillerinden
 dilşat
 din
 dinamik
@@ -4686,6 +4738,7 @@ dizliklerinin
 dizme
 dizmeye
 dizüstü
+dls
 do
 doğa
 doğaçlama
@@ -4785,6 +4838,7 @@ doktorunuz
 dokun
 dokunabildiğin
 dokunabilen
+dokunabilir
 dokunabilirsin
 dokunamadığı
 dokunamaz
@@ -4799,6 +4853,8 @@ dokunma
 dokunmadan
 dokunmak
 dokunmaktır
+dokunması
+dokunmayan
 dokunulamaz
 dokunulmaz
 dokunulur
@@ -5018,6 +5074,7 @@ dörtnalda
 dörtte
 dövdü
 döven
+dövülür
 dövüş
 dövüşçü
 dövüşçüdür
@@ -5042,6 +5099,7 @@ dragon
 dripling
 drive
 driver
+drs
 dtm
 dualı
 duan
@@ -5195,6 +5253,7 @@ duyuruya
 duyuruyu
 duyuyoruz
 düdük
+düdükle
 düdükten
 düğme
 düğmesi
@@ -5261,6 +5320,7 @@ düşmeye
 düşmeyi
 düşmez
 düşmüyorsa
+düştü
 düşük
 düşükse
 düşüktür
@@ -5609,6 +5669,7 @@ eksikse
 eksiksiz
 eksiktir
 eksiltmek
+ekstra
 el
 elazığ
 elbise
@@ -5661,6 +5722,7 @@ elimdeki
 elimden
 elimi
 elimin
+elimle
 elin
 elinde
 elindedir
@@ -5741,6 +5803,7 @@ engellediklerin
 engelleme
 engellemeden
 engellemedin
+engellemedir
 engellemeyen
 engellemez
 engellendi
@@ -5903,6 +5966,7 @@ eşitle
 eşitleme
 eşitlendi
 eşitlenir
+eşitlenirse
 eşitliğe
 eşitlik
 eşitlikte
@@ -6154,6 +6218,7 @@ faydasıdır
 fazla
 fazladan
 fazladır
+fazlalığı
 fazlası
 fazlasında
 fazlasını
@@ -6243,6 +6308,7 @@ fırlar
 fırlatılan
 fırlatılıp
 fırlatılmaz
+fırlatırsa
 fırlatışa
 fırlatışıyla
 fırlatma
@@ -6296,6 +6362,7 @@ final
 finalde
 finaldeki
 finalden
+finaldir
 finale
 finali
 finalinde
@@ -6417,6 +6484,7 @@ futbolcudur
 futbolcular
 futbolcusu
 futbolda
+futboldaki
 futboldan
 futbolu
 futboludur
@@ -6539,6 +6607,7 @@ geçiyor
 geçme
 geçmeden
 geçmedi
+geçmediğine
 geçmediğini
 geçmek
 geçmektir
@@ -6733,6 +6802,7 @@ gerekiyordu
 gerekiyorsa
 gerekli
 gerekliyse
+gerekmediği
 gerekmediğini
 gerekmez
 gerekmiyor
@@ -6742,6 +6812,7 @@ gerektiğinde
 gerektiğini
 gerektirir
 gergin
+gergindi
 gergindir
 gerginlikte
 gerginse
@@ -6760,6 +6831,7 @@ gerisinde
 geriye
 getir
 getirdi
+getirdiğini
 getirebilir
 getireceğin
 getiren
@@ -6816,6 +6888,7 @@ giderin
 gideriz
 giderken
 giderlerde
+giderse
 gidersin
 gidildi
 gidilemez
@@ -6910,6 +6983,7 @@ girmiş
 girmişsindir
 girmişti
 girmiyor
+girse
 girsin
 git
 gitme
@@ -6926,6 +7000,7 @@ gitmeyi
 gitmez
 gitmezsen
 gitmiş
+gitmiştir
 gitmiyor
 gitmiyorsa
 gitti
@@ -6974,6 +7049,7 @@ gm
 gol
 golcü
 golcüsüydü
+golden
 goldür
 gole
 golf
@@ -6982,6 +7058,7 @@ golfçüsü
 golle
 goller
 gollerin
+gollüdür
 gollük
 golsüz
 golü
@@ -7094,6 +7171,7 @@ göremezler
 göremezsin
 göremiyorsan
 göremiyorum
+gören
 görerek
 görev
 göreve
@@ -7139,6 +7217,7 @@ görmeyi
 görmez
 görsel
 görsün
+görüldü
 görülen
 görülenler
 görülme
@@ -7215,6 +7294,7 @@ görüyorsun
 görüyorum
 göster
 gösterdi
+gösterebilir
 gösterebiliriz
 gösterecek
 gösteremezsek
@@ -7271,6 +7351,7 @@ götürür
 gövde
 gövdeden
 gövdeli
+gövdemle
 gövden
 gövdenden
 gövdene
@@ -7631,6 +7712,7 @@ hâlde
 haldun
 hale
 hâle
+halı
 halıda
 halıdan
 halıdır
@@ -7752,6 +7834,7 @@ harekette
 hareketten
 harekettir
 harf
+harfe
 harfi
 harfin
 harfine
@@ -7848,6 +7931,8 @@ havuza
 havuzda
 havuzlarda
 havuzları
+havuzu
+havuzun
 havuzundan
 hawaii'de
 hawaii'deki
@@ -8005,11 +8090,13 @@ hızımı
 hızın
 hızına
 hızını
+hızının
 hızıyla
 hızla
 hızlan
 hızlanarak
 hızlandıkça
+hızlandırdı
 hızlandırır
 hızlandırırım
 hızlandırırsın
@@ -8101,13 +8188,16 @@ hokeycisi
 hokeyde
 hokeye
 hokeyi
+hokeyin
 hokeyinde
 hokeyinden
 hokeyine
 hokeyini
 hokeyinin
+hokeyiyle
 hollanda
 hollanda'da
+hollanda'dır
 hollandacadan
 hollandalı
 hollandalıdır
@@ -8138,6 +8228,7 @@ hunlar
 hücum
 hücuma
 hücumcu
+hücumcunun
 hücumda
 hücumu
 hücumunu
@@ -8173,6 +8264,7 @@ hüseyin
 ıllinois
 ım
 ımmaf
+ınner
 ınter
 ıoc
 ıof
@@ -8340,6 +8432,7 @@ ihtimali
 ihtiyacı
 ihtiyacın
 ii
+iken
 iki
 ikiden
 ikidir
@@ -8705,6 +8798,7 @@ istasyonu
 istasyonunda
 istatistiği
 istatistik
+istatistikçilerden
 istatistikleri
 istatistiklerimi
 istavrit
@@ -8726,6 +8820,7 @@ istemcisi
 isteme
 istemedi
 istemediğin
+istemek
 istemelisin
 istemem
 istememiş
@@ -8761,6 +8856,7 @@ istesinler
 isteyebilir
 isteyebiliriz
 isteyebilirsin
+isteyebilirsiniz
 isteyemez
 isteyemezsin
 isteyen
@@ -8811,6 +8907,7 @@ işaretlere
 işaretleri
 işaretlerim
 işaretlerini
+işaretleriyle
 işaretleşebilir
 işaretleyelim
 işaretli
@@ -9236,6 +9333,7 @@ kaldığı
 kaldım
 kaldın
 kaldır
+kaldırabildiğini
 kaldırabilir
 kaldırabilirsin
 kaldıracağın
@@ -9265,6 +9363,7 @@ kaldırıp
 kaldırır
 kaldırırım
 kaldırırken
+kaldırırsa
 kaldırırsan
 kaldırırsın
 kaldırış
@@ -9290,11 +9389,14 @@ kale
 kaleci
 kalecidir
 kalecilerin
+kalecinin
 kalecisi
 kaleciye
 kaleciyi
 kaleciyle
+kaleciyse
 kaleden
+kaleler
 kalem
 kalemi
 kalemleri
@@ -9370,6 +9472,7 @@ kalmamalıdır
 kalması
 kalmasıyla
 kalmayan
+kalmaz
 kalmazsa
 kalmış
 kalmıştır
@@ -9386,6 +9489,7 @@ kameradan
 kameralı
 kameranın
 kamerası
+kamerasına
 kamerasıyla
 kameraya
 kamerayı
@@ -9395,6 +9499,7 @@ kamışa
 kamışı
 kamışın
 kamışla
+kamıştandır
 kamp
 kampa
 kampanya
@@ -9421,6 +9526,7 @@ kamuflaj
 kamusal
 kamuya
 kamyonlar
+kan
 kanada
 kanada'da
 kanada'ya
@@ -9454,6 +9560,7 @@ kancasında
 kancayı
 kandırıp
 kandırırım
+kandırma
 kanıt
 kanıtı
 kanıtlanmamıştır
@@ -9639,6 +9746,7 @@ karbon
 karbondur
 karda
 kardeşi
+kardeşim
 kardeşler
 kardeşlerin
 kardeşlik
@@ -9827,6 +9935,7 @@ kaşık
 kaşıkla
 kaşıklar
 kaşıklarla
+kaşından
 kâşif
 kat
 kata
@@ -9960,6 +10069,7 @@ kayanın
 kayanlar
 kayar
 kayarak
+kayardı
 kayarken
 kayarsın
 kayaya
@@ -10219,6 +10329,7 @@ kenarında
 kenarındadır
 kenarındaki
 kenarından
+kenarını
 kenarıyla
 kenarlarda
 kenarlardan
@@ -10227,6 +10338,7 @@ kenarlı
 kendi
 kendileri
 kendiliğinden
+kendim
 kendime
 kendimi
 kendin
@@ -10374,6 +10486,7 @@ kırmızı
 kırmızıda
 kırmızıdan
 kırmızının
+kırmızıydı
 kırpıp
 kırşehir
 kısa
@@ -10396,6 +10509,7 @@ kısaydı
 kısık
 kısıt
 kısıtla
+kısıtlaması
 kısıtlanır
 kısıtlı
 kısmen
@@ -10804,6 +10918,8 @@ korkuyu
 korner
 korneri
 kornerinde
+kornerinden
+kornerinin
 kort
 kortta
 kortu
@@ -10930,6 +11046,7 @@ kovalar
 kovalayanı
 kovar
 koy
+koyabildiği
 koyabilir
 koyacağım
 koyan
@@ -10959,6 +11076,7 @@ kökeni
 kökenini
 kökenli
 kökenlidir
+kökleri
 köklerinden
 köklü
 kökten
@@ -11013,6 +11131,7 @@ krikete
 kriketi
 kriketin
 krikette
+krikettir
 kritik
 kronolojik
 kronometre
@@ -11115,6 +11234,7 @@ kulübüdür
 kulübüm
 kulübüme
 kulübümü
+kulübümüz
 kulübümüzün
 kulübün
 kulübünde
@@ -11272,6 +11392,7 @@ kurtarış
 kurtarma
 kurtarmak
 kurtarmaktır
+kurtul
 kurtulmak
 kurtulurum
 kuru
@@ -11407,6 +11528,10 @@ küçülttüm
 küçülür
 küfür
 kükreyen
+kül
+küller
+külleri
+küllerinin
 kültür
 kültürde
 kültüre
@@ -11494,6 +11619,7 @@ liderinin
 liderliğiyle
 liderlik
 lifindendir
+lifler
 lig
 lig'de
 lig'dir
@@ -11600,6 +11726,8 @@ maaş
 macar
 macaristan
 macaristan'da
+macaristan'daki
+macaristan'ın
 macarlar
 maç
 maça
@@ -11833,6 +11961,7 @@ mekiği
 mekik
 meksika
 mektup
+melbourne
 melek
 memluk
 memnuniyetle
@@ -11997,6 +12126,7 @@ miğfer
 miğfere
 miğferine
 mikroçipi
+mikrofona
 mikrofonla
 mikrofonu
 mikrofonuyla
@@ -12064,6 +12194,7 @@ modül
 moğol
 mola
 molası
+molayı
 monitöre
 montreal
 montreal'de
@@ -12295,6 +12426,7 @@ norm
 normal
 normalde
 normaldir
+normalin
 normu
 normuna
 norveç
@@ -12492,6 +12624,7 @@ olayın
 olaylara
 olaylarda
 olayları
+olaylı
 oldu
 olduğu
 olduğun
@@ -12523,6 +12656,7 @@ olimpiyatında
 olimpiyatından
 olimpiyatını
 olimpiyatının
+olimpiyatla
 olimpiyatlar
 olimpiyatlara
 olimpiyatlarda
@@ -12855,6 +12989,7 @@ otururken
 oturuş
 oturuşta
 oturuşu
+otuz
 oval
 ovaldir
 oxford
@@ -12881,9 +13016,11 @@ oynamamış
 oynaman
 oynamanın
 oynaması
+oynamasını
 oynamayı
 oynamaz
 oynamış
+oynanabildiyse
 oynanabilen
 oynanabilir
 oynanabiliyordu
@@ -12950,6 +13087,7 @@ oyuncuları
 oyuncularımızdan
 oyuncuların
 oyuncularının
+oyuncularla
 oyuncunun
 oyuncusu
 oyuncusudur
@@ -13004,6 +13142,7 @@ oyunuyla
 öbürleri
 öbürlerini
 öbürü
+öbürüne
 ödeme
 ödemede
 ödemeler
@@ -13161,6 +13300,7 @@ oyunuyla
 ölçütünü
 ölçüye
 ölçüyle
+öldü
 öldürme
 öldürücü
 ölü
@@ -13175,6 +13315,7 @@ oyunuyla
 önceden
 öncedir
 önceki
+önceleri
 önceliğe
 önceliği
 önceliğimiz
@@ -13333,6 +13474,7 @@ paçadan
 paçalı
 paçasından
 pahalı
+pahalıya
 pak
 paket
 pakete
@@ -13341,6 +13483,7 @@ paketler
 paketleri
 pakette
 pakistan
+pakistanlı
 pala
 palada
 palalı
@@ -13443,6 +13586,8 @@ parkurunda
 parkurunu
 parladığı
 parlak
+parlatılıyor
+parlatır
 parlatmaktan
 parlayan
 parlayıp
@@ -13525,6 +13670,7 @@ patinaj
 patla
 patladı
 patlama
+patlar
 patlarsa
 patlayıcı
 paul
@@ -13738,6 +13884,7 @@ polonun
 polonya'da
 polonyalı
 poloya
+poloyla
 poloyu
 pompa
 pompalamak
@@ -13852,6 +13999,7 @@ puanlık
 puansız
 pubg
 pul
+pulu
 pupa
 pupaya
 pusucu
@@ -13860,6 +14008,7 @@ pusulanın
 pusulası
 pusulayla
 puta
+pürüzlüdür
 püskülü
 püskürtmek
 pütür
@@ -13913,6 +14062,7 @@ rakiplerini
 rakiplerle
 rakipsiz
 rakipten
+rakipteyken
 ralli
 rallide
 ralliler
@@ -14107,6 +14257,7 @@ rumen
 run
 rus
 rusya
+rusya'dır
 rusya'nın
 rutini
 rücu
@@ -14171,6 +14322,7 @@ sağda
 sağdan
 sağı
 sağım
+sağındaki
 sağından
 sağır
 sağla
@@ -14258,6 +14410,7 @@ sakinliğiyle
 sakinlik
 sakla
 saklama
+saklamak
 saklamalısın
 saklambaç
 saklambaçta
@@ -14273,6 +14426,8 @@ saklanması
 saklanmasını
 saklar
 saklat
+saklayabilir
+saklayamazsın
 saklı
 saklıdır
 saldı
@@ -14304,9 +14459,11 @@ sallanıyorsa
 sallanmada
 sallanmayan
 sallansın
+sallarsa
 sallayabildiğin
 sallayarak
 sallayıp
+sallıyorsa
 salma
 salon
 salona
@@ -14384,6 +14541,7 @@ santim
 santimdir
 santimetredir
 santimin
+santra
 santrfor
 santrfora
 santrforun
@@ -14418,6 +14576,7 @@ sarayı
 sarayın
 saraylarda
 sarı
+sarıdır
 sarıkamış
 sarıkamış'ta
 sarıkanat
@@ -14429,6 +14588,7 @@ sarılırsan
 sarılmak
 sarılmaz
 sarıp
+sarıya
 sarıyor
 sarıyorlardı
 sark
@@ -14498,6 +14658,7 @@ savunmacısı
 savunmacısının
 savunmacıya
 savunmada
+savunmadaki
 savunmadan
 savunmadır
 savunmamayı
@@ -14572,6 +14733,7 @@ sayıdır
 sayılabilir
 sayılan
 sayılar
+sayılara
 sayılarda
 sayıları
 sayıların
@@ -14617,6 +14779,7 @@ saymak
 saymaya
 saymayı
 saymayla
+saymaz
 sazan
 seans
 seanslarınızı
@@ -14738,6 +14901,7 @@ sektirilir
 sektirip
 sektiriyor
 sektirme
+sektirmeden
 sektirmek
 sektirmeyi
 sektörde
@@ -14754,6 +14918,7 @@ selçuklu
 sele
 selenin
 seleye
+self
 selim
 semah
 semahı
@@ -14766,6 +14931,7 @@ seminerinde
 seminerine
 semtindeki
 sen
+sendeki
 senden
 sendeyken
 sendeyse
@@ -14854,6 +15020,7 @@ seslen
 seslenerek
 seslenilir
 sesleniyor
+seslenmesidir
 sesler
 sesli
 sessiz
@@ -14979,6 +15146,7 @@ sıkıp
 sıkışınca
 sıkışır
 sıkışma
+sıkışsın
 sıkıştım
 sıkıştırıp
 sıkıştırma
@@ -15095,6 +15263,7 @@ sırt
 sırta
 sırtı
 sırtım
+sırtımı
 sırtın
 sırtına
 sırtındaki
@@ -15176,6 +15345,10 @@ simetrisi
 simgesidir
 simgesine
 simidi
+simidiyle
+simit
+simitle
+simitte
 simülasyon
 simülatör
 simülatörde
@@ -15209,6 +15382,7 @@ sistemi
 sistemi'nde
 sistemi'nden
 sistemi'ne
+sistemidir
 sistemin
 sisteminde
 sisteminden
@@ -15273,6 +15447,7 @@ smaçörü
 smaçörün
 smaçta
 smaçtır
+smith
 sobe
 sobelemek
 sobeleyebilir
@@ -15304,6 +15479,7 @@ sokmaya
 sokulması
 sokulmaz
 sokulur
+sokup
 sol
 sola
 solak
@@ -15367,6 +15543,7 @@ sonuçların
 sonuçlarına
 sonuçlarını
 sonuçlarınla
+sonuçsuz
 sonuçtan
 sonuna
 sonunda
@@ -15374,15 +15551,20 @@ sonundaki
 sonundan
 sonunu
 sopa
+sopadan
 sopaları
 sopalarını
 sopalı
+sopam
 sopamda
 sopamdan
 sopanı
 sopanın
 sopası
 sopasına
+sopasının
+sopasıyla
+sopaya
 sopayı
 sopayla
 sor
@@ -15398,6 +15580,7 @@ sorgu
 sorgulama
 sorgusu
 sorma
+sormadan
 sormadım
 sormak
 sormaktan
@@ -15457,6 +15640,7 @@ soyadını
 soyadınız
 soylu
 soyunu
+söğüt
 söktüğün
 sökücü
 sökülerek
@@ -15829,8 +16013,11 @@ sürmektir
 sürmeli
 sürmeneli
 sürmesiyle
+sürmeye
 sürmeyi
+sürprizden
 sürprize
+sürprizi
 sürt
 sürterek
 sürtmüyorsundur
@@ -15851,6 +16038,7 @@ sürükleyip
 sürüldüğü
 sürülen
 sürülerek
+sürülmeli
 sürülmez
 sürülür
 sürüm
@@ -15897,6 +16085,7 @@ süzülürsün
 şahlara
 şahtır
 şair
+şaka
 şakacıktan
 şakayla
 şaklat
@@ -16077,6 +16266,7 @@ süzülürsün
 şiş
 şişerse
 şişesinden
+şişirilen
 şişiyor
 şişiyorsa
 şişme
@@ -16370,6 +16560,7 @@ tanınabilir
 tanınan
 tanındı
 tanınır
+tanınırdı
 tanınmadı
 tanınmak
 tanınmasına
@@ -16666,6 +16857,7 @@ teknikleri
 tekniklerini
 tekniktir
 teknoloji
+teknolojiyle
 tekrar
 tekrarda
 tekrarı
@@ -16919,9 +17111,11 @@ tırmıkla
 tırnağını
 tırnak
 tırnaklar
+tırnaklara
 tırnaklarını
 tırnaksız
 tırpan
+tibet
 ticaret
 ticarette
 ticari
@@ -16949,6 +17143,7 @@ tokasını
 tokat
 tokayla
 tokmak
+tokmakla
 tokuşturarak
 tokuşturmak
 tokuşturur
@@ -17211,6 +17406,7 @@ tutucu
 tutucuda
 tutucudur
 tutucuya
+tutulabilir
 tutulamaz
 tutulan
 tutulduysa
@@ -17601,6 +17797,7 @@ uzamasıyla
 uzan
 uzanan
 uzanarak
+uzanıp
 uzanır
 uzanırken
 uzanma
@@ -17773,6 +17970,8 @@ uzuv
 üstündür
 üstüne
 üstünlüğüdür
+üstünlüğünde
+üstünlüğünü
 üstünlük
 üstünlüktür
 üstünü
@@ -17835,6 +18034,8 @@ vazelin
 vazgeç
 vazgeçilemez
 vazgeçilmez
+vazo
+vazosu
 vct
 ve
 vecihi
@@ -17890,6 +18091,7 @@ veremez
 veren
 verene
 verenin
+vererek
 vergi
 vergisi
 veri
@@ -17956,6 +18158,7 @@ vermem
 vermemek
 vermemeniz
 vermemiş
+vermen
 vermenin
 vermeseniz
 vermesi
@@ -18075,10 +18278,12 @@ vurmayı
 vurmayıp
 vurucu
 vurucudur
+vurucular
 vurucunun
 vurucusu
 vurucuya
 vurucuyken
+vurucuyu
 vurulabilir
 vurulacağını
 vurulan
@@ -18123,6 +18328,7 @@ vuruyorsundur
 vuruyorum
 vücuda
 vücudu
+vücuduma
 vücudun
 vücuduna
 vücudundan
@@ -18167,6 +18373,7 @@ ya
 yabancı
 yağ
 yağan
+yağarsa
 yağda
 yağı
 yağız
@@ -18228,6 +18435,7 @@ yakıtı
 yakıyor
 yakıyorsa
 yaklaş
+yaklaşabilirim
 yaklaşamadı
 yaklaşan
 yaklaşık
@@ -18376,6 +18584,7 @@ yapılmadığını
 yapılmalı
 yapılmaması
 yapılmasını
+yapılmayan
 yapılmaz
 yapılmazsa
 yapılmış
@@ -18396,6 +18605,7 @@ yapıştırıcı
 yapıştırın
 yapıştırıyor
 yapıyor
+yapıyorlar
 yapıyorsan
 yapıyorum
 yapma
@@ -18459,6 +18669,7 @@ yaradı
 yaradığını
 yaralanan
 yaralanana
+yaralandı
 yaralanma
 yaralı
 yaramadı
@@ -18469,6 +18680,7 @@ yararı
 yararına
 yararınadır
 yararlanır
+yararlanırsan
 yararlanmanızı
 yararlanmayı
 yararlıdır
@@ -18481,6 +18693,7 @@ yaratıyorsun
 yaratmamalı
 yarattı
 yarayanı
+yarda
 yardım
 yardıma
 yardımcı
@@ -18754,6 +18967,7 @@ yaygın
 yaygındı
 yaygındır
 yaygını
+yaygınlaştı
 yaygınlaştırdı
 yayı
 yayılan
@@ -18836,6 +19050,7 @@ yazdır
 yazdırır
 yazdırmak
 yazı
+yazıcı
 yazıcıya
 yazıdan
 yazılacağını
@@ -18993,6 +19208,7 @@ yenilgi
 yenilgide
 yenilgidir
 yenilgisiz
+yenilince
 yenilir
 yeniliyorum
 yenilmeden
@@ -19071,6 +19287,7 @@ yeterlilik
 yetersiz
 yetersizse
 yetiş
+yetişemeyeceği
 yetişemezsin
 yetişemiyorum
 yetişir
@@ -19180,11 +19397,14 @@ yiğitten
 yine
 yinele
 yinelenen
+yinelenir
 yirmi
 yirminci
 yirmiye
+yitirdi
 yitirince
 yiyecek
+yiyen
 yiyorum
 yoga
 yoğun
@@ -19234,6 +19454,7 @@ yolunu
 yolunun
 yoluyla
 yorabilir
+yoran
 yorar
 yorarım
 yorgun
@@ -19248,6 +19469,7 @@ yorucu
 yorulan
 yorulana
 yorulduğunu
+yorulmadan
 yorulmalı
 yorulmaz
 yorulunca
@@ -19319,6 +19541,7 @@ yöntemidir
 yöntemine
 yöntemini
 yönteminin
+yöntemiyle
 yöntemle
 yöntemleri
 yönü
@@ -19344,6 +19567,7 @@ yukarıdadır
 yukarıdaki
 yukarıdakilere
 yukarıdan
+yukarıdaysa
 yukarısı
 yukarısıdır
 yumruğa
@@ -19543,6 +19767,7 @@ yüzersin
 yüzey
 yüzeyde
 yüzeye
+yüzeyi
 yüzgeç
 yüzgeçtir
 yüzlerce
@@ -19591,6 +19816,7 @@ yüzünce
 yüzünde
 yüzünden
 yüzüne
+yüzünü
 yüzüp
 yüzüstü
 yüzüstüne
@@ -19646,6 +19872,7 @@ zembil
 zembilde
 zemin
 zeminde
+zeminden
 zemine
 zemini
 zeminin

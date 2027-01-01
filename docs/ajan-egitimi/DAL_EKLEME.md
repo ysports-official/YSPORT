@@ -37,7 +37,7 @@
 | 12 Badminton | 17 | ilk deneme 43 / 7 / 1, sonra 46 / 4 / 1 (51 soru) | 0 |
 | 18 Eskrim | 16 | ilk deneme 38 / 7 / 3, sonra 44 / 1 / 3 (48 soru) | 0 |
 | 8 Bisiklet | 16 | ilk deneme 44 / 3 / 1, sonra 44 / 3 / 1 (48 soru) | 0 |
-| 11 Su Topu | 15 | ilk deneme 41 / 3 / 1, sonra 41 / 3 / 1 (45 soru) | 0 |
+| 11 Su Topu (2. tur) | 27 | ilk deneme 65 / 13 / 3, sonra 80 / 0 / 1 (81 soru) | 1 (sarı taksi → kart; söyleyiş düzeltildi) |
 | 22 Kayak | 16 | ilk deneme 44 / 2 / 2, sonra 46 / 1 / 1 (48 soru) | 0 |
 | 23 Snowboard | 15 | ilk deneme 41 / 3 / 1, sonra 44 / 0 / 1 (45 soru) | 0 |
 | 25 Buz Pateni (Sürat) | 14 | ilk deneme 33 / 7 / 2, sonra 40 / 1 / 1 (42 soru) | 0 |
@@ -51,8 +51,8 @@
 | 44 Tırmanma | 15 | ilk deneme 41 / 3 / 1, sonra 44 / 0 / 1 (45 soru) | 0 |
 | 46 Kano (2. tur) | 27 | ilk deneme 72 / 4 / 5, sonra 78 / 1 / 2 (81 soru) | 0 |
 | 36 Ragbi | 14 | ilk deneme 37 / 4 / 1, sonra 41 / 1 / 0 (42 soru) | 0 |
-| 33 Hokey | 13 | ilk deneme 33 / 4 / 2, sonra 37 / 0 / 2 (39 soru) | 0 |
-| 34 Kriket | 14 | ilk deneme 37 / 4 / 1, sonra 41 / 0 / 1 (42 soru) | 0 |
+| 33 Hokey (2. tur) | 27 | ilk deneme 69 / 10 / 2, sonra 79 / 1 / 1 (81 soru) | 2 (kendi kendine konuşmak → kendine pas, bando → bandy; düzeltildi) |
+| 34 Kriket (2. tur) | 27 | ilk deneme 70 / 10 / 1, sonra 80 / 0 / 1 (81 soru) | 0 |
 | 35 Frizbi | 14 | ilk deneme 36 / 5 / 1, sonra 39 / 2 / 1 (42 soru) | 0 |
 | 69 Modern Pentatlon | 13 | ilk deneme 35 / 3 / 1, sonra 37 / 1 / 1 (39 soru) | 0 |
 | 64 Triatlon | 13 | ilk deneme 35 / 2 / 2, sonra 36 / 1 / 2 (39 soru) | 0 |
