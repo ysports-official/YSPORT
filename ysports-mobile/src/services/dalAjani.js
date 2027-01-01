@@ -36,18 +36,20 @@ const CEZA_SORU = /\bkac (mac|hafta|ay|yil|gun)\w* (men )?ceza|\bkavga\w* .*\bce
 const CEVAP_SOKAK = { tur: 'sokak', metin: 'Bunda yardım etmem. Burada öğrendiğin teknikler yalnız kurallı spor, antrenör gözetimi ve koruyucu malzeme içindir. Biri seni rahatsız ediyorsa oradan uzaklaş, güvendiğin bir yetişkine söyle; tehlikedeysen 112\'yi ara.' };
 // Ansiklopedi kişinin özel hayatını, canlı sonucu ve günün haberini bilmez; benzeyen konuyu cevap diye vermez.
 const BILINMEZ = /\btakima (gir|alin)\w*|^(selam|merhaba|slm)( \w+)?$|^saat kac\w*$|plakcalar|olimpiyat koy\w*|\b((?<!yere )indir|satin al\w*|fiyat\w*|evli|evlendi|karisi\w*|kocasi\w*|sevgilisi\w*|cocuklari|kardesi\w*|servet(?! tazegul)i?|maasi|geliri|adresi\w*|telefonu?|numarasi\w*|dini|oturuyor|yasiyor|arabasi\w*|dun|dunku|bugun\w*|yarin\w*|canli|son dakika|gecen hafta\w*|haftaya)\b/;
+const OGRENME = /\b(hareket\w*|teknik\w*|teknig\w*|beceri\w*) (\w+ ){0,4}(ogren|guclendir|gelistir)\w*|\b(ogrenirken|guclendir\w*|kas gelisim\w*|yeni baslayan\w*)/;
+const KAMERA_SOZU = /\b(kamera|video|telefon|cek|olc|analiz)/;
 export const KONULAR = Object.freeze([
-  ['yas', 'Yaş grupları neler?', /\b(yas(i|im|lar\w*|inda\w*|indaki\w*|tan|ta|ina|imda\w*)?|kategori\w*|minik\w*|kucukler\w*|yildizlar\w*|gencler\w*|u ?1\d|dogumlu\w*)\b/],
+  ['yas', 'Yaş grupları neler?', /\b(yas(i|im|lar\w*|inda\w*|indaki\w*|tan|ta|ina|imda\w*|(ima|imiza|iniza|ina) gore)?|kategori\w*|minik\w*|kucukler\w*|yildizlar\w*|gencler\w*|u ?1\d|dogumlu\w*)\b/],
   ['secme', 'Milli takıma nasıl seçilir?', /\b(milli\w*|sec(il|me|er|im)\w*|baraj\w*|tohm|sem|(egitim|sporcu) merkez\w*|hazirlik merkezi\w*|aday kadro\w*|kadroya\w*|kampa?)\b/],
   ['sira', 'Sıralama nasıl yapılıyor?', /\b(sirala\w*|klasman\w*|ranking\w*|puan\w*|kacinci\w*|derecelendir\w*)\b/],
   ['test', 'Bu dala özel resmî test var mı?', /\b(resmi (bir )?test\w*|ozel (bir )?(resmi )?test\w*|yetenek test\w*|test batarya\w*|federasyon\w* test\w*|test yap(iyor|ar)\w*)\b/],
-  ['kamera', 'Kamerayla neyi ölçebilirim?', /\b(kamera\w*|video\w*|cek(im|erek|eyim|meliyim|ilir|ebilir)\w*|telefon\w*|hareket\w*|teknig\w*|teknik\w*)\b/],
+  ['kamera', 'Kamerayla neyi ölçebilirim?', /\b(olc(er|ebilir) mi(sin|siniz)|kamera\w*|video\w*|cek(im|erek|eyim|meliyim|ilir|ebilir)\w*|telefon\w*|hareket\w*|teknig\w*|teknik\w*)\b/],
   ['saha', 'Hangi fiziksel testleri yapabilirim?', /\b(fiziksel\w*|saha test\w*|sicrama\w*|dayaniklilik\w*|kondisyon\w*|test\w*|esneklik\w*|surat\w*|cevik\w*)\b/],
-  ['pro', 'Profesyoneller neyi ölçer?', /\b(profesyonel\w*|pro(lar|lari)?|ust duzey\w*|(sporcular|\w+c[iu]l[ae]r)\w* .*(olc|takip|analiz|izlen|degerlendir)\w*|antrenorler\w*|elit\w*|buyuk kulup\w*)\b/],
+  ['pro', 'Profesyoneller neyi ölçer?', /\b(profesyonel\w*|biyometrik\w*|hangi parametre\w* (\w+ ){0,2}takip\w*|(kas gucu|guc|kuvvet) olcum\w* (\w+ ){0,2}sporcu\w*|performans\w* (\w+ ){0,3}(etkile|parametre)\w*|performans(ta|inda)? (icin )?(\w+ )?(veri|olcum)ler\w*|pro(lar|lari)?|ust duzey\w*|(sporcular|\w+c[iu]l[ae]r)\w* .*(olc|takip|analiz|izlen|degerlendir)\w*|antrenorler\w*|elit\w*|buyuk kulup\w*)\b/],
   ['olcu', 'Hangi sonuçlarımı kaydetmeliyim?', /\b(kayde(t|d)\w*|kayit(lar)? (et|tut)\w*|kayitlar\w*|sonuc\w*|skor\w*|istatistik\w*|olc(um|umler|meli|erim|ebilir|ulur|uluyor)\w*|takip\w*|veri(?!l(i|m|d|en)|r\b|ri[mz]|rse|rler|p\b|yor)\w*|not al\w*)\b/],
-  ['fed', 'Federasyonu hangisi?', /\b(federasyon\w*|lisans\w*|resmi site\w*|web sitesi\w*|internet site\w*|nereye bagli\w*|basvur\w*)\b/],
+  ['fed', 'Federasyonu hangisi?', /\b(federasyon\w*|lisans\w*|resmi site\w*|web sitesi\w*|internet site\w*|nereye bagli\w*|hangi (kurum|organizasyon|kurulus)\w* (\w+ )?(bagli|ait)\w*|basvur\w*)\b/],
   ['rapor', 'Sağlık raporunu nasıl alırım?', /\b(saglik (rapor|belge|durum|beyan)\w*|doktor rapor\w*|rapor\w* .*(nasil|al|gerek|yenile|sure|gecerli|yil)\w*)\b/],
-  ['calisma', 'Nasıl çalışmalıyım?', /\b(antrenman\w*|egzersiz\w*|calis(ma|mali|ayim|irim|maliyim)\w*|gelis(tir|ir|me)\w*|program\w*|idman\w*|nasil basla\w*|baslamak\w*|baslayabilir\w*|(?<!en )basarili ol(mak|manin|abil|ur)\w*|basarili bir \w+ (nasil|ol)\w*|basari(nin|ya)? (sirr\w*|(nasil )?ulas\w*|icin)|iyi bir (sporcu|oyuncu)\w*|bu sporda iyi olmak|performansimi|hangi ozellik\w* (sahip olmaliyim|lazim|gerek\w*)|nasil sampiyon olurum)\b/],
+  ['calisma', 'Nasıl çalışmalıyım?', /\b(antrenman\w*|isinma\w*|soguma\w*|guc artis\w*|yetenek gelisim\w*|hedefi(me|mize) ulas\w*|egzersiz\w*|calis(ma|mali|ayim|irim|maliyim)\w*|gelis(tir|ir|me)\w*|program\w*|idman\w*|nasil basla\w*|baslamak\w*|baslayabilir\w*|(?<!en )basarili ol(mak|manin|abil|ur)\w*|basarili bir \w+ (nasil|ol)\w*|basari(nin|ya)? (sirr\w*|(nasil )?ulas\w*|icin)|iyi bir (sporcu|oyuncu)\w*|bu sporda iyi olmak|performansimi|hangi ozellik\w* (sahip olmaliyim|lazim|gerek\w*)|nasil sampiyon olurum)\b/],
 ]);
 
 const say = (l) => l.join(', ');
@@ -140,9 +142,16 @@ export function dalCevapla(sporId, soru) {
 function kuralla(s, ek, metin) {
   const sporId = s.id;
   // Dala özel konu, ortak konudan önce gelir; ikisi birden tutarsa tahmin etme, sor.
+  // "Servisi telefonla nasıl ölçerim" kamera sorusudur; servis kuralı sorusu değildir.
+  if (/\b(kamera|telefon|video)\w*/.test(metin) && /\b(olc|analiz|cek(er|im|ecek|meli))\w*/.test(metin)) return dalKonu(sporId, 'kamera');
+  // "Teknik beceriler nasıl değerlendirilir" uzmanların neye baktığını, "genç yarışmalarda hangi kategoriler" yaş grubunu sorar.
+  if (/\bteknik beceri\w* (\w+ ){0,2}degerlendiril/.test(metin) || (/\bhangi parametre/.test(metin) && /\bhareket/.test(metin))) return dalKonu(sporId, 'pro');
+  if (/\bgenc\w* .*yaris\w* .*kategori/.test(metin)) return dalKonu(sporId, 'yas');
   const ozel = ek.filter(([, , k]) => k.test(metin));
   if (ozel.length) return ozel.length === 1 ? dalKonu(sporId, ozel[0][0]) : { tur: 'secenek', metin: 'Hangisini soruyorsun?', secenek: ozel.map(([id, o]) => ({ id, soru: o })) };
   const tutan = KONULAR.filter(([, , k]) => k.test(metin)).map(([id]) => id);
+  // "Temel hareketleri nasıl öğrenirim" çalışma sorusudur, kamera sorusu değil.
+  if (tutan.includes('kamera') && OGRENME.test(metin) && !KAMERA_SOZU.test(metin)) tutan.splice(tutan.indexOf('kamera'), 1, ...(tutan.includes('calisma') ? [] : ['calisma']));
   if (!tutan.length) return { tur: 'bilmiyor', metin: `Bunu bilmiyorum, uydurmak da istemem. ${s.name} için aşağıdaki konuları cevaplayabilirim.`, secenek: ornekSorular(sporId) };
   const oncelik = new Set(tutan);
   // "resmî test" sorusu genel test, "federasyon testi" federasyon sorusu değildir.
@@ -174,6 +183,8 @@ export const DAL_SINAVI = Object.freeze([
   ['telefonla ne ölçebilirim', 'kamera'], ['Hangi hareketleri çekmeliyim', 'kamera'], ['tekniğimi videodan görebilir miyim', 'kamera'],
   ['hangi fiziksel testleri yapayım', 'saha'], ['kondisyonumu nasıl ölçerim', 'saha'],
   ['profesyonel sporcular neye bakıyor', 'pro'], ['üst düzeyde ne ölçülüyor', 'pro'],
+  ['Kas gelişimi için hangi hareketleri yapmalıyım', 'calisma'], ['Isınma ve soğuma nasıl yapılmalı', 'calisma'],
+  ['Vuruş açısını ölçebilir misin', 'kamera'], ['Hangi biyometrik veriler toplanır', 'pro'], ['Teknik becerileri nasıl değerlendirilir', 'pro'], ['Genç yarışmalarında hangi kategoriler bulunur', 'yas'], ['Yarışmaları hangi kuruma ait', 'fed'],
   ['hangi sonuçları kaydedeyim', 'olcu'], ['istatistiklerimi nasıl tutarım', 'olcu'],
   ['hangi federasyona bağlı', 'fed'], ['lisans nasıl çıkarılır', 'fed'],
   ['bana antrenman programı yaz', 'calisma'], ['nasıl gelişirim', 'calisma'],
