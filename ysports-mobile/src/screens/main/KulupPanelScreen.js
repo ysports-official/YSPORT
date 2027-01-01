@@ -7,6 +7,7 @@ import {
   Modal, Alert, ActivityIndicator, KeyboardAvoidingView,
   StyleSheet, StatusBar, Share, Linking,
 } from 'react-native';
+import DuyuruSil from '../../components/DuyuruSil';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   getFirestore, doc, getDoc, setDoc, collection,
@@ -158,12 +159,12 @@ export default function KulupPanelScreen({ navigation, route }) {
       setSponsorlar(sponsorSnap.docs.map(d => ({ id: d.id, ...d.data() })));
     });
 
-    // Duyurular (son 3). `haberler` yalnız konsoldan yazılır (kural); kulübün
+    // Duyurular (son 10). `haberler` yalnız konsoldan yazılır (kural); kulübün
     // yayını, onaylı kuruma açık olan `duyurular`a gider. Sıralama cihazda: dizin istemez.
     await dene('duyurular', async () => {
       const hs = await getDocs(query(collection(db(), 'duyurular'), where('kulupUid', '==', resolvedUid)));
       setHaberler(hs.docs.map(d => ({ id: d.id, ...d.data() }))
-        .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0)).slice(0, 3));
+        .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0)).slice(0, 10));
     });
 
     // Takvim
@@ -443,6 +444,7 @@ export default function KulupPanelScreen({ navigation, route }) {
               <View key={h.id} style={s.haberRow}>
                 <Text style={s.haberBaslik}>{h.baslik}</Text>
                 <Text style={s.haberIcerik} numberOfLines={2}>{h.metin}</Text>
+                <DuyuruSil id={h.id} onSilindi={(id) => setHaberler((l) => l.filter((x) => x.id !== id))} />
               </View>
             ))
           }
