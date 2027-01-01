@@ -17,6 +17,16 @@ export const konular = {
   hk_antrenman: ['buz hokeyi dersi nasıl', 'ısınma nasıl', 'evde çalışma hokey', 'matematik dersi'],
   hk_baslangic: ['başlamak istiyorum', 'kaymayı bilmiyorum başlayabilir miyim', 'kaç yaşında buz hokeyi', 'gece kulübü'],
   hk_farklar: ['çim hokeyiyle farkı', 'bandy', 'tekerlekli hokey', 'fark sınavı'],
+  hk_mucize: ['buzdaki mucize', 'sovyetleri yenen öğrenciler', 'lake placid maçı', 'mucize bekliyorum'],
+  hk_plante: ['plante', 'örgü ören hokeyci', 'kalecinin yüzü', 'örgü modelleri'],
+  hk_lemieux: ['lemieux', 'kulübün sahibi olan oyuncu', 'pittsburgh', 'sahip çıkmak'],
+  hk_rheaume: ['rheaume', 'kadın kaleci nhl', 'tampa bay', 'kadın hakları'],
+  hk_diskdonuk: ['donmuş disk', 'diskin ağırlığı', 'disk buzlukta', 'bel fıtığı disk'],
+  hk_kupagelenek: ['lord stanley', 'kupayla bir gün', 'kupaya ad kazımak', 'kupa asgari'],
+  hk_sapka: ['şapka atmak', 'hat trick', 'üç gol atan', 'kışlık şapka almak'],
+  hk_eksik: ['iki dakika ceza', 'beşe üç', 'ceza kutusu', 'kutu kutu pense'],
+  hk_kizakhokey: ['kızaklı hokey', 'metal dişli sopa', 'oturarak hokey', 'tatil kızağı'],
+  hk_crosbycocuk: ['crosby çocukluğu', 'kurutma makinesi', 'genç kaptan', 'gemi kaptanı'],
 };
 export const tuzaklar = ['Naim kimdir', 'Messi kimdir', 'bugün maç var mı', 'sopa fiyatı ne kadar', 'maçı canlı izle', 'uçak bileti', 'dünkü maçı kim kazandı'];
 export const sabit = [

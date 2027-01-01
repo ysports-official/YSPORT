@@ -18,6 +18,15 @@ export const konular = {
   hl_baslangic: ['başlamak istiyorum', 'halter kulübü seçmek', 'ilk ay neler var', 'gece kulübü'],
   hl_farklar: ['powerliftingden farkı', 'vücut geliştirmeyle farkı', 'halter mi powerlifting mi', 'fark sınavı'],
   hl_malzeme: ['halter ayakkabısı', 'magnezyum tozu', 'bar ağırlığı', 'kırtasiye malzemesi'],
+  hl_hidilyn: ['hidilyn diaz', 'filipinli halterci', 'bambuyla çalışan', 'su faturası'],
+  hl_steiner: ['steiner', 'eşinin fotoğrafı', 'alman şampiyon halter', 'vesikalık fotoğraf'],
+  hl_rezazade: ['rızazade', 'iranlı şampiyon', 'teklifi reddeden halterci', 'iran halısı'],
+  hl_shi: ['shi zhiyong', 'çinli halter şampiyonu', 'on üç rekor', 'çin yemeği'],
+  hl_marshall: ['karyn marshall', 'kadın halter öncüsü', 'ilk kadın şampiyona', 'kadın kuaförü'],
+  hl_tara: ['tara nott', 'futboldan haltere', 'cimnastikçi halterci', 'futbol biletleri'],
+  hl_davis: ['john davis', 'yenilmeyen halterci', 'öğrenci dünya şampiyonu', 'öğrenci yurdu'],
+  hl_bar: ['barın ucu dönüyor', 'pütürlü bar', 'barın esnemesi', 'bar sandalyesi'],
+  hl_pres: ['pres hareketi', 'eski üç hareket', 'tek elle kaldırmak', 'basın presi'],
 };
 export const tuzaklar = ['Arnold kimdir', 'Buakaw kimdir', 'bugün yarış var mı', 'halter seti fiyatı', 'yarışı canlı izle', 'uçak bileti', 'dünkü yarışı kim kazandı'];
 export const sabit = [

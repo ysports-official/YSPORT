@@ -27,24 +27,24 @@
 | 42 Kickboks | 19 | ilk deneme 47 / 10 / 0, sonra 54 / 3 / 0 (57 soru) | 0 (ilk denemede 1) |
 | 31 Atletizm | 21 | ilk deneme 54 / 6 / 3, sonra 60 / 0 / 3 (63 soru) | 0 (ilk denemede 2) |
 | 14 Judo | 22 | ilk deneme 60 / 6 / 0, sonra 64 / 2 / 0 (66 soru) | 0 |
-| 9 Halter | 18 | ilk deneme 44 / 4 / 6, sonra 50 / 0 / 4 (54 soru) | 0 (ilk denemede 1) |
-| 10 Cimnastik | 18 | ilk deneme 48 / 5 / 1, sonra 52 / 1 / 1 (54 soru) | 0 (ilk denemede 1) |
+| 9 Halter (2. tur) | 27 | ilk deneme 75 / 3 / 3, sonra 78 / 0 / 3 (81 soru) | tuzakta 0 |
+| 10 Cimnastik (2. tur) | 27 | ilk deneme 71 / 6 / 1 (78 soru), sonra 79 / 1 / 1 (81 soru) | tuzakta ilk denemede 1, sonda 0 (kalıp söz listesiyle) |
 | 4 Tenis | 21 | ilk deneme 48 / 10 / 5, sonra 57 / 4 / 2 (63 soru) | 0 |
 | 17 Okçuluk | 18 | ilk deneme 39 / 9 / 6, sonra 53 / 0 / 1 (54 soru) | 0 |
 | 58 Satranç | 21 | ilk deneme 50 / 9 / 4, sonra 59 / 2 / 2 (63 soru) | 0 |
 | 32 Hentbol | 18 | ilk deneme 44 / 3 / 7, sonra 49 / 3 / 2 (54 soru) | 0 |
 | 13 Masa Tenisi | 18 | ilk deneme 40 / 5 / 9, sonra 49 / 1 / 4 (54 soru) | 0 |
-| 12 Badminton | 17 | ilk deneme 43 / 7 / 1, sonra 46 / 4 / 1 (51 soru) | 0 |
+| 12 Badminton (2. tur) | 27 | ilk deneme 65 / 12 / 4, sonra 76 / 2 / 3 (81 soru) | tuzakta ilk denemede 1, sonda 0 |
 | 18 Eskrim (2. tur) | 27 | ilk deneme 64 / 10 / 7, sonra 78 / 0 / 3 (81 soru) | 0 |
 | 8 Bisiklet (2. tur) | 27 | ilk deneme 71 / 9 / 1, sonra 79 / 1 / 1 (81 soru) | tuzakta ilk denemede 1, sonda 0 |
 | 11 Su Topu (2. tur) | 27 | ilk deneme 65 / 13 / 3, sonra 80 / 0 / 1 (81 soru) | 1 (sarı taksi → kart; söyleyiş düzeltildi) |
 | 22 Kayak (2. tur) | 27 | ilk deneme 71 / 8 / 2, sonra 79 / 1 / 1 (81 soru) | 0 |
-| 23 Snowboard | 15 | ilk deneme 41 / 3 / 1, sonra 44 / 0 / 1 (45 soru) | 0 |
+| 23 Snowboard (2. tur) | 27 | ilk deneme 67 / 7 / 7, sonra 77 / 2 / 2 (81 soru) | tuzakta ilk denemede 5, sonda 0 (kalıp söz listesiyle) |
 | 25 Buz Pateni (Sürat) (2. tur) | 27 | ilk deneme 67 / 12 / 2, sonra 79 / 1 / 1 (81 soru) | tuzakta ilk denemede 1, sonda 0 |
 | 76 Buz Pateni (Artistik) (2. tur) | 27 | ilk deneme 67 / 10 / 4, sonra 77 / 2 / 2 (81 soru) | 0 |
-| 26 Buz Hokeyi | 17 | ilk deneme 40 / 7 / 4, sonra 47 / 1 / 3 (51 soru) | 0 |
+| 26 Buz Hokeyi (2. tur) | 27 | ilk deneme 68 / 11 / 2, sonra 79 / 1 / 1 (81 soru) | tuzakta ilk denemede 2, sonda 0 |
 | 37 Curling (2. tur) | 27 | ilk deneme (yeni sorularla) 68 / 9 / 4, sonra 76 / 2 / 3 (81 soru) | 1 (yanan ev → yanan taş; "ev" sözü aramaya eklendi) |
-| 38 Biatlon | 15 | ilk deneme 40 / 3 / 2, sonra 43 / 0 / 2 (45 soru) | 0 |
+| 38 Biatlon (2. tur) | 27 | ilk deneme 68 / 11 / 2, sonra 76 / 4 / 1 (81 soru) | tuzakta ilk denemede 1, sonda 0 |
 | 27 Kürek (2. tur) | 27 | ilk deneme 68 / 9 / 4, sonra 74 / 3 / 4 (81 soru) | 2 (kar küreği, kıyı emniyeti; söyleyiş ve arama kuralı düzeltildi) |
 | 30 Yelken (2. tur) | 27 | ilk deneme 69 / 10 / 2, sonra 78 / 1 / 2 (81 soru) | 0 |
 | 45 Dağ Bisikleti (2. tur) | 27 | ilk deneme 69 / 10 / 2, sonra 75 / 4 / 2 (81 soru) | tuzakta ilk denemede 2, sonda 0 |

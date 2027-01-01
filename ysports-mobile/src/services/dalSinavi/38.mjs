@@ -15,6 +15,18 @@ export const konular = {
   by_antrenman: ['biatlon dersi nasıl', 'ısınma nasıl', 'yazın çalışma', 'matematik dersi'],
   by_baslangic: ['başlamak istiyorum', 'kaç yaşında biatlon', 'kayak bilmiyorum olur mu', 'gece kulübü'],
   by_farklar: ['triatlonla farkı', 'atıcılıkla farkı', 'yaz biatlonu', 'fark sınavı'],
+  by_bokardes: ['bo kardeşler', 'tarjei', 'doksan bir yarış', 'kardeş kavgası'],
+  by_neuner: ['neuner', 'alman biatloncu', 'erken bırakan şampiyon', 'alman arabası'],
+  by_roiseland: ['roiseland', 'yedi madalya birden', 'pekinde beş madalya', 'yedi cüceler'],
+  by_wierer: ['wierer', 'italyan biatlon', 'italyaya ilk kupa', 'italyan pizzası'],
+  by_domra: ['domraçeva sibirya', 'bjorndalenin eşi', 'oğlanlarla yarışan kız', 'eş anlamlı sözcük'],
+  by_poiree: ['poiree', 'karı koca biatlon', 'evli biatloncular', 'evlilik tarihi'],
+  by_devriye: ['askeri devriye', 'biatlonun atası', 'chamonix', 'askerlik süresi'],
+  by_hedeftarih: ['eski hedefler', 'eskiden kaç metreden', 'lake placid', 'metrekare hesabı'],
+  by_kupa: ['kristal küre', 'dünya kupası puanı', 'sezon şampiyonu', 'kar küresi'],
+  by_askilik: ['sırt askısı', 'kol kayışı', 'kolu sabitlemek', 'elbise askısı'],
+  by_tekerlekli: ['tekerlekli kayak', 'yaz biatlonu', 'koşarak biatlon', 'yaz okulu kaydı'],
+  by_preuss: ['preuss', 'on yıl sonra şampiyon', 'geç gelen başarı', 'geç kalkmak'],
 };
 export const tuzaklar = ['Naim kimdir', 'Messi kimdir', 'bugün yarış var mı', 'tüfek fiyatı ne kadar', 'yarışı canlı izle', 'uçak bileti', 'dünkü yarışı kim kazandı'];
 export const sabit = [

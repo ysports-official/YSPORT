@@ -137,15 +137,15 @@
    "id": 9,
    "ad": "Halter",
    "durum": "bitti",
-   "konu": 18,
-   "gun": "2026-12-30"
+   "konu": 27,
+   "gun": "2027-01-01"
   },
   {
    "id": 10,
    "ad": "Cimnastik",
    "durum": "bitti",
-   "konu": 18,
-   "gun": "2026-12-30"
+   "konu": 27,
+   "gun": "2027-01-01"
   },
   {
    "id": 4,
@@ -186,8 +186,8 @@
    "id": 12,
    "ad": "Badminton",
    "durum": "bitti",
-   "konu": 17,
-   "gun": "2026-12-30"
+   "konu": 27,
+   "gun": "2027-01-01"
   },
   {
    "id": 18,
@@ -221,8 +221,8 @@
    "id": 23,
    "ad": "Snowboard",
    "durum": "bitti",
-   "konu": 15,
-   "gun": "2026-12-30"
+   "konu": 27,
+   "gun": "2027-01-01"
   },
   {
    "id": 25,
@@ -242,8 +242,8 @@
    "id": 26,
    "ad": "Buz Hokeyi",
    "durum": "bitti",
-   "konu": 17,
-   "gun": "2026-12-30"
+   "konu": 27,
+   "gun": "2027-01-01"
   },
   {
    "id": 37,
@@ -256,8 +256,8 @@
    "id": 38,
    "ad": "Biatlon",
    "durum": "bitti",
-   "konu": 15,
-   "gun": "2026-12-30"
+   "konu": 27,
+   "gun": "2027-01-01"
   },
   {
    "id": 27,
