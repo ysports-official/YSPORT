@@ -266,6 +266,8 @@ await dene('kulüp lisans yazamaz', false, () => setDoc(D('kA', 'lisanslar/l2'),
 await dene('kulüp duyuru yazar', true, () => setDoc(D('kA', 'duyurular/d1'), { kulupUid: 'kA', metin: 'x' }));
 await dene('başka kurum duyuruyu değiştiremez', false, () => updateDoc(D('kB', 'duyurular/d1'), { metin: 'y' }));
 await dene('başkası adına duyuru yazılamaz', false, () => setDoc(D('kB', 'duyurular/d2'), { kulupUid: 'kA', metin: 'x' }));
+await dene('başka kurum duyuruyu silemez', false, () => deleteDoc(D('kB', 'duyurular/d1')));
+await dene('kulüp kendi duyurusunu siler', true, () => deleteDoc(D('kA', 'duyurular/d1')));
 await kur('sozlesmeler/z1', { clubId: 'kA', athleteId: 'y1' });
 await dene('başka kulüp sözleşmeyi okuyamaz', false, () => getDoc(D('kB', 'sozlesmeler/z1')));
 await dene('sporcu sözleşmesini listeler', true, () => getDocs(query(collection(kim('y1'), 'sozlesmeler'), where('athleteId', '==', 'y1'), limit(20))));

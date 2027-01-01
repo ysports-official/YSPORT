@@ -23,11 +23,11 @@ const HAL = {
 const T = {}, hata = []; let top = 0, yan = 0, red = 0;
 for (const [klip, { hareket, az, cok, kareler }] of Object.entries(V)) {
   if (!suz.test(hareket) || !HAREKETLER[hareket]) continue;
-  const t = (T[hareket] ||= { klip: 0, n: 0, yanlis: 0, red: 0, asil: 0 }); t.klip++;
+  const t = (T[hareket] ||= { klip: 0, n: 0, yanlis: 0, red: 0, asil: 0, kanit: 0 }); t.klip++;
   for (const [ad, f] of Object.entries(HAL)) {
     const r = analizEt(f(kareler), HAREKETLER[hareket]); t.n++; top++;
     if (!r.gecerli) { if (az > 0) { t.red++; red++; hata.push(`${hareket} ${klip} [${ad}] reddetti (göz ${az}-${cok}): ${r.neden}`); } continue; }
-    if (r.sayac < az || r.sayac > cok) { t.yanlis++; yan++; if (ad === 'asil') t.asil++; hata.push(`${hareket} ${klip} [${ad}] ${r.sayac}, göz ${az}-${cok}`); }
+    if (r.sayac < az || r.sayac > cok) { t.yanlis++; yan++; if (ad === 'asil') t.asil++; hata.push(`${hareket} ${klip} [${ad}] ${r.sayac}, göz ${az}-${cok}`); } else if (ad === 'asil') t.kanit++;
   }
 }
 for (const [h, t] of Object.entries(T).sort((a, b) => b[1].yanlis / b[1].n - a[1].yanlis / a[1].n)) console.log(`${t.yanlis ? 'YANLIŞ' : t.red ? 'red   ' : 'tamam '} ${h.padEnd(14)} klip ${t.klip}  deneme ${t.n}  yanlış ${t.yanlis}${t.asil ? ` (asıl klipte ${t.asil})` : ''}  reddetti ${t.red}`);
@@ -35,7 +35,7 @@ if (process.env.AYRINTI) hata.forEach((x) => console.log('  ' + x));
 const klipsiz = Object.keys(HAREKETLER).filter((h) => !T[h]);
 if (!process.argv[2]) {
   console.log(`KLİBİ OLMAYAN HAREKET ${klipsiz.length}: ${klipsiz.join(' ')}`);
-  const kanitsiz = SPORTS_CATALOG.filter((s) => !dalHareketleri(s.name).ozel.some((h) => T[h.key] && !T[h.key].asil)).map((s) => s.name);
+  const kanitsiz = SPORTS_CATALOG.filter((s) => !dalHareketleri(s.name).ozel.some((h) => T[h.key]?.kanit && !T[h.key].asil)).map((s) => s.name);
   console.log(`KENDİ TEKNİĞİ KANITSIZ DAL ${kanitsiz.length}/${SPORTS_CATALOG.length}: ${kanitsiz.join(', ')}`);
 }
 console.log(`KLİP ${Object.values(T).reduce((a, t) => a + t.klip, 0)}, DENEME ${top}: doğru %${(100 * (top - yan - red) / top).toFixed(1)}, yanlış %${(100 * yan / top).toFixed(1)}, reddetti %${(100 * red / top).toFixed(1)}`);

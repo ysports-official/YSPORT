@@ -15,6 +15,7 @@ import PanelBaslik, { onayDusecekSor } from '../../components/PanelBaslik';
 import { KAPSAM, onayDuser } from '../../services/kurumKapsami';
 import { ILLER } from '../../services/kartKurallari';
 import { listedenBul } from '../../services/aramaGecmisi';
+import DuyuruSil from '../../components/DuyuruSil';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { getFirestore, doc, getDoc, setDoc, collection, addDoc, getDocs,
   query, where, orderBy, limit, serverTimestamp } from 'firebase/firestore';
@@ -437,6 +438,7 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
           {duyurular.map(d => (
             <View key={d.id} style={s.duyuruItem}>
               <Text style={s.white}>{d.text}</Text>
+              {d.createdBy === uid && <DuyuruSil id={d.id} onSilindi={(id) => setDuyurular((l) => l.filter((x) => x.id !== id))} />}
             </View>
           ))}
         </View>

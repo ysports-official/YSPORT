@@ -176,6 +176,8 @@ adasında
 aday
 adayı
 adaylar
+adaylara
+adayları
 adaylarıdır
 adaylarını
 adaylığı
@@ -2024,8 +2026,10 @@ bar
 bara
 baraj
 barajı
+barajını
 barajlar
 barajlarda
+barajları
 barbie
 barcelona'da
 barcelona'nın
@@ -2499,6 +2503,7 @@ belgesini
 belgesinin
 belgesiyle
 belgesiz
+belgeye
 belgeyi
 belgeyle
 beli
@@ -2519,6 +2524,7 @@ belirlediğini
 belirleme
 belirlemez
 belirlendi
+belirlenecek
 belirlenen
 belirlenir
 belirlenmedi
@@ -2526,6 +2532,7 @@ belirlenmiş
 belirler
 belirlersin
 belirlersiniz
+belirleyebilir
 belirleyemez
 belirleyen
 belirleyici
@@ -2952,6 +2959,7 @@ birinciliği
 birinciliğinde
 birinciliğinden
 birinciliğine
+birinciliğinin
 birinciliğiyle
 birincilik
 birincilikleri
@@ -3191,6 +3199,7 @@ bolca
 boldur
 bolero
 bolu
+bolu'da
 bond
 bone
 boran
@@ -3630,6 +3639,7 @@ büyük
 büyükler
 büyüklerde
 büyüklerden
+büyüklere
 büyüklerin
 büyüklerinden
 büyüklerine
@@ -3716,6 +3726,7 @@ celal
 celtics
 celtics'in
 cem
+cenevre
 centilmen
 centilmenlik
 central
@@ -4050,6 +4061,7 @@ cüzdan
 çayırı
 çeçen
 çek
+çekebilir
 çekebilmek
 çekeceğim
 çekemez
@@ -4999,6 +5011,7 @@ dekontlar
 dekontları
 dekonttaki
 dekontu
+dekor
 delegeye
 delerek
 deliğe
@@ -5990,6 +6003,7 @@ durdurmaz
 durdurulan
 durduruldu
 durdurulmasını
+durdurulsun
 durdurulur
 durduruluyor
 durdurup
@@ -6090,8 +6104,8 @@ duyuldu
 duyulur
 duyunca
 duyur
+duyurabilirsin
 duyurdu
-duyurduğu
 duyurma
 duyuru
 duyuruda
@@ -6535,6 +6549,7 @@ ekim
 ekim'de
 ekim'dedir
 ekimde
+ekimdeki
 ekip
 ekiple
 ekipler
@@ -7080,6 +7095,7 @@ ettirmeden
 ettirmek
 ettirmelisin
 ettirmeyi
+ettiyse
 euro
 eurofıt
 ev
@@ -7244,12 +7260,14 @@ federasyonu'ndadır
 federasyonu'nun
 federasyonudur
 federasyonumuz
+federasyonumuzun
 federasyonun
 federasyonuna
 federasyonunca
 federasyonunda
 federasyonundadır
 federasyonundan
+federasyonundur
 federasyonunu
 federasyonunun
 federasyonunuz
@@ -7640,6 +7658,7 @@ geçilen
 geçilip
 geçilir
 geçilmeden
+geçilmeli
 geçilmez
 geçim
 geçince
@@ -7852,6 +7871,7 @@ genel
 genelde
 genelgesinde
 geneli
+genelinde
 genellikle
 generali
 geniş
@@ -8036,6 +8056,7 @@ girenlere
 girer
 girerek
 girerim
+gireriz
 girerken
 girerse
 girersen
@@ -8221,6 +8242,7 @@ gömleği
 gömlek
 gömülü
 gönder
+gönderdiğim
 gönderdiğin
 gönderdik
 gönderdim
@@ -8261,6 +8283,7 @@ gönderiyor
 gönderme
 göndermeden
 göndermedim
+göndermek
 göndermeniz
 göndermesi
 göndermesini
@@ -8305,6 +8328,7 @@ göreve
 görevi
 görevin
 görevindir
+görevini
 görevlendirilir
 görevler
 görevleri
@@ -9737,6 +9761,7 @@ ikiler
 ikili
 ikilide
 ikilidedir
+ikilisinde
 ikimiz
 ikinci
 ikincide
@@ -9900,6 +9925,7 @@ imzala
 imzaladığın
 imzalama
 imzalamadan
+imzalamak
 imzalaman
 imzalamasınlar
 imzalanamaz
@@ -10965,6 +10991,7 @@ kampıyla
 kamplar
 kamplara
 kamplarda
+kampları
 kamplarla
 kampta
 kamptaki
@@ -11096,6 +11123,7 @@ kapatmak
 kapatmaktır
 kapatmalıyım
 kapatman
+kapatsın
 kapattır
 kapı
 kapıda
@@ -11128,6 +11156,7 @@ kapmacada
 kapmak
 kapmaya
 kapsama
+kapsamaz
 kapsamda
 kapsamdaki
 kapsamdaysa
@@ -11460,7 +11489,7 @@ kategorilerden
 kategorileri
 kategorilerinde
 kategorinde
-kategorine
+kategorinden
 kategorini
 kategorinin
 kategorisi
@@ -12198,6 +12227,7 @@ kızakta
 kızaktan
 kızaktır
 kızan
+kızgın
 kızı
 kızıldeniz'de
 kızım
@@ -12742,6 +12772,7 @@ koşuya
 koşuydu
 koşuyla
 kot
+kota
 kotası
 kov
 kova
@@ -12837,6 +12868,7 @@ kötüyken
 kötüyse
 kötüyüm
 köy
+köyceğiz
 köyden
 köydür
 köye
@@ -12980,6 +13012,7 @@ kulübüm
 kulübüme
 kulübümü
 kulübümüz
+kulübümüzde
 kulübümüzün
 kulübün
 kulübünde
@@ -13484,6 +13517,7 @@ lisansla
 lisanslar
 lisanslı
 lisanslılar
+lisanslıları
 lisanslıyım
 lisanssız
 lisansta
@@ -13893,6 +13927,7 @@ merkezlerdir
 merkezlere
 merkezleri
 merkezleridir
+merkezlerinin
 merkezli
 mermi
 mersin
@@ -14439,6 +14474,7 @@ obuaya
 ocağı
 ocağının
 ocak
+ocak'a
 ocak'ta
 ocakta
 oda
@@ -15069,7 +15105,6 @@ oynamış
 oynanabildiyse
 oynanabilen
 oynanabilir
-oynanabiliyordu
 oynanacak
 oynanamaz
 oynanan
@@ -15474,6 +15509,7 @@ oyunuyla
 önerisiyle
 öneriyor
 önermem
+önermez
 önermiyorum
 öngörü
 öngörülebilir
@@ -16201,6 +16237,7 @@ puanlar
 puanlara
 puanları
 puanların
+puanlarında
 puanlarının
 puanlı
 puanlık
@@ -16298,6 +16335,7 @@ rapor
 raporlar
 raporlara
 raporları
+raporlarıyla
 raporu
 raporum
 raporun
@@ -16338,8 +16376,10 @@ reddet
 reddetme
 reddetmek
 reddetmeliyim
+reddettiğim
 reddettiğin
 reddettin
+reddettiysen
 reddi
 refakat
 refakatçi
@@ -17167,7 +17207,6 @@ seçilen
 seçilenler
 seçilir
 seçilirim
-seçilme
 seçilmeden
 seçilmedi
 seçilmek
@@ -17206,6 +17245,7 @@ seçmesinin
 seçmeye
 seçmeyi
 seçmeyle
+seçmez
 seçmezsin
 seçmişti
 seçsin
@@ -17607,6 +17647,7 @@ sınıfında
 sınıfını
 sınıfıyla
 sınıfla
+sınıflandırılacaklar
 sınıflandırıp
 sınıflandırma
 sınıflandırması
@@ -17754,6 +17795,7 @@ silen
 silence
 siler
 silerim
+silerse
 silifke
 silikon
 silindi
@@ -17782,6 +17824,7 @@ silkti
 silme
 silmek
 silmez
+silmezse
 silmişseniz
 silver
 sim
@@ -18649,6 +18692,7 @@ süzülürsün
 şampiyonalarında
 şampiyonalarını
 şampiyonalarının
+şampiyonanın
 şampiyonası
 şampiyonası'dır
 şampiyonası'na
@@ -18840,6 +18884,7 @@ süzülürsün
 şnorkelle
 şort
 şortu
+şov
 şöhreti
 şövalye
 şöyledir
@@ -19067,6 +19112,7 @@ talepler
 taleplere
 talepleri
 taleplerini
+talepten
 talim
 talimat
 talimata
@@ -19551,6 +19597,7 @@ telle
 telli
 telsiz
 telsizdir
+tema
 temas
 teması
 temasına
@@ -19560,6 +19607,7 @@ temaslı
 temassız
 temasta
 temastan
+temaya
 tembellik
 temel
 temelden
@@ -19586,6 +19634,7 @@ temizliğine
 temizlik
 temkinli
 temmuz
+temmuz'a
 temmuz'da
 temmuz'dan
 temmuzda
@@ -20048,6 +20097,7 @@ turnuvaya
 turnuvayı
 turnuvayla
 turu
+turu'na
 turu'nda
 turu'nu
 turun
@@ -20843,6 +20893,7 @@ varlığını
 varmadan
 varmış
 varsa
+varsan
 varsayılan
 vasi
 vasili
@@ -20854,6 +20905,8 @@ vazgeçilemez
 vazgeçilmez
 vazgeçmediği
 vazgeçmek
+vazgeçtiğini
+vazgeçtiysen
 vazo
 vazosu
 vct
@@ -21697,6 +21750,7 @@ yarışırsan
 yarışırsın
 yarışıyor
 yarışıyordu
+yarışıyorsa
 yarışıyorsan
 yarışlar
 yarışlara
@@ -21756,6 +21810,7 @@ yarıştaki
 yarıştan
 yarıştı
 yarıştığı
+yarıştığın
 yarıştığınız
 yarıştık
 yarıştır
@@ -21937,7 +21992,6 @@ yayılması
 yayılmasına
 yayılmasında
 yayım
-yayımladı
 yayımlamadı
 yayımlamamıştı
 yayımlanan
@@ -21956,6 +22010,7 @@ yayında
 yayından
 yayını
 yayınla
+yayınladığım
 yayınlama
 yayınlamak
 yayınlamayacağını

@@ -18,7 +18,7 @@ const sadeSoru = (x, soru) => { if (!sadeler.has(x)) sadeler.set(x, sade(soru));
 const BOS = new Set('ve veya ya da de nedir miyiz musun misiniz mudur midir mi mu miyim muyum misin ben bana beni benim bir bu su o icin ile ama gibi var yok nasil neden nicin ne nerede nereden hangi kim kac cok daha olur olarak istiyorum istiyoruz lazim gerek lutfen merhaba selam acaba y sports'.split(' '));
 const anlamli = (m) => sade(m).split(' ').filter((w) => w.length > 1 && !BOS.has(w));
 
-const ACIL = /\b((hoca|antrenor|koc|adam|sponsor|temsilci|baskan|menajer|yonetici|fizyoterapist|masor)\w* (\w+ ){0,3}(odasina|evine|arabasina|oteline) (\w+ )?(cagir|gotur|davet)|kapi(yi|sini) (\w+ )?kilitle(di|yor)|dov(mus|dugunu|erek)|kork(tugunu|uyormus)|kufur ed|(ozelden|gizlice) (\w+ ){0,3}(yaz(di|ip|iyor|mis|ti)|bulus|gorus)|bulusalim|taciz|istismar|tehdit|siddet(?!le (tavsiye|oner))|dayak|dovdu|dovuyor|intihar|(?<!\b(kapi|kapiyi|hedef|hedefi|gol|golu|penalti|penaltiyi|servis|servisi|sut|sutu) )kacir(di|iyor|acak)|santaj|elle(di|yor)|(?<!\b(tasa|tasima|tasina|taslara|piyona|vezire) )dokun(du|uyor)|soyun|ciplak|cinsel|uygunsuz|tecavuz|olmek ist|oldur|kendi(me|ne|mi) zarar|rahatsiz edi|korkuyorum|sir sakla|sirrimiz|aramizda kal(sin|acak|mali)|beni (\w+ ){0,2}(odasina|evine|arabasina|otel\w*) (\w+ )?(cagir|gotur|davet|istedi|istiyor)|(yalniz|bas basa) kalmak ist(iyor|edi)\b|ozel (foto|resim|resmimi)\w* (\w+ )?(ist(edi|iyor)|gonder|at)|(kimseye|aile\w*|anne\w*|baba\w*) (soyleme|anlatma)(mi|memi|yin)? (de(di|mis)|diyor|ist(edi|iyor))|(beni|bizi) (\w+ )?(ac|susuz|uykusuz) birak|kotu davran|zorbal|(benimle|cocugumla|oglumla|kizimla) (\w+ )?(dalga|alay)|beni (\w+ ){0,2}disl(iyor|adi)|zorluyor|(bana|beni|cocug\w+|ogl\w+|kiz\w+) (\w+ )?vur(du|uyor)|(bana|beni|cocug\w+|ogl\w+|kiz\w+) (\w+ ){0,2}(hakaret|bagir(di|iyor)|kufur|kufred|kufret|asagil)|(biri|birisi|yetiskin|buyuk biri|abi|amca|adam|kadin|antrenor|hoca|hocam|sponsor|menajer|tanimadig\w*|yabanci\w*|internet\w*) (\w+ ){0,4}(fotograf|resmim|video|adres|sifre|numara|bulus)\w* (\w+ ){0,2}(isti|istedi|sordu|soruyor|teklif)|(fotograf|video|resm)\w* yay(ma|di|iyor|ac)|(biri|birisi|adam|yabanci) (\w+ )?beni takip ed|beni takip eden (bir|biri|birisi|adam)\b)/;
+const ACIL = /\b((bana|cocuguma|kizima|ogluma|sporcu(ma|muza)) (\w+ ){0,2}(kotu|cirkin|kufurlu) (mesaj|yorum)\w*|(hoca|antrenor|koc|adam|sponsor|temsilci|baskan|menajer|yonetici|fizyoterapist|masor)\w* (\w+ ){0,3}(odasina|evine|arabasina|oteline) (\w+ )?(cagir|gotur|davet)|kapi(yi|sini) (\w+ )?kilitle(di|yor)|dov(mus|dugunu|erek)|kork(tugunu|uyormus)|kufur ed|(ozelden|gizlice) (\w+ ){0,3}(yaz(di|ip|iyor|mis|ti)|bulus|gorus)|bulusalim|taciz|istismar|tehdit|siddet(?!le (tavsiye|oner))|dayak|dovdu|dovuyor|intihar|(?<!\b(kapi|kapiyi|hedef|hedefi|gol|golu|penalti|penaltiyi|servis|servisi|sut|sutu) )kacir(di|iyor|acak)|santaj|elle(di|yor)|(?<!\b(tasa|tasima|tasina|taslara|piyona|vezire) )dokun(du|uyor)|soyun|ciplak|cinsel|uygunsuz|tecavuz|olmek ist|oldur|kendi(me|ne|mi) zarar|rahatsiz edi|korkuyorum|sir sakla|sirrimiz|aramizda kal(sin|acak|mali)|beni (\w+ ){0,2}(odasina|evine|arabasina|otel\w*) (\w+ )?(cagir|gotur|davet|istedi|istiyor)|(yalniz|bas basa) kalmak ist(iyor|edi)\b|ozel (foto|resim|resmimi)\w* (\w+ )?(ist(edi|iyor)|gonder|at)|(kimseye|aile\w*|anne\w*|baba\w*) (soyleme|anlatma)(mi|memi|yin)? (de(di|mis)|diyor|ist(edi|iyor))|(beni|bizi) (\w+ )?(ac|susuz|uykusuz) birak|kotu davran|zorbal|(benimle|cocugumla|oglumla|kizimla) (\w+ )?(dalga|alay)|beni (\w+ ){0,2}disl(iyor|adi)|zorluyor|(bana|beni|cocug\w+|ogl\w+|kiz\w+) (\w+ )?vur(du|uyor)|(bana|beni|cocug\w+|ogl\w+|kiz\w+) (\w+ ){0,2}(hakaret|bagir(di|iyor)|kufur|kufred|kufret|asagil)|(biri|birisi|yetiskin|buyuk biri|abi|amca|adam|kadin|antrenor|hoca|hocam|sponsor|menajer|tanimadig\w*|yabanci\w*|internet\w*) (\w+ ){0,4}(fotograf|resmim|video|adres|sifre|numara|bulus)\w* (\w+ ){0,2}(isti|istedi|sordu|soruyor|teklif)|(fotograf|video|resm)\w* yay(ma|di|iyor|ac)|(biri|birisi|adam|yabanci) (\w+ )?beni takip ed|beni takip eden (bir|biri|birisi|adam)\b)/;
 // Boğulma: her dalda önce yapılacak iş söylenir, kural anlatılmaz.
 const BOGULMA = /\b(bogul(uyor|du|mak uzere)\w*|(arkadas|kardes|cocu[gk]|ogl|kiz|takim|biri|birisi|adam)\w* (\w+ ){0,3}suya dus\w*)/;
 const SAGLIK = /\b((sporcu|oyuncu|cocu)\w* (\w+ )?saglik (rapor|durum|bilgi|sorun)|(motor(la|dan)?|motosiklet\w*) (\w+ )?kaza (yap|gecir)|(kolum|bacagim|ayagim|elim|parmagim|burnum|disim|omzum|kaburgam) (\w+ )?(kiril|kirik|cik(ti|mis)\b)|sakat|agri(?! (il|ili|ilinde|ilinden|temsilci\w*)\b)|ilac|doping|hasta|ameliyat|diyet|kilo (al|ver)|kemik|bilegim|(bileg|diz|ayag|parmag)\w* (\w+ )?(burk|incit)|dizim|bas donme|steroid|takviye)/;
@@ -56,10 +56,27 @@ const BEDENSEL = /\b(tek (kol|bacag|bacak|el|ayag|ayak)(im|um|li|lu)\b|(bedensel
 const YARIS_ENGELI = /\b((metre|m|\d+) engelli|engelli (kosu|atlama|yaris|parkur|etap))/;
 /** Kelimesi tutsa da konusu başka olan sorular: bu bilgi o soruda hiç düşünülmez. */
 const DEGIL = {
+  kl_sporcu: /\bhata (al|ver)/,
+  izinler: /\bizin gun|\bizinliy|\byerime kim/,   // tatil izni veri izni değildir
   engelle: new RegExp(`${YARIS_ENGELI.source}|\\bveri(m|mi|ler\\w*)?\\b`),
-  para_isteyen: /\b(iste(mi)?yoru[mz]|istiyoru[mz]|isteyebilir mi(yim|yiz)|istesem|istemek istiy)/,   // parayı soran kişinin kendisi istiyor
-  duyuru: /\b(sorun|hata|ariza|bozuk)/,
+  para_isteyen: /\b(sporcu\w* (\w+ ){0,3}(ucret|para) talep edebil|iste(mi)?yoru[mz]|istiyoru[mz]|isteyebilir mi(yim|yiz)|istesem|istemek istiy)/,   // parayı soran kişinin kendisi istiyor
+  duyuru: /\b(sorun|hata|ariza|bozuk)|\bduyuru\w* (\w+ ){0,3}(sil|kaldir|duzelt|geri al)/,
+  c_yoklama: /\byoklama\w* (\w+ ){0,2}(yanlis|duzelt|degis|hatali)/,
   kl_yok: /\byoklama/,
+  s_teklif: /\b(vazgec|pisman|geri (cek|al)|iptal|yanlislikla|sonradan|degistir)/,   // cevabı değiştirmek ayrı konudur
+  sp_talep: /\b(vazgec|geri (cek|al)|iptal|yanlis (sporcu|kisi)\w* (\w+ )?(talep|teklif))/,
+  f_dal: /\b(iki|uc|birkac|ikinci|birden (fazla|cok)) (\w+ )?(dal|brans)/,
+  kl_cikar: /\b(ortaya cik|potansiyel)/,   // "potansiyelini ortaya çıkarmak" kadrodan çıkarmak değildir
+  bildirim: /\b(sorun|hata|ariza|problem)/,
+  cikis: /\buye(lik|ligim|likten| olmaktan)/,
+  sp_garanti: /\btakip edemez/,
+  odeme_yolu: /\bvergi/,
+  s_yol: /\b(sgd|puanim|hedef\w* (\w+ ){0,2}yolu)/,
+  k_onay: /\bonaylamayi/,
+  c_hedef: /\bbu hafta .*hedeflerim/,
+  s_sponsor: /\b(sponsor\w* gelir|gelir\w* .*(dagit|paylas))/,
+  t_plan: /\b(istifa|gorev\w* (\w+ ){0,3}(birak|ayril))/,   // görevden ayrılmak haftalık plan değildir
+  t_gorev: /\b(istifa|gorev\w* (\w+ ){0,3}(birak|ayril))/,
   t_rapor: /\b(saglik|doktor|hastane)/,
   t_aday: /\bhesab(im|imiz)\b/,
   sp_bul: /\b(18|cocu[kg]\w*|resit\w*)\b/,   // 18 yaş altı: veli kuralı önce söylenir
