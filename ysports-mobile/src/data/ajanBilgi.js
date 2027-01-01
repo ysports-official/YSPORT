@@ -106,7 +106,7 @@ export const BILGI = Object.freeze([
   { id: 'kl_takvim', r: ['kulup'], soru: 'Antrenman takvimini nereden girerim?', k: ['antrenman saat|antrenman takvim|takvim|antrenman gun|antrenman program'],
     c: 'Kulüp Paneli\'nde "Antrenman Takvimi" bölümüne günün saatini yazıp kaydet. O gün geldiğinde ana sayfanda hatırlatılır.', git: { yazi: 'Kulüp Paneli', ekran: 'KulupPanel' } },
   { id: 'duyuru_sil', r: KURUM, soru: 'Yayınladığım duyuruyu nasıl silerim?', k: ['duyuru', 'sil|kaldir|geri al|yanlis|duzelt'],
-    y: /\bduyuru\w* (\w+ ){0,3}(sil|kaldir|duzelt|geri al)/, c: 'Panelinde duyuruyu silen ya da düzelten bir düğme yok. "Yöneticiye sor"a dokunup hangi duyurunun kaldırılacağını yaz. Göndermeden önce metni bir kez daha oku.' },
+    y: /\bduyuru\w* (\w+ ){0,3}(sil|kaldir|duzelt|geri al)/, c: 'Panelinde duyurunun altındaki "Duyuruyu sil"e dokun ve onayla; duyuru herkesten kalkar, geri alınamaz. Düzeltme düğmesi yok: yanlışı sil, doğrusunu yeniden yayınla.' },
   { id: 'duyuru', r: KURUM, soru: 'Duyuru nasıl yayınlarım?', k: ['duyuru|haber'],
     c: 'Panelindeki duyuru bölümüne metni yaz ve yayınla. Duyuruyu giriş yapan herkes okuyabilir; sporcunun telefonunu, sağlığını ya da özel bilgisini yazma.' },
   { id: 'f_lisans', r: ['federasyon'], soru: 'Lisans nasıl veririm?', k: ['lisans'],
