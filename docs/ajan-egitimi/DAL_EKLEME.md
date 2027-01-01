@@ -54,9 +54,9 @@
 | 33 Hokey (2. tur) | 27 | ilk deneme 69 / 10 / 2, sonra 79 / 1 / 1 (81 soru) | 2 (kendi kendine konuşmak → kendine pas, bando → bandy; düzeltildi) |
 | 34 Kriket (2. tur) | 27 | ilk deneme 70 / 10 / 1, sonra 80 / 0 / 1 (81 soru) | 0 |
 | 35 Frizbi (2. tur) | 27 | ilk deneme 70 / 8 / 3, sonra 79 / 0 / 2 (81 soru) | 2 (adım sayar → adım, uçak nasıl uçar → uçuş; düzeltildi) |
-| 69 Modern Pentatlon | 13 | ilk deneme 35 / 3 / 1, sonra 37 / 1 / 1 (39 soru) | 0 |
-| 64 Triatlon | 13 | ilk deneme 35 / 2 / 2, sonra 36 / 1 / 2 (39 soru) | 0 |
-| 19 Bowling | 13 | ilk deneme 32 / 4 / 3, sonra 36 / 1 / 2 (39 soru) | 0 |
+| 69 Modern Pentatlon (2. tur) | 27 | ikinci deneme 70 / 5 / 6, sonra 78 / 0 / 3 (81 soru) | 2 (bayrak asmak → bayrak yarışı, ülke yönetimi → birlik; düzeltildi) |
+| 64 Triatlon (2. tur) | 27 | ilk deneme 69 / 9 / 3, sonra 80 / 0 / 1 (81 soru) | 0 |
+| 19 Bowling (2. tur) | 27 | ilk deneme 75 / 3 / 3, sonra 79 / 0 / 2 (81 soru) | 2 (mum yakmak → mum lobut, mısır patlatmak → Mısır; düzeltildi) |
 | 28 Sörf | 13 | ilk deneme 34 / 4 / 1, sonra 38 / 0 / 1 (39 soru) | 0 |
 | 20 Golf (2. tur) | 27 | ilk deneme 73 / 6 / 2, sonra 79 / 1 / 1 (81 soru) | 1 (ikinci el → mulligan; söyleyiş düzeltildi) |
 | 21 Binicilik | 14 | ilk deneme 38 / 3 / 1, sonra 41 / 1 / 0 (42 soru) | 0 |
