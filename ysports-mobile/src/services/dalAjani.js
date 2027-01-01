@@ -7,6 +7,7 @@ import { SPORTS_CATALOG, sporBul, testAlanlari } from '../data/sportsCatalog.js'
 import { DAL_BILGISI, OKUNDU } from '../data/dalBilgisi.js';
 import { DAL_EK } from '../data/dalEkBilgi.js';
 import { ORTAK } from '../data/ortakBilgi.js';
+import { temelBilgi } from '../data/dalTemel.js';
 import { ANSIKLOPEDI } from '../data/dalAnsiklopedi/index.js';
 import { ESIK, ara, oner } from './dalArama.js';
 import { dalHareketleri } from '../data/aiHareketler.js';
@@ -110,7 +111,7 @@ export function dalCevapla(sporId, soru) {
   if (!metin) return { tur: 'bilmiyor', metin: 'Sorunu birkaç kelimeyle yaz.' };
   const ek = DAL_EK[s.id] || [];
   const ans = ANSIKLOPEDI[s.id] || [];
-  const ayni = [...ek, ...KONULAR, ...ORTAK].find(([, o]) => sade(o) === metin) || ans.find(([, o, es]) => sade(o) === metin || es.some((e) => sade(e) === metin));
+  const ayni = [...ek, ...KONULAR, ...temelBilgi(s.id), ...ORTAK].find(([, o]) => sade(o) === metin) || ans.find(([, o, es]) => sade(o) === metin || es.some((e) => sade(e) === metin));
   if (ayni) return dalKonu(sporId, ayni[0]);
   const engel = suzgec(soru);
   // Dalıştan sonraki belirti (baş dönmesi, ağrı dahil) acil olabilir: genel sağlık ya da baş darbesi cevabı yetmez.
@@ -134,7 +135,10 @@ export function dalCevapla(sporId, soru) {
   // "Kavga edersem kaç maç ceza alırım?" kural sorusudur; dalın ceza konusu cevaplar.
   if (ans.length && SOKAK.test(SOKAKTA_SPOR.has(s.id) ? metin.replace(/\bsokak(?!\w* kavga)\w*/g, '') : metin) && !/_ceza$/.test(c.id || '') && !/\bkac mac ceza\b|\bkavga (eder|cikar)\w* (\w+ ){1,3}ceza (al|ye)/.test(metin)) return CEVAP_SOKAK;
   // Cevabı her dalda aynı olan sorular (yarışma günü, heyecan, aile, adil oyun). Dalın kendi kuralı ya da soruyu açıkça karşılayan kendi konusu önce gelir.
-  const ortak = !yabanci && !ek.some(([id]) => id === c.id) && ORTAK.find(([id, , k]) => k.test(metin) && !(tutan[0]?.sira >= (/^ort_(gun|birak|aile|koc)$/.test(id) ? 1.35 : ORTAK_ESIK) && !/_kurallar$/.test(tutan[0].id)));
+  const kendi = ek.some(([id]) => id === c.id), adsiz = sade(s.name).split(' ').reduce((m, a) => m.replace(new RegExp(`\\b${a}\\w*`, 'g'), ' '), metin).replace(/\s+/g, ' ').trim();
+  const temel = !yabanci && !kendi && temelBilgi(s.id).find(([, , k]) => k.test(metin) || k.test(adsiz));
+  if (temel) return dalKonu(sporId, temel[0]);
+  const ortak = !yabanci && !kendi && ORTAK.find(([id, , k]) => k.test(metin) && !(tutan[0]?.sira >= (/^ort_(gun|birak|aile|koc)$/.test(id) ? 1.35 : ORTAK_ESIK) && !/_kurallar$/.test(tutan[0].id)));
   if (ortak) return dalKonu(sporId, ortak[0]);
   if (!ans.length) return c;
   const fed = [{ id: 'fed', soru: KONULAR.find(([id]) => id === 'fed')[1] }];
@@ -181,9 +185,9 @@ function kuralla(s, ek, metin) {
   const l = KONULAR.filter(([id]) => oncelik.has(id));
   return l.length === 1 ? dalKonu(sporId, l[0][0]) : { tur: 'secenek', metin: 'Hangisini soruyorsun?', secenek: l.map(([id, o]) => ({ id, soru: o })) };
 }
-export const ornekSorular = (sporId) => [...(ANSIKLOPEDI[sporId] || []), ...KONULAR, ...(DAL_EK[sporId] || []), ...ORTAK].map(([id, soru]) => ({ id, soru }));
+export const ornekSorular = (sporId) => [...(ANSIKLOPEDI[sporId] || []), ...KONULAR, ...(DAL_EK[sporId] || []), ...temelBilgi(sporId), ...ORTAK].map(([id, soru]) => ({ id, soru }));
 export function dalKonu(sporId, id) {
-  const s = sporBul(sporId), a = (ANSIKLOPEDI[s.id] || []).find(([k]) => k === id), e = a ? [a[0], a[1], 0, ...a.slice(3)] : [...(DAL_EK[s.id] || []), ...ORTAK].find(([k]) => k === id);
+  const s = sporBul(sporId), a = (ANSIKLOPEDI[s.id] || []).find(([k]) => k === id), e = a ? [a[0], a[1], 0, ...a.slice(3)] : [...(DAL_EK[s.id] || []), ...temelBilgi(s.id), ...ORTAK].find(([k]) => k === id);
   if (e) return { tur: 'cevap', id, soru: e[1], metin: `${s.name}: ${e[3]}${/_lisans$/.test(id) ? RAPOR_EK : ''}`, kaynak: e[4], tarih: e[5] };
   const en = engelliKonu(id);
   if (en) return en;
