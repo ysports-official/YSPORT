@@ -43,13 +43,13 @@
 | 25 Buz Pateni (Sürat) | 14 | ilk deneme 33 / 7 / 2, sonra 40 / 1 / 1 (42 soru) | 0 |
 | 76 Buz Pateni (Artistik) | 16 | ilk deneme 43 / 4 / 1, sonra 47 / 0 / 1 (48 soru) | 0 |
 | 26 Buz Hokeyi | 17 | ilk deneme 40 / 7 / 4, sonra 47 / 1 / 3 (51 soru) | 0 |
-| 37 Curling | 13 | ilk deneme 26 / 11 / 2, sonra 36 / 1 / 2 (39 soru) | 1 (hacker → atış; eş söyleyiş kaldırıldı) |
+| 37 Curling (2. tur) | 27 | ilk deneme (yeni sorularla) 68 / 9 / 4, sonra 76 / 2 / 3 (81 soru) | 1 (yanan ev → yanan taş; "ev" sözü aramaya eklendi) |
 | 38 Biatlon | 15 | ilk deneme 40 / 3 / 2, sonra 43 / 0 / 2 (45 soru) | 0 |
-| 27 Kürek | 13 | ilk deneme 34 / 2 / 3, sonra 36 / 0 / 3 (39 soru) | 0 |
+| 27 Kürek (2. tur) | 27 | ilk deneme 68 / 9 / 4, sonra 74 / 3 / 4 (81 soru) | 2 (kar küreği, kıyı emniyeti; söyleyiş ve arama kuralı düzeltildi) |
 | 30 Yelken | 15 | ilk deneme 39 / 5 / 1, sonra 44 / 1 / 0 (45 soru) | 0 |
 | 45 Dağ Bisikleti | 14 | ilk deneme 40 / 1 / 1, sonra 41 / 0 / 1 (42 soru) | 0 |
 | 44 Tırmanma | 15 | ilk deneme 41 / 3 / 1, sonra 44 / 0 / 1 (45 soru) | 0 |
-| 46 Kano | 13 | ilk deneme 32 / 4 / 3, sonra 37 / 0 / 2 (39 soru) | 0 |
+| 46 Kano (2. tur) | 27 | ilk deneme 72 / 4 / 5, sonra 78 / 1 / 2 (81 soru) | 0 |
 | 36 Ragbi | 14 | ilk deneme 37 / 4 / 1, sonra 41 / 1 / 0 (42 soru) | 0 |
 | 33 Hokey | 13 | ilk deneme 33 / 4 / 2, sonra 37 / 0 / 2 (39 soru) | 0 |
 | 34 Kriket | 14 | ilk deneme 37 / 4 / 1, sonra 41 / 0 / 1 (42 soru) | 0 |
@@ -94,3 +94,8 @@ Açık: ortak acil süzgeci "boynumun üstüne düştüm" ve "kafamın üstüne 
 76 dalın hepsinde ansiklopedi var: 1264 konu, 681 KB kaynak metin.
 Kalıcı sınav toplamı: 3891 soru, 3713 doğru (%95), 73 bilmiyorum, 105 yanlış konu, tuzak sorularda 0 uydurma. Sayılar, eksik söyleyişler eklendikten sonraki sonuçtur; ilk deneme sonuçları tabloda.
 Sınır: soruları da cevapları da aynı ajan yazdı; gerçek sporcu soruları ve telefonda deneme henüz yok. İlk dallarda 25-34, sonrakilerde 12-14 konu var.
+
+## Kaynak düzeltmesi (01.01.2027)
+Kaynağı "genel bilgi" yazan 33 konunun 30'u açılan sayfalarla karşılaştırıldı ve metni düzeltildi; kaynakta bulunmayan cümleler çıkarıldı.
+Kaynağı hâlâ "genel bilgi" olan 3 konu olgu değil öğüttür: gr_slogan, gr_kaptan, es_kayit.
+Arama: "semaver" artık semahı, "kız isimleri" kız horonunu açmaz; "ev", "1x", "2x", "4x" sözleri aranır.
