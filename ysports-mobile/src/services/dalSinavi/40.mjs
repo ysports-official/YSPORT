@@ -14,6 +14,19 @@ export const konular = {
   sg_antrenman: ['güreş dersi nasıl', 'ısınma nasıl', 'güreşçi evde ne çalışsın', 'matematik dersi'],
   sg_baslangic: ['başlamak istiyorum', 'kaç yaşında güreş', 'kızlar yapabilir mi', 'gece kulübü'],
   sg_farklar: ['yağlı güreşle farkı', 'amerikan güreşi', 'sambo', 'fark sınavı'],
+  sg_sadulaev: ['sadulaev', 'rus tankı', 'dağıstanlı güreşçi', 'su tankı'],
+  sg_saitiev: ['maçtan önce şiir', 'pasternak', 'çeçen güreşçi', 'şiir ezberi ödevi'],
+  sg_yoshida: ['yoshida', 'on üç dünya şampiyonluğu', 'üç yaşında başlayan güreşçi', 'japon yemeği'],
+  sg_icho: ['icho yenilmezlik', 'icho kardeşler', 'on üç yıl yenilmeyen', 'yenilir mantar'],
+  sg_burroughs: ['burroughs', 'amerikalı serbest güreşçi', 'londra altını amerikalı', 'amerika vizesi'],
+  sg_sanderson: ['sanderson', 'yüz elli dokuz maç', 'hiç yenilmeyen üniversiteli', 'üniversite puanları'],
+  sg_adar: ['yaseminin başlangıcı', 'gülleden güreşe geçen', 'balıkesirli güreşçi', 'balıkesir tatlısı'],
+  sg_plaj: ['plaj güreşi', 'kum güreşi', 'plajda güreş alanı', 'plaj havlusu'],
+  sg_yunan: ['antik güreş', 'eski yunanda güreş', 'antik olimpiyatta güreşmek', 'yunan adaları turu'],
+  sg_milo: ['milo', 'pisagor güreşçi', 'eli ağaca sıkışan', 'ağaç dikmek'],
+  sg_pehlwani: ['kushti', 'hint güreşi', 'akhara', 'hint kumaşı'],
+  sg_kulak: ['karnabahar kulak nasıl olur', 'şişen kulak', 'güreşçi kulağı', 'karnabahar yemeği'],
+  sg_catch: ['catch', 'lancashire', 'panayır güreşi', 'lunapark panayırı'],
 };
 export const tuzaklar = ['Naim kimdir', 'Messi kimdir', 'bugün maç var mı', 'mayo fiyatı ne kadar', 'maçı canlı izle', 'uçak bileti', 'dünkü maçı kim kazandı'];
 export const sabit = [

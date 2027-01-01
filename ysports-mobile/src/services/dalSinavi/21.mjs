@@ -14,6 +14,19 @@ export const konular = {
   bc_antrenman: ['binicilik dersi nasıl', 'ısınma nasıl', 'attan uzakta çalışma', 'matematik dersi'],
   bc_baslangic: ['başlamak istiyorum', 'kaç yaşında ata binilir', 'ata binmeyi öğrenmek', 'gece kulübü'],
   bc_farklar: ['terbiyeyle engel farkı', 'at yarışıyla farkı', 'üç günlük yarışma', 'fark sınavı'],
+  bc_duvar: ['puissance', 'duvardan atlayan at', 'en yüksek atlayan at', 'duvar boyası'],
+  bc_voltij: ['voltij', 'atın üstünde akrobasi', 'at üstünde takla', 'voltaj nedir'],
+  bc_uzunyol: ['tevis', 'atın nabzına bakmak', 'atla yüz altmış kilometre', 'uzun yol otobüsü'],
+  bc_ucgun: ['binicilikte kros', 'atlı triatlon', 'üç gün hangi sırayla', 'üç gün tatil'],
+  bc_hartel: ['hartel', 'çocuk felci geçiren binici', 'ilk kadın madalyalı', 'kadın doğum'],
+  bc_snowman: ['snowman', 'mezbahadan kurtulan at', 'külkedisi at', 'kardan adam yapmak'],
+  bc_valegro: ['valegro', 'dujardin', 'terbiyede rekor kıran at', 'yaban mersini reçeli'],
+  bc_nal: ['nal', 'nalbant', 'nal çakınca canı yanar mı', 'çivi fiyatı'],
+  bc_korku: ['atın ürkmesi', 'ayakta uyuyan at', 'at sürüsü', 'korku filmi'],
+  bc_arap: ['arap atı', 'bedevilerin atı', 'dayanıklı at cinsi', 'arap harfleri'],
+  bc_polo: ['atlı polo', 'çevgan', 'chukka', 'polo yaka tişört'],
+  bc_harfler: ['harfler neden var', 'piaffe', 'dresajda notlar', 'harf notu ortalama'],
+  bc_hata: ['sırık düşürmek', 'hatasız tur', 'jump off', 'sırık gibi uzun'],
 };
 export const tuzaklar = ['Naim kimdir', 'Messi kimdir', 'bugün yarış var mı', 'at fiyatı ne kadar', 'yarışı canlı izle', 'uçak bileti', 'at yarışı kuponu'];
 export const sabit = [
