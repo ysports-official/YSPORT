@@ -16,6 +16,17 @@ export const konular = {
   es_antrenman: ['eskrim dersi nasıl', 'ısınma nasıl', 'evde eskrim', 'matematik dersi'],
   es_baslangic: ['başlamak istiyorum', 'kaç yaşında eskrim', 'eskrim tehlikeli bir spor mu', 'gece kulübü'],
   es_farklar: ['kendoyla farkı', 'filmdeki kılıç dövüşü', 'matrakla farkı', 'fark sınavı'],
+  es_nadi: ['nedo nadi', 'beş altınlı eskrimci', 'babasının öğretmediği silah', 'babalar günü hediyesi'],
+  es_gerevich: ['gerevich', 'yaşlısın denen eskrimci', 'yirmi sekiz yıl arayla altın', 'yaşlı bakım evi'],
+  es_bebevio: ['bebe vio', 'menenjit geçiren sporcu', 'kolsuz eskrimci', 'kol saati'],
+  es_sandalye: ['sandalyede eskrim', 'guttmann', 'oturarak kılıç', 'sandalye boyamak'],
+  es_ibtihaj: ['ibtihaj muhammad', 'başörtülü sporcu', 'barbie eskrimci', 'oyuncak bebek almak'],
+  es_harlan: ['harlan', 'el sıkmamak', 'ukraynalı eskrimci', 'el kremi'],
+  es_elektrik: ['eskrimde lamba', 'elektrikli sayı sistemi', 'uca tebeşir sürmek', 'salon lambası'],
+  es_daireparad: ['karşı parad', 'dairesel parad', 'savuşturunca ne yapmalı', 'daire kiralamak'],
+  es_taktikbasit: ['basit atak', 'hep savuşturan rakip', 'silahın altından dolaşmak', 'basit yemek tarifi'],
+  es_pentatlon: ['modern pentatlon', 'tek dokunuşta biten', 'coubertin', 'lazer epilasyon'],
+  es_vezzalianne: ['vezzali siyaset', 'on altı dünya şampiyonluğu', 'üst üste üç flöre altını', 'seçim anketi'],
 };
 export const tuzaklar = ['Naim kimdir', 'Messi kimdir', 'bugün maç var mı', 'maske fiyatı ne kadar', 'maçı canlı izle', 'uçak bileti', 'dünkü maçı kim kazandı'];
 export const sabit = [

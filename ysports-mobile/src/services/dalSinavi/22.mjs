@@ -16,6 +16,17 @@ export const konular = {
   ks_antrenman: ['kayak dersi nasıl', 'ısınma nasıl', 'yazın ne çalışılır', 'matematik dersi'],
   ks_baslangic: ['başlamak istiyorum', 'kaç yaşında kayak', 'kayak pahalı mı', 'gece kulübü'],
   ks_farklar: ['snowboardla farkı', 'biatlonla farkı', 'kayak mı snowboard mu', 'fark sınavı'],
+  ks_eddie: ['kartal eddie', 'sonuncu olan atlamacı', 'sıvacı olimpiyatçı', 'kartal kaç yıl yaşar'],
+  ks_maier: ['hermann maier', 'herminator', 'duvarcı kayakçı', 'duvar ustası arıyorum'],
+  ks_ucma: ['kayakla uçma', 'atlama rekoru kayak', 'vikersund', 'uçak korkusu'],
+  ks_vstil: ['v stili', 'boklöv', 'kayakları açarak atlamak', 'v yaka kazak'],
+  ks_atlamapuan: ['k noktası', 'stil puanı', 'uzaklık mı stil mi', 'noktalama işareti'],
+  ks_mogul: ['mogul', 'tümsekli pist', 'tümseklerde dönüş', 'yoldaki hız tümseği'],
+  ks_streif: ['streif', 'kitzbühel', 'fare kapanı', 'evde fare var'],
+  ks_vasa: ['vasaloppet', 'doksan kilometre kayak', 'kral gustav', 'kral tacı'],
+  ks_wax: ['kayak mumu', 'cila', 'tutuş mumu', 'doğum günü mumu'],
+  ks_patenadim: ['paten adımı', 'klasik teknik kayak', 'bill koch', 'klasik müzik'],
+  ks_cig: ['çığ', 'çığ hangi yamaçta', 'çığdan korunmak', 'çığlık atmak'],
 };
 export const tuzaklar = ['Naim kimdir', 'Messi kimdir', 'bugün yarış var mı', 'kayak otel fiyatı', 'yarışı canlı izle', 'uçak bileti', 'dünkü yarışı kim kazandı'];
 export const sabit = [

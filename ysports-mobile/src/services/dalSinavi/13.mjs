@@ -18,6 +18,16 @@ export const konular = {
   ms_antrenman: ['masa tenisi dersi nasıl', 'ısınma nasıl', 'dersler nasıl geçiyor', 'matematik dersi'],
   ms_baslangic: ['başlamak istiyorum', 'geç mi kaldım', 'kaç yaşında masa tenisi', 'gece kulübü'],
   ms_farklar: ['tenisle farkı', 'badmintonla farkı', 'tenis mi masa tenisi mi', 'fark sınavı'],
+  ms_lebrun: ['lebrun', 'fransız pinponcu', 'masa tenisçi kardeşler', 'fransız öpücüğü'],
+  ms_hamadtu: ['hamadtu', 'ağzıyla oynayan', 'mısırlı pinponcu', 'mısır ekmeği'],
+  ms_hend: ['hend zaza', 'suriyeli pinponcu', 'on iki yaşındaki olimpiyatçı', 'on iki imam'],
+  ms_nixia: ['ni xialian', 'en yaşlı pinponcu', 'en uzun masa tenisi maçı', 'en uzun köprü'],
+  ms_ogimura: ['ogimura', 'iki kore tek takım', 'japon pinponcu', 'kore dizisi'],
+  ms_otobus: ['glenn cowan', 'otobüsü kaçıran oyuncu', 'zhuang zedong', 'otobüs bileti'],
+  ms_zhang: ['zhang jike', 'tişört yırtan', '445 günde', 'tişört baskısı'],
+  ms_kural2000: ['top büyüdü', 'yirmi bir sayılık eski oyun', 'selüloit top', 'selülit'],
+  ms_deng: ['kısa boylu şampiyon', 'boyum kısa oynar mıyım', 'bir buçuk metre', 'kısa film'],
+  ms_boll: ['adil oyun', 'fair play pinpon', 'hakem görmedi', 'adil kullanım kotası'],
 };
 export const tuzaklar = ['Naim kimdir', 'Messi kimdir', 'bugün maç var mı', 'masa fiyatı ne kadar', 'maçı canlı izle', 'uçak bileti', 'dünkü maçı kim kazandı'];
 export const sabit = [

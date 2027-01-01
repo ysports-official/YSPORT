@@ -18,6 +18,15 @@ export const konular = {
   ci_baslangic: ['başlamak istiyorum', 'salon seçimi', 'erkekler cimnastik yapabilir mi', 'düğün salonu'],
   ci_malzeme: ['ne giyilir', 'magnezyum', 'el koruyucu', 'kırtasiye malzemesi'],
   ci_farklar: ['ritmikle farkı', 'trampolinle farkı', 'aerobik', 'fark sınavı'],
+  ci_chuso: ['chusovitina', 'sekiz olimpiyat', 'özbek cimnastikçi', 'sekiz köşeli'],
+  ci_andrade: ['andrade', 'brezilyalı kadın cimnastikçi', 'sekiz kardeşli şampiyon', 'kardeş payı'],
+  ci_eyser: ['eyser', 'tahta bacaklı', 'bir günde altı madalya', 'tahta kaşık'],
+  ci_korbut: ['korbut', 'minsk serçesi', 'münihin yıldızı', 'serçe parmağım'],
+  ci_latynina: ['latynina', 'dokuz altınlı cimnastikçi', 'baleden cimnastiğe', 'dokuz doğurmak'],
+  ci_nemov: ['nemov', 'seyirci yuhalaması', 'barfiksteki olay', 'seyirci bileti'],
+  ci_uchimura: ['uchimura', 'japon cimnastikçi', 'hiç geçilemeyen cimnastikçi', 'japon balığı'],
+  ci_beygir: ['kulplu beygir zor mu', 'tahta at askerler', 'bacakla daire çizmek', 'beygir gücü'],
+  ci_yurcenko: ['yurçenko', 'rondatla atlama', 'sırtı dönük atlayış', 'atlas okyanusu'],
 };
 export const tuzaklar = ['Naim kimdir', 'Ronaldo kimdir', 'bugün yarış var mı', 'minder fiyatı', 'yarışı canlı izle', 'uçak bileti', 'dünkü yarışı kim kazandı'];
 export const sabit = [

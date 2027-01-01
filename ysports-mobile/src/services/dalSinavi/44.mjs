@@ -15,6 +15,19 @@ export const konular = {
   tr_antrenman: ['tırmanış dersi nasıl', 'ısınma nasıl', 'tırmanışta çalışan kaslar', 'matematik dersi'],
   tr_baslangic: ['başlamak istiyorum', 'kaç yaşında tırmanış', 'barfiks çekemiyorum', 'gece kulübü'],
   tr_farklar: ['dağcılıkla farkı', 'buz tırmanışı', 'parkurla farkı', 'fark sınavı'],
+  tr_garnbret: ['garnbret', 'slovenyalı', 'bütün kupaları kazanmak', 'slovenya turu'],
+  tr_silence: ['silence', 'dokuz c rotası', 'norveçteki rota', 'sessizlik istiyorum'],
+  tr_ondracocuk: ['ondra kaç yaşında başladı', 'çek tırmanışçı', 'ondranın çocukluğu', 'çek defteri'],
+  tr_hill: ['lynn hill', 'nose rotası', 'jimnastikçi tırmanışçı', 'burun ameliyatı'],
+  tr_honnoldbeyin: ['honnoldun beyni', 'gökdelene tırmanmak', 'honnold korkuyor mu', 'korku filmi izlemek'],
+  tr_sharma: ['sharma', 'deniz üstü tırmanış', 'es pontas', 'deniz manzarası'],
+  tr_mirosaw: ['miroslaw', 'hız duvarı rekoru', 'on beş metre kaç saniye', 'saniye hesabı matematik'],
+  tr_shiraishi: ['shiraishi', 'central park', 'new yorklu kız tırmanışçı', 'park yeri'],
+  tr_campus: ['campus', 'moonboard', 'parmak güçlendirmek', 'kesme tahtası'],
+  tr_duvartarih: ['ilk tırmanış salonu', 'belçika kralı', 'tuğla duvar', 'duvar boyamak'],
+  tr_buz: ['donmuş şelale', 'krampon', 'buz kazması', 'buz kalıbı'],
+  tr_yaris: ['en az deneme', 'en yükseğe ulaşan', 'problem bitirmek', 'matematik problemi'],
+  tr_manifesto: ['on dokuz tırmanışçı', 'yarışlara karşı bildiri', 'düz kayaya sabit nokta', 'seçim bildirisi'],
 };
 export const tuzaklar = ['Naim kimdir', 'Messi kimdir', 'bugün yarış var mı', 'ip fiyatı ne kadar', 'yarışı canlı izle', 'uçak bileti', 'dünkü yarışı kim kazandı'];
 export const sabit = [

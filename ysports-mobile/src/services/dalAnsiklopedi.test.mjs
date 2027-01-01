@@ -48,6 +48,13 @@ for (const [d, l] of Object.entries(SABIT)) for (const [s, bek] of l) assert.equ
 // Bilmediğinde en çok 3 yakın konu gösterir; ansiklopedisi olmayan dal eskisi gibidir.
 const b = dalCevapla(70, 'samart hangi arabaya biniyor');
 assert.ok(b.tur === 'bilmiyor' && b.secenek.length <= 3 && b.secenek[0].id === 'an_samart');
+// Bir konu açıkça öndeyse cevabı açmaz, "Bunu mu sordun?" der; ilgisiz soruda öneri öne çıkmaz.
+assert.ok(b.oneri === undefined || b.secenek[0].id === b.oneri);
+const n = dalCevapla(69, 'annem bu spor kızlara uygun değil diyor'), y = dalCevapla(19, 'mısır patlatmak');
+assert.ok(n.tur === 'bilmiyor' && n.oneri === 'mp_kizlar' && n.secenek[0].id === 'mp_kizlar' && /Bunu mu sordun/.test(n.metin), JSON.stringify(n));
+assert.ok(y.tur === 'bilmiyor' && !y.oneri);
+// Öğretilmemiş sözle sorulan soru: başka dallardaki ve eş anlamlı sözlerden doğru konu önerilir; cevap yine açılmaz.
+for (const [d, soru, id] of [[7, 'su yutuyorum kafamı çevirince', 'yz_nefes'], [51, 'çok hızlı başlayıp yoruluyorum', 'yu_taktik']]) { const r = dalCevapla(d, soru); assert.ok(!r.id && r.secenek.slice(0, 3).some((x) => x.id === id), soru); }
 for (const s of SPORTS_CATALOG) {
   if (ANSIKLOPEDI[s.id]) { assert.deepEqual(dalSina(s.id), []); continue; }
   const c = dalCevapla(s.id, 'Buakaw kimdir?');

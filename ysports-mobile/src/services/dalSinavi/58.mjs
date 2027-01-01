@@ -10,7 +10,7 @@ export const konular = {
   sa_efsaneler: ['en iyi satranççı', 'efsaneler', 'ünlü satranççılar kim', 'şehir efsanesi'],
   sa_sampiyon: ['şimdiki dünya şampiyonu', 'gukesh', 'sindarov', 'şampiyonlar ligi'],
   sa_carlsen: ['magnus carlsen', 'carlsen kim', 'norveçli şampiyon', 'norveç vizesi'],
-  sa_kasparov: ['kasparov', 'fischer', 'deep blue', 'mavi balina'],
+  sa_kasparov: ['kasparov', 'fischer', 'kasparov kimdi', 'mavi balina'],
   sa_kadin: ['judit polgar', 'menchik', 'kadın satranç oyuncusu', 'kadın ayakkabısı'],
   sa_acilis: ['açılış kuralları', 'sicilya', 'ilk hamle ne olmalı', 'dükkan açılışı'],
   sa_taktik: ['çatal', 'açmaz', 'satrançta şiş', 'çatal bıçak takımı'],
@@ -21,6 +21,12 @@ export const konular = {
   sa_antrenman: ['satranç dersi nasıl', 'evde satranç çalışmak', 'turnuva öncesi hazırlık', 'özel ders ücreti'],
   sa_baslangic: ['başlamak istiyorum', 'kaç yaşında satranç', 'zekaya faydası var mı', 'gece kulübü'],
   sa_farklar: ['damayla farkı', 'go oyunu', 'satranç 960', 'fark sınavı'],
+  sa_deepblue: ['deep blue', 'makineye yenilen şampiyon', 'ibm bilgisayarı', 'bilgisayar masası'],
+  sa_olumsuz: ['ölümsüz oyun', 'anderssen', 'vezirini feda eden', 'ölümsüz aşk'],
+  sa_makineturk: ['mekanik türk', 'napolyonu yenen', 'sahte satranç makinesi', 'çamaşır makinesi'],
+  sa_alphazero: ['alphazero', 'stockfish', 'kendi kendine öğrenen program', 'zekâ küpü'],
+  sa_saat: ['satranç saati', 'bayrağın düşmesi', 'eklenen saniye', 'saat kaçta'],
+  sa_gozbagli: ['körleme', 'gözü bağlı satranç', 'philidor', 'göz damlası'],
 };
 export const tuzaklar = ['Naim kimdir', 'Ronaldo kimdir', 'bugün maç var mı', 'satranç takımı fiyatı', 'maçı canlı izle', 'uçak bileti', 'dünkü maçı kim kazandı'];
 export const sabit = [

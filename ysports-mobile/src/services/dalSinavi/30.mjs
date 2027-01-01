@@ -15,6 +15,18 @@ export const konular = {
   yl_antrenman: ['yelken dersi nasıl', 'ısınma nasıl', 'kışın ne çalışılır', 'matematik dersi'],
   yl_baslangic: ['başlamak istiyorum', 'kaç yaşında yelken', 'yelken öğrenmek', 'gece kulübü'],
   yl_farklar: ['rüzgâr sörfüyle farkı', 'yatla farkı', 'kürekle farkı', 'fark sınavı'],
+  yl_slocum: ['slocum', 'dünya turu yapan denizci', 'istiridye teknesi', 'dünya haritası'],
+  yl_dekker: ['dekker', 'dünyayı dolaşan genç kız', 'mahkeme izin vermedi yelkenci', 'mahkeme salonu'],
+  yl_vendee: ['vendee globe', 'durmadan dünya turu', 'dört yılda bir yelken', 'dünya kaç günde döner'],
+  yl_kupa: ['auld mug', 'yüz otuz iki yıl', 'new york yat kulübü', 'kupa bardak'],
+  yl_ucan: ['foil', 'uçan tekne', 'nacra', 'uçan balon'],
+  yl_trapez: ['trapez', 'dışarı sarkmak', 'belden telle bağlanmak', 'sirk trapezi'],
+  yl_balon: ['balon yelken', 'spinnaker', 'renkli yelken', 'doğum günü balonu'],
+  yl_bofor: ['bofor', 'rüzgârın kuvveti', 'hava raporu rüzgâr', 'okul raporu'],
+  yl_izbarco: ['izbarço', 'ilmek atmak', 'düğümlerin kralı', 'kravat bağlamak'],
+  yl_scheidt: ['scheidt', 'brezilyalı yelkenci', 'ainslie gümüş', 'brezilya kahvesi'],
+  yl_kutu: ['clark mills', 'optimistin hikayesi', 'kutu gibi tekne', 'kutu açma oyunu'],
+  yl_esles: ['filo yarışı', 'eşleşmeli yarış', 'takım halinde yelken yarışı', 'çorap eşleştirme'],
 };
 export const tuzaklar = ['Naim kimdir', 'Messi kimdir', 'bugün yarış var mı', 'tekne fiyatı ne kadar', 'yarışı canlı izle', 'uçak bileti', 'dünkü yarışı kim kazandı'];
 export const sabit = [

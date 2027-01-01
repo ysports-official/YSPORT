@@ -14,6 +14,19 @@ export const konular = {
   gn_antrenman: ['grekoromen dersi nasıl', 'ısınma nasıl', 'çalışan kaslar', 'matematik dersi'],
   gn_baslangic: ['başlamak istiyorum', 'kaç yaşında grekoromen', 'grekoromen öğrenmek', 'gece kulübü'],
   gn_farklar: ['judoyla farkı', 'karakucak', 'sumo', 'fark sınavı'],
+  gn_karelinhayat: ['karelinin çocukluğu', 'kamyon lastiğiyle çalışan', 'karelin kaç kez yenildi', 'kamyon ehliyeti'],
+  gn_gardner: ['gardner', 'karelini yenen', 'süt çiftliğinden gelen şampiyon', 'süt fiyatı'],
+  gn_lopezveda: ['lopez ayakkabı', 'minderde bırakılan ayakkabı', 'lopezin son maçı', 'ayakkabı bağcığı'],
+  gn_enuzun: ['en uzun maç', 'on bir saat kırk dakika', 'klein', 'en uzun köprü'],
+  gn_renk: ['kırmızı mavi güreşçi', 'mendil', 'renkler neden farklı güreşte', 'renk körlüğü'],
+  gn_hakem: ['minder başkanı', 'kaç hakem var', 'üç hakem', 'okul başkanı'],
+  gn_kaybeden: ['repesaj', 'iki bronz', 'yenilip madalya almak', 'bronz heykel'],
+  gn_magara: ['mağaradaki güreşçiler', 'güreşin yaşı', 'mısırda güreş', 'mağara gezisi'],
+  gn_ilkolimpiyat: ['atinada güreş', 'ilk olimpiyatta güreş', 'güreş çıkarılıyordu', 'atina uçağı'],
+  gn_kirkpinar: ['kırkpınar', 'edirnedeki güreş', 'en eski turnuva', 'edirne ciğeri'],
+  gn_kusak: ['alış', 'kuşak tutarak güreş', 'pankration', 'kuşak farkı nesil'],
+  gn_teknikust: ['omuz kaç saniye', 'tek omuz', 'köprüde kalırsam', 'omuz çantası'],
+  gn_exbrayat: ['düz el', 'fransız güreşi', 'grekoromenin ilk adı', 'fransız balkonu'],
 };
 export const tuzaklar = ['Naim kimdir', 'Messi kimdir', 'bugün maç var mı', 'mayo fiyatı ne kadar', 'maçı canlı izle', 'uçak bileti', 'dünkü maçı kim kazandı'];
 export const sabit = [

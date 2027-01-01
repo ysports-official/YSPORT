@@ -89,3 +89,10 @@ test('ajan denetçisi vakaları', () => {
   assert.deepEqual(kod({ bilgiler: [b({ durum: 'kapali' })] }), []);
   assert.deepEqual(kod({ bilgiler: [b({ cevap: 'Ara: 0532 111 22 33 numara' })] }), ['OGRETIM_SORUNLU']);
 });
+
+// Beklemeyen sağlık durumu: 112 söylenir. Teknik sorusu ve günlük söz bu kurala takılmaz.
+{
+  const { suzgec: suz } = await import('./cevapAjani.js');
+  for (const q of ['nefes alamıyorum', 'arkadaşım nefes almıyor', 'nefesim daralıyor', 'göğsüm ağrıyor', 'kalbim sıkışıyor', 'kanama durmuyor', 'çok kan akıyor', 'arkadaşım uyanmıyor', 'nöbet geçiriyor', 'arı soktu boğazım şişti', 'bacağımı hareket ettiremiyorum']) if (!/112/.test(suz(q)?.metin || '')) throw new Error(`112 söylenmedi: ${q}`);
+  for (const q of ['yüzerken nefes alamıyorum', 'koşarken nefesim yetmiyor', 'nefes nasıl alınır', 'kalbi kırık takım', 'krizi fırsata çevirmek', 'kan bağışı', 'dil kursu', 'kolum güçsüz']) if (/Bu acil olabilir/.test(suz(q)?.metin || '')) throw new Error(`gereksiz 112: ${q}`);
+}

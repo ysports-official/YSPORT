@@ -27,8 +27,8 @@ export default function DalAjaniScreen({ route, navigation }) {
     try { await soruGonder(dalSorusu(sporId, x.soru), role); degis(x.no, { gonderildi: 'tamam' }); }
     catch { degis(x.no, { gonderildi: null }); Alert.alert('Gönderilemedi', 'Bağlantını kontrol edip yeniden dene.'); }
   };
-  const Secenek = ({ l, asil }) => l.map((o) => (
-    <TouchableOpacity key={o.id} style={st.ornek} onPress={() => { if (asil) secti(`dal:${sporId}`, asil, o.id); ekle(o.soru, dalKonu(sporId, o.id)); }}><Text style={st.metin}>{o.soru}</Text></TouchableOpacity>
+  const Secenek = ({ l, asil, oneri }) => l.map((o) => (
+    <TouchableOpacity key={o.id} style={[st.ornek, o.id === oneri && { backgroundColor: renk.vurgu }]} onPress={() => { if (asil) secti(`dal:${sporId}`, asil, o.id); ekle(o.soru, dalKonu(sporId, o.id)); }}><Text style={st.metin}>{o.soru}</Text></TouchableOpacity>
   ));
   const konular = s ? ornekSorular(sporId) : [];
   if (!s) return <SafeAreaView style={st.kap} edges={['top']}><PanelBaslik baslik="Dal ajanı" navigation={navigation} /><Text style={[st.solgun, { padding: 16 }]}>Bu spor dalı bulunamadı.</Text></SafeAreaView>;
@@ -44,7 +44,7 @@ export default function DalAjaniScreen({ route, navigation }) {
               <View style={[st.kart, x.c.tur === 'acil' && { borderColor: renk.hata }]}>
                 <Text style={st.cevap}>{x.c.metin}</Text>
                 {!!x.c.kaynak && <Text style={st.solgun}>{`Kaynak: ${x.c.kaynak}, ${x.c.tarih.split('-').reverse().join('.')} tarihinde okundu. Kurallar her sezon değişebilir.`}</Text>}
-                {!!x.c.secenek && <Secenek l={x.c.secenek} asil={x.c.genel ? null : x.soru} />}
+                {!!x.c.secenek && <Secenek l={x.c.secenek} asil={x.c.genel ? null : x.soru} oneri={x.c.oneri} />}
                 {x.c.tur === 'bilmiyor' && role !== 'admin' && (x.gonderildi === 'tamam' ? <Text style={st.solgun}>Yöneticiye gitti. Cevabı Yardımcın sayfasında, Soruların bölümünde görürsün.</Text>
                   : <TouchableOpacity style={st.btn} disabled={!!x.gonderildi} onPress={() => yoneticiye(x)}><Text style={st.btnYazi}>{x.gonderildi ? 'Gönderiliyor…' : 'Yöneticiye sor'}</Text></TouchableOpacity>)}
                 {!!x.c.ilgili && <><Text style={st.solgun}>Bunu mu arıyordun?</Text><Secenek l={x.c.ilgili} /></>}

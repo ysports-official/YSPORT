@@ -13,10 +13,20 @@ export const konular = {
   bd_servis: ['kısa servis', 'servis atmak', 'servis hangi tarafa', 'okul servisi'],
   bd_ayak: ['ayak çalışması', 'kortta hızlı olmak', 'hamle yapmak', 'ayakkabı boyası'],
   bd_taktik: ['taktikler', 'çiftlerde yerleşme', 'rakibi yormak', 'taktik tahtası fiyatı'],
-  bd_malzeme: ['raket nasıl olmalı', 'tüy top', 'badminton ayakkabısı', 'kırtasiye malzemesi'],
+  bd_malzeme: ['raket nasıl olmalı', 'tüy top mu naylon top mu', 'badminton ayakkabısı', 'kırtasiye malzemesi'],
   bd_antrenman: ['badminton dersi nasıl', 'ısınma nasıl', 'evde badminton', 'matematik dersi'],
   bd_baslangic: ['başlamak istiyorum', 'geç mi kaldım', 'kaç yaşında badminton', 'gece kulübü'],
   bd_farklar: ['tenisle farkı', 'masa tenisiyle farkı', 'top neden yavaşlıyor', 'fark sınavı'],
+  bd_tuytop: ['kaz tüyü', 'on altı tüy', 'topun ağırlığı', 'horoz dövüşü'],
+  bd_momota: ['momota', 'on bir turnuva', 'japon badmintoncu erkek', 'japon bahçesi'],
+  bd_sindhu: ['sindhu', 'hindistanlı badmintoncu', 'hint kadın sporcu iki madalya', 'hint filmi'],
+  bd_an: ['an se young', 'koreli badmintoncu', 'pariste badminton altını', 'paris kulesi'],
+  bd_thomas: ['thomas kupası', 'uber', 'milli takım badminton kupası', 'çay kupası'],
+  bd_allengland: ['all england', 'hartono', 'endonezyalı badmintoncu', 'ingiltere başkenti'],
+  bd_leecw: ['lee chong wei altın', 'üç gümüş alan badmintoncu', 'malezyalı efsane', 'gümüş yüzük'],
+  bd_sahin: ['şahin gözü', 'çizgi kararı', 'kamerayla topa bakmak', 'şahin kuşu'],
+  bd_hanetsuki: ['hanetsuki', 'düşürmeden sayma oyunu', 'eski çocuk oyunu tüylü top', 'bilgisayar oyunu'],
+  bd_tekrar: ['let', 'sayıyı yeniden oynamak', 'yandaki kortun topu', 'dizi tekrarı'],
 };
 export const tuzaklar = ['Naim kimdir', 'Messi kimdir', 'bugün maç var mı', 'raket fiyatı ne kadar', 'maçı canlı izle', 'uçak bileti', 'dünkü maçı kim kazandı'];
 export const sabit = [

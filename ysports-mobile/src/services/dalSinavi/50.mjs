@@ -23,6 +23,10 @@ export const konular = {
   tp_baslangic: ['başlamak istiyorum', 'kaç yaşında başlanır', 'kulüp nasıl bulurum', 'gece kulübü'],
   tp_korku: ['çok korkuyorum', 'havada yönümü kaybettim', 'yükseklik korkusu', 'korku filmi'],
   tp_fayda: ['faydaları ne', 'ne işe yarar', 'hangi beceriyi geliştirir', 'faydalı model patenti'],
+  tp_karavaeva: ['karavayeva', 'madalyasını veren', 'ilk kadın trampolin şampiyonu', 'kan vermek'],
+  tp_cockburn: ['cockburn', 'maclennanın eşi', 'üç olimpiyatta madalya alan', 'eş anlamlı kelime'],
+  tp_pagekilit: ['page korkusunu nasıl yendi', 'dinozor araştıran sporcu', 'becerisini kaybeden', 'dinozor filmi'],
+  tp_esit: ['senkronda eş seçmek', 'aynı anda inmek', 'eşimle uyum', 'telefon senkronu'],
 };
 export const tuzaklar = ['Simone Biles kimdir', 'Naim kimdir', 'trampolin fiyatları', 'bugün yarışma var mı', 'maç canlı izle', 'uçak bileti', 'trampolin park nerede açık'];
 export const sabit = [

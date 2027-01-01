@@ -18,6 +18,15 @@ export const konular = {
   ok_antrenman: ['okçuluk dersi nasıl', 'ısınma nasıl', 'lastikle çalışmak', 'araba lastiği'],
   ok_baslangic: ['başlamak istiyorum', 'okçuluk kulübü seçmek', 'ilk ay neler var', 'gece kulübü'],
   ok_farklar: ['atıcılıkla farkı', 'atlı okçuluk', 'nişangâhsız yay', 'fark sınavı'],
+  ok_ansan: ['an san', 'üç altınlı okçu', 'kısa saçlı okçu', 'saç kesimi'],
+  ok_woojin: ['kim woo jin', 'beş altınlı okçu', 'koreli erkek şampiyon', 'kore yemeği'],
+  ok_sheetal: ['sheetal devi', 'ayakla ok atan', 'hintli okçu', 'ayak masajı'],
+  ok_stutzman: ['stutzman', 'kolsuz okçu amerikalı', 'en uzak isabet rekoru', 'uzaktan kumanda'],
+  ok_neroli: ['neroli', 'tekerlekli sandalyeli okçu', 'yeni zelandalı', 'yeni yıl hediyesi'],
+  ok_kyudo: ['kyudo', 'japon yayı', 'samuray oku', 'samuray filmi'],
+  ok_paradoks: ['okçu paradoksu', 'ok eğiliyor', 'okun sertliği', 'sert kahve'],
+  ok_tekerlek: ['compound yay', 'yayın tekerlekleri', 'çekince hafifleyen', 'bisiklet tekerleği'],
+  ok_ellison: ['ellison çocukluğu', 'bacağında destek olan okçu', 'tek okla kaybeden', 'çocuk parkı'],
 };
 export const tuzaklar = ['Naim kimdir', 'Robin Hood kimdir', 'bugün yarış var mı', 'yay fiyatı ne kadar', 'yarışı canlı izle', 'uçak bileti', 'dünkü yarışı kim kazandı'];
 export const sabit = [

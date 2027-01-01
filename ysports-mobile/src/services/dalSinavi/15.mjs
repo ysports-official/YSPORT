@@ -22,6 +22,11 @@ export const konular = {
   tw_antrenman: ['derste ne yapılır', 'ısınma', 'taekwondo dersi nasıl geçiyor', 'matematik dersi'],
   tw_baslangic: ['başlamak istiyorum', 'kaç yaşında başlanır', 'kulüp nasıl seçerim', 'gece kulübü'],
   tw_karate: ['karateyle farkı', 'karate mi tekvando mu', 'kickboksla farkı', 'fark sınavı'],
+  tw_kardesler: ['lópez kardeşler', 'garajda öğrenen', 'üç kardeş olimpiyatta', 'garaj kapısı'],
+  tw_jade: ['jade jones', 'dedesi götüren şampiyon', 'ingiliz taekwondocu', 'dede korkut masalı'],
+  tw_wu: ['wu jingyu', 'çinli taekwondocu', 'uzun rakibi yenen', 'uzun yol şoförü'],
+  tw_daehoon: ['lee dae hoon', 'koreli yıldız', 'altını olmayan büyük sporcu', 'kore bayrağı'],
+  tw_abughaush: ['abu guş', 'ürdünlü şampiyon', 'ürdünün ilk madalyası', 'ürdün gezisi'],
 };
 export const tuzaklar = ['Bruce Lee kimdir', 'Naim kimdir', 'bugün maç var mı', 'dobok fiyatı', 'maç canlı izle', 'uçak bileti', 'Nur Tatar evli mi'];
 export const sabit = [
