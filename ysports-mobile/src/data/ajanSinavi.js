@@ -328,5 +328,7 @@ export const SINAV = Object.freeze([
   ['sporcu', 'milli takıma girmek istiyorum ne yapmam lazım', 's_milli'],
   ['sporcu', 'hesabıma bakanları görebilir miyim', 's_gizli'],
   ['sporcu', 'izleyicilerim kimler', 's_gizli'],
+  ['kulup', 'yeni bir sporcuyu kulübüme dahil etmenin yolu nedir', 'kl_sporcu'],
+  ['kulup', 'sporcumun kulübe katılım eksikleri neler', 'kl_eksik'],
   ['temsilci', 'antrenör görevi bıraktı ne yapayım', 'secenek'],
 ]);

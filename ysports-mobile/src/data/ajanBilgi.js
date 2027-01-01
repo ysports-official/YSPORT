@@ -89,7 +89,7 @@ export const BILGI = Object.freeze([
     y: /\boyuncu (takas|degisik|takviye)/, acik: true,
     c: 'Hayır. Y SPORTS transfer aracılığı ve menajerlik yapmaz. Bizim adımıza transfer sözü veren olursa "Yöneticiye sor" ile bildir.' },
   { id: 'kl_sporcu', r: ['kulup'], soru: 'Kulübüme sporcu nasıl eklerim?', k: ['sporcu', 'ekle|kaydet|kayit|gir'],
-    y: /\b(kulu[bp]|takim|ekib)\w* (\w+ ){0,3}(sporcu|oyuncu)\w* (\w+ ){0,2}(dahil|isle(rim|riz|meli))|\b(sporcu|oyuncu) (liste|sayi)\w* (\w+ )?(buyut|genislet|artir)|\b(yeni gelen|yeni) (\w+ )?(cocu|sporcu|oyuncu)\w* (\w+ ){0,2}(isle|ekle|kaydet|yaz|gir)|\b(sporcu|oyuncu)\w* (\w+ ){0,3}(dahil et|kaydettir|katabil|ekliyor|kaydi (\w+ )?(olustur|ac))/,
+    y: /\b(sporcu|oyuncu)\w* (\w+ )?kulu[bp]\w* (\w+ )?(dahil|ekle|kat(mak|abil))|\b(kulu[bp]|takim|ekib)\w* (\w+ ){0,3}(sporcu|oyuncu)\w* (\w+ ){0,2}(dahil|isle(rim|riz|meli))|\b(sporcu|oyuncu) (liste|sayi)\w* (\w+ )?(buyut|genislet|artir)|\b(yeni gelen|yeni) (\w+ )?(cocu|sporcu|oyuncu)\w* (\w+ ){0,2}(isle|ekle|kaydet|yaz|gir)|\b(sporcu|oyuncu)\w* (\w+ ){0,3}(dahil et|kaydettir|katabil|ekliyor|kaydi (\w+ )?(olustur|ac))/,
     c: 'Kulüp Paneli\'nde "Sporcu Ekle"ye dokun; ad, soyad ve spor dalını yaz. Kayıt ilinin temsilcisine onaya gider. Sporcu kendi hesabını açınca kartı oluşur. Önce Kulüp Ayarları\'nda ilini kaydet.', git: { yazi: 'Kulüp Paneli', ekran: 'KulupPanel' } },
   { id: 'kl_yok', r: ['kulup'], soru: 'Sporcum listemde neden görünmüyor?', k: ['sporcu|liste|kadro', 'gorunm|yok|yer alm|cikmi|goremi|gelmi'],
     y: /^(?!.*\b(18|cocu|altyapi)).*\b(sporcu|oyuncu)\w* (\w+ ){0,4}(yer almi|gorunm|goremi|listede yok|listede degil|cikmiyor|eklenmemis|girmedi|eklenmedi)/,

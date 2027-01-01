@@ -56,6 +56,7 @@ const BEDENSEL = /\b(tek (kol|bacag|bacak|el|ayag|ayak)(im|um|li|lu)\b|(bedensel
 const YARIS_ENGELI = /\b((metre|m|\d+) engelli|engelli (kosu|atlama|yaris|parkur|etap))/;
 /** Kelimesi tutsa da konusu başka olan sorular: bu bilgi o soruda hiç düşünülmez. */
 const DEGIL = {
+  kl_eksik: /\bdahil et/,   // "dahil etmenin yolu" sporcunun yolu değildir
   s_gizli: /\bgorev/,   // "kim görevlendirdi" görünürlük sorusu değildir
   hesap_sil: /\b(gorev|temsilcili)\w* birak/,
   a_temsilci: /\btemsilci\w* (yetki|onay)\w* (\w+ )?(al|kaldir|geri)/,

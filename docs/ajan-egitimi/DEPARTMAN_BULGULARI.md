@@ -49,8 +49,8 @@ Kural, oran ve son gün değiştirilmedi. "Karar gerekir" yazanlar yöneticinin 
 
 - Soru kuyruğu artık kendini boşaltır: cevaplanan ve `gecildi.json` içinde "eksik değil" denen sorular düşer. Dolunca en eskisi gider, kanun değişikliği kaydı hiç düşmez.
 - Kanun değişince yalnız dayandığımız maddeler karşılaştırılır. Kurumlar Vergisi, KDV ve Medeni Kanun'daki son değişiklik dayandığımız maddelere dokunmuyor, cevaplar aynı kaldı.
-- `scripts/otomasyon.mjs`: yayındaki sürüme geçer, sonra saatlik eğitim, nöbetçi ve federasyon taramasını sırayla çalıştırır. Sahte depoda denendi; değişiklik ya da yabancı dosya olan klasöre dokunmaz. Windows görevi henüz buna bağlanmadı, federasyon adımı bu betikten denenmedi.
+- `scripts/otomasyon.mjs`: yayındaki sürüme geçer, sonra saatlik eğitim, nöbetçi ve federasyon taramasını sırayla çalıştırır. Sahte depoda denendi; değişiklik ya da yabancı dosya olan klasöre dokunmaz. Windows görevi henüz buna bağlanmadı, federasyon taraması kopya klasörde çalıştı (63 site, 2 dakikadan kısa).
 - Yeni düğmeler: kulüp teklifi geri çeker, kişi sorusunu geri çeker, federasyon yanlış lisansı siler, temsilci görevi bırakır, yönetici kurum onayını geri alır. Firestore kuralı değişmedi.
-- "Düğme yok" diyen altı cevap yenilendi. Kuyruktaki gerçek eksikler için kurallar genişletildi, sınava 35 soru eklendi. Kurallardan önce yazılan 36 soruda ilk sonuç 17/36, sonra 35/36.
+- "Düğme yok" diyen altı cevap yenilendi. Kuyruktaki gerçek eksikler için kurallar genişletildi, sınava 37 soru eklendi. Kurallardan önce yazılan 36 soruda ilk sonuç 17/36, sonra 35/36.
 - Değişen eski davranış: "profilimi sil" sorusu artık yöneticiye başvuru yerine Hesabımı Sil sayfasını açar.
 - Sınav: `scripts/tamSinama.mjs` "Geri alma" bölümü; ekranda tıklama için masaüstündeki `geri.mjs`.
