@@ -109,7 +109,7 @@ const YALNIZ = { ort_hata: /_hata$/, ort_kiz: /_(kadin|kiz|erkek|baslangic|olimp
 const YOL = [
   [/^(ilk )?(ne zaman|kim|nerede|nasil)( ilk)? (icat e\w*|bulundu|buldu|ortaya cik\w*|cikti|dogdu|basladi)$/, /_tarih$/],
   [/^(en )?(onemli |temel )?kural(lar|lari)?( ne| neler| nedir| nelerdir)?$/, /_kural(lar)?$|^tml_oyun$/],
-  [/^(temel )?taktik(ler|leri)?( ne| neler| nedir| nelerdir)?$/, /_taktik$/],
+  [/^(temel )?taktik(ler|leri)?( ne| neler| nedir| nelerdir)?$/, /_taktik$|^(vo_savunma|gr_savunma|jd_denge|tw_adim|bo_spare|kz_baslangicitis|al_uzunkosu|kt_powerplay|ki_savunma|mm_asama|ko_mesafe|es_iletisim|oy_hata|gy_oyunlar|gt_cirit)$/],
   [/^(terim(ler|leri)?( sozlugu)?|sozluk)( ne| neler| nelerdir)?$/, /_sozluk$/, 'terim'],
   [/^(dunyanin )?en (buyuk|onemli|unlu) (yaris(ma)?|turnuva|sampiyona|kupa|mac)(si|sı|i)?( hangisi| ne| nedir| hangileri)?$/, /_(tur|allengland|worlds|olimpiyat)$/],
   [/^turkiye(de)? (en iyi )?nere(de|lerde) (yapilir|oynanir|yapiliyor|oynaniyor)$/, /_(yerler|turkiye)$/],
