@@ -50,15 +50,15 @@
 | 45 Dağ Bisikleti | 14 | ilk deneme 40 / 1 / 1, sonra 41 / 0 / 1 (42 soru) | 0 |
 | 44 Tırmanma | 15 | ilk deneme 41 / 3 / 1, sonra 44 / 0 / 1 (45 soru) | 0 |
 | 46 Kano (2. tur) | 27 | ilk deneme 72 / 4 / 5, sonra 78 / 1 / 2 (81 soru) | 0 |
-| 36 Ragbi | 14 | ilk deneme 37 / 4 / 1, sonra 41 / 1 / 0 (42 soru) | 0 |
+| 36 Ragbi (2. tur) | 27 | ilk deneme 69 / 10 / 2, sonra 79 / 1 / 1 (81 soru) | 0 |
 | 33 Hokey (2. tur) | 27 | ilk deneme 69 / 10 / 2, sonra 79 / 1 / 1 (81 soru) | 2 (kendi kendine konuşmak → kendine pas, bando → bandy; düzeltildi) |
 | 34 Kriket (2. tur) | 27 | ilk deneme 70 / 10 / 1, sonra 80 / 0 / 1 (81 soru) | 0 |
-| 35 Frizbi | 14 | ilk deneme 36 / 5 / 1, sonra 39 / 2 / 1 (42 soru) | 0 |
+| 35 Frizbi (2. tur) | 27 | ilk deneme 70 / 8 / 3, sonra 79 / 0 / 2 (81 soru) | 2 (adım sayar → adım, uçak nasıl uçar → uçuş; düzeltildi) |
 | 69 Modern Pentatlon | 13 | ilk deneme 35 / 3 / 1, sonra 37 / 1 / 1 (39 soru) | 0 |
 | 64 Triatlon | 13 | ilk deneme 35 / 2 / 2, sonra 36 / 1 / 2 (39 soru) | 0 |
 | 19 Bowling | 13 | ilk deneme 32 / 4 / 3, sonra 36 / 1 / 2 (39 soru) | 0 |
 | 28 Sörf | 13 | ilk deneme 34 / 4 / 1, sonra 38 / 0 / 1 (39 soru) | 0 |
-| 20 Golf | 14 | ilk deneme 39 / 2 / 1, sonra 42 / 0 / 0 (42 soru) | 1 (forex → fore; arama kuralı düzeltildi) |
+| 20 Golf (2. tur) | 27 | ilk deneme 73 / 6 / 2, sonra 79 / 1 / 1 (81 soru) | 1 (ikinci el → mulligan; söyleyiş düzeltildi) |
 | 21 Binicilik | 14 | ilk deneme 38 / 3 / 1, sonra 41 / 1 / 0 (42 soru) | 0 |
 | 40 Serbest Güreş | 14 | ilk deneme 34 / 5 / 3, sonra 41 / 0 / 1 (42 soru) | 0 |
 | 41 Grekoromen Güreş | 14 | ilk deneme 38 / 4 / 0, sonra 42 / 0 / 0 (42 soru) | 2 (türk bayrağı → Mithat Bayrak, kafa dinlemek → kafakol; söyleyişler düzeltildi) |
@@ -99,3 +99,4 @@ Sınır: soruları da cevapları da aynı ajan yazdı; gerçek sporcu soruları 
 Kaynağı "genel bilgi" yazan 33 konunun 30'u açılan sayfalarla karşılaştırıldı ve metni düzeltildi; kaynakta bulunmayan cümleler çıkarıldı.
 Kaynağı hâlâ "genel bilgi" olan 3 konu olgu değil öğüttür: gr_slogan, gr_kaptan, es_kayit.
 Arama: "semaver" artık semahı, "kız isimleri" kız horonunu açmaz; "ev", "1x", "2x", "4x" sözleri aranır.
+Arama (ikinci düzeltme): kökten sonrası f, h, j ya da v içeriyorsa iki söz ayrı sayılır (bandy / bandaj, semah / semaver); "samba" artık "şampiyon" sanılmaz.

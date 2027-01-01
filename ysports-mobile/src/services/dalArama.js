@@ -9,7 +9,7 @@ const KISA = new Set(['ip', 'at', 'ok', 'su', 'av', 'ev', '1x', '2x', '4x']);   
 const EK = /(?:[iu]yor(?:um|sun|uz|lar)?|mis|mus|di|du|ti|tu|lari|leri|lar|ler|nin|nun|dan|den|(?<!s)tan|ten|yla|yle|dir|dur|tir|tur|si|su|yi|yu|ya|ye|ni|nu|na|ne|da|de|ta|te|la|le|in|un|im|um|i|u|a|e)$/;
 const kok = (w) => {
   for (let y; w.length > 4 && (y = w.replace(EK, '')) !== w && y.length >= 3;) w = y;
-  return w.replace(/b$/, 'p').replace(/d$/, 't').replace(/g$/, 'k');
+  return w.replace(/(?<!m)b$/, 'p').replace(/d$/, 't').replace(/g$/, 'k');
 };
 /** Çekimli fiil soruda az bilgi taşır: "kim bıraktı", "nerede oturuyor". */
 const FIIL = /^(?!(demir|seker|hamur|bakir|komur|tamir|sehir|ekmek|yemek|cakmak|parmak|irmak|mimar|bilet\w*|yazilir|\w*pinar|\w+[iu]y[ae]t[iu])$).*([iu]yor(um|sun|uz|lar)?|\w{4}[dt][iu](m|lar)?|m[iu]s(lar)?|[ae]ca[kg]\w*|[ae]ce[kg]\w*|m[ae]l[iu]\w*|[iu]r[iu]m|\w*([iu]l|n)[iu]r|(yap|ed|ol|gid|gel|al|ver|calis|bul|kal|cik|gir|bas|dus|vur|at|tut|kos|kir|sur|kes|gec|kazan|oyna|basla|ogren|kullan|art|don|dur|uc|yuz|bin|kay|ziplay|kork|yet|gor|bil|iste|sev|say|sayil|sec|yaz|oku|gerek|gelis|degis|ilerle|yuksel)[aeiu]?r|m[ae](k|y[iu]))$/;
@@ -34,11 +34,12 @@ function benzer(a, b) {
   if (k.length === 3 && u === k + 'n') return 0.9;   // oyunu → oyu, oyunlar → oyun
   if (/\d/.test(a + b) || k.length < 4) return 0;   // sayı ve kısa kelime ya aynıdır ya değildir
   if (/^[iu]?([dt]as|l[iu]k$)|^[qwx]/.test(u.slice(k.length)) && u.startsWith(k)) return 0;   // mevki / mevkidaş ayrı sözdür; Türkçe ek q, w, x ile başlamaz (fore / forex)
-  if (k.length > 6 && u === k + 'l') return 0.5;   // Dağıstan yer, Dağıstanlı kişi adı
-  if (u.startsWith(k) && u.length - k.length <= 4) return 0.9;
   let o = 0;
   while (o < k.length && k[o] === u[o]) o++;
-  if (o >= 4 && o / k.length >= 0.7 && u.length - o <= 3 && k.length - o <= 1 && !(k.length === 5 && k.endsWith('h'))) return 0.85;   // ortak kök: açıldı / açılmış; semah / semaver değil
+  if (o >= 4 && /[fhjv]/.test(k.slice(o) + u.slice(o)) && fark(a, b) > 1) return 0;   // Türkçe ekte f, h, j, v olmaz: semah / semaver, bandy / bandaj ayrı sözdür
+  if (k.length > 6 && u === k + 'l') return 0.5;   // Dağıstan yer, Dağıstanlı kişi adı
+  if (u.startsWith(k) && u.length - k.length <= 4) return 0.9;
+  if (o >= 4 && o / k.length >= 0.7 && u.length - o <= 3 && k.length - o <= 1) return 0.85;   // ortak kök: açıldı / açılmış
   if (k[0] !== u[0] || u.length - k.length > 2) return 0;
   const f = fark(a, b);
   if (k.length === 4 && u.length === 4 && f === 1 && [...a].sort().join() !== [...b].sort().join()) return 0;   // köyü / kiyu: dört harfte harf değişmesi başka sözdür

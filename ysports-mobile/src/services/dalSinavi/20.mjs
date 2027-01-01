@@ -14,6 +14,19 @@ export const konular = {
   gf_antrenman: ['golf dersi nasıl', 'ısınma nasıl', 'evde golf', 'matematik dersi'],
   gf_baslangic: ['başlamak istiyorum', 'kaç yaşında golf', 'golf öğrenmek', 'gece kulübü'],
   gf_farklar: ['mini golf', 'disk golf', 'maç oyunu ne', 'fark sınavı'],
+  gf_cukurcuk: ['topun çukurcukları', 'top neden pürüzlü', 'düz top neden uçmaz', 'yoldaki çukur'],
+  gf_eskitop: ['tüylü top', 'ilk golf topu', 'eskiden top nasıldı', 'kaz tüyü yorgan'],
+  gf_tee: ['tee', 'küçük çivi', 'topun altındaki çubuk', 'çivi çakmak'],
+  gf_ryder: ['ryder cup', 'avrupa amerika maçı', 'golfte takım kupası', 'motosiklet rider'],
+  gf_links: ['links', 'deniz kenarı sahası', 'kumulda golf', 'link gönder'],
+  gf_standrews: ['st andrews', 'en eski saha', 'neden 18 çukur', 'ev kirası'],
+  gf_masters: ['yeşil ceket', 'masters', 'augusta', 'deri ceket'],
+  gf_kayip: ['kayıp top', 'yedek top vurmak', 'saha dışına giden top', 'kayıp eşya'],
+  gf_mulligan: ['mulligan', 'vuruşu saymamak', 'gimme', 'ikinci el'],
+  gf_yips: ['yips', 'bilek seğirmesi', 'kolay topu kaçırmak', 'cips markası'],
+  gf_albatros: ['albatros', 'condor', 'üç eksik bitirmek', 'kuş kafesi'],
+  gf_dogleg: ['dogleg', 'kıvrılan yol', 'köpek bacağı', 'köpek eğitimi'],
+  gf_stableford: ['stableford', 'scramble', 'puan toplayarak oynamak', 'puan durumu'],
 };
 export const tuzaklar = ['Naim kimdir', 'Messi kimdir', 'bugün maç var mı', 'sopa fiyatı ne kadar', 'maçı canlı izle', 'uçak bileti', 'dünkü maçı kim kazandı'];
 export const sabit = [
