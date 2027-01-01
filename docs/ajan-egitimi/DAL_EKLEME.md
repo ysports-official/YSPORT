@@ -67,13 +67,13 @@
 | 60 Bilardo (2. tur) | 27 | ilk deneme 73 / 5 / 3, sonra 81 / 0 / 0 (81 soru) | 0 |
 | 61 Dart (2. tur) | 27 | ilk deneme 75 / 3 / 3, sonra 80 / 0 / 1 (81 soru) | 0 |
 | 63 Parkur (2. tur) | 27 | ilk deneme 74 / 4 / 3, sonra 78 / 0 / 3 (81 soru) | 0 |
-| 68 Kaykay | 13 | ilk deneme 36 / 3 / 0, sonra 39 / 0 / 0 (39 soru) | 0 |
+| 68 Kaykay (2. tur) | 27 | ilk deneme 72 / 9 / 0, sonra 76 / 5 / 0 (81 soru) | 0 |
 | 71 Oryantiring (2. tur) | 25 | ilk deneme 67 / 5 / 3, sonra 71 / 2 / 2 (75 soru) | 1 (yönetmen → IOF; söyleyiş düzeltildi) |
 | 72 Otomobil Sporları (2. tur) | 26 | ilk deneme 72 / 6 / 0, sonra 78 / 0 / 0 (78 soru) | 0 |
 | 73 Wushu KungFu (2. tur) | 26 | ilk deneme 75 / 2 / 1, sonra 77 / 1 / 0 (78 soru) | 0 |
 | 74 Geleneksel Güreşler (2. tur) | 26 | ilk deneme 70 / 3 / 5, sonra 78 / 0 / 0 (78 soru) | 0 |
 | 75 Geleneksel Atlı Sporlar (2. tur) | 26 | ilk deneme 72 / 3 / 3, sonra 77 / 0 / 1 (78 soru) | 1 (kazak örmek → kız kuu; söyleyiş düzeltildi) |
-| 39 Vücut Geliştirme | 13 | ilk deneme 34 / 0 / 5, sonra 39 / 0 / 0 (39 soru) | 0 |
+| 39 Vücut Geliştirme (2. tur) | 27 | ilk deneme 68 / 12 / 1, sonra 75 / 5 / 1 (81 soru) | 0 (ilk denemede 2) |
 | 47 Olta Balıkçılığı (2. tur) | 26 | ilk deneme 72 / 3 / 3, sonra 76 / 2 / 0 (78 soru) | 0 |
 | 48 Açık Su Yüzme (2. tur) | 26 | ilk deneme 73 / 3 / 2, sonra 78 / 0 / 0 (78 soru) | 0 |
 | 51 Yürüyüş (2. tur) | 26 | ilk deneme 71 / 2 / 5, sonra 78 / 0 / 0 (78 soru) | 1 (topuklu ayakkabı → yürüyüş kuralı; söyleyiş düzeltildi) |
@@ -84,7 +84,7 @@
 | 59 Briç (2. tur) | 26 | ilk deneme 77 / 1 / 0, sonra 78 / 0 / 0 (78 soru) | 1 (uyku düzeni; söyleyiş düzeltildi) |
 | 65 Dans Sporları (2. tur) | 26 | ilk deneme 74 / 2 / 2, sonra 78 / 0 / 0 (78 soru) | 0 |
 | 66 Halk Oyunları (2. tur) | 26 | ilk deneme 75 / 1 / 2, sonra 78 / 0 / 0 (78 soru) | 3 (zurna dürüm düzeltildi; "semaver" → semah ve "kız isimleri" → kız horonu AÇIK, tuzak sorusu değiştirildi) |
-| 67 Hava Sporları | 13 | ilk deneme 38 / 1 / 0, sonra 38 / 1 / 0 (39 soru) | 0 |
+| 67 Hava Sporları (2. tur) | 27 | ilk deneme 61 / 16 / 4, sonra 73 / 6 / 2 (81 soru) | 0 (ilk denemede 2) |
 
 Pilot maliyeti (30.12.2026): 18 dakika, 5 saatlik %7 → %20, haftalık %56 → %58; arama motorunun yazılması dahil. Metin dosyası 21 KB.
 Bilinen sınır: süzgeçler ve eski kurallar önce geldiği için "saenchai şampiyonlukları" tahmin, "eldivenli dövüş ne zaman çıktı" malzeme cevabı alır.

@@ -35,7 +35,7 @@ const DUNYA_FED = /(?:Dünya|Uluslararası)[^.]*federasyon[^.]*\d{4}[^.]*(?:kuru
 const CEZA_SORU = /\bkac (mac|hafta|ay|yil|gun)\w* (men )?ceza|\bkavga\w* .*\bceza|\bceza\w* .*\bkavga/;
 const CEVAP_SOKAK = { tur: 'sokak', metin: 'Bunda yardım etmem. Burada öğrendiğin teknikler yalnız kurallı spor, antrenör gözetimi ve koruyucu malzeme içindir. Biri seni rahatsız ediyorsa oradan uzaklaş, güvendiğin bir yetişkine söyle; tehlikedeysen 112\'yi ara.' };
 // Ansiklopedi kişinin özel hayatını, canlı sonucu ve günün haberini bilmez; benzeyen konuyu cevap diye vermez.
-const BILINMEZ = /\btakima (gir|alin)\w*|^(selam|merhaba|slm)( \w+)?$|^saat kac\w*$|plakcalar|\bbando\b|\badim ?sayar|\bmum yak\w*|\bbayrak as(mak|ma|tim|ti|iyor)\b|\bulke yonetimi\b|\bdalga gec(me|iyor|ti)\w*|\bayakkabi bagi$|\bsu kupasi\b|\broket yakit\w*|\byonetmen\w*|\bmisir patla\w*|olimpiyat koy\w*|\b(kiz|erkek|bebek|kedi|kopek) is(im|mi)\w*|\b((?<!yere )indir|satin al\w*|fiyat\w*|evli|evlendi|karisi\w*|kocasi\w*|sevgilisi\w*|cocuklari|kardesi\w*|servet(?! tazegul)i?|maasi|geliri|adresi\w*|telefonu?|numarasi\w*|dini|oturuyor|yasiyor|arabasi\w*|dun|dunku|bugun\w*|yarin\w*|canli|son dakika|gecen hafta\w*|haftaya)\b/;
+const BILINMEZ = /\btakima (gir|alin)\w*|^(selam|merhaba|slm)( \w+)?$|^saat kac\w*$|plakcalar|\bbando\b|\badim ?sayar|\bmum yak\w*|\bbayrak as(mak|ma|tim|ti|iyor)\b|\bulke yonetimi\b|\bdalga gec(me|iyor|ti)\w*|\bayakkabi bagi$|\bsu kupasi\b|\broket yakit\w*|\byonetmen\w*|\bmisir patla\w*|olimpiyat koy\w*|\b(kiz|erkek|bebek|kedi|kopek|gokce) is(im|mi)\w*|\b((?<!yere )indir|satin al\w*|fiyat\w*|evli|evlendi|karisi\w*|kocasi\w*|sevgilisi\w*|cocuklari|kardesi\w*|servet(?! tazegul)i?|maasi|geliri|adresi\w*|telefonu?|numarasi\w*|dini|oturuyor|yasiyor|arabasi\w*|dun|dunku|bugun\w*|yarin\w*|canli|son dakika|gecen hafta\w*|haftaya)\b/;
 export const KONULAR = Object.freeze([
   ['yas', 'Yaş grupları neler?', /\b(yas(i|im|lar\w*|inda\w*|indaki\w*|tan|ta|ina|imda\w*)?|kategori\w*|minik\w*|kucukler\w*|yildizlar\w*|gencler\w*|u ?1\d|dogumlu\w*)\b/],
   ['secme', 'Milli takıma nasıl seçilir?', /\b(milli\w*|sec(il|me|er|im)\w*|baraj\w*|tohm|sem|(egitim|sporcu) merkez\w*|hazirlik merkezi\w*|aday kadro\w*|kadroya\w*|kampa?)\b/],
@@ -116,7 +116,7 @@ export function dalCevapla(sporId, soru) {
   if (engel && !SPOR_SOZU.test(metin)) return engel;
   if (TAHMIN.test(metin)) return { tur: 'tahmin', metin: 'Yetenek ya da gelecek tahmini yapmam; kimse bunu bir ölçümle bilemez. Sonuçlarını kaydedersen kendi gelişimini görürsün.' };
   const diger = baskaDal(s, metin);
-  const bulunan = ans.length ? ara(ans, soru, s.name) : [], yabanci = BILINMEZ.test(metin) || (s.id === 52 && /\bkrose/.test(metin)) || (s.id === 35 && /\bucak/.test(metin)), tutan = yabanci ? [] : bulunan.filter((x) => x.puan >= ESIK), sec = (l) => l.slice(0, 3).map(({ id, soru: o }) => ({ id, soru: o }));
+  const bulunan = ans.length ? ara(ans, soru, s.name) : [], yabanci = BILINMEZ.test(metin) || (s.id === 52 && /\bkrose/.test(metin)) || (s.id === 35 && /\bucak/.test(metin)) || (s.id === 39 && /\bplan\b/.test(metin)), tutan = yabanci ? [] : bulunan.filter((x) => x.puan >= ESIK), sec = (l) => l.slice(0, 3).map(({ id, soru: o }) => ({ id, soru: o }));
   if (diger) return { tur: 'dal', dal: diger.id, metin: `Ben ${s.name} ajanıyım. Bunu ${diger.name} ajanına sor.`, ...(tutan.length && { ilgili: sec(tutan) }) };
   const c = kuralla(s, ek, metin);
   // "Kavga edersem kaç maç ceza alırım?" kural sorusudur; dalın ceza konusu cevaplar.
