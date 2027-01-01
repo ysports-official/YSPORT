@@ -21,6 +21,12 @@ export const konular = {
   te_baslangic: ['başlamak istiyorum', 'geç mi kaldım', 'tenis kursu seçmek', 'gece kulübü'],
   te_malzeme: ['raket seçimi', 'raket teli', 'tenis ayakkabısı', 'telli turna'],
   te_farklar: ['padelle farkı', 'badmintonla farkı', 'masa tenisiyle farkı', 'fark sınavı'],
+  te_alcaraz: ['alcaraz', 'en genç birinci', 'ispanyol tenisçi genç', 'genç kart'],
+  te_ashe: ['arthur ashe', 'ilk siyah şampiyon', 'parktaki kortta öğrenen', 'park yeri'],
+  te_topsari: ['sarı top', 'topun keçesi', 'topun havası kaçmış', 'hava durumu'],
+  te_isner: ['isner mahut', 'on bir saatlik maç', 'üç gün süren', 'üç gün tatil'],
+  te_king: ['billie jean king', 'riggs maçı', 'eşit ödül', 'savaş filmi'],
+  te_vergeer: ['vergeer', 'on yıl yenilmeyen', '470 maç üst üste', 'kraliçe arı'],
 };
 export const tuzaklar = ['Naim kimdir', 'Messi kimdir', 'bugün maç var mı', 'raket fiyatı ne kadar', 'maçı canlı izle', 'uçak bileti', 'dünkü maçı kim kazandı'];
 export const sabit = [

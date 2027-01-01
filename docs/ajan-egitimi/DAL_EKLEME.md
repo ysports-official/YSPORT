@@ -23,17 +23,17 @@
 | 5 Boks | 22 | ilk deneme 56 / 8 / 2, sonra 65 / 0 / 1 (66 soru) | 0 (ilk denemede 2) |
 | 16 Karate | 24 | ilk deneme 58 / 11 / 3, sonra 66 / 3 / 3 (72 soru) | 0 (ilk denemede 1) |
 | 6 Güreş | 23 | ilk deneme 61 / 6 / 2, sonra 64 / 4 / 1 (69 soru) | 0 (ilk denemede 2) |
-| 7 Yüzme | 20 | ilk deneme 53 / 3 / 4, sonra 57 / 0 / 3 (60 soru) | 0 (ilk denemede 1) |
-| 42 Kickboks | 19 | ilk deneme 47 / 10 / 0, sonra 54 / 3 / 0 (57 soru) | 0 (ilk denemede 1) |
-| 31 Atletizm | 21 | ilk deneme 54 / 6 / 3, sonra 60 / 0 / 3 (63 soru) | 0 (ilk denemede 2) |
+| 7 Yüzme (2. tur) | 27 | ilk deneme 71 / 8 / 2, sonra 78 / 1 / 2 (81 soru) | tuzakta ilk denemede 1, sonda 0 (kalıp söz listesiyle) |
+| 42 Kickboks (2. tur) | 27 | ilk deneme 70 / 9 / 2, sonra 76 / 4 / 1 (81 soru) | tuzakta 0 |
+| 31 Atletizm (2. tur) | 27 | ilk deneme 72 / 6 / 3, sonra 79 / 0 / 2 (81 soru) | tuzakta 0 |
 | 14 Judo | 22 | ilk deneme 60 / 6 / 0, sonra 64 / 2 / 0 (66 soru) | 0 |
 | 9 Halter (2. tur) | 27 | ilk deneme 75 / 3 / 3, sonra 78 / 0 / 3 (81 soru) | tuzakta 0 |
 | 10 Cimnastik (2. tur) | 27 | ilk deneme 71 / 6 / 1 (78 soru), sonra 79 / 1 / 1 (81 soru) | tuzakta ilk denemede 1, sonda 0 (kalıp söz listesiyle) |
-| 4 Tenis | 21 | ilk deneme 48 / 10 / 5, sonra 57 / 4 / 2 (63 soru) | 0 |
-| 17 Okçuluk | 18 | ilk deneme 39 / 9 / 6, sonra 53 / 0 / 1 (54 soru) | 0 |
-| 58 Satranç | 21 | ilk deneme 50 / 9 / 4, sonra 59 / 2 / 2 (63 soru) | 0 |
-| 32 Hentbol | 18 | ilk deneme 44 / 3 / 7, sonra 49 / 3 / 2 (54 soru) | 0 |
-| 13 Masa Tenisi | 18 | ilk deneme 40 / 5 / 9, sonra 49 / 1 / 4 (54 soru) | 0 |
+| 4 Tenis (2. tur) | 27 | ilk deneme 70 / 9 / 2, sonra 78 / 1 / 2 (81 soru) | tuzakta ilk denemede 1, sonda 0 (kalıp söz listesiyle) |
+| 17 Okçuluk (2. tur) | 27 | ilk deneme 73 / 4 / 4, sonra 79 / 0 / 2 (81 soru) | tuzakta 0 |
+| 58 Satranç (2. tur) | 27 | ilk deneme 74 / 4 / 3, sonra 74 / 4 / 3 (81 soru) | tuzakta 0; ilk ölçüm söyleyiş eklendikten sonradır |
+| 32 Hentbol (2. tur) | 27 | ilk deneme 67 / 12 / 2, sonra 77 / 3 / 1 (81 soru) | tuzakta ilk denemede 2, sonda 0 (biri kalıp söz listesiyle) |
+| 13 Masa Tenisi (2. tur) | 28 | ilk deneme 70 / 11 / 3 (84 soru), sonra 80 / 2 / 2 (84 soru) | tuzakta 0 |
 | 12 Badminton (2. tur) | 27 | ilk deneme 65 / 12 / 4, sonra 76 / 2 / 3 (81 soru) | tuzakta ilk denemede 1, sonda 0 |
 | 18 Eskrim (2. tur) | 27 | ilk deneme 64 / 10 / 7, sonra 78 / 0 / 3 (81 soru) | 0 |
 | 8 Bisiklet (2. tur) | 27 | ilk deneme 71 / 9 / 1, sonra 79 / 1 / 1 (81 soru) | tuzakta ilk denemede 1, sonda 0 |

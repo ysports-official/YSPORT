@@ -20,6 +20,13 @@ export const konular = {
   yz_antrenman: ['yüzme dersi nasıl', 'ısınma nasıl', 'ayak tahtası', 'matematik dersi'],
   yz_baslangic: ['başlamak istiyorum', 'sudan korkmak', 'yüzme kursu seçimi', 'dil kursu'],
   yz_mesafe: ['yarış mesafeleri', 'bayrak yarışı', 'kısa kulvar', 'türk bayrağı'],
+  yz_ederle: ['ederle', 'manşı geçen kadın', 'on dört saat yüzmek', 'manşet pas'],
+  yz_mardini: ['mardini', 'mülteci yüzücü', 'botu iten kardeşler', 'bot modeli'],
+  yz_moussambani: ['moussambani', 'sekiz ayda olimpiyat', 'otelde çalışan yüzücü', 'otel rezervasyonu'],
+  yz_peaty: ['peaty', 'köpek balığı şakası', 'ingiliz yüzücü', 'köpek maması'],
+  yz_mcintosh: ['mcintosh', 'kanadalı yüzücü', 'üç altınlı genç kız', 'yaz tatili'],
+  yz_popov: ['popov', 'bıçaklanan yüzücü', 'rus yüzücü', 'rus ruleti'],
+  yz_tiras: ['kıl almak', 'taper', 'yarıştan önce az çalışmak', 'tıraş makinesi'],
 };
 export const tuzaklar = ['Ian Thorpe kimdir', 'Naim kimdir', 'bugün yarış var mı', 'yüzücü gözlüğü fiyatı', 'yarışı canlı izle', 'uçak bileti', 'dünkü yarışı kim kazandı'];
 export const sabit = [

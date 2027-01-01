@@ -18,6 +18,15 @@ export const konular = {
   hn_antrenman: ['hentbol dersi nasıl', 'ısınma nasıl', 'evde hentbol', 'matematik dersi'],
   hn_baslangic: ['başlamak istiyorum', 'kaç yaşında hentbol', 'kızlar oynayabilir mi', 'gece kulübü'],
   hn_farklar: ['basketbolla farkı', 'salon futboluyla farkı', 'hentbol basketbol farkları', 'fark sınavı'],
+  hn_gidsel: ['gidsel', 'üç yıl üst üste en iyi', 'ufak tefek oyun kurucu', 'üst üste koymak'],
+  hn_lunde: ['katrine lunde', 'ikiz hentbolcular', 'norveçli kadın kaleci', 'ikizler burcu'],
+  hn_omeyer: ['omeyer', 'duvar lakabı', 'yüzde kırk bir kurtaran', 'duvar boyası'],
+  hn_lavrov: ['lavrov', 'üç ayrı takımla altın', 'kırk iki yaşında kaleci', 'rus salatası'],
+  hn_richardson: ['jackson richardson', 'adadan çıkan yıldız', 'reunion adası', 'ada tatili'],
+  hn_nielsen: ['holger nielsen', 'ilk kuralları yazan', 'eskrimci hentbolcu', 'yazı yazmak'],
+  hn_mork: ['nora mork', 'altmış iki gol', 'norveçli golcü', 'altmış iki tavşan'],
+  hn_sampiyonlar: ['şampiyonlar ligi', 'final four', 'avrupanın en büyük kupası', 'lig tv'],
+  hn_acikhava: ['çimde hentbol', 'on bir kişilik', 'salona geçiş', 'çim biçmek'],
 };
 export const tuzaklar = ['Naim kimdir', 'Messi kimdir', 'bugün maç var mı', 'top fiyatı ne kadar', 'maçı canlı izle', 'uçak bileti', 'dünkü maçı kim kazandı'];
 export const sabit = [

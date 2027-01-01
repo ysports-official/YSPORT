@@ -21,6 +21,12 @@ export const konular = {
   al_antrenman: ['atletizm dersi nasıl', 'ısınma nasıl', 'koşudan önce ne yapmalı', 'matematik dersi'],
   al_baslangic: ['başlamak istiyorum', 'hangi dalı seçmeliyim', 'kaç yaşında başlanır', 'gece kulübü'],
   al_malzeme: ['koşu ayakkabısı', 'çivili ayakkabı', 'ne giyilir', 'kırtasiye malzemesi'],
+  al_beamon: ['beamon', 'sekiz doksan atlayan', 'meksikadaki atlayış', 'meksika yemeği'],
+  al_bikila: ['bikila', 'yalın ayak koşan', 'etiyopyalı koşucu', 'yalın hâl'],
+  al_fosbury: ['dick fosbury', 'sırtüstü atlamayı bulan', 'çıtayı sırtıyla geçmek', 'sırt çantası'],
+  al_barshim: ['barşim', 'altını paylaşanlar', 'tamberi', 'ekran paylaşmak'],
+  al_rudolph: ['wilma rudolph', 'çocuk felci geçiren koşucu', 'bacağı destekli kız', 'demir eksikliği'],
+  al_zatopek: ['zatopek', 'üç uzun yarışı birden kazanan', 'çek koşucu', 'çek defteri'],
 };
 export const tuzaklar = ['Mo Farah kimdir', 'Naim kimdir', 'bugün yarış var mı', 'koşu ayakkabısı fiyatı', 'yarışı canlı izle', 'uçak bileti', 'dünkü yarışı kim kazandı'];
 export const sabit = [
