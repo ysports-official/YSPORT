@@ -30,6 +30,7 @@ acemilere
 acemilik
 acentelik
 acentesi
+acı
 acın
 acır
 acırsa
@@ -626,6 +627,7 @@ alışır
 alışkanlığın
 alışkanlık
 alışkanlıklardan
+alışkanlıktır
 alışma
 alışmak
 alışmazsın
@@ -2158,6 +2160,7 @@ bastırma
 bastırmak
 bastırması
 bastırmasıdır
+bastırmasıyla
 bastırmıştı
 baston
 bastonlar
@@ -4127,6 +4130,7 @@ cüzdan
 çekilirdi
 çekilirken
 çekilirsem
+çekilme
 çekilmek
 çekilmiş
 çekilmişse
@@ -4803,6 +4807,7 @@ danstan
 danstır
 dar
 daralırsa
+daralıyorsa
 daralmadan
 daraltıldı
 daraltır
@@ -4870,6 +4875,7 @@ dayandırır
 dayanıklı
 dayanıklıdır
 dayanıklılığı
+dayanıklılığımı
 dayanıklılığın
 dayanıklılığını
 dayanıklılık
@@ -4907,6 +4913,7 @@ defterde
 defterdeki
 deftere
 defterindeki
+defterine
 defterlerini
 değ
 değdi
@@ -5446,6 +5453,7 @@ dinamometreyle
 dinç
 dinçel
 dinle
+dinlememek
 dinlemesi
 dinlemiyor
 dinlemiyorsa
@@ -5463,6 +5471,7 @@ dinlenirken
 dinlenme
 dinlenmek
 dinlenmektir
+dinlenmeler
 dinlenmeyi
 dinlenmiş
 dinlenmiştir
@@ -6440,6 +6449,7 @@ eczacıbaşı
 eczacılık
 eda
 edebildi
+edebileceğin
 edebilir
 edebiliriz
 edebilirsin
@@ -6986,8 +6996,10 @@ eskriminin
 esnafa
 esnafsan
 esnafta
+esne
 esnek
 esnekliği
+esnekliğimi
 esneklik
 esneklikle
 esnekliktir
@@ -6999,6 +7011,7 @@ esnemez
 esnemiyorum
 esner
 esnerken
+esnet
 esnetirken
 esnetme
 esra
@@ -8242,6 +8255,7 @@ giysi
 giysiden
 giysilerle
 giysili
+giysini
 giysinin
 giysisi
 giysisine
@@ -12376,6 +12390,7 @@ kızlara
 kızlarda
 kızlardan
 kızların
+kızlarla
 ki
 kiev'de
 kil
@@ -12747,6 +12762,7 @@ koridorundan
 korkaklık
 korkan
 korkarsam
+korkma
 korkmak
 korkman
 korkmaz
@@ -14215,6 +14231,7 @@ mikrofonla
 mikrofonu
 mikrofonuyla
 miktarı
+miktarını
 milano
 milano'daki
 milimetre
@@ -14568,7 +14585,9 @@ nora
 norm
 normal
 normalde
+normalden
 normaldir
+normale
 normalin
 normu
 normuna
@@ -14876,6 +14895,7 @@ olmalı
 olmalıdır
 olmalısın
 olmalıyım
+olmamalı
 olmaması
 olmamasıdır
 olmamız
@@ -15201,6 +15221,7 @@ oturan
 oturanların
 oturarak
 oturduğu
+oturduğundan
 oturma
 oturmadan
 oturmak
@@ -18392,6 +18413,7 @@ söyle
 söyledi
 söylediğin
 söylediğine
+söylediklerini
 söyleme
 söylemeden
 söylemek
@@ -19454,6 +19476,7 @@ taraflarca
 tarafların
 taraflarla
 taraflı
+tarafsızdır
 tarafta
 taraftaki
 taraftan
@@ -19810,6 +19833,7 @@ temaya
 tembellik
 temel
 temelden
+temeldir
 temeli
 temelidir
 temelinden
@@ -20746,6 +20770,7 @@ uygulandıysa
 uygulanır
 uygulanması
 uygulanmasına
+uygulanmasını
 uygulanmayan
 uygulanmaz
 uygulanmıyor
@@ -21622,6 +21647,7 @@ yalındır
 yallı
 yalnız
 yalnızca
+yalnızsan
 yalova
 yalpalama
 yalpalar
@@ -23352,6 +23378,7 @@ zorluyorsun
 zorsa
 zoru
 zorudur
+zoruna
 zorunda
 zorundadır
 zorundaydı

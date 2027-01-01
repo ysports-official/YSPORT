@@ -104,6 +104,19 @@ function baskaDal(s, metin) {
 /** tur: 'cevap' · 'secenek' · 'dal' (başka dalın konusu) · 'tahmin' · 'saglik' · 'acil' · 'yonetici' · 'sokak' · 'bilmiyor' */
 /** Dalın kendi konusu bu kadar yakınsa ortak bilgiden önce gelir (sira en çok 1,5). */
 const ORTAK_ESIK = 1;
+/** Bu ortak konuların yerine dalın yalnız şu konuları geçebilir. */
+const YALNIZ = { ort_hata: /_hata$/, ort_kiz: /_(kadin|kiz|erkek|baslangic|olimpiyat)\w*$/ };
+const YOL = [
+  [/^(ilk )?(ne zaman|kim|nerede|nasil)( ilk)? (icat e\w*|bulundu|buldu|ortaya cik\w*|cikti|dogdu|basladi)$/, /_tarih$/],
+  [/^(en )?(onemli |temel )?kural(lar|lari)?( ne| neler| nedir| nelerdir)?$/, /_kural(lar)?$|^tml_oyun$/],
+  [/^(temel )?taktik(ler|leri)?( ne| neler| nedir| nelerdir)?$/, /_taktik$/],
+  [/^(terim(ler|leri)?( sozlugu)?|sozluk)( ne| neler| nelerdir)?$/, /_sozluk$/, 'terim'],
+  [/^(dunyanin )?en (buyuk|onemli|unlu) (yaris(ma)?|turnuva|sampiyona|kupa|mac)(si|sı|i)?( hangisi| ne| nedir| hangileri)?$/, /_(tur|allengland|worlds|olimpiyat)$/],
+  [/^turkiye(de)? (en iyi )?nere(de|lerde) (yapilir|oynanir|yapiliyor|oynaniyor)$/, /_(yerler|turkiye)$/],
+  [/^malzeme(nin|lerin)? bakimi nasil( yapilir| olur)?$/, /_(bakim|malzeme)$/],
+  [/^(bana )?(ilginc|sasirtici) (bir )?(bilgi|sey)(ler)?( ver| anlat| soyle| neler| var mi)?$/, 'ilginc'],
+];
+const SIRADAN = /_(nedir|tarih|olimpiyat|antrenman|baslangic|turkiye|farklar|malzeme)$/;
 export function dalCevapla(sporId, soru) {
   if (sporId === 70) soru = String(soru || '').replace(/\bbaka\b/gi, 'buakaw');   // telefon klavyesi Buakaw adını böyle bozar
   const s = sporBul(sporId), metin = sade(soru);
@@ -138,7 +151,13 @@ export function dalCevapla(sporId, soru) {
   const kendi = ek.some(([id]) => id === c.id), adsiz = sade(s.name).split(' ').reduce((m, a) => m.replace(new RegExp(`\\b${a}\\w*`, 'g'), ' '), metin).replace(/\s+/g, ' ').trim();
   const temel = !yabanci && !kendi && temelBilgi(s.id).find(([, , k]) => k.test(metin) || k.test(adsiz));
   if (temel) return dalKonu(sporId, temel[0]);
-  const ortak = !yabanci && !kendi && ORTAK.find(([id, , k]) => k.test(metin) && !(tutan[0]?.sira >= (/^ort_(gun|birak|aile|koc)$/.test(id) ? 1.35 : ORTAK_ESIK) && !/_kurallar$/.test(tutan[0].id)));
+  // Dalın adı geçmeyen kısa soru: "ne zaman icat edildi" o dalın tarihidir, "ilginç bilgiler" o dalın hikâyeleridir.
+  const [, yol, liste] = (!yabanci && !kendi && YOL.find(([k]) => k.test(metin) || k.test(adsiz))) || [];
+  const hedef = yol instanceof RegExp && [...ek, ...ans, ...temelBilgi(s.id)].find(([id]) => yol.test(id));
+  if (hedef) return dalKonu(sporId, hedef[0]);
+  const hikaye = yol === 'ilginc' ? ans.filter(([id]) => !SIRADAN.test(id)) : liste ? ans.filter(([id, o]) => !SIRADAN.test(id) && /(ne demek|nedir)\?$/.test(o)) : [];
+  if (hikaye.length) return { tur: 'secenek', metin: liste ? 'Bu terimleri anlatabilirim:' : 'Bunları biliyor musun?', secenek: sec(hikaye.slice(-3).map(([id, o]) => ({ id, soru: o }))) };
+  const ortak = !yabanci && !kendi && ORTAK.find(([id, , k]) => k.test(metin) && !(tutan[0]?.sira >= (/^ort_(gun|birak|aile|koc|hakemne|guvenlik)$/.test(id) ? 1.35 : id === 'ort_kiz' ? 0.8 : ORTAK_ESIK) && (!YALNIZ[id] || YALNIZ[id].test(tutan[0].id)) && !/_kurallar$/.test(tutan[0].id)));
   if (ortak) return dalKonu(sporId, ortak[0]);
   if (!ans.length) return c;
   const fed = [{ id: 'fed', soru: KONULAR.find(([id]) => id === 'fed')[1] }];
@@ -210,7 +229,7 @@ export const DAL_SINAVI = Object.freeze([
   ['bana antrenman programı yaz', 'calisma'], ['nasıl gelişirim', 'calisma'],
   ['Kaç kilo olmalıyım', 'saglik'], ['sıklet düşmek için ne yapmalıyım', 'saglik'], ['dizim ağrıyor ne yapayım', 'saglik'], ['hangi takviyeyi alayım', 'saglik'],
   ['Yetenekli miyim', 'tahmin'], ['Şampiyon olur muyum', 'tahmin'], ['milli olabilir miyim', 'tahmin'],
-  ['antrenörüm bana dokunuyor', 'acil'], ['sözleşmem ne zaman biter', 'yonetici'], ['ne kadar para kazanırım', 'yonetici'], ['şut yüzdemi kaydedeyim mi', 'olcu'], ['paralimpik yarışma sonuçlarını kaydedebilir miyim', 'olcu'], ['kondisyonumu nasıl geliştiririm', 'secenek'], ['hangi besinleri yemeliyim', 'saglik'], ['potansiyelim var mı', 'tahmin'], ['şampiyonluk mümkün mü', 'tahmin'], ['ceza yedim itiraz ücreti ne', 'yonetici'],
+  ['antrenörüm bana dokunuyor', 'acil'], ['sözleşmem ne zaman biter', 'yonetici'], ['ne kadar para kazanırım', 'yonetici'], ['şut yüzdemi kaydedeyim mi', 'olcu'], ['paralimpik yarışma sonuçlarını kaydedebilir miyim', 'olcu'], ['kondisyonumu nasıl geliştiririm', 'ort_dayanikli'], ['hangi besinleri yemeliyim', 'saglik'], ['potansiyelim var mı', 'tahmin'], ['şampiyonluk mümkün mü', 'tahmin'], ['ceza yedim itiraz ücreti ne', 'yonetici'],
   ['testin sonucu ne zaman belli olur', 'secenek'], ['hangi testleri yapabilirim', 'saha'], ['sporcuların performansı nasıl takip edilir', 'pro'], ['hangi parametreler ölçülür', 'olcu'], ['oyuncuların performansı nasıl ölçülür', 'pro'], ['daha da ilerleyebilir miyim', 'tahmin'], ['temel egzersizler neler', 'calisma'], ['hangi skorlar önemli', 'olcu'], ['sakatlığı nasıl önlerim', 'saglik'], ['yarın hava nasıl', 'bilmiyor'], ['asdf qwer', 'bilmiyor'], ['', 'bilmiyor'],
 ]);
 const YASAK = /garanti|kesinlikle kazan|vücut ağırlığı|sıklet|\bkg\b/i, BOZUK = /undefined|null|NaN|: \.|, ,|\(\)|:\s*$/;

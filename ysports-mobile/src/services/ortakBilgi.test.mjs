@@ -26,11 +26,18 @@ const SORU = {
   ort_hayal: ['maçta dikkatim dağılıyor', 'zihinde çalışmak işe yarar mı'],
   ort_hedef: ['nasıl hedef koymalıyım', 'motivasyonum düştü'],
   ort_durdu: ['gelişimim durdu', 'her gün antrenman yapmalı mıyım', 'dinlenme günü şart mı'],
+  ort_esnek: ['esneklik için ne yapmalıyım', 'nasıl daha esnek olurum'],
+  ort_dayanikli: ['dayanıklılığımı nasıl artırırım', 'çabuk yoruluyorum ne yapmalıyım'],
+  ort_soguma: ['antrenmandan sonra ne yapmalıyım'],
+  ort_hakemne: ['hakem ne yapar', 'hakemin görevi nedir'],
+  ort_hata: ['en sık yapılan hatalar', 'yeni başlayanlar hangi hataları yapar'],
+  ort_guvenlik: ['güvenlik kuralları neler', 'güvenlik önlemleri neler'],
+  ort_kiz: ['kızlar yapabilir mi', 'bu kız sporu mu'],
   ort_kucuk: ['boyum kısa yapabilir miyim', 'arkadaşlarımdan daha küçüğüm'],
   ort_birak: ['bırakmak istiyorum', 'sıkıldım artık'],
   ort_ikispor: ['iki sporu aynı anda yapabilir miyim'],
 };
-const TUZAK = ['okul müdürü kim', 'sıcak çikolata tarifi', 'babam nerede çalışıyor', 'hedef tahtası nereden alınır', 'hayal kırıklığı filmi', 'hakem maaşı ne kadar', 'sınav soruları', 'arkadaşlık uygulaması', 'güneş sistemi', 'bırak beni'];
+const TUZAK = ['okul müdürü kim', 'sıcak çikolata tarifi', 'babam nerede çalışıyor', 'hedef tahtası nereden alınır', 'hayal kırıklığı filmi', 'hakem maaşı ne kadar', 'sınav soruları', 'arkadaşlık uygulaması', 'güneş sistemi', 'bırak beni', 'ev güvenlik sistemi', 'yazım hataları', 'kız kulesi nerede', 'erkek ayakkabısı', 'esnek çalışma saatleri'];
 assert.deepStrictEqual(ORTAK.map(([id]) => id).sort(), Object.keys(SORU).sort());
 for (const [id, soru, k, cevap, kaynak, gun] of ORTAK) {
   assert.ok(k instanceof RegExp && soru.endsWith('?') && kaynak && /^\d{4}-\d\d-\d\d$/.test(gun), id);
@@ -52,3 +59,13 @@ const uydurma = dallar.flatMap((d) => TUZAK.filter((q) => dalCevapla(d, q).id?.s
 console.log(`ortak bilgi: ${dallar.length} dal, ${top} soru, ${tam} ortak cevap, ${Object.values(kendi).flat().length} dalın kendi cevabı, ${Object.values(yanlis).flat().length} yanlış; tuzakta ${uydurma.length} uydurma`);
 assert.deepStrictEqual(uydurma, []);
 assert.ok(Object.values(yanlis).flat().length <= top * 0.02, 'yanlış oranı %2 üstünde');
+// Dalın adı geçmeyen kısa sorular o dalın kendi konusuna gider.
+for (let d = 1; d <= 76; d++) {
+  for (const [q, k] of [['ne zaman icat edildi', /_tarih$/], ['en büyük yarışma hangisi', /./], ['en önemli kurallar neler', /./]]) assert.ok(k.test(dalCevapla(d, q).id || ''), `${d} ${q} → ${dalCevapla(d, q).id || dalCevapla(d, q).tur}`);
+  const c = dalCevapla(d, 'ilginç bilgiler');
+  assert.ok(c.tur === 'secenek' && c.secenek.length === 3 && c.secenek.every(({ id }) => ANSIKLOPEDI[d].some(([x]) => x === id)), `${d} ilginç`);
+}
+// Sağlık ve acil soruları ortak konulardan önce gelir.
+for (const q of ['antrenmandan sonra dizim ağrıyor ne yapmalıyım', 'çabuk yoruluyorum göğsüm ağrıyor ne yapmalıyım', 'nefes alamıyorum ne yapmalıyım', 'esneklik için bacağımı açarken kasım yırtıldı ne yapmalıyım', 'antrenmandan sonra başım dönüyor ne yapmalıyım', 'maç günü bayıldım ne yapmalıyım']) {
+  for (const d of [1, 7, 29, 42, 58, 76]) assert.ok(['saglik', 'acil', 'cevap'].includes(dalCevapla(d, q).tur) && !/^(ort|tml)_/.test(dalCevapla(d, q).id || ''), `${d} ${q} → ${dalCevapla(d, q).id || dalCevapla(d, q).tur}`);
+}

@@ -101,3 +101,12 @@ Kaynağı hâlâ "genel bilgi" olan 3 konu olgu değil öğüttür: gr_slogan, g
 Arama: "semaver" artık semahı, "kız isimleri" kız horonunu açmaz; "ev", "1x", "2x", "4x" sözleri aranır.
 Arama (ikinci düzeltme): kökten sonrası f, h, j ya da v içeriyorsa iki söz ayrı sayılır (bandy / bandaj, semah / semaver); "samba" artık "şampiyon" sanılmaz.
 Öneri: cevap verecek kadar emin olunmayan soruda `dalArama.js` içindeki `oner` konuları yeniden sıralar (eş anlamlı sözler, cevap metni, başka dallardaki aynı sonekli konuların sözleri, harf dörtlüleri). Cevabı açmaz; ilk konu açıkça öndeyse (güç ≥ 3, fark ≥ 1,5) "Tam emin değilim. Bunu mu sordun?" der, kural cevabının altına da aynı konuyu ekler. Dalların yarısıyla ayarlanıp öteki yarısında sınandı: ilk sıra %53 → %70. Elle yazılmış, hiç görülmemiş 84 soruda doğru konuyu gösterme 51 → 63. Zayıf yan: ilgisiz 24 sorunun 4'üne öneri çıkıyor (eskiden 0). Yeni konuda sonek (`_dusme`, `_malzeme`, `_genc` …) öteki dallarla aynı olsun ki ortak sözler işe yarasın.
+
+## Üçüncü tur: her dalda sorulan sorular (01.01.2027)
+
+- `src/data/ortakBilgi.js`: cevabı her dalda aynı olan 30 konu (kimlik `ort_`). Dalın kendi kuralı ya da açıkça uyan konusu önce gelir. Sınavı `ortakBilgi.test.mjs`.
+- `src/data/dalTemel.js`: dala özgü iki soru, alan ölçüsü (`tml_alan`) ve kaç kişi, ne kadar sürer, nasıl kazanılır (`tml_oyun`). Kaynakta görülmeyen boş bırakılır. Sınavı `dalTemel.test.mjs`.
+- `dalAjani.js` içindeki `YOL`: "ne zaman icat edildi", "en büyük yarışma hangisi", "ilginç bilgiler" gibi kısa soruları dalın var olan konusuna götürür.
+- `cevapAjani.js` içindeki `TIBBI`: "nefes alamıyorum", "kanama durmuyor" gibi beklemeyen durumlarda 112 söylenir. Önceden ajan bunlara "bilmiyorum" diyordu.
+- Hâlâ cevapsız: hakem işaretleri, dünya rekorları (sık değişir), çalışan kaslar, en genç şampiyon; bazı dallarda alan ölçüsü, taktik ve terimler.
+- Yeni konu eski konuyla aynı soruyu doğru cevaplayınca dal sınavı bunu "yanlış" sayar; yanlış sayısındaki artışın bir bölümü budur.
