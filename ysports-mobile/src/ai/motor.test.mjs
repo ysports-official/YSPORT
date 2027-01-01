@@ -78,7 +78,9 @@ Object.assign(S, { burpee: S.sprawl, dirsek_kombo: S.yumruk, kata: S.yumruk, kil
 const duran = { poz: (t) => (t < 2 || t > 9 ? { kol: cift(() => ({ omuz: 60 + 50 * Math.sin(8 * t) })), x: 0.1 * Math.sin(5 * t) } : { kol: cift(() => ({ omuz: 85, dirsek: 5 })) }), k: YAN, n: 7, tol: 1 };
 // Yay: 2-7. sn iki el omuz hizasında; sonra yay iner, çeken el sadakta KIPIRDAMADAN bekler — o bekleyiş nişan sayılmaz.
 S.nisan_yay = { k: ON, poz: (t) => (t > 2 && t < 7 ? { kol: [{ omuz: 88, dirsek: 5 }, { omuz: 88, dirsek: 130 }] } : { kol: [{ omuz: 10 }, t < 2 ? { omuz: 20 } : { omuz: 150, dirsek: 130 }] }), n: 5, tol: 0.5 };
-for (const k of ['denge', 'plank', 'amut', 'poz', 'nisan_ates', 'dalis_durus', 'curling_kay', 'duvar_oturus', 'yan_plank']) S[k] ??= duran;
+// Curling: 2-9. sn duruş korunur (kadrajda kayarak); öncesinde ve sonrasında gövde doğrulup eğilir.
+S.curling_kay = { k: YAN, poz: (t) => ({ govde: t < 2 || t > 9 ? 50 + 30 * Math.sin(5 * t) : 50, x: 0.15 * t, kol: cift(() => ({ omuz: 85, dirsek: 5 })) }), n: 7, tol: 1 };
+for (const k of ['denge', 'plank', 'amut', 'poz', 'nisan_ates', 'dalis_durus', 'duvar_oturus', 'yan_plank']) S[k] ??= duran;
 
 const al = (r, k) => r.metrikler.find((m) => m.k === k)?.deger;
 const hata = [];
@@ -93,6 +95,11 @@ bekle('barfiks değil, pazı bükme', olc('barfiks', (t) => ({ kol: cift(() => (
 bekle('olta, son atışta kol önde kalıyor', olc('olta', (t) => ({ kol: [{}, oltaKol(t % 3, t > 9)] }), YAN), 4);
 // Baş üstü atış: aradaki yavaş hazırlık hareketi atış sayılmaz.
 bekle('baş üstü atış, yavaş hazırlıklar', olc('ust_atis', (t) => { const u = t % 6, a = u < 2 ? ani(u, 6, 0, 0.8) : Math.max(0, 1 - Math.abs(u - 4) / 1.2); return { kol: [{}, { omuz: 10 + 160 * a, dirsek: 60 - 50 * a }] }; }, YAN, { sure: 18 }), 3);
+// Curling: sporcu duruşunu bozmadan kadrajda kayar; süre yine ölçülür.
+bekle('curling, kayarken duruş', olc('curling_kay', (t) => ({ govde: 50, x: 0.25 * t, kol: cift(() => ({ omuz: 85, dirsek: 5 })) }), YAN), 10, 12);
+// Kano arkadan çekilince iki bilek birlikte oynar görünür; ıstaka yandan çekilmeyince dirsek bükülmez: sayı verilmez.
+bekle('kano, iki kol aynı anda', olc('kano_kurek', (t) => ({ kalcaY: 0.4, kol: cift(() => ({ omuz: 40 + 70 * dalga(t, 1.6), dirsek: 40 })) }), ON), 0);
+bekle('ıstaka, dirsek hep düz', olc('isteka', (t) => ({ govde: 60, kol: [{}, { omuz: -50, dirsek: 5 + 25 * dalga(t, 1) }] }), YAN), 0);
 // Az kareyle fazla sayan hızlı hareketler sayı vermez, videoya yönlendirir.
 for (const k of ['raket', 'olta', 'sopa', 'golf']) { const r = analizEt(kukla(S[k].poz, { kamera: S[k].k, fps: 14 }), HAREKETLER[k]); if (r.gecerli || !/Videodan ölç/.test(r.neden)) hata.push(`${k} 14 kare/sn: ${r.sayac} ${r.neden}`); }
 for (const [key, h] of Object.entries(HAREKETLER)) {

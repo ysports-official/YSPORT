@@ -202,6 +202,14 @@ const TURLER = {
         return { i: o.i, v: uc(a, b, Math.min), once: { i: a, v: uc(a, o.i, Math.max) }, sonra: { i: b, v: uc(o.i, b, Math.max) } };
       });
     }
+    // Kanoda kollar sırayla kalkar. İki kol aynı anda kalkıyor görünüyorsa bilekler gövdenin arkasındadır (arkadan çekim): sayı uydurma.
+    if (p.sirayla && L.length && R.length && L.filter((a) => R.some((b) => Math.abs(a.i - b.i) < 0.2 * HZ)).length >= 0.3 * Math.min(L.length, R.length)) return { sayac: 0, metrikler: [], neden: 'Sağ ve sol kolun ayrı ayrı seçilemiyor. Tam önden, iki elin de görünecek şekilde yeniden çek.' };
+    // Eklem bu açıya kadar bükülmediyse tekrar değil titremedir (yandan çekilmeyen ıstakada dirsek hep düz okunur).
+    if (p.enDar) {
+      const dar = (o) => Math.min(o.v, o.once?.v ?? 999, o.sonra?.v ?? 999) <= p.enDar, vardi = tum.length;
+      [L, R, tum] = [L, R, tum].map((l) => l.filter(dar));
+      if (vardi && !tum.length) return { sayac: 0, metrikler: [], neden: 'Kolun ya da bacağın net görünmüyor. Telefonu tam yandan koy, tüm vücudun görünsün.' };
+    }
     if (doluluk(ana) < 0.5) return { sayac: 0, metrikler: [], neden: 'Bu hareket için gereken eklemler kadrajda değil. Uzaklaş; tüm vücudun görünsün.' };
     // Eller yukarıda değilse kol bükülmesi tekrar değildir.
     if (p.elUstte) { const y = [0, 1].map((t) => sinyal(K, S, 'bilekY', t)); tum = tum.filter((o) => Math.max(...y.map((d) => ort(d.slice(Math.max(0, o.i - 5), o.i + 6))).filter(Number.isFinite), -9) > p.elUstte); }
@@ -367,9 +375,11 @@ const TURLER = {
   /** Sabit duruş: nişan, denge, poz, plank. En uzun hareketsiz süre ve o sıradaki salınım. */
   tutus(K, S, p) {
     const nok = p.noktalar || [11, 12, 23, 24, 15, 16];
+    // kayar (curling): sporcu buzda kayarken duruşunu korur; yer değiştirme değil, kalçaya göre oynama ölçülür.
+    const yer = (f) => (p.kayar ? orta(f.n[23], f.n[24]) : [0, 0]), gore = (f, q) => [f.n[q][0] - yer(f)[0], f.n[q][1] - yer(f)[1]];
     const hiz = yumusat(K.map((f, i) => {
       const a = K[i - 3], b = K[i + 3];
-      return f && a && b ? ort(nok.filter((q) => f.n[q][2] > 0.35).map((q) => uzak(a.n[q].slice(0, 2), b.n[q].slice(0, 2)) / S[i] * HZ / 6)) : NaN;
+      return f && a && b ? ort(nok.filter((q) => f.n[q][2] > 0.35).map((q) => uzak(gore(a, q), gore(b, q)) / S[i] * HZ / 6)) : NaN;
     }), 9);
     // Yay: süre, iki elin de omuz hizasında kaldığı süredir; ok alırken bekleyen kol nişan değildir. Yayın ardında kalan bilek anlık kayar: hız yerine yüksekliğin 1,2 sn'lik ortancası.
     if (p.ellerOmuzda) {
@@ -384,7 +394,7 @@ const TURLER = {
     const [a, b] = en, sn = Math.max(0, (b - a + 1) / HZ), met = [M('sure', p.sureAd || 'En uzun sabit duruş', sn, 'sn', 1), M('tekrar', 'Duruş (1 sn üstü)', bloklar.length, 'adet')];
     if (sn >= 1) {
       const [a0, b0] = p.ellerOmuzda && sn > 2 ? [a + 20, b - 10] : [a, b];   // yayın kalkışı ve inişi salınım değildir
-      const omz = K.slice(a0, b0 + 1).map((f, i) => (f ? orta(f.n[11], f.n[12]).slice(0, 2).map((v) => v / S[a0 + i]) : [NaN, NaN]));
+      const omz = K.slice(a0, b0 + 1).map((f, i) => (f ? orta(gore(f, 11), gore(f, 12)).map((v) => v / S[a0 + i]) : [NaN, NaN]));
       met.push(M('salinim', 'Gövde salınımı', 100 * Math.hypot(sapma(omz.map((v) => v[0])), sapma(omz.map((v) => v[1]))), '% gövde boyu', 1));
       // Kamera dönerse kolların yüksekliği kayar, süre uzar: sayı verme.
       if (p.ellerOmuzda && met[met.length - 1].deger > 21) return { sayac: 0, metrikler: [], neden: 'Telefon çekim sırasında oynadı. Telefonu sabitleyip yeniden çek.' };
