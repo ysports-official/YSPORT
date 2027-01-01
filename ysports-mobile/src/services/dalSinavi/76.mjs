@@ -16,6 +16,17 @@ export const konular = {
   pt_antrenman: ['artistik paten dersi nasıl', 'ısınma nasıl', 'buz dışında çalışma', 'matematik dersi'],
   pt_baslangic: ['başlamak istiyorum', 'geç mi kaldım', 'erkekler yapabilir mi', 'gece kulübü'],
   pt_farklar: ['sürat pateniyle farkı', 'ritmik cimnastikle farkı', 'tekerlekli artistik', 'fark sınavı'],
+  pt_hanyuhayat: ['hanyu deprem', 'tokyo dome', 'hanyu kaç rekor kırdı', 'deprem çantası'],
+  pt_yuna: ['yuna kim', 'koreli patenci', 'her yarışta ilk üçe giren', 'kore yemekleri'],
+  pt_torvill: ['torvill dean', 'bolero', 'sanat notu tam olan çift', 'polis olmak istiyorum'],
+  pt_bonaly: ['bonaly', 'buzda ters takla', 'fransız kadın patenci', 'fransız bayrağı'],
+  pt_heniecocuk: ['henie ilk olimpiyat', 'on bir yaşında yarışan', 'sonuncu olan kız', 'on bir ayın sultanı'],
+  pt_axel: ['axeli zor yapan ne', 'uç atlayışları', 'yarım tur fazla', 'yarım ekmek'],
+  pt_donushiz: ['biellmann', 'deve dönüşü', 'saniyede kaç tur', 'deve sütü'],
+  pt_olumspirali: ['ölüm spirali', 'çiftlerde kaldırma', 'fırlatmalı atlayış', 'ölüm kalım meselesi'],
+  pt_skandal: ['hakem skandalı', 'taban puan', 'artı beş eksi beş', 'sınav notu hesaplama'],
+  pt_malininaile: ['malininin ailesi', 'futbol seven patenci', 'dedesi sabredin dedi', 'dede torun'],
+  pt_danskural: ['twizzle', 'ritim dansı', 'buz dansında atlayış', 'halk dansları kursu'],
 };
 export const tuzaklar = ['Naim kimdir', 'Messi kimdir', 'bugün yarış var mı', 'paten fiyatı ne kadar', 'yarışı canlı izle', 'uçak bileti', 'dünkü yarışı kim kazandı'];
 export const sabit = [
