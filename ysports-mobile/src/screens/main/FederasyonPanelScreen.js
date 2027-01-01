@@ -9,6 +9,8 @@ import {
 } from 'react-native';
 import KlavyeKaydir from '../../components/KlavyeKaydir';
 import DuyuruSil from '../../components/DuyuruSil';
+import OnayliDugme from '../../components/OnayliDugme';
+import { lisanslarim, lisansSil } from '../../services/GeriAlma';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   getFirestore, doc, getDoc, setDoc, collection,
@@ -56,6 +58,7 @@ export default function FederasyonPanelScreen({ navigation, route }) {
 
   // Modals
   const [lisansModal, setLisansModal]   = useState(false);
+  const [lisanslar, setLisanslar]       = useState(null);   // null: kapalı
   const [lisansAdi, setLisansAdi]       = useState('');
   const [lisansNo, setLisansNo]         = useState('');
   const [lisansSaving, setLisansSaving] = useState(false);
@@ -139,6 +142,7 @@ export default function FederasyonPanelScreen({ navigation, route }) {
         lisansSayisi: (stats.lisans || 0) + 1,
       }, { merge: true });
       setStats(s => ({ ...s, lisans: s.lisans + 1 }));
+      setLisanslar(null);
       setLisansAdi(''); setLisansNo('');
       setLisansModal(false);
       Alert.alert('Lisans Verildi', `${lisansAdi} adına lisans kaydedildi.`);
@@ -254,6 +258,19 @@ export default function FederasyonPanelScreen({ navigation, route }) {
           <TouchableOpacity activeOpacity={0.85} style={[s.btnPrimary, s.btnIkincil, s.mt8]} onPress={() => setLisansModal(true)}>
             <Text style={s.btnText}>Lisans Ver</Text>
           </TouchableOpacity>
+          {(stats.lisans > 0 || !!lisanslar?.length) && <TouchableOpacity activeOpacity={0.85} style={[s.btnPrimary, s.btnIkincil, s.mt8]}
+            onPress={() => (lisanslar ? setLisanslar(null) : lisanslarim(uid).then(setLisanslar, () => Alert.alert('Açılamadı', 'Lisanslar okunamadı. İnternetini kontrol edip tekrar dene.')))}>
+            <Text style={s.btnText}>{lisanslar ? 'Lisansları gizle' : 'Verilen lisanslar'}</Text>
+          </TouchableOpacity>}
+          {lisanslar?.length === 0 && <Text style={[s.label, s.mt8]}>Kayıtlı lisans bulunamadı.</Text>}
+          {(lisanslar || []).map(l => (
+            <View key={l.id} style={s.duyuruItem}>
+              <Text style={s.duyuruText}>{l.sporcuAdi}, {l.lisansNo}</Text>
+              <OnayliDugme yazi="Lisansı sil" tus="Sil" baslik="Lisans kaydı silinsin mi?" metin={`${l.sporcuAdi} adına girilen ${l.lisansNo} numaralı kayıt silinir. Bu geri alınamaz. Resmî lisans değişmez.`}
+                yetkisiz="Lisans silmek için hesabının yönetici tarafından onaylı olması gerekiyor."
+                is={async () => { await lisansSil(uid, l.id); setLisanslar(x => x.filter(y => y.id !== l.id)); setStats(x => ({ ...x, lisans: Math.max(0, x.lisans - 1) })); }} />
+            </View>
+          ))}
         </View>
 
         {/* Duyurular */}

@@ -16,6 +16,8 @@ import { KAPSAM, onayDuser } from '../../services/kurumKapsami';
 import { ILLER } from '../../services/kartKurallari';
 import { listedenBul } from '../../services/aramaGecmisi';
 import DuyuruSil from '../../components/DuyuruSil';
+import OnayliDugme from '../../components/OnayliDugme';
+import { gorevBirak } from '../../services/GeriAlma';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { getFirestore, doc, getDoc, setDoc, collection, addDoc, getDocs, getDocsFromServer,
   query, where, orderBy, limit, serverTimestamp } from 'firebase/firestore';
@@ -487,6 +489,13 @@ export default function IlTemsilcisiPanelScreen({ navigation, route }) {
             }
           </TouchableOpacity>
           {saved && <Text style={s.savedMsg}>Kaydedildi</Text>}
+          {!!kayitliIl && <OnayliDugme yazi="Temsilcilik görevini bırak" tus="Bırak" baslik="Görevi bırakıyor musun?"
+            metin={`${kayitliIl} sporcularını hemen göremez olursun${pending.length ? `; karar bekleyen ${pending.length} aday yeni temsilciye kalır` : ''}. Hesabın açık kalır. Geri dönmek için ilini yeniden yazman ve yönetici onayı gerekir.`}
+            is={async () => {
+              await gorevBirak(uid);
+              setKayitliIl(''); koc.yukle(); setTemsilci(t => ({ ...t, il: '', onayli: false })); setSporcularim([]); setPending([]); setGorevler([]); setKulupler([]); setStats({ sporcu: 0, kulup: 0, yeniKayit: 0 });
+              Alert.alert('Görev bırakıldı', 'Artık ilindeki sporcuları görmüyorsun. Emeğin için teşekkürler.');
+            }} />}
         </View>
 
         <View style={{ height: 40 }} />

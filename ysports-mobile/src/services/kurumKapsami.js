@@ -14,6 +14,9 @@ export function kapsamSuzgeci(role, kurum) {
   return kurum?.onayli === true && deger ? k.sporcu.map((a) => [a, deger]) : [];
 }
 
+/** Yönetici kararı bekleyen kurum. Görevini bırakan ya da onayı bilerek kaldırılan hesap bekleyen iş sayılmaz. */
+export const onayBekliyorMu = (k) => k.onayli !== true && !k.onayKaldirildi && !(k.gorevBirakti && !k.il);
+
 /** Kapsamı belirleyen alan değişiyorsa onay düşer; kural `onayli: false` yazılmasını şart koşar. */
 export function onayDuser(role, eski, yeni) {
   const { alan } = KAPSAM[role];

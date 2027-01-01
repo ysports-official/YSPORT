@@ -14,6 +14,8 @@ import { durumMetni, planMetni } from '../../services/kocAjani';
 import KocKarti, { useKoc } from '../../components/KocKarti';
 import { renk } from '../../theme';
 import PanelBaslik from '../../components/PanelBaslik';
+import OnayliDugme from '../../components/OnayliDugme';
+import { soruGeriCek } from '../../services/GeriAlma';
 
 const KOC = { plan: (o) => planMetni(o), durum: (o) => durumMetni(o), rapor: () => 'Rapor taslağın hazır. Yukarıdaki plan kartında "Aylık raporu paylaş"a dokun, sonuna notlarını ekleyip yöneticiye gönder.' };
 
@@ -105,6 +107,7 @@ export default function DestekScreen({ navigation, route }) {
             <View key={q.id} style={st.kart}>
               <Text style={st.metin}>{q.soru}</Text>
               <Text style={q.cevap ? st.yanit : st.solgun}>{q.cevap || 'Yöneticinin cevabı bekleniyor'}</Text>
+              {!q.cevap && <OnayliDugme yazi="Geri çek" tus="Geri çek" baslik="Geri çekilsin mi?" metin="Yönetici bunu artık görmez. Yeniden sorabilirsin." is={() => soruGeriCek(q.id)} />}
             </View>
           ))}
         </ScrollView>

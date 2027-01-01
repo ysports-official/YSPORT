@@ -17,8 +17,10 @@ import { denetle } from '../src/services/denetimAjani.js';
 import { hukukKontrol } from '../src/services/hukukKapisi.js';
 import { kocPuaniKaydet, sgdDogrula } from '../src/services/SgdSync.js';
 import { kartiYansit, kaydiDuzelt } from '../src/services/SponsorKarti.js';
-import { teklifYanitla, yatirimGeldi } from '../src/services/SponsorlukService.js';
 import { zincir } from './zincirBolumu.mjs';
+import { tekliflerim, teklifYanitla, yatirimGeldi } from '../src/services/SponsorlukService.js';
+import { gorevBirak, kulupTeklifleri, kurumOnayla, kurumOnayiKaldir, lisansSil, lisanslarim, satirTeklifi, soruGeriCek, teklifGeriCek } from '../src/services/GeriAlma.js';
+import { onayBekliyorMu } from '../src/services/kurumKapsami.js';
 
 const F = process.env.FIRESTORE_EMULATOR_HOST, A = process.env.FIREBASE_AUTH_EMULATOR_HOST;
 if (!F || !A) { console.error('Emülatör yok, durduruldu.'); process.exit(2); }
@@ -265,6 +267,49 @@ for (const d of DAL) {
 }
 
 await zincir({ DAL, D, K, izin, red, ok, hepsi, olarak, kur, bugun, agli, bolum: (x) => { B = x; } }).catch((e) => ok(`zincir yarıda kaldı: ${e.stack}`, false));
+/* ─── Geri alma: kişi ve yönetici kendi işini geri alır, başkasınınkini alamaz ─── */
+B = 'Geri alma';
+await kur('kulupler/gk', { kulupAdi: 'Geri Kulübü', sehir: 'Rize', onayli: true }); await kur('kulupler/gk2', { kulupAdi: 'Öteki', sehir: 'Rize', onayli: true });
+await kur('ilTemsilcileri/gt', { il: 'Rize', onayli: true, onaylayan: 'ad' }); await kur('federasyonlar/gf', { sporDali: 'Judo', onayli: true, lisansSayisi: 2 }); await kur('federasyonlar/gf2', { sporDali: 'Judo', onayli: true });
+await kur('users/gs', { role: 'sporcu', isMinor: false, birthDate: '2000-01-01' }); await kur('sporcular/gs', { fullName: 'Geri Sporcu', isMinor: false, visibility: 'public', kulup: 'Geri Kulübü', sehir: 'Rize', il: 'Rize', sporDali: 'Judo' });
+const gTeklif = async (ad, ayniKimlik) => {   // panelin yazdığı gibi iki kayıt tek pakette; eski sürümde kimlikler farklıydı
+  const t = doc(K('gk', 'sponsorTeklifleri')), b = writeBatch(kim('gk').db), v = { sponsorAdi: ad, miktar: '100', sporDali: 'Judo', createdAt: serverTimestamp() };
+  b.set(t, { ...v, kulup: 'Geri Kulübü', kulupUid: 'gk', athleteId: 'gs' }); b.set(ayniKimlik ? D('gk', `kulupler/gk/sponsorlar/${t.id}`) : doc(K('gk', 'kulupler/gk/sponsorlar')), v);
+  await b.commit(); return t.id;
+};
+const satirlar = async () => { const s = await getDocs(K('gk', 'kulupler/gk/sponsorlar')), t = await olarak('gk', () => kulupTeklifleri('gk')); return s.docs.map((d) => ({ ...d.data(), id: d.id })).map((x) => ({ ...x, teklif: satirTeklifi(x, t) })); };
+const yeniT = await gTeklif('Yeni Firma', true), eskiT = await gTeklif('Eski Firma', false), kabulT = await gTeklif('Kabul Firma', true);
+let gl = await satirlar(); const satir = (ad) => gl.find((x) => x.sponsorAdi === ad);
+ok('satır kendi teklifini bulur (yeni ve eski kayıt)', satir('Yeni Firma').teklif?.id === yeniT && satir('Eski Firma').teklif?.id === eskiT);
+await izin('sporcu birini kabul eder', () => updateDoc(D('gs', `sponsorTeklifleri/${kabulT}`), { durum: 'kabul', duyuruIzni: false, yanitTarihi: serverTimestamp() }));
+await olarak('gk2', () => red('başka kulüp teklifi geri çekemez', () => teklifGeriCek('gk2', { id: 'x' }, { id: yeniT })));
+for (const ad of ['Yeni Firma', 'Eski Firma']) await olarak('gk', () => izin(`${ad}: kulüp yanıtsız teklifi geri çeker`, () => teklifGeriCek('gk', satir(ad), satir(ad).teklif)));
+await olarak('gk', () => red('kabul edilen teklif geri çekilemez', () => teklifGeriCek('gk', satir('Kabul Firma'), satir('Kabul Firma').teklif)));
+gl = await satirlar(); ok('geri çekilen iki yerden de kalkar, reddedilen işlem yarım kalmaz', gl.length === 1 && gl[0].teklif?.id === kabulT);
+ok('geri çekilen teklif sporcuda da görünmez', (await olarak('gs', () => tekliflerim('gs'))).map((t) => t.id).join() === kabulT);
+
+const gSoru = await addDoc(K('sp1', 'destekSorulari'), { uid: 'sp1', soru: 'Sponsorluk talebi', rol: 'sponsor', createdAt: serverTimestamp() });
+await olarak('sp2', () => red('başkasının talebi geri çekilemez', () => soruGeriCek(gSoru.id)));
+await olarak('sp1', () => izin('sponsor kendi talebini geri çeker', () => soruGeriCek(gSoru.id)));
+ok('geri çekilen talep yöneticide görünmez', !(await getDocs(K('ad', 'destekSorulari'))).docs.some((d) => d.id === gSoru.id));
+
+const lis = (no) => addDoc(K('gf', 'lisanslar'), { fedUid: 'gf', sporcuAdi: 'A', lisansNo: no, createdAt: serverTimestamp() }); const l1 = await lis('1'); await lis('2');
+await olarak('gf2', () => red('başka federasyon lisansı silemez', () => lisansSil('gf2', l1.id)));
+await olarak('gf', () => izin('federasyon yanlış lisansı siler', () => lisansSil('gf', l1.id)));
+ok('lisans listesi ve sayısı güncel', (await olarak('gf', () => lisanslarim('gf'))).map((l) => l.lisansNo).join() === '2' && (await getDoc(D('gf', 'federasyonlar/gf'))).data().lisansSayisi === 1);
+
+const ilSorgu = () => getDocs(query(K('gt', 'sporcular'), where('il', '==', 'Rize'), limit(200)));
+await izin('temsilci ilindeki sporcuyu görür', ilSorgu);
+await olarak('gt', () => izin('temsilci görevi bırakır', () => gorevBirak('gt')));
+await red('görevi bırakan artık sporcuları göremez', ilSorgu);
+await red('bırakan kendini yeniden onaylayamaz', () => updateDoc(D('gt', 'ilTemsilcileri/gt'), { il: 'Rize', onayli: true }));
+const gt = async () => (await getDoc(D('ad', 'ilTemsilcileri/gt'))).data();
+ok('bırakan hesap bekleyen iş sayılmaz', !onayBekliyorMu(await gt()));
+await izin('fikrini değiştirip ilini yazar', () => updateDoc(D('gt', 'ilTemsilcileri/gt'), { il: 'Rize', onayli: false })); ok('yeniden başvuran bekleyenlere düşer', onayBekliyorMu(await gt()));
+await olarak('ad', () => izin('yönetici yeniden onaylar', () => kurumOnayla(D('ad', 'ilTemsilcileri/gt'), 'ad'))); await izin('onaylanan yeniden görür', ilSorgu);
+await olarak('gk', () => red('kulüp başkasının onayını kaldıramaz', () => kurumOnayiKaldir(D('gk', 'ilTemsilcileri/gt'), 'gk')));
+await olarak('ad', () => izin('yönetici onayı geri alır', () => kurumOnayiKaldir(D('ad', 'ilTemsilcileri/gt'), 'ad'))); await red('onayı kaldırılan göremez', ilSorgu);
+ok('onayı kaldırılan her gün uyarı vermez', !onayBekliyorMu(await gt()));
 
 /* ─── 6. 100 kişi aynı anda ─── */
 B = '100 kişi aynı anda';

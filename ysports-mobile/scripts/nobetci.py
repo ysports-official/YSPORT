@@ -52,6 +52,13 @@ def sinavlar():
     try: l = json.loads(p.stdout)
     except Exception: return [dict(yer='sinav', bolum='Ajanlar', tur='kod', ne='denetçilerin sınavı çalışmadı')]
     return [dict(yer='sinav', bolum=ad, tur='kod', ne='denetçi sınavında kaldı' + (': ' + '; '.join(map(str, y[:3])) if y else ', sorusu yok')) for ad, n, y in l if y or not n]
+def otomasyon(K, simdi=None):
+    """Zamanlanmış işler (scripts/otomasyon.mjs) iki gündür bitmiyorsa sorun sayılır."""
+    try: d = json.load(open(os.path.join(K, 'otomasyon.json'), encoding='utf8'))
+    except FileNotFoundError: return []
+    except Exception: return [dict(yer='defter', bolum='Otomasyon', tur='kod', ne='otomasyon.json okunamadı')]
+    an = simdi or time.time()
+    return [dict(yer='defter', bolum='Otomasyon', tur='kod', ne=f'"{ad}" işi iki gündür bitmiyor') for ad, x in d.items() if ad != 'nobetci' and an - (x.get('iyi') or 0) / 1000 > 48 * 3600 and not x.get('tamam')]
 def defter(K):
     r = []
     try: yas = (time.time() - os.path.getmtime(os.path.join(K, 'saatlik.txt'))) / 3600
@@ -61,8 +68,8 @@ def defter(K):
     except Exception: return r + [dict(yer='defter', bolum='Ajanlar', tur='kod', ne='kuyruk.json okunamadı')]
     if any(x.get('tur') == 'mevzuat' for x in q): r.append(dict(yer='defter', bolum='Hukuk', tur='bilgi', ne='dayandığımız bir kanun metni değişmiş'))
     if any(x.get('tur') == 'yanlis' for x in q): r.append(dict(yer='defter', bolum='Ajanlar', tur='bilgi', ne='ajanların yanlış cevapladığı sorular var'))
-    if len(q) >= 580: r.append(dict(yer='defter', bolum='Ajanlar', tur='bilgi', ne='soru kuyruğu dolmak üzere, yeni eksik yazılamayacak'))
-    return r
+    if len(q) >= 580: r.append(dict(yer='defter', bolum='Ajanlar', tur='bilgi', ne='soru kuyruğu dolu, en eski sorular düşüyor; eğitim turu gerek'))
+    return r + otomasyon(K)
 
 # ── Telefon ── yalnız sekmelere ve sayfa açan düğmelere basar
 _adb = r'\Android\Sdk\platform-tools\adb.exe'   # Claude uygulamasından kurulan adb, Windows görevlerine yalnız paket klasöründe görünür
@@ -165,6 +172,11 @@ def sina():
     assert bolum_satiri('x Muhasebe: 2 sorun, 1 uyarı') == ('Muhasebe', '2 sorun, 1 uyarı') and not bolum_satiri('Hukuk: Sorun bulunmadı') and not bolum_satiri('Hukuk: 1 uyarı')
     assert kapi('Devam etmeden önce KVKK') and kapi('Sporcu Girişi') and not kapi('Bana Özel')
     assert ping_iyi('4 received, 0% packet loss') and not ping_iyi('1 received, 75% packet loss') and not ping_iyi('') and CEVRIMDISI.search('Hesabına ulaşılamadı')
+    import tempfile
+    with tempfile.TemporaryDirectory() as t:
+        assert otomasyon(t) == []
+        json.dump({'saatlik': {'iyi': 0, 'tamam': False}, 'federasyon': {'iyi': 0, 'tamam': True}}, open(os.path.join(t, 'otomasyon.json'), 'w'))
+        assert [b['ne'] for b in otomasyon(t)] == ['"saatlik" işi iki gündür bitmiyor']
     print('OK, nöbetçi sınaması geçti')
 
 def main():

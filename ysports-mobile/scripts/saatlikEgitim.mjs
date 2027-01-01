@@ -10,19 +10,25 @@ import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync, appendF
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { inflateSync } from 'node:zlib';
-import { ROLLER, bilgiListesi, cevapla, sade, sinav } from '../src/services/cevapAjani.js';
+import { ROLLER, bilgiListesi, cevapla, sinav } from '../src/services/cevapAjani.js';
 import { KONULAR, dalCevapla } from '../src/services/dalAjani.js';
 import { SPORTS_CATALOG } from '../src/data/sportsCatalog.js';
 import { KANUNLAR, kanunAdresi } from '../src/data/mevzuat.js';
 import { sinavlar } from '../src/services/sinavlar.js';
+import { bizimMaddeler, degisenMaddeler, maddeMetinleri } from '../src/services/mevzuatIzi.js';
+import { kuyrukEkle, kuyrukTemizle } from '../src/services/soruKuyrugu.js';
 
 const K = process.argv[2]; if (!K) { console.error('Klasör ver.'); process.exit(2); }
 mkdirSync(K, { recursive: true });
 const oku = (ad, yok) => (existsSync(join(K, ad)) ? JSON.parse(readFileSync(join(K, ad), 'utf8')) : yok);
 const yaz = (ad, v) => { writeFileSync(join(K, ad + '.yeni'), JSON.stringify(v, null, 1)); renameSync(join(K, ad + '.yeni'), join(K, ad)); };
 const simdi = new Date(), tur = Number(process.argv[3]) || Math.floor(simdi / 36e5), zaman = simdi.toLocaleString('sv').slice(0, 16);
-const kuyruk = oku('kuyruk.json', []), varOlan = new Set(kuyruk.map((x) => sade(x.soru))), SINIR = 600;
-const ekle = (x) => { const s = sade(x.soru); if (!varOlan.has(s) && kuyruk.length < SINIR) { varOlan.add(s); kuyruk.push({ ...x, zaman }); return true; } return false; };
+const gecildi = oku('gecildi.json', []);   // bakılıp "eksik değil" denen sorular; eğitim turu yazar
+const kimlik = (c) => (c.tur === 'cevap' ? c.id : c.tur), dalId = Object.fromEntries(SPORTS_CATALOG.map((d) => [d.name, d.id]));
+const sor = ({ ajan, soru }) => { const [a, ...b] = ajan.split(':'), ad = b.join(':'); return a === 'cevap' && ROLLER[ad] ? kimlik(cevapla(ad, soru)) : a === 'dal' && dalId[ad] ? kimlik(dalCevapla(dalId[ad], soru)) : undefined; };
+const eskiKuyruk = oku('kuyruk.json', []); let kuyruk = kuyrukTemizle(eskiKuyruk, gecildi, sor);
+const dusen = eskiKuyruk.length - kuyruk.length;
+const ekle = (x) => { const l = kuyrukEkle(kuyruk, gecildi, { ...x, zaman }), girdi = l !== kuyruk; kuyruk = l; return girdi; };
 
 const LISTE = { type: 'object', properties: { sorular: { type: 'array', items: { type: 'string' }, minItems: 5, maxItems: 5 } }, required: ['sorular'] };
 async function uret(prompt, i) {
@@ -35,7 +41,7 @@ const ACIKLAMA = { yas: 'yarışma yaş grupları ve kategorileri', secme: 'mill
 
 const not = { soru: 0, dogru: 0, emin_degil: 0, yanlis: 0, yeni: 0 };
 function isle(ajan, konu, soru, c, id) {
-  const g = c.tur === 'cevap' ? c.id : c.tur; not.soru++;
+  const g = kimlik(c); not.soru++;
   if (g === id) { not.dogru++; return; }
   const tur = c.tur === 'cevap' ? 'yanlis' : 'emin_degil'; not[tur]++;
   if (ekle({ ajan, konu, soru, beklenen: id, gelen: g, tur })) not.yeni++;
@@ -67,18 +73,33 @@ function pdfMetinIzi(b) {
   if (!n) throw new Error('metin yok');
   return 'metin:' + h.digest('hex').slice(0, 16);
 }
-const eski = oku('mevzuat.json', {}), yeni = { ...eski }, degisen = [], okunamayan = [];
+// Kanunun tamamı değil, dayandığımız maddeler izlenir; madde metni aynıysa kimseye iş çıkmaz.
+const eskiMadde = oku('mevzuatMadde.json', {}), yeniMadde = { ...eskiMadde };
+async function maddeIzi(k) {
+  const { no, tertip = 5 } = KANUNLAR[k]; if (!no) return null;   // yönetmelikler bütün olarak izlenir
+  const r = await fetch(`https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTur=1&MevzuatNo=${no}&MevzuatTertip=${tertip}`, { signal: AbortSignal.timeout(30000) });
+  if (!r.ok) throw new Error(`metin ${r.status}`);
+  const m = maddeMetinleri(await r.text());
+  return Object.fromEntries(bizimMaddeler(k).filter((x) => m[x]).map((x) => [x, createHash('sha256').update(m[x]).digest('hex').slice(0, 16)]));
+}
+const eski = oku('mevzuat.json', {}), yeni = { ...eski }, degisen = [], ayni = [], okunamayan = [];
 await Promise.all(Object.keys(KANUNLAR).map(async (k) => {
   try {
     let r = await fetch(kanunAdresi(k), { method: 'HEAD', signal: AbortSignal.timeout(30000) }), iz = r.headers.get('last-modified');
     if (!r.ok || !iz) { r = await fetch(kanunAdresi(k), { signal: AbortSignal.timeout(30000) }); const b = Buffer.from(await r.arrayBuffer()); if (!r.ok || b.subarray(0, 4).toString() !== '%PDF') throw 0; iz = r.headers.get('last-modified') || pdfMetinIzi(b); }
     const e = eski[k];
-    if (typeof e === 'string' && iz !== e) { degisen.push(KANUNLAR[k].ad); ekle({ ajan: 'hukuk', konu: k, soru: `${KANUNLAR[k].ad} değişti (${iz}), maddeleri yeniden oku`, beklenen: kanunAdresi(k), gelen: String(e), tur: 'mevzuat' }); }
+    const fark = typeof e === 'string' && iz !== e;
+    if (fark || (KANUNLAR[k].no && !eskiMadde[k])) {
+      const m = await maddeIzi(k), bizim = bizimMaddeler(k), d = m && eskiMadde[k] ? degisenMaddeler(bizim, eskiMadde[k], m) : bizim;
+      if (m) yeniMadde[k] = m;
+      if (fark && m && !d.length) ayni.push(KANUNLAR[k].ad);
+      else if (fark) { degisen.push(KANUNLAR[k].ad); ekle({ ajan: 'hukuk', konu: k, soru: `${KANUNLAR[k].ad} değişti (${iz}), yeniden oku: ${d.length ? `madde ${d.join(', ')}` : 'tamamı'}`, beklenen: kanunAdresi(k), gelen: String(e), tur: 'mevzuat' }); }
+    }
     yeni[k] = iz;
   } catch { okunamayan.push(KANUNLAR[k].ad); }
 }));
-yaz('mevzuat.json', yeni); yaz('kuyruk.json', kuyruk);
-const satir = `${zaman} | ${ROLLER[rol]} + 4 dal | soru ${not.soru}, doğru ${not.dogru}, emin değil ${not.emin_degil}, yanlış ${not.yanlis} | kuyruğa ${not.yeni}, toplam ${kuyruk.length} | sınavda kalan: ${kalan.join(', ') || 'yok'} | değişen kanun: ${degisen.join(', ') || 'yok'}${okunamayan.length ? ` | okunamayan: ${okunamayan.length}` : ''}${gemma === 'tamam' ? '' : ` | Gemma ${gemma}`}`;
+yaz('kuyruk.json', kuyruk); yaz('mevzuatMadde.json', yeniMadde); yaz('mevzuat.json', yeni);   // önce kuyruk: arada kesilirse kanun değişikliği kaybolmaz, yeniden bulunur
+const satir = `${zaman} | ${ROLLER[rol]} + 4 dal | soru ${not.soru}, doğru ${not.dogru}, emin değil ${not.emin_degil}, yanlış ${not.yanlis} | kuyruğa ${not.yeni}, düşen ${dusen}, toplam ${kuyruk.length} | sınavda kalan: ${kalan.join(', ') || 'yok'} | değişen kanun: ${degisen.join(', ') || 'yok'}${ayni.length ? ` (maddelerimiz aynı: ${ayni.join(', ')})` : ''}${okunamayan.length ? ` | okunamayan: ${okunamayan.length}` : ''}${gemma === 'tamam' ? '' : ` | Gemma ${gemma}`}`;
 appendFileSync(join(K, 'saatlik.txt'), satir + '\n');
 console.log(satir);
 process.exitCode = kalan.length ? 1 : 0;
