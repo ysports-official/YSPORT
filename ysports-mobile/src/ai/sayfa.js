@@ -191,8 +191,8 @@ async function videodan(dosya, kaynak = 'video') {
     if (!Number.isFinite(v.duration)) await new Promise((r) => { const z = setTimeout(r, 4000); v.ondurationchange = () => { if (Number.isFinite(v.duration)) { clearTimeout(z); r(); } }; v.currentTime = 1e7; });
     yaz(); $('n').textContent = ''; $('nb').textContent = 'Ölçülüyor…'; $('cub').style.display = 'block'; kareler = []; ortam.p = []; ortam.f = []; sonKisi = -1e9; onceki = null;
     const son = Math.min(v.duration || 0, ${VIDEO_SINIRI_SN}),
-      // Yavaş harekette 12 kare/sn yeter (motor.test.mjs bu hızda da denetler).
-      adim = H.futbol ? 1 / 60 : HIZLI ? (son <= 25 ? 1 / 30 : 1 / 20) : 1 / 12, taban = damga + 100; let ekran = 0;
+      // Yavaş harekette 12 kare/sn yeter (motor.test.mjs bu hızda da denetler). Pedal, süpürme gibi 0,4 sn'den kısa döngüde açının uçları kaçar: iki kat sık okunur.
+      adim = H.futbol ? 1 / 60 : HIZLI ? (son <= 25 ? 1 / 30 : 1 / 20) : H.tur === 'dongu' && H.p.enAz < .4 ? 1 / 24 : 1 / 12, taban = damga + 100; let ekran = 0;
     const ilerleme = (t) => { if (performance.now() > ekran) { ekran = performance.now() + sayac(); $('ci').style.width = 100 * t / son + '%'; $('sure').textContent = '%' + Math.round(100 * t / son); } };
     // Video, modelin yetişeceği hızda oynatılır: kare kare atlamaktan kat kat hızlıdır. Hız her karede yeniden ayarlanır.
     // Hızlı vuruşta kaçan kare sayıyı değiştirir: seçilen videoda o hareketler eksiksiz yoldan ölçülür.
