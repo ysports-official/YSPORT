@@ -140,6 +140,8 @@ adasında
 aday
 adayı
 adaylar
+adaylara
+adayları
 adaylarıdır
 adaylarını
 adaylığı
@@ -1955,6 +1957,7 @@ belgesini
 belgesinin
 belgesiyle
 belgesiz
+belgeye
 belgeyi
 belgeyle
 beli
@@ -1978,6 +1981,7 @@ belirlenmiş
 belirler
 belirlersin
 belirlersiniz
+belirleyebilir
 belirleyemez
 belirleyici
 belirleyin
@@ -3162,6 +3166,7 @@ cüzdan
 çayır
 çayırda
 çek
+çekebilir
 çekemez
 çekemiyorum
 çeken
@@ -4647,6 +4652,7 @@ durdurmaz
 durdurulan
 durduruldu
 durdurulmasını
+durdurulsun
 durdurulur
 durduruluyor
 durdurup
@@ -4722,6 +4728,7 @@ duygusu
 duymadan
 duyulur
 duyur
+duyurabilirsin
 duyurma
 duyuru
 duyuruda
@@ -5531,6 +5538,7 @@ ettirmeden
 ettirmek
 ettirmelisin
 ettirmeyi
+ettiyse
 euro
 eurofıt
 ev
@@ -5663,12 +5671,14 @@ federasyonu'ndadır
 federasyonu'nun
 federasyonudur
 federasyonumuz
+federasyonumuzun
 federasyonun
 federasyonuna
 federasyonunca
 federasyonunda
 federasyonundadır
 federasyonundan
+federasyonundur
 federasyonunu
 federasyonunun
 federasyonunuz
@@ -6304,6 +6314,7 @@ girenlere
 girer
 girerek
 girerim
+gireriz
 girerken
 girerse
 girersen
@@ -6455,6 +6466,7 @@ gömleği
 gömlek
 gömülü
 gönder
+gönderdiğim
 gönderdiğin
 gönderdik
 gönderdim
@@ -6495,6 +6507,7 @@ gönderiyor
 gönderme
 göndermeden
 göndermedim
+göndermek
 göndermeniz
 göndermesi
 göndermesini
@@ -6530,6 +6543,7 @@ görev
 göreve
 görevi
 görevindir
+görevini
 görevlendirilir
 görevler
 görevleri
@@ -7831,6 +7845,7 @@ imzala
 imzaladığın
 imzalama
 imzalamadan
+imzalamak
 imzalaman
 imzalamasınlar
 imzalanamaz
@@ -8773,6 +8788,7 @@ kapatmadan
 kapatmak
 kapatmaktır
 kapatman
+kapatsın
 kapattır
 kapı
 kapıda
@@ -8799,6 +8815,7 @@ kaplumbağa
 kapmaca
 kapmak
 kapsama
+kapsamaz
 kapsamda
 kapsamdaki
 kapsamdaysa
@@ -9602,6 +9619,7 @@ kızaklarla
 kızakta
 kızaktan
 kızaktır
+kızgın
 kızı
 kızım
 kızımı
@@ -10200,6 +10218,7 @@ kulübü
 kulübüm
 kulübüme
 kulübümü
+kulübümüzde
 kulübümüzün
 kulübün
 kulübünde
@@ -10590,6 +10609,7 @@ lisansla
 lisanslar
 lisanslı
 lisanslılar
+lisanslıları
 lisanslıyım
 lisanssız
 lisansta
@@ -12169,6 +12189,7 @@ oyunuyla
 önerisi
 öneriyor
 önermem
+önermez
 önermiyorum
 öngörü
 öngörülen
@@ -12835,8 +12856,10 @@ reddet
 reddetme
 reddetmek
 reddetmeliyim
+reddettiğim
 reddettiğin
 reddettin
+reddettiysen
 reddi
 refakat
 refakatçi
@@ -13489,6 +13512,8 @@ seçmesinin
 seçmeye
 seçmeyi
 seçmeyle
+seçmez
+seçmezsin
 seçsin
 seçti
 seçtiği
@@ -13902,6 +13927,7 @@ silebilirsiniz
 silen
 siler
 silerim
+silerse
 silifke
 silindi
 silinebilir
@@ -13928,6 +13954,7 @@ silkti
 silme
 silmek
 silmez
+silmezse
 silmişseniz
 silver
 sim
@@ -14943,6 +14970,7 @@ talepler
 taleplere
 talepleri
 taleplerini
+talepten
 talim
 talimat
 talimata
@@ -16360,6 +16388,8 @@ vatandaşlığı
 vazelin
 vazgeç
 vazgeçilemez
+vazgeçtiğini
+vazgeçtiysen
 ve
 vecihi
 veda
@@ -16837,6 +16867,7 @@ yapayım
 yapı
 yapılabilir
 yapılabiliyor
+yapılacağını
 yapılacak
 yapılacaklar
 yapılamadı
@@ -17023,6 +17054,7 @@ yarışırken
 yarışırsan
 yarışırsın
 yarışıyor
+yarışıyorsa
 yarışıyorsan
 yarışlar
 yarışlara
@@ -17075,6 +17107,7 @@ yarıştaki
 yarıştan
 yarıştı
 yarıştığı
+yarıştığın
 yarıştığınız
 yarıştık
 yarıştır
@@ -17235,6 +17268,7 @@ yayında
 yayından
 yayını
 yayınla
+yayınladığım
 yayınlama
 yayınlamak
 yayınlamayacağını

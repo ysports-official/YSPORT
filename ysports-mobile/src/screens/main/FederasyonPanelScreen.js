@@ -8,6 +8,7 @@ import {
   Modal, Alert, StyleSheet,
 } from 'react-native';
 import KlavyeKaydir from '../../components/KlavyeKaydir';
+import DuyuruSil from '../../components/DuyuruSil';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   getFirestore, doc, getDoc, setDoc, collection,
@@ -88,7 +89,7 @@ export default function FederasyonPanelScreen({ navigation, route }) {
         const snap = await getDocs(query(collection(db(), 'duyurular'), where('fedUid', '==', resolvedUid)));
         const l = snap.docs.map(x => ({ id: x.id, ...x.data() }));
         l.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
-        if (active) setDuyurular(l.slice(0, 3));
+        if (active) setDuyurular(l.slice(0, 10));
       } catch (e) { console.warn('FederasyonPanel duyuru:', e.message); }
       if (active) setLoading(false);
     })();
@@ -158,7 +159,7 @@ export default function FederasyonPanelScreen({ navigation, route }) {
       const ref = await addDoc(collection(db(), 'duyurular'), {
         fedUid: uid, metin: duyuruText, createdAt: serverTimestamp(),
       });
-      setDuyurular(prev => [{ id: ref.id, metin: duyuruText, createdAt: Date.now() }, ...prev].slice(0, 3));
+      setDuyurular(prev => [{ id: ref.id, metin: duyuruText, createdAt: Date.now() }, ...prev].slice(0, 10));
       setDuyuruText('');
     } catch (e) {
       console.warn('duyuru error:', e);
@@ -275,6 +276,7 @@ export default function FederasyonPanelScreen({ navigation, route }) {
           {duyurular.map(d => (
             <View key={d.id} style={s.duyuruItem}>
               <Text style={s.duyuruText}>{d.metin}</Text>
+              <DuyuruSil id={d.id} onSilindi={(id) => setDuyurular((l) => l.filter((x) => x.id !== id))} />
             </View>
           ))}
         </View>
