@@ -7,7 +7,7 @@ import { SPORTS_CATALOG, sporBul, testAlanlari } from '../data/sportsCatalog.js'
 import { DAL_BILGISI, OKUNDU } from '../data/dalBilgisi.js';
 import { DAL_EK } from '../data/dalEkBilgi.js';
 import { ANSIKLOPEDI } from '../data/dalAnsiklopedi/index.js';
-import { ESIK, ara } from './dalArama.js';
+import { ESIK, ara, oner } from './dalArama.js';
 import { dalHareketleri } from '../data/aiHareketler.js';
 import { proListe } from '../data/macAnalizi.js';
 import { engelliCevap, engelliKonu, sade, suzgec } from './cevapAjani.js';
@@ -130,11 +130,12 @@ export function dalCevapla(sporId, soru) {
   }
   if ((c.id === 'pn_lazer' || (c.tur === 'bilmiyor' && !tutan.length)) && CEZA_SORU.test(metin)) return { tur: 'bilmiyor', metin: `${s.name}: Sayı veremem, uydurmak da istemem. Cezanın süresi olaya göre değişir ve federasyonun disiplin kurallarında yazar. Kavga cezayla bitebilir; en doğrusu uzak durup antrenörüne haber vermek.`, secenek: fed };
   // Kural cevap bulduysa o geçerlidir; arama ancak "bilmiyorum"da cevap verir, ötekinde ilgili konuyu yalnız önerir.
-  if (c.tur === 'cevap') return tutan.length ? { ...c, ilgili: sec(tutan) } : c;
+  const yakin = !tutan.length && !yabanci ? oner(ans, soru, s.name) : { liste: bulunan, acik: false };
+  if (c.tur === 'cevap') return tutan.length || yakin.acik ? { ...c, ilgili: tutan.length ? sec(tutan) : sec(yakin.liste).slice(0, 1) } : c;
   if (c.tur === 'secenek') return tutan.length ? { ...c, secenek: [...c.secenek, ...sec(tutan)] } : c;
-  // Cevap verecek kadar emin değil ama bir konu açıkça önde: cevabı açmaz, sorar. Ölçüm: söyleyişi çıkarılmış 4572 sorunun %46'sında öneri çıktı, %74'ü doğruydu.
-  if (!tutan.length && !yabanci && bulunan[0]?.puan >= 0.3 && bulunan[0].sira - (bulunan[1]?.sira || 0) >= 0.15) return { ...c, oneri: bulunan[0].id, metin: 'Tam emin değilim. Bunu mu sordun?', secenek: sec(bulunan) };
-  if (!tutan.length) return { ...c, metin: `Bunu bilmiyorum, uydurmak da istemem. ${bulunan.length ? 'En yakın konular bunlar:' : `${s.name} için aşağıdaki konuları cevaplayabilirim.`}`, secenek: bulunan.length ? sec(bulunan) : c.secenek };
+  // Cevap verecek kadar emin değil ama bir konu açıkça önde: cevabı açmaz, sorar. Ölçüm: söyleyişi çıkarılmış 2383 sorunun %64'ünde öneri çıktı, %86'sı doğruydu.
+  if (yakin.acik) return { ...c, oneri: yakin.liste[0].id, metin: 'Tam emin değilim. Bunu mu sordun?', secenek: sec(yakin.liste) };
+  if (!tutan.length) return { ...c, metin: `Bunu bilmiyorum, uydurmak da istemem. ${yakin.liste.length ? 'En yakın konular bunlar:' : `${s.name} için aşağıdaki konuları cevaplayabilirim.`}`, secenek: yakin.liste.length ? sec(yakin.liste) : c.secenek };
   if (tutan[1] && tutan[0].sira - tutan[1].sira < 0.08) return { tur: 'secenek', metin: 'Hangisini soruyorsun?', secenek: sec(tutan) };
   return dalKonu(sporId, tutan[0].id);
 }

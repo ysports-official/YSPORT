@@ -1759,6 +1759,7 @@ baktığım
 baktım
 baktın
 baktırabilir
+balçık
 baldır
 baldıra
 baldırdan
@@ -2102,11 +2103,13 @@ batman
 battı
 battle
 bay
+bayan
 bayburt
 baygınlık
 bayılabilirsin
 bayılıp
 bayılma
+bayır
 bayrağa
 bayrağı
 bayrağımızı
@@ -2132,7 +2135,9 @@ bazılarını
 bazılarının
 bazında
 bazlı
+bebek
 bebekken
+beceremiyor
 beceri
 beceridir
 beceriler
@@ -2314,6 +2319,7 @@ benzetilir
 benzeyen
 benzeyenidir
 benziyor
+beraber
 berabere
 berabereyse
 beraberlik
@@ -2980,6 +2986,7 @@ bozmaz
 bozuk
 bozuksa
 bozuktur
+bozul
 bozulduğunda
 bozulmasın
 bozulmaz
@@ -3352,6 +3359,7 @@ celal
 celtics
 celtics'in
 cem
+centilmen
 centilmenlik
 cep
 ceplere
@@ -4772,6 +4780,7 @@ devrilip
 devrilir
 devrilirse
 devrilirsem
+devrilme
 devrilmesin
 devrilmesini
 devrilmeyi
@@ -5101,6 +5110,7 @@ doğumluyum
 doğurdu
 doğurur
 doğusunda
+doğuş
 doğuşu
 doktor
 doktora
@@ -5276,6 +5286,7 @@ dönelim
 dönem
 dönemde
 döneme
+dönemeç
 dönemez
 dönemezsin
 dönemi
@@ -5596,6 +5607,7 @@ dürüst
 dürüstçe
 dürüstlüğe
 dürüstlük
+düş
 düşebilir
 düşebilirsin
 düşeceğini
@@ -6241,6 +6253,7 @@ eserleri
 esinlendi
 esinlenen
 esinlenir
+esinti
 esir
 eski
 eskiden
@@ -8219,6 +8232,7 @@ hangisi
 hangisine
 hangisini
 hangisinin
+hanım
 hanlarda
 hans
 hapisteyken
@@ -8312,6 +8326,7 @@ hatay'da
 hatay'dadır
 hataya
 hatayı
+hatırla
 hatırlamıyorsan
 hatırlanır
 hatırlat
@@ -8717,6 +8732,7 @@ hüseyin
 ırkçılık
 ırkı
 ırklarından
+ırmak
 ırmakta
 ırt
 ısı
@@ -9676,6 +9692,7 @@ kaçınca
 kaçıncı
 kaçının
 kaçınır
+kaçınma
 kaçıp
 kaçıran
 kaçırdı
@@ -10095,6 +10112,7 @@ kap
 kapadokya
 kapadokya'da
 kapak
+kapaklanma
 kapalı
 kapalıdır
 kapalıysa
@@ -10540,6 +10558,7 @@ kaval
 kavga
 kavgada
 kavgaya
+kavis
 kavisi
 kavisli
 kavra
@@ -10610,6 +10629,7 @@ kaybedilen
 kaybedilir
 kaybedince
 kaybediyorum
+kaybet
 kaybetme
 kaybetmek
 kaybetmektir
@@ -11022,6 +11042,7 @@ kırılır
 kırılırken
 kırılıyor
 kırılıyordur
+kırılma
 kırılsın
 kırış
 kırk
@@ -11891,6 +11912,7 @@ kumdaki
 kumdan
 kumla
 kumlu
+kumsal
 kumsalda
 kumsaldan
 kumul
@@ -13152,6 +13174,7 @@ ocağının
 ocak
 ocak'ta
 ocakta
+odak
 odaklanamıyorum
 odaklanılır
 odaklanır
@@ -13401,6 +13424,7 @@ olmazdı
 olmazsa
 olmuştu
 olmuştur
+olmuyor
 olmuyorsa
 olsa
 olsan
@@ -13472,6 +13496,7 @@ omzuyla
 on
 ona
 onar
+onarım
 onarlı
 onat
 onay
@@ -14196,6 +14221,7 @@ oyunuyla
 özür
 özyüksel
 p
+pabuç
 paça
 paçadan
 paçalı
@@ -14361,6 +14387,7 @@ pasları
 paslarım
 paslarıyla
 paslaşarak
+paslaşma
 paslaşmayı
 paso
 pasör
@@ -15138,6 +15165,7 @@ sahibi
 sahibidir
 sahibine
 sahibinin
+sahil
 sahilde
 sahilden
 sahipliği
@@ -15368,6 +15396,7 @@ sarılır
 sarılırdı
 sarılırlar
 sarılırsan
+sarılma
 sarılmak
 sarılmaz
 sarıp
@@ -15430,6 +15459,7 @@ savrulmayı
 savrulur
 savruluyorsan
 savruluyorum
+savun
 savunamaz
 savunamazsın
 savunamıyorsa
@@ -16727,6 +16757,7 @@ stopta
 strateji
 stratejilerini
 street
+stres
 strike
 su
 sualtı
@@ -17391,6 +17422,7 @@ tamamlayın
 tamamlayıp
 tamamsa
 tamdır
+tamir
 tandem
 tandemde
 tane
@@ -18006,6 +18038,7 @@ tip
 tipik
 tişört
 titanyum
+titre
 titreme
 titremede
 titremek
@@ -18862,6 +18895,7 @@ uzuyorsa
 üretmez
 üretmiyoruz
 ürettiği
+ürkmek
 ürkmeyen
 ürkütebilir
 ürkütmez
@@ -18902,6 +18936,7 @@ uzuyorsa
 üstünü
 üstüydü
 üstüyle
+üşüme
 üşümeyi
 üşür
 üşürsen
@@ -20149,6 +20184,7 @@ yemle
 yemleme
 yemlerdir
 yemlere
+yen
 yendi
 yenen
 yener
@@ -20159,6 +20195,7 @@ yeni
 yeniçeri
 yeniden
 yenik
+yenil
 yenildi
 yenildiğin
 yenildik
@@ -20454,6 +20491,7 @@ york'un
 yormadan
 yormak
 yorucu
+yorul
 yorulan
 yorulana
 yorulduğunu
@@ -20921,6 +20959,7 @@ zıplayabilir
 zıplayarak
 zırh
 zift
+zihin
 zihinsel
 zihni
 zikzak
