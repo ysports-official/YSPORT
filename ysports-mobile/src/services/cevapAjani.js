@@ -63,6 +63,9 @@ const DEGIL = {
   duyuru: /\b(sorun|hata|ariza|bozuk)|\bduyuru\w* (\w+ ){0,3}(sil|kaldir|duzelt|geri al)/,
   c_yoklama: /\byoklama\w* (\w+ ){0,2}(yanlis|duzelt|degis|hatali)/,
   kl_yok: /\byoklama/,
+  s_teklif: /\b(vazgec|pisman|geri (cek|al)|iptal|yanlislikla|sonradan|degistir)/,   // cevabı değiştirmek ayrı konudur
+  sp_talep: /\b(vazgec|geri (cek|al)|iptal|yanlis (sporcu|kisi)\w* (\w+ )?(talep|teklif))/,
+  f_dal: /\b(iki|uc|birkac|ikinci|birden (fazla|cok)) (\w+ )?(dal|brans)/,
   kl_cikar: /\b(ortaya cik|potansiyel)/,   // "potansiyelini ortaya çıkarmak" kadrodan çıkarmak değildir
   bildirim: /\b(sorun|hata|ariza|problem)/,
   cikis: /\buye(lik|ligim|likten| olmaktan)/,
@@ -72,6 +75,8 @@ const DEGIL = {
   k_onay: /\bonaylamayi/,
   c_hedef: /\bbu hafta .*hedeflerim/,
   s_sponsor: /\b(sponsor\w* gelir|gelir\w* .*(dagit|paylas))/,
+  t_plan: /\b(istifa|gorev\w* (\w+ ){0,3}(birak|ayril))/,   // görevden ayrılmak haftalık plan değildir
+  t_gorev: /\b(istifa|gorev\w* (\w+ ){0,3}(birak|ayril))/,
   t_rapor: /\b(saglik|doktor|hastane)/,
   t_aday: /\bhesab(im|imiz)\b/,
   sp_bul: /\b(18|cocu[kg]\w*|resit\w*)\b/,   // 18 yaş altı: veli kuralı önce söylenir

@@ -7,6 +7,10 @@ Kural, oran ve son gün değiştirilmedi. "Karar gerekir" yazanlar yöneticinin 
 - Karar gerekir: Yanlış verilen kurum onayını, aday kararını ve ölçüm doğrulamasını geri alan düğme yok.
 - Karar gerekir: Federasyon panelinde yanlış girilen lisansı düzelten ya da silen düğme yok.
 - Karar gerekir: Doğum tarihi, giriş e-postası ve hesap türü uygulamadan değiştirilemiyor; hepsi destek sorusuna düşüyor.
+- Karar gerekir (01.01.2027): Kulüp, girdiği sponsor teklifini geri çekemiyor ve düzeltemiyor. Veritabanı kuralı kabul edilmemiş teklifi silmeye izin veriyor, yalnız düğme yok. Kulübün kendi sponsor listesindeki satır da ekrandan silinemiyor.
+- Karar gerekir (01.01.2027): Sponsor gönderdiği talebi geri çekemiyor; yalnız yöneticiye yazabiliyor.
+- Karar gerekir (01.01.2027): Temsilcinin görevi bırakması ve yöneticinin temsilciliği kapatması için düğme yok. Ayrılan temsilci, onayı veri tabanından kalkana kadar ilindeki sporcuları görür.
+- Karar gerekir (01.01.2027): Sporcu ve federasyon tek dal seçebiliyor; birden fazla dalı olan federasyon öteki dalların sporcularını göremiyor.
 
 ## Hukuk
 - Karar gerekir: Hesap açma kontrolü (`hukukKapisi.js`) yaşın sayı ve akla yatkın olduğuna, veli e-postasının biçimine ve "yetişkin" işaretinin yaşla uyuştuğuna bakmıyor. Yaş kurallarına dokunmamız istenmediği için değiştirilmedi; denetçi artık uyuşmayan hesabı sonradan gösteriyor.
@@ -33,3 +37,10 @@ Kural, oran ve son gün değiştirilmedi. "Karar gerekir" yazanlar yöneticinin 
 - Kuyruktaki 600 soru bugünkü sürüme yeniden soruldu. Kalanların çoğu rakibi oyunda durdurmak gibi uygulamayla ilgisiz ya da "Bu durum normal mi?" gibi belirsiz cümledir; bunlarda "bilmiyorum" doğru cevaptır, eğitilmedi.
 - **Karar gerekir:** "Kilo kategorileri nasıl belirlenir?" kural sorusudur ama kilo süzgeci yüzünden sağlık cevabı alıyor (Muay Thai, Kickboks, Powerlifting). Süzgeç gevşetilmedi.
 - **Karar gerekir:** Kuyruk 600'de dolu. Artık doğru cevaplanan ve anlamsız sorular `kuyruk.json` içinden çıkarılmazsa yeni eksik yazılamaz.
+
+## 01.01.2027 cevaplanamayan beş konu
+
+- Eklendi: iki spor dalı, teklifi ya da talebi geri çekmek, tutulmayan sponsorluk sözü, milli takım adayı, temsilcinin görevi bırakması. 6 rolde 11 yeni konu, sınava 77 yeni soru.
+- Kurallardan önce yazılan 40 yeni soruda ilk sonuç 16/40, kurallardan sonra 38/40, son düzeltmeyle 40/40.
+- Cevaplar yalnız bugünkü ekranları anlatır. Sözleşme süresi, ceza ve fesih şartı yazılmadı; metinleri avukat henüz onaylamadı.
+- Değişen eski beklenti: federasyonun "iki spor dalımız var" sorusu artık "dal seç" yerine "yalnız tek dal seçilir" cevabını alır.
