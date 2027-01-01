@@ -8,6 +8,8 @@ import {
   StyleSheet, StatusBar, Share, Linking,
 } from 'react-native';
 import DuyuruSil from '../../components/DuyuruSil';
+import OnayliDugme from '../../components/OnayliDugme';
+import { kulupTeklifleri, satirTeklifi, teklifGeriCek } from '../../services/GeriAlma';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   getFirestore, doc, getDoc, setDoc, collection,
@@ -155,8 +157,8 @@ export default function KulupPanelScreen({ navigation, route }) {
 
     // Sponsorlar
     await dene('sponsorlar', async () => {
-      const sponsorSnap = await getDocs(collection(db(), 'kulupler', resolvedUid, 'sponsorlar'));
-      setSponsorlar(sponsorSnap.docs.map(d => ({ id: d.id, ...d.data() })));
+      const [sponsorSnap, teklifler] = await Promise.all([getDocs(collection(db(), 'kulupler', resolvedUid, 'sponsorlar')), kulupTeklifleri(resolvedUid)]);
+      setSponsorlar(sponsorSnap.docs.map(d => { const sp = { id: d.id, ...d.data() }; return { ...sp, teklif: satirTeklifi(sp, teklifler) }; }));
     });
 
     // Duyurular (son 10). `haberler` yalnız konsoldan yazılır (kural); kulübün
@@ -248,15 +250,16 @@ export default function KulupPanelScreen({ navigation, route }) {
     hukukBak(athleteId ? 'teklifSporcu' : 'teklif', { kurumOnayli: onayli, sponsor: sponsorAdi, tutar: miktar, kucuk: hedef ? hedef.isMinor : undefined });
     // İki kayıt birlikte yazılır: yarım kalırsa yeniden deneme sporcuya ikinci teklifi yollardı.
     const b = writeBatch(db());
-    b.set(doc(collection(db(), 'sponsorTeklifleri')), {
+    const teklif = doc(collection(db(), 'sponsorTeklifleri'));
+    b.set(teklif, {
       sponsorAdi: sponsorAdi.trim(), miktar, sporDali,
       ...(athleteId ? { athleteId } : {}),   // sporcunun bildirimlerine düşer
       kulup: kulup.kulupAdi,
       kulupUid: uid,
       createdAt: serverTimestamp(),
     });
-    // ponytail: ayrıca kulüp sponsorlar subcollection'ına da yaz (liste görünümü için)
-    b.set(doc(collection(db(), 'kulupler', uid, 'sponsorlar')), {
+    // ponytail: ayrıca kulüp sponsorlar subcollection'ına da yaz (liste görünümü için); kimlik aynı ki geri çekilebilsin
+    b.set(doc(db(), 'kulupler', uid, 'sponsorlar', teklif.id), {
       sponsorAdi: sponsorAdi.trim(), miktar, sporDali, createdAt: serverTimestamp(),
     });
     await b.commit();
@@ -429,6 +432,11 @@ export default function KulupPanelScreen({ navigation, route }) {
               <View key={sp.id} style={s.listRow}>
                 <Text style={s.listName}>{sp.sponsorAdi}</Text>
                 <Text style={s.listSub}>{sp.miktar ? `₺${sp.miktar}` : ''}{sp.sporDali ? ` · ${sp.sporDali}` : ''}</Text>
+                {!!sp.teklif?.athleteId && <Text style={s.listSub}>{{ kabul: 'Sporcu kabul etti', red: 'Sporcu reddetti' }[sp.teklif.durum] || 'Sporcunun yanıtı bekleniyor'}</Text>}
+                {sp.teklif?.durum !== 'kabul' && <OnayliDugme yazi={sp.teklif && !sp.teklif.durum ? 'Teklifi geri çek' : 'Listeden kaldır'} tus="Kaldır"
+                  baslik={sp.teklif && !sp.teklif.durum ? 'Teklif geri çekilsin mi?' : 'Kayıt kaldırılsın mı?'} metin={`${sp.sponsorAdi} kaydı senden${sp.teklif?.athleteId ? ' ve sporcudan' : ''} kalkar. Bu geri alınamaz.`}
+                  yetkisiz="Sporcu bu arada teklifi kabul etmiş olabilir. Sayfayı yenileyip yeniden bak."
+                  is={async () => { await teklifGeriCek(uid, sp, sp.teklif); setSponsorlar((l) => l.filter((x) => x.id !== sp.id)); }} />}
               </View>
             ))
           }

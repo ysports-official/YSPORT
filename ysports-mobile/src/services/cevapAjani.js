@@ -56,6 +56,9 @@ const BEDENSEL = /\b(tek (kol|bacag|bacak|el|ayag|ayak)(im|um|li|lu)\b|(bedensel
 const YARIS_ENGELI = /\b((metre|m|\d+) engelli|engelli (kosu|atlama|yaris|parkur|etap))/;
 /** Kelimesi tutsa da konusu başka olan sorular: bu bilgi o soruda hiç düşünülmez. */
 const DEGIL = {
+  s_gizli: /\bgorev/,   // "kim görevlendirdi" görünürlük sorusu değildir
+  hesap_sil: /\b(gorev|temsilcili)\w* birak/,
+  a_temsilci: /\btemsilci\w* (yetki|onay)\w* (\w+ )?(al|kaldir|geri)/,
   kl_sporcu: /\bhata (al|ver)/,
   izinler: /\bizin gun|\bizinliy|\byerime kim/,   // tatil izni veri izni değildir
   engelle: new RegExp(`${YARIS_ENGELI.source}|\\bveri(m|mi|ler\\w*)?\\b`),
@@ -64,7 +67,7 @@ const DEGIL = {
   c_yoklama: /\byoklama\w* (\w+ ){0,2}(yanlis|duzelt|degis|hatali)/,
   kl_yok: /\byoklama/,
   s_teklif: /\b(vazgec|pisman|geri (cek|al)|iptal|yanlislikla|sonradan|degistir)/,   // cevabı değiştirmek ayrı konudur
-  sp_talep: /\b(vazgec|geri (cek|al)|iptal|yanlis (sporcu|kisi)\w* (\w+ )?(talep|teklif))/,
+  sp_talep: /\b(vazgec|sil(mek|ebil|erim)|geri (cek|al)|iptal|yanlis (sporcu|kisi)\w* (\w+ )?(talep|teklif))/,
   f_dal: /\b(iki|uc|birkac|ikinci|birden (fazla|cok)) (\w+ )?(dal|brans)/,
   kl_cikar: /\b(ortaya cik|potansiyel)/,   // "potansiyelini ortaya çıkarmak" kadrodan çıkarmak değildir
   bildirim: /\b(sorun|hata|ariza|problem)/,

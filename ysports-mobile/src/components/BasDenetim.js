@@ -18,6 +18,7 @@ import { useBuyume } from './BuyumeParca';
 import { bugun, useKoleksiyonlar, useMuhasebe } from './MuhasebeParca';
 import { EK, useAcikSporcular, useHukuk } from './HukukParca';
 import { denetle } from '../services/denetimAjani';
+import { onayBekliyorMu } from '../services/kurumKapsami';
 
 const ms = (t) => t?.toMillis?.() || Date.parse(t) || 0;   // tarihi olmayan kayıt bugünkü sayılmaz, denetçi "tarihi yok" der
 /** Gizli videolar da denetlenir; o yüzden koleksiyon grubunun tamamı okunur. ponytail: binlerce videoda sayfalamaya geçilir. */
@@ -30,6 +31,7 @@ function useIcerik() {
   return d;
 }
 
+const izlenir = (k) => k.onayli === true || onayBekliyorMu(k);   // onayı kaldırılan ya da görevi bırakan hesap her gün uyarı vermesin
 function useBolumler() {
   const { v, hata } = useKoleksiyonlar(['hukukOzet', 'sikayetler', 'sponsorTeklifleri', 'kulupler', 'federasyonlar', 'ilTemsilcileri']);
   const { liste, hata: h2 } = useAcikSporcular(), { v: ic, hata: h3 } = useIcerik();
@@ -37,9 +39,9 @@ function useBolumler() {
     ...ic, sporcular: liste, ozetler: v.hukukOzet,
     sikayetler: v.sikayetler.map((s) => ({ ...s, atMs: ms(s.createdAt) })),
     teklifler: v.sponsorTeklifleri.map((t) => ({ ...t, atMs: ms(t.createdAt), yanitMs: ms(t.yanitTarihi) })),
-    kulupler: v.kulupler.map((k) => ({ id: k.id, ad: k.kulupAdi, yer: k.sehir || k.il, onayli: k.onayli, atMs: ms(k.createdAt) })),
-    federasyonlar: v.federasyonlar.map((k) => ({ id: k.id, ad: k.fedAdi, yer: k.sporDali, onayli: k.onayli, atMs: ms(k.createdAt) })),
-    temsilciler: v.ilTemsilcileri.map((k) => ({ id: k.id, ad: k.fullName || [k.ad, k.soyad].filter(Boolean).join(' '), yer: k.il, onayli: k.onayli, atMs: ms(k.createdAt) })),
+    kulupler: v.kulupler.filter(izlenir).map((k) => ({ id: k.id, ad: k.kulupAdi, yer: k.sehir || k.il, onayli: k.onayli, atMs: ms(k.createdAt) })),
+    federasyonlar: v.federasyonlar.filter(izlenir).map((k) => ({ id: k.id, ad: k.fedAdi, yer: k.sporDali, onayli: k.onayli, atMs: ms(k.createdAt) })),
+    temsilciler: v.ilTemsilcileri.filter(izlenir).map((k) => ({ id: k.id, ad: k.fullName || [k.ad, k.soyad].filter(Boolean).join(' '), yer: k.il, onayli: k.onayli, atMs: ms(k.createdAt) })),
   }, [v, liste, ic]);
   return { veri, hata: hata || h2 || h3 };
 }

@@ -453,6 +453,7 @@ alınamadı
 alınamaz
 alınamazsa
 alınan
+alınanlar
 alınca
 alındı
 alındığı
@@ -471,6 +472,7 @@ alınmayabilirsin
 alınmaz
 alınmazsın
 alınmış
+alınsın
 alıp
 alır
 alırdı
@@ -2091,6 +2093,7 @@ bırakıyor
 bırakma
 bırakmadan
 bırakmadı
+bırakmadıysa
 bırakmak
 bırakmaktır
 bırakmalısın
@@ -2100,6 +2103,7 @@ bırakmaya
 bırakmaz
 bıraksan
 bıraktı
+bıraktığı
 bıraktığın
 bıraktıktan
 bıraktırabilir
@@ -2638,6 +2642,7 @@ bölümünde
 bölümünden
 bölümüne
 bölümünü
+bölümünün
 bölümüyle
 bölünen
 bölünür
@@ -3189,6 +3194,7 @@ cüzdan
 çekiçle
 çekil
 çekileceksen
+çekilemez
 çekili
 çekilince
 çekilir
@@ -3198,6 +3204,7 @@ cüzdan
 çekilmek
 çekilmiş
 çekilmişse
+çekilsin
 çekim
 çekimdir
 çekimi
@@ -4663,7 +4670,6 @@ durdurmaz
 durdurulan
 durduruldu
 durdurulmasını
-durdurulsun
 durdurulur
 durduruluyor
 durdurup
@@ -4870,7 +4876,6 @@ düzelmezse
 düzelt
 düzeltebilirsin
 düzelteceksen
-düzelten
 düzeltilecek
 düzeltilmeli
 düzeltilmesi
@@ -5236,6 +5241,7 @@ elo
 elverişlilik
 elyazmalarındaki
 emeği
+emeğin
 emeğini
 emekle
 emekli
@@ -5528,6 +5534,7 @@ etmeye
 etmeyi
 etmez
 etmezse
+etmiş
 etmiyoruz
 etnik
 etrafımda
@@ -6590,8 +6597,8 @@ görmemek
 görmen
 görmesi
 görmesiyle
-görmeye
 görmez
+görmüyorsun
 görsel
 görsün
 görülen
@@ -6599,6 +6606,7 @@ görülenler
 görülme
 görülmedi
 görülmez
+görülmüş
 görülünce
 görülür
 görülürse
@@ -8804,8 +8812,6 @@ kapatma
 kapatmadan
 kapatmak
 kapatmaktır
-kapatman
-kapatsın
 kapattır
 kapı
 kapıda
@@ -9247,7 +9253,6 @@ kaydedince
 kaydedip
 kaydet
 kaydetme
-kaydetmeden
 kaydetmedin
 kaydetmek
 kaydetmeliyim
@@ -10428,6 +10433,7 @@ kurum'a
 kuruma
 kurumlar
 kurumlara
+kurumları
 kurumsal
 kurumu
 kurumum
@@ -10625,6 +10631,7 @@ lisansıyla
 lisansıysa
 lisansla
 lisanslar
+lisansları
 lisanslı
 lisanslılar
 lisanslıları
@@ -11714,6 +11721,7 @@ onaylar
 onayları
 onaylarım
 onaylarsan
+onaylarsın
 onaylasın
 onaylayabilir
 onaylayabilirsiniz
@@ -12877,6 +12885,7 @@ reddet
 reddetme
 reddetmek
 reddetmeliyim
+reddetti
 reddettiğim
 reddettiğin
 reddettin
@@ -13949,7 +13958,6 @@ silebilirsiniz
 silen
 siler
 silerim
-silerse
 silifke
 silindi
 silinebilir
@@ -13976,7 +13984,6 @@ silkti
 silme
 silmek
 silmez
-silmezse
 silmişseniz
 silver
 sim
@@ -14826,6 +14833,7 @@ süzülürsün
 şutuyla
 şüphe
 şüpheli
+şüphen
 şüphesi
 şüphesinde
 t
@@ -14994,7 +15002,6 @@ talepler
 taleplere
 talepleri
 taleplerini
-talepten
 talim
 talimat
 talimata
@@ -17312,6 +17319,7 @@ yayınlanmış
 yayınlar
 yayınları
 yayınlarım
+yayınlayamaz
 yayınlayamazsın
 yayla
 yaylalarda
@@ -17346,6 +17354,8 @@ yazdığıyla
 yazdır
 yazdırır
 yazdırmak
+yazdıysa
+yazdıysan
 yazı
 yazıcıya
 yazıdan
@@ -17494,6 +17504,7 @@ yenileri
 yeniletin
 yenileyebilir
 yenileyebilirsin
+yenileyip
 yenilgi
 yenilgidir
 yenilgisiz

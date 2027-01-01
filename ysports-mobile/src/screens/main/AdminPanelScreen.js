@@ -16,6 +16,7 @@ import { auth, db } from '../../services/FirebaseConfig';
 import { yatirimBekleyenler, yatirimGeldi } from '../../services/SponsorlukService';
 import DepartmanDugmeleri from '../../components/DepartmanDugmeleri';
 import SikayetKuyrugu from '../../components/SikayetKuyrugu';
+import KurumOnaylari from '../../components/KurumOnaylari';
 import { gezginAcikMi } from './PanelGezginiScreen';
 
 /**
@@ -44,8 +45,6 @@ export default function AdminPanelScreen({ navigation, route }) {
   const [gonderiler, setGonderiler] = useState([]);
   const [loading, setLoading] = useState(true);
   const [yuklenemedi, setYuklenemedi] = useState(false);
-  // KURUM ONAYI — kulüp/federasyon/il temsilcisi hesapları kendini yetkilendiremez.
-  const [kurumlar, setKurumlar] = useState([]);
   const [yatirimlar, setYatirimlar] = useState([]);
   const [islem, setIslem] = useState(null);
 
@@ -85,11 +84,6 @@ export default function AdminPanelScreen({ navigation, route }) {
       bekleyenleriCek('sosyalGonderiler'),
     ]);
     yatirimBekleyenler().then(setYatirimlar).catch(e => console.warn('yatırımlar:', e.message));
-    const KURUM_KOL = { ilTemsilcileri: 'İl Temsilcisi', kulupler: 'Kulüp', federasyonlar: 'Federasyon' };
-    const k = await Promise.allSettled(Object.keys(KURUM_KOL).map(kol =>
-      getDocs(query(collection(db, kol), where('onayli', '==', false), limit(50)))
-        .then(sn => sn.docs.map(d => ({ id: d.id, ref: d.ref, tur: KURUM_KOL[kol], ...d.data() })))));
-    setKurumlar(k.filter(r => r.status === 'fulfilled').flatMap(r => r.value));
     if (v.status === 'fulfilled') setVideolar(v.value);
     if (g.status === 'fulfilled') setGonderiler(g.value);
 
@@ -166,37 +160,7 @@ export default function AdminPanelScreen({ navigation, route }) {
 
         <SikayetKuyrugu s={s} />
 
-        <Text style={[s.sectionTitle, { marginTop: 28 }]}>KURUM HESABI ONAYI</Text>
-        <Text style={s.sectionSub}>
-          İl temsilcisi, kulüp ve federasyon hesapları onaylanmadan sporcu verisi
-          göremez, puan doğrulayamaz. Kimliğini doğruladığın kişiyi onayla.
-        </Text>
-        {kurumlar.length === 0 ? (
-          <Text style={s.bos}>Onay bekleyen kurum hesabı yok.</Text>
-        ) : kurumlar.map(k => (
-          <View key={k.ref.path} style={s.kart}>
-            <Text style={s.kartBaslik}>{k.kulupAdi || k.fedAdi || k.fullName || k.ad || k.id}</Text>
-            <Text style={s.kartMeta}>{[k.tur, k.fullName, k.il || k.sehir].filter(Boolean).join(', ')}</Text>
-            <Text style={s.kartMeta}>{(([ad, deger]) => (deger ? `Göreceği sporcular: ${deger}` : `Eksik: ${ad} girmeden sporcu göremez`))(
-              k.tur === 'Kulüp' ? ['kulüp adını', k.kulupAdi] : k.tur === 'Federasyon' ? ['spor dalını', k.sporDali] : ['görev ilini', k.il])}</Text>
-            <View style={s.butonlar}>
-              <TouchableOpacity
-                style={[s.btn, { borderColor: renk.basari }]}
-                disabled={islem === k.id}
-                onPress={async () => {
-                  setIslem(k.id);
-                  try {
-                    await updateDoc(k.ref, { onayli: true, onaylayan: uid, onayTarihi: serverTimestamp() });
-                    setKurumlar(l => l.filter(x => x.ref.path !== k.ref.path));
-                  } catch (e) { Alert.alert('Onaylanamadı', e.message); }
-                  finally { setIslem(null); }
-                }}
-              >
-                <Text style={[s.btnText, { color: renk.basari }]}>Onayla</Text>
-              </TouchableOpacity>
-            </View>
-          </View>
-        ))}
+        <KurumOnaylari s={s} uid={uid} />
 
         <Text style={[s.sectionTitle, { marginTop: 28 }]}>SPONSOR YATIRIMI</Text>
         <Text style={s.sectionSub}>
