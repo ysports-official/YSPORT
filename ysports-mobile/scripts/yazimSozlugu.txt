@@ -4295,6 +4295,7 @@ değerse
 değil
 değildi
 değildir
+değilim
 değiliz
 değilken
 değilse
@@ -15936,6 +15937,7 @@ sorarım
 sorarsa
 sorarsan
 sorarsın
+sordun
 sorgu
 sorgulama
 sorgusu

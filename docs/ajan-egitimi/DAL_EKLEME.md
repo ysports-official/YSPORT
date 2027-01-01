@@ -100,3 +100,4 @@ Kaynağı "genel bilgi" yazan 33 konunun 30'u açılan sayfalarla karşılaştı
 Kaynağı hâlâ "genel bilgi" olan 3 konu olgu değil öğüttür: gr_slogan, gr_kaptan, es_kayit.
 Arama: "semaver" artık semahı, "kız isimleri" kız horonunu açmaz; "ev", "1x", "2x", "4x" sözleri aranır.
 Arama (ikinci düzeltme): kökten sonrası f, h, j ya da v içeriyorsa iki söz ayrı sayılır (bandy / bandaj, semah / semaver); "samba" artık "şampiyon" sanılmaz.
+Öneri: ajan emin değilse ama bir konu açıkça öndeyse (puan ≥ 0,3, ikinciyle fark ≥ 0,15) cevabı açmaz, "Tam emin değilim. Bunu mu sordun?" diye o konuyu öne çıkarır. Söyleyişi çıkarılmış 4572 soruda önerinin çıkma oranı %46, doğruluğu %74.
