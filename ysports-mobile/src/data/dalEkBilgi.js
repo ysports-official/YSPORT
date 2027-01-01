@@ -1370,8 +1370,12 @@ export const DAL_EK = Object.freeze({
       'Yol yarışında itiraz, yazılı dilekçe ve itiraz bedeliyle yapılır; sözlü itiraz olmaz. Süre çok kısadır: Yıldızlar Ligi\'nde bitişten sonra 1 saat, 2026 Türkiye Şampiyonası\'nda 2 saatti. Hemen antrenörüne söyle. Disiplin cezasında süre farklıdır; velin ve kulübünle konuş.', 'bisiklet.org.tr', '2026-12-29'],
     ['bs_yildiz', 'Yıldızlar Ligi nedir?', /\byildizlar lig\w*\b/,
       'U11-U17 yaşları için en az 3 komşu ilin birlikte yaptığı ligdir. Yarışlar 15 Mart ile 15 Eylül arasındadır. Puan alanlar, en az 3 yarış tamamlanmışsa Türkiye Şampiyonası\'na katılabilir. Kayıt için antrenörünle konuş.', 'bisiklet.org.tr', '2026-12-29'],
-    ['bs_takvim', '2027 yarışları ne zaman?', TAKVIM,
-      '29 Aralık 2026\'da federasyon 2027 takvimini henüz yayımlamamıştı. Güncel tarihler için federasyonun sitesindeki takvim sayfasına bak.', 'bisiklet.org.tr', '2026-12-29'],
+    ['bs_fondo_takvim', '2027 Gran Fondo yarışları ne zaman?', /\b((gran ?fondo|l ?etape)\w* .*(ne zaman|tarih|takvim|hangi (gun|ay|sehir|il)|nerede|kac (nisan|mayis|haziran|temmuz|agustos|ekim|kasim))\w*|(tarih|takvim|ne zaman)\w* .*(gran ?fondo|l ?etape)\w*)/,
+      '4 Nisan Bodrum, 18 Nisan Kemer, 9 Mayıs Fethiye, 23 Mayıs Samsun, 6 Haziran Marmaris, 27 Haziran Çanakkale, 4 Temmuz Kapadokya, 11 Temmuz Konya, 8 Ağustos Ankara, 29 Ağustos İstanbul, 3 Ekim İzmir, 17 Ekim Yalova, 31 Ekim Çeşme. Antalya için 8 Kasım yazıyor ama o gün pazartesi; yola çıkmadan yarışın sitesine bak.', 'bisiklet.org.tr', '2027-01-01'],
+    ['bs_fondo', 'Gran Fondo nedir?', /^(?!.*(ne zaman|tarih|takvim|hangi (gun|ay|sehir|il)|nerede|kac (nisan|mayis|haziran|temmuz|agustos|ekim|kasim))).*\b(gran ?fondo\w*|l ?etape\w*|amator .*(bisiklet|yaris)\w*)/,
+      'Trafiğe kapalı yolda yapılan amatör yol bisikleti yarışıdır; kısa ve uzun parkuru olabilir. 2027\'de yarışların en az yarısına katılan ve sıralama toplamı en düşük olan, Gran Fondo Lider Forması alır; kadın, erkek, kısa ve uzun parkur ayrıdır. Yaş ve kayıt şartı için yarışın sitesine bak; 18 yaşından küçüksen velinle bak.', 'bisiklet.org.tr', '2027-01-01'],
+    ['bs_takvim', '2027 yarışları ne zaman?', new RegExp(`^(?!.*(gran ?fondo|etape)).*${TAKVIM.source}`),
+      '29 Aralık 2026\'da federasyon 2027 takvimini henüz yayımlamamıştı. Amatörler için Gran Fondo takvimi çıktı; "Gran Fondo ne zaman" diye sor. Ötekiler için federasyonun takvim sayfasına bak.', 'bisiklet.org.tr', '2026-12-29'],
   ],
   // Binicilik — YSPORTS_EGITIM/FEDERASYONLAR/35_BINICILIK.md
   21: [
