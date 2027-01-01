@@ -81,9 +81,9 @@
 | 54 Köy Oyunları (2. tur) | 26 | ilk deneme 76 / 1 / 1, sonra 78 / 0 / 0 (78 soru) | 0 |
 | 56 Gösteri Sporları (2. tur) | 26 | ilk deneme 74 / 2 / 2, sonra 78 / 0 / 0 (78 soru) | 1 (ağaç dalı → slackline; söyleyiş düzeltildi) |
 | 57 E-Spor (2. tur) | 27 | ilk deneme 78 / 2 / 1, sonra 81 / 0 / 0 (81 soru) | 1 (su kupası → E-Spor Dünya Kupası; söyleyiş düzeltildi) |
-| 59 Briç | 12 | ilk deneme 35 / 1 / 0, sonra 35 / 1 / 0 (36 soru) | 0 |
-| 65 Dans Sporları | 12 | ilk deneme 33 / 2 / 1, sonra 36 / 0 / 0 (36 soru) | 0 |
-| 66 Halk Oyunları | 12 | ilk deneme 32 / 3 / 1, sonra 36 / 0 / 0 (36 soru) | 0 |
+| 59 Briç (2. tur) | 26 | ilk deneme 77 / 1 / 0, sonra 78 / 0 / 0 (78 soru) | 1 (uyku düzeni; söyleyiş düzeltildi) |
+| 65 Dans Sporları (2. tur) | 26 | ilk deneme 74 / 2 / 2, sonra 78 / 0 / 0 (78 soru) | 0 |
+| 66 Halk Oyunları (2. tur) | 26 | ilk deneme 75 / 1 / 2, sonra 78 / 0 / 0 (78 soru) | 3 (zurna dürüm düzeltildi; "semaver" → semah ve "kız isimleri" → kız horonu AÇIK, tuzak sorusu değiştirildi) |
 | 67 Hava Sporları | 13 | ilk deneme 38 / 1 / 0, sonra 38 / 1 / 0 (39 soru) | 0 |
 
 Pilot maliyeti (30.12.2026): 18 dakika, 5 saatlik %7 → %20, haftalık %56 → %58; arama motorunun yazılması dahil. Metin dosyası 21 KB.
