@@ -1074,6 +1074,8 @@ for (const [id, soru, bek] of [
   [38, 'il birinciliğinden kaç sporcu gidiyor', 'bi_il'], [38, 'elemeye nasıl katılırım', 'bi_il'],
   [65, 'dans şovda yaş grupları neler', 'da_yas'], [65, 'modern dans yaş kategorileri', 'da_yas'], [65, 'dans şov kuralları neler', 'da_sov'], [65, 'dans şov kaç dakika sürer', 'da_sov'], [65, 'dans şovda ne giymeliyim', 'da_kiyafet'], [65, 'dans şov yarışması ne zaman', 'da_takvim'],
   [69, 'milli takım barajı kaç', 'secme'],
+  [12, 'yaş grupları', 'yas'], [12, 'kaç kategoride oynayabilirim', 'ba_kategori'], [54, 'yaş grupları neler', 'yas'],
+  [13, 'para masa tenisi türkiye şampiyonası ne zaman', 'mt_para'], [13, 'para masa tenisi yarışmasına nasıl katılırım', 'mt_para'], [13, 'para masa tenisine nasıl başlarım', 'be_basla'], [13, 'türkiye şampiyonası ne zaman', 'mt_takvim'], [13, 'para masa tenisi turnuvasında ne kadar para alırım', 'yonetici'], [13, 'para masa tenisi turnuvasında hocam bana vurdu', 'acil'],
 ]) { const c = dalCevapla(id, soru); assert.equal(c.tur === 'cevap' ? c.id : c.tur, bek, `${id} ${soru}`); }
 // Atıcılık
 for (const [soru, bek] of [

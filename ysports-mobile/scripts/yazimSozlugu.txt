@@ -396,6 +396,7 @@ alanya
 alanya'da
 alarak
 alaşağı
+alay
 alayım
 albayrak
 albert
@@ -2493,6 +2494,7 @@ boksunun
 boksuyla
 bol
 bolu
+bolu'da
 bone
 boran
 borcu
@@ -2751,6 +2753,7 @@ bulunursan
 bulur
 bulursun
 bulurum
+buluşması
 buluşmasıdır
 buluştuğu
 buluşturan
@@ -8686,6 +8689,7 @@ kampıyla
 kamplar
 kamplara
 kamplarda
+kampları
 kamplarla
 kampta
 kamptaki
@@ -11353,6 +11357,7 @@ obuaya
 ocağı
 ocağının
 ocak
+ocak'a
 ocak'ta
 ocakta
 odaklanamıyorum
@@ -11863,7 +11868,6 @@ oynamaz
 oynamış
 oynanabilen
 oynanabilir
-oynanabiliyordu
 oynanacak
 oynanamaz
 oynanan
@@ -12821,6 +12825,7 @@ rapor
 raporlar
 raporlara
 raporları
+raporlarıyla
 raporu
 raporum
 raporun
@@ -13795,6 +13800,7 @@ sınıfına
 sınıfında
 sınıfını
 sınıfıyla
+sınıflandırılacaklar
 sınıflandırıp
 sınıflandırma
 sınıflandırması
@@ -17371,6 +17377,7 @@ yazman
 yazmanız
 yazmanızı
 yazmanla
+yazması
 yazmayacağız
 yazmayan
 yazmayı
